@@ -38,7 +38,13 @@ one layer per state):
   federal layer, the program's federal law section by section
   (from its needs-closure schema) and its federal guidance manifests; in a
   state's layer, the state's own sources from its manifests for the program,
-  and the sources the config knows the corpus does not hold yet.
+  and the sources the config knows the corpus does not hold yet. Manifests
+  can supply both documents and parts. SNAP also reads explicitly flagged
+  entries in shared manuals and excludes topics specific to other programs.
+  Different paths within one manifest may share a portal. Across manifests,
+  the download address (or source address if absent) identifies the file,
+  except for two editions of one document (paths that differ only in
+  ``--edition-...``): a publisher serves both at one address, and both stay.
 
 A state's bundle is its layer and the federal layer together, so the federal
 law is listed once. The bundles record membership, exclusions and parts only.
@@ -50,6 +56,11 @@ Usage::
     python scripts/build_program_bundle.py manifests/program-bundles/programs.config.yaml
 
 Writes manifests/program-bundles/<program>.yaml for every program.
+
+The lists are rebuilt from time to time, not with every new manifest, so a new
+manifest is missing from them until the next rebuild. Each run prints the
+manifests that a stored list doesn't have yet. With ``--dry-run`` it only
+prints them and writes nothing.
 """
 
 from __future__ import annotations
@@ -597,13 +608,17 @@ def load_manifests() -> dict[str, list[dict]]:
             data = yaml.safe_load(f.read_text(errors="ignore"))
         except yaml.YAMLError:
             continue
-        docs = data.get("documents") if isinstance(data, dict) else None
-        if isinstance(docs, list):
-            out[f"manifests/{f.name}"] = [
+        if not isinstance(data, dict):
+            continue
+        for field in ("documents", "parts"):
+            docs = data.get(field)
+            if not isinstance(docs, list):
+                continue
+            out.setdefault(f"manifests/{f.name}", []).extend(
                 {**d, "citation_path": document_path(d)} if d.get("citation_path") else d
                 for d in docs
                 if isinstance(d, dict)
-            ]
+            )
     return out
 
 
@@ -627,6 +642,47 @@ def index_manifests(
                     if k not in by_url or ("/recovery/" in by_url[k] and "/recovery/" not in cp):
                         by_url[k] = cp
     return sorted(paths), by_url, titles
+
+
+def other_program_topic(doc: dict) -> bool:
+    """A mixed manual's SNAP flag covers the manual, not every topic."""
+    meta = doc.get("metadata") or {}
+    title = doc.get("title") or ""
+    return (
+        meta.get("includes_snap_policy") is True
+        and meta.get("document_subtype") == "integrated_eligibility_manual_topic"
+        and not re.search(r"\bSNAP\b", title, re.I)
+        and not re.search(r"\bsnap\b", doc.get("citation_path") or "", re.I)
+        # These topics discuss how payments or assets affect eligibility.
+        and not re.match(r"(425-13|425-21|427-2|530-42)\b", title)
+        and bool(
+            re.search(
+                r"\b(child care|FEP|ESCC|RCA|GA|AA|EA|TANF|family employment program|"
+                r"(general|adoption|emergency|refugee (transitional )?cash) assistance|"
+                r"financial (assistance(?! payments)|programs|monthly income limits)|"
+                r"medicaid|state supplemental payments|financial$)\b",
+                title,
+                re.I,
+            )
+        )
+    )
+
+
+def without_edition(path: str) -> str:
+    """A path without its edition: two editions of one document share the rest."""
+    return re.sub(r"--edition-[^/]+", "", path)
+
+
+def list_manifests(bundle: dict) -> set[str]:
+    """The manifests that a program's documents come from."""
+    return {
+        source
+        for layer in bundle["layers"]
+        for tier in ("screener", "full")
+        for doc in layer[tier]
+        for source in (doc.get("manifest"), *(doc.get("sources") or []))
+        if source and source.startswith("manifests/")
+    }
 
 
 def build_program(
@@ -990,7 +1046,8 @@ def build_program(
         state_cfg = overrides.get(st) or {}
         out: list[dict] = []
         by_key: dict[str, dict] = {}
-        seen: dict[tuple[str, str], dict] = {}
+        seen: set[tuple[tuple[str, str, str], str | None]] = set()
+        file_paths: dict[tuple[str, str, str], tuple[str, str]] = {}
 
         def place(entry: dict, out: list[dict] = out, by_key: dict[str, dict] = by_key) -> None:
             held = by_key.get(entry["key"])
@@ -1055,17 +1112,23 @@ def build_program(
                     continue
                 if own_manifests and own_manifests.search(name):
                     pick = docs
-                elif own_documents and not any(rx.search(name) for rx in all_state_patterns):
-                    # A manual shared by programs: the documents that name this one.
+                else:
+                    shared = not any(rx.search(name) for rx in all_state_patterns)
                     pick = [
                         d
                         for d in docs
-                        if own_documents.search(
-                            f"{d.get('citation_path') or ''} {d.get('title') or ''}"
+                        if (
+                            pid == "snap"
+                            and (d.get("metadata") or {}).get("includes_snap_policy") is True
+                        )
+                        or (
+                            shared
+                            and own_documents
+                            and own_documents.search(
+                                f"{d.get('citation_path') or ''} {d.get('title') or ''}"
+                            )
                         )
                     ]
-                else:
-                    continue
             for doc in pick:
                 meta = doc.get("metadata") or {}
                 toc = meta.get("toc_sequence")
@@ -1090,17 +1153,23 @@ def build_program(
                 if toc == 0 or meta.get("document_subtype") in (
                     "agency_policy_manual_index",
                     "agency_page",
+                    "manual_landing_page_snapshot",
                 ):
                     entry["scope"], entry["reason"] = (
                         "excluded",
                         "Index or overview page: no rules of its own",
+                    )
+                elif pid == "snap" and other_program_topic(doc):
+                    entry["scope"], entry["reason"] = (
+                        "excluded",
+                        "Manual topic names another program without mentioning SNAP",
                     )
                 elif back_year(
                     f"{cp or ''} {doc.get('title') or ''} {doc.get('source_url') or ''}", day
                 ):
                     entry["scope"], entry["reason"] = "excluded", reasons["back_year"]
                 for rule in state_cfg.get("exclude") or []:
-                    if _in_range(rule, manifest, toc):
+                    if _part_matches(rule, manifest, toc, entry):
                         entry["scope"], entry["reason"] = "excluded", rule["reason"]
                 entry["part"] = (
                     next(
@@ -1115,14 +1184,22 @@ def build_program(
                     or "Other"
                 )
                 url = entry["source_url"]
+                # A portal may serve several paths. place() merges alternate
+                # addresses for one path; keep the first identical entry here.
                 if url:
-                    dup = seen.get(url_key(normalize_url(url), aliases))
-                    if dup is not None:
-                        if dup["citation_path"] or not entry["citation_path"]:
-                            continue
-                        out.remove(dup)
-                        by_key.pop(dup["key"], None)
-                    seen[url_key(normalize_url(url), aliases)] = entry
+                    identity = (url_key(normalize_url(url), aliases), cp)
+                    if identity in seen:
+                        continue
+                    seen.add(identity)
+                # One manifest may split a document into several parts. Across
+                # manifests keep the first in-scope path for the actual file.
+                address = doc.get("download_url") or url
+                if address and cp and entry["scope"] == "in":
+                    file_key = url_key(normalize_url(address), aliases)
+                    owner, path = file_paths.setdefault(file_key, (manifest, cp))
+                    if owner != manifest and without_edition(path) != without_edition(cp):
+                        entry["scope"] = "excluded"
+                        entry["reason"] = f"Same file already listed at {path}"
                 place(entry)
 
         for doc in state_cfg.get("known_sources") or []:
@@ -1300,12 +1377,23 @@ def main() -> None:
     )
     ap.add_argument("config", type=Path, help="manifests/program-bundles/programs.config.yaml")
     ap.add_argument("--only", action="append", help="build only these programs")
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="only print the manifests that the stored lists don't have yet",
+    )
     args = ap.parse_args()
     bundles = build(args.config)
     for pid, bundle in bundles.items():
         if args.only and pid not in args.only:
             continue
         out = args.config.with_name(f"{pid}.yaml")
+        stored = out.read_text() if out.exists() else ""
+        for name in sorted(list_manifests(bundle)):
+            if name not in stored:
+                print(f"{pid}: {name} is not in the stored list yet")
+        if args.dry_run:
+            continue
         out.write_text(yaml.safe_dump(bundle, sort_keys=False, allow_unicode=True, width=110))
         s, f = (t["membership"]["in_scope_by_layer"] for t in bundle["tiers"])
         states = sum(

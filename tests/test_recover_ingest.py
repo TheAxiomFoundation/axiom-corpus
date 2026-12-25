@@ -781,3 +781,23 @@ def test_federal_register_collection_page_is_not_misparsed_as_a_document(
 
     with pytest.raises(ValueError, match="Federal Register parser mismatch"):
         recover(entry, fetched, base=tmp_path / "corpus", repo=REPO, dry_run=True)
+
+
+def test_recover_numbered_usc(tmp_path):
+    from scripts.recover_ingest import FetchedFile, _uscode_records
+
+    source = tmp_path / "usc20.xml"
+    source.write_text(
+        '<title identifier="/us/usc/t20"><section identifier="/us/usc/t20/s1">'
+        "<content>loose<p>one<paragraph>(1) law</paragraph></p>tail</content></section></title>"
+    )
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    row = FetchedFile(source, "https://example.org/usc20.xml", "2026-12-01", digest, source)
+    entry = {"jurisdiction": "us", "document_class": "statute", "version": "v"}
+    keys = {source: "usc20.xml"}
+    _, legacy = _uscode_records(entry, (row,), keys)
+    assert legacy[1].body == "one (1) law"
+    plan = {**entry, "numbered_lines": True, "law_text_only": True}
+    items, records = _uscode_records(plan, (row,), keys)
+    assert records[1].body == "loose\n\none\n(1) law\n\ntail"
+    assert items[1].metadata["numbered_lines"] is True

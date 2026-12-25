@@ -277,6 +277,30 @@ axiom-corpus-ingest extract-usc \
   --source-xml data/uscode/usc26.xml
 ```
 
+For a new numbered-line capture, pass both `--numbered-lines` and
+`--law-text-only` to `axiom-corpus-ingest extract-usc`. The first starts each
+nested provision on a line and ends the line when a provision or continuation
+closes. Numbering inside quotations, notes and tables does not start a new
+line. The second keeps text beside paragraph blocks and moves editorial
+footnotes to metadata.
+Use the same options with section filters and the release dates. Set
+`numbered_lines: true` and `law_text_only: true` on the corresponding XML
+recovery plan entry. Leave these keys absent for older captures that used
+neither option.
+
+Before the first capture, compare each local House title (12, 20, 26 and 42)
+with the rows produced by both options. For example, run
+
+```bash
+uv run python scripts/compare_usc_title_rows.py usc20.xml --numbered-lines --law-text-only
+```
+
+The script also accepts a single-member House ZIP. It checks each section and
+its descendant rows against XML words in order, excluding each row’s own
+number and heading. It reports mixed lines as a citation path and a one-based
+line number. A word mismatch prevents line alignment for that row. Investigate
+any difference or mixed line (exit status 1) before capture.
+
 The title is inferred from USLM `docNumber` or identifiers by default. If
 `--source-as-of` and `--expression-date` are omitted, the adapter uses each
 USLM file's `dcterms:created` date when present. Targeted smoke runs can use
@@ -521,6 +545,45 @@ that many pages. Where that matters, drop the page number with
 `page_header_patterns` instead of a bare-number `drop_line_patterns` entry. A
 bare number the page cannot place, OCR text or text that does not run left to
 right, is dropped wherever it sits.
+
+### Tables and paragraphs in PDF sections
+
+`labeled_sections` writes the running text of a PDF section as one paragraph. Two opt-in
+keys keep more of the printed form. Without them extraction is unchanged.
+
+- `ruled_table_rows` is a list of PDF pages, counted from 1. On these pages each row of a
+  table with ruled lines becomes one line, its cells from left to right, and the table is
+  a paragraph of its own. A table that goes on over the page end stays together if both
+  pages are named, and two tables with nothing printed between them are one paragraph.
+  An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
+- `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
+  such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
+
+```yaml
+extraction:
+  segmentation: labeled_sections
+  paragraph_start_pattern: '^\(\d\) '
+  ruled_table_rows: [5, 6, 7]
+```
+
+`ruled_table_rows` takes plain grids only. Extraction stops with an error that names the
+page if a named page has no such table, if cells are merged, if a line reaches over the
+edge of a row, if the PDF draws a row in pieces, if a cell lists several bare amounts
+under one another, if a row stands before the first section, or if `drop_lines` or
+`drop_line_patterns` matches a row. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
+`text_replacements`, `join_line_end_hyphens` or `section_subdivisions`. A table row is
+never read as a heading or a part of one, as a page header, or as the line of a
+start or stop pattern, whatever the patterns match.
+A pattern that matches no line is an error too. Compare each named page with a picture of
+it, and do so again after an update of PyMuPDF, whose table finder gives the cells.
+
+Extraction doesn't stop in these cases, so look for them in the comparison:
+
+- A table without full ruled lines on a named page stays running text if the page also has a
+  ruled one.
+- A cell with amounts in other forms stays one line, for example `$10 a month/$20 a month`,
+  `$10 - $19` or `-$10`.
+- A cell that the PDF draws from bottom to top reads backwards.
 
 ### Dated sections in PDFs (`dated_sections`)
 

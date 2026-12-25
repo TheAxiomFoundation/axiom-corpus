@@ -1,0 +1,1 @@
+Two U.S. Code scopes with the current text of 38 housing and banking sections of titles 12 and 42, through Public Law 119-162. They are cut row for row from the scopes of 2026-12-23 and replace text from a bill comparison.

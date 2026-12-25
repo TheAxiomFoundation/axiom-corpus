@@ -1,12 +1,16 @@
-"""``mark_section_images`` leaves a marker where an eCFR section prints a picture."""
+"""``mark_section_images`` leaves a marker where an eCFR section prints a picture.
 
+A verified text can take the marker's place. ``keep_empty_cells`` keeps a table's columns.
+"""
+
+import json
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from axiom_corpus.corpus import ecfr
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.cli import main
 from axiom_corpus.corpus.io import load_provisions
 
@@ -19,7 +23,8 @@ STRUCTURE = {
             "label": "Part 685-Loans",
             "type": "part",
             "children": [
-                {"identifier": "685.203", "label": "§ 685.203 Loan limits.", "type": "section"}
+                {"identifier": "685.203", "label": "§ 685.203 Loan limits.", "type": "section"},
+                {"identifier": "Appendix A to Part 685", "type": "appendix"},
             ],
         }
     ],
@@ -29,10 +34,12 @@ XML = """<DIV5 N="685" TYPE="PART"><HEAD>PART 685—LOANS</HEAD>
 <P>(ii) the same ratio to $3,500 as the—</P>
 <img src="/graphics/er01no99.000.gif"/>
 <P>(iii) a paragraph with a picture <img src="/graphics/er01no99.001.gif"/> in it.</P>
-<TABLE><TR><TD>cell<img src="/graphics/er01no99.002.gif"/></TD></TR></TABLE>
+<TABLE><TR><TD> </TD><TD>cell<img src="/graphics/er01no99.002.gif"/></TD></TR></TABLE>
 <MATH><P>where</P><img src="/graphics/er01no99.003.gif"/></MATH>
 <img src="/graphics/chart.gif"/>
-<P>(iv) the end.</P></DIV8></DIV5>"""
+<P>(iv) the end.</P></DIV8>
+<DIV9 N="Appendix A to Part 685" TYPE="APPENDIX"><HEAD>Appendix A</HEAD>
+<TABLE><TR><TD> </TD><TD>cell</TD></TR><TR><TD> </TD><TD/></TR></TABLE></DIV9></DIV5>"""
 FORMULA = "[Official formula image: ecfr/graphics/ER01NO99.003.png]"
 
 
@@ -109,3 +116,289 @@ def test_the_command_passes_the_option_and_leaves_it_off(tmp_path: Path) -> None
     assert main([*command, "--base", str(tmp_path / "on"), "--mark-section-images"]) == 0
     assert _blocks(tmp_path / "off" / stored) == UNMARKED
     assert _blocks(tmp_path / "on" / stored) == MARKED
+
+
+PICTURES = {f"ER01NO99.00{number}": b"\x89PNG\r\n\x1a\n%d" % number for number in (0, 2, 3)}
+TEXTS = {
+    name: ecfr.EcfrGraphicTranscription(sha256_bytes(PICTURES[name]), text)
+    for name, text in {"ER01NO99.000": "part / whole", "ER01NO99.002": "D_x = v^x"}.items()
+}
+
+
+def test_a_verified_text_takes_the_marker_s_place(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # ER01NO99.001 has no text, so it isn't fetched and keeps its marker.
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    expected = list(MARKED)
+    expected[1] = "Picture (ER01NO99.000, verified official image): part / whole"
+    expected[4:6] = ["cellPicture (ER01NO99.002, verified official image): D_x = v^x"]
+    assert _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS) == expected
+    saved = tmp_path / "sources/us/regulation/v-title-34-part-685/ecfr/graphics"
+    assert {path.stem: path.read_bytes() for path in saved.glob("*.png")} == PICTURES
+
+
+def test_a_picture_that_changed_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    changed = {name: picture + b"changed" for name, picture in PICTURES.items()}
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", changed.__getitem__)
+    with pytest.raises(AssertionError, match="sha256 does not match transcription manifest"):
+        _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+
+
+def test_a_text_changes_nothing_without_the_marker_option(tmp_path: Path) -> None:
+    assert _extract(tmp_path, graphic_transcriptions=TEXTS) == UNMARKED
+
+
+@pytest.mark.parametrize(("options", "row"), [([], "cell"), (["--keep-empty-cells"], " | cell")])
+def test_an_empty_cell_keeps_its_place_only_with_the_option(
+    tmp_path: Path, options: list[str], row: str
+) -> None:
+    command = ["extract-ecfr", "--base", str(tmp_path), "--version", "v", "--as-of", "2026-12-21"]
+    command += ["--only-title", "34", "--only-part", "685", "--include-appendices"]
+    assert main([*command, *options]) == 0
+    stored = load_provisions(tmp_path / "provisions/us/regulation/v-title-34-part-685.jsonl")
+    _, section, appendix = (record.body or "" for record in stored)
+    assert row in section.split("\n\n")
+    assert appendix == row
+
+
+def test_each_picture_stays_in_its_sentence_and_cell(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    img = '<img src="/graphics/er01no99.000.gif"/>'
+    xml = XML.replace(
+        img,
+        f"<P>A{img}B{img}C</P><TABLE><TR><TD>{img}</TD><TD>{img}</TD></TR></TABLE>",
+    )
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    picture = "Picture (ER01NO99.000, verified official image): part / whole"
+    blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+    assert blocks[1:3] == [f"A{picture}B{picture}C", f"{picture} | {picture}"]
+    assert _extract(tmp_path / "legacy", mark_section_images=True)[1:4] == [
+        "ABC",
+        _marker(0),
+        _marker(0),
+    ]
+
+
+@pytest.mark.parametrize(
+    "src",
+    [
+        "https://example.org/er01no99.000.jpg",
+        "https://example.org/graphics/er01no99.000.gif",
+        "https://www.ecfr.gov/other/er01no99.000.gif",
+        "/graphics/er01no99.000.jpg",
+        "//example.org/graphics/er01no99.000.gif",
+        "https://img.federalregister.gov/OTHER/ER01NO99.000_original_size.png",
+    ],
+)
+def test_foreign_picture_is_never_fetched_or_transcribed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, src: str
+) -> None:
+    xml = XML.replace("/graphics/er01no99.000.gif", src)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+
+    blocks = _extract(
+        tmp_path,
+        mark_section_images=True,
+        graphic_transcriptions={"ER01NO99.000": TEXTS["ER01NO99.000"]},
+    )
+    assert blocks[1] == f"[Official source image: {src}]"
+
+
+def test_same_name_does_not_share_verification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    foreign = "https://example.org/er01no99.000.gif"
+    xml = XML.replace("/graphics/er01no99.001.gif", foreign)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+    assert blocks[1].startswith("Picture (ER01NO99.000,")
+    assert blocks[3] == f"[Official source image: {foreign}]"
+
+
+@pytest.mark.parametrize(
+    "src",
+    [
+        "https://www.ecfr.gov/graphics/er01no99.000.gif",
+        "https://img.federalregister.gov/ER01NO99.000/ER01NO99.000_original_size.png",
+    ],
+)
+def test_absolute_publisher_addresses(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, src: str
+) -> None:
+    xml = XML.replace("/graphics/er01no99.000.gif", src)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+    assert blocks[1] == "Picture (ER01NO99.000, verified official image): part / whole"
+
+
+COVERAGE = "coverage/us/regulation/v-title-34-part-685.json"
+OPTIONS: dict[str, dict[str, Any]] = {
+    "keep_empty_cells": {"keep_empty_cells": True},
+    "mark_section_images": {"mark_section_images": True},
+    "graphic_transcriptions": {
+        "graphic_transcriptions": {
+            "ER01NO99.003": ecfr.EcfrGraphicTranscription(
+                sha256_bytes(PICTURES["ER01NO99.003"]), "a / b"
+            )
+        }
+    },
+}
+
+
+def _rows(base: Path, **options: Any) -> list[str]:
+    _extract(base, include_appendices=True, **options)
+    stored = load_provisions(base / "provisions/us/regulation/v-title-34-part-685.jsonl")
+    return [record.body or "" for record in stored]
+
+
+@pytest.fixture
+def readings(monkeypatch: pytest.MonkeyPatch) -> list[bool]:
+    """One entry for each reading of the title's XML into rows."""
+    calls: list[bool] = []
+    parse = ecfr.iter_ecfr_title_provisions
+
+    def tracked(*args: Any, **kwargs: Any) -> Any:
+        calls.append(True)
+        return parse(*args, **kwargs)
+
+    monkeypatch.setattr(ecfr, "iter_ecfr_title_provisions", tracked)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    return calls
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {},
+        {"mark_section_images": True},
+        {"graphic_transcriptions": TEXTS},
+        {"mark_section_images": True, "graphic_transcriptions": TEXTS},
+    ],
+)
+def test_signed_scopes_without_empty_cells_rebuild_to_the_same_coverage_bytes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, options: dict[str, Any]
+) -> None:
+    # The hash is that of the reader before it had ``keep_empty_cells``.
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    _extract(tmp_path, **options)
+    assert sha256_bytes((tmp_path / COVERAGE).read_bytes()) == (
+        "b1a14bf6da3cd477c05e517bdb6fa8279d412dcf0bd46f1b8224df2a491a2540"
+    )
+
+
+@pytest.mark.parametrize("option", OPTIONS)
+def test_a_run_never_takes_over_the_rows_of_other_rendering_options(
+    tmp_path: Path, readings: list[bool], option: str
+) -> None:
+    plain, changed = _rows(tmp_path / "plain"), _rows(tmp_path / "changed", **OPTIONS[option])
+    assert plain != changed
+    assert _rows(tmp_path) == plain
+    assert _rows(tmp_path, **OPTIONS[option]) == changed
+    # A plain run knows an option's rows by their text, also when no coverage file names it.
+    (tmp_path / COVERAGE).unlink()
+    assert _rows(tmp_path) == plain
+
+
+def test_a_plain_run_reuses_plain_rows_without_a_look_at_the_coverage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, readings: list[bool]
+) -> None:
+    # An appendix marks its picture in every run.
+    picture = '<HEAD>Appendix A</HEAD><img src="/graphics/er01no99.000.gif"/>'
+    xml = XML.replace("<HEAD>Appendix A</HEAD>", picture)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    plain = _rows(tmp_path)
+    assert plain[2].startswith("[Official source image: ")
+    (tmp_path / COVERAGE).unlink()
+    readings.clear()
+    assert _rows(tmp_path) == plain
+    assert not readings
+
+
+@pytest.mark.parametrize(
+    ("row", "option"),
+    [
+        ("<TD/><TD>a</TD>", True),
+        ("<TD>a</TD><TD/><TD>b</TD>", True),
+        ("<TD>a</TD><TD/>", True),
+        ("<TD>a</TD><TD>b</TD>", False),
+    ],
+)
+def test_a_plain_run_knows_an_empty_cell_at_each_place_of_a_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, readings: list[bool], row: str, option: bool
+) -> None:
+    xml = XML.replace("<TR><TD> </TD><TD>cell", f"<TR><TD>x</TD></TR><TR>{row}</TR><TR><TD>cell")
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    plain = _rows(tmp_path / "plain")
+    _rows(tmp_path, keep_empty_cells=True)
+    readings.clear()
+    assert _rows(tmp_path) == plain
+    assert bool(readings) is option
+
+
+def test_rows_with_empty_cells_are_reused_only_if_options_and_rows_fit_the_coverage(
+    tmp_path: Path, readings: list[bool]
+) -> None:
+    options = {"keep_empty_cells": True}
+    kept = _rows(tmp_path, **options)
+    marked = _rows(tmp_path, mark_section_images=True, **options)
+    assert _rows(tmp_path, **options) == kept != marked
+    readings.clear()
+    assert _rows(tmp_path, **options) == kept
+    assert not readings
+    coverage = tmp_path / COVERAGE
+    stored = json.loads(coverage.read_text())
+    for damaged in (
+        {**stored, "rows_sha256": "0" * 64},
+        {**stored, "rendering_options": None},
+        {key: value for key, value in stored.items() if key != "rendering_options"},
+        [],
+    ):
+        coverage.write_text(json.dumps(damaged))
+        readings.clear()
+        assert _rows(tmp_path, **options) == kept
+        assert readings
+        assert json.loads(coverage.read_text()) == stored
+
+
+def test_rows_that_a_failed_run_left_are_read_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, readings: list[bool]
+) -> None:
+    kept = _rows(tmp_path / "fresh", keep_empty_cells=True)
+    assert _rows(tmp_path) != kept
+    for picture in (tmp_path / "sources").rglob("*.png"):
+        picture.unlink()
+
+    def refuse(identifier: str) -> bytes:
+        raise ValueError(f"no {identifier}")
+
+    with monkeypatch.context() as broken:
+        broken.setattr(ecfr, "fetch_ecfr_graphic", refuse)
+        with pytest.raises(AssertionError, match="no ER01NO99.003"):
+            _rows(tmp_path, keep_empty_cells=True)
+    assert _rows(tmp_path, keep_empty_cells=True) == kept
+
+
+@pytest.mark.parametrize("keep", [False, True])
+def test_subpart_section_and_nested_appendices(keep: bool) -> None:
+    table = "<TABLE><TR><TD/><TD>cell</TD></TR><TR><TD/><TD/></TR></TABLE>"
+    xml = f"""<DIV5 N="685" TYPE="PART"><HEAD>PART 685—LOANS</HEAD>
+    <DIV6 N="A" TYPE="SUBPART"><HEAD>Subpart A—General</HEAD>
+    <DIV8 N="685.203" TYPE="SECTION"><HEAD>§ 685.203 Loan limits.</HEAD>{table}</DIV8>
+    <DIV9 N="Appendix to Subpart A of Part 685" TYPE="APPENDIX">
+    <HEAD>Appendix to Subpart A of Part 685</HEAD>{table}</DIV9></DIV6>
+    <DIV9 N="Appendix to Subchapter D" TYPE="APPENDIX">
+    <HEAD>Appendix to Subchapter D</HEAD>{table}</DIV9></DIV5>"""
+    records = ecfr.iter_ecfr_title_provisions(
+        xml,
+        (ecfr.EcfrPartTarget(34, "685", subchapter="D"),),
+        version="v",
+        source_path="fixture.xml",
+        include_appendices=True,
+        keep_empty_cells=keep,
+    )
+    assert [record.body for record in records if record.body] == [" | cell" if keep else "cell"] * 3
