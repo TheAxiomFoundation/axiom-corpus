@@ -1,0 +1,20 @@
+{
+  "scope": "us-tn/guidance/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-tn-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 2,
+  "provisions_sha256": "230fc2b279ce5769659df5a0507e0e0cade0d3e295d6a603049d1df80e8fd925",
+  "inventory_sha256": "1494a57def84d7271635cd40debf9277f5769725203debbbc1ee7fd48e8d7203",
+  "coverage_sha256": "bb46c861a782da546ca697b9ab5bf5d442175e4e3f84a33eccb085917df1ba40",
+  "expect": {
+    "us-tn-dhs-income-update-2027": {
+      "document-1": [
+        "Number of people in Household Gross Income Standard 130% Gross Income Standard for Elderly or Disabled 165% Gross Income Standard 200% Maximum Net Income 100% Maximum allotment amount 1 $1,729 $2,195 $2,660 $1,330 $306",
+        "8 $6,037 $7,662 $9,287 $4,644 $1,841 9 $6,653 $8,443 $10,234 $5,118 $2,066 10 $7,269",
+        "12 $8,501 $10,786 $13,075 $6,540 $2,741 Number of people in Household Gross Income Standard 130% Gross Income Standard for Elderly or Disabled 165% Gross Income Standard 200% Maximum Net Income 100% Maximum allotment amount 13 $9,117 $11,567 $14,022 $7,014 $2,966",
+        "16 $10,965 $13,910 $16,863 $8,436 $3,641",
+        "18 $12,197 $15,472 $18,757 $9,384 $3,887",
+        "24 $15,893 $20,158 $24,439 $12,228 $3,887"
+      ]
+    }
+  }
+}

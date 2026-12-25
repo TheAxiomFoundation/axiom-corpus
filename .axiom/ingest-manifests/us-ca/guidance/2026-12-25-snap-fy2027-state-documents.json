@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "dd1a53387f68dca34417b51d2e26d452c97da7faba0540ba38748b6850e81617"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "b8a43a9902cdd3b4533acd8bc1bb36663ab570a60248f9f5352a10da69c59d78"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "3a0863dba2575ff6cfd70ff9be3a16b205ddc50e49d64d8a988991003131511f"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/ca-cdss-acin-2026-i-40-26.pdf",
+      "sha256": "cdf2286ce735f2364afc7238424640829dac4cda286b8858e6aeaafe501ee21c"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/ca-cdss-acl-2026-26-04-approval-letter.pdf",
+      "sha256": "981b7bd8ee6a8a1fa501081d4e33b56953bd75d60b964124ee7f6d81664d759d"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/ca-cdss-acl-2026-26-04.pdf",
+      "sha256": "981b7bd8ee6a8a1fa501081d4e33b56953bd75d60b964124ee7f6d81664d759d"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/provenance/ca-cdss-acin-2026-i-40-26.json",
+      "sha256": "5176f02aafe16ae525d93d756499edd012187c21cb7379b0f4bc4790e72f9877"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/provenance/ca-cdss-acl-2026-26-04-approval-letter.json",
+      "sha256": "5494a1dd75418e6933ed5c311dc67ffcf5771436df1b61b972451c1c6d4e1411"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/provenance/ca-cdss-acl-2026-26-04.json",
+      "sha256": "041b00888c31742d942f764af89f458308582843918f044a7186367084751afa"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6d8f9ef669d8232db6a40afa2aeadeb64a2fd5ac",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-ca-guidance-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-ca.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 66,
+    "missing_count": 0,
+    "provision_count": 66,
+    "source_count": 66
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T21:48:53.513185+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rZjwl9PFYt7meVG9XrYujtB9zcheE2lOUxbBEwxHlt+cXrF7dvBWfbvd60Woe2oUbHnpmVcQK3XgiC7DuCG4Bg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

@@ -1,0 +1,151 @@
+# dbmefaapolicy.azdes.gov answers unattended clients with a Cloudflare challenge. Both files were saved from an ordinary
+# browser, the capture method of us-az/manual/2026-11-24-az-des-snap-screener-pages. No request goes out on a rebuild.
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: az-des-faa5-na-medical-expenses-and-deduction--edition-2026-10
+  jurisdiction: us-az
+  document_class: manual
+  citation_path: us-az/manual/des/faa5/na-medical-expenses-and-deduction--edition-2026-10
+  title: 'Arizona DES FAA5: E SNAP Medical Expenses and Deduction (October 2026 edition)'
+  source_url: https://dbmefaapolicy.azdes.gov/FAA5/SNAP_Medical_Expenses_and_Deduction.html
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/official-documents/az-des-faa5-na-medical-expenses-and-deduction--edition-2026-10.html
+  extraction:
+    # One row for each printed section heading, numbered as the rows of the held edition are.
+    # The page's own table is a class that the default walk reads twice, once as a whole and once cell by cell,
+    # and two of its cells ($35.01 to $195, Over $195) have the class of a heading. So the text elements are named
+    # here, and a table row (tr) is one line.
+    segmentation: labeled_sections
+    html_content_selector: '#page_content'
+    html_text_selector: '.Heading_Subject, .Heading_Section_Public, .Heading_Sub_Public, [class^="Body_Text"], [class^="List_"], [class^="Numbered_"], tr'
+    section_heading_pattern: ^(?P<heading>SNAP Medical Expenses and Deduction|Who Qualifies\?|The Standard Medical Deduction \(SMD\) Rule|What expenses do count\?|What expenses don’t count\?|Change Reporting and Verification Summary|Staff Procedures|AZTECS Keying Procedures|Example|Legal Authorities)$
+    section_label_template: '{heading}'
+    section_label_replacements:
+      SNAP Medical Expenses and Deduction: block-1
+      Who Qualifies?: block-2
+      The Standard Medical Deduction (SMD) Rule: block-3
+      What expenses do count?: block-4
+      What expenses don’t count?: block-5
+      Change Reporting and Verification Summary: block-6
+      Staff Procedures: block-7
+      AZTECS Keying Procedures: block-8
+      Example: block-9
+      Legal Authorities: block-10
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security
+    document_subtype: policy_manual_section
+    policy_manual: Family Assistance Administration Cash and Nutrition Assistance Policy Manual
+    manual_chapter: FAA5
+    manual_section: FAA5.I03E
+    program: SNAP
+    source_discovery_group: us/manual/manuals
+    edition: last revised 09/14/2026
+    supersedes_edition: last revised 04/06/2026
+    effective_start: '2026-10-01'
+    effective_basis: 'The page prints no start day, only "last revised 09/14/2026". The State''s notice What''s Changed on 09/14/2026 (us-az/manual/des/archived-policy/2026-09-14-whats-changed/block-2) gives it: "EFFECTIVE DATE: For determinations completed on or after 10/2026" and "Effective for the budget month of 10/2026 and ongoing". The notice says so for the standard medical deduction ($160) and the mileage rate (23.5 cents), and lists this section, FAA5.I03E, among those revised for that change (block-3). It doesn''t mention the other parts of the page, so for them the day rests on that list alone.'
+    expression_date_note: expression_date is the first day of the budget month that the notice names, not a day printed on this page.
+    caveat: 'A line of the table in block-3 gives the total verified monthly expenses, the deduction allowed and what must be verified, in this order. The page was rewritten and is shorter than the held edition; it does not say that rules which it no longer mentions are repealed.'
+    source_access_note: The site answers unattended clients with a Cloudflare challenge. The page was saved from an ordinary browser, after its scripts had run.
+    source_sha256: 286553aa831ab103f406736f413a755235870de13fb050297bab3e1cb47c095f
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-az/manual/des/faa5/na-medical-expenses-and-deduction
+- source_id: az-des-whats-changed-2026-09-14
+  jurisdiction: us-az
+  document_class: manual
+  citation_path: us-az/manual/des/archived-policy/2026-09-14-whats-changed
+  title: 'Arizona DES Cash and Nutrition Assistance Policy Manual: What''s Changed on 09/14/2026, standard medical deduction and medical transportation standard'
+  source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2026-09-14_What'sChanged.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/official-documents/az-des-whats-changed-2026-09-14.pdf
+  extraction:
+    # The head of the notice, its first item and the bulletin on the same change. Its other items have other days or
+    # none, so they are a document of their own. Only a bold line is a heading: the list on page 1 repeats the headings.
+    segmentation: labeled_sections
+    sort_text: true
+    page_windows:
+    - start_page: 1
+      end_page: 1
+    - start_page: 2
+      end_page: 2
+      stop_at_pattern: '^Change: Untimely Renewal Applications$'
+    - start_page: 3
+      end_page: 3
+      start_at_pattern: '^Urgent Bulletin Reminder: SMD is Increasing$'
+    - start_page: 4
+      end_page: 4
+      stop_at_pattern: '^General Information: Forms Update$'
+    section_heading_requires_bold: true
+    section_heading_pattern: '^(?P<label>What’s Changed on 09/14/2026|Change: SMD & Medical Transportation Standard Increase|Policy reference\(s\) revised due to this change:|Urgent Bulletin Reminder: SMD is Increasing)$'
+    heading_continuation_pattern: '^(?!)'
+    section_citation_suffix_replacements:
+      What’s Changed on 09/14/2026: block-1
+      'Change: SMD & Medical Transportation Standard Increase': block-2
+      'Policy reference(s) revised due to this change:': block-3
+      'Urgent Bulletin Reminder: SMD is Increasing': block-4
+    # The lines that open a printed paragraph.
+    paragraph_start_pattern: '^(?:● |Change: |General Information: |Urgent Bulletin Reminder|This page notifies|The above list|FAA staff: |EFFECTIVE DATE: |The Medical Transportation|Effective for the|FAA\d\.[A-Z0-9.]+ – |Updated procedures|Updated the |Clarified policy|Key Changes to Workflow$|Updated Medical Deduction$|The FAA Policy Support Team)'
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security
+    document_subtype: policy_change_notice
+    policy_manual: Family Assistance Administration Cash and Nutrition Assistance Policy Manual
+    program: SNAP
+    edition: What's Changed on 09/14/2026
+    publication_date: '2026-09-14'
+    effective_start: '2026-10-01'
+    effective_basis: 'block-2: "Effective for the budget month of 10/2026 and ongoing" (above it: "For determinations completed on or after 10/2026"). block-4: "for the October 2026 budget month and ongoing". The head of the notice (block-1) and the list of revised sections (block-3) name no start day.'
+    expression_date_note: expression_date is the first day of the budget month that the notice names. The notice itself is of 09/14/2026 (publication_date).
+    revised_section: FAA5.I03E (us-az/manual/des/faa5/na-medical-expenses-and-deduction--edition-2026-10)
+    caveat: 'The amounts after "up from" ($145 and 20.5 cents) are the old ones. In block-3 the link "Prior Policy 09/14/2026" stands to the right of each section''s name, so where a name takes two lines it stands inside it.'
+    picture_on_page: 'Under "Updated Medical Deduction" (block-4, page 3 of the file) the page shows a small table as a picture. The file''s text does not hold it, so the row does not either. Read from the picture: Total Verified Monthly Expenses, Deduction Allowed, What Must Be Verified; $35.00 or less: $0 (No Deduction), Nothing required; $35.01 to $195.00: $160 SMD, Only the first $35.01; Over $195.00: Actual Expenses minus $35, All reported expenses. The same table is text in block-3 of the revised section.'
+    source_access_note: The site answers unattended clients with a Cloudflare challenge. The file was saved from an ordinary browser.
+    source_sha256: 69224ef8a68cb3c702e425176645092d7be7c564e9e3c2e0198e582692076e84
+    fiscal_year: '2027'
+- source_id: az-des-whats-changed-2026-09-14-other-items
+  jurisdiction: us-az
+  document_class: manual
+  citation_path: us-az/manual/des/archived-policy/2026-09-14-whats-changed-other-items
+  title: 'Arizona DES Cash and Nutrition Assistance Policy Manual: What''s Changed on 09/14/2026, untimely renewal applications, public charge and forms'
+  source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2026-09-14_What'sChanged.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-09-14'
+  local_path: ../data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/official-documents/az-des-whats-changed-2026-09-14-other-items.pdf
+  extraction:
+    segmentation: labeled_sections
+    sort_text: true
+    page_windows:
+    - start_page: 2
+      end_page: 3
+      start_at_pattern: '^Change: Untimely Renewal Applications$'
+      stop_at_pattern: '^Urgent Bulletin Reminder: SMD is Increasing$'
+    - start_page: 4
+      end_page: 4
+      start_at_pattern: '^General Information: Forms Update$'
+    section_heading_requires_bold: true
+    section_heading_pattern: '^(?P<label>Change: Untimely Renewal Applications|Policy reference\(s\) revised due to this change:|General Information: Definition of Public Charge|General Information: Forms Update)$'
+    heading_continuation_pattern: '^(?!)'
+    section_citation_suffix_replacements:
+      'Change: Untimely Renewal Applications': block-1
+      'Policy reference(s) revised due to this change:': block-2
+      'General Information: Definition of Public Charge': block-3
+      'General Information: Forms Update': block-4
+    paragraph_start_pattern: '^(?:● |EFFECTIVE DATE: |The time frames|NA untimely|Untimely or timely|FAA\d\.[A-Z0-9.]+ – |Clarified |Updated title|Updated timeframes|The Department of Homeland|Public charge is|Refer to FAA6|Changes to Forms|As a reminder|Revised forms:$|Newly created forms:$|Revised Marketing|New Marketing|Forms and Marketing|NOTE )'
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security
+    document_subtype: policy_change_notice
+    policy_manual: Family Assistance Administration Cash and Nutrition Assistance Policy Manual
+    program: SNAP
+    edition: What's Changed on 09/14/2026
+    publication_date: '2026-09-14'
+    expression_date_note: 'expression_date is the day of the notice. Only one of these items has a start day, printed in block-1: "Applications received on or after 09/21/2026".'
+    caveat: 'In block-2 the link "Prior Policy 09/14/2026" stands to the right of each section''s name, so where a name takes two or three lines it stands inside it.'
+    source_access_note: The site answers unattended clients with a Cloudflare challenge. The file was saved from an ordinary browser.
+    source_sha256: 69224ef8a68cb3c702e425176645092d7be7c564e9e3c2e0198e582692076e84

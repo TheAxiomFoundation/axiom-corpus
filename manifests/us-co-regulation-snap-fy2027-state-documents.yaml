@@ -1,0 +1,63 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-co-10-ccr-2506-1--edition-2026-10
+  jurisdiction: us-co
+  document_class: regulation
+  citation_path: us-co/regulation/10-ccr-2506-1--edition-2026-10
+  title: Code of Colorado Regulations 10 CCR 2506-1 Rule Manual Volume 4, SNAP (October 2026 edition)
+  source_url: https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12742&fileName=10%20CCR%202506-1
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-co/regulation/2026-12-25-snap-fy2027-state-documents/official-documents/us-co-10-ccr-2506-1--edition-2026-10.pdf
+  extraction:
+    # One row for each section number, as the held edition is cut, and one for the editor's notes, which the held
+    # edition leaves out. They say from which day each amended rule applies.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>4\.\d{3}(?:\.\d{1,2})?|Editor’s(?=\s+Notes$))\s+(?P<heading>(?:[A-Z][A-Za-z]|D-SNAP).*)$
+    section_label_pattern: ^(?P<label>4\.\d{3}(?:\.\d{1,2})?)$
+    label_only_heading_pattern: ^(?:[A-Z][A-Za-z]|D-SNAP).*$
+    label_only_requires_heading: true
+    # The second lines of the thirteen headings that take two lines.
+    heading_continuation_pattern: ^(?P<heading>Administration \(SSA\)|SSA|PROHIBITIONS|SANCTIONED, AND NON-HOUSEHOLD MEMBERS|Sanctioned Members|Members|AND PERIODIC REPORT|eff\. 2/1/16\]|THE TRANSITIONAL PERIOD|TRANSITIONAL PERIOD \[Rev\. eff\. 2/1/16\]|by the Household|PROCESSING|Hearing)$
+    section_citation_suffix_replacements:
+      Editor’s: editors-notes
+    page_header_patterns:
+    - ^CODE OF COLORADO REGULATIONS$
+    - ^10 CCR 2506-1$
+    - ^Supplemental Nutrition Assistance Program \(SNAP\)$
+    - ^\d{1,3}$
+    # Printed on page 1 only, over the title; the file gives them at the end of that page.
+    drop_lines:
+    - Code of Colorado Regulations
+    - Secretary of State
+    - State of Colorado
+    join_line_end_hyphens: true
+    # A new paragraph for each list mark, definition, table title and table row, so that an amount never runs into the
+    # size of the next row ("$1,841 9-17") nor a day into its amount ("2026 $616"). Alternatives, line by line: list marks; definitions of 4.000.1; the size cells;
+    # the tables of 4.207.3, 4.401.1, 4.401.2, 4.407.1, 4.407.3 and 4.407.31; of 4.402; of 4.407.61; of 4.408.2.
+    paragraph_start_pattern: '^(?:[A-Z]\.(?!\S)|\d{1,2}\.(?!\S)|[a-z]\.(?!\S)|[A-Za-z]\)|\d{1,2}\)|•|“[A-Z](?!ooling costs|gency Error Claims|nadvertent Household Error Claims|ntentional Program Violation \(IPV\) /Fraud)|\d$|\d-\d{1,2}$|\d{1,2}\+$|Household(?: Size)?$|Each additional$|(?:Standard Deduction Amount|Shelter Deduction Cap|Homeless Shelter Deduction|(?:HCUA|BUA|OUA|Telephone) Standard)$|Effective October 1, 2026$|\$(?:217|769|205\.66|616|390|73|100)$|All households experiencing homelessness that incur|Pay Frequency$|Weekly$|(?:Bi-Weekly|Semi-Monthly) \(|Every Other Month$|Quarterly$|Twice a Year$|Annual$|At \.\.\.$|Application, if the household has$|Recertification, if|If the expense \.\.\.$|(?:Recurs less often than monthly|Occurs one time) and the|Amount in Excess of the Resource$|\$[\d,]+ to \$|\$5,000$)'
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Human Services
+    official_publisher: Colorado Secretary of State
+    document_subtype: administrative_code_rule
+    program: SNAP
+    federal_program: SNAP
+    code_title: '10'
+    code_rule: 10 CCR 2506-1
+    rule_version_id: '12742'
+    rule_filing: Emergency Rule, effective 10/09/2026
+    supersedes_edition: rule version 12299, effective 12/30/2025 (the held edition)
+    rule_info_url: https://www.sos.state.co.us/CCR/DisplayRule.do?action=ruleinfo&ruleId=2818
+    source_discovery_group: us-co/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: rule version 12742, effective 10/09/2026, with the amounts from October 1, 2026
+    amended_sections: 'as the Editor’s Notes print it: Rules 4.000.1, 4.207.3 D, 4.401.1, 4.401.2, 4.407.1, 4.407.3 B, 4.407.3 C, 4.407.31 A.4, 4.407.31 B.3, 4.407.31 C.3, 4.407.31 D.2 emer. rules eff. 10/01/2026. Rule 4.901.2 emer. rule eff. 10/09/2026.'
+    source_sha256: b69aa6f974a9f8299f637cffbac61d7277d5c6234d7cbb9b28b0342c2566907d
+    fiscal_year: '2027'
+    expression_date_note: 'October 1, 2026 is the day from which the amended sections apply: 4.207.3, 4.401.1, 4.401.2, 4.407.1, 4.407.3 and 4.407.31 print it beside their amounts, and the Editor’s Notes give it for these and 4.000.1. Two things differ. 4.901.2 started on October 9, 2026, the effective day of this version of the rule. The sections that amended_sections does not name read as in the edition of December 30, 2025, so October 1, 2026 is not the day from which they apply'
+    caveat: 'the amendments of October 2026 are emergency rules, and the file gives no day on which they expire. 4.408 E still prints the resource limits effective October 1, 2024'
+    extraction_note: labeled_sections on the rule’s own section numbers; in 4.407.61 a cell that runs over from PDF page 190 to 191 is read after the cell beside it, and in 4.402 the factor 2 for semi-monthly pay stands on a line of its own
+    variant: edition-2026-10
+    canonical_citation_path: us-co/regulation/10-ccr-2506-1
