@@ -615,6 +615,52 @@ locked scope's own bytes, by re-extraction with the committed manifest or, for
 recovery-batch scopes, by rewriting only the leaked URL. It then checks that the
 successor differs only in those URLs, their media types and the version.
 
+### Metadata-only successor scopes
+
+When only row metadata is wrong or missing, build the successor from the locked
+scope's own files with
+`axiom_corpus.corpus.metadata_successor.write_metadata_successor`. The caller
+passes one function that takes a citation path and its metadata and returns the
+new metadata. `scripts/repro/ecfr_text_unchanged_since.py` is an example.
+
+- Bodies, citation paths and source bytes do not change, and each source file
+  keeps its path after the version, so `validate-release` reports no
+  `successor_source_path_moved` row.
+- Fields that name the version are mapped: `version`, `source_path`, ids that
+  hold the version, the inventory's own `version`, and metadata values that are
+  paths of the scope's own source files. `migration_provenance` keeps its paths.
+- The coverage report names the predecessor in `successor_of_version`. Rows get no
+  lineage key: the signed units of an encoded rule compare row metadata, so a new key
+  would refuse each of them. A key that the predecessor's row has stays as it is.
+  `lineage_in_rows=True` rebuilds scopes that were locked with the keys in each row.
+- The function runs for the provision row and for the inventory item. The build
+  fails if a key it changes ends with different values in the two. The report
+  counts items and rows that have no partner to compare with.
+- Nothing is written if a locked file differs from its lock, or if the new
+  version already holds or locks other content.
+- `added_sources` puts new source files in the successor: the evidence that the
+  new metadata rests on. A path that the scope already holds is refused.
+
+`metadata.text_unchanged_since` is the first day of the unbroken period in which
+an eCFR row's text stood as the row holds it, up to the capture day (`through`).
+`scripts/fetch_ecfr_text_history.py` reads the section on every date of eCFR's
+change list and `scripts/repro/ecfr_text_unchanged_since.py` writes the field.
+
+- The comparison covers text and place: a paragraph that moved to another label
+  starts again. It covers the paragraph with its subparagraphs, and the text of each
+  paragraph above it: a changed lead-in starts the period again.
+- The value is one object with fixed keys. `compared` says what was compared: for a
+  section row, citation lists and editorial notes at its end are left out.
+  `start_of_history` is true for 2017-01-01, the first day eCFR serves: the text can
+  be older.
+- A row without the field is not proved. Do not fill it by hand.
+- It is a fact about text, not an effective date and not proof that the rule was
+  the law. A statute can override a regulation whose text did not change.
+
+The content-check baseline is keyed by scope and digest. If the predecessor has
+findings in `manifests/release-content-baseline.json`, the successor needs its
+own entry before a release can select it.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
