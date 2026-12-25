@@ -367,7 +367,12 @@ def _is_footnote_reference(children: Sequence[ET.Element], index: int) -> bool:
     )
 
 
-def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = None) -> str:
+def _element_text_with_breaks(
+    elem: ET.Element,
+    *,
+    label: ET.Element | None = None,
+    pictures: Mapping[ET.Element, str] | None = None,
+) -> str:
     """Like ``_element_text``, but line breaks and block children separate words.
 
     eCFR breaks table headings with ``<br/>`` ("means<br/>less") and writes a
@@ -389,7 +394,9 @@ def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = No
         children = list(node)
         for index, child in enumerate(children):
             name = _local_name(child.tag)
-            if _is_footnote_reference(children, index) or child is label:
+            if pictures and child in pictures:
+                parts.append(pictures[child])
+            elif _is_footnote_reference(children, index) or child is label:
                 parts.append(f"[{_element_text(child)}]")
             elif name == "BR" and parts and parts[-1].endswith("-"):
                 visit(child)
@@ -406,7 +413,12 @@ def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = No
     return _clean_text("".join(parts))
 
 
-def _table_text(elem: ET.Element, *, keep_empty_cells: bool = False) -> str:
+def _table_text(
+    elem: ET.Element,
+    *,
+    keep_empty_cells: bool = False,
+    pictures: Mapping[ET.Element, str] | None = None,
+) -> str:
     """One line per row. ``keep_empty_cells`` leaves an empty cell its place in the line."""
     rows: list[str] = []
     for row in elem.iter():
@@ -416,7 +428,7 @@ def _table_text(elem: ET.Element, *, keep_empty_cells: bool = False) -> str:
             text
             for cell in row
             if _local_name(cell.tag) in {"TH", "TD"}
-            for text in [_element_text_with_breaks(cell)]
+            for text in [_element_text_with_breaks(cell, pictures=pictures)]
             if text or keep_empty_cells
         ]
         if any(cells):
@@ -424,12 +436,14 @@ def _table_text(elem: ET.Element, *, keep_empty_cells: bool = False) -> str:
     return "\n".join(rows)
 
 
-def _table_caption_text(elem: ET.Element) -> str:
+def _table_caption_text(
+    elem: ET.Element, pictures: Mapping[ET.Element, str] | None = None
+) -> str:
     return " ".join(
         text
         for caption in elem
         if _local_name(caption.tag) == "CAPTION"
-        for text in [_element_text_with_breaks(caption)]
+        for text in [_element_text_with_breaks(caption, pictures=pictures)]
         if text
     )
 
@@ -2163,21 +2177,28 @@ def _image_address(image: ET.Element) -> str:
     return _graphic_url(identifier) if identifier else src or "no address in the source"
 
 
-def _non_math_image_addresses(root: ET.Element) -> tuple[str, ...]:
-    """The addresses of the pictures in ``root`` outside MATH, each once, in order."""
-    in_math = {
-        image
-        for math in root.iter()
-        if _local_name(math.tag) == "MATH"
-        for image in math.iter()
-    }
-    return tuple(
-        dict.fromkeys(
-            _image_address(image)
-            for image in root.iter()
-            if _local_name(image.tag) == "IMG" and image not in in_math
-        )
+def _publisher_picture(image: ET.Element) -> str | None:
+    """Accept eCFR GIF references and the Federal Register's exact original PNG URL."""
+    src = image.get("src") or ""
+    match = re.fullmatch(
+        r"(?:https://(?:www\.)?ecfr\.gov)?/graphics/([A-Za-z0-9]+\.[0-9]{3})\.(?:gif|GIF)",
+        src,
     )
+    if match:
+        return match[1].upper()
+    identifier = src.split("/")[-2] if "/" in src else ""
+    if re.fullmatch(r"[A-Z0-9]+\.[0-9]{3}", identifier) and src == _graphic_url(identifier):
+        return identifier
+    return None
+
+
+def _non_math_images(root: ET.Element) -> Iterator[ET.Element]:
+    if _local_name(root.tag) == "MATH":
+        return
+    if _local_name(root.tag) == "IMG":
+        yield root
+    for child in root:
+        yield from _non_math_images(child)
 
 
 def _element_citation_path(
@@ -2317,15 +2338,21 @@ def _section_body(
     non-formula images, which the run saves. A section drops them without a word,
     unless ``mark_section_images`` is set: its marker then gives the picture's public
     address, because the run doesn't save it. A picture with a verified transcription is
-    saved, and the transcription takes the marker's place. A picture inside a paragraph
-    or table is marked right after that block, as in an appendix.
+    saved, and the transcription takes the marker's place. Verified text stays inline in paragraphs
+    and cells. Other pictures keep their markers after the block.
     """
     blocks: list[tuple[str, str]] = []
     transcriptions = graphic_transcriptions or {}
-    verified = {
-        _graphic_url(identifier): f"Picture ({identifier}, verified official image): {text}"
-        for identifier, text in transcriptions.items()
-    }
+    body, footnotes = _split_footnotes(elem, appendix=appendix)
+    pictures: dict[ET.Element, str] = {}
+    if mark_section_images and not appendix and transcriptions:
+        for root in (body, *footnotes):
+            for image in _non_math_images(root):
+                identifier = _publisher_picture(image)
+                if identifier and identifier in transcriptions:
+                    pictures[image] = (
+                        f"Picture ({identifier}, verified official image): {transcriptions[identifier]}"
+                    )
     references = _footnote_reference_numbers(elem)
 
     def formula_text(identifier: str) -> str:
@@ -2334,8 +2361,11 @@ def _section_body(
             return f"Formula ({identifier}, verified official image): {transcription}"
         return f"[Official formula image: ecfr/graphics/{identifier}.png]"
 
-    def picture_text(address: str) -> str:
-        return verified.get(address, f"[Official source image: {address}]")
+    def picture_marker(image: ET.Element) -> str:
+        address = _image_address(image)
+        if graphic_transcriptions is not None and not _publisher_picture(image):
+            address = image.get("src") or "no address in the source"
+        return f"[Official source image: {address}]"
 
     def visit(
         node: ET.Element,
@@ -2360,8 +2390,11 @@ def _section_body(
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
             elif mark_section_images:
-                for address in _non_math_image_addresses(child):
-                    add(picture_text(address))
+                markers = (
+                    picture_marker(img) for img in _non_math_images(child) if img not in pictures
+                )
+                for text_marker in dict.fromkeys(markers):
+                    add(text_marker)
 
         def render(child: ET.Element, tag: str) -> None:
             if tag in _SECTION_SKIPPED_TAGS:
@@ -2369,10 +2402,11 @@ def _section_body(
             if tag == "EDNOTE" and kind == "body":
                 visit(child, "note", formulas=formulas)
             elif tag == "TABLE":
-                caption = _table_caption_text(child)
+                caption = _table_caption_text(child, pictures)
                 if caption:
                     add(f"[Table caption: {caption}]")
-                text_block(child, _table_text(child, keep_empty_cells=keep_empty_cells))
+                table = _table_text(child, keep_empty_cells=keep_empty_cells, pictures=pictures)
+                text_block(child, table)
             elif tag == "MATH":
                 if formulas is not None:
                     visit(child, kind, label, formulas=formulas)
@@ -2390,7 +2424,7 @@ def _section_body(
                     blocks[start:] = [(formula_text(key), kind) for key in identifiers]
             elif tag == "IMG":
                 if mark_section_images and formulas is None and not appendix:
-                    add(picture_text(_image_address(child)))
+                    add(pictures.get(child) or picture_marker(child))
                     return
                 identifier = _graphic_identifier(child.get("src"))
                 if not identifier:
@@ -2418,7 +2452,8 @@ def _section_body(
             ):
                 # Preserve existing flat blocks. A newly read heading that
                 # contains a paragraph must leave that paragraph a block.
-                text_block(child, _element_text_with_breaks(child, label=label))
+                text = _element_text_with_breaks(child, label=label, pictures=pictures)
+                text_block(child, text)
             else:
                 visit(child, kind, label, formulas=formulas)
 
@@ -2458,7 +2493,6 @@ def _section_body(
             run_text = child.tail
         flush()
 
-    body, footnotes = _split_footnotes(elem, appendix=appendix)
     visit(body, "body")
     for note in footnotes:
         visit(note, "footnote", _footnote_label(note, references))
@@ -4175,8 +4209,8 @@ def _capture_ecfr_math_graphics(
         identifiers += [
             identifier
             for graphic_root in graphic_roots
-            for identifier in _non_math_graphic_identifiers(graphic_root)
-            if identifier in transcriptions
+            for image in _non_math_images(graphic_root)
+            if (identifier := _publisher_picture(image)) and identifier in transcriptions
         ]
     if include_appendices:
         part_by_appendix = _enclosing_part_by_appendix(root)
@@ -4513,7 +4547,7 @@ def _extract_one_title(
                 mark_section_images=mark_section_images,
             )
         )
-        if used_transcriptions:
+        if used_transcriptions or (mark_section_images and graphic_transcriptions):
             provisions = tuple(
                 parse_provisions(graphic_transcriptions=used_transcriptions)
             )

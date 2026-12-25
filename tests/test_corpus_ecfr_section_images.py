@@ -131,7 +131,7 @@ def test_a_verified_text_takes_the_marker_s_place(
     monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
     expected = list(MARKED)
     expected[1] = "Picture (ER01NO99.000, verified official image): part / whole"
-    expected[5] = "Picture (ER01NO99.002, verified official image): D_x = v^x"
+    expected[4:6] = ["cellPicture (ER01NO99.002, verified official image): D_x = v^x"]
     assert _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS) == expected
     saved = tmp_path / "sources/us/regulation/v-title-34-part-685/ecfr/graphics"
     assert {path.stem: path.read_bytes() for path in saved.glob("*.png")} == PICTURES
@@ -159,3 +159,77 @@ def test_an_empty_cell_keeps_its_place_only_with_the_option(
     _, section, appendix = (record.body or "" for record in stored)
     assert row in section.split("\n\n")
     assert appendix == row
+
+
+def test_each_picture_stays_in_its_sentence_and_cell(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    img = '<img src="/graphics/er01no99.000.gif"/>'
+    xml = XML.replace(
+        img,
+        f"<P>A{img}B{img}C</P><TABLE><TR><TD>{img}</TD><TD>{img}</TD></TR></TABLE>",
+    )
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    picture = "Picture (ER01NO99.000, verified official image): part / whole"
+    blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+    assert blocks[1:3] == [f"A{picture}B{picture}C", f"{picture} | {picture}"]
+    assert _extract(tmp_path / "legacy", mark_section_images=True)[1:4] == [
+        "ABC",
+        _marker(0),
+        _marker(0),
+    ]
+
+
+@pytest.mark.parametrize(
+    "src",
+    [
+        "https://example.org/er01no99.000.jpg",
+        "https://example.org/graphics/er01no99.000.gif",
+        "https://www.ecfr.gov/other/er01no99.000.gif",
+        "/graphics/er01no99.000.jpg",
+        "//example.org/graphics/er01no99.000.gif",
+        "https://img.federalregister.gov/OTHER/ER01NO99.000_original_size.png",
+    ],
+)
+def test_foreign_picture_is_never_fetched_or_transcribed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, src: str
+) -> None:
+    xml = XML.replace("/graphics/er01no99.000.gif", src)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+
+    blocks = _extract(
+        tmp_path,
+        mark_section_images=True,
+        graphic_transcriptions={"ER01NO99.000": TEXTS["ER01NO99.000"]},
+    )
+    assert blocks[1] == f"[Official source image: {src}]"
+
+
+def test_same_name_does_not_share_verification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    foreign = "https://example.org/er01no99.000.gif"
+    xml = XML.replace("/graphics/er01no99.001.gif", foreign)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+    assert blocks[1].startswith("Picture (ER01NO99.000,")
+    assert blocks[3] == f"[Official source image: {foreign}]"
+
+
+@pytest.mark.parametrize(
+    "src",
+    [
+        "https://www.ecfr.gov/graphics/er01no99.000.gif",
+        "https://img.federalregister.gov/ER01NO99.000/ER01NO99.000_original_size.png",
+    ],
+)
+def test_absolute_publisher_addresses(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, src: str
+) -> None:
+    xml = XML.replace("/graphics/er01no99.000.gif", src)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
+    assert blocks[1] == "Picture (ER01NO99.000, verified official image): part / whole"
