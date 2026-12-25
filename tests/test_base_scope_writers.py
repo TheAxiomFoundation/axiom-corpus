@@ -22,19 +22,21 @@ from scripts.self_contain_usc_scope import self_contain_scope
 from tests.test_corpus_usc import SAMPLE_USLM
 
 SCOPE = ("us", "statute", "2026-04-29")
-REFUSAL = "base scopes are carried unchanged and cannot be rewritten in place: us/statute/2026-04-29"
+REFUSAL = (
+    "base scopes are carried unchanged and cannot be rewritten in place: us/statute/2026-04-29"
+)
 
 
 class ReachedError(Exception):
     """The writer went past its guard."""
 
 
-def _checkout(tmp_path: Path, *, layer: str) -> Path:
+def _checkout(tmp_path: Path, *, layer: str, key_scope=SCOPE) -> Path:
     """A checkout that holds the scope and commits a selector for it."""
     repo = tmp_path / "repo"
     selectors = repo / "manifests/releases"
     selectors.mkdir(parents=True)
-    scope = dict(zip(("jurisdiction", "document_class", "version"), SCOPE, strict=True))
+    scope = dict(zip(("jurisdiction", "document_class", "version"), key_scope, strict=True))
     if layer == "base":
         scope["layer"] = "base"
     (selectors / "r1.json").write_text(json.dumps({"name": "r1", "scopes": [scope]}))
@@ -92,7 +94,7 @@ def _self_contain(repo: Path, _: pytest.MonkeyPatch) -> None:
     )
 
 
-def _recover(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def _recover(repo: Path, monkeypatch: pytest.MonkeyPatch, *, dry_run=False) -> None:
     monkeypatch.setattr(recover_ingest, "_select_files", _stop)
     monkeypatch.setattr(recover_ingest, "load_fetched_files", lambda _: [])
     entry = dict(zip(("jurisdiction", "document_class", "version"), SCOPE, strict=True))
@@ -101,7 +103,7 @@ def _recover(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         repo,
         base=repo / "data/corpus",
         repo=repo,
-        dry_run=False,
+        dry_run=dry_run,
     )
 
 
@@ -167,7 +169,7 @@ def test_a_writer_refuses_a_base_and_leaves_its_bytes(tmp_path, monkeypatch, nam
 
 
 @pytest.mark.parametrize("name", WRITERS)
-def test_a_writer_still_writes_a_primary_scope(tmp_path, monkeypatch, name) -> None:
+def test_a_primary_scope_passes_the_writer_guard(tmp_path, monkeypatch, name) -> None:
     repo = _checkout(tmp_path, layer="primary")
     before = _tree(repo)
     try:
@@ -230,3 +232,109 @@ def test_a_link_to_a_base_is_refused(tmp_path) -> None:
     (provisions / "copy.jsonl").hardlink_to(provisions / f"{SCOPE[2]}.jsonl")
     with pytest.raises(ValueError, match="shares its file with another path"):
         refuse_base_writes(repo / "data/corpus", [("us", "statute", "copy")])
+
+
+def test_nested_source_checkout(tmp_path, monkeypatch):
+    repo = _checkout(tmp_path, layer="primary")
+    inner = repo / "data/corpus/sources/us/statute" / SCOPE[2] / "uslm"
+    (inner / "usc26.xml").write_text("original")
+    nested = _checkout(tmp_path / "inner", layer="base")
+    for item in (".git", "manifests"):
+        (nested / item).rename(inner / item)
+    before = _tree(repo)
+    with pytest.raises(ValueError, match=f"checkout.*{inner}"):
+        _usc_directory(repo, monkeypatch)
+    assert _tree(repo) == before
+
+
+@pytest.mark.parametrize("kind", ["inventory", "source"])
+def test_self_containment_leaves_shared_inputs(tmp_path, monkeypatch, kind):
+    repo = _checkout(tmp_path, layer="primary")
+    base = repo / "data/corpus"
+    shared = (
+        base / "sources/us/statute" / SCOPE[2] / "uslm/old.xml"
+        if kind == "source"
+        else CorpusArtifactStore(base).inventory_path(*SCOPE)
+    )
+    original = shared.read_bytes()
+    (tmp_path / "backup").hardlink_to(shared)
+    _self_contain(repo, monkeypatch)
+    assert shared.read_bytes() == original
+    assert CorpusArtifactStore(base).coverage_path(*SCOPE).is_file()
+
+
+def test_long_finished_filename(tmp_path):
+    repo = _checkout(tmp_path, layer="primary")
+    version = "v" * 250
+    with pytest.raises(ValueError, match=f"us/statute/{version}"):
+        refuse_base_writes(repo / "data/corpus", [("us", "statute", version)])
+
+
+def test_dry_run_passes_base_guard(tmp_path, monkeypatch):
+    repo = _checkout(tmp_path, layer="base")
+    before = _tree(repo)
+    with pytest.raises(ReachedError):
+        _recover(repo, monkeypatch, dry_run=True)
+    assert _tree(repo) == before
+
+
+@pytest.mark.parametrize("artifact", ["source", "manifest"])
+def test_shared_output(tmp_path, artifact):
+    repo = _checkout(tmp_path, layer="primary")
+    base = repo / "data/corpus"
+    manifests = repo / ".axiom/ingest-manifests"
+    if artifact == "source":
+        path = base / "sources/us/statute" / SCOPE[2] / "uslm/old.xml"
+    else:
+        path = manifests / "us/statute" / f"{SCOPE[2]}.json"
+        path.parent.mkdir(parents=True)
+        path.write_text("{}")
+    (tmp_path / "backup").hardlink_to(path)
+    with pytest.raises(ValueError, match="shares its file"):
+        refuse_base_writes(base, [SCOPE], ingest_manifests=manifests)
+
+
+@pytest.mark.parametrize("artifact", ["manifest", "provisions", "source"])
+def test_reverse_link_to_rewritten_file(tmp_path, artifact):
+    repo = _checkout(tmp_path, layer="base")
+    base = repo / "data/corpus"
+    manifests = repo / ".axiom/ingest-manifests"
+    target = base / "provisions/us/statute/new.jsonl"
+    if artifact == "manifest":
+        link = manifests / "us/statute" / f"{SCOPE[2]}.json"
+        link.parent.mkdir(parents=True)
+    elif artifact == "source":
+        link = base / "sources/us/statute" / SCOPE[2] / "uslm/alias"
+    else:
+        link = target.with_name(f"{SCOPE[2]}.jsonl")
+        link.unlink()
+    link.symlink_to(target)
+    with pytest.raises(ValueError, match="through a link"):
+        refuse_base_writes(base, [("us", "statute", "new")], ingest_manifests=manifests)
+
+
+def test_source_holder_alone(tmp_path):
+    repo = _checkout(tmp_path, layer="base")
+    base = tmp_path / "outside"
+    base.mkdir()
+    (base / "sources").symlink_to(repo / "data/corpus/sources")
+    with pytest.raises(ValueError, match=REFUSAL):
+        refuse_base_writes(base, [SCOPE])
+
+
+def test_second_holder_counts(tmp_path):
+    first = _checkout(tmp_path / "a", layer="primary")
+    last = _checkout(tmp_path / "z", layer="base")
+    with pytest.raises(ValueError, match=REFUSAL):
+        refuse_base_writes(first / "data/corpus", [SCOPE], checkouts=[last])
+
+
+def test_link_holder_without_physical_checkout(tmp_path):
+    repo = _checkout(tmp_path, layer="base")
+    (repo / "src/axiom_corpus").mkdir(parents=True)
+    base = repo / "data/corpus"
+    outside = tmp_path / "outside"
+    base.rename(outside)
+    base.symlink_to(outside)
+    with pytest.raises(ValueError, match="outside every"):
+        refuse_base_writes(base, [SCOPE])

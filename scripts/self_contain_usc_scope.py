@@ -34,7 +34,9 @@ def self_contain_scope(
     document_class: str,
     version: str,
 ) -> dict[str, object]:
-    refuse_base_writes(base, [(jurisdiction, document_class, version)])
+    refuse_base_writes(
+        base, [(jurisdiction, document_class, version)], outputs=("provisions", "coverage")
+    )
     store = CorpusArtifactStore(base)
     inventory_path = store.inventory_path(jurisdiction, document_class, version)
     provisions_path = store.provisions_path(jurisdiction, document_class, version)
