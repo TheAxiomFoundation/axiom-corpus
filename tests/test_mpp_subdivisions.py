@@ -253,3 +253,32 @@ def test_the_choice_is_refused_where_it_would_be_ignored() -> None:
     extraction = {**_document(NEW)["extraction"], "section_subdivisions": True}
     with pytest.raises(ValueError, match="must be 'cdss-mpp', not True"):
         _extract_pdf_blocks(CHAPTER_PDF, extraction=extraction)
+
+
+@pytest.mark.parametrize(
+    "pages, page, token",
+    [
+        ([["49-025 AGE", ".1 GENERAL", "A person must be 65."]], 1, ".1 GENERAL"),
+        ([["49-025 AGE", ".1 First."], ["49-025 AGE .2 SECOND", "Text."]], 2, ".2 SECOND"),
+        ([["49-025 AGE", ".1 First. .2 Second."]], 1, ".2 Second."),
+        ([["49-025 AGE", ".1 See section", ".2 Applies."]], 1, ".2 Applies."),
+        ([["49-025 AGE", ".1 See 49-020"], ["49-025 AGE", ".2 Applies."]], 2, ".2 Applies."),
+        ([["49-025 AGE", ".1 First.", "More. .2 Second."]], 1, ".2 Second."),
+        ([["49-025 AGE", ".1", ".11 Child."]], 1, ".1"),
+    ],
+)
+def test_ambiguous_pdf_number(pages: list[list[str]], page: int, token: str) -> None:
+    pdf = _pdf([[(line, 72, 100 + 20 * i) for i, line in enumerate(lines)] for lines in pages])
+    config = {
+        "segmentation": "labeled_sections",
+        "section_heading_pattern": r"^(?P<label>49-\d{3}) (?P<heading>.+)$",
+        "heading_continuation_pattern": r"^(?P<heading>[A-Z0-9. ]*[A-Z])$",
+    }
+    assert _extract_pdf_blocks(pdf, extraction=config)
+    with pytest.raises(ValueError, match=rf"page {page}.*{re.escape(token)}"):
+        _extract_pdf_blocks(pdf, extraction={**config, "section_subdivisions": "cdss-mpp"})
+
+
+def test_inline_reference_stays_in_the_part() -> None:
+    lines = [".1 See .2 for exceptions.", "See 49-020.32 and subsection", ".2 Applies."]
+    assert [p.number for p in split_mpp_subdivisions(lines, section="49-025")] == ["1", "2"]

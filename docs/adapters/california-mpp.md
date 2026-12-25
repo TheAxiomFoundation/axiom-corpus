@@ -297,3 +297,13 @@ Per encoding playbook § 11 — don't trust a passing extract without these:
 - Tracking issue: [#36](https://github.com/TheAxiomFoundation/axiom-corpus/issues/36)
 - Companion issues: [#37](https://github.com/TheAxiomFoundation/axiom-corpus/issues/37) (CalFresh ACL/ACIN), [#38](https://github.com/TheAxiomFoundation/axiom-corpus/issues/38) (uv.lock refresh)
 - Closest existing precedent: `src/axiom_corpus/corpus/nycrr.py` (NYCRR — NY SNAP regulations).
+
+## Numbered parts in labeled PDFs
+
+With `section_subdivisions: cdss-mpp`, check the page and quoted line in
+any error against the PDF. Extraction stops if a heading (including a
+page repeat) contains a part number, if an inline number precedes a
+capital letter, or if a new part could finish a reference ending in
+“section” or a number such as 49-020. A number on its own needs text
+before the next part. A reference like “See .2 for exceptions.” stays
+in the current part. PDFs without this option keep their usual boundaries.

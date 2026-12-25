@@ -19,6 +19,8 @@ _NUMBER_RE = re.compile(r"^\.(?P<number>\d+)(?:\s+(?P<text>.*))?$")
 # with a point and a digit has to be a number.
 _CUT_CITATION_RE = re.compile(r"^\.\d+[,;:.)\]]")
 _POINT_AND_DIGIT_RE = re.compile(r"^\.\s*\d")
+_INLINE_NUMBER_RE = re.compile(r"\s\.\s*\d+\s+[A-Z]")
+_REFERENCE_END_RE = re.compile(r"\b(?:section|\d+-\d+(?:\.\d+)?)$", re.IGNORECASE)
 # The authority note after the last part belongs to the section.
 _NOTE_RE = re.compile(r"^NOTE:?\s+Authority cited\b", re.IGNORECASE)
 # Handbook passages explain the regulation and are not part of it. A page break can print
@@ -44,7 +46,15 @@ class MppSubdivision:
         return self.number[:-1]
 
 
-def split_mpp_subdivisions(lines: Sequence[str], *, section: str) -> tuple[MppSubdivision, ...]:
+def check_mpp_heading(line: str, page: int) -> None:
+    """Check before a heading can absorb a part or disappear as a page repeat."""
+    if re.search(r"(?<!\S)\.\s*\d+", line):
+        raise ValueError(f"page {page}: possible part number in heading line {line!r}")
+
+
+def split_mpp_subdivisions(
+    lines: Sequence[str], *, section: str, pages: Sequence[int] | None = None
+) -> tuple[MppSubdivision, ...]:
     """Find a section's numbered parts at every depth, in printed order.
 
     A handbook heading right above a number goes with that number. Text before the first
@@ -55,9 +65,14 @@ def split_mpp_subdivisions(lines: Sequence[str], *, section: str) -> tuple[MppSu
     note: int | None = None
     for index, raw in enumerate(lines):
         line = " ".join(raw.split())
+        location = f"{section}: "
+        if pages is not None:
+            location += f"page {pages[index]}, line {index + 1}: "
+        if _INLINE_NUMBER_RE.search(line):
+            raise ValueError(f"{location}{line!r} contains a possible part number")
         if line.startswith("HANDBOOK ") and line.isupper():
             if line != _HANDBOOK_BEGINS and not (in_handbook and line in _HANDBOOK_INSIDE):
-                raise ValueError(f"{section}: {line!r} does not fit the handbook passages")
+                raise ValueError(f"{location}{line!r} does not fit the handbook passages")
             in_handbook = line != _HANDBOOK_ENDS
             continue
         if note is None and _NOTE_RE.match(line):
@@ -65,20 +80,21 @@ def split_mpp_subdivisions(lines: Sequence[str], *, section: str) -> tuple[MppSu
         match = _NUMBER_RE.match(line)
         if match is None:
             if _POINT_AND_DIGIT_RE.match(line) and not _CUT_CITATION_RE.match(line):
-                raise ValueError(f"{section}: {line[:60]!r} is not a number the manual uses")
+                raise ValueError(f"{location}{line[:60]!r} is not a number the manual uses")
             continue
         number = match.group("number")
         text = match.group("text") or next((x.strip() for x in lines[index + 1 :] if x.strip()), "")
         last = starts[-1][0] if starts else ""
         if (
-            note is not None
+            (index and _REFERENCE_END_RE.search(lines[index - 1].strip()))
+            or note is not None
             or number not in _next_numbers(last)
             or not text
             or text[0].islower()
-            or (match.group("text") and _NUMBER_RE.match(text))
+            or _NUMBER_RE.match(text)
         ):
             after = f"after .{last}" if last else "as the first number"
-            raise ValueError(f"{section}: {line[:60]!r} cannot start a part {after}")
+            raise ValueError(f"{location}{line[:60]!r} cannot start a part {after}")
         start = index
         while start and " ".join(lines[start - 1].split()) == _HANDBOOK_BEGINS:
             start -= 1
