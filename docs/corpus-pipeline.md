@@ -592,6 +592,41 @@ The option changes stored rows, so use it only for a new scope. Leave it out of 
 manifest from which a locked scope is rebuilt;
 `scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
 
+### Numbers split over inline elements (`html_join_inline_text`)
+
+The reader writes a space between any two strings of a web page. Some publishers' pages
+print one number or word in several inline elements: the Belgian tax office's
+`<span>21.526</span><span>,79</span>` reads `21.526 ,79`. For such a page, also when it is
+a field of a JSON file:
+
+```yaml
+extraction:
+  html_join_inline_text: true
+```
+
+Inline pieces then join where the page has no white space between them (`21.526,79`). The
+option changes only spaces, never which rows there are. These still part words:
+
+- a block, a table cell, a line break, an image, and any element that is not a known
+  inline element;
+- a raised or lowered figure (`sup`, `sub`, `vertical-align`), on both sides: `145` with a
+  raised `6` reads `145 6`, as without the option. A raised figure in two pieces is one
+  figure;
+- struck text, and the place of an element that a drop selector removes;
+- an inline element with a `class`, or with a box, a position or a margin of its own in
+  its `style`. The reader does not read style sheets, so it cannot see whether one raises
+  the class. A number split at such an element stays split.
+
+The option changes stored rows, so use it only for a new scope. Compare the numbers of the
+rows with the page before you sign.
+
+### Dates in Excel files
+
+A date cell of an `.xls` or `.xlsx` workbook reads as `2025-02-01T00:00:00`, whether the
+workbook counts its days from 1900 or 1904. Before 25 December 2026 a date cell of an `.xls`
+file read as its day number (`45689`). A filter or column name that is a date must have
+the same form as the row.
+
 ### Retained copies (`local_path`)
 
 A manifest entry with `local_path` reads the document's bytes from that file

@@ -15,11 +15,12 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
 from difflib import get_close_matches
+from functools import cache
 from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
@@ -35,6 +36,8 @@ import yaml
 from bs4 import BeautifulSoup, FeatureNotFound
 from bs4.element import Comment, NavigableString, Tag
 from openpyxl import load_workbook
+from openpyxl.styles.numbers import is_timedelta_format
+from openpyxl.utils.datetime import CALENDAR_MAC_1904, WINDOWS_EPOCH, from_excel
 from urllib3.exceptions import InsecureRequestWarning
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
@@ -104,6 +107,14 @@ _LEGACY_WORD_DOCUMENT_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 _PREFORMATTED_TAGS = {"pre"}
 _TEXT_TAGS = _HEADING_TAGS | _PREFORMATTED_TAGS | {"p", "li", "table", "blockquote"}
+# Elements that run on in the line they stand in (``html_join_inline_text``). ``q`` is
+# not one of them: a browser prints quotation marks around it.
+_INLINE_TAGS = {
+    "a", "abbr", "acronym", "b", "bdi", "bdo", "big", "cite", "code", "data", "del",
+    "dfn", "em", "font", "i", "ins", "kbd", "mark", "nobr", "s", "samp", "small",
+    "span", "strike", "strong", "sub", "sup", "time", "tt", "u", "var", "wbr",
+}
+_STRUCK_TAGS = {"del", "s", "strike"}
 _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK BEGINS HERE",
     "HANDBOOK CONTINUES",
@@ -3418,6 +3429,9 @@ def _extract_xls_blocks(
     """Extract selected legacy Excel workbook rows into corpus text blocks."""
     config = extraction or {}
     workbook = xlrd.open_workbook(file_contents=content)
+    # Read only for a workbook with a date cell: with the formats, a sheet also counts its
+    # formatted empty cells, which would give the rows more columns.
+    formats = cache(lambda: xlrd.open_workbook(file_contents=content, formatting_info=True))
     sheet_names = _xlsx_sheet_names(workbook.sheet_names(), config)
     blocks: list[_DocumentBlock] = []
     for sheet_name in sheet_names:
@@ -3437,7 +3451,8 @@ def _extract_xls_blocks(
 
         for row_number in range(1, worksheet.nrows + 1):
             row = tuple(
-                worksheet.cell_value(row_number - 1, column) for column in range(worksheet.ncols)
+                _xls_cell_value(workbook, worksheet, row_number - 1, column, formats=formats)
+                for column in range(worksheet.ncols)
             )
             if row_number == header_row_number:
                 headers = _xlsx_headers(row)
@@ -3484,6 +3499,28 @@ def _extract_xls_blocks(
             )
         )
     return tuple(blocks)
+
+
+def _xls_cell_value(
+    workbook: Any, worksheet: Any, row: int, column: int, *, formats: Callable[[], Any]
+) -> Any:
+    """Return a cell's value, a date cell's as the ``.xlsx`` reader gets it from openpyxl.
+
+    An ``.xls`` file stores a date as a day number; the cell's type says that it is a
+    date and the workbook's ``datemode`` whether the days count from 1900 or 1904. A
+    number that is no date in that system stays a number.
+    """
+    value = worksheet.cell_value(row, column)
+    if worksheet.cell_type(row, column) != xlrd.XL_CELL_DATE:
+        return value
+    styled = formats()
+    style = styled.xf_list[styled.sheet_by_name(worksheet.name).cell_xf_index(row, column)]
+    number_format = styled.format_map[style.format_key].format_str
+    epoch = CALENDAR_MAC_1904 if workbook.datemode else WINDOWS_EPOCH
+    try:
+        return from_excel(value, epoch, timedelta=is_timedelta_format(number_format))
+    except (OverflowError, ValueError):
+        return value
 
 
 def _spreadsheet_block_metadata(
@@ -6511,8 +6548,13 @@ def _extract_html_blocks(
     renumbers every block after it), they drop only whole blocks. They are
     independent of the filter: ``html_keep_navigation_blocks: true`` keeps the
     blocks the filter would drop and still drops the declared ones.
+
+    ``html_join_inline_text: true`` reads the inline pieces of a line as the page
+    prints them (``_join_html_strings``), for a publisher that splits a number or word
+    over several elements. It changes the text of a block, not where a block starts.
     """
     config = extraction or {}
+    join_inline = _html_joins_inline_text(extraction)
     if config.get("segmentation") in {"labeled_sections", "anchor_range"}:
         _reject_declared_navigation(config, "declares its sections")
     navigation = (
@@ -6534,9 +6576,9 @@ def _extract_html_blocks(
     ]
     for selector in drop_selectors:
         for node in soup.select(selector):
-            node.decompose()
+            _drop_html_node(node, join_inline=join_inline)
     root = _html_content_root(soup, extraction=extraction)
-    title = _document_title(soup) or fallback_title
+    title = _document_title(soup, join_inline=join_inline) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
         title = fallback_title
@@ -6555,6 +6597,7 @@ def _extract_html_blocks(
         navigation=navigation,
         label_title=fallback_title,
         declared=declared,
+        join_inline=join_inline,
     )
     if webworks_blocks is not None:
         return webworks_blocks
@@ -6601,9 +6644,9 @@ def _extract_html_blocks(
     read_text_outside_pre = bool((extraction or {}).get("html_text_selector"))
     for node in _html_text_nodes(root, extraction=extraction):
         if br_breaks and node.name not in _PREFORMATTED_TAGS:
-            text = _normalize_text(node.get_text(" "))
+            text = _normalize_text(_html_text(node, join_inline=join_inline, strip=False))
         else:
-            text = _html_node_text(node)
+            text = _html_node_text(node, join_inline=join_inline)
         if not text:
             continue
         if node.name in _HEADING_TAGS:
@@ -6625,7 +6668,7 @@ def _extract_html_blocks(
     )
     blocks.add(
         title,
-        _html_root_text(root),
+        _html_root_text(root, join_inline=join_inline),
         declared=declared.drops(None, [root]),
     )
     return blocks.kept()
@@ -6793,7 +6836,9 @@ def _extract_json_html_blocks(
         html_text = base64.b64decode(html_text).decode("utf-8", errors="replace")
     if (extraction or {}).get("json_html_as_single_block"):
         soup = BeautifulSoup(html_text, "html.parser")
-        body = _normalize_text(soup.get_text(" ", strip=True))
+        body = _normalize_text(
+            _html_text(soup, join_inline=_html_joins_inline_text(extraction))
+        )
         if not body:
             return ()
         return (
@@ -6891,7 +6936,11 @@ def _extract_json_record_blocks(
         raw_text = _json_record_text(raw_text_value)
         if not raw_text:
             continue
-        body = _html_fragment_text(raw_text) if text_is_html else _normalize_text(raw_text)
+        body = (
+            _html_fragment_text(raw_text, join_inline=_html_joins_inline_text(extraction))
+            if text_is_html
+            else _normalize_text(raw_text)
+        )
         if not body:
             continue
 
@@ -7040,14 +7089,14 @@ def _json_record_value(row: dict[str, Any], field: str | None) -> Any:
     return current
 
 
-def _html_fragment_text(html_text: str) -> str:
+def _html_fragment_text(html_text: str, *, join_inline: bool = False) -> str:
     soup = BeautifulSoup(html_text, "html.parser")
     for comment in soup.find_all(string=lambda node: isinstance(node, Comment)):
         comment.extract()
     for selector in ("script", "style", "noscript", "svg"):
         for node in soup.select(selector):
-            node.decompose()
-    return _normalize_text(soup.get_text(" ", strip=True))
+            _drop_html_node(node, join_inline=join_inline)
+    return _normalize_text(_html_text(soup, join_inline=join_inline))
 
 
 def _extract_labeled_html_section_blocks(
@@ -7074,6 +7123,7 @@ def _extract_labeled_html_section_blocks(
     )
     stop_pattern = extraction.get("stop_text_pattern")
     stop_re = re.compile(str(stop_pattern)) if stop_pattern is not None else None
+    join_inline = _html_joins_inline_text(extraction)
 
     sections: list[_DocumentBlock] = []
     current_label: str | None = None
@@ -7103,7 +7153,7 @@ def _extract_labeled_html_section_blocks(
         current_body = []
 
     for node in _html_text_nodes(root, extraction=extraction):
-        node_text = _html_node_text(node)
+        node_text = _html_node_text(node, join_inline=join_inline)
         if not node_text:
             continue
         # Label and stop patterns match the text with a ``pre`` node's line breaks read
@@ -7209,7 +7259,9 @@ def _extract_anchor_range_html_block(
             break
         html_parts.append(str(node))
 
-    text = _html_fragment_text("".join(html_parts))
+    text = _html_fragment_text(
+        "".join(html_parts), join_inline=_html_joins_inline_text(extraction)
+    )
     if not text:
         return None
     label = extraction.get("section_label") or extraction.get("citation_suffix")
@@ -7506,6 +7558,7 @@ def _extract_webworks_html_blocks(
     navigation: PageNavigation | None = None,
     label_title: str | None = None,
     declared: _DeclaredNavigation | None = None,
+    join_inline: bool = False,
 ) -> tuple[_DocumentBlock, ...] | None:
     """Blocks of a WebWorks page, or ``None`` when ``root`` is not one or has no text.
 
@@ -7516,7 +7569,7 @@ def _extract_webworks_html_blocks(
         return None
     for selector in (".WebWorks_MiniTOC", ".ww_skin_page_globalization"):
         for node in page.select(selector):
-            node.decompose()
+            _drop_html_node(node, join_inline=join_inline)
 
     blocks = _PositionalBlocks(
         source_url=source_url, navigation=navigation, label_title=label_title
@@ -7537,7 +7590,7 @@ def _extract_webworks_html_blocks(
         nodes = []
 
     for node in page.find_all(_is_webworks_content_node):
-        text = _normalize_text(node.get_text(" ", strip=True))
+        text = _normalize_text(_html_text(node, join_inline=join_inline))
         if not text:
             continue
         if _has_webworks_heading_class(node):
@@ -7578,10 +7631,10 @@ def _main_content(soup: BeautifulSoup) -> Tag:
     return soup
 
 
-def _document_title(soup: BeautifulSoup) -> str | None:
+def _document_title(soup: BeautifulSoup, *, join_inline: bool = False) -> str | None:
     h1 = soup.find("h1")
     if isinstance(h1, Tag):
-        text = _normalize_text(h1.get_text(" ", strip=True))
+        text = _normalize_text(_html_text(h1, join_inline=join_inline))
         if text:
             return text
     if soup.title:
@@ -7636,13 +7689,129 @@ def _inside_text_tag(node: Tag, root: Tag) -> bool:
     return False
 
 
-def _html_node_text(node: Tag) -> str:
+def _html_joins_inline_text(extraction: dict[str, Any] | None) -> bool:
+    return bool((extraction or {}).get("html_join_inline_text"))
+
+
+def _drop_html_node(node: Tag, *, join_inline: bool) -> None:
+    """Remove ``node``. Where pieces are joined, a space stays in its place, so that a
+    dropped element (a struck amount, for example) never joins what stood around it."""
+    if join_inline and not node.decomposed:
+        node.insert_before(" ")
+    node.decompose()
+
+
+def _html_text(node: Tag, *, join_inline: bool, strip: bool = True) -> str:
+    """Return the strings of ``node`` as one text, not yet normalized.
+
+    A space stands between any two strings, or with ``join_inline`` only between those
+    the page parts (``_join_html_strings``).
+    """
+    if join_inline:
+        return _join_html_strings(node.strings, strip=strip)
+    return node.get_text(" ", strip=strip)
+
+
+def _join_html_strings(strings: Iterable[Any], *, strip: bool = True) -> str:
+    """Join strings in document order, with a space only where the page parts them.
+
+    Opt-in (``html_join_inline_text: true``). Some publishers' pages print one number in
+    several inline elements (``<span>21.526</span><span>,79</span>``), which reads
+    "21.526 ,79" with a space between any two strings. Two strings join when nothing but
+    inline elements stands between them (``_html_inline_setting``) and the page sets both
+    the same way. So a block, a line break, a table cell or an image parts them, and a
+    raised, lowered or struck figure stays apart from the text on both sides, as it does
+    without the option. White space the page prints is kept. ``strip`` makes the white
+    space around a string one space, so a line break in the source is no paragraph.
+    """
+    pieces: list[str] = []
+    previous: NavigableString | None = None
+    place: tuple[Any, ...] = ()
+    for string in strings:
+        text = str(string)
+        if not text:
+            continue
+        if strip:
+            before = " " if text[0].isspace() else ""
+            after = " " if text[-1].isspace() else ""
+            text = f"{before}{text.strip()}{after}"
+        previous_place, place = place, _html_inline_place(string)
+        if previous is not None and (
+            place != previous_place or _html_parts_between(previous, string)
+        ):
+            pieces.append(" ")
+        pieces.append(text)
+        previous = string
+    return "".join(pieces)
+
+
+def _html_parts_between(previous: NavigableString, string: NavigableString) -> bool:
+    """Whether an element that parts words, such as ``br``, starts between two strings."""
+    for element in previous.next_elements:
+        if element is string:
+            return False
+        if isinstance(element, Tag) and _html_inline_setting(element) is None:
+            return True
+    return False
+
+
+def _html_inline_place(string: NavigableString) -> tuple[Any, ...]:
+    """The element whose line ``string`` runs in, and how the inline elements between set it."""
+    settings: list[str] = []
+    for parent in string.parents:
+        setting = _html_inline_setting(parent)
+        if setting is None:
+            return (id(parent), *settings)
+        if setting:
+            settings.append(setting)
+    return (None, *settings)
+
+
+def _html_inline_setting(tag: Tag) -> str | None:
+    """How an inline element sets its text: ``""`` in the line, as the text around it, or
+    how it raises, lowers or strikes it. ``None`` for an element that parts words.
+
+    An inline element parts words when its style gives it a box, a position or a margin
+    of its own, and also when it has a class: the page's style sheet can raise the class,
+    and the reader does not read style sheets. A split number then stays split, where
+    joining could make a wrong one ("145" and a raised "6" as "1456").
+    """
+    if tag.name not in _INLINE_TAGS or any(tag.get_attribute_list("class")):
+        return None
+    style = {
+        name.strip().lower(): value.strip().lower()
+        for name, _, value in (
+            declaration.partition(":") for declaration in str(tag.get("style") or "").split(";")
+        )
+    }
+    if style.get("display", "inline") != "inline" or "position" in style or "float" in style:
+        return None
+    if any(
+        name.startswith(("margin", "padding")) and re.search(r"[1-9]", value)
+        for name, value in style.items()
+    ):
+        return None
+    if tag.name in {"sub", "sup"}:
+        setting = tag.name
+    else:
+        level = style.get("vertical-align", "baseline")
+        setting = "" if level == "baseline" else level
+    if tag.name in _STRUCK_TAGS or any(
+        name.startswith("text-decoration") and "line-through" in value
+        for name, value in style.items()
+    ):
+        setting += " struck"
+    return setting
+
+
+def _html_node_text(node: Tag, *, join_inline: bool = False) -> str:
     """Return the normalized text of one ``_html_text_nodes`` node.
 
     A ``pre`` node keeps its line breaks (``_normalize_preformatted_text``): its
     strings are read as printed, with no separator added between them, and each
     ``br`` inside it is a line break. Every other node reads as ``_normalize_text``
-    of its strings, each stripped and joined by single spaces.
+    of its strings, each stripped and joined by single spaces (``join_inline``: only
+    where the page parts them).
     """
     if node.name in _PREFORMATTED_TAGS:
         printed = copy(node)
@@ -7652,14 +7821,14 @@ def _html_node_text(node: Tag) -> str:
             line_break.insert_before("\n")
             line_break.unwrap()
         return _normalize_preformatted_text(printed.get_text())
-    return _normalize_text(node.get_text(" ", strip=True))
+    return _normalize_text(_html_text(node, join_inline=join_inline))
 
 
-def _html_root_text(root: Tag) -> str:
+def _html_root_text(root: Tag, *, join_inline: bool = False) -> str:
     """Return the text of the whole content root, for a page read by the root fallback.
 
     Every string under ``root`` is read stripped and joined by spaces
-    (``_normalize_text``), except that each outermost ``pre`` is read by
+    (``_normalize_text``; ``join_inline``: only where the page parts them), except that each outermost ``pre`` is read by
     ``_html_node_text`` and set off by a line break on each side. Without a ``pre``
     this is the fallback's text as it always was. With one, ``_normalize_text`` of the
     result is the old fallback text, except inside the ``pre``, where the printed
@@ -7676,15 +7845,19 @@ def _html_root_text(root: Tag) -> str:
         )
     ]
     if not preformatted:
-        return _normalize_text(root.get_text(" ", strip=True))
+        return _normalize_text(_html_text(root, join_inline=join_inline))
     starts = {id(node) for node in preformatted}
     inside = {id(item) for node in preformatted for item in node.descendants}
     string_types = root.interesting_string_types or root.MAIN_CONTENT_STRING_TYPES
     pieces: list[str] = []
-    run: list[str] = []
+    run: list[NavigableString] = []
 
     def flush_run() -> None:
-        text = _normalize_text(" ".join(run))
+        text = _normalize_text(
+            _join_html_strings(run)
+            if join_inline
+            else " ".join(stripped for string in run if (stripped := string.strip()))
+        )
         if text:
             pieces.append(text)
         run.clear()
@@ -7698,9 +7871,7 @@ def _html_root_text(root: Tag) -> str:
         elif id(item) in inside or not isinstance(item, NavigableString):
             continue
         elif type(item) in string_types:
-            stripped = item.strip()
-            if stripped:
-                run.append(stripped)
+            run.append(item)
     flush_run()
     return "\n".join(pieces)
 
