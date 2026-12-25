@@ -166,7 +166,10 @@ class UscParagraph:
 
     @property
     def citation_path(self) -> str:
-        return f"us/statute/{self.title}/{self.section}/{self.subsection}/{self.label}"
+        return (
+            f"us/statute/{self.title}/{self.section}/"
+            f"{self.subsection}/{self.label}"
+        )
 
 
 @dataclass(frozen=True)
@@ -183,7 +186,11 @@ class UscNestedProvision:
     children: tuple[UscNestedProvision, ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.kinds or len(self.kinds) != len(self.labels) or self.kind != self.kinds[-1]:
+        if (
+            not self.kinds
+            or len(self.kinds) != len(self.labels)
+            or self.kind != self.kinds[-1]
+        ):
             raise ValueError("USC descendant kinds must align with labels")
 
     @property
@@ -524,7 +531,9 @@ def _source_artifact_bytes(
             continue
         section_path = f"us/statute/{title}/{section.strip()}"
         descendant_paths = {
-            path for path in allowed_citation_paths if path.startswith(f"{section_path}/")
+            path
+            for path in allowed_citation_paths
+            if path.startswith(f"{section_path}/")
         }
         if section_path in allowed_citation_paths:
             selected_sections.append(deepcopy(section_elem))
@@ -581,7 +590,9 @@ def _section_element_with_selected_subsections(
             continue
         subsection_path = f"{section_path}/{label}"
         paragraph_paths = {
-            path for path in allowed_citation_paths if path.startswith(f"{subsection_path}/")
+            path
+            for path in allowed_citation_paths
+            if path.startswith(f"{subsection_path}/")
         }
         if subsection_path in allowed_citation_paths:
             scoped_section.append(deepcopy(child))
@@ -712,7 +723,8 @@ def _build_usc_inventory(
         extend_unique((title_item,))
     for section in document.sections:
         section_allowed = (
-            allowed_citation_paths is None or section.citation_path in allowed_citation_paths
+            allowed_citation_paths is None
+            or section.citation_path in allowed_citation_paths
         )
         if (
             allowed_citation_paths is not None
@@ -735,7 +747,9 @@ def _build_usc_inventory(
                         source_path=source_path,
                         source_format=USLM_SOURCE_FORMAT,
                         sha256=source_sha256,
-                        metadata=_section_metadata(section, document, source_download_url),
+                        metadata=_section_metadata(
+                            section, document, source_download_url
+                        ),
                     ),
                 )
             )
@@ -1032,13 +1046,15 @@ def _iter_usc_provisions(
         source_download_url=source_download_url,
     )
     if (
-        allowed_citation_paths is None or title_record.citation_path in allowed_citation_paths
+        allowed_citation_paths is None
+        or title_record.citation_path in allowed_citation_paths
     ) and unseen(title_record):
         yield title_record
 
     for section in document.sections:
         section_allowed = (
-            allowed_citation_paths is None or section.citation_path in allowed_citation_paths
+            allowed_citation_paths is None
+            or section.citation_path in allowed_citation_paths
         )
         if (
             allowed_citation_paths is not None
@@ -1879,7 +1895,9 @@ def _iter_sections(
             references_to=_extract_usc_references(elem),
             status=elem.get("status"),
             subsections=tuple(
-                descendant for descendant in descendants if isinstance(descendant, UscSubsection)
+                descendant
+                for descendant in descendants
+                if isinstance(descendant, UscSubsection)
             ),
             descendants=descendants,
         )
@@ -1890,7 +1908,9 @@ def _section_number(elem: ET.Element, title: str) -> str | None:
     # Quoted amendatory text can contain nested ``section`` elements whose
     # printed number is prose such as ``Sec. “(a)``. Only fall back to the
     # printed number for legacy elements that genuinely lack an identifier.
-    section = _section_from_identifier(identifier, title) if identifier else _section_from_num(elem)
+    section = (
+        _section_from_identifier(identifier, title) if identifier else _section_from_num(elem)
+    )
     return section.strip() if section else None
 
 
@@ -2051,7 +2071,9 @@ def _subsection_from_element(
         body=_section_body(elem, numbered_lines=numbered_lines),
         references_to=_extract_usc_references(elem),
         paragraphs=tuple(
-            descendant for descendant in descendants if isinstance(descendant, UscParagraph)
+            descendant
+            for descendant in descendants
+            if isinstance(descendant, UscParagraph)
         ),
         descendants=descendants,
     )
@@ -2669,7 +2691,9 @@ def _subsection_provision(
     expression_date: str,
     source_download_url: str | None,
 ) -> ProvisionRecord:
-    legal_identifier = f"{subsection.title} U.S.C. § {subsection.section}({subsection.label})"
+    legal_identifier = (
+        f"{subsection.title} U.S.C. § {subsection.section}({subsection.label})"
+    )
     return ProvisionRecord(
         id=deterministic_provision_id(subsection.citation_path),
         jurisdiction="us",
@@ -2697,7 +2721,9 @@ def _subsection_provision(
             subsection=subsection.label,
             source_id=subsection.identifier,
         ),
-        metadata=_subsection_metadata(subsection, section, document, source_download_url),
+        metadata=_subsection_metadata(
+            subsection, section, document, source_download_url
+        ),
     )
 
 
@@ -2714,7 +2740,8 @@ def _paragraph_provision(
     source_download_url: str | None,
 ) -> ProvisionRecord:
     legal_identifier = (
-        f"{paragraph.title} U.S.C. § {paragraph.section}({paragraph.subsection})({paragraph.label})"
+        f"{paragraph.title} U.S.C. § "
+        f"{paragraph.section}({paragraph.subsection})({paragraph.label})"
     )
     return ProvisionRecord(
         id=deterministic_provision_id(paragraph.citation_path),
@@ -2734,7 +2761,9 @@ def _paragraph_provision(
         parent_citation_path=subsection.citation_path,
         parent_id=deterministic_provision_id(subsection.citation_path),
         level=3,
-        ordinal=_paragraph_ordinal(paragraph.section, paragraph.subsection, paragraph.label),
+        ordinal=_paragraph_ordinal(
+            paragraph.section, paragraph.subsection, paragraph.label
+        ),
         kind="paragraph",
         legal_identifier=legal_identifier,
         identifiers=_usc_identifiers(
@@ -2765,8 +2794,9 @@ def _nested_provision_record(
     expression_date: str,
     source_download_url: str | None,
 ) -> ProvisionRecord:
-    legal_identifier = f"{provision.title} U.S.C. § {provision.section}" + "".join(
-        f"({label})" for label in provision.labels
+    legal_identifier = (
+        f"{provision.title} U.S.C. § {provision.section}"
+        + "".join(f"({label})" for label in provision.labels)
     )
     return ProvisionRecord(
         id=deterministic_provision_id(provision.citation_path),
