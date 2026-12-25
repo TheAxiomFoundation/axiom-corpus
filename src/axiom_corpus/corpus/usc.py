@@ -2247,9 +2247,12 @@ def _nested_provision_from_element(
     )
 
 
+_INLINE_CONTAINERS = {"table", "quotedContent", "quotedText", "note"}
+
+
 def _numbered_text(elem: ET.Element) -> str:
     """Collapse whitespace one line at a time, preserving inline text and tails."""
-    if _local_name(elem.tag) in {"table", "quotedContent"}:
+    if _local_name(elem.tag) in _INLINE_CONTAINERS:
         return _element_text(elem)
     lines: list[str] = []
     parts: list[str] = []
@@ -2271,10 +2274,12 @@ def _numbered_text(elem: ET.Element) -> str:
                 seen_part = True
             elif tag == "continuation" and seen_part:
                 flush()
-            if tag in {"table", "quotedContent"}:
+            if tag in _INLINE_CONTAINERS:
                 parts.append(_element_text(child))
             else:
                 visit(child)
+            if tag in _NESTED_PROVISION_KINDS or tag == "continuation":
+                flush()
             if child.tail:
                 parts.append(child.tail)
 

@@ -72,6 +72,7 @@ def test_all_levels_preserve_mixed_text(branches, space):
             f"{text}between{space}<date>today</date> after</{tag}>{sibling}"
         )
     rows = _compare(_xml(text))
+    assert rows["us/statute/20/1"].splitlines().count("between today after") == 6
     for i in range(7):
         assert f"({i}) Heading before here and there" in rows["us/statute/20/1"].split("\n")[i]
     for path, body in rows.items():
@@ -118,3 +119,44 @@ def test_layout_record_and_command(tmp_path):
         assert row["body"] == ("(a)\n(1) word" if enabled else "(a) (1) word")
         assert row["body"] == _bodies(xml, numbered_lines=layout)[row["citation_path"]]
         assert json.loads(report.provisions_path.read_text().splitlines()[1])["body"] == row["body"]
+
+
+def _section(text):
+    return _bodies(_xml(text), numbered_lines=True)["us/statute/20/1"]
+
+
+def test_parent_resumes_after_child_and_continuation():
+    child = "<subparagraph><num>(A)</num><content>first</content></subparagraph>"
+    for after in ["flush", "<p>flush</p>", "<chapeau>flush</chapeau>"]:
+        assert _section(f"<paragraph><num>(1)</num>{child}{after}</paragraph>") == (
+            "(1)\n(A) first\nflush"
+        )
+    assert _section(
+        f"<paragraph><num>(1)</num><content>lead{child}</content>"
+        "<continuation>flush of 1</continuation>tail</paragraph>"
+    ) == "(1) lead\n(A) first\nflush of 1\ntail"
+
+
+def test_continuation_without_part_stays_inline():
+    assert _section("<p>lead<continuation>more</continuation>tail</p>") == "lead more\ntail"
+
+
+def test_nested_table_keeps_cell_marks():
+    assert _section(
+        "<paragraph>see<table><tr><td>one</td><td>two</td></tr></table></paragraph>"
+    ) == "see | one | two | | --- | --- |"
+
+
+def test_quotes_and_notes_are_inline():
+    for tag in ["quotedContent", "quotedText", "note"]:
+        quote = f"<{tag}><paragraph><num>(9)</num>quoted</paragraph></{tag}>"
+        assert _section(f"<p>strike {quote} and</p>") == "strike (9) quoted and"
+        assert _section(f"<{tag}>see <paragraph>(9) quoted</paragraph></{tag}>") == (
+            "see (9) quoted"
+        )
+
+
+def test_nested_content_keeps_layout():
+    assert _section(
+        "<content><content><p>lead<paragraph>(1) text</paragraph></p></content></content>"
+    ) == "lead\n(1) text"
