@@ -154,9 +154,9 @@ then compare the bytes and extracted text with what the manifest describes.
 Preserve fetched bytes, hashes, final URLs, and retrieval dates; mutable URLs can
 later serve different content.
 
-Every download names our own client. A site that refuses it (HTTP 403 or 406, or a
-check page) is not asked again: use another official download, or retain a copy and
-name it with `local_path`. Older manifests hold `browser_impersonation`,
+Official-document downloads name our own client, including rendered pages.
+Stop on HTTP 403 or 406, a check page, a redirect to a known check host, or an
+empty body. Use another official download or a retained copy with `local_path`. Older manifests hold `browser_impersonation`,
 `browser_impersonation_direct` or `browser_user_agent`, which record how a past
 capture was made; a new download ignores them.
 

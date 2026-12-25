@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import shutil
+import sys
 import threading
 import warnings
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import MagicMock
 
+import fitz
 import pytest
 import requests
 import yaml
@@ -96,7 +99,33 @@ def _extract(
     return report.source_paths[0].read_bytes()
 
 
+def _blocked_pdf() -> bytes:
+    with fitz.open() as pdf:
+        pdf.new_page().insert_text((72, 72), "The request is blocked.")
+        return pdf.tobytes()
+
+
 REFUSALS: list[tuple[str, Reply, dict[str, object]]] = [
+    ("an empty body", (200, HTML, b""), {}),
+    ("an empty body", (202, HTML, b""), {}),
+    (
+        "a refusal in place of the PDF",
+        (200, {"Content-Type": "application/pdf"}, _blocked_pdf()),
+        {"source_format": "pdf"},
+    ),
+    *[
+        ("a check page", (200, HTML, f"<title>{title}</title>".encode()), {})
+        for title in (
+            "Access Denied",
+            "Attention Required! | Cloudflare",
+            "Pardon Our Interruption",
+            "Request Rejected",
+        )
+    ],
+    *[
+        ("a check page", (200, HTML, f'<script src="{script}"></script>'.encode()), {})
+        for script in ("_cf_chl_opt", "/TSPD/")
+    ],
     ("HTTP 403", (403, HTML, b"no"), {}),
     ("HTTP 406", (406, HTML, b"no"), {}),
     ("a check page", (200, HTML, CHECK), {}),
@@ -216,3 +245,52 @@ def test_a_signed_manifest_with_the_old_settings_loads_as_before() -> None:
     loaded = OfficialDocumentManifest.load(path).documents
     assert [source.request for source in loaded] == [row.get("request") for row in raw]
     assert any("browser_impersonation" in (source.request or {}) for source in loaded)
+
+
+@pytest.mark.parametrize("backend", ["requests", "curl"])
+def test_joined_ranges_are_checked(tmp_path, site, backend):
+    if backend == "curl" and not shutil.which("curl"):
+        pytest.skip("needs curl")
+    size = len(CHECK)
+    split = CHECK.index(b"moment")
+    site.replies = [
+        (206, {**HTML, "Content-Range": f"bytes {a}-{b - 1}/{size}"}, CHECK[a:b])
+        for a, b in [(0, split), (split, size)]
+    ]
+    config = {"range_fetch": True, "range_backend": backend, "range_chunk_size": split}
+    with pytest.raises(OfficialDocumentRefusedError, match="check page"):
+        _extract(tmp_path, site, config)
+    assert site.agents == [OFFICIAL_DOCUMENT_USER_AGENT] * 2
+
+
+@pytest.mark.parametrize("host", ["unblock.federalregister.gov", "validate.perfdrive.com"])
+def test_redirect_to_check_host_is_refused(monkeypatch, tmp_path, site, host):
+    response = requests.Response()
+    response.url = f"https://{host}/check"
+    response.status_code = 200
+    response._content = PAGE
+    response._content_consumed = True
+    monkeypatch.setattr(requests.Session, "get", lambda *args, **kwargs: response)
+    with pytest.raises(OfficialDocumentRefusedError, match="check page"):
+        _extract(tmp_path, site)
+
+
+@pytest.mark.parametrize(
+    "status,body,wait", [(403, PAGE, False), (200, CHECK, True), (200, CHECK, False)]
+)
+def test_rendered_refusal_is_asked_once(monkeypatch, tmp_path, site, status, body, wait):
+    api = MagicMock()
+    monkeypatch.setitem(sys.modules, "playwright.sync_api", api)
+    browser = api.sync_playwright.return_value.__enter__.return_value.chromium.launch.return_value
+    page = browser.new_page.return_value
+    page.goto.return_value.status = status
+    page.goto.return_value.headers = {}
+    page.url = site.url
+    page.content.return_value = body.decode()
+    page.wait_for_selector.side_effect = TimeoutError
+    config = {"wait_for_selector": "#missing"} if wait else True
+    with pytest.raises(OfficialDocumentRefusedError):
+        _extract(tmp_path, site, {"browser_render": config})
+    browser.new_page.assert_called_once_with(user_agent=OFFICIAL_DOCUMENT_USER_AGENT)
+    page.goto.assert_called_once()
+    assert not (tmp_path / "corpus").exists()

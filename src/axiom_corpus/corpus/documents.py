@@ -538,7 +538,7 @@ def _download_document(
         response.close()
         raise OfficialDocumentRefusedError(download_url, reason)
     response.raise_for_status()
-    _require_document(source, response.content, content_type, download_url)
+    _require_document(source, response.content, content_type, response.url)
     return _DownloadedDocument(
         source=source,
         content=response.content,
@@ -632,12 +632,13 @@ def _download_document_by_browser_render(
         try:
             final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
             break
-        except ImportError:
+        except (ImportError, OfficialDocumentRefusedError):
             raise
         except Exception:
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
+    _require_document(source, main_html.encode(), "text/html", final_url)
     html = _flatten_rendered_frames(main_html, frames)
     return _DownloadedDocument(
         source=source,
@@ -661,8 +662,15 @@ def _render_page_in_browser(
         else:
             browser = playwright.chromium.launch(headless=True)
         try:
-            page = browser.new_page()
-            page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            page = browser.new_page(user_agent=OFFICIAL_DOCUMENT_USER_AGENT)
+            response = page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            if response and (reason := _refusal_reason(response.status, response.headers)):
+                raise OfficialDocumentRefusedError(url, reason)
+            # A check page cannot satisfy a selector for the requested document.
+            if (config.wait_for_selector or config.frame_wait_selector) and (
+                _is_check_host(page.url) or _is_check_page(page.content().encode(), "text/html")
+            ):
+                raise OfficialDocumentRefusedError(url, "a check page")
             if config.wait_for_selector:
                 page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
                 # Single-page apps fetch more content once the element appears.
@@ -795,7 +803,7 @@ def _download_document_by_ranges(
                 raise RuntimeError(
                     f"range fetch for {source.source_id} returned full response after partial chunks"
                 )
-            _require_document(source, response_content, content_type, download_url)
+            _require_document(source, response_content, content_type, final_url)
             return _DownloadedDocument(
                 source=source,
                 content=response_content,
@@ -822,7 +830,7 @@ def _download_document_by_ranges(
             total = range_total
         if not chunks[-1] and total is None:
             break
-    _require_document(source, b"".join(chunks), content_type, download_url)
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
@@ -860,6 +868,8 @@ def _download_document_by_curl_ranges(
                 "--fail",
                 "--silent",
                 "--show-error",
+                "--write-out",
+                "%{url_effective}",
                 "--connect-timeout",
                 "10",
                 "--max-time",
@@ -886,7 +896,8 @@ def _download_document_by_curl_ranges(
             )
             header_path.unlink(missing_ok=True)
             try:
-                subprocess.run(command, check=True)
+                result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
+                final_url = result.stdout.decode()
             except subprocess.CalledProcessError:
                 # curl fails on HTTP errors but still writes their headers.
                 if header_path.exists() and header_path.stat().st_size:
@@ -897,6 +908,8 @@ def _download_document_by_curl_ranges(
             status_code, response_headers = _parse_curl_header_dump(
                 header_path.read_text(errors="replace")
             )
+            if _is_check_host(final_url):
+                raise OfficialDocumentRefusedError(download_url, "a check page")
             if reason := _refusal_reason(status_code, response_headers):
                 raise OfficialDocumentRefusedError(download_url, reason)
             response_content = body_path.read_bytes()
@@ -906,12 +919,12 @@ def _download_document_by_curl_ranges(
                     raise RuntimeError(
                         f"curl range fetch for {source.source_id} returned full response after partial chunks"
                     )
-                _require_document(source, response_content, content_type, download_url)
+                _require_document(source, response_content, content_type, final_url)
                 return _DownloadedDocument(
                     source=source,
                     content=response_content,
                     content_type=content_type,
-                    final_url=download_url,
+                    final_url=final_url,
                 )
             if status_code != 206:
                 raise RuntimeError(
@@ -930,12 +943,12 @@ def _download_document_by_curl_ranges(
                 total = range_total
             if not response_content and total is None:
                 break
-    _require_document(source, b"".join(chunks), content_type, download_url)
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
         content_type=content_type,
-        final_url=download_url,
+        final_url=final_url,
     )
 
 
@@ -1039,8 +1052,14 @@ def _is_check_page(content: bytes, content_type: str | None) -> bool:
     return len(" ".join(soup.get_text(" ").split())) <= _CHECK_PAGE_MAX_TEXT
 
 
+def _is_check_host(url: str) -> bool:
+    return urlsplit(url).hostname in {"unblock.federalregister.gov", "validate.perfdrive.com"}
+
+
 def _response_refusal(response: requests.Response) -> str | None:
     """Why a response is a refusal, if its status, headers or error page say so."""
+    if _is_check_host(response.url):
+        return "a check page"
     reason = _refusal_reason(response.status_code, response.headers)
     if reason or response.status_code < 400:
         return reason
@@ -1052,8 +1071,10 @@ def _require_document(
     source: OfficialDocumentSource, content: bytes, content_type: str | None, url: str
 ) -> None:
     """Refuse a served body that is a check or refusal page, not the document."""
-    if _is_check_page(content, content_type):
+    if _is_check_host(url) or _is_check_page(content, content_type):
         raise OfficialDocumentRefusedError(url, "a check page")
+    if not content:
+        raise OfficialDocumentRefusedError(url, "an empty body")
     if (source.source_format or "").lower() != "pdf":
         return
     if not content.startswith(b"%PDF") and _is_html(content, content_type):

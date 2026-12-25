@@ -1118,7 +1118,7 @@ def test_download_document_supports_curl_range_backend(monkeypatch):
     payload = b"%PDF-1.7\nexample"
     commands: list[list[str]] = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, stdout):
         assert check is True
         commands.append(list(command))
         range_index = command.index("-H") + 1
@@ -1142,7 +1142,10 @@ def test_download_document_supports_curl_range_backend(monkeypatch):
             )
         )
         body_path.write_bytes(payload[start : end + 1])
+        assert command[command.index("--write-out") + 1] == "%{url_effective}"
+        return documents_module.subprocess.CompletedProcess(command, 0, effective_url.encode())
 
+    effective_url = "https://example.test/final"
     monkeypatch.setattr(documents_module.subprocess, "run", fake_run)
     source = OfficialDocumentSource(
         source_id="doc",
@@ -1167,6 +1170,12 @@ def test_download_document_supports_curl_range_backend(monkeypatch):
         OFFICIAL_DOCUMENT_USER_AGENT
     ] * 4
     assert all("--insecure" in command for command in commands)
+    assert downloaded.final_url == effective_url
+
+    effective_url = "https://validate.perfdrive.com/check"
+    with pytest.raises(documents_module.OfficialDocumentRefusedError, match="check page"):
+        _download_document(source, session=requests.Session())
+    assert len(commands) == 5
 
 
 class FakeRangeResponse:
@@ -1317,19 +1326,20 @@ def test_download_document_by_ranges_rejects_full_after_partial_and_empty_unknow
             chunk_size=2,
         )
 
-    downloaded = _download_document_by_ranges(
-        source,
-        "https://example.test/file",
-        session=FakeRangeSession([FakeRangeResponse(206, b"", content_range="bytes 0-0/*")]),
-        headers=None,
-        verify=True,
-        chunk_size=2,
-    )
-    assert downloaded.content == b""
+    with pytest.raises(documents_module.OfficialDocumentRefusedError, match="empty body"):
+        _download_document_by_ranges(
+            source,
+            "https://example.test/file",
+            session=FakeRangeSession([FakeRangeResponse(206, b"", content_range="bytes 0-0/*")]),
+            headers=None,
+            verify=True,
+            chunk_size=2,
+        )
 
 
 def test_get_with_retries_retries_retryable_status(monkeypatch) -> None:
     class RetryableResponse:
+        url = "https://example.test/file"
         headers: dict[str, str] = {}
         content = b""
 
@@ -1377,7 +1387,7 @@ def test_download_document_by_curl_ranges_handles_error_edges(monkeypatch) -> No
     responses: list[tuple[int, str | None, bytes]] = []
     commands: list[list[str]] = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, stdout):
         assert check is True
         commands.append(list(command))
         status, content_range, body = responses.pop(0)
@@ -1392,6 +1402,7 @@ def test_download_document_by_curl_ranges_handles_error_edges(monkeypatch) -> No
             header_lines.append(f"Content-Range: {content_range}")
         header_path.write_text("\r\n".join([*header_lines, "", ""]))
         body_path.write_bytes(body)
+        return documents_module.subprocess.CompletedProcess(command, 0, command[-1].encode())
 
     monkeypatch.setattr(documents_module.subprocess, "run", fake_run)
 
@@ -1439,14 +1450,14 @@ def test_download_document_by_curl_ranges_handles_error_edges(monkeypatch) -> No
         )
 
     responses[:] = [(206, "bytes 0-0/*", b"")]
-    downloaded = _download_document_by_curl_ranges(
-        source,
-        "https://example.test/file",
-        headers=None,
-        verify=True,
-        chunk_size=2,
-    )
-    assert downloaded.content == b""
+    with pytest.raises(documents_module.OfficialDocumentRefusedError, match="empty body"):
+        _download_document_by_curl_ranges(
+            source,
+            "https://example.test/file",
+            headers=None,
+            verify=True,
+            chunk_size=2,
+        )
 
 
 def test_legacy_word_document_text_uses_tool_and_reports_errors(monkeypatch) -> None:
