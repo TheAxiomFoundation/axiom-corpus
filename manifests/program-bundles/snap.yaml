@@ -66,7 +66,7 @@ tiers:
     known_sources: 12
     in_scope_by_layer:
       federal: 238
-      state: 8796
+      state: 8789
 layers:
 - jurisdiction: us
   screener:
@@ -92919,7 +92919,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-1-family-employment-program-fep-general-information-htm
     name: 205-1 Family Employment Program (FEP) - General Information
@@ -93049,7 +93050,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-207-snap-general-information-htm
     name: 207 SNAP - General Information
@@ -93397,7 +93399,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-household-composition-fep-htm
     name: 221 Household Composition - FEP
@@ -93506,7 +93509,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-10-joint-custody-and-absence-fep-htm
     name: 221-10 Joint Custody and Absence - FEP
@@ -94419,7 +94423,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-participation-requirements-htm
     name: 321 Participation Requirements
@@ -97106,7 +97111,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-640-forms-of-payment-htm
     name: 640 Forms of Payment
@@ -99206,7 +99212,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m
     name: Table 2 - SNAP Monthly Income Limits and Maximum Assistance Amounts

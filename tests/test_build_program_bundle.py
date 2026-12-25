@@ -1359,6 +1359,35 @@ def test_manual_topics_distinguish_snap_and_cash(tmp_path, monkeypatch):
     assert all(d["reason"] for d in full[:2])
 
 
+@pytest.mark.parametrize(
+    "title, other_program",
+    [
+        ("205 Financial Assistance - General Information", True),
+        ("205-10 State Supplemental Payments to SSI Recipients - General Information", True),
+        ("220 Household Composition - Financial Programs", True),
+        ("221-9 Marriage - Financial Assistance", True),
+        ("320 Financial Assistance Participation Requirements", True),
+        (
+            "630-4 Non-Emergency Transportation Reimbursement for Medicaid Eligible Individuals",
+            True,
+        ),
+        ("Table 1 - Financial Monthly Income Limits and Maximum Assistance Amounts", True),
+        # Income that counts for SNAP, not a rule of another program.
+        ("425-2 Financial Assistance Payments", False),
+    ],
+)
+def test_utah_topic_on_another_program(title, other_program):
+    doc = {
+        "citation_path": "us-ut/manual/dws/eligibility-manual/topic",
+        "title": title,
+        "metadata": {
+            "includes_snap_policy": True,
+            "document_subtype": "integrated_eligibility_manual_topic",
+        },
+    }
+    assert bundle.other_program_topic(doc) is other_program
+
+
 def test_manual_landing_page(tmp_path, monkeypatch):
     doc = {
         "citation_path": "us-ca/manual/home",

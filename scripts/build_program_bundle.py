@@ -652,7 +652,8 @@ def other_program_topic(doc: dict) -> bool:
             re.search(
                 r"\b(child care|FEP|ESCC|RCA|GA|AA|EA|TANF|family employment program|"
                 r"(general|adoption|emergency|refugee (transitional )?cash) assistance|"
-                r"financial$)\b",
+                r"financial (assistance(?! payments)|programs|monthly income limits)|"
+                r"medicaid|state supplemental payments|financial$)\b",
                 title,
                 re.I,
             )
