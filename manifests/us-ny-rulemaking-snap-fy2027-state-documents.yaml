@@ -1,0 +1,97 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: ny-dos-state-register-2026-10-21-tda-42-26-00001-ep
+  jurisdiction: us-ny
+  document_class: rulemaking
+  citation_path: us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep
+  title: 'New York State Register, October 21, 2026, I.D. No. TDA-42-26-00001-EP: text of the emergency/proposed rule, effective 2026-10-01, on the Standard Utility Allowances (SUAs) for SNAP, 18 NYCRR 387.12(f)(3)(v)(a)-(c)'
+  source_url: https://dos.ny.gov/system/files/documents/2026/10/102126.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep.pdf
+  extraction:
+    # The text of the rule and the day on which it expires, out of an issue of 100 pages.
+    # single_block keeps the printed lines, so a word split at a line end can still be read as one word.
+    segmentation: single_block
+    page_windows:
+    - start_page: 26
+      end_page: 26
+      start_at_pattern: '^Text of emergency/proposed rule: '
+      stop_at_pattern: ^Text of rule and any required statements
+    text_replacements:
+      ﬁ: fi
+      ﬂ: fl
+  metadata: &notice
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance
+    official_publisher: New York Department of State (New York State Register)
+    document_subtype: state_register_emergency_and_proposed_rule_notice
+    document_number: I.D. No. TDA-42-26-00001-EP
+    filing_number: Filing No. 954
+    edition: New York State Register, October 21, 2026
+    register_pages: PDF pages 26 to 28 (printed pages 20 to 22)
+    publication_date: '2026-10-21'
+    filing_date: '2026-10-01'
+    effective_start: '2026-10-01'
+    emergency_rule_expires: '2026-12-29'
+    amends: 18 NYCRR 387.12(f)(3)(v)(a)-(c) (us-ny/regulation/18-nycrr/387/12/f/3/v)
+    program: SNAP
+    fiscal_year: '2027'
+    source_discovery_group: us-ny/rulemaking/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    amendment_notation: words in brackets are deleted and words in italics are new (key on PDF page 7 of the issue); the rows keep the brackets and don't show the italics
+    caveat: an emergency rule, in force from October 1, 2026, that expires on December 29, 2026, and a proposed rule at the same time; a year or amount in brackets is the old one, and the one right after the brackets is the new one
+    source_last_modified: '2026-10-20'
+    source_sha256: 425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0
+- source_id: ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice
+  jurisdiction: us-ny
+  document_class: rulemaking
+  citation_path: us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep-notice
+  title: 'New York State Register, October 21, 2026, I.D. No. TDA-42-26-00001-EP: filing and effective days, reasons and purpose of the emergency/proposed rule on the Standard Utility Allowances (SUAs) for SNAP'
+  source_url: https://dos.ny.gov/system/files/documents/2026/10/102126.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice.pdf
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 26
+      end_page: 26
+      start_at_pattern: ^Office of Temporary and$
+      stop_at_pattern: '^Text of emergency/proposed rule: '
+    text_replacements:
+      ﬁ: fi
+      ﬂ: fl
+  metadata: *notice
+- source_id: ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements
+  jurisdiction: us-ny
+  document_class: rulemaking
+  citation_path: us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep-statements
+  title: 'New York State Register, October 21, 2026, I.D. No. TDA-42-26-00001-EP: contact, comment period, regulatory impact statement and analyses of the emergency/proposed rule on the Standard Utility Allowances (SUAs) for SNAP'
+  source_url: https://dos.ny.gov/system/files/documents/2026/10/102126.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements.pdf
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 26
+      end_page: 28
+      start_at_pattern: ^Text of rule and any required statements
+      stop_at_pattern: ^Workers’ Compensation Board$
+    drop_lines:
+    - Rule Making Activities
+    - NYS Register/October 21, 2026
+    drop_line_patterns:
+    - ^\d{1,3}$
+    # The last three put back spaces that are printed on page 27 and that the text layer leaves out.
+    text_replacements:
+      ﬁ: fi
+      ﬂ: fl
+      CPIAll Items: CPI All Items
+      SUAvalues: SUA values
+      2026.Additionally: 2026. Additionally
+  metadata: *notice

@@ -1,0 +1,25 @@
+{
+  "scope": "us-ma/guidance/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ma-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 4,
+  "provisions_sha256": "376bfe8cb1735c42ebfebdb6704aa8003dc175f5d027ded619955b279e34b62b",
+  "inventory_sha256": "41c2a89f9a827fd6d82c49aadf9e25b69fa2d7848ed245e6d0f1bf6ad2da7683",
+  "coverage_sha256": "d37abe7020de762a0ae0bc6133410285eb8969f74717f37c809027b283128199",
+  "expect": {
+    "us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027": {
+      "page-1": [
+        "Effective 10/01/2026",
+        "The Standard Utility Allowances (SUA) as referenced at 106 CMR 364.945.",
+        "Heating/Cooling SUA Nonheating SUA Phone SUA $945 $575 $66",
+        "The SUAs listed above do not apply to Bay State CAP households."
+      ]
+    },
+    "us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027": {
+      "page-1": [
+        "Effective 10/01/2026",
+        "as referenced at 106 CMR 366.910.",
+        "The Bay State CAP Standard Utility Allowance is $945."
+      ]
+    }
+  }
+}

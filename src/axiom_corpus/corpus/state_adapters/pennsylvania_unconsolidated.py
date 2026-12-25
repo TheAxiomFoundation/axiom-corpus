@@ -19,6 +19,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -252,6 +253,16 @@ def parse_pennsylvania_unconsolidated_article_html(
         body_text = "\n".join(body_lines).strip() or None
         notes = tuple(line for line in body_lines if _is_note(line))
         history = tuple(line for line in body_lines if _is_source_history(line, section))
+        # Keep notes and history in the printed body, outside the status decision.
+        law = "\n".join(line for line in body_lines if line not in notes and line not in history)
+        status = section_label(heading, law, "repealed", "expired")
+        # A heading with a label of its own goes first ("Expired."). Otherwise a whole notice
+        # decides: the law's place, or without any the last line of the history, or without
+        # history the heading ("This section is hereby repealed.").
+        notice = law or (history[-1] if history else heading) or ""
+        if not status and "added" not in notice.lower():
+            notice = re.sub(", effective immediately", "", notice, flags=re.I)
+            status = section_label(None, notice, "repealed", "expired")
         provisions.append(
             PennsylvaniaUnconsolidatedProvision(
                 kind="section",
@@ -266,7 +277,7 @@ def parse_pennsylvania_unconsolidated_article_html(
                 ordinal=ordinal,
                 source_history=history,
                 notes=notes,
-                status=_section_status(heading, body_text),
+                status=status,
             )
         )
     if len(provisions) == 2:
@@ -554,15 +565,6 @@ def _purdons_identifier(article: int, section: str) -> str | None:
     if dot:
         number = f"{number}.{suffix}"
     return f"72 P.S. \u00a7 {number}"
-
-
-def _section_status(heading: str | None, body: str | None) -> str | None:
-    joined = f"{heading or ''} {body or ''}".lower()
-    if "repealed" in joined[:300]:
-        return "repealed"
-    if "expired" in joined[:300]:
-        return "expired"
-    return None
 
 
 def _is_note(text: str) -> bool:

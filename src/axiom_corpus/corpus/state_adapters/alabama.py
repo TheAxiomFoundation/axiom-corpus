@@ -6,7 +6,7 @@ import json
 import re
 import time
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -18,6 +18,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -37,6 +38,23 @@ _PREFIX_RE = re.compile(
     r"(?P<display_id>\S+)\s*(?P<heading>.*)$",
     re.I,
 )
+# What the publisher adds to a repeal notice and the shared status rule doesn't know. Only
+# the status is decided without it: the stored text keeps every word.
+_NOTICE_NOTE_RE = re.compile(
+    r"As to effective date,? see the Code Commissioner’s Notes(?: in the (?:code )?supplement)?"
+    r"|upon enactment by 35th jurisdiction of the Interstate Compact for Juveniles"
+)
+# A repeal that the publisher prints in the title or above the former text. Its day follows.
+_ACT_NOTICE_RE = re.compile(
+    r"\b(?:T?HIS (?:CODE )?SECTION (?:WAS )?)?REPEALED (?:IN THE \d{4} [A-Z ]+ SESSION )?"
+    r"(?:(?:BY|PER) ACT \d{4}-\d+|(?=EFFECTIVE\b|FOR TAXABLE YEARS\b))(?P<when>.*)",
+    re.I,
+)
+_REPEAL_DAY_RE = re.compile(
+    r"\b(?:EFFECTIVE|BEGINNING|AFTER) ([A-Z]{3})[A-Z]*\.? (\d{1,2}, \d{4})(?!,? UNLESS\b)", re.I
+)
+_TITLE_10_NOTICE = "All provisions of Title 10 have been repealed or transferred to Title 10A"
+_SECTION_SIGN_RE = re.compile(r"&(?:amp;)?sect;")
 
 _SCAFFOLD_QUERY = """
 query codeOfAlabamaScaffold {
@@ -388,7 +406,8 @@ def extract_alabama_code(
             errors.append(f"node {node.code_id}: missing citation path")
             continue
         citation_path = node.citation_path
-        metadata = _alabama_metadata(node)
+        body = _content_text(node.content_html)
+        metadata = _alabama_metadata(node, body, expression_date_text)
         if node.code_id in gap_code_ids:
             # An inventory item without a provision: coverage lists it in
             # missing_from_provisions, so the run cannot read complete.
@@ -440,7 +459,7 @@ def extract_alabama_code(
             source_as_of=source_as_of_text,
             expression_date=expression_date_text,
             kind=node.kind,
-            body=_content_text(node.content_html),
+            body=body,
             heading=node.heading,
             legal_identifier=node.legal_identifier,
             parent_citation_path=node.parent_citation_path,
@@ -803,7 +822,7 @@ def _alabama_path_token(node: AlabamaNode) -> str:
     return f"{node.kind}-{_slug(display)}"
 
 
-def _alabama_metadata(node: AlabamaNode) -> dict[str, Any]:
+def _alabama_metadata(node: AlabamaNode, body: str | None, as_of: str) -> dict[str, Any]:
     metadata: dict[str, Any] = {
         "kind": node.kind,
         "code_id": node.code_id,
@@ -822,7 +841,7 @@ def _alabama_metadata(node: AlabamaNode) -> dict[str, Any]:
         "section_range": node.section_range,
         "effective_date": node.effective_date,
         "supersession_date": node.supersession_date,
-        "status": _alabama_status(node),
+        "status": _alabama_status(node, body, as_of),
     }
     metadata.update({key: value for key, value in optional.items() if value})
     references = _alabama_references_to(node)
@@ -855,9 +874,34 @@ def _alabama_references_to(node: AlabamaNode) -> tuple[str, ...]:
     return tuple(_dedupe_preserve_order(refs))
 
 
-def _alabama_status(node: AlabamaNode) -> str | None:
-    text = " ".join(part for part in [node.title, node.content_html, node.history] if part)
-    return "repealed" if "repealed" in text.lower() else None
+def _alabama_status(node: AlabamaNode, body: str | None, as_of: str) -> str | None:
+    if node.kind != "section":
+        # A chapter or an article prints only its title, such as "Repealed. Aeronautics."
+        return "repealed" if "repealed" in (node.title or "").lower() else None
+    notice = _SECTION_SIGN_RE.sub("§", body or "").replace(_TITLE_10_NOTICE, "Repealed")
+    whole = section_label(node.heading, _NOTICE_NOTE_RE.sub("", notice), "repealed")
+    # The former text often stays below a notice, and the shared rule doesn't compare days.
+    # So the section is repealed only if no notice names a day that is still to come.
+    found = (_ACT_NOTICE_RE.search(node.heading or ""), _ACT_NOTICE_RE.match(notice))
+    whens = [match["when"] for match in found if match] + ([notice] if whole else [])
+    past = [_alabama_repeal_is_past(when, as_of) for when in whens]
+    if False in past:
+        return None
+    # A bare "[Repealed]" in the title counts too: the publisher often prints it over the former text.
+    label = section_label(node.heading, None, "repealed")
+    return "repealed" if whole or ((label or past) and all(past)) else None
+
+
+def _alabama_repeal_is_past(when: str, as_of: str) -> bool | None:
+    """Whether a repeal had taken effect on ``as_of``, or None if its day can't be read."""
+    if not re.search(r"\b(?:effective|years)\b", when, re.I):
+        return True
+    if (day := _REPEAL_DAY_RE.search(when)) is None:
+        return None
+    try:
+        return datetime.strptime(" ".join(day.groups()), "%b %d, %Y").date().isoformat() <= as_of
+    except ValueError:
+        return None
 
 
 def _alabama_source_url(node: AlabamaNode) -> str:

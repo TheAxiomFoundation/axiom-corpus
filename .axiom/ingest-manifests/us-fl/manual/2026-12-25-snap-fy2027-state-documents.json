@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-fl/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "b0251bf4072320183bafab82d44db310c528193cb22ed8513348a85570bdce8a"
+    },
+    {
+      "path": "data/corpus/inventory/us-fl/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "221d5f2b3d18595e78441bfec5d3365e8c0b05c9ab235d29f7231b9392bb6fa2"
+    },
+    {
+      "path": "data/corpus/provisions/us-fl/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "eeea74dcc1906d5338dd76e22e78cea5910746cfb0f5fe24bfbc170aa05b8e59"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/manual/2026-12-25-snap-fy2027-state-documents/official-documents/fl-dcf-ess-31176-appendix-a-1-food-assistance-income-elig--edition-2026-10.pdf",
+      "sha256": "1c859c33c1cda0a2598a2ccb41555b81d41c6a85bdc36ee6e80a52f1e4774bc9"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/manual/2026-12-25-snap-fy2027-state-documents/provenance/fl-dcf-ess-31176-appendix-a-1-food-assistance-income-elig--edition-2026-10.json",
+      "sha256": "2d65ae586b3050c5bb6bd94370954ff1404c9688a0593767f848fae9b5b33557"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d05da656ad1d331feed3e88808f66e096286a7b7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-fl-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-fl.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T20:19:25.428675+00:00",
+  "jurisdiction": "us-fl",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wVqOxbkbg3BUeBLNoPMV9RNyu5lRmRjakSWXNsVsR8YW/tbaATGO1v4RPaD65qZITQHh+rp2CPXzDhy7FyXvBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}
