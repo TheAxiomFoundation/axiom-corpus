@@ -2,6 +2,7 @@
 
 import json
 import re
+from hashlib import sha256
 from pathlib import Path
 
 from hypothesis import given
@@ -172,3 +173,26 @@ def test_capture_preserves_loose_text_and_dates(tmp_path):
     assert row["body"] == "loose\n\none\n(1) law\n\ntail"
     assert row["source_as_of"] == "2026-12-01"
     assert row["expression_date"] == "2026-11-30"
+
+
+def test_legacy_fixture_bytes(tmp_path):
+    # All four files from the pre-numbered-lines extractor at 0df81ae2.
+    usc.extract_usc(CorpusArtifactStore(tmp_path), version="v", source_xml=PAGE)
+    assert {
+        str(path.relative_to(tmp_path)): sha256(path.read_bytes()).hexdigest()
+        for path in tmp_path.rglob("*")
+        if path.is_file()
+    } == {
+        "coverage/us/statute/v-title-20.json": (
+            "b27fc2735115c0d5c433f9a4898fa71be641d3a4383d98560596f2d621fe7ab3"
+        ),
+        "inventory/us/statute/v-title-20.json": (
+            "f151e68ddd2345d8453ec244882486faaeec821e95c5db2bc6622caff9c999b6"
+        ),
+        "provisions/us/statute/v-title-20.jsonl": (
+            "59f695682c7968e443ef1664a11c511aec8dec6100b358857d25ecc86032942f"
+        ),
+        "sources/us/statute/v-title-20/uslm/usc20.xml": (
+            "703bf35e2c3c6b63ade19adf7a3dce80a94ec597c5691ea09e04ce85804cbc1b"
+        ),
+    }
