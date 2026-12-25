@@ -319,6 +319,81 @@ def test_positive_multitoken_local_authority_jurisdiction_is_accepted(tmp_path, 
     assert res["ok"] is True
 
 
+_IOWA = "us-ia/regulation/iac/441/41"
+_KENTUCKY = "us-ky/regulation/kar/921/002/016"
+_FLEMISH = "be-vlg/statute/vlaamse-codex-fiscaliteit/article-2.1.4.0.1"
+_MISSOURI = "us-mo/statute/288/288.040"
+_NEW_SCOPE = "2026-12-31-new-capture"
+
+
+@pytest.mark.parametrize(
+    ("document", "rest", "version"),
+    [
+        (_IOWA, "edition-2026-10-07", _NEW_SCOPE),
+        # Only the part has a row. Its sibling keeps the part.
+        (_IOWA, "edition-2026-10-07/block-1", _NEW_SCOPE),
+        # An exception covers its own name: not its neighbor, a longer name or an edition below it.
+        (_KENTUCKY, "version-10143", _NEW_SCOPE),
+        (_IOWA, "edition-2026-01-071", _NEW_SCOPE),
+        (f"{_IOWA}/edition-2026-01-07", "version-2", _NEW_SCOPE),
+        # Only an edition directly below the document class is a collection.
+        ("us/statute/42", "edition-1994", _NEW_SCOPE),
+        ("us/statute/edition-1994/42", "edition-2", _NEW_SCOPE),
+        # A listed statute path is refused outside its own scopes.
+        (_FLEMISH, "version-1536885", _NEW_SCOPE),
+        (_FLEMISH, "version-1536885", "2026-07-04-be-vlg-property-tax-2025"),
+        (_FLEMISH, "version-1536885", None),
+        (_MISSOURI, "version-2019-08-28", _NEW_SCOPE),
+    ],
+)
+def test_negative_edition_below_a_document_is_caught(tmp_path, schema, document, rest, version):
+    path = f"{document}/{rest}"
+    prov = _write_jsonl(tmp_path, [_good_record(path=path, version=version)])
+    res = validate_mod.validate(prov, schema)
+    assert res["ok"] is False
+    assert res["child_variants"] == [f"{path} -> {document}--{rest}"]
+
+
+def test_positive_edition_paths_that_stay_valid(tmp_path, schema):
+    listed = [
+        (path, version)
+        for group in schema["child_variants"]["legacy_statutes"]
+        for path in group["paths"]
+        for version in group["versions"]
+    ]
+    # The list keeps what was stored before the check. It grows only on purpose.
+    assert (len({path for path, _ in listed}), len(listed)) == (14, 27)
+    rows = [
+        *listed,
+        (f"{_FLEMISH}/version-1536885/comment", "2026-07-01-be-vlg-fiscal-code"),
+        (f"{_IOWA}/edition-2026-01-07", _NEW_SCOPE),
+        (f"{_IOWA}/edition-2026-01-07/block-1", _NEW_SCOPE),
+        (f"{_KENTUCKY}/version-10142", _NEW_SCOPE),
+        (f"{_KENTUCKY}/version-10142/section-1", _NEW_SCOPE),
+        ("us/statute/edition-1994", _NEW_SCOPE),
+        ("us/statute/edition-1994/42/606", _NEW_SCOPE),
+        (f"{_IOWA}--edition-2026-01", _NEW_SCOPE),
+        (f"{_IOWA}--edition-2026-01/block-1", _NEW_SCOPE),
+        ("us/guidance/x/conversion-table", _NEW_SCOPE),
+    ]
+    prov = _write_jsonl(tmp_path, [_good_record(path=p, version=version) for p, version in rows])
+    res = validate_mod.validate(prov, schema)
+    assert res["child_variants"] == []
+    assert res["ok"] is True, res
+
+
+def test_main_fails_on_an_edition_below_a_document(tmp_path, capsys):
+    schema_path = tmp_path / "schema.json"
+    schema_path.write_bytes(SCHEMA_PATH.read_bytes())
+    prov = _write_jsonl(tmp_path, [_good_record(path=f"{_IOWA}/edition-2026-10-07")])
+    # New baselines don't make the row pass.
+    for extra in ([], ["--update-baselines"]):
+        args = ["--provisions", str(prov), "--schema", str(schema_path), *extra]
+        assert validate_mod.main(args) == 1
+        shown = capsys.readouterr().out
+        assert f"{_IOWA}/edition-2026-10-07 -> {_IOWA}--edition-2026-10-07" in shown
+
+
 @settings(phases=(Phase.generate,), max_examples=12, deadline=None)
 @given(data=st.data())
 def test_merged_uppercase_ceiling_ignores_version_duplicates_and_order(result, schema, data):

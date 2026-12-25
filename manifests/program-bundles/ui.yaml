@@ -14481,6 +14481,17 @@ layers:
     manifest: manifests/us-ut-manuals.yaml
     scope: in
     part: Benefit amount
+  - key: us-ut/regulation/admin-rules/r994-401
+    name: Utah Admin. Code R994-401, Eligibility for Benefits
+    layer: state
+    citation_path: us-ut/regulation/admin-rules/r994-401
+    source_url: https://adminrules.utah.gov/Rule/2241/51/4501/undefined
+    sources:
+    - manifests/us-ut-ui-tier1-gaps-regulation.yaml
+    manifest: manifests/us-ut-ui-tier1-gaps-regulation.yaml
+    scope: excluded
+    part: Benefit amount
+    reason: Same file already listed at us-ut/regulation/admin-rules/r994/401
 - jurisdiction: us-vt
   screener:
   - key: https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Commerce/Unemployment%20Insurance/Department%20of%20Labor/W~Mat%20Barewicz~Trust%20Fund%20Report~5-6-2026.pdf

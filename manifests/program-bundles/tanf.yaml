@@ -45,7 +45,7 @@ tiers:
       us-vi: 1
     in_scope_by_layer:
       federal: 15
-      state: 529
+      state: 527
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 161
-      state: 5446
+      state: 5443
 layers:
 - jurisdiction: us
   screener:
@@ -3505,6 +3505,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/policy/cdss/tanf/acl-25-36
+    name: 'California Department of Social Services: All County Letter No. 25-36'
+    layer: state
+    citation_path: us-ca/policy/cdss/tanf/acl-25-36
+    source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-36.pdf
+    sources:
+    - manifests/us-ca-cdss-acl-25-36.yaml
+    manifest: manifests/us-ca-cdss-acl-25-36.yaml
+    scope: in
+    part: Other
   - key: us-ca/guidance/marin-county-hhs/general-relief-cash-assistance
     name: 'Marin County HHS: general relief cash assistance'
     layer: state
@@ -20599,6 +20609,16 @@ layers:
     - screener
     - manifests/us-ga-tanf-ccdf-w6-rules.yaml
     scope: in
+  - key: us-ga/guidance/dfcs/tanf/eligibility-requirements/income-resources
+    name: 'Georgia DFCS TANF Eligibility Requirements: Income/Resources'
+    layer: state
+    citation_path: us-ga/guidance/dfcs/tanf/eligibility-requirements/income-resources
+    source_url: https://dfcs.georgia.gov/services/temporary-assistance-needy-families/tanf-eligibility-requirements
+    sources:
+    - manifests/us-ga-tanf-guidance.yaml
+    manifest: manifests/us-ga-tanf-guidance.yaml
+    scope: in
+    part: Assets
   - key: us-ga/policy/acf/tanf-plan/fy2026
     name: Georgia TANF State Plan Renewal FY2026
     layer: state
@@ -30200,7 +30220,8 @@ layers:
     sources:
     - manifests/us-mo-tanf-state-policy-manual.yaml
     manifest: manifests/us-mo-tanf-state-policy-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-mo/manual/dss/tanf/0200-005-00
     name: 'Missouri Temporary Assistance/Case Management Manual: 0200.005.00 Legal Basis'
@@ -45808,7 +45829,8 @@ layers:
     sources:
     - manifests/us-nd-tanf-ccdf-w6-ccap-manual.yaml
     manifest: manifests/us-nd-tanf-ccdf-w6-ccap-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-nd/manual/hhs/ccap/navigation/toc
     name: 'North Dakota HHS CCAP Policy Manual 400-28: official table of contents'
@@ -47243,7 +47265,8 @@ layers:
     sources:
     - manifests/us-nd-tanf-state-policy-manual.yaml
     manifest: manifests/us-nd-tanf-state-policy-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-nd/manual/hhs/tanf/navigation/toc
     name: North Dakota HHS TANF Policy Manual 400-19 official table of contents
@@ -58731,6 +58754,7 @@ layers:
     part: Income
     sources:
     - screener
+    - manifests/us-ut-fep-r986-239-official-document.yaml
     scope: in
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-1b-transitional-fep-cash-assistance-tca-and-extended-servic
     name: 205-1B Transitional FEP Cash Assistance (TCA) and Extended Services
@@ -59636,45 +59660,23 @@ layers:
     - path: us-wa/regulation/388/388-424/388-424-0010
       references: 1
       part: Household and eligibility
-  - key: us-wa/regulation/388/388-450/388-450-0162
-    name: us-wa/regulation/388/388-450/388-450-0162
+  - key: us-wa/regulation/388/388-450
+    name: WAC 388-450 Income
     layer: state
-    citation_path: us-wa/regulation/388/388-450/388-450-0162
+    citation_path: us-wa/regulation/388/388-450
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 3
     scope: in
-    part: Household and eligibility
+    part: Income
     cited:
     - path: us-wa/regulation/388/388-450/388-450-0162
       references: 1
       part: Household and eligibility
-  - key: us-wa/regulation/388/388-450/388-450-0165
-    name: us-wa/regulation/388/388-450/388-450-0165
-    layer: state
-    citation_path: us-wa/regulation/388/388-450/388-450-0165
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-    cited:
     - path: us-wa/regulation/388/388-450/388-450-0165
       references: 1
       part: Income
-  - key: us-wa/regulation/388/388-450/388-450-0170
-    name: us-wa/regulation/388/388-450/388-450-0170
-    layer: state
-    citation_path: us-wa/regulation/388/388-450/388-450-0170
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-    cited:
     - path: us-wa/regulation/388/388-450/388-450-0170
       references: 1
       part: Deductions
@@ -59916,30 +59918,12 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-wa/regulation/388/388-450/388-450-0162
-    name: us-wa/regulation/388/388-450/388-450-0162
+  - key: us-wa/regulation/388/388-450
+    name: WAC 388-450 Income
     layer: state
-    citation_path: us-wa/regulation/388/388-450/388-450-0162
-    source_url: null
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: us-wa/regulation/388/388-450/388-450-0165
-    name: us-wa/regulation/388/388-450/388-450-0165
-    layer: state
-    citation_path: us-wa/regulation/388/388-450/388-450-0165
+    citation_path: us-wa/regulation/388/388-450
     source_url: null
     part: Income
-    sources:
-    - screener
-    scope: in
-  - key: us-wa/regulation/388/388-450/388-450-0170
-    name: us-wa/regulation/388/388-450/388-450-0170
-    layer: state
-    citation_path: us-wa/regulation/388/388-450/388-450-0170
-    source_url: null
-    part: Deductions
     sources:
     - screener
     scope: in
