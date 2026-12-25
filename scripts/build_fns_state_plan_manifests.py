@@ -255,6 +255,8 @@ def scope(jurisdiction: str, version: str) -> dict[str, str]:
 def et_index() -> tuple[Fetched, dict[str, str]]:
     """The FNA index: state name -> state page URL (New Mexico -> its hca.nm.gov PDF)."""
     page = fetch(FNA_INDEX)
+    if page.status != 200:
+        raise SystemExit(f"FNA index {page.url}: expected HTTP 200, got {page.status or page.error}")
     listed: dict[str, str] = {}
     for href, label in links(page.text, FNA):
         if href.startswith(f"{FNA_INDEX}/") and label in STATES.values():
@@ -971,6 +973,12 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
         )
 
     if not documents:
+        refused = [check["status"] for check in checks if check.get("status") in (403, 406)]
+        row["notes"] = (
+            f"The publisher refused the request (HTTP {refused[0]})."
+            if refused
+            else "No plan document was available. See the recorded checks."
+        )
         row.update(status="blocked_primary_source", checks=checks, skipped=skipped)
         return row
     dump_manifest(manifest_path, WIC_VERSION, documents)
