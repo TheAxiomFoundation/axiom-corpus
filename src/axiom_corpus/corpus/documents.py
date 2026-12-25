@@ -46,7 +46,7 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.mpp_subdivisions import split_mpp_subdivisions
+from axiom_corpus.corpus.mpp_subdivisions import check_mpp_heading, split_mpp_subdivisions
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -3076,7 +3076,9 @@ def _extract_labeled_pdf_section_blocks(
             )
         )
         if subdivisions:
-            for part in split_mpp_subdivisions(current_body, section=current_label):
+            for part in split_mpp_subdivisions(
+                current_body, section=current_label, pages=current_body_pages
+            ):
                 part_pages = current_body_pages[part.start : part.end]
                 parent = f".{part.parent_number}" if part.parent_number else ""
                 part_metadata: dict[str, Any] = {
@@ -3142,6 +3144,8 @@ def _extract_labeled_pdf_section_blocks(
             heading_style = line_styles[index] if heading_requires_bold else 0
             consumed_label_heading = False
             if drop_repeated and citation_label == current_citation_label:
+                if subdivisions:
+                    check_mpp_heading(line, page)
                 repeated_heading_text = heading_text
                 consumed_repeated_heading = False
                 if current_label in reserved_labels or label in reserved_labels:
@@ -3176,6 +3180,8 @@ def _extract_labeled_pdf_section_blocks(
                     continuation_line = lines[index][0]
                     if not remaining_heading.startswith(continuation_line):
                         break
+                    if subdivisions:
+                        check_mpp_heading(*lines[index])
                     remaining_heading = remaining_heading.removeprefix(
                         continuation_line
                     ).strip()
@@ -3196,6 +3202,10 @@ def _extract_labeled_pdf_section_blocks(
             # a label folded into body text above has not used it.
             if suffix_key is not None:
                 matched_suffix_keys.add(suffix_key)
+            if subdivisions:
+                check_mpp_heading(line.removesuffix(inline_body), page)
+                if consumed_label_heading:
+                    check_mpp_heading(*lines[index + 1])
             heading_lines = [heading_text] if heading_text else []
             continuation_bodies: list[tuple[str, int]] = []
             index += 1
@@ -3212,6 +3222,8 @@ def _extract_labeled_pdf_section_blocks(
                     ).strip()
                     if not continuation_heading:
                         break
+                    if subdivisions:
+                        check_mpp_heading(continuation_heading, continuation_page)
                     heading_lines.append(continuation_heading)
                     continuation_body = (
                         continuation_match.groupdict().get("body") or ""
@@ -3227,6 +3239,8 @@ def _extract_labeled_pdf_section_blocks(
                 while index < len(lines) and is_heading_continuation(
                     index, heading_style=heading_style
                 ):
+                    if subdivisions:
+                        check_mpp_heading(*lines[index])
                     heading_lines.append(lines[index][0])
                     index += 1
             heading = " ".join(part for part in heading_lines if part)
@@ -7844,11 +7858,13 @@ def _provision_records(
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        identifiers = None
         parent_suffix = block.metadata.get("parent_citation_suffix")
         if parent_suffix is not None:
             # A numbered part (49-025.11) stands beside its section in the path.
             parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
             level = levels.get(parent_citation_path, 0) + 1
+            identifiers = {"corpus:subdivision_of": citation_path.rsplit(".", 1)[0]}
         levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
@@ -7877,6 +7893,7 @@ def _provision_records(
                 level=level,
                 ordinal=block.ordinal,
                 kind=block.kind,
+                identifiers=identifiers,
                 metadata={
                     "kind": block.kind,
                     **metadata,

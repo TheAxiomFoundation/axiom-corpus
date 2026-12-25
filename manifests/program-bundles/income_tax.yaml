@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 157
-      state: 2317
+      state: 2316
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -55,8 +55,8 @@ tiers:
     state_manifests: income-tax|tax-regulations|tax-forms|-tax-|-dor-|revenue|140|1040|-it-|-es$|-es-|ftb|-rtc-
     known_sources: 0
     in_scope_by_layer:
-      federal: 253
-      state: 4831
+      federal: 256
+      state: 4880
 layers:
 - jurisdiction: us
   screener:
@@ -3835,6 +3835,7 @@ layers:
     part: Credits
     sources:
     - screener
+    - manifests/us-irs-individual-income-tax-forms-ty2025.yaml
     scope: in
   - key: us/form/irs/ty2025/f1040sa
     name: Schedule A (Form 1040), Itemized Deductions (2025)
@@ -6047,6 +6048,16 @@ layers:
     manifest: manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
     scope: in
     part: Deductions
+  - key: us/form/irs/ty2025/i8995a
+    name: Instructions for Form 8995-A, Qualified Business Income Deduction (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/i8995a
+    source_url: https://www.irs.gov/forms-pubs/about-form-8995-a
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
+    scope: in
+    part: Deductions
   - key: us/form/irs/ty2026/f1040es
     name: Form 1040-ES, Estimated Tax for Individuals (2026)
     layer: federal
@@ -6107,6 +6118,26 @@ layers:
     manifest: manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
     scope: in
     part: Income
+  - key: us/form/irs/ty2025/f1040s1
+    name: Schedule 1 (Form 1040), Additional Income and Adjustments to Income (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/f1040s1
+    source_url: https://www.irs.gov/forms-pubs/schedules-for-form-1040
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Rates
+  - key: us/form/irs/ty2025/f1040s2
+    name: Schedule 2 (Form 1040), Additional Taxes (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/f1040s2
+    source_url: https://www.irs.gov/forms-pubs/schedules-for-form-1040
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Rates
   - key: us/form/irs/ty2025/i1040sca
     name: Instructions for Schedule A (Form 1040), Itemized Deductions (2025)
     layer: federal
@@ -14579,6 +14610,36 @@ layers:
     manifest: manifests/us-ca-2025-ftb-3514-booklet.yaml
     scope: in
     part: Credits
+  - key: us-ca/form/individual-income-tax/2025/3514-eitc-worksheet
+    name: 2025 FTB 3514 Instructions, Step 6 — California Earned Income Tax Credit Worksheet
+    layer: state
+    citation_path: us-ca/form/individual-income-tax/2025/3514-eitc-worksheet
+    source_url: https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.pdf
+    sources:
+    - manifests/us-ca-2025-ftb-3514-booklet.yaml
+    manifest: manifests/us-ca-2025-ftb-3514-booklet.yaml
+    scope: in
+    part: Credits
+  - key: us-ca/form/individual-income-tax/2025/3514
+    name: 2025 Form FTB 3514, California Earned Income Tax Credit
+    layer: state
+    citation_path: us-ca/form/individual-income-tax/2025/3514
+    source_url: https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.pdf
+    sources:
+    - manifests/us-ca-2025-ftb-3514-booklet.yaml
+    manifest: manifests/us-ca-2025-ftb-3514-booklet.yaml
+    scope: in
+    part: Credits
+  - key: us-ca/form/individual-income-tax/2025/3514-eitc-table
+    name: 2025 Earned Income Tax Credit Table (FTB 3514 booklet)
+    layer: state
+    citation_path: us-ca/form/individual-income-tax/2025/3514-eitc-table
+    source_url: https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.pdf
+    sources:
+    - manifests/us-ca-2025-ftb-3514-booklet.yaml
+    manifest: manifests/us-ca-2025-ftb-3514-booklet.yaml
+    scope: in
+    part: Credits
   - key: us-ca/form/individual-income-tax/2025/540-tax-table
     name: 2025 California Tax Table
     layer: state
@@ -20922,6 +20983,18 @@ layers:
     manifest: manifests/us-hi-individual-income-tax-forms-ty2025-closure.yaml
     scope: in
     part: Income
+  - key: us-hi/guidance/dotax/ty2025/tax-tables-and-rate-schedules
+    name: 2025 Tax Tables and Tax Rate Schedules (individual tax tables for taxable years beginning after December
+      31, 2024)
+    layer: state
+    citation_path: us-hi/guidance/dotax/ty2025/tax-tables-and-rate-schedules
+    source_url: https://files.hawaii.gov/tax/forms/2025/25table-on.pdf
+    sources:
+    - manifests/us-hi-individual-income-tax-guidance-ty2026-amounts.yaml
+    manifest: manifests/us-hi-individual-income-tax-guidance-ty2026-amounts.yaml
+    scope: excluded
+    part: Rates
+    reason: Same file already listed at us-hi/form/dotax/ty2025/tax-tables
 - jurisdiction: us-id
   screener:
   - key: us-id/form/istc/ty2025/form-39r
@@ -21790,6 +21863,17 @@ layers:
     manifest: manifests/us-id-tax-forms.yaml
     scope: in
     part: Other
+  - key: us-id/form/tax_forms/tax.idaho.gov/wp-content/uploads/forms/ein00046/ein00046_03-02-2026
+    name: EIN00046_03-02-2026
+    layer: state
+    citation_path: us-id/form/tax_forms/tax.idaho.gov/wp-content/uploads/forms/ein00046/ein00046_03-02-2026
+    source_url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+    sources:
+    - manifests/us-id-tax-forms.yaml
+    manifest: manifests/us-id-tax-forms.yaml
+    scope: excluded
+    part: Other
+    reason: Same file already listed at us-id/form/istc/ty2025/individual-income-tax-instructions
   - key: us-id/form/istc/ty2021/form-24-efo00086-2021-09-15
     name: EFO00086_09-15-2021
     layer: state
@@ -23974,6 +24058,7 @@ layers:
     part: Deductions
     sources:
     - screener
+    - manifests/us-in-individual-income-tax-forms-ty2025.yaml
     scope: in
   - key: us-in/form/dor/ty2025/it-40rnr
     name: 2025 Form IT-40RNR, Reciprocal Nonresident Indiana Individual Income Tax Return (State Form 44406, R24
@@ -24795,6 +24880,16 @@ layers:
     sources:
     - manifests/us-in-income-tax-w7-forms.yaml
     manifest: manifests/us-in-income-tax-w7-forms.yaml
+    scope: in
+    part: Income
+  - key: us-in/form/dor/ty2025/it-40
+    name: Form IT-40, Indiana Full-Year Resident Individual Income Tax Return (2025)
+    layer: state
+    citation_path: us-in/form/dor/ty2025/it-40
+    source_url: https://www.in.gov/dor/tax-forms/individual/current/
+    sources:
+    - manifests/us-in-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-in-individual-income-tax-forms-ty2025.yaml
     scope: in
     part: Income
   - key: us-in/statute/session-laws/2026/sb0243
@@ -42736,6 +42831,17 @@ layers:
     manifest: manifests/us-mn-individual-income-tax-forms-ty2025-closure.yaml
     scope: in
     part: Income
+  - key: us-mn/guidance/department-of-revenue/ty2026/inflation-adjusted-amounts
+    name: Inflation Adjusted Amounts for 2026 (tax year 2026 inflation-adjusted amounts)
+    layer: state
+    citation_path: us-mn/guidance/department-of-revenue/ty2026/inflation-adjusted-amounts
+    source_url: https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf
+    sources:
+    - manifests/us-mn-individual-income-tax-guidance-ty2026-amounts.yaml
+    manifest: manifests/us-mn-individual-income-tax-guidance-ty2026-amounts.yaml
+    scope: excluded
+    part: Other
+    reason: Same file already listed at us-mn/guidance/department-of-revenue/inflation-adjusted-amounts/2026/income-tax-brackets
   - key: us-mn/guidance/department-of-revenue/ty2026/income-tax-rates-and-brackets
     name: Income Tax Rates and Brackets (tax year 2026)
     layer: state
@@ -49666,6 +49772,16 @@ layers:
     manifest: manifests/us-nv-individual-income-tax-zero-liability.yaml
     scope: in
     part: Other
+  - key: us-nv/statute/constitution/article-10/section-1/source-note
+    name: Nevada Constitution Article 10, Section 1, Amendment History
+    layer: state
+    citation_path: us-nv/statute/constitution/article-10/section-1/source-note
+    source_url: https://www.leg.state.nv.us/Const/NVConst.html
+    sources:
+    - manifests/us-nv-individual-income-tax-zero-liability.yaml
+    manifest: manifests/us-nv-individual-income-tax-zero-liability.yaml
+    scope: in
+    part: Other
 - jurisdiction: us-nh
   screener:
   - key: us-nh/guidance/dra/tir-2025-001
@@ -51979,6 +52095,26 @@ layers:
     manifest: manifests/us-nm-individual-income-tax-forms-ty2025.yaml
     scope: in
     part: Income
+  - key: us-nm/form/trd/ty2025/pit-1-instructions
+    name: Form PIT-1, New Mexico Personal Income Tax Return Instructions (2025)
+    layer: state
+    citation_path: us-nm/form/trd/ty2025/pit-1-instructions
+    source_url: https://www.tax.newmexico.gov/individuals/online-services-overview/personal-income-tax-forms/
+    sources:
+    - manifests/us-nm-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-nm-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Income
+  - key: us-nm/form/trd/ty2025/tax-look-up-table
+    name: New Mexico Personal Income Tax Look Up Table (2025)
+    layer: state
+    citation_path: us-nm/form/trd/ty2025/tax-look-up-table
+    source_url: https://www.tax.newmexico.gov/individuals/online-services-overview/personal-income-tax-forms/
+    sources:
+    - manifests/us-nm-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-nm-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Income
   - key: us-nm/guidance/trd/ty2026/fyi-104-withholding-tax
     name: FYI-104 New Mexico Withholding Tax, effective January 1, 2026
     layer: state
@@ -52323,31 +52459,20 @@ layers:
     - path: us-ny/guidance/tax/vita-and-tce
       references: 1
       part: Income
-  - key: us-ny/regulation/20-nycrr/112/2
-    name: us-ny/regulation/20-nycrr/112/2
+  - key: us-ny/regulation/20-nycrr/112
+    name: New York Adjusted Gross Income of a Resident Individual
     layer: state
-    citation_path: us-ny/regulation/20-nycrr/112/2
+    citation_path: us-ny/regulation/20-nycrr/112
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Income
     cited:
     - path: us-ny/regulation/20-nycrr/112/2
       references: 1
       part: Income
-  - key: us-ny/regulation/20-nycrr/112/3
-    name: us-ny/regulation/20-nycrr/112/3
-    layer: state
-    citation_path: us-ny/regulation/20-nycrr/112/3
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-    cited:
     - path: us-ny/regulation/20-nycrr/112/3
       references: 1
       part: Deductions
@@ -52845,23 +52970,15 @@ layers:
     - screener
     - manifests/us-ny-income-tax-w6-guidance.yaml
     scope: in
-  - key: us-ny/regulation/20-nycrr/112/2
-    name: us-ny/regulation/20-nycrr/112/2
+  - key: us-ny/regulation/20-nycrr/112
+    name: New York Adjusted Gross Income of a Resident Individual
     layer: state
-    citation_path: us-ny/regulation/20-nycrr/112/2
+    citation_path: us-ny/regulation/20-nycrr/112
     source_url: null
     part: Income
     sources:
     - screener
-    scope: in
-  - key: us-ny/regulation/20-nycrr/112/3
-    name: us-ny/regulation/20-nycrr/112/3
-    layer: state
-    citation_path: us-ny/regulation/20-nycrr/112/3
-    source_url: null
-    part: Deductions
-    sources:
-    - screener
+    - manifests/us-ny-income-tax-regulations.yaml
     scope: in
   - key: us-ny/statute/TAX/601
     name: N.Y. Tax Law § 601. Imposition of tax
@@ -52942,6 +53059,441 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ny/regulation/20-nycrr/101
+    name: Imposition of Ordinary Tax
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/101
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I5f9f85e0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/105
+    name: Accounting Periods and Methods and Resident Defined
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/105
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I5fb57ee0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/106
+    name: Credits Against New York State Personal Income Tax
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/106
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6025f3f0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Credits
+  - key: us-ny/regulation/20-nycrr/107
+    name: Meaning of Terms
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/107
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I606b8870bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/111
+    name: New York Taxable Income of a Resident Individual
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/111
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I607a7c90bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/113
+    name: New York Deduction of a Resident Individual
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/113
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I614a9dd0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Deductions
+  - key: us-ny/regulation/20-nycrr/114
+    name: New York Standard Deduction of a Resident Individual
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/114
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I614df930bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Deductions
+  - key: us-ny/regulation/20-nycrr/115
+    name: New York Itemized Deduction of a Resident Individual
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/115
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6151f0d0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Deductions
+  - key: us-ny/regulation/20-nycrr/116
+    name: New York Exemptions of a Resident Individual
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/116
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6176ddf0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Deductions
+  - key: us-ny/regulation/20-nycrr/117
+    name: Resident Partners
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/117
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I618a65f0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/118
+    name: New York Taxable Income of a Resident Estate or Trust
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/118
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I61b93e20bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/119
+    name: New York Fiduciary Adjustment
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/119
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I61caf160bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/120
+    name: Resident Credits for Income Taxes of Another State, a Political Subdivision of Another State, the District
+      of Columbia, or a Province of Canada
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/120
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I61f842f0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Credits
+  - key: us-ny/regulation/20-nycrr/121
+    name: Credit to Resident Beneficiary of Trust Receiving Accumulation Distribution
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/121
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I620d5190bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Credits
+  - key: us-ny/regulation/20-nycrr/122
+    name: New York State Minimum Taxable Income of Residents
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/122
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6218c340bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/124
+    name: Computation of Separate Tax on the Ordinary Income Portion of Lump Sum Distributions Received by Resident
+      Individuals, Estates and Trusts
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/124
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I623a06e0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Rates
+  - key: us-ny/regulation/20-nycrr/132
+    name: New York Adjusted Gross Income of a Nonresident Individual
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/132
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6248fb00bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/137
+    name: Nonresident Partners
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/137
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I62e82130bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/138
+    name: New York Taxable Income of a Nonresident Estate or Trust
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/138
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I62f603e0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/139
+    name: Share of a Nonresident Estate, Trust or Beneficiary in Income from New York State Sources
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/139
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6302fc30bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/140
+    name: Credit to Nonresident Beneficiary of Trust Receiving Accumulation Distribution
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/140
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I63112d00bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Credits
+  - key: us-ny/regulation/20-nycrr/141
+    name: New York State Minimum Taxable Income of Nonresidents
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/141
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I63174780bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/142
+    name: Computation of Separate Tax on the Ordinary Income Portion of Lump Sum Distributions Received by Nonresident
+      Individuals, Estates and Trusts
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/142
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6321a7c0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Rates
+  - key: us-ny/regulation/20-nycrr/151
+    name: New York State Income Tax Returns and Liabilities
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/151
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6352c9e0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/152
+    name: Time and Place for Filing New York State Income Tax Returns and Payment of Income Tax
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/152
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I63a556b0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/153
+    name: Signing of New York State Income Tax Returns, Statements and Other Documents
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/153
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I63d603a0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/154
+    name: Change of Resident Status During Year
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/154
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I63e2fbf0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Filing and household
+  - key: us-ny/regulation/20-nycrr/157
+    name: Extensions of Time
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/157
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I6452adb0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/158
+    name: Requirements Concerning New York State Income Tax Returns, Notices, Records and Statements
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/158
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I646683d0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/159
+    name: Report of Change in Federal Taxable Income, Items of Tax Preference, Total Taxable Amount or Ordinary
+      Income Portion of a Lump Sum Distribution, Income Tax Withholding, Disallowance of Refund Claim or Credit
+      for Employment-Related Expenses
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/159
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I649c60e0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Credits
+  - key: us-ny/regulation/20-nycrr/161
+    name: Change of Election
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/161
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I64ca9cd0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/163
+    name: Estimated Personal Income Tax Due Upon the Sale or Transfer of Real Property by a Nonresident Taxpayer
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/163
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I64d990f0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/171
+    name: Requirement of Withholding New York State Personal Income Tax from Wages
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/171
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I64f11090bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/172
+    name: New York State Information Statement for Employee
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/172
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I653ac3c0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/173
+    name: Credit for New York State Personal Income Tax Withheld
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/173
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65459930bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Credits
+  - key: us-ny/regulation/20-nycrr/174
+    name: New York State Employer's Returns and Payment of Withheld New York State Personal Income Taxes
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/174
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I654e24b0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/175
+    name: Employer's Liability for Withheld New York State Personal Income Taxes
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/175
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65884780bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/176
+    name: Employer's Failure to Withhold New York State Personal Income Taxes
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/176
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65912120bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/177
+    name: Designation of Third Parties to Perform Acts Required of Employers
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/177
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65b63550bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/178
+    name: Liability of Third Parties Paying or Providing for Wages
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/178
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65c63ae0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
+  - key: us-ny/regulation/20-nycrr/185
+    name: Additions to Tax and Civil Penalties
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/185
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65ce9f50bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/200
+    name: Miscellaneous
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/200
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65f4c4f0bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Other
+  - key: us-ny/regulation/20-nycrr/201
+    name: Verification of Income
+    layer: state
+    citation_path: us-ny/regulation/20-nycrr/201
+    source_url: https://govt.westlaw.com/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations?guid=I65ff9a60bb0a11ddbc9eb83b015f151b&originationContext=documenttoc&transitionType=Default&contextData=(sc.Default)
+    sources:
+    - manifests/us-ny-income-tax-regulations.yaml
+    manifest: manifests/us-ny-income-tax-regulations.yaml
+    scope: in
+    part: Income
   - key: us-ny/form/tax/ty2021/it-196-i
     name: 2021 Instructions for Form IT-196, New York Itemized Deductions
     layer: state
@@ -82455,6 +83007,7 @@ layers:
     part: Credits
     sources:
     - screener
+    - manifests/us-ut-individual-income-tax-forms-ty2025.yaml
     scope: in
   - key: us-ut/guidance/my529/utah-state-tax-benefits-information
     name: Utah state tax benefits information (my529)
@@ -93486,6 +94039,39 @@ layers:
     manifest: manifests/us-wi-income-tax-w6-statute.yaml
     scope: in
     part: Other
+  - key: us-wi/form/tax_forms/revenue.wi.gov/taxforms2021/2021-schedulesb-inst/taxforms2021-2021-schedulesb-inst-a201836734
+    name: 2021-ScheduleSB-Inst
+    layer: state
+    citation_path: us-wi/form/tax_forms/revenue.wi.gov/taxforms2021/2021-schedulesb-inst/taxforms2021-2021-schedulesb-inst-a201836734
+    source_url: https://revenue.wi.gov/TaxForms2021/2021-ScheduleSB-Inst.pdf
+    sources:
+    - manifests/us-wi-tax-forms.yaml
+    manifest: manifests/us-wi-tax-forms.yaml
+    scope: excluded
+    part: Rates
+    reason: Same file already listed at us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-schedulesb-inst/taxforms2021-2021-schedulesb-inst-335e1d38ff
+  - key: us-wi/form/tax_forms/revenue.wi.gov/taxforms2021/2021-schedulead-inst/taxforms2021-2021-schedulead-inst-778c681ca9
+    name: 2021-ScheduleAD-Inst
+    layer: state
+    citation_path: us-wi/form/tax_forms/revenue.wi.gov/taxforms2021/2021-schedulead-inst/taxforms2021-2021-schedulead-inst-778c681ca9
+    source_url: https://revenue.wi.gov/TaxForms2021/2021-ScheduleAD-Inst.pdf
+    sources:
+    - manifests/us-wi-tax-forms.yaml
+    manifest: manifests/us-wi-tax-forms.yaml
+    scope: excluded
+    part: Rates
+    reason: Same file already listed at us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-schedulead-inst/taxforms2021-2021-schedulead-inst-77dc60ab76
+  - key: us-wi/form/tax_forms/revenue.wi.gov/taxforms2025/2025-schedulesb-inst/taxforms2025-2025-schedulesb-inst-7163d493ed
+    name: 2025-ScheduleSB-Inst
+    layer: state
+    citation_path: us-wi/form/tax_forms/revenue.wi.gov/taxforms2025/2025-schedulesb-inst/taxforms2025-2025-schedulesb-inst-7163d493ed
+    source_url: https://revenue.wi.gov/TaxForms2025/2025-ScheduleSB-Inst.pdf
+    sources:
+    - manifests/us-wi-tax-forms.yaml
+    manifest: manifests/us-wi-tax-forms.yaml
+    scope: excluded
+    reason: Same file already listed at us-wi/form/individual-income-tax/2025/schedule-sb-instructions
+    part: Rates
 - jurisdiction: us-wy
   screener: []
   full:
