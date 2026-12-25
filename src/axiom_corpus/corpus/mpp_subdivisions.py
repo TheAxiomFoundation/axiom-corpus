@@ -67,7 +67,7 @@ def split_mpp_subdivisions(
         line = " ".join(raw.split())
         location = f"{section}: "
         if pages is not None:
-            location += f"page {pages[index]}, line {index + 1}: "
+            location += f"page {pages[index]}, section line {index + 1}: "
         if _INLINE_NUMBER_RE.search(line):
             raise ValueError(f"{location}{line!r} contains a possible part number")
         if line.startswith("HANDBOOK ") and line.isupper():
@@ -91,7 +91,7 @@ def split_mpp_subdivisions(
             or number not in _next_numbers(last)
             or not text
             or text[0].islower()
-            or _NUMBER_RE.match(text)
+            or (match.group("text") and _NUMBER_RE.match(text))
         ):
             after = f"after .{last}" if last else "as the first number"
             raise ValueError(f"{location}{line[:60]!r} cannot start a part {after}")

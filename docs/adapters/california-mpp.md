@@ -304,9 +304,9 @@ With `section_subdivisions: cdss-mpp`, check the page and quoted line in
 any error against the PDF. Extraction stops if a heading (including a
 page repeat) contains a part number, if an inline number precedes a
 capital letter, or if a new part could finish a reference ending in
-“section” or a number such as 49-020. A number on its own needs text
-before the next part. A reference like “See .2 for exceptions.” stays
-in the current part. PDFs without this option keep their usual boundaries.
+“section” or a number such as 49-020. A reference like “See .2 for
+exceptions.” stays in the current part. PDFs without this option keep
+their usual boundaries.
 
 Each part records its section’s full citation path in
 `identifiers["corpus:subdivision_of"]`. For example, 49-025.11 points to

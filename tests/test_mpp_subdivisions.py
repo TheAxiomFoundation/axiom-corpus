@@ -264,8 +264,8 @@ def test_the_choice_is_refused_where_it_would_be_ignored() -> None:
         ([["49-025 AGE", ".1 First. .2 Second."]], 1, ".2 Second."),
         ([["49-025 AGE", ".1 See section", ".2 Applies."]], 1, ".2 Applies."),
         ([["49-025 AGE", ".1 See 49-020"], ["49-025 AGE", ".2 Applies."]], 2, ".2 Applies."),
-        ([["49-025 AGE", ".1 First.", "More. .2 Second."]], 1, ".2 Second."),
-        ([["49-025 AGE", ".1", ".11 Child."]], 1, ".1"),
+        ([["49-025 AGE", ".1 First.", "More. .2 Second."]], 1, "section line 2: 'More. .2"),
+        ([["49-025 AGE .1 GENERAL", "A person must be 65."]], 1, ".1 GENERAL"),
     ],
 )
 def test_ambiguous_pdf_number(pages: list[list[str]], page: int, token: str) -> None:
@@ -278,6 +278,25 @@ def test_ambiguous_pdf_number(pages: list[list[str]], page: int, token: str) -> 
     assert _extract_pdf_blocks(pdf, extraction=config)
     with pytest.raises(ValueError, match=rf"page {page}.*{re.escape(token)}"):
         _extract_pdf_blocks(pdf, extraction={**config, "section_subdivisions": "cdss-mpp"})
+
+
+def test_a_number_in_the_heading_below_a_label_is_refused() -> None:
+    # The CAPI manifest finds a label on a line of its own and takes the heading from below it.
+    lines = ["49-025", "AGE", ".1 GENERAL", "A person must be 65."]
+    pdf = _pdf([[(line, 72, 100 + 20 * i) for i, line in enumerate(lines)]])
+    config = {
+        "segmentation": "labeled_sections",
+        "section_label_pattern": r"^(?P<label>49-[0-9]{3})$",
+    }
+    [section] = _extract_pdf_blocks(pdf, extraction=config)
+    assert section.heading == "49-025 AGE .1 GENERAL"
+    with pytest.raises(ValueError, match=r"page 1.*'\.1 GENERAL'"):
+        _extract_pdf_blocks(pdf, extraction={**config, "section_subdivisions": "cdss-mpp"})
+
+
+def test_a_number_alone_can_stand_above_its_first_part() -> None:
+    parts = split_mpp_subdivisions([".1", ".11 Child.", ".2 Second."], section="49-025")
+    assert [(p.number, p.start, p.end) for p in parts] == [("1", 0, 2), ("11", 1, 2), ("2", 2, 3)]
 
 
 def test_inline_reference_stays_in_the_part() -> None:
