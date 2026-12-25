@@ -236,3 +236,53 @@ def test_extract_pennsylvania_statutes_from_source_dir_writes_complete_artifacts
     assert records[2].source_path.endswith(
         "/pennsylvania-consolidated-statutes-html/title-72.html"
     )
+
+
+def test_pennsylvania_section_status():
+    page = """<div class="BodyContainer">
+    <div class="Comment">72c3101h</div>
+    <p>CHAPTER 31</p><p>LOANS (REPEALED)</p>
+    <div class="Comment">72c3116s</div>
+    <p>§ 3116. Loans (Repealed).</p><p>History.--Act 2004-32.</p>
+    <div class="Comment">72c3117s</div>
+    <p>§ 3117. Expired.</p>
+    </div>"""
+    _, chapter, repealed, expired = parse_pennsylvania_title_html(page, title=72)
+    assert (chapter.status, repealed.status, expired.status) == ("repealed", "repealed", "expired")
+    assert repealed.body == "History.--Act 2004-32."
+
+    active = SAMPLE_PENNSYLVANIA_TITLE_HTML.replace(
+        "may issue a loan.", "may issue a loan if the former act is repealed."
+    ).replace("Administration of program.", "Administration [Repealed effective July 1, 2030].")
+    _, _, first, second = parse_pennsylvania_title_html(active, title=72)
+    assert first.status is second.status is None
+
+
+def test_pennsylvania_unconsolidated_section_status():
+    page = """<div class="BodyContainer">
+    <div class="Comment">19710002u301h</div>
+    <p>ARTICLE III</p><p>PERSONAL INCOME TAX</p>
+    <div class="Comment">19710002u301s</div>
+    <p>Section 301. Definitions.--Repealed.</p>
+    <p>(301 repealed July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u302s</div>
+    <p>Section 302. Tax.--If the federal act is repealed, the tax continues.</p>
+    <div class="Comment">19710002u303s</div>
+    <p>Section 303. Expired.</p>
+    <p>Compiler's Note: The former credit ended in 2005.</p>
+    <div class="Comment">19710002u304s</div>
+    <p>Section 304. Rates.--The rate is fixed.</p>
+    <p>Compiler's Note: Former section repealed.</p>
+    <div class="Comment">19710002u305s</div>
+    <p>Section 305. Loans.</p>
+    <p>(305 repealed July 7, 2005, P.L.149, No.40)</p>
+    </div>"""
+    provisions = parse_pennsylvania_unconsolidated_article_html(
+        page, act_year=1971, act_number=2, article=3
+    )
+    _, _, former, tax, expired, rates, loans = provisions
+    assert loans.status == "repealed"
+    assert former.status == "repealed"
+    assert "(301 repealed" in former.body
+    assert expired.status == "expired"
+    assert tax.status is rates.status is None
