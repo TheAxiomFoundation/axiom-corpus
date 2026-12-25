@@ -1,0 +1,23 @@
+# K.S.A. chapter 66, article 20, Telecommunications (sections 66-2001 to 66-2020), with 66-2006, the Kansas lifeline service program.
+# Run note: docs/ingest-runs/2026-12-25-ksrevisor-telecommunications.md. Read from the scope's own kept pages, without a request.
+version: 2026-12-25-ksrevisor-telecommunications
+sources:
+- source_id: us-ks-telecommunications-chapter-66-article-20
+  jurisdiction: us-ks
+  document_class: statute
+  adapter: kansas-statutes
+  source_url: https://ksrevisor.gov/ksa.html
+  version: 2026-12-25-ksrevisor-telecommunications
+  options:
+    source_as_of: '2026-12-25'
+    expression_date: '2026-12-25'
+    base_url: https://ksrevisor.gov/
+    source_dir: ../data/corpus/sources/us-ks/statute/2026-12-25-ksrevisor-telecommunications-us-ks-chapter-66-article-20
+    only_title: '66'
+    only_article: '20'
+  metadata:
+    source_authority: Kansas Office of Revisor of Statutes
+    law: K.S.A. chapter 66 article 20, Telecommunications
+    edition: These statutes include amendments and new laws enacted during the 2026 legislative session.
+    expression_date_note: The pages print no date for the text as a whole; expression_date is the day of the capture. Each section's history line gives its last amendment.
+    run_note: docs/ingest-runs/2026-12-25-ksrevisor-telecommunications.md

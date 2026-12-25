@@ -1,0 +1,37 @@
+{
+  "scope": "us-tx/regulation/2026-12-25-puct-lifeline-service-program",
+  "manifest": "manifests/us-tx-regulation-puct-lifeline-service-program.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-puct-lifeline-service-program",
+    "--manifest",
+    "manifests/us-tx-regulation-puct-lifeline-service-program.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-puct-lifeline-service-program.md",
+  "documents": {
+    "tx-puct-16-tac-26-412": "us-tx/regulation/tac/16/26.412"
+  },
+  "rows": 8,
+  "provisions_sha256": "e5a9d2c1428efeeaafdd2ab6ad4b11d06f0615f849cdc897b96f221327fd9989",
+  "inventory_sha256": "eb62c736af141dabbf0f0d9c66a77c574d291c2411c922bae6b7b2cca8118b89",
+  "coverage_sha256": "222c4c2f8d9bfea3749c7295d0b4e2687ca8d3a248b82debb27bf3c3f83292d6",
+  "expect": {
+    "tx-puct-16-tac-26-412": {
+      "page-1": [
+        "effective date 11/25/13",
+        "§26.412. Lifeline Service Program."
+      ],
+      "page-2": [
+        "household income is at or below 150% of the federal poverty guidelines"
+      ],
+      "page-3": [
+        "State reduction - A state-approved reduction of up to a maximum of $3.50 in the monthly amount of intrastate charges",
+        "25% of any actual increase by a THCUSP ILEC"
+      ],
+      "page-4": [
+        "State support of up to a maximum of $3.50"
+      ]
+    }
+  }
+}
