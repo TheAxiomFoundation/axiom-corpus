@@ -3005,7 +3005,11 @@ def _extract_labeled_pdf_section_blocks(
             f"ruled_table_rows names pages that gave no table row: {sorted(without_table)}"
         )
     paragraph_start_re = _paragraph_start_pattern(extraction, supported=True)
-    if paragraph_start_re and not any(paragraph_start_re.search(line) for line, _page in lines):
+    if paragraph_start_re and not any(
+        paragraph_start_re.search(line)
+        for line, _page in lines
+        if not isinstance(line, _PdfTableRow)
+    ):
         raise ValueError(
             f"paragraph_start_pattern matched no line: {paragraph_start_re.pattern!r}"
         )
@@ -3020,9 +3024,15 @@ def _extract_labeled_pdf_section_blocks(
     current_start_page: int | None = None
     index = 0
 
+    def is_table_row(line_index: int) -> bool:
+        """A row of a ruled table is text of its section, never a part of a heading."""
+        return isinstance(lines[line_index][0], _PdfTableRow)
+
     def is_heading_continuation(
         candidate_index: int, *, heading_style: int
     ) -> bool:
+        if is_table_row(candidate_index):
+            return False
         candidate = lines[candidate_index][0]
         is_distinct_section = _match_labeled_pdf_section(
             candidate,
@@ -3148,7 +3158,7 @@ def _extract_labeled_pdf_section_blocks(
             label_template=str(label_template) if label_template is not None else None,
             label_replacements=label_replacements,
         )
-        if (
+        if is_table_row(index) or (
             match
             and heading_requires_bold
             and not line_styles[index] & fitz.TEXT_FONT_BOLD
@@ -3186,6 +3196,7 @@ def _extract_labeled_pdf_section_blocks(
                         not repeated_heading_text
                         and label_heading_re is not None
                         and index + 1 < len(lines)
+                        and not is_table_row(index + 1)
                         and label_heading_re.match(lines[index + 1][0])
                     ):
                         repeated_heading_text = lines[index + 1][0]
@@ -3209,7 +3220,7 @@ def _extract_labeled_pdf_section_blocks(
                     if full_heading.startswith(repeated_heading_text)
                     else ""
                 )
-                while remaining_heading and index < len(lines):
+                while remaining_heading and index < len(lines) and not is_table_row(index):
                     continuation_line = lines[index][0]
                     if not remaining_heading.startswith(continuation_line):
                         break
@@ -3221,7 +3232,11 @@ def _extract_labeled_pdf_section_blocks(
                     index += 1
                 continue
             if not heading_text and label_heading_re is not None:
-                if index + 1 < len(lines) and label_heading_re.match(lines[index + 1][0]):
+                if (
+                    index + 1 < len(lines)
+                    and not is_table_row(index + 1)
+                    and label_heading_re.match(lines[index + 1][0])
+                ):
                     heading_text = lines[index + 1][0]
                     consumed_label_heading = True
                 elif label_requires_heading:
@@ -3245,7 +3260,7 @@ def _extract_labeled_pdf_section_blocks(
             if consumed_label_heading:
                 index += 1
             if heading_continuation_re is not None and not inline_body:
-                while index < len(lines):
+                while index < len(lines) and not is_table_row(index):
                     continuation_line, continuation_page = lines[index]
                     continuation_match = heading_continuation_re.match(continuation_line)
                     if continuation_match is None:
@@ -7522,7 +7537,8 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     """The pages on which ``ruled_table_rows`` puts each table row on a line of its own.
 
     The pages count from 1, as the PDF counts them. PDF ``labeled_sections`` only, and not
-    with the keys that change the page's text (``_with_ruled_table_rows`` compares it).
+    with the keys that change the page's text (``_with_ruled_table_rows`` compares it), nor
+    with the two that read a section line by line and would cut or miss a row's cells.
     """
     value = extraction.get("ruled_table_rows")
     if value is None:
@@ -7538,7 +7554,14 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
         raise ValueError("ruled_table_rows must be a list of different page numbers from 1")
     unsupported = [
         key
-        for key in ("ocr", "force_ocr", "sort_text", "text_replacements")
+        for key in (
+            "ocr",
+            "force_ocr",
+            "sort_text",
+            "text_replacements",
+            "join_line_end_hyphens",
+            "section_subdivisions",
+        )
         if extraction.get(key)
     ]
     if unsupported:
