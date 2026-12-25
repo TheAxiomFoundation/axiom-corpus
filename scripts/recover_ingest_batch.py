@@ -27,7 +27,7 @@ from axiom_corpus.corpus.ecfr import EcfrPartTarget, iter_ecfr_title_provisions
 from axiom_corpus.corpus.ingest_manifests import build_ingest_manifest, default_ingest_manifest_path
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_paths, require_materialized
-from axiom_corpus.corpus.successors import refuse_base_writes
+from axiom_corpus.corpus.successors import refuse_base_writes, write_recovery_report
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
@@ -1216,6 +1216,7 @@ def main() -> int:
         destinations,
         checkouts=[REPO],
         ingest_manifests=REPO / ".axiom/ingest-manifests",
+        report=REPORT,
     )
     entries = {str(row["document_id"]): row for row in plan_documents}
     previous_results = json.loads(REPORT.read_text()) if REPORT.exists() else {}
@@ -1583,7 +1584,7 @@ def main() -> int:
             ),
         },
     }
-    REPORT.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
+    write_recovery_report(REPORT, results)
     print(
         json.dumps(
             {

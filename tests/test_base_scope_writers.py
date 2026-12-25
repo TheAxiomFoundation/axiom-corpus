@@ -249,6 +249,46 @@ def _plan(repo, monkeypatch, documents):
     return batch
 
 
+@pytest.mark.parametrize("kind", ["hard", "link", "inside", "reverse", "ordinary", "slim"])
+def test_empty_plan_report(tmp_path, monkeypatch, kind):
+    repo = _checkout(tmp_path, layer="base")
+    batch = _plan(repo, monkeypatch, [])
+    source = batch.BASE / "sources/us/statute" / SCOPE[2] / "report.json"
+    source.write_text("{}")
+    if kind in ("hard", "slim"):
+        batch.REPORT.hardlink_to(source)
+    elif kind == "link":
+        batch.REPORT.symlink_to(source)
+    elif kind == "inside":
+        monkeypatch.setattr(batch, "REPORT", source)
+    else:
+        batch.REPORT.write_text("{}")
+        if kind == "reverse":
+            source.unlink()
+            source.symlink_to(batch.REPORT)
+    if kind == "ordinary":
+        with batch.REPORT.open() as original:
+            assert batch.main() == 0
+            assert original.read() == "{}"
+            assert "_summary" in json.loads(batch.REPORT.read_text())
+        return
+    writer = batch
+    if kind == "slim":
+        writer = slim_us_recovery_statutes
+        for name in ("REPO", "BASE", "PLAN"):
+            monkeypatch.setattr(writer, name, getattr(batch, name))
+        monkeypatch.setattr(writer, "ensure_corpus_scopes", _stop)
+    before = _tree(repo)
+    reason = {
+        "link": "recovery report is a link",
+        "hard": "recovery report shares its file",
+        "slim": "recovery report shares its file",
+    }.get(kind, "sources through a link")
+    with pytest.raises(ValueError, match=reason):
+        writer.main()
+    assert _tree(repo) == before
+
+
 def test_nested_source_checkout(tmp_path, monkeypatch):
     repo = _checkout(tmp_path, layer="primary")
     inner = repo / "data/corpus/sources/us/statute" / SCOPE[2] / "uslm"

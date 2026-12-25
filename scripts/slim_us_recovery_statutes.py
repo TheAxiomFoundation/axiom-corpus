@@ -13,7 +13,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_scopes
-from axiom_corpus.corpus.successors import refuse_base_writes
+from axiom_corpus.corpus.successors import refuse_base_writes, write_recovery_report
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
     _iter_usc_provisions,
@@ -49,8 +49,13 @@ def _load_rows(path: Path) -> list[ProvisionRecord]:
 
 
 def main() -> int:
+    report_path = REPO / "recovered-coverage-report.json"
     refuse_base_writes(
-        BASE, [SCOPE], checkouts=[REPO], ingest_manifests=REPO / ".axiom/ingest-manifests"
+        BASE,
+        [SCOPE],
+        report=report_path,
+        checkouts=[REPO],
+        ingest_manifests=REPO / ".axiom/ingest-manifests",
     )
     # Corpus bytes may live outside git: fetch the scope before rewriting it,
     # never after (a later fetch would restore files this run removes).
@@ -172,7 +177,6 @@ def main() -> int:
     if not coverage.complete:
         raise ValueError(f"slim scope coverage incomplete: {coverage.to_mapping()}")
     store.write_json(store.coverage_path(*SCOPE), coverage.to_mapping())
-    report_path = REPO / "recovered-coverage-report.json"
     report = json.loads(report_path.read_text())
     for document_id in sorted(TITLE_IDS):
         title = str(int(document_id.rsplit("-", 1)[-1]))
@@ -181,7 +185,7 @@ def main() -> int:
             or row.citation_path.startswith(f"us/statute/{title}/")
             for row in records
         )
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    write_recovery_report(report_path, report)
 
     coverage_path = store.coverage_path(*SCOPE)
     artifacts = sorted(path for path in store.source_path(*SCOPE, "").rglob("*") if path.is_file())

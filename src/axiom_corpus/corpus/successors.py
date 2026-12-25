@@ -76,6 +76,7 @@ import subprocess
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 from axiom_corpus.corpus.releases import (
@@ -1046,12 +1047,21 @@ def refuse_links_into_bases(
                         )
 
 
+def write_recovery_report(path: Path, report: object) -> None:
+    """Replace a preflighted report atomically in its own directory."""
+    with TemporaryDirectory(dir=path.parent) as folder:
+        temporary = Path(folder) / path.name
+        temporary.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        temporary.replace(path)
+
+
 def refuse_base_writes(
     corpus: Path,
     scopes: Iterable[ScopeKey],
     *,
     checkouts: Iterable[Path] = (),
     outputs: Collection[str] = ("provisions", "inventory", "coverage", "sources", "manifest"),
+    report: Path | None = None,
     ingest_manifests: Path | None = None,
 ) -> None:
     """Refuse an in-place write to a scope that a tracked selector marks as a base.
@@ -1066,13 +1076,20 @@ def refuse_base_writes(
     It also refuses a scope spelled in a way no selector can hold, a path that
     leads to another scope's artifact, and a file to be rewritten that a base
     reaches through a link (``guard_scope_artifacts``, ``refuse_links_into_bases``).
-    Only ``outputs`` count as rewrites.
+    Only ``outputs`` count as rewrites. A recovery report is checked even for an empty plan.
     """
     keys = sorted({canonical_scope_key(*scope) for scope in scopes})
     named = tuple(checkouts)
     paths: list[Path] = []
     rewritten: list[Path] = []
     source_roots: list[Path] = []
+    if report is not None:
+        if report.is_symlink():
+            raise ValueError(f"recovery report is a link: {report}")
+        if report.exists() and report.stat().st_nlink > 1:
+            raise ValueError(f"recovery report shares its file with another path: {report}")
+        paths.append(report)
+        rewritten.append(report)
     for jurisdiction, document_class, version in keys:
         parent = Path(jurisdiction) / document_class
         files = {
