@@ -94,6 +94,14 @@ uv run --extra dev axiom-corpus-ingest extract-il-openlaw --base data/corpus --v
 the version, the ids and the snapshot paths, only the 29 dates and the flags on two rows
 differ.
 
+### Check against the encoder
+
+axiom-encode's `start_basis` function, at main `f51a148c8`, was run on each of the 29 rows and
+on the 2025 text of section 121. It was given the row's start date, the days before and after
+it, 1 January of 2024 to 2027 and the row's other dates. It accepts all 30 start dates, with
+the basis `metadata`, and it still accepts the consolidation's date. It refuses every other
+day tried. This ran the date function alone. No encoder run was made.
+
 ## Section 121 for 2025
 
 This change also signs `il/statute/2026-12-24-il-ito-section-121-2025`, prepared in
