@@ -21,6 +21,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 from difflib import get_close_matches
 from io import BytesIO, StringIO
+from itertools import groupby
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
@@ -1285,6 +1286,8 @@ def _extract_blocks(
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
     _section_subdivisions(extraction or {}, supported=False)
+    _ruled_table_pages(extraction or {}, supported=False)
+    _paragraph_start_pattern(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1490,6 +1493,8 @@ def _extract_pdf_blocks(
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
     _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
+    _ruled_table_pages(extraction_config, supported=segmentation == "labeled_sections")
+    _paragraph_start_pattern(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -2992,6 +2997,22 @@ def _extract_labeled_pdf_section_blocks(
     else:
         lines = _filtered_pdf_lines(content, extraction=extraction)
         line_styles = ()
+    without_table = _ruled_table_pages(extraction, supported=True) - {
+        page for line, page in lines if isinstance(line, _PdfTableRow)
+    }
+    if without_table:
+        raise ValueError(
+            f"ruled_table_rows names pages that gave no table row: {sorted(without_table)}"
+        )
+    paragraph_start_re = _paragraph_start_pattern(extraction, supported=True)
+    if paragraph_start_re and not any(
+        paragraph_start_re.search(line)
+        for line, _page in lines
+        if not isinstance(line, _PdfTableRow)
+    ):
+        raise ValueError(
+            f"paragraph_start_pattern matched no line: {paragraph_start_re.pattern!r}"
+        )
 
     sections: list[_DocumentBlock] = []
     matched_suffix_keys: set[str] = set()
@@ -3003,9 +3024,15 @@ def _extract_labeled_pdf_section_blocks(
     current_start_page: int | None = None
     index = 0
 
+    def is_table_row(line_index: int) -> bool:
+        """A row of a ruled table is text of its section, never a part of a heading."""
+        return isinstance(lines[line_index][0], _PdfTableRow)
+
     def is_heading_continuation(
         candidate_index: int, *, heading_style: int
     ) -> bool:
+        if is_table_row(candidate_index):
+            return False
         candidate = lines[candidate_index][0]
         is_distinct_section = _match_labeled_pdf_section(
             candidate,
@@ -3031,9 +3058,25 @@ def _extract_labeled_pdf_section_blocks(
         )
 
     def section_text(body_lines: list[str]) -> str:
-        return _normalize_text(
-            _join_line_end_hyphens(body_lines) if join_hyphens else "\n".join(body_lines)
+        paragraphs: list[list[str]] = []
+        for line in body_lines:
+            is_row = isinstance(line, _PdfTableRow)
+            if (
+                not paragraphs
+                or is_row != isinstance(paragraphs[-1][0], _PdfTableRow)
+                or (not is_row and paragraph_start_re and paragraph_start_re.search(line))
+            ):
+                paragraphs.append([])
+            paragraphs[-1].append(line)
+        texts = (
+            "\n".join(paragraph)
+            if isinstance(paragraph[0], _PdfTableRow)
+            else _normalize_text(
+                _join_line_end_hyphens(paragraph) if join_hyphens else "\n".join(paragraph)
+            )
+            for paragraph in paragraphs
         )
+        return "\n\n".join(text for text in texts if text)
 
     def flush() -> None:
         nonlocal current_label, current_citation_label, current_heading
@@ -3115,7 +3158,7 @@ def _extract_labeled_pdf_section_blocks(
             label_template=str(label_template) if label_template is not None else None,
             label_replacements=label_replacements,
         )
-        if (
+        if is_table_row(index) or (
             match
             and heading_requires_bold
             and not line_styles[index] & fitz.TEXT_FONT_BOLD
@@ -3153,6 +3196,7 @@ def _extract_labeled_pdf_section_blocks(
                         not repeated_heading_text
                         and label_heading_re is not None
                         and index + 1 < len(lines)
+                        and not is_table_row(index + 1)
                         and label_heading_re.match(lines[index + 1][0])
                     ):
                         repeated_heading_text = lines[index + 1][0]
@@ -3176,7 +3220,7 @@ def _extract_labeled_pdf_section_blocks(
                     if full_heading.startswith(repeated_heading_text)
                     else ""
                 )
-                while remaining_heading and index < len(lines):
+                while remaining_heading and index < len(lines) and not is_table_row(index):
                     continuation_line = lines[index][0]
                     if not remaining_heading.startswith(continuation_line):
                         break
@@ -3188,7 +3232,11 @@ def _extract_labeled_pdf_section_blocks(
                     index += 1
                 continue
             if not heading_text and label_heading_re is not None:
-                if index + 1 < len(lines) and label_heading_re.match(lines[index + 1][0]):
+                if (
+                    index + 1 < len(lines)
+                    and not is_table_row(index + 1)
+                    and label_heading_re.match(lines[index + 1][0])
+                ):
                     heading_text = lines[index + 1][0]
                     consumed_label_heading = True
                 elif label_requires_heading:
@@ -3212,7 +3260,7 @@ def _extract_labeled_pdf_section_blocks(
             if consumed_label_heading:
                 index += 1
             if heading_continuation_re is not None and not inline_body:
-                while index < len(lines):
+                while index < len(lines) and not is_table_row(index):
                     continuation_line, continuation_page = lines[index]
                     continuation_match = heading_continuation_re.match(continuation_line)
                     if continuation_match is None:
@@ -4345,7 +4393,117 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
         if len(line_placements) != counts[line]:
             extent = None
         lines.append(_PdfLine(line, style, extent))
+    if page.number + 1 in _ruled_table_pages(extraction, supported=True):
+        return _with_ruled_table_rows(page, tuple(lines), extraction=extraction)
     return tuple(lines)
+
+
+class _PdfTableRow(str):
+    """A PDF line that holds one whole row of a table and stays a line in its section."""
+
+    __slots__ = ()
+
+
+# A printed line that is an amount and nothing else.
+_AMOUNT_LINE = re.compile(r"[$£€]?\s?\d[\d,.]*%?")
+
+
+def _with_ruled_table_rows(
+    page: Any, lines: tuple[_PdfLine, ...], *, extraction: dict[str, Any]
+) -> tuple[_PdfLine, ...]:
+    """Put each row of the page's ruled tables on one line, its cells from left to right.
+
+    A PDF draws a table as one line for each printed line of each cell, so a wrapped label
+    or amount comes in pieces. PyMuPDF's table finder gives the cells between the ruled
+    lines, and a word belongs to the cell that its middle is in. The words stay in the
+    order in which the page draws them, and none is lost: the rows are made of the same
+    lines that the page gives without this. An empty cell before a filled one keeps its
+    place through bars, as in ``2 | $612 |  | $3,607``.
+
+    Anything but a plain grid stops the extraction: a merged cell, a line that reaches
+    over a row's edge, a row that the page draws in pieces, and a cell that lists several
+    amounts under one another, which a single line would part from their labels.
+    """
+    number = page.number + 1
+    fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
+    rows: list[list[Any]] = []
+    for table in page.find_tables(strategy="lines_strict").tables:
+        for row in table.rows:
+            if any(cell is None for cell in row.cells):
+                raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
+            rows.append(sorted((fitz.Rect(cell) for cell in row.cells), key=lambda cell: cell.x0))
+
+    words_by_line: dict[tuple[int, int], list[Any]] = {}
+    for word in page.get_text("words", flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_WORDS)):
+        words_by_line.setdefault((word[5], word[6]), []).append(word)
+    printed = list(words_by_line.values())
+    if [" ".join(word[4] for word in words) for words in printed] != [line.text for line in lines]:
+        raise ValueError(f"PDF page {number}: ruled_table_rows cannot place the page's lines")
+
+    def place(word: Any) -> tuple[int, int] | None:
+        middle = fitz.Point((word[0] + word[2]) / 2, (word[1] + word[3]) / 2)
+        return next(
+            (
+                (row, column)
+                for row, cells in enumerate(rows)
+                for column, cell in enumerate(cells)
+                if cell.contains(middle)
+            ),
+            None,
+        )
+
+    placed: list[tuple[int | None, _PdfLine, dict[int, list[str]]]] = []
+    for line, words in zip(lines, printed, strict=True):
+        cells: dict[int, list[str]] = {}
+        owners: set[int | None] = set()
+        for word in words:
+            owner = place(word)
+            owners.add(None if owner is None else owner[0])
+            if owner is not None:
+                cells.setdefault(owner[1], []).append(word[4])
+        if len(owners) != 1:
+            raise ValueError(
+                f"PDF page {number}: ruled_table_rows found a line that reaches over "
+                f"the edge of a table row: {line.text!r}"
+            )
+        placed.append((owners.pop(), line, cells))
+
+    result: list[_PdfLine] = []
+    written: set[int] = set()
+    for row_number, group in groupby(placed, key=lambda item: item[0]):
+        items = list(group)
+        if row_number is None:
+            result.extend(line for _row, line, _cells in items)
+            continue
+        if row_number in written:
+            raise ValueError(
+                f"PDF page {number}: ruled_table_rows found a table row drawn in pieces: "
+                f"{items[0][1].text!r}"
+            )
+        written.add(row_number)
+        texts: list[str] = []
+        for column in range(len(rows[row_number])):
+            cell_lines = [" ".join(cells[column]) for _row, _line, cells in items if column in cells]
+            if sum(_AMOUNT_LINE.fullmatch(text) is not None for text in cell_lines) > 1:
+                raise ValueError(
+                    f"PDF page {number}: ruled_table_rows cannot read a cell that lists "
+                    f"several amounts: {cell_lines!r}"
+                )
+            texts.append(" ".join(cell_lines))
+        while not texts[-1]:
+            texts.pop()
+        extents = [line.extent for _row, line, _cells in items]
+        known = [extent for extent in extents if extent is not None]
+        result.append(
+            _PdfLine(
+                _PdfTableRow((" | " if "" in texts else " ").join(texts)),
+                items[0][1].style,
+                (min(top for top, _bottom in known), max(bottom for _top, bottom in known))
+                if len(known) == len(extents)
+                else None,
+            )
+        )
+    return tuple(result)
 
 
 def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
@@ -7373,6 +7531,59 @@ def _section_subdivisions(extraction: dict[str, Any], *, supported: bool) -> boo
     if value != "cdss-mpp":
         raise ValueError(f"section_subdivisions must be 'cdss-mpp', not {value!r}")
     return True
+
+
+def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozenset[int]:
+    """The pages on which ``ruled_table_rows`` puts each table row on a line of its own.
+
+    The pages count from 1, as the PDF counts them. PDF ``labeled_sections`` only, and not
+    with the keys that change the page's text (``_with_ruled_table_rows`` compares it), nor
+    with the two that read a section line by line and would cut or miss a row's cells.
+    """
+    value = extraction.get("ruled_table_rows")
+    if value is None:
+        return frozenset()
+    if not supported:
+        raise ValueError("ruled_table_rows supports only PDF labeled_sections")
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(type(page) is not int or page < 1 for page in value)
+        or len(set(value)) != len(value)
+    ):
+        raise ValueError("ruled_table_rows must be a list of different page numbers from 1")
+    unsupported = [
+        key
+        for key in (
+            "ocr",
+            "force_ocr",
+            "sort_text",
+            "text_replacements",
+            "join_line_end_hyphens",
+            "section_subdivisions",
+        )
+        if extraction.get(key)
+    ]
+    if unsupported:
+        raise ValueError(f"ruled_table_rows does not support {', '.join(unsupported)}")
+    return frozenset(value)
+
+
+def _paragraph_start_pattern(
+    extraction: dict[str, Any], *, supported: bool
+) -> re.Pattern[str] | None:
+    """The pattern of the lines that open a new paragraph in a section's text.
+
+    Without it all running text of a section is one paragraph. PDF ``labeled_sections`` only.
+    """
+    value = extraction.get("paragraph_start_pattern")
+    if value is None:
+        return None
+    if not supported:
+        raise ValueError("paragraph_start_pattern supports only PDF labeled_sections")
+    if not isinstance(value, str) or not value:
+        raise ValueError("paragraph_start_pattern must be a pattern")
+    return re.compile(value)
 
 
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
