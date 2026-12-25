@@ -7000,6 +7000,7 @@ documents:
   expression_date: '2026-01-28'
   extraction:
     html_content_selector: article
+    no_text_reason: Index page; it holds only links to the desk aids and examples topics.
   metadata:
     primary_source: true
     source_authority: Connecticut Department of Social Services
@@ -7052,6 +7053,7 @@ documents:
   expression_date: '2026-01-28'
   extraction:
     html_content_selector: article
+    no_text_reason: Index page; it holds only links to the separate example topics.
   metadata:
     primary_source: true
     source_authority: Connecticut Department of Social Services
