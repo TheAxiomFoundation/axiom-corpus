@@ -1272,3 +1272,28 @@ def test_repeated_portal_entry_preserves_index_exclusion(tmp_path, monkeypatch):
     out = bundle.build_program(cfg, "snap", {"references": []}, None, manifests, index)
     full = next(layer["full"] for layer in out["layers"] if layer["jurisdiction"] == "us-ca")
     assert [d["scope"] for d in full] == ["excluded"]
+
+def state_documents(tmp_path, monkeypatch, manifests, pid="snap"):
+    cfg = config(tmp_path, monkeypatch)
+    cfg["programs"]["tanf"] = {**cfg["programs"]["snap"], "state_manifests": "tanf"}
+    index = bundle.index_manifests(manifests, {})
+    out = bundle.build_program(cfg, pid, {"references": []}, None, manifests, index)
+    return next(layer["full"] for layer in out["layers"] if layer["jurisdiction"] == "us-ca")
+
+
+def test_snap_flag_only_selects_for_snap(tmp_path, monkeypatch):
+    doc = {"citation_path": "us-ca/manual/a", "metadata": {"includes_snap_policy": True}}
+    manifests = {"manifests/us-ca-manuals.yaml": [doc]}
+    assert not state_documents(tmp_path, monkeypatch, manifests, "tanf")
+
+
+def test_document_match_requires_shared_manifest(tmp_path, monkeypatch):
+    doc = {"citation_path": "us-ca/manual/a", "title": "Nutrition Assistance"}
+    manifests = {"manifests/us-ca-tanf.yaml": [doc]}
+    assert not state_documents(tmp_path, monkeypatch, manifests)
+
+
+def test_snap_flag_requires_boolean_true(tmp_path, monkeypatch):
+    doc = {"citation_path": "us-ca/manual/a", "metadata": {"includes_snap_policy": "true"}}
+    manifests = {"manifests/us-ca-manuals.yaml": [doc]}
+    assert not state_documents(tmp_path, monkeypatch, manifests)
