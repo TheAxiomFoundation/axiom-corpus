@@ -133,7 +133,9 @@ def _slim(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     module.main()
 
 
-def _repair(repo: Path, monkeypatch: pytest.MonkeyPatch, code: str) -> None:
+def _repair(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, code: str, *, reports=None, fetch=None
+) -> None:
     module = repair_us_release_source_references
     issue = SimpleNamespace(
         jurisdiction=SCOPE[0], document_class=SCOPE[1], version=SCOPE[2], code=code,
@@ -143,8 +145,12 @@ def _repair(repo: Path, monkeypatch: pytest.MonkeyPatch, code: str) -> None:
     monkeypatch.setattr(module, "BASE", repo / "data/corpus")
     monkeypatch.setattr(module, "MANIFESTS", repo / ".axiom/ingest-manifests")
     monkeypatch.setattr(module, "SELECTOR", repo / "manifests/releases/r1.json")
-    monkeypatch.setattr(module, "ensure_corpus_scopes", lambda *_, **__: None)
-    monkeypatch.setattr(module, "validate_release", lambda *_, **__: SimpleNamespace(issues=[issue]))
+    monkeypatch.setattr(module, "ensure_corpus_scopes", fetch or (lambda *_, **__: None))
+    monkeypatch.setattr(
+        module,
+        "validate_release",
+        lambda *_, **__: SimpleNamespace(issues=next(reports) if reports else [issue]),
+    )
     module.main()
 
 
@@ -325,6 +331,67 @@ def test_batch_checks_plan_before_inventory(tmp_path, monkeypatch, fetched):
     path.write_text('{"items":[{"metadata":{"kind":"appendix"}}]}')
     with pytest.raises(ValueError, match="base scopes.*us/regulation/v"):
         batch.main()
+
+
+def test_repair_checks_mixed_release_before_fetch(tmp_path, monkeypatch):
+    repo = _checkout(tmp_path, layer="base")
+    path = repo / "manifests/releases/r1.json"
+    release = json.loads(path.read_text())
+    release["scopes"].insert(
+        0, {"jurisdiction": "us", "document_class": "statute", "version": "primary"}
+    )
+    path.write_text(json.dumps(release))
+    with pytest.raises(ValueError, match=REFUSAL):
+        _repair(repo, monkeypatch, "", fetch=_stop)
+
+
+@pytest.mark.parametrize("stage", ["initial", "source", "refreshed", "manifest"])
+def test_repair_checks_discovered_targets(tmp_path, monkeypatch, stage):
+    repo = _checkout(tmp_path, layer="base", key_scope=("us", "statute", "other"))
+    selector = repo / "manifests/releases/r1.json"
+    selector.write_text(
+        json.dumps(
+            {
+                "name": "r1",
+                "scopes": [
+                    {"jurisdiction": "us", "document_class": "statute", "version": SCOPE[2]}
+                ],
+            }
+        )
+    )
+    parent = SimpleNamespace(
+        jurisdiction="us",
+        document_class="statute",
+        version="other",
+        code="missing_parent_citation",
+        message="x parent not found: y",
+    )
+    primary = SimpleNamespace(
+        jurisdiction="us",
+        document_class="statute",
+        version=SCOPE[2],
+        code="missing_inventory_source_sha256",
+    )
+    reports = [[], []]
+    if stage == "initial":
+        reports[0] = [primary, parent]
+    elif stage == "source":
+        primary.version = "other"
+        reports[0] = [primary]
+    elif stage == "refreshed":
+        reports[1] = [parent]
+    else:
+        manifest = repo / ".axiom/ingest-manifests/us/statute/other.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(
+            json.dumps(
+                {"applied_files": [{"path": str(selector.relative_to(repo)), "sha256": "old"}]}
+            )
+        )
+    before = _tree(repo)
+    with pytest.raises(ValueError, match="base scopes.*us/statute/other"):
+        _repair(repo, monkeypatch, "", reports=iter(reports))
+    assert _tree(repo) == before
 
 
 @pytest.mark.parametrize("kind", ["inventory", "source"])

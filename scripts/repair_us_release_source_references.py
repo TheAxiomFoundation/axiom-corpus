@@ -47,13 +47,17 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _refuse_bases(scopes: Iterable[tuple[str, str, str]]) -> None:
-    refuse_base_writes(BASE, scopes, checkouts=[REPO], ingest_manifests=MANIFESTS)
+def _refuse_bases(
+    scopes: Iterable[tuple[str, str, str]],
+    outputs: tuple[str, ...] = ("inventory", "provisions", "coverage"),
+) -> None:
+    refuse_base_writes(BASE, scopes, checkouts=[REPO], ingest_manifests=MANIFESTS, outputs=outputs)
 
 
 def main() -> int:
     store = CorpusArtifactStore(BASE)
     release = ReleaseManifest.load(SELECTOR)
+    _refuse_bases(release.scope_keys, outputs=())
     # validate_release reads every scope without fetching: an absent file would
     # read as a missing-artifact issue, not as a source to repair.
     ensure_corpus_scopes(release.scope_keys, repo=REPO)
@@ -63,11 +67,18 @@ def main() -> int:
         for issue in report.issues
         if issue.code in SOURCE_CODES
     }
-    # The rows of a scope whose parents dangle now are rewritten below as well.
+    # Check both groups before writing even the first source repair.
     _refuse_bases(
-        (str(issue.jurisdiction), str(issue.document_class), str(issue.version))
-        for issue in report.issues
-        if issue.code in SOURCE_CODES or issue.code == "missing_parent_citation"
+        (
+            (str(issue.jurisdiction), str(issue.document_class), str(issue.version))
+            for issue in report.issues
+            if issue.code == "missing_parent_citation"
+        ),
+        ("provisions", "coverage"),
+    )
+    _refuse_bases(
+        (str(jurisdiction), str(document_class), str(version))
+        for jurisdiction, document_class, version in affected
     )
     changed: set[Path] = set()
     repaired: list[str] = []
@@ -142,7 +153,7 @@ def main() -> int:
         key = (str(issue.jurisdiction), str(issue.document_class), str(issue.version))
         citation = issue.message.split(" parent not found:", 1)[0]
         dangling_by_scope.setdefault(key, set()).add(citation)
-    _refuse_bases(dangling_by_scope)
+    _refuse_bases(dangling_by_scope, ("provisions", "coverage"))
     for scope, citations in sorted(dangling_by_scope.items()):
         inventory_path = store.inventory_path(*scope)
         provisions_path = store.provisions_path(*scope)
@@ -204,7 +215,7 @@ def main() -> int:
         if not referenced.intersection(changed) and not hash_drift:
             continue
         jurisdiction, document_class, name = manifest_path.relative_to(MANIFESTS).parts
-        _refuse_bases([(jurisdiction, document_class, name.removesuffix(".json"))])
+        _refuse_bases([(jurisdiction, document_class, name.removesuffix(".json"))], ("manifest",))
         # Every file is re-hashed below: fetch the ones not in place.
         ensure_corpus_paths(sorted(referenced), repo=REPO)
         for row in files:
