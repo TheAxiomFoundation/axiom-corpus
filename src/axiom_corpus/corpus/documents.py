@@ -2350,7 +2350,7 @@ def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: 
 
 
 def _pdf_page_tables(page: Any, *, page_number: int) -> list[_PdfTable]:
-    """Find the page's tables, a table before any table inside it, then top to bottom.
+    """Find the page's tables, from top to bottom: a table comes before any inside it.
 
     The finder runs twice. By default it takes the edges of shaded boxes for ruled lines,
     and Word shades each printed line of a cell with a box of its own. So the ruled lines
@@ -2372,25 +2372,13 @@ def _pdf_page_tables(page: Any, *, page_number: int) -> list[_PdfTable]:
                 [_pdf_rect(fitz.Rect(cell)) for cell in row.cells if cell] for row in table.rows
             ]
             tables.append(_PdfTable(box=box, rows=rows, cells={}))
-    return sorted(
-        tables,
-        key=lambda table: (
-            sum(_pdf_box_holds(other.box, table.box) for other in tables),
-            table.box[1],
-            table.box[0],
-        ),
-    )
+    return sorted(tables, key=lambda table: (table.box[1], table.box[0]))
 
 
 def _pdf_box_holds(outer: _PdfRect, inner: _PdfRect) -> bool:
-    """Whether ``outer`` is no smaller than ``inner`` and has its middle inside."""
+    """Whether the middle of ``inner`` stands in ``outer``."""
     x, y = (inner[0] + inner[2]) / 2, (inner[1] + inner[3]) / 2
-    return (
-        outer[0] <= x <= outer[2]
-        and outer[1] <= y <= outer[3]
-        and (outer[2] - outer[0]) * (outer[3] - outer[1])
-        >= (inner[2] - inner[0]) * (inner[3] - inner[1])
-    )
+    return outer[0] <= x <= outer[2] and outer[1] <= y <= outer[3]
 
 
 def _pdf_line_words_by_cell(
@@ -2420,11 +2408,10 @@ def _pdf_line_words_by_cell(
 
 def _pdf_cell_at(box: _PdfRect, tables: list[_PdfTable]) -> tuple[_PdfTable, int, int] | None:
     """The table cell in which the middle of ``box`` stands, in the innermost table."""
-    x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     for table in reversed(tables):
         for row, cells in enumerate(table.rows):
             for number, cell in enumerate(cells):
-                if cell[0] <= x <= cell[2] and cell[1] <= y <= cell[3]:
+                if _pdf_box_holds(cell, box):
                     return table, row, number
     return None
 

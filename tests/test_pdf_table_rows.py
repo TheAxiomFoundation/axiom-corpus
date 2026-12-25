@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import fitz  # type: ignore[import-untyped]
+import pymupdf  # type: ignore[import-untyped]
 import pytest
 
 from axiom_corpus.corpus import documents as documents_module
@@ -169,6 +170,16 @@ def test_tables_side_by_side_are_written_one_after_the_other() -> None:
             id="a word among the amounts",
         ),
         pytest.param(
+            [("Cash\nHome\nCar", "Yes\nNo\nYes")],
+            "Cash Yes\nHome No\nCar Yes",
+            id="yes is a mark and no word",
+        ),
+        pytest.param(
+            [("130%\nof the\nlimit", "Net\nincome\n100%")],
+            "130% of the limit Net income 100%",
+            id="a heading with one amount in it is no list",
+        ),
+        pytest.param(
             [("Household\nsize", "Gross income\nlimit"), ("Each other\nmember", "$616")],
             "Household size Gross income limit\nEach other member $616",
             id="a wrapped label keeps its words together",
@@ -284,6 +295,23 @@ def test_a_late_table_stands_between_the_label_beside_it_and_the_next_one() -> N
     )
 
 
+def test_sort_blocks_places_a_late_table_that_nothing_else_places() -> None:
+    # The labels on the left could be a column of text, so the table stays where the
+    # file draws it. The page's order from top to bottom puts it in its place.
+    content = _pdf(
+        (72, 112, "2. Standard deduction:"),
+        (72, 180, "3. Homeless shelter: none"),
+        _Table((220, 290, 360), 100, SIZES),
+    )
+    table = "Size Amount\n1 $306\n2 $562"
+
+    assert _table_body(content).endswith(f"3. Homeless shelter: none\n\n{table}")
+    for key in ("sort_blocks", "sort_text"):
+        assert _table_body(content, **{key: [1]}) == (
+            f"2. Standard deduction:\n\n{table}\n\n3. Homeless shelter: none"
+        )
+
+
 def test_a_late_table_stands_between_the_headings_above_and_below_it() -> None:
     # Nothing shares the table's columns and nothing stands beside it.
     content = _pdf((72, 72, "Limits"), (72, 200, "Assets"), _Table((220, 290, 360), 100, SIZES))
@@ -305,14 +333,14 @@ def test_table_rows_with_a_sorting_option() -> None:
     # The text outside the table follows the sorting option; the table stays whole.
     content = _pdf(
         (72, 300, "Below"),
-        (72, 72, "Above"),
         (200, 72, "right of it"),
+        (72, 72, "Above"),
         _Table((72, 160, 260), 100, SIZES),
     )
     table = "Size Amount\n1 $306\n2 $562"
 
-    assert _table_body(content) == f"Below Above right of it\n\n{table}"
-    assert _table_body(content, sort_blocks=[1]) == f"Above right of it\n\n{table}\n\nBelow"
+    assert _table_body(content) == f"Below right of it Above\n\n{table}"
+    assert _table_body(content, sort_blocks=[1]) == f"right of it Above\n\n{table}\n\nBelow"
     assert _table_body(content, sort_text=[1]) == f"Above right of it\n\n{table}\n\nBelow"
     assert _table_body(content, sort_text=True) == f"Above right of it\n\n{table}\n\nBelow"
 
@@ -467,10 +495,12 @@ def test_a_lost_or_doubled_word_stops_the_page(
         _bodies(content, table_rows=[1])
 
 
-def test_the_table_finder_prints_nothing(capsys: pytest.CaptureFixture[str]) -> None:
+def test_the_table_finder_prints_nothing(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
     # PyMuPDF advertises another package on standard output, where the ingest
     # commands write their report.
-    fitz._recommend_layout = True
+    monkeypatch.setattr(pymupdf, "_recommend_layout", True)
 
     _bodies(_three_pages(), table_rows=[1])
 
