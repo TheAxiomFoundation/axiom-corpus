@@ -75,6 +75,12 @@ class Rule:
         value = (self.identifiers or {}).get("corpus:table_row")
         return str(value) if value else None
 
+    @property
+    def subdivision_of(self) -> str | None:
+        """The section whose body contains this numbered MPP part."""
+        value = (self.identifiers or {}).get("corpus:subdivision_of")
+        return str(value) if value else None
+
 
 def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
     """The rows of ``children`` whose text is not already shown by a containing row.
@@ -90,8 +96,21 @@ def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
     """
     shown = [rule, *children]
     with_body = {row.citation_path for row in shown if row.body and row.citation_path}
+    # MPP nests by digit, so .111 is inside both .1 and .11.
+    parts = {
+        (row.subdivision_of, row.citation_path)
+        for row in shown
+        if row.subdivision_of and row.body
+    }
     out = []
     for child in children:
+        section = child.subdivision_of
+        if section in with_body:
+            continue
+        if section and child.citation_path:
+            path = child.citation_path
+            if any((section, path[:i]) in parts for i in range(len(section) + 2, len(path))):
+                continue
         if child.table_row in with_body:
             continue
         source = child.span_of
@@ -138,9 +157,13 @@ def _checked_identifiers(data: dict[str, Any]) -> dict[str, Any] | None:
     return identifiers
 
 
-def _without_spans(rows: list[Rule]) -> list[Rule]:
+def _without_spans(rows: list[Rule], rule: Rule | None = None) -> list[Rule]:
     """The rows that aren't a second view of another row's text."""
-    return [row for row in rows if row.span_of is None and row.table_row is None]
+    rows = [row for row in rows if row.span_of is None and row.table_row is None]
+    if rule is not None:
+        return _not_repeated(rule, rows)
+    # Search pages may omit the containing section, even when it also matches.
+    return [row for row in rows if row.subdivision_of is None]
 
 
 @dataclass
@@ -320,8 +343,8 @@ class SupabaseQuery:
             deep: If True, fetch ALL descendants recursively (not just direct children)
             include_spans: Also return the rows that show another row's text a
                 second time: eCFR paragraph rows (``corpus:span_of``), whose
-                bodies are slices of their section's body, and New Zealand clause
-                rows (``corpus:table_row``), which repeat rows of a table. Off by
+                bodies are slices of their section's body, New Zealand clause
+                rows (``corpus:table_row``), and MPP parts covered by visible text. Off by
                 default, so a caller sees the rows it saw before such rows
                 existed. The path of such a row gives it either way.
 
@@ -360,7 +383,7 @@ class SupabaseQuery:
             children = self._direct_children(rule)
 
         if not include_spans:
-            children = _without_spans(children)
+            children = _without_spans(children, rule)
         return Section(rule=rule, children=children)
 
     def _direct_children(self, rule: Rule) -> list[Rule]:
@@ -538,8 +561,8 @@ class SupabaseQuery:
             query: Search query
             jurisdiction: Optional jurisdiction filter
             limit: Maximum results
-            include_spans: Also return eCFR paragraph rows (``corpus:span_of``)
-                and New Zealand clause rows (``corpus:table_row``). Off by
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``),
+                New Zealand clause rows (``corpus:table_row``), and MPP parts. Off by
                 default: they are left out before ``limit`` applies, by reading
                 further pages, so a caller gets the rows it got before such rows
                 existed.
