@@ -567,15 +567,16 @@ extraction:
 ```
 
 `ruled_table_rows` takes plain grids only. Extraction stops with an error if a named page
-has no such table, if cells are merged, if a line reaches over the edge of a row, if the
-PDF draws a row in pieces, if a cell lists several bare amounts under one another, if a row
+has no such table, if cells are merged, if a line reaches over the edge of a row, if the PDF
+draws a row in pieces, if a cell lists several bare amounts under one another, if a row
 stands before the first section or where a section label needs its heading
-(`label_only_requires_heading`), or if `drop_lines` or `drop_line_patterns` matches a row. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
-`text_replacements`, `join_line_end_hyphens` or `section_subdivisions`. A table row is
-never read as a heading or a part of one, as a page header, or as the line of a
-start or stop pattern, whatever the patterns match.
-A pattern that matches no line is an error too. Compare each named page with a picture of
-it, and do so again after an update of PyMuPDF, whose table finder gives the cells.
+(`label_only_requires_heading`), or if `drop_lines` or `drop_line_patterns` matches a row.
+It doesn't work with `ocr`, `force_ocr`, `sort_text`, `text_replacements`,
+`join_line_end_hyphens` or `section_subdivisions`. A table row is never read as a heading or
+a part of one, as a page header, or as the line of a start or stop pattern, whatever the
+patterns match. A `paragraph_start_pattern`, `start_at_pattern` or `start_after_pattern`
+that matches no line is an error too. Compare each named page with a picture of it, and do
+so again after an update of PyMuPDF, whose table finder gives the cells.
 
 Extraction doesn't stop in these cases, so look for them in the comparison:
 
@@ -585,6 +586,10 @@ Extraction doesn't stop in these cases, so look for them in the comparison:
   `$10 - $19` or `-$10`.
 - A cell that the PDF draws from bottom to top reads backwards, and so do whole rows: the
   lines stay in the order in which the page draws them.
+- A title inside a ruled box is a table row, so `start_at_pattern` and `stop_at_pattern` pass
+  over it. The text can start or stop at a later line, or not at all.
+- A running header inside a ruled box stays in the text, because `page_header_patterns` passes
+  over table rows.
 
 ### Dated sections in PDFs (`dated_sections`)
 
