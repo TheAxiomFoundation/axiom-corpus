@@ -43,23 +43,18 @@ CHECKED = {
 }
 
 
-def _hashes(root: Path, folder: str = "") -> dict[str, str]:
-    """The SHA-256 of every file below ``folder``, by its path from ``root``."""
+def _files(root: Path, folder: str = "") -> dict[str, bytes]:
+    """Every file below ``folder``, by its path from ``root``."""
     files = (path for path in (root / folder).rglob("*") if path.is_file())
-    return {
-        path.relative_to(root).as_posix(): sha256(path.read_bytes()).hexdigest() for path in files
-    }
+    return {path.relative_to(root).as_posix(): path.read_bytes() for path in files}
 
 
 def build(*, base: Path = Path("data/corpus")) -> None:
     """Build in a folder of its own, and copy only the checked build into ``base``.
 
-    The signer takes every file of the scope that it finds in ``base``. So a refused build
-    leaves nothing there, and a file that isn't one of the checked build's stops this.
+    The signer takes every file of the scope that it finds in ``base``. So nothing of a refused
+    build goes there, and a file that isn't one of the checked build's stops this.
     """
-    if strays := sorted(_hashes(base, SOURCES).keys() - CHECKED.keys()):
-        names = ", ".join(str(base / name) for name in strays)
-        raise SystemExit(f"Don't sign. Delete these files first: {names}")
     own = Path(tempfile.mkdtemp(prefix="gift-tax-"))
     arguments = ["extract-ecfr", "--base", str(own), "--version", RUN]
     arguments += ["--as-of", AS_OF, "--expression-date", AS_OF]
@@ -71,14 +66,18 @@ def build(*, base: Path = Path("data/corpus")) -> None:
     arguments += ["--keep-empty-cells"]
     if corpus_cli(arguments):
         raise SystemExit("Don't sign: 26 CFR part 25 could not be read")
-    made = _hashes(own)
-    if different := sorted({name for name, _ in made.items() ^ CHECKED.items()}):
+    made = _files(own)
+    hashes = {name: sha256(content).hexdigest() for name, content in made.items()}
+    if different := sorted({name for name, _ in hashes.items() ^ CHECKED.items()}):
         lines = [f"Don't sign: {own} isn't the checked build. Only these files differ:"]
-        lines += [f"{made.get(name, 'missing')}  {name}" for name in different]
+        lines += [f"{hashes.get(name, 'missing')}  {name}" for name in different]
         raise SystemExit("\n".join(lines))
-    for name in CHECKED:
-        write_bytes_atomically(base / name, (own / name).read_bytes())
     shutil.rmtree(own)
+    if strays := sorted(_files(base, SOURCES).keys() - made.keys()):
+        names = ", ".join(str(base / name) for name in strays)
+        raise SystemExit(f"Don't sign. Delete these files first: {names}")
+    for name, content in made.items():
+        write_bytes_atomically(base / name, content)
     print(f"The checked build is in {base.resolve()}")
 
 

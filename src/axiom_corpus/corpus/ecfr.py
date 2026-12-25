@@ -462,7 +462,7 @@ def _table_text(
 
 def _cell_span(cell: ET.Element, name: str, most: int) -> int:
     """How many places the cell takes, read as in HTML: a ``rowspan`` of 0 takes every row."""
-    digits = re.match(r"\s*\+?([0-9]+)", cell.get(name, ""))
+    digits = re.match(r"\s*\+?(\d+)", cell.get(name, ""), re.ASCII)
     span = min(int(digits[1]), most) if digits else 1
     return span or (most if name == "rowspan" else 1)
 

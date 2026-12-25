@@ -445,8 +445,9 @@ def test_subpart_section_and_nested_appendices(keep: bool) -> None:
             ["a | n", "n", " | b"],
         ),
         (
-            '<TR><TD rowspan="3">a</TD></TR><TBODY><TR><TD>b</TD></TR></TBODY><TR><TD>c</TD></TR>',
-            ["a", "b", "c"],
+            '<TR><TD rowspan="9">a</TD></TR><THEAD/><TR><TD rowspan="9">b</TD></TR><TBODY/>'
+            '<TR><TD rowspan="9">c</TD></TR><TFOOT/><TR><TD>d</TD></TR>',
+            ["a", "b", "c", "d"],
         ),
         # Three rows, one of them without a cell of its own. A shorter cell doesn't end a longer.
         (
@@ -461,7 +462,7 @@ def test_subpart_section_and_nested_appendices(keep: bool) -> None:
         ),
         # HTML reads the leading digits. No rows means all rows, and no columns means one.
         (
-            '<TR><TD rowspan="0">a</TD><TD colspan=" 2px">b</TD><TD colspan="0">c</TD>'
+            '<TR><TD rowspan="0">a</TD><TD colspan=" +2px">b</TD><TD colspan="0">c</TD>'
             '<TD colspan="x">d</TD><TD>e</TD></TR><TR><TD>f</TD></TR><TR><TD>g</TD></TR>',
             ["a | b |  | c | d | e", " | f", " | g"],
         ),

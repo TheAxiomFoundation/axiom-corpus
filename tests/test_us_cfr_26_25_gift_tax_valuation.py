@@ -2,6 +2,7 @@
 
 import json
 import re
+import runpy
 import sys
 import tempfile
 from collections.abc import Iterator
@@ -186,9 +187,10 @@ def test_recipe_arguments_and_command_failure(
         assert arguments == [*expected, "--keep-empty-cells"]
         return 2
 
-    monkeypatch.setattr(recipe, "corpus_cli", fail)
+    # Run the file as the note's block does.
+    monkeypatch.setattr("axiom_corpus.corpus.cli.main", fail)
     with pytest.raises(SystemExit, match="26 CFR part 25 could not be read"):
-        recipe.main()
+        runpy.run_path(str(recipe.__file__), run_name="__main__")
     assert not (tmp_path / "data").exists()
 
 
@@ -246,15 +248,27 @@ def test_a_good_build_replaces_what_is_there(
 
 @pytest.mark.parametrize("stray", ["ecfr/graphics/tmp123", "title-26-part-25.xml", "fr/.a.tmp"])
 def test_a_file_that_the_build_does_not_make_is_refused(
-    tmp_path: Path, made: dict[str, bytes], stray: str
+    tmp_path: Path, made: dict[str, bytes], monkeypatch: pytest.MonkeyPatch, stray: str
 ) -> None:
-    corpus = tmp_path / "data/corpus"
-    path = corpus / recipe.SOURCES / stray
-    path.parent.mkdir(parents=True)
-    path.write_bytes(b"half a file")
+    corpus, build = tmp_path / "data/corpus", recipe.corpus_cli
+
+    def command(arguments: list[str]) -> int:
+        """The file appears while the publisher is asked."""
+        path = corpus / recipe.SOURCES / stray
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"half a file")
+        return build(arguments)
+
+    monkeypatch.setattr(recipe, "corpus_cli", command)
     with pytest.raises(SystemExit, match=f"Delete these files first: .*{stray}$"):
         recipe.main()
     assert list(_files(corpus)) == [f"{recipe.SOURCES}/{stray}"]
+
+
+def test_a_write_that_fails_ends_the_script(tmp_path: Path, made: dict[str, bytes]) -> None:
+    (tmp_path / "data/corpus" / recipe.ROWS).mkdir(parents=True)
+    with pytest.raises(OSError):
+        recipe.main()
 
 
 def test_the_note_signs_only_after_a_good_build() -> None:
@@ -264,8 +278,10 @@ def test_the_note_signs_only_after_a_good_build() -> None:
     sign = "axiom-corpus-ingest sign-ingest-manifest --jurisdiction us --document-class regulation"
     sign += f" --version {recipe.VERSION} --command '{build}' --lock --push"
     assert " ".join(block.replace("\\\n", "").split()) == f"{build} && {sign}"
-    hashes = note + (ROOT / recipe.PICTURE_TEXTS).read_text(encoding="utf-8")
-    assert all(digest in hashes for digest in recipe.CHECKED.values())
+    checked = {f"{recipe.PICTURES}/{name}.png": PICTURES[name]["sha256"] for name in FIGURES}
+    assert checked.items() <= recipe.CHECKED.items()
+    others = [recipe.CHECKED[name] for name in recipe.CHECKED.keys() - checked.keys()]
+    assert sorted(re.findall(r"`([0-9a-f]{64})`", note)) == sorted(others)
 
 
 def test_comparison_keeps_pictures_inside_paragraphs_and_cells() -> None:

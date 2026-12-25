@@ -307,8 +307,8 @@ With `--mark-section-images`, non-formula pictures in sections leave address mar
 Markers for pictures inside paragraphs and tables follow the block, once per address.
 Supplying `--graphic-transcriptions` as well lets the reader save a listed picture,
 verify its SHA-256 and print `Picture (<ID>, verified official image): <text>` at
-each occurrence, in brackets inside sentences and table cells. Beside a table's cells it
-takes the marker's place after the table. The reader accepts
+each occurrence, in brackets inside sentences and table cells. A picture beside a table's
+cells follows the table, unless the table already prints its text. The reader accepts
 eCFR `/graphics/<ID>.gif` paths, including HTTPS addresses on `www.ecfr.gov` and
 `ecfr.gov`, and exact `https://img.federalregister.gov/<ID>/<ID>_original_size.png`
 addresses. Other references keep a marker and trigger no section picture download.

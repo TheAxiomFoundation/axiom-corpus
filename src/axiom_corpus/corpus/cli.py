@@ -6075,8 +6075,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--keep-empty-cells",
         action="store_true",
         help=(
-            "Print each table value in its column. An empty cell leaves an empty field, and "
-            "so does a cell that spans columns or rows. Without it later values move left."
+            "Print each table value in its column, after an empty field for every place in its "
+            "row that has no value of its own. Without it values after such a place move left."
         ),
     )
     extract_ecfr_cmd.add_argument("--allow-incomplete", action="store_true")
