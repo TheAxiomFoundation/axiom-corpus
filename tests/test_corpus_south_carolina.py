@@ -467,6 +467,9 @@ def test_extract_south_carolina_code_applies_official_session_law(tmp_path):
     [
         ("This section is repealed.", "repealed"),
         ("This section is hereby repealed.", "repealed"),
+        ("Reserved.", "reserved"),
+        ("Reserved for future use.", "reserved"),
+        ("This section is reserved for future use.", "reserved"),
         ("Repealed by 2016 Act No. 270 (S.667), SECTIONS 7 and 8.", "repealed"),
         ("Repealed by 2016 Act No. 270,<br />SECTION 7.", "repealed"),
         ("Repealed by 2016 Act No. 270 (R110, H.4216), SECTION 7.", "repealed"),

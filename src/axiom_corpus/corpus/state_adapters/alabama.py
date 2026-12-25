@@ -6,7 +6,7 @@ import json
 import re
 import time
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -44,6 +44,16 @@ _NOTICE_NOTE_RE = re.compile(
     r"IN THE \d{4} (?:REGULAR|FIRST SPECIAL|SECOND SPECIAL) SESSION"
     r"|THIS IS NOT IN THE CURRENT CODE SUPPLEMENT"
     r"|As to effective date,? see the Code Commissioner’s Notes(?: in the (?:code )?supplement)?"
+    r"|upon enactment by 35th jurisdiction of the Interstate Compact for Juveniles"
+)
+# A repeal that the publisher prints in the title or above the former text, and its day.
+_ACT_NOTICE_RE = re.compile(
+    r"(?:T?HIS (?:CODE )?SECTION (?:WAS )?)?REPEALED (?:IN THE \d{4} [A-Z ]+ SESSION )?"
+    r"(?:(?:BY|PER) ACT \d{4}-\d+|(?=EFFECTIVE\b|FOR TAXABLE YEARS\b))(?P<when>[^.\n]*)",
+    re.I,
+)
+_REPEAL_DAY_RE = re.compile(
+    r"\b(?:EFFECTIVE|BEGINNING|AFTER) ([A-Z]+ \d{1,2}, \d{4})(?!,? UNLESS\b)", re.I
 )
 _TITLE_10_NOTICE = "All provisions of Title 10 have been repealed or transferred to Title 10A"
 _SECTION_SIGN_RE = re.compile(r"&(?:amp;)?sect;")
@@ -399,7 +409,7 @@ def extract_alabama_code(
             continue
         citation_path = node.citation_path
         body = _content_text(node.content_html)
-        metadata = _alabama_metadata(node, body)
+        metadata = _alabama_metadata(node, body, expression_date_text)
         if node.code_id in gap_code_ids:
             # An inventory item without a provision: coverage lists it in
             # missing_from_provisions, so the run cannot read complete.
@@ -814,7 +824,7 @@ def _alabama_path_token(node: AlabamaNode) -> str:
     return f"{node.kind}-{_slug(display)}"
 
 
-def _alabama_metadata(node: AlabamaNode, body: str | None) -> dict[str, Any]:
+def _alabama_metadata(node: AlabamaNode, body: str | None, as_of: str) -> dict[str, Any]:
     metadata: dict[str, Any] = {
         "kind": node.kind,
         "code_id": node.code_id,
@@ -833,7 +843,7 @@ def _alabama_metadata(node: AlabamaNode, body: str | None) -> dict[str, Any]:
         "section_range": node.section_range,
         "effective_date": node.effective_date,
         "supersession_date": node.supersession_date,
-        "status": _alabama_status(node, body),
+        "status": _alabama_status(node, body, as_of),
     }
     metadata.update({key: value for key, value in optional.items() if value})
     references = _alabama_references_to(node)
@@ -866,12 +876,31 @@ def _alabama_references_to(node: AlabamaNode) -> tuple[str, ...]:
     return tuple(_dedupe_preserve_order(refs))
 
 
-def _alabama_status(node: AlabamaNode, body: str | None) -> str | None:
+def _alabama_status(node: AlabamaNode, body: str | None, as_of: str) -> str | None:
     if node.kind != "section":
         # A chapter or an article prints only its title, such as "Repealed. Aeronautics."
         return "repealed" if "repealed" in (node.title or "").lower() else None
     notice = _SECTION_SIGN_RE.sub("§", body or "").replace(_TITLE_10_NOTICE, "Repealed")
-    return section_label(node.heading, _NOTICE_NOTE_RE.sub("", notice), "repealed")
+    if status := section_label(node.heading, _NOTICE_NOTE_RE.sub("", notice), "repealed"):
+        return status
+    # The former text often stays below a notice. The section is repealed if the day has come.
+    notices = [*_ACT_NOTICE_RE.finditer(node.heading or "")]
+    if above := _ACT_NOTICE_RE.match(notice):
+        notices.append(above)
+    past = [_alabama_repeal_is_past(found["when"], as_of) for found in notices]
+    return "repealed" if past and all(past) else None
+
+
+def _alabama_repeal_is_past(when: str, as_of: str) -> bool:
+    """Whether a repeal had taken effect on ``as_of``. A day that can't be read had not come."""
+    if not re.search(r"\b(?:effective|years)\b", when, re.I):
+        return True
+    if (day := _REPEAL_DAY_RE.search(when)) is None:
+        return False
+    try:
+        return datetime.strptime(day[1], "%B %d, %Y").date().isoformat() <= as_of
+    except ValueError:
+        return False
 
 
 def _alabama_source_url(node: AlabamaNode) -> str:

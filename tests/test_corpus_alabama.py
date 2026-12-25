@@ -191,11 +191,11 @@ def test_alabama_section_status(title, content, history, expected):
         content_html=content,
         history=history,
     )
-    metadata = _alabama_metadata(node, _content_text(node.content_html))
+    metadata = _alabama_metadata(node, _content_text(node.content_html), "2026-07-02")
     assert metadata.get("status") == expected
 
 
-# Titles and texts as the Alabama Code printed them in July 2026.
+# Notices as the Alabama Code printed them in July 2026. Some titles and laws are shortened.
 @pytest.mark.parametrize(
     ("section", "title", "content", "expected"),
     [
@@ -271,6 +271,126 @@ def test_alabama_section_status(title, content, history, expected):
             "<p>REPEALED IN THE 2019 REGULAR SESSION BY ACT 2019-94 EFFECTIVE JANUARY 1, 2020. "
             "THIS IS NOT IN THE CURRENT CODE SUPPLEMENT.</p><p>Corporations may be organized "
             "under this chapter for any lawful purpose.</p>",
+            "repealed",
+        ),
+        # A notice on top of the former text, or in the title: the day counts.
+        (
+            "33-5-78",
+            "“Vessel” Defined.",
+            "<p>REPEALED BY ACT 2023-363.</p><p>For the purposes of this article, the term “vessel” "
+            "shall be as defined by Section 33-5-3.</p>",
+            "repealed",
+        ),
+        (
+            "22-21-430",
+            "Short Title.",
+            "<p>REPEALED PER ACT 2023-24 EFFECTIVE APRIL 18, 2023.</p><p>This article shall be known "
+            "and may be cited as the Harold Sachs Act.</p>",
+            "repealed",
+        ),
+        (
+            "10A-5-1.03",
+            "Powers. Repealed in the 2014 Regular Session by Act 2014-144 Effective January 1, 2017.",
+            "<p>Unless its certificate of formation provides otherwise, every limited liability "
+            "company has perpetual duration and succession.</p>",
+            "repealed",
+        ),
+        (
+            "40-13-83",
+            "(Repealed Effective August 1, 2019) Repeal of Article.",
+            "<p>This article is repealed August 1, 2019.</p>",
+            "repealed",
+        ),
+        (
+            "40-14A-31",
+            "(Repealed for Taxable Years Beginning on or After January 1, 2002.) Levy of Tax.",
+            "<p>(a) There is hereby levied an annual shares tax on all corporations.</p>",
+            "repealed",
+        ),
+        (
+            "40-18-82",
+            "(Repealed Effective for Tax Years Beginning After December 31, 2009) Estimated Tax.",
+            "<p>Repealed by Act 2010-568, effective with tax years beginning December 31, 2009.</p>",
+            "repealed",
+        ),
+        (
+            "44-2-2",
+            "(Repealed Upon Enactment by 35th Jurisdiction of the Interstate Compact for "
+            "Juveniles) Compact Administrator.",
+            "<p>Repealed upon enactment by 35th jurisdiction of the Interstate Compact for "
+            "Juveniles</p>",
+            "repealed",
+        ),
+        (
+            "45-40-233.40",
+            "Applicability. (Repealed by Act 2026-312)",
+            "<p>THIS SECTION WAS REPEALED BY ACT 2026-312, EFFECTIVE OCTOBER 1, 2026.</p>"
+            "<p>This subpart shall apply to Lawrence County.</p>",
+            None,
+        ),
+        (
+            "40-9C-1",
+            "Short Title.",
+            "<p>REPEALED BY ACT 2023-546, EFFECTIVE DECEMBER 1, 2028 UNLESS EXTENDED BY AN ACT OF "
+            "THE LEGISLATURE.</p><p>This chapter shall be known as the Brownfield Development Tax "
+            "Abatement Act.</p>",
+            None,
+        ),
+        (
+            "40-18-424",
+            "(Repealed by Act 2025-539, § 14, Effective December 31, 2024, Unless Extended by an "
+            "Act of the Legislature) Duration.",
+            "<p>REPEALED BY ACT 2023-539, EFFECTIVE SEPTEMBER 1, 2023.</p><p>The tax credits "
+            "allowed under this article shall continue through the 2025 tax year.</p>",
+            None,
+        ),
+        (
+            "29-1-1.2",
+            "House Districts; Legal Actions; Official Maps; Severability; Effective Date.",
+            "<p>THIS SECTION WAS REPEALED AND REENACTED IN THE 2021 REGULAR SESSION BY ACT 2021-556 "
+            "EFFECTIVE NOVEMBER 4, 2021.</p><p>The Alabama House of Representatives shall consist "
+            "of 105 members.</p>",
+            None,
+        ),
+        (
+            "45-7-60",
+            "Expense Allowance.",
+            "<p>REPEALED BY ACT 2023-398, EFFECTIVE JUNE, 1, 2023. Commencing with the next term of "
+            "office, the Coroner of Butler County shall be paid an allowance.</p>",
+            None,
+        ),
+        (
+            "45-35-111.01",
+            "Additional Compensation.",
+            "<p>THIS CODE SECTION REPEALED BY ACT 2023-64, EFFECTIVE APRIL 27, 2023.</p><p>(a) This "
+            "section shall only apply in Houston County.</p>",
+            "repealed",
+        ),
+        (
+            "22-10B-7",
+            "Exemption of Alabama Department of Public Health.",
+            "<p>HIS SECTION WAS REPEALED BY ACT 2026-161, EFFECTIVE MARCH 3, 2026.</p>",
+            "repealed",
+        ),
+        (
+            "34-7B-28",
+            "Applicability of Rules.",
+            "<p>The administrative rules of the board existing on August 1, 2013, which reference "
+            "Chapter 7A of this title, which is repealed by Act 2013-371, shall remain in effect "
+            "until amended or repealed by the board.</p>",
+            None,
+        ),
+        # Made up: a tax year to come, and a day that no calendar has.
+        (
+            "1-1-1",
+            "(Repealed for Taxable Years Beginning on or After January 1, 2030.) Fees.",
+            "<p>There is levied a fee.</p>",
+            None,
+        ),
+        (
+            "1-1-1",
+            "Fees.",
+            "<p>REPEALED BY ACT 2023-1, EFFECTIVE JUEN 1, 2023.</p><p>Law.</p>",
             None,
         ),
     ],
@@ -279,13 +399,48 @@ def test_alabama_printed_section_status(section, title, content, expected):
     node = AlabamaNode(
         code_id="S1", display_id=section, title=f"Section {section} {title}", content_html=content
     )
-    metadata = _alabama_metadata(node, _content_text(node.content_html))
+    metadata = _alabama_metadata(node, _content_text(node.content_html), "2026-07-02")
     assert metadata.get("status") == expected
 
 
-def test_alabama_repealed_chapter_keeps_its_status():
-    node = AlabamaNode(
-        code_id="R1",
-        title="Chapter 2 Repealed. Regulation of Aeronautics, Aircraft and Airports Generally.",
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Chapter 2 Repealed. Regulation of Aeronautics, Aircraft and Airports Generally.",
+        "Chapter 14 Alabama Public School Corporation.repealed.",
+    ],
+)
+def test_alabama_repealed_chapter_keeps_its_status(title):
+    node = AlabamaNode(code_id="R1", title=title)
+    assert _alabama_metadata(node, None, "2026-07-02")["status"] == "repealed"
+
+
+@pytest.mark.parametrize(
+    ("expression_date", "expected"), [("2023-07-31", None), ("2023-08-01", "repealed")]
+)
+def test_extract_alabama_code_reads_the_day_of_a_repeal(tmp_path, expression_date, expected):
+    """Section 11-5-6 as printed. The run's expression date says whether the day has come."""
+    payload = json.loads(_sections_response())
+    payload["data"]["codesOfAlabama"]["data"][0]["content"] = (
+        "<p>REPEALED BY ACT 2023-164, EFFECTIVE AUGUST 1, 2023.</p><p>The coroner shall be keeper "
+        "of the jail when the sheriff is imprisoned.</p>"
     )
-    assert _alabama_metadata(node, None)["status"] == "repealed"
+    pages = tmp_path / "source" / ALABAMA_GRAPHQL_SOURCE_FORMAT
+    pages.mkdir(parents=True)
+    (pages / "scaffold.json").write_bytes(_graphql_response("scaffold", SAMPLE_SCAFFOLD))
+    (pages / "titles.json").write_bytes(_graphql_response("titles", SAMPLE_TITLES))
+    (pages / "sections-current-offset-0-limit-1.json").write_text(json.dumps(payload))
+
+    report = extract_alabama_code(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-09",
+        source_dir=tmp_path / "source",
+        source_as_of="2026-05-09",
+        expression_date=expression_date,
+        limit=1,
+    )
+
+    section = load_provisions(report.provisions_path)[-1]
+    assert "keeper of the jail" in section.body
+    assert section.metadata.get("status") == expected
+    assert load_source_inventory(report.inventory_path)[-1].metadata.get("status") == expected
