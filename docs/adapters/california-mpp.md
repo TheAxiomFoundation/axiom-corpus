@@ -307,3 +307,10 @@ capital letter, or if a new part could finish a reference ending in
 “section” or a number such as 49-020. A number on its own needs text
 before the next part. A reference like “See .2 for exceptions.” stays
 in the current part. PDFs without this option keep their usual boundaries.
+
+Each part records its section’s full citation path in
+`identifiers["corpus:subdivision_of"]`. For example, 49-025.11 points to
+49-025 even though its immediate parent is 49-025.1. Deep reading omits
+text already shown by a section or enclosing part. Search omits these
+parts by default. Set `include_spans=True` to search them, or look up a
+part directly by its citation path.

@@ -7858,11 +7858,13 @@ def _provision_records(
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        identifiers = None
         parent_suffix = block.metadata.get("parent_citation_suffix")
         if parent_suffix is not None:
             # A numbered part (49-025.11) stands beside its section in the path.
             parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
             level = levels.get(parent_citation_path, 0) + 1
+            identifiers = {"corpus:subdivision_of": citation_path.rsplit(".", 1)[0]}
         levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
@@ -7891,6 +7893,7 @@ def _provision_records(
                 level=level,
                 ordinal=block.ordinal,
                 kind=block.kind,
+                identifiers=identifiers,
                 metadata={
                     "kind": block.kind,
                     **metadata,

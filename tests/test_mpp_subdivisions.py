@@ -158,6 +158,7 @@ def test_each_numbered_part_becomes_a_child_row(tmp_path: Path) -> None:
     rows = {row.citation_path: row for row in (root, section, *parts)}
     for number, part in zip(WORDS, parts, strict=True):
         assert part.citation_path == f"{SECTION}.{number}"
+        assert part.identifiers == {"corpus:subdivision_of": SECTION}
         assert part.body == " ".join(WORDS[below] for below in WORDS if below.startswith(number))
         above = f".{number[:-1]}" if number[:-1] else ""
         assert part.parent_citation_path == f"{SECTION}{above}"
