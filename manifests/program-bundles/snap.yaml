@@ -66,7 +66,7 @@ tiers:
     known_sources: 12
     in_scope_by_layer:
       federal: 238
-      state: 8789
+      state: 8829
 layers:
 - jurisdiction: us
   screener:
@@ -7711,6 +7711,36 @@ layers:
     - screener
     - manifests/us-ak-benefits-w6-guidance.yaml
     scope: in
+  - key: us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-04-10-26
+    name: 'Alaska SNAP Manual: 2026-04 (10/26)'
+    layer: state
+    citation_path: us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-04-10-26
+    source_url: http://dpaweb.hss.state.ak.us/manuals/fs/transmittals/previous_transmittals/2026-04_(10_26).htm
+    sources:
+    - manifests/us-ak-dpa-snap-manual-issue-2026-04.yaml
+    manifest: manifests/us-ak-dpa-snap-manual-issue-2026-04.yaml
+    scope: in
+    part: Income
+  - key: us-ak/manual/dpa/snap/602-604-2-e--edition-2026-10
+    name: 'Alaska SNAP Manual: E. Shelter Deduction (October 2026 edition)'
+    layer: state
+    citation_path: us-ak/manual/dpa/snap/602-604-2-e--edition-2026-10
+    source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/604-2_e.htm
+    sources:
+    - manifests/us-ak-dpa-snap-manual-issue-2026-04.yaml
+    manifest: manifests/us-ak-dpa-snap-manual-issue-2026-04.yaml
+    scope: in
+    part: Deductions
+  - key: us-ak/manual/dpa/snap/addenda-addendum-4--edition-2026-10
+    name: 'Alaska SNAP Manual: Addendum 4 - Program Standards and Maximum Allotments (October 2026 edition)'
+    layer: state
+    citation_path: us-ak/manual/dpa/snap/addenda-addendum-4--edition-2026-10
+    source_url: http://dpaweb.hss.state.ak.us/manuals/fs/addenda/addendum_4.htm
+    sources:
+    - manifests/us-ak-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-ak-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
   - key: us-ak/policy/snap-et-state-plan/ffy2026
     name: Alaska SNAP E&T State Plan FFY 2026
     layer: state
@@ -14912,6 +14942,17 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-de/guidance/dss/snap-income-limits-and-maximum-benefits/fy2027
+    name: 'SNAP: Food Benefit Income Eligibility Limits and Maximum Benefit Amounts, October 1, 2026 to September
+      30, 2027'
+    layer: state
+    citation_path: us-de/guidance/dss/snap-income-limits-and-maximum-benefits/fy2027
+    source_url: https://dhss.delaware.gov/dss/division-of-social-services/snap/
+    sources:
+    - manifests/us-de-guidance-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-de-guidance-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
   - key: us-de/policy/snap-et-state-plan/ffy2026
     name: Delaware SNAP E&T State Plan FFY 2026
     layer: state
@@ -14998,6 +15039,26 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-dc/guidance/dhs/snap-monthly-benefit/fy2027
+    name: 'SNAP Monthly Benefit: maximum monthly allotment levels October 1, 2026 to September 30, 2027 (DHS page)'
+    layer: state
+    citation_path: us-dc/guidance/dhs/snap-monthly-benefit/fy2027
+    source_url: https://dhs.dc.gov/service/snap-monthly-benefit
+    sources:
+    - manifests/us-dc-dhs-snap-monthly-benefit.yaml
+    manifest: manifests/us-dc-dhs-snap-monthly-benefit.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-dc/guidance/dhs/snap-eligibility-requirements/fy2027
+    name: 'SNAP Eligibility Requirements: income limits effective October 1, 2026 to September 30, 2027 (DHS page)'
+    layer: state
+    citation_path: us-dc/guidance/dhs/snap-eligibility-requirements/fy2027
+    source_url: https://dhs.dc.gov/service/snap-eligibility-requirements
+    sources:
+    - manifests/us-dc-guidance-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-dc-guidance-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-dc/policy/snap-et-state-plan/ffy2026
     name: District of Columbia SNAP E&T State Plan FFY 2026
     layer: state
@@ -17129,6 +17190,56 @@ layers:
     - screener
     - manifests/us-il-dhs-mr-23-22.yaml
     scope: in
+  - key: us-il/manual/dhs/csmm/67224--edition-2026-10
+    name: WAG 25-06-05-a (1) Minimum Monthly SNAP Benefit Amount for 1-2 Persons (October 2026 edition)
+    layer: state
+    citation_path: us-il/manual/dhs/csmm/67224--edition-2026-10
+    source_url: https://www.dhs.state.il.us/page.aspx?item=67224
+    sources:
+    - manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-il/manual/dhs/csmm/43242--edition-2026-10
+    name: WAG 25-06-05-b (1) Maximum Gross Income Standards (200% FPL) (October 2026 edition)
+    layer: state
+    citation_path: us-il/manual/dhs/csmm/43242--edition-2026-10
+    source_url: https://www.dhs.state.il.us/page.aspx?item=43242
+    sources:
+    - manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-il/manual/dhs/csmm/80836--edition-2026-10
+    name: 'WAG 25-06-05-b(2): Maximum Gross Income Standards (165% FPL) (October 2026 edition)'
+    layer: state
+    citation_path: us-il/manual/dhs/csmm/80836--edition-2026-10
+    source_url: https://www.dhs.state.il.us/page.aspx?item=80836
+    sources:
+    - manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-il/manual/dhs/csmm/21868--edition-2026-10
+    name: 'WAG 25-06-05-c: Maximum Net Income Standards (October 2026 edition)'
+    layer: state
+    citation_path: us-il/manual/dhs/csmm/21868--edition-2026-10
+    source_url: https://www.dhs.state.il.us/page.aspx?item=21868
+    sources:
+    - manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-il/manual/dhs/csmm/21871--edition-2026-10
+    name: 'WAG 25-06-05-d: SNAP Deduction Amounts (October 2026 edition)'
+    layer: state
+    citation_path: us-il/manual/dhs/csmm/21871--edition-2026-10
+    source_url: https://www.dhs.state.il.us/page.aspx?item=21871
+    sources:
+    - manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-il-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
   - key: us-il/policy/snap-et-state-plan/ffy2026
     name: Illinois SNAP E&T State Plan FFY 2026
     layer: state
@@ -65062,6 +65173,36 @@ layers:
     manifest: manifests/us-ks-keesm.yaml
     scope: in
     part: Benefit amount
+  - key: us-ks/manual/dcf/keesm/keesm7220--edition-2026-12
+    name: 'Kansas KEESM: 7220 Deductions for Food Assistance (December 2026 edition)'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/keesm7220--edition-2026-12
+    source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7220.htm
+    sources:
+    - manifests/us-ks-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-ks-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
+  - key: us-ks/manual/dcf/keesm/keesm7226--edition-2026-12
+    name: 'Kansas KEESM: 7226 Shelter Costs (December 2026 edition)'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/keesm7226--edition-2026-12
+    source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7226.htm
+    sources:
+    - manifests/us-ks-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-ks-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Other
+  - key: us-ks/manual/dcf/keesm/appendix/f-2/fy2027
+    name: 'KEESM Appendix F-2: Food Assistance Program Standards Effective October 1, 2026 to September 30, 2027'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/appendix/f-2/fy2027
+    source_url: https://content.dcf.ks.gov/ees/keesm/appendix/appendix.html
+    sources:
+    - manifests/us-ks-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-ks-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
   - key: us-ks/policy/snap-et-state-plan/ffy2026
     name: Kansas SNAP E&T State Plan FFY 2026
     layer: state
@@ -69555,6 +69696,46 @@ layers:
     manifest: manifests/us-md-hhapi-wayback-current-manual-2026-12-18.yaml
     scope: in
     part: Deductions
+  - key: us-md/manual/dhs/snap/106-abawds--edition-2026-08
+    name: 'Maryland SNAP Manual: 106 ABAWDS (August 2026 edition)'
+    layer: state
+    citation_path: us-md/manual/dhs/snap/106-abawds--edition-2026-08
+    source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/106%20ABAWDS/106-ABAWD-Time-Limited-Participation-August-2026.pdf
+    sources:
+    - manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Work requirements
+  - key: us-md/manual/dhs/snap/115-categorical-eligibility--edition-2026-12
+    name: 'Maryland SNAP Manual: 115 Categorical Eligibility (captured December 2026)'
+    layer: state
+    citation_path: us-md/manual/dhs/snap/115-categorical-eligibility--edition-2026-12
+    source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/115%20Categorical%20Eligibility/115-Categorical-Eligibility-Nov-2026.pdf
+    sources:
+    - manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-md/manual/dhs/snap/200-resources--edition-2026-10
+    name: 'Maryland SNAP Manual: 200 Resources (October 2026 edition)'
+    layer: state
+    citation_path: us-md/manual/dhs/snap/200-resources--edition-2026-10
+    source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/200%20Resources/200%20Resources%20OCTOBER%202026.pdf
+    sources:
+    - manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Assets
+  - key: us-md/manual/dhs/snap/600-standards--edition-2026-10
+    name: 'Maryland SNAP Manual: 600 Standards (October 2026 edition)'
+    layer: state
+    citation_path: us-md/manual/dhs/snap/600-standards--edition-2026-10
+    source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/600%20Standards/600%20Standards%20for%20Income%20and%20Deductions%20SEPT%202026.pdf
+    sources:
+    - manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-md-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
   - key: us-md/policy/snap-et-state-plan/ffy2026
     name: Maryland SNAP E&T State Plan FFY 2026
     layer: state
@@ -70578,6 +70759,47 @@ layers:
     manifest: manifests/us-mi-bridges-manual.yaml
     scope: in
     part: Benefit amount
+  - key: us-mi/manual/mdhhs/rft/255--edition-2026-10
+    name: 'Michigan Reference Tables Manual: RFT 255 SNAP STANDARDS (October 2026 edition)'
+    layer: state
+    citation_path: us-mi/manual/mdhhs/rft/255--edition-2026-10
+    source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/255.pdf
+    sources:
+    - manifests/us-mi-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-mi-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-mi/manual/mdhhs/bridges/bem/554--edition-2026-10
+    name: 'Michigan Bridges Eligibility Manual: BEM 554 SNAP ALLOWABLE EXPENSES AND EXPENSE BUDGETING (October 2026
+      edition)'
+    layer: state
+    citation_path: us-mi/manual/mdhhs/bridges/bem/554--edition-2026-10
+    source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/554.pdf
+    sources:
+    - manifests/us-mi-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-mi-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
+  - key: us-mi/manual/mdhhs/rft/250--edition-2026-10
+    name: 'Michigan Reference Tables Manual: RFT 250 SNAP INCOME LIMITS (October 2026 edition)'
+    layer: state
+    citation_path: us-mi/manual/mdhhs/rft/250--edition-2026-10
+    source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/250.pdf
+    sources:
+    - manifests/us-mi-mdhhs-snap-income-limits-and-issuance.yaml
+    manifest: manifests/us-mi-mdhhs-snap-income-limits-and-issuance.yaml
+    scope: in
+    part: Other
+  - key: us-mi/manual/mdhhs/rft/260--edition-2026-10
+    name: 'Michigan Reference Tables Manual: RFT 260 SNAP ISSUANCE TABLE (October 2026 edition)'
+    layer: state
+    citation_path: us-mi/manual/mdhhs/rft/260--edition-2026-10
+    source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/260.pdf
+    sources:
+    - manifests/us-mi-mdhhs-snap-income-limits-and-issuance.yaml
+    manifest: manifests/us-mi-mdhhs-snap-income-limits-and-issuance.yaml
+    scope: in
+    part: Issuance and EBT
   - key: us-mi/policy/snap-et-state-plan/ffy2026
     name: Michigan SNAP E&T State Plan FFY 2026
     layer: state
@@ -75995,6 +76217,47 @@ layers:
 - jurisdiction: us-mt
   screener: []
   full:
+  - key: us-mt/manual/dphhs/snap-policy-manual/snap001-table-of-standards-gmi-nmi-thrifty-food-plan--edition-2026-10
+    name: 'Montana SNAP Policy Manual 001: Table of Standards: GMI & NMI Thrifty Food Plan (October 2026 edition)'
+    layer: state
+    citation_path: us-mt/manual/dphhs/snap-policy-manual/snap001-table-of-standards-gmi-nmi-thrifty-food-plan--edition-2026-10
+    source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP001.pdf
+    sources:
+    - manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-mt/manual/dphhs/snap-policy-manual/snap304-1-categorical-and-expanded-categorical-eligibility--edition-2026-10
+    name: 'Montana SNAP Policy Manual 304-1: Categorical and Expanded Categorical Eligibility (October 2026 edition)'
+    layer: state
+    citation_path: us-mt/manual/dphhs/snap-policy-manual/snap304-1-categorical-and-expanded-categorical-eligibility--edition-2026-10
+    source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP304.1.pdf
+    sources:
+    - manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-mt/manual/dphhs/snap-policy-manual/snap602-2-deductions-earned-standard-dependent-care-and-child-support--edition-2026-10
+    name: 'Montana SNAP Policy Manual 602-2: Deductions (Earned, Standard, Dependent Care and Child Support) (October
+      2026 edition)'
+    layer: state
+    citation_path: us-mt/manual/dphhs/snap-policy-manual/snap602-2-deductions-earned-standard-dependent-care-and-child-support--edition-2026-10
+    source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP602.2.pdf
+    sources:
+    - manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
+  - key: us-mt/manual/dphhs/snap-policy-manual/snap602-4-shelter-deductions--edition-2026-10
+    name: 'Montana SNAP Policy Manual 602-4: Shelter Deductions (October 2026 edition)'
+    layer: state
+    citation_path: us-mt/manual/dphhs/snap-policy-manual/snap602-4-shelter-deductions--edition-2026-10
+    source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP602.4.pdf
+    sources:
+    - manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-mt-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
   - key: us-mt/policy/snap-et-state-plan/ffy2026
     name: Montana SNAP E&T State Plan FFY 2026
     layer: state
@@ -76944,6 +77207,16 @@ layers:
     manifest: manifests/us-nv-eligibility-payments-manual.yaml
     scope: in
     part: Benefit amount
+  - key: us-nv/guidance/dss/income-limit-charts-snap/fy2027
+    name: 'Income Limit Charts: SNAP Income Test and Allotment COLA Changes, Effective October 1, 2026'
+    layer: state
+    citation_path: us-nv/guidance/dss/income-limit-charts-snap/fy2027
+    source_url: https://www.dss.nv.gov/access-nv/eligibility-payments-manual/income-limit-charts/
+    sources:
+    - manifests/us-nv-guidance-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nv-guidance-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Income
   - key: us-nv/policy/snap-et-state-plan/ffy2026
     name: Nevada SNAP E&T State Plan FFY 2026
     layer: state
@@ -83595,6 +83868,76 @@ layers:
     manifest: manifests/us-nc-fns-manuals.yaml
     scope: in
     part: Other
+  - key: us-nc/manual/dhhs/fns/fns-210-household-composition--edition-2026-10
+    name: 'North Carolina FNS Manual: FNS 210 Household Composition (October 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-210-household-composition--edition-2026-10
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-210-Household-Composition_10.1.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10
+    name: 'North Carolina FNS Manual: FNS 220 Categorical Eligibility (October 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-220-Categorical-Eligibility-9.30.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-nc/manual/dhhs/fns/fns-240-work-registration--edition-2026-11
+    name: 'North Carolina FNS Manual: FNS 240 Work Registration (November 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-240-work-registration--edition-2026-11
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-240-Work-Registration_11.10.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Other
+  - key: us-nc/manual/dhhs/fns/fns-260-able-bodied-adults-without-dependents--edition-2026-11
+    name: 'North Carolina FNS Manual: FNS 260 Able-Bodied Adults without Dependents (November 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-260-able-bodied-adults-without-dependents--edition-2026-11
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-260-ABAWD_11.10.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Other
+  - key: us-nc/manual/dhhs/fns/fns-360-determining-benefit-levels--edition-2026-10
+    name: 'North Carolina FNS Manual: FNS 360 Determining Benefit Levels (October 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-360-determining-benefit-levels--edition-2026-10
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-360-Determining-Benefit-Levels-9.30.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-nc/manual/dhhs/fns/fns-500-sr-category-and-reporting-requirements--edition-2026-10
+    name: 'North Carolina FNS Manual: FNS 500 SR Category & Reporting Requirements (October 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-500-sr-category-and-reporting-requirements--edition-2026-10
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-500-SR-Category-Reporting-Requirements-9.30.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Other
+  - key: us-nc/manual/dhhs/fns/fns-600-simplified-nutritional-assistance-program-snap--edition-2026-11
+    name: 'North Carolina FNS Manual: FNS 600 Simplified Nutritional Assistance Program (SNAP) (November 2026 edition)'
+    layer: state
+    citation_path: us-nc/manual/dhhs/fns/fns-600-simplified-nutritional-assistance-program-snap--edition-2026-11
+    source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-600-Simplified-Nutritional-Assistance-Program-SNAP-11.4.2026.pdf
+    sources:
+    - manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-nc-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Other
   - key: us-nc/policy/snap-et-state-plan/ffy2026
     name: North Carolina SNAP E&T State Plan FFY 2026
     layer: state
@@ -84629,6 +84972,17 @@ layers:
 - jurisdiction: us-ok
   screener: []
   full:
+  - key: us-ok/policy/okdhs/snap/appendix-c-3-a--edition-2026-10
+    name: 'OKDHS Appendix C-3-A: Maximum Gross Income Limits and Benefit Allotments for FNS Declared Disasters (October
+      2026 edition)'
+    layer: state
+    citation_path: us-ok/policy/okdhs/snap/appendix-c-3-a--edition-2026-10
+    source_url: https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-3-a.pdf
+    sources:
+    - manifests/us-ok-okdhs-snap-disaster-limits.yaml
+    manifest: manifests/us-ok-okdhs-snap-disaster-limits.yaml
+    scope: in
+    part: Benefit amount
   - key: us-ok/policy/snap-et-state-plan/ffy2026
     name: Oklahoma SNAP E&T State Plan FFY 2026
     layer: state
@@ -89741,6 +90095,57 @@ layers:
     manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
     scope: in
     part: Benefit amount
+  - key: us-tx/manual/hhs/texas-works-handbook/c-1430-snap-allotment-charts--edition-2026-10
+    name: 'Texas Works Handbook: C-1430, SNAP Allotment Charts (October 2026 edition)'
+    layer: state
+    citation_path: us-tx/manual/hhs/texas-works-handbook/c-1430-snap-allotment-charts--edition-2026-10
+    source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-1430-snap-allotment-charts
+    sources:
+    - manifests/us-tx-hhs-snap-allotment-charts.yaml
+    manifest: manifests/us-tx-hhs-snap-allotment-charts.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/manual/hhs/texas-works-handbook/c-1431-snap-allotment-chart/fy2027
+    name: 'Texas Works Handbook: C-1431, SNAP Allotment Chart (fiscal year 2027)'
+    layer: state
+    citation_path: us-tx/manual/hhs/texas-works-handbook/c-1431-snap-allotment-chart/fy2027
+    source_url: https://fhb.hhs.texas.gov/sites/default/files/documents/snap-allotment-chart-2027.pdf
+    sources:
+    - manifests/us-tx-hhs-snap-allotment-charts.yaml
+    manifest: manifests/us-tx-hhs-snap-allotment-charts.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/manual/hhs/texas-works-handbook/c-120-supplemental-nutrition-assistance-program--edition-2026-10
+    name: Texas Works Handbook C-120 Supplemental Nutrition Assistance Program — C-121.1 Deduction Amounts (October
+      2026 edition)
+    layer: state
+    citation_path: us-tx/manual/hhs/texas-works-handbook/c-120-supplemental-nutrition-assistance-program--edition-2026-10
+    source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-120-supplemental-nutrition-assistance-program
+    sources:
+    - manifests/us-tx-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-tx-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
+  - key: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--edition-2026-11
+    name: Texas Works Handbook A-1420 Types of Deductions (November 2026 edition)
+    layer: state
+    citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--edition-2026-11
+    source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+    sources:
+    - manifests/us-tx-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-tx-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Deductions
+  - key: us-tx/manual/hhs/texas-works-handbook/b-470-categorically-eligible-households--edition-2026-11
+    name: 'Texas Works Handbook: B-470, Categorically Eligible Households (November 2026 edition)'
+    layer: state
+    citation_path: us-tx/manual/hhs/texas-works-handbook/b-470-categorically-eligible-households--edition-2026-11
+    source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/b-470-categorically-eligible-households
+    sources:
+    - manifests/us-tx-manual-snap-fy2027-state-documents.yaml
+    manifest: manifests/us-tx-manual-snap-fy2027-state-documents.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-tx/manual/hhs/texas-works-handbook/a-110-application-procedures
     name: 'Texas Works Handbook: A-110, Application Procedures'
     layer: state

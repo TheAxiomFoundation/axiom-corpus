@@ -42,7 +42,9 @@ one layer per state):
   can supply both documents and parts. SNAP also reads explicitly flagged
   entries in shared manuals and excludes topics specific to other programs.
   Different paths within one manifest may share a portal. Across manifests,
-  the download address (or source address if absent) identifies the file.
+  the download address (or source address if absent) identifies the file,
+  except for two editions of one document (paths that differ only in
+  ``--edition-...``): a publisher serves both at one address, and both stay.
 
 A state's bundle is its layer and the federal layer together, so the federal
 law is listed once. The bundles record membership, exclusions and parts only.
@@ -54,6 +56,11 @@ Usage::
     python scripts/build_program_bundle.py manifests/program-bundles/programs.config.yaml
 
 Writes manifests/program-bundles/<program>.yaml for every program.
+
+The lists are rebuilt from time to time, not with every new manifest, so a new
+manifest is missing from them until the next rebuild. Each run prints the
+manifests that a stored list doesn't have yet. With ``--dry-run`` it only
+prints them and writes nothing.
 """
 
 from __future__ import annotations
@@ -661,6 +668,23 @@ def other_program_topic(doc: dict) -> bool:
     )
 
 
+def without_edition(path: str) -> str:
+    """A path without its edition: two editions of one document share the rest."""
+    return re.sub(r"--edition-[^/]+", "", path)
+
+
+def list_manifests(bundle: dict) -> set[str]:
+    """The manifests that a program's documents come from."""
+    return {
+        source
+        for layer in bundle["layers"]
+        for tier in ("screener", "full")
+        for doc in layer[tier]
+        for source in (doc.get("manifest"), *(doc.get("sources") or []))
+        if source and source.startswith("manifests/")
+    }
+
+
 def build_program(
     cfg: dict,
     pid: str,
@@ -1173,7 +1197,7 @@ def build_program(
                 if address and cp and entry["scope"] == "in":
                     file_key = url_key(normalize_url(address), aliases)
                     owner, path = file_paths.setdefault(file_key, (manifest, cp))
-                    if owner != manifest and path != cp:
+                    if owner != manifest and without_edition(path) != without_edition(cp):
                         entry["scope"] = "excluded"
                         entry["reason"] = f"Same file already listed at {path}"
                 place(entry)
@@ -1353,12 +1377,23 @@ def main() -> None:
     )
     ap.add_argument("config", type=Path, help="manifests/program-bundles/programs.config.yaml")
     ap.add_argument("--only", action="append", help="build only these programs")
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="only print the manifests that the stored lists don't have yet",
+    )
     args = ap.parse_args()
     bundles = build(args.config)
     for pid, bundle in bundles.items():
         if args.only and pid not in args.only:
             continue
         out = args.config.with_name(f"{pid}.yaml")
+        stored = out.read_text() if out.exists() else ""
+        for name in sorted(list_manifests(bundle)):
+            if name not in stored:
+                print(f"{pid}: {name} is not in the stored list yet")
+        if args.dry_run:
+            continue
         out.write_text(yaml.safe_dump(bundle, sort_keys=False, allow_unicode=True, width=110))
         s, f = (t["membership"]["in_scope_by_layer"] for t in bundle["tiers"])
         states = sum(

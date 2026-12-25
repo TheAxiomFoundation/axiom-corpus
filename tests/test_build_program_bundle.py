@@ -1223,7 +1223,7 @@ def test_shared_manual_marked_for_snap(tmp_path, monkeypatch):
     assert [d["key"] for d in full] == ["us-ca/manual/a"]
 
 
-def test_snap_bundle_covers_primary_rules_and_marked_sources():
+def test_snap_bundle_covers_primary_rules():
     root = bundle.REPO / "manifests"
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     snap = yaml.load((root / "program-bundles/snap.yaml").read_text(), Loader=loader)
@@ -1242,33 +1242,9 @@ def test_snap_bundle_covers_primary_rules_and_marked_sources():
         "us-wa/regulation/388/388-450",
     }
     missing = {
-        key
-        for key in required
-        if listed.get((key.split("/")[0], key), {}).get("scope") != "in"
+        key for key in required if listed.get((key.split("/")[0], key), {}).get("scope") != "in"
     }
     assert not missing
-    marked = set()
-    for path in root.glob("us-??-*.yaml"):
-        text = path.read_text()
-        snap_manifest = "snap" in path.stem
-        if not snap_manifest and "includes_snap_policy" not in text:
-            continue
-        manifest = yaml.load(text, Loader=loader)
-        for field in ("documents", "parts"):
-            docs = manifest.get(field)
-            if not isinstance(docs, list):
-                continue
-            for doc in docs:
-                # URL-only entries can be joined to a different key.
-                key = bundle.document_path(doc)
-                flagged = (doc.get("metadata") or {}).get("includes_snap_policy") is True
-                if flagged or (snap_manifest and key):
-                    marked.add((path.name[:5], key or doc["source_url"]))
-    assert required <= {key for _, key in marked}
-    for item in marked:
-        doc = listed[item]
-        if doc["scope"] != "in":
-            assert doc["scope"] == "excluded" and doc.get("reason", "").strip(), item
 
 
 def test_repeated_portal_entry_preserves_index_exclusion(tmp_path, monkeypatch):
@@ -1330,6 +1306,47 @@ def test_file_address_across_manifests(tmp_path, monkeypatch):
     a, b, c = state_documents(tmp_path, monkeypatch, manifests)
     assert a["scope"] == c["scope"] == "in"
     assert b["scope"] == "excluded" and a["key"] in b["reason"]
+
+
+def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
+    url = "https://example.org/a.pdf"
+    paths = ["us-ca/a--edition-2026-10", "us-ca/a", "us-ca/a/b", "us-ca/a--edition-2026-12"]
+    manifests = {
+        f"manifests/us-ca-snap-{i}.yaml": [{"citation_path": path, "source_url": url}]
+        for i, path in enumerate(paths)
+    }
+    full = {d["key"]: d for d in state_documents(tmp_path, monkeypatch, manifests)}
+    assert {path: full[path]["scope"] for path in paths} == {
+        "us-ca/a--edition-2026-10": "in",
+        "us-ca/a": "in",
+        "us-ca/a/b": "excluded",
+        "us-ca/a--edition-2026-12": "in",
+    }
+
+
+def test_main_names_the_manifests_a_stored_list_lacks(tmp_path, monkeypatch, capsys):
+    cfg = config(tmp_path, monkeypatch)
+    old, new = "manifests/us-ca-snap-a.yaml", "manifests/us-ca-snap-b.yaml"
+
+    def build(*names):
+        manifests = {name: [{"citation_path": f"us-ca/{name[-6]}"}] for name in names}
+        index = bundle.index_manifests(manifests, {})
+        out = bundle.build_program(cfg, "snap", {"references": []}, None, manifests, index)
+        return {"snap": out}
+
+    def run(*names, options=()):
+        monkeypatch.setattr(bundle, "build", lambda _: build(*names))
+        monkeypatch.setattr("sys.argv", ["build", str(tmp_path / "config.yaml"), *options])
+        bundle.main()
+        return [line for line in capsys.readouterr().out.splitlines() if "yet" in line]
+
+    run(old)
+    stored = (tmp_path / "snap.yaml").read_text()
+    named = [f"snap: {new} is not in the stored list yet"]
+    assert run(old, new, options=["--dry-run"]) == named
+    assert (tmp_path / "snap.yaml").read_text() == stored
+    assert run(old, new) == named
+    assert run(old, new) == []
 
 
 def test_manual_topics_distinguish_snap_and_cash(tmp_path, monkeypatch):

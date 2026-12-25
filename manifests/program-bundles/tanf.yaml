@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 161
-      state: 5442
+      state: 5443
 layers:
 - jurisdiction: us
   screener:
@@ -3505,6 +3505,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/policy/cdss/tanf/acl-25-36
+    name: 'California Department of Social Services: All County Letter No. 25-36'
+    layer: state
+    citation_path: us-ca/policy/cdss/tanf/acl-25-36
+    source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-36.pdf
+    sources:
+    - manifests/us-ca-cdss-acl-25-36.yaml
+    manifest: manifests/us-ca-cdss-acl-25-36.yaml
+    scope: in
+    part: Other
   - key: us-ca/guidance/marin-county-hhs/general-relief-cash-assistance
     name: 'Marin County HHS: general relief cash assistance'
     layer: state
