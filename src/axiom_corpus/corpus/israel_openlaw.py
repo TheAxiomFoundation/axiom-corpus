@@ -126,8 +126,23 @@ _HEBREW_ORDINAL_WORDS = {
     "עשירית": 10,
 }
 # MediaWiki writes the id of the rendered revision into the page's JS config, a JSON
-# object that a script assigns to RLCONF or passes to mw.config.set.
-_MEDIAWIKI_CONFIG_RE = re.compile(r"\b(?:RLCONF\s*=|mw\.config\.set\()\s*(?=\{)")
+# object that a script assigns to RLCONF or passes to mw.config.set.  Only a whole
+# statement counts, so the text before it must be the script's start or ; { or }.
+_REVISION_ID_KEY = "wgRevisionId"
+_JAVASCRIPT_TYPES = frozenset({"", "text/javascript", "application/javascript", "module"})
+_MEDIAWIKI_CONFIG_RE = re.compile(
+    r"(?:\A|[;{}])\s*(?:RLCONF\s*=|(?P<call>mw\s*\.\s*config\s*\.\s*set\s*\())\s*(?=\{)"
+)
+_ASSIGNMENT_END_RE = re.compile(r"\s*(?:;|\Z)")
+_CALL_END_RE = re.compile(r"\s*\)\s*(?:[;}]|\Z)")
+_JAVASCRIPT_COMMENT_OR_LITERAL_RE = re.compile(
+    r"""(?P<comment>//[^\r\n]*|<!--[^\r\n]*|/\*.*?(?:\*/|\Z))
+    |"(?:[^"\\\r\n]|\\.)*"
+    |'(?:[^'\\\r\n]|\\.)*'
+    |`(?:[^`\\]|\\.)*`
+    |(?<=[=(,:;!&|?{}\[])\s*/(?![*/])(?:[^/\\\[\r\n]|\\.|\[(?:[^\]\\\r\n]|\\.)*\])+/""",
+    re.DOTALL | re.VERBOSE,
+)
 # MediaWiki stops expanding templates once a page exceeds its 2 MiB
 # post-expand include budget, and says so in an HTML comment.  The Ordinance
 # page hits that ceiling exactly, so its full-page render silently loses the
@@ -1602,23 +1617,41 @@ def _strip_hebrew_punctuation(value: str) -> str:
     return normalized.strip()
 
 
-def _configured_revision_ids(soup: BeautifulSoup) -> list[object]:
-    """Every ``wgRevisionId`` the page's MediaWiki configuration sets, as written.
+def _blank_comments_and_literals(script: str) -> str:
+    """Return the script at the same length, with only its code left readable.
+
+    A comment becomes spaces.  A string or regular expression becomes quote marks, so
+    that words inside it cannot look like a statement.
+    """
+    return _JAVASCRIPT_COMMENT_OR_LITERAL_RE.sub(
+        lambda match: (" " if match["comment"] else '"') * len(match[0]), script
+    )
+
+
+def _configured_revision_ids(script: str) -> tuple[list[object], bool]:
+    """Return the revision ids a script configures, and whether it names one elsewhere.
 
     The configuration is read as JSON, so a value is taken whole: ``42.5`` and
-    ``42e1`` come back as text and are not the integer 42.  The same words in the
-    page's own text are not configuration.
+    ``42e1`` come back as text and are not the integer 42.  The script is read, not
+    run, so this does not tell whether a statement is ever reached.
     """
     decoder = json.JSONDecoder(object_pairs_hook=tuple, parse_float=str)
+    code = _blank_comments_and_literals(script)
     found: list[object] = []
-    for script in soup.find_all("script"):
-        text = script.get_text()
-        config = _MEDIAWIKI_CONFIG_RE.search(text)
-        while config is not None:
-            entries, end = decoder.raw_decode(text, config.end())
-            found.extend(value for name, value in entries if name == "wgRevisionId")
-            config = _MEDIAWIKI_CONFIG_RE.search(text, end)
-    return found
+    rest: list[str] = []
+    read_to = 0
+    for config in _MEDIAWIKI_CONFIG_RE.finditer(code):
+        try:
+            entries, end = decoder.raw_decode(script, config.end())
+        except ValueError:
+            continue
+        if not (_CALL_END_RE if config["call"] else _ASSIGNMENT_END_RE).match(code, end):
+            continue
+        found.extend(value for name, value in entries if name == _REVISION_ID_KEY)
+        rest.append(script[read_to : config.end()])
+        read_to = end
+    rest.append(script[read_to:])
+    return found, any(_REVISION_ID_KEY in part for part in rest)
 
 
 def _require_revision_id(soup: BeautifulSoup, source: IsraelOpenLawSource) -> None:
@@ -1626,13 +1659,20 @@ def _require_revision_id(soup: BeautifulSoup, source: IsraelOpenLawSource) -> No
     pinned = source.source_revision_id
     if pinned is None:
         return
-    try:
-        rendered = _configured_revision_ids(soup)
-    except ValueError as exc:
-        raise ValueError(
-            f"Israel source {source.source_id} revision mismatch: manifest pins "
-            f"{pinned}, and the render's MediaWiki configuration is not readable JSON"
-        ) from exc
+    rendered: list[object] = []
+    for script in soup.find_all("script"):
+        # A browser does not run a data block, or the text inside a script with a src.
+        script_type = str(script.get("type") or "").strip().lower()
+        if script_type not in _JAVASCRIPT_TYPES or script.get("src") is not None:
+            continue
+        found, named_elsewhere = _configured_revision_ids(script.get_text())
+        if named_elsewhere:
+            raise ValueError(
+                f"Israel source {source.source_id} revision mismatch: manifest pins "
+                f"{pinned}, and a script names {_REVISION_ID_KEY} outside a readable "
+                "MediaWiki configuration statement"
+            )
+        rendered.extend(found)
     if not rendered or any(type(value) is not int or value != pinned for value in rendered):
         raise ValueError(
             f"Israel source {source.source_id} revision mismatch: manifest pins "
