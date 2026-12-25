@@ -605,14 +605,15 @@ extraction:
 ```
 
 Inline pieces then join where the page has no white space between them (`21.526,79`). The
-option takes only `true` or `false`; any other value, `"false"` in quotes too, is an error
-that names the document.
+option takes only `true` or `false`, for the whole document; any other value, `"false"` in
+quotes too, and the option inside an entry of `anchor_ranges` are errors that name the
+document.
 
-What the page hides inside a line is left out and parts nothing: `145`, a hidden `6` and `7`
-read `1457`. That is an inline element with `hidden` or `display:none`, or any hidden
-element without text, such as a line break. A hidden block with text, such as a section that
-opens on a click, keeps its text, apart from the text around it. Nothing else in a text
-changes but its spaces.
+An inline element that the page hides, with `hidden` or `display:none`, is left out and parts
+nothing: `145`, a hidden `6` and `7` read `1457`. Anything else that is hidden reads as
+without the option: a block, such as a section that opens on a click, keeps its text, apart
+from the text around it, and a line break parts. Nothing else in a text changes but its
+spaces.
 
 The patterns of `labeled_sections` and the navigation filter read the joined text, so a row
 can appear or drop out:
@@ -633,15 +634,18 @@ These still part words:
   figure;
 - struck text, and the place of an element that a drop selector removes, unless the page
   hides that element;
-- an inline element with a `class`, or with a box, a position or a margin of its own in
-  its `style`. The reader does not read style sheets, so it cannot see whether one raises
-  the class. A number split at such an element stays split;
-- an inline element with a `style` that the reader cannot read whole. Of the declarations
-  with one name the last counts, and one marked `!important` before all others.
+- an inline element with a `class`, or with a `display`, a position, a margin or a padding
+  of its own in its `style`. The reader does not read style sheets, so it cannot see whether
+  one raises the class. A number split at such an element stays split. A border alone does
+  not part;
+- an inline element with a `style` that the reader cannot read whole, such as one with
+  brackets in brackets (`rgb(var(--ink))`). It reads as without the option, also when it is
+  hidden. Of the declarations with one name the last counts, and one marked `!important`
+  before all others. A `text-decoration` with a `var(…)`, of its color too, counts as struck.
 
-Preformatted text is never joined or separated by the option. A `pre` element reads as its
-source has it, with the option and without, so `145` with a raised `6` and then `7` reads
-`14567` there. Only a `pre` that is read as a part of something else (a table, a list item, a
+Preformatted text is not joined by the option. A `pre` element reads as its source has it,
+with the option and without, so `145` with a raised `6` and then `7` reads `14567` there. Only
+an element that a drop selector takes out leaves a space there too, with the option on. Only a `pre` that is read as a part of something else (a table, a list item, a
 `blockquote`, an `anchor_range`, an HTML field that is read as one text) is read like the
 text around it, with the option too.
 
@@ -658,10 +662,13 @@ workbook counts its days from 1900 or 1904. Before 25 December 2026 a date cell 
 file read as its day number (`45689`). A filter or column name that is a date must have
 the same form as the row.
 
-A number format can have parts for positive numbers, negative numbers and zero. In an `.xls`
-file a number is a date only if the part for it is one: with `0;yyyy-mm-dd`, `45689` stays
-`45689`. A negative number stays a number, and so does one in a format whose parts have
-conditions of their own (`[<100]0;yyyy-mm-dd`).
+In an `.xls` file only a cell whose format is one date (`d/mm/yyyy`), or one date and `;@` for
+text, reads as a date. A format with more parts, for negative numbers and zero, or with a
+condition can print a number as something else, so such a cell keeps its number: `45689` stays
+`45689` with `0;yyyy-mm-dd` and also with `d/m/yy;#,##0.00`. A negative number stays a number.
+
+In `.xls` and `.xlsx` files alike, a column name that stands twice gets `_2` at its second place.
+If a third column is already called that, a row shows its value for both.
 
 ### Retained copies (`local_path`)
 

@@ -22,7 +22,11 @@ import xlwt
 from openpyxl import Workbook
 from openpyxl.utils.datetime import CALENDAR_MAC_1904
 
-from axiom_corpus.corpus.documents import OfficialDocumentManifest, _extract_blocks
+from axiom_corpus.corpus.documents import (
+    OfficialDocumentManifest,
+    OfficialDocumentSource,
+    _extract_blocks,
+)
 
 JOIN = {"html_join_inline_text": True}
 RAISED = "font-size:6.67pt;vertical-align:super"
@@ -68,6 +72,30 @@ def test_split_numbers_and_words_are_whole_with_the_option() -> None:
         "Art. 145 6 , § 1\n\n"
         "16.270 408 130"
     )
+
+
+@pytest.mark.parametrize(
+    ("line", "split", "whole"),
+    [
+        # Two lines of Alaska's SNAP manual, 602-2 A and 605-6.
+        (
+            '<p style="text-align: center; \n\t margin-left: 36px;">Ste<span style="text-align: '
+            'center;">p 2:</span></p>',
+            "Ste p 2:",
+            "Step 2:",
+        ),
+        (
+            "<p><strong><em>Note:</em></strong><br/>\n <br/>\n <em>W</em><em>hen a household"
+            "</em></p>",
+            "Note: W hen a household",
+            "Note: When a household",
+        ),
+    ],
+)
+def test_split_words_of_a_manual_are_whole_with_the_option(line, split, whole) -> None:
+    page = f"<html><body>{line}</body></html>"
+
+    assert (_bodies(page), _bodies(page, JOIN)) == ([split], [whole])
 
 
 @pytest.mark.parametrize("extraction", [None, {}, {"html_join_inline_text": False}])
@@ -152,10 +180,6 @@ HIDDEN = [
     "<b><i hidden><span>6</span></i></b>",
     "<sup hidden>6</sup>",
     "<s hidden>6</s>",
-    # Without text, whatever the element is.
-    "<br hidden>",
-    "<img hidden src='x.png'>",
-    "<div style='display:none'><br></div>",
 ]
 
 
@@ -198,14 +222,23 @@ def test_a_piece_that_its_style_shows_again_is_read(shown: str) -> None:
         "<div style='display:none'><p>6</p></div>",
         # The page leaves the room of the figure empty.
         '<span style="visibility:hidden">6</span>',
-        # Whether it is hidden can't be read.
+        # The style can't be read whole, so the piece reads as without the option.
         """<span hidden style="color:'">6</span>""",
+        '<span style="display:none;color:rgb(var(--ink))">6</span>',
     ],
 )
 def test_other_hidden_text_stays_and_stays_apart(apart: str) -> None:
     page = f"<html><body><ul><li>145{apart}7</li></ul></body></html>"
 
     assert _bodies(page, JOIN) == _bodies(page) == ["145 6 7"]
+
+
+@pytest.mark.parametrize("options", [{}, {"html_br_breaks": True}])
+def test_a_hidden_break_or_block_parts_as_without_the_option(options: dict[str, Any]) -> None:
+    for hidden in ("<br hidden>", "<div hidden><br></div>"):
+        page = f"<html><body><ul><li>145{hidden}7</li></ul></body></html>"
+
+        assert _bodies(page, {**options, **JOIN}) == _bodies(page, options) == ["145 7"]
 
 
 def test_a_hidden_element_around_the_text_that_is_read_does_not_hide_it() -> None:
@@ -369,7 +402,7 @@ def test_only_white_space_can_go() -> None:
     ("page", "extraction", "body"),
     [
         (
-            f"<p><b>1</b><b>0</b>. {SPLIT} x</p><p>y {SPLIT}</p>",
+            f"<p>10. {SPLIT} x</p><p>y {SPLIT}</p>",
             {
                 "segmentation": "labeled_sections",
                 "section_heading_pattern": r"(?P<label>10)\. (?P<body>.*)",
@@ -405,7 +438,8 @@ def test_every_way_of_reading_a_page_has_the_option(page, extraction, body) -> N
     page = f"<html><body>{page}</body></html>"
 
     assert _bodies(page, {**extraction, **JOIN}) == [body]
-    assert _bodies(page, extraction) != [body]
+    # Without the option the same text in the same paragraphs, with the split numbers.
+    assert _bodies(page, extraction) == [body.replace("21.526,79", "21.526 ,79")]
 
 
 def test_a_heading_pattern_reads_the_joined_text() -> None:
@@ -430,6 +464,8 @@ def test_the_option_leaves_preformatted_text_as_it_is() -> None:
     page = f"<html><body><p>x</p>{pre}</body></html>"
 
     assert _bodies(page, JOIN) == _bodies(page) == ["x\n\n14567 21.526\n8"]
+    # Only what a drop selector takes out leaves its gap there too.
+    assert _bodies(page, {**JOIN, "html_drop_selectors": ["sup"]}) == ["x\n\n145 7 21.526\n8"]
     # In a table it is read with the table, like any other element.
     table = f"<html><body><table><tr><td>{pre}</td></tr></table></body></html>"
     assert _bodies(table) == ["145 6 7 21. 526 8"]
@@ -462,6 +498,29 @@ def test_the_option_is_true_or_false(tmp_path: Path, value: str) -> None:
     assert load("false").documents[1].extraction == {"html_join_inline_text": False}
     with pytest.raises(ValueError, match="html_join_inline_text must be true or false"):
         _line("x", {"html_join_inline_text": "false"})
+
+
+@pytest.mark.parametrize("value", [True, False, "false"])
+def test_a_range_of_a_page_has_no_option_of_its_own(value: object) -> None:
+    ranges = [{"html_start_selector": "#a"}, {"html_start_selector": "#b"}]
+    page = f"<html><body><p id='a'>{SPLIT}</p><p id='b'>{SPLIT}</p></body></html>"
+
+    def source(extraction: dict[str, Any]) -> OfficialDocumentSource:
+        options = {"segmentation": "anchor_range", "anchor_ranges": ranges, **extraction}
+        return OfficialDocumentSource(
+            source_id="fr-17",
+            jurisdiction="be",
+            document_class="guidance",
+            language="fr",
+            title="t",
+            source_url="u",
+            extraction=options,
+        )
+
+    assert _bodies(page, source(JOIN).extraction) == ["21.526,79 21.526,79", "21.526,79"]
+    ranges[1]["html_join_inline_text"] = value  # type: ignore[assignment]
+    with pytest.raises(ValueError, match="'fr-17': .* not for anchor_ranges"):
+        source({})
 
 
 def test_the_title_of_a_page_is_whole() -> None:
@@ -576,36 +635,27 @@ def test_xls_filter_and_column_name_a_date_as_the_row_prints_it() -> None:
 @pytest.mark.parametrize(
     ("number_format", "value", "text"),
     [
-        # A positive number has the first part.
-        ("0;yyyy-mm-dd", 45689, "45689"),
-        ("0;yyyy-mm-dd;yyyy-mm-dd", 45689, "45689"),
-        ("yyyy-mm-dd;0", 45689, "2025-02-01T00:00:00"),
+        ("yyyy-mm-dd", 45689, "2025-02-01T00:00:00"),
         ("yyyy-mm-dd;@", 45689, "2025-02-01T00:00:00"),
-        ("[h]:mm;yyyy-mm-dd", 1.5, "1 day, 12:00:00"),
-        ("yyyy-mm-dd;[h]:mm", 1.5, "1900-01-01T12:00:00"),
-        # A negative number has the second, and no date in any.
-        ("yyyy-mm-dd;0", -5, "-5"),
-        ("yyyy-mm-dd;0;0", -5, "-5"),
-        ("0;yyyy-mm-dd", -5, "-5"),
+        ("[$-409]d-mmm-yy;@", 45689, "2025-02-01T00:00:00"),
+        ("h:mm:ss;@", 0, "00:00:00"),
+        # A negative number has no date.
         ("yyyy-mm-dd", -5, "-5"),
-        # Zero has the third, or the first where that is missing or for text.
-        ("yyyy-mm-dd;0;0", 0, "0"),
-        ("0;0;h:mm:ss", 0, "00:00:00"),
-        ("h:mm:ss;0", 0, "00:00:00"),
-        ("0;h:mm:ss", 0, "0"),
-        ("h:mm:ss;0;@", 0, "00:00:00"),
         # Text in a format is no part and no date.
-        ('"a;b" yyyy-mm-dd;0', 45689, "2025-02-01T00:00:00"),
-        ("h:mm\\;;0;h:mm:ss", 0, "00:00:00"),
+        ('"a;b" yyyy-mm-dd', 45689, "2025-02-01T00:00:00"),
+        ("h:mm\\;", 0, "00:00:00"),
+        # A format with more parts, or with a condition, keeps the number.
+        ("0;yyyy-mm-dd", 45689, "45689"),
+        ("0;h:mm:ss", 0, "0"),
+        ("yyyy-mm-dd;0", 45689, "45689"),
+        ("yyyy-mm-dd;yyyy-mm-dd", 45689, "45689"),
+        ("d/m/yy;#,##0.00", 45689, "45689"),
         ("0*d;yyyy-mm-dd", 45689, "45689"),
         ('0 "days";yyyy-mm-dd', 45689, "45689"),
-        ("0 \\d;yyyy-mm-dd", 45689, "45689"),
-        # A part with a condition of its own.
-        ("[>=1]0;h:mm:ss", 0.5, "0.5"),
-        ("[<100]yyyy-mm-dd;0", 45689, "45689"),
+        ("[<100]yyyy-mm-dd", 45689, "45689"),
     ],
 )
-def test_xls_number_is_a_date_only_if_its_part_of_the_format_is(
+def test_xls_number_is_a_date_only_if_its_format_is_one_date(
     number_format: str, value: float, text: str
 ) -> None:
     content = _xls([[("General", "Du")], [(number_format, value)]])

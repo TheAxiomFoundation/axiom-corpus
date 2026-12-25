@@ -36,7 +36,7 @@ import yaml
 from bs4 import BeautifulSoup, FeatureNotFound
 from bs4.element import Comment, NavigableString, Tag
 from openpyxl import load_workbook
-from openpyxl.styles.numbers import is_date_format, is_timedelta_format
+from openpyxl.styles.numbers import is_timedelta_format
 from openpyxl.utils.datetime import CALENDAR_MAC_1904, WINDOWS_EPOCH, from_excel
 from urllib3.exceptions import InsecureRequestWarning
 
@@ -3519,7 +3519,7 @@ def _xls_cell_value(
     An ``.xls`` file stores a date as a day number; the cell's type says that it is a
     date and the workbook's ``datemode`` whether the days count from 1900 or 1904. A
     number that is no date in that system stays a number, and so does one that its format
-    does not set as a date (``_xls_date_format``).
+    does not certainly set as a date (``_xls_date_format``).
     """
     value = worksheet.cell_value(row, column)
     if worksheet.cell_type(row, column) != xlrd.XL_CELL_DATE:
@@ -3537,22 +3537,19 @@ def _xls_cell_value(
 
 
 def _xls_date_format(number_format: str | None, value: float) -> str | None:
-    """Return the part of a cell's number format for ``value``, if that part is a date.
+    """Return a date cell's number format without its texts, if it is that date alone.
 
-    xlrd calls a format a date as a whole, but its parts, divided by semicolons, are for
-    positive numbers, for negative ones, for zero and for text: ``0;yyyy-mm-dd`` prints
-    45689 as 45689. Without a part of its own, zero has the first. A negative number has
-    no date, whatever its part says, because the days count up from the first. A part with
-    a condition of its own (``[<100]0;yyyy-mm-dd``) applies to other numbers than these,
-    so the number stays as it is.
+    A format can have parts for positive numbers, negative ones, zero and text, divided by
+    semicolons, or conditions (``[<100]``), and xlrd calls it a date as a whole. Only a
+    format of one part, or one with ``;@`` for text after it, is certain to print the
+    number as a date. With any other the cell keeps its number, and so does a negative
+    one, because the days count up from the first.
     """
     # xlrd knows the built-in East Asian date formats by their number only.
-    plain = _NUMBER_FORMAT_TEXT_RE.sub("", "yyyy" if number_format is None else number_format)
-    first, *others = plain.split(";")
-    part = others[1] if value == 0 and len(others) > 1 and "@" not in others[1] else first
-    if value < 0 or re.search(r"\[[<>=]", plain) or not is_date_format(part):
+    plain = _NUMBER_FORMAT_TEXT_RE.sub("", number_format or "").removesuffix(";@")
+    if value < 0 or re.search(r";|\[[<>=]", plain):
         return None
-    return part
+    return plain
 
 
 def _spreadsheet_block_metadata(
@@ -7724,9 +7721,17 @@ def _inside_text_tag(node: Tag, root: Tag) -> bool:
 
 
 def _html_joins_inline_text(extraction: dict[str, Any] | None) -> bool:
-    value = (extraction or {}).get("html_join_inline_text", False)
+    """The option of a document. A range of the page can't have it: elements are dropped,
+    with or without a gap, before the page is divided into ranges."""
+    config = extraction or {}
+    value = config.get("html_join_inline_text", False)
     if not isinstance(value, bool):
         raise ValueError(f"html_join_inline_text must be true or false, not {value!r}")
+    ranges = config.get("anchor_ranges")
+    if isinstance(ranges, list) and any(
+        isinstance(entry, dict) and "html_join_inline_text" in entry for entry in ranges
+    ):
+        raise ValueError("html_join_inline_text is for the whole document, not for anchor_ranges")
     return value
 
 
@@ -7759,7 +7764,7 @@ def _join_html_strings(strings: Iterable[Any], root: Tag, *, strip: bool = True)
     inline elements stands between them (``_html_inline_setting``) and the page sets both
     the same way. So a block, a line break, a table cell or an image parts them, and a
     raised, lowered or struck figure stays apart from the text on both sides, as it does
-    without the option. What the page hides inside a line is left out and parts nothing
+    without the option. A hidden inline element is left out and parts nothing
     (``_html_is_left_out``). White space the page prints is kept. ``strip`` makes the white
     space around a string one space, so a line break in the source is no paragraph.
     """
@@ -7799,17 +7804,16 @@ def _html_parts_between(previous: NavigableString, string: NavigableString, root
 
 
 def _html_is_left_out(element: Any, root: Tag) -> bool:
-    """Whether the page hides ``element`` inside a line of ``root``.
+    """Whether ``element`` is or stands in a hidden inline element of a line of ``root``.
 
-    It does if an inline element around it is hidden, or a hidden one without text, such
-    as a line break. A hidden block that has text keeps it, parted from the text around it
-    as without the option: a page often hides the text of a section until a click.
+    Any other hidden element reads as without the option: a hidden block keeps its text,
+    because a page often hides the text of a section until a click.
     """
     while element is not None and element is not root:
         if (
             isinstance(element, Tag)
+            and element.name in _INLINE_TAGS
             and _html_is_hidden(element)
-            and (element.name in _INLINE_TAGS or not element.get_text(strip=True))
         ):
             return True
         element = element.parent
@@ -7839,8 +7843,9 @@ def _html_inline_setting(tag: Tag) -> str | None:
     """How an inline element sets its text: ``""`` in the line, as the text around it, or
     how it raises, lowers or strikes it. ``None`` for an element that parts words.
 
-    An inline element parts words when its style gives it a box, a position or a margin
-    of its own, leaves its place empty (``visibility``) or cannot be read (``_html_style``),
+    An inline element parts words when its style gives it a ``display``, a position, a
+    margin or a padding of its own, leaves its place empty (``visibility``) or cannot be read
+    (``_html_style``; a border alone does not part),
     and also when it has a class: the page's style sheet can raise the class, and the
     reader does not read style sheets. A split number then stays split, where joining could
     make a wrong one ("145" and a raised "6" as "1456").
