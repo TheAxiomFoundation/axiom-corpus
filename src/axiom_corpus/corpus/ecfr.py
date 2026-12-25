@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import gzip
+import hashlib
 import json
 import logging
 import re
@@ -246,7 +247,7 @@ def _fetch_bytes_with_retries(
 def load_ecfr_graphic_transcriptions(
     path: Path,
 ) -> dict[str, EcfrGraphicTranscription]:
-    payload = json.loads(path.read_text())
+    payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or set(payload) != {"graphics"}:
         raise ValueError("eCFR graphic transcription manifest must contain only 'graphics'")
     graphics = payload["graphics"]
@@ -367,7 +368,12 @@ def _is_footnote_reference(children: Sequence[ET.Element], index: int) -> bool:
     )
 
 
-def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = None) -> str:
+def _element_text_with_breaks(
+    elem: ET.Element,
+    *,
+    label: ET.Element | None = None,
+    pictures: Mapping[ET.Element, str] | None = None,
+) -> str:
     """Like ``_element_text``, but line breaks and block children separate words.
 
     eCFR breaks table headings with ``<br/>`` ("means<br/>less") and writes a
@@ -389,7 +395,9 @@ def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = No
         children = list(node)
         for index, child in enumerate(children):
             name = _local_name(child.tag)
-            if _is_footnote_reference(children, index) or child is label:
+            if pictures and child in pictures:
+                parts.append(pictures[child])
+            elif _is_footnote_reference(children, index) or child is label:
                 parts.append(f"[{_element_text(child)}]")
             elif name == "BR" and parts and parts[-1].endswith("-"):
                 visit(child)
@@ -406,7 +414,13 @@ def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = No
     return _clean_text("".join(parts))
 
 
-def _table_text(elem: ET.Element) -> str:
+def _table_text(
+    elem: ET.Element,
+    *,
+    keep_empty_cells: bool = False,
+    pictures: Mapping[ET.Element, str] | None = None,
+) -> str:
+    """One line per row. ``keep_empty_cells`` leaves an empty cell its place in the line."""
     rows: list[str] = []
     for row in elem.iter():
         if _local_name(row.tag) != "TR":
@@ -415,20 +429,22 @@ def _table_text(elem: ET.Element) -> str:
             text
             for cell in row
             if _local_name(cell.tag) in {"TH", "TD"}
-            for text in [_element_text_with_breaks(cell)]
-            if text
+            for text in [_element_text_with_breaks(cell, pictures=pictures)]
+            if text or keep_empty_cells
         ]
-        if cells:
+        if any(cells):
             rows.append(" | ".join(cells))
     return "\n".join(rows)
 
 
-def _table_caption_text(elem: ET.Element) -> str:
+def _table_caption_text(
+    elem: ET.Element, pictures: Mapping[ET.Element, str] | None = None
+) -> str:
     return " ".join(
         text
         for caption in elem
         if _local_name(caption.tag) == "CAPTION"
-        for text in [_element_text_with_breaks(caption)]
+        for text in [_element_text_with_breaks(caption, pictures=pictures)]
         if text
     )
 
@@ -2162,21 +2178,28 @@ def _image_address(image: ET.Element) -> str:
     return _graphic_url(identifier) if identifier else src or "no address in the source"
 
 
-def _non_math_image_addresses(root: ET.Element) -> tuple[str, ...]:
-    """The addresses of the pictures in ``root`` outside MATH, each once, in order."""
-    in_math = {
-        image
-        for math in root.iter()
-        if _local_name(math.tag) == "MATH"
-        for image in math.iter()
-    }
-    return tuple(
-        dict.fromkeys(
-            _image_address(image)
-            for image in root.iter()
-            if _local_name(image.tag) == "IMG" and image not in in_math
-        )
+def _publisher_picture(image: ET.Element) -> str | None:
+    """Accept eCFR GIF references and the Federal Register's exact original PNG URL."""
+    src = image.get("src") or ""
+    match = re.fullmatch(
+        r"(?:https://(?:www\.)?ecfr\.gov)?/graphics/([A-Za-z0-9]+\.[0-9]{3})\.(?:gif|GIF)",
+        src,
     )
+    if match:
+        return match[1].upper()
+    identifier = src.split("/")[-2] if "/" in src else ""
+    if re.fullmatch(r"[A-Z0-9]+\.[0-9]{3}", identifier) and src == _graphic_url(identifier):
+        return identifier
+    return None
+
+
+def _non_math_images(root: ET.Element) -> Iterator[ET.Element]:
+    if _local_name(root.tag) == "MATH":
+        return
+    if _local_name(root.tag) == "IMG":
+        yield root
+    for child in root:
+        yield from _non_math_images(child)
 
 
 def _element_citation_path(
@@ -2306,6 +2329,7 @@ def _section_body(
     *,
     appendix: bool = False,
     mark_section_images: bool = False,
+    keep_empty_cells: bool = False,
 ) -> str:
     """Render section and appendix blocks, keeping footnotes outside the body.
 
@@ -2314,11 +2338,22 @@ def _section_body(
     containing existing blocks must not swallow them. An appendix marks its
     non-formula images, which the run saves. A section drops them without a word,
     unless ``mark_section_images`` is set: its marker then gives the picture's public
-    address, because the run doesn't save it. A picture inside a paragraph or table is
-    marked right after that block, as in an appendix.
+    address, because the run doesn't save it. A picture with a verified transcription is
+    saved, and the transcription takes the marker's place. Verified text stays inline in paragraphs
+    and cells. Other pictures keep their markers after the block.
     """
     blocks: list[tuple[str, str]] = []
     transcriptions = graphic_transcriptions or {}
+    body, footnotes = _split_footnotes(elem, appendix=appendix)
+    pictures: dict[ET.Element, str] = {}
+    if mark_section_images and not appendix and transcriptions:
+        for root in (body, *footnotes):
+            for image in _non_math_images(root):
+                identifier = _publisher_picture(image)
+                if identifier and identifier in transcriptions:
+                    pictures[image] = (
+                        f"Picture ({identifier}, verified official image): {transcriptions[identifier]}"
+                    )
     references = _footnote_reference_numbers(elem)
 
     def formula_text(identifier: str) -> str:
@@ -2326,6 +2361,12 @@ def _section_body(
         if transcription:
             return f"Formula ({identifier}, verified official image): {transcription}"
         return f"[Official formula image: ecfr/graphics/{identifier}.png]"
+
+    def picture_marker(image: ET.Element) -> str:
+        address = _image_address(image)
+        if graphic_transcriptions is not None and not _publisher_picture(image):
+            address = image.get("src") or "no address in the source"
+        return f"[Official source image: {address}]"
 
     def visit(
         node: ET.Element,
@@ -2350,8 +2391,11 @@ def _section_body(
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
             elif mark_section_images:
-                for address in _non_math_image_addresses(child):
-                    add(f"[Official source image: {address}]")
+                markers = (
+                    picture_marker(img) for img in _non_math_images(child) if img not in pictures
+                )
+                for text_marker in dict.fromkeys(markers):
+                    add(text_marker)
 
         def render(child: ET.Element, tag: str) -> None:
             if tag in _SECTION_SKIPPED_TAGS:
@@ -2359,10 +2403,11 @@ def _section_body(
             if tag == "EDNOTE" and kind == "body":
                 visit(child, "note", formulas=formulas)
             elif tag == "TABLE":
-                caption = _table_caption_text(child)
+                caption = _table_caption_text(child, pictures)
                 if caption:
                     add(f"[Table caption: {caption}]")
-                text_block(child, _table_text(child))
+                table = _table_text(child, keep_empty_cells=keep_empty_cells, pictures=pictures)
+                text_block(child, table)
             elif tag == "MATH":
                 if formulas is not None:
                     visit(child, kind, label, formulas=formulas)
@@ -2380,7 +2425,7 @@ def _section_body(
                     blocks[start:] = [(formula_text(key), kind) for key in identifiers]
             elif tag == "IMG":
                 if mark_section_images and formulas is None and not appendix:
-                    add(f"[Official source image: {_image_address(child)}]")
+                    add(pictures.get(child) or picture_marker(child))
                     return
                 identifier = _graphic_identifier(child.get("src"))
                 if not identifier:
@@ -2408,7 +2453,8 @@ def _section_body(
             ):
                 # Preserve existing flat blocks. A newly read heading that
                 # contains a paragraph must leave that paragraph a block.
-                text_block(child, _element_text_with_breaks(child, label=label))
+                text = _element_text_with_breaks(child, label=label, pictures=pictures)
+                text_block(child, text)
             else:
                 visit(child, kind, label, formulas=formulas)
 
@@ -2448,7 +2494,6 @@ def _section_body(
             run_text = child.tail
         flush()
 
-    body, footnotes = _split_footnotes(elem, appendix=appendix)
     visit(body, "body")
     for note in footnotes:
         visit(note, "footnote", _footnote_label(note, references))
@@ -2856,6 +2901,7 @@ def _section_provision(
     graphic_transcriptions: Mapping[str, str] | None = None,
     evidence: _SectionEvidence | None = None,
     mark_section_images: bool = False,
+    keep_empty_cells: bool = False,
 ) -> ProvisionRecord | None:
     reading = _element_section_reading(elem, target.part, evidence)
     if reading is None:
@@ -2881,7 +2927,10 @@ def _section_provision(
         citation_label=f"{title} CFR {part}.{section}",
         heading=heading,
         body=_section_body(
-            elem, graphic_transcriptions, mark_section_images=mark_section_images
+            elem,
+            graphic_transcriptions,
+            mark_section_images=mark_section_images,
+            keep_empty_cells=keep_empty_cells,
         ),
         version=version,
         source_url=_ecfr_section_url(
@@ -2918,6 +2967,7 @@ def _appendix_provision(
     source_as_of: str,
     expression_date: str,
     graphic_transcriptions: Mapping[str, str] | None = None,
+    keep_empty_cells: bool = False,
 ) -> ProvisionRecord:
     title = target.title
     citation_path = appendix.citation_path(title)
@@ -2935,7 +2985,9 @@ def _appendix_provision(
         citation_path=citation_path,
         citation_label=legal_identifier,
         heading=heading,
-        body=_section_body(elem, graphic_transcriptions, appendix=True),
+        body=_section_body(
+            elem, graphic_transcriptions, appendix=True, keep_empty_cells=keep_empty_cells
+        ),
         version=version,
         source_url=_ecfr_appendix_url(
             title,
@@ -2978,6 +3030,7 @@ def _subpart_appendix_provision(
     source_as_of: str,
     expression_date: str,
     graphic_transcriptions: Mapping[str, str] | None = None,
+    keep_empty_cells: bool = False,
 ) -> ProvisionRecord:
     title = target.title
     citation_path = appendix.citation_path(title)
@@ -2996,7 +3049,9 @@ def _subpart_appendix_provision(
         citation_path=citation_path,
         citation_label=legal_identifier,
         heading=heading,
-        body=_section_body(elem, graphic_transcriptions, appendix=True),
+        body=_section_body(
+            elem, graphic_transcriptions, appendix=True, keep_empty_cells=keep_empty_cells
+        ),
         version=version,
         source_url=_ecfr_appendix_url(
             title,
@@ -3041,6 +3096,7 @@ def _subchapter_appendix_provision(
     source_as_of: str,
     expression_date: str,
     graphic_transcriptions: Mapping[str, str] | None = None,
+    keep_empty_cells: bool = False,
 ) -> ProvisionRecord:
     title = target.title
     citation_path = appendix.citation_path(title)
@@ -3058,7 +3114,9 @@ def _subchapter_appendix_provision(
         citation_path=citation_path,
         citation_label=legal_identifier,
         heading=heading,
-        body=_section_body(elem, graphic_transcriptions, appendix=True),
+        body=_section_body(
+            elem, graphic_transcriptions, appendix=True, keep_empty_cells=keep_empty_cells
+        ),
         version=version,
         source_url=_ecfr_appendix_url(
             title,
@@ -3118,6 +3176,7 @@ def iter_ecfr_title_provisions(
     appendix_numbering: _AppendixNumbering | None = None,
     section_evidence: Mapping[str, _SectionEvidence] | None = None,
     mark_section_images: bool = False,
+    keep_empty_cells: bool = False,
 ) -> Iterator[ProvisionRecord]:
     """Convert one title's eCFR XML into provision records in source order.
 
@@ -3134,6 +3193,9 @@ def iter_ecfr_title_provisions(
 
     ``mark_section_images`` leaves a marker with the public address where a section
     prints a picture (see ``_section_body``). Without it the picture is gone.
+
+    ``keep_empty_cells`` leaves an empty table cell its place, so that the cells after it
+    stay in their columns. Without it they move to the left.
     """
     root = ET.fromstring(xml_content)
     target_by_part = {target.part: target for target in targets}
@@ -3191,6 +3253,7 @@ def iter_ecfr_title_provisions(
             source_as_of=source_as_of or version,
             expression_date=expression_date or source_as_of or version,
             graphic_transcriptions=graphic_transcriptions,
+            keep_empty_cells=keep_empty_cells,
         )
 
     def selected_subchapter_appendix(
@@ -3215,6 +3278,7 @@ def iter_ecfr_title_provisions(
             source_as_of=source_as_of or version,
             expression_date=expression_date or source_as_of or version,
             graphic_transcriptions=graphic_transcriptions,
+            keep_empty_cells=keep_empty_cells,
         )
 
     def selected_appendix(
@@ -3269,6 +3333,7 @@ def iter_ecfr_title_provisions(
             source_as_of=source_as_of or version,
             expression_date=expression_date or source_as_of or version,
             graphic_transcriptions=graphic_transcriptions,
+            keep_empty_cells=keep_empty_cells,
         )
 
     for div5 in _xml_part_elements(root):
@@ -3326,6 +3391,7 @@ def iter_ecfr_title_provisions(
                     graphic_transcriptions=graphic_transcriptions,
                     evidence=evidence,
                     mark_section_images=mark_section_images,
+                    keep_empty_cells=keep_empty_cells,
                 )
                 if record is None:
                     continue
@@ -3387,6 +3453,7 @@ def iter_ecfr_title_provisions(
                     graphic_transcriptions=graphic_transcriptions,
                     evidence=evidence,
                     mark_section_images=mark_section_images,
+                    keep_empty_cells=keep_empty_cells,
                 )
                 if record is None:
                     continue
@@ -3418,6 +3485,7 @@ def extract_ecfr(
     *,
     include_appendices: bool = False,
     mark_section_images: bool = False,
+    keep_empty_cells: bool = False,
 ) -> EcfrExtractReport:
     if only_sections and only_title is None:
         raise ValueError("eCFR section filtering requires only_title")
@@ -3495,12 +3563,37 @@ def extract_ecfr(
             )
         )
 
+    provisions_path = store.provisions_path("us", DocumentClass.REGULATION, run_id)
+    coverage_path = store.coverage_path("us", DocumentClass.REGULATION, run_id)
+    rendering_options = {
+        "mark_section_images": mark_section_images,
+        "keep_empty_cells": keep_empty_cells,
+        "include_appendices": include_appendices,
+        "graphic_transcriptions": bool(graphic_transcriptions),
+        "as_of": as_of,
+        "expression_date": expression_date_text,
+    }
+
+    def rows_digest() -> str:
+        with provisions_path.open("rb") as rows:
+            return hashlib.file_digest(rows, "sha256").hexdigest()
+
     existing_records = {
         record.citation_path: record
-        for record in load_provisions(store.provisions_path("us", DocumentClass.REGULATION, run_id))
+        for record in load_provisions(provisions_path)
         if record.citation_path in allowed_citation_paths
     }
     inventory_path = store.inventory_path("us", DocumentClass.REGULATION, run_id)
+    # Coverage can be absent or left over from an interrupted write of another run.
+    compatible = False
+    if existing_records and coverage_path.is_file() and not (graphic_transcriptions or only_sections):
+        with contextlib.suppress(ValueError):
+            cached = json.loads(coverage_path.read_text(encoding="utf-8"))
+            compatible = (
+                isinstance(cached, dict)
+                and cached.get("rendering_options") == rendering_options
+                and cached.get("rows_sha256") == rows_digest()
+            )
     cached_sources = {
         item.citation_path: (item.source_path, item.sha256)
         for item in load_source_inventory_references(inventory_path)
@@ -3544,13 +3637,7 @@ def extract_ecfr(
             ):
                 # Reuse the verified digest; never rehash skipped cached rows
                 # against bytes that were not checked with their inventory.
-                if (
-                    paths <= set(existing_records)
-                    and not graphic_transcriptions
-                    and not only_sections
-                    # The cached rows can come from a run without the markers.
-                    and not mark_section_images
-                ):
+                if compatible and paths <= set(existing_records):
                     source_sha256_by_title[title] = source_sha256
                     continue
             else:
@@ -3631,6 +3718,7 @@ def extract_ecfr(
                     else None
                 ),
                 mark_section_images=mark_section_images,
+                keep_empty_cells=keep_empty_cells,
             )
         ) + tuple(
             _EcfrTitleResult(title=title, error=error)
@@ -3749,8 +3837,7 @@ def extract_ecfr(
         expression_date=expression_date_text,
         failed_titles=failed_titles,
     )
-    provisions_path = store.provisions_path("us", DocumentClass.REGULATION, run_id)
-    store.write_provisions(provisions_path, records)
+    rows_sha256 = store.write_provisions(provisions_path, records)
     coverage = compare_provision_coverage(
         inventory.items,
         records,
@@ -3758,13 +3845,14 @@ def extract_ecfr(
         document_class=DocumentClass.REGULATION.value,
         version=run_id,
     )
-    coverage_path = store.coverage_path("us", DocumentClass.REGULATION, run_id)
     store.write_json(
         coverage_path,
         {
             **coverage.to_mapping(),
             "appendices_left_out": [entry.to_mapping() for entry in inventory.appendices_left_out],
             "section_selectors": list(dict.fromkeys(only_sections)),
+            "rendering_options": None if failed_titles else rendering_options,
+            "rows_sha256": rows_sha256,
         },
     )
     return EcfrExtractReport(
@@ -4103,6 +4191,7 @@ def _capture_ecfr_math_graphics(
     include_appendices: bool = False,
     pending_source_writes: dict[Path, bytes] | None = None,
     section_evidence: Mapping[str, _SectionEvidence] | None = None,
+    mark_section_images: bool = False,
 ) -> tuple[
     tuple[Path, ...],
     dict[str, str],
@@ -4129,12 +4218,20 @@ def _capture_ecfr_math_graphics(
             and selected[0] in allowed_citation_paths
         )
     # Ordinary sections retain their established formula-only capture. All-IMG
-    # capture belongs only to explicitly included appendix records.
+    # capture belongs only to explicitly included appendix records. A section that
+    # marks its pictures also saves those whose transcription has to be verified.
     identifiers = [
         identifier
         for graphic_root in graphic_roots
         for identifier in _math_graphic_identifiers(graphic_root)
     ]
+    if mark_section_images:
+        identifiers += [
+            identifier
+            for graphic_root in graphic_roots
+            for image in _non_math_images(graphic_root)
+            if (identifier := _publisher_picture(image)) and identifier in transcriptions
+        ]
     if include_appendices:
         part_by_appendix = _enclosing_part_by_appendix(root)
         for elem in root.iter("DIV9"):
@@ -4204,6 +4301,7 @@ def _extract_title_results(
     replacement_xml_by_title: Mapping[int, bytes] | None = None,
     section_evidence_by_title: Mapping[int, Mapping[str, _SectionEvidence]] | None = None,
     mark_section_images: bool = False,
+    keep_empty_cells: bool = False,
 ) -> Iterator[_EcfrTitleResult]:
     max_workers = max(1, workers)
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -4226,6 +4324,7 @@ def _extract_title_results(
                 (replacement_xml_by_title or {}).get(title),
                 (section_evidence_by_title or {}).get(title),
                 mark_section_images=mark_section_images,
+                keep_empty_cells=keep_empty_cells,
             ): title
             for title, targets, _paths in pending_titles
         }
@@ -4373,6 +4472,7 @@ def _extract_one_title(
     section_evidence: Mapping[str, _SectionEvidence] | None = None,
     *,
     mark_section_images: bool = False,
+    keep_empty_cells: bool = False,
 ) -> _EcfrTitleResult:
     source_relative_name = _ecfr_source_relative_name(title, only_part)
     source_path = store.source_path(
@@ -4422,6 +4522,7 @@ def _extract_one_title(
         appendix_numbering=appendix_numbering,
         section_evidence=section_evidence,
         mark_section_images=mark_section_images,
+        keep_empty_cells=keep_empty_cells,
     )
     replacement_bytes = (
         replacement_xml if replacement_xml is not None else xml_content.encode("utf-8")
@@ -4463,9 +4564,10 @@ def _extract_one_title(
                 include_appendices=include_appendices,
                 pending_source_writes=pending_source_writes,
                 section_evidence=section_evidence,
+                mark_section_images=mark_section_images,
             )
         )
-        if used_transcriptions:
+        if used_transcriptions or (mark_section_images and graphic_transcriptions):
             provisions = tuple(
                 parse_provisions(graphic_transcriptions=used_transcriptions)
             )

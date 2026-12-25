@@ -1357,6 +1357,7 @@ def _cmd_extract_ecfr(args: argparse.Namespace) -> int:
             graphic_transcriptions=graphic_transcriptions,
             include_appendices=args.include_appendices,
             mark_section_images=args.mark_section_images,
+            keep_empty_cells=args.keep_empty_cells,
         )
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
@@ -6066,7 +6067,16 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "Leave a marker with the public address where a section prints a picture. "
-            "Without it the section's text says nothing of the picture."
+            "Without it the section's text says nothing of the picture. A picture that "
+            "--graphic-transcriptions names is saved, and its text takes the marker's place."
+        ),
+    )
+    extract_ecfr_cmd.add_argument(
+        "--keep-empty-cells",
+        action="store_true",
+        help=(
+            "Leave an empty table cell its place between the separators. Without it the "
+            "cells after it move into the wrong column."
         ),
     )
     extract_ecfr_cmd.add_argument("--allow-incomplete", action="store_true")
