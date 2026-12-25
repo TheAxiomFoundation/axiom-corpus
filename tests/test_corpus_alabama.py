@@ -1,9 +1,14 @@
 import json
 
+import pytest
+
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.state_adapters.alabama import (
     ALABAMA_GRAPHQL_SOURCE_FORMAT,
+    AlabamaNode,
+    _alabama_metadata,
+    _content_text,
     extract_alabama_code,
     parse_alabama_deflated_table,
 )
@@ -166,3 +171,33 @@ def test_extract_alabama_code_disambiguates_repeated_section_numbers_in_grammar(
     assert pending.metadata["code_id"] == "S2"
     assert "publisher_section_id" not in section_records[0].metadata
     assert all("@" not in record.citation_path for record in records)
+
+
+@pytest.mark.parametrize(
+    ("title", "content", "history", "expected"),
+    [
+        ("Repealed.", "", "Act 2020-10.", "repealed"),
+        ("Credits.", "<p><b>Repealed</b> by Act 2020-10.</p>", "", "repealed"),
+        ("Repealed laws.", "<p>If a law is repealed, claims survive.</p>", "", None),
+        ("Credits.", "<p>Claims survive.</p>", "Former section repealed.", None),
+        ("Credits [Repealed effective July 1, 2030].", "<p>Claims survive.</p>", "", None),
+    ],
+)
+def test_alabama_section_status(title, content, history, expected):
+    node = AlabamaNode(
+        code_id="S1",
+        display_id="1-1-1",
+        title=f"Section 1-1-1 {title}",
+        content_html=content,
+        history=history,
+    )
+    metadata = _alabama_metadata(node, _content_text(node.content_html))
+    assert metadata.get("status") == expected
+
+
+def test_alabama_repealed_chapter_keeps_its_status():
+    node = AlabamaNode(
+        code_id="R1",
+        title="Chapter 2 Repealed. Regulation of Aeronautics, Aircraft and Airports Generally.",
+    )
+    assert _alabama_metadata(node, None)["status"] == "repealed"

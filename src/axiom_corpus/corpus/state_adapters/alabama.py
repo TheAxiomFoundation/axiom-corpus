@@ -18,6 +18,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -388,7 +389,8 @@ def extract_alabama_code(
             errors.append(f"node {node.code_id}: missing citation path")
             continue
         citation_path = node.citation_path
-        metadata = _alabama_metadata(node)
+        body = _content_text(node.content_html)
+        metadata = _alabama_metadata(node, body)
         if node.code_id in gap_code_ids:
             # An inventory item without a provision: coverage lists it in
             # missing_from_provisions, so the run cannot read complete.
@@ -440,7 +442,7 @@ def extract_alabama_code(
             source_as_of=source_as_of_text,
             expression_date=expression_date_text,
             kind=node.kind,
-            body=_content_text(node.content_html),
+            body=body,
             heading=node.heading,
             legal_identifier=node.legal_identifier,
             parent_citation_path=node.parent_citation_path,
@@ -803,7 +805,7 @@ def _alabama_path_token(node: AlabamaNode) -> str:
     return f"{node.kind}-{_slug(display)}"
 
 
-def _alabama_metadata(node: AlabamaNode) -> dict[str, Any]:
+def _alabama_metadata(node: AlabamaNode, body: str | None) -> dict[str, Any]:
     metadata: dict[str, Any] = {
         "kind": node.kind,
         "code_id": node.code_id,
@@ -822,9 +824,16 @@ def _alabama_metadata(node: AlabamaNode) -> dict[str, Any]:
         "section_range": node.section_range,
         "effective_date": node.effective_date,
         "supersession_date": node.supersession_date,
-        "status": _alabama_status(node),
     }
     metadata.update({key: value for key, value in optional.items() if value})
+    if node.kind == "section":
+        status = section_label(node.heading, body or "", "repealed")
+    else:
+        # Container titles can start with "Repealed." before the old name.
+        parts = (node.title, node.content_html, node.history)
+        status = "repealed" if any("repealed" in part.lower() for part in parts if part) else None
+    if status:
+        metadata["status"] = status
     references = _alabama_references_to(node)
     if references:
         metadata["references_to"] = list(references)
@@ -853,11 +862,6 @@ def _alabama_references_to(node: AlabamaNode) -> tuple[str, ...]:
         if section != node.display_id:
             refs.append(f"us-al/statute/{section}")
     return tuple(_dedupe_preserve_order(refs))
-
-
-def _alabama_status(node: AlabamaNode) -> str | None:
-    text = " ".join(part for part in [node.title, node.content_html, node.history] if part)
-    return "repealed" if "repealed" in text.lower() else None
 
 
 def _alabama_source_url(node: AlabamaNode) -> str:
