@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-dc",
+  "document_class": "guidance",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-dc/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "93db8303e98d80f6a1f2f923d709a86e0ab2e6cd2a6320e615029dbcb18dba7b", "size": 341},
+    {"path": "data/corpus/inventory/us-dc/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "5b625c9c4b3c53a334b20bd9bcd74a7284c23920bd6c1bb04241aa3318e19527", "size": 36401},
+    {"path": "data/corpus/provisions/us-dc/guidance/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "ee433aa933e557c01f5447ab2bff64978e2fde86f1717aa824bc002353d9f055", "size": 59957},
+    {"path": "data/corpus/sources/us-dc/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-dc-dhs-snap-eligibility-requirements-fy2027.html", "sha256": "d3eccb8ae4c4f6b757f5874759a75b83bb90e2dbad5f09fe7cf4904780d6f395", "size": 180842},
+    {"path": "data/corpus/sources/us-dc/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-dc-dhs-snap-eligibility-requirements-fy2027.json", "sha256": "38e2a2a2ee17935d1b8dc868a49eda9fd4143cd32aa239e4f222f4b91e76b6f2", "size": 629}
+  ]
+}

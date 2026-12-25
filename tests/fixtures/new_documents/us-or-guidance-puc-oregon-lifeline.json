@@ -1,0 +1,46 @@
+{
+  "scope": "us-or/guidance/2026-12-25-puc-oregon-lifeline",
+  "manifest": "manifests/us-or-guidance-puc-oregon-lifeline.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-puc-oregon-lifeline",
+    "--manifest",
+    "manifests/us-or-guidance-puc-oregon-lifeline.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-puc-oregon-lifeline.md",
+  "documents": {
+    "or-puc-order-26-107": "us-or/guidance/puc/order-26-107"
+  },
+  "rows": 30,
+  "provisions_sha256": "6b67955b98e946c5e057e5b4c922342a9bcaf18246b17784887ec7ff77b56cc2",
+  "inventory_sha256": "41800c16094a35487130964321a16a886027501431d3d6c46f52bbc165671c27",
+  "coverage_sha256": "828be22e9ac06de67d598ecf30babf0e990cb43f1c8f16b513a5299fe7b8b061",
+  "expect": {
+    "or-puc-order-26-107": {
+      "page-1": [
+        "ORDER NO. 26-107",
+        "Made, entered, and effective Apr 01 2026",
+        "The permanent rules become effective upon filing with the Secretary of State."
+      ],
+      "page-3": [
+        "Establishing a maximum combined discount for non-Tribal households of $24.25, and $49.25 for Tribal households"
+      ],
+      "page-16": [
+        "at or below 135 percent of the applicable Federal Poverty Guidelines",
+        "demonstrates eligibility for : [-OTAP and-]{+Federal and Oregon+} Lifeline"
+      ],
+      "page-20": [
+        "amends the Oregon Lifeline benefit to $15.00 for customers paying a monthly rate",
+        "the State of Oregon support of up to $[-10-]{+15+}.00.",
+        "the State of Oregon support of $10.00."
+      ],
+      "page-24": [
+        "electronic No Match Report {+within five business days+}"
+      ],
+      "page-29": [
+        "(g) That [-OTAP and-]{+Federal and Oregon+} Lifeline supported services are non-transferable."
+      ]
+    }
+  }
+}

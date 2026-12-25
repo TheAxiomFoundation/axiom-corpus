@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "rulemaking",
+  "version": "2026-12-25-hud-fair-market-rents-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027.json", "sha256": "76ec5a29b93acdd86ee78cec2a2511581fe95ac001bffbef36a6d5e6ef7ac160", "size": 338},
+    {"path": "data/corpus/inventory/us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027.json", "sha256": "741fa00c2e5a009122f5dacecb097a92c0ab1626eb0087317b60636e784b300f", "size": 13506},
+    {"path": "data/corpus/provisions/us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027.jsonl", "sha256": "a399b5c4912723d2931984e8399167c12bbd85e5f2dd44c01c3ab8fd394e148e", "size": 69024},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027/official-documents/fr-2026-17891.pdf", "sha256": "a4e7b5688bf970e0daccbe7372466f7fda74ae857ab7bd9b1b22377694e0bab4", "size": 251592},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027/provenance/fr-2026-17891.json", "sha256": "eb5da81336049315da4f5d613806679b1e0250c81799e276ee67584cf32aed4f", "size": 626}
+  ]
+}

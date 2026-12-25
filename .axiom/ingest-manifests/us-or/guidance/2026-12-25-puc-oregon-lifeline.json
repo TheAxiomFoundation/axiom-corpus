@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-or/guidance/2026-12-25-puc-oregon-lifeline.json",
+      "sha256": "828be22e9ac06de67d598ecf30babf0e990cb43f1c8f16b513a5299fe7b8b061"
+    },
+    {
+      "path": "data/corpus/inventory/us-or/guidance/2026-12-25-puc-oregon-lifeline.json",
+      "sha256": "41800c16094a35487130964321a16a886027501431d3d6c46f52bbc165671c27"
+    },
+    {
+      "path": "data/corpus/provisions/us-or/guidance/2026-12-25-puc-oregon-lifeline.jsonl",
+      "sha256": "6b67955b98e946c5e057e5b4c922342a9bcaf18246b17784887ec7ff77b56cc2"
+    },
+    {
+      "path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline/official-documents/or-puc-order-26-107.pdf",
+      "sha256": "99f86538bf28e243e907852b82d4e915f1f603ca6b6b9d814263e90f59f18759"
+    },
+    {
+      "path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline/provenance/or-puc-order-26-107.json",
+      "sha256": "0a0cc07cf76685c5772193d923d3ac20686215cd165870f68e888234904167ac"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-puc-oregon-lifeline --manifest manifests/us-or-guidance-puc-oregon-lifeline.yaml (run note: docs/ingest-runs/2026-12-25-puc-oregon-lifeline.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T12:31:37.151263+00:00",
+  "jurisdiction": "us-or",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Hl2ekqX5ipvz1ZZ6HYwjRiuzv4vXwcmBhNDINwRBIiKVWlSPmQcsbunPfA/B889kqAD+SYR8NJ9D3ps0jCzzCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-puc-oregon-lifeline"
+}

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
@@ -2361,3 +2362,512 @@ def test_plain_items_of_a_schedule_with_no_heading_follow_a_parted_schedule() ->
     }
     item = provisions[f"{HEALTH_LAW}/schedule-3/item-1"]
     assert item.parent_citation_path == f"{HEALTH_LAW}/schedule-3"
+
+
+# --- an earlier text of a page, pinned to its revision ----------------------
+
+IL_121_2025_EXCERPT = REPO_ROOT / "tests/fixtures/il_openlaw/ito-rev2971879-section-121.html"
+# The script that opens a captured page, with its settings replaced by the test's own.
+_CAPTURED_SCRIPT = IL_121_2025_EXCERPT.read_text(encoding="utf-8").split("<script>")[1]
+_OPENING = _CAPTURED_SCRIPT.split("RLCONF=")[0]
+_ENDING = '\nRLSTATE={"site.styles":"ready"};RLPAGEMODULES=["site"];'
+_CONFIG_42 = 'RLCONF={"wgCurRevisionId":99,"wgRevisionId":42};'
+_SCRIPT_42 = f"{_OPENING}{_CONFIG_42}{_ENDING}"
+
+
+def _page(head: str, body: str = "") -> str:
+    return SAMPLE_HTML.replace("  <body>\n", f"  <head>{head}</head>\n  <body>\n{body}")
+
+
+SAMPLE_REVISION_HTML = _page(f"<script>{_SCRIPT_42}</script>")
+
+
+def _extract(
+    tmp_path: Path, mapping: dict[str, object], html: str = SAMPLE_REVISION_HTML
+) -> dict[str, ProvisionRecord]:
+    """Extract one page and return its rows by citation path."""
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    payload = html.encode("utf-8")
+    (source_dir / str(mapping["source_file"])).write_bytes(payload)
+    manifest_path = tmp_path / "manifest.json"
+    _write_manifest(manifest_path, {**mapping, "sha256": hashlib.sha256(payload).hexdigest()})
+    report = extract_israel_openlaw(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-12-24-sample",
+        manifest_path=manifest_path,
+        source_dir=source_dir,
+    )
+    assert report.coverage.complete
+    inventory = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
+    rows = {row.citation_path: row for row in load_provisions(report.provisions_path)}
+    assert {path: item.source_url for path, item in inventory.items()} == {
+        path: row.source_url for path, row in rows.items()
+    }
+    return rows
+
+
+def _metadata(row: ProvisionRecord) -> dict[str, object]:
+    assert row.metadata is not None
+    return dict(row.metadata)
+
+
+def test_rows_of_a_pinned_revision_link_to_that_revision(tmp_path: Path) -> None:
+    rows = _extract(tmp_path, _sample_mapping(source_revision_id=42))
+
+    assert len(rows) == 9
+    assert {row.source_url for row in rows.values()} == {
+        "https://he.wikisource.org/w/index.php?oldid=42"
+    }
+    assert {_metadata(row)["source_revision_id"] for row in rows.values()} == {42}
+
+
+def test_a_manifest_without_the_dated_text_fields_writes_no_trace_of_them(tmp_path: Path) -> None:
+    rows = _extract(tmp_path, _sample_mapping())
+
+    assert len(rows) == 9
+    assert {row.source_url for row in rows.values()} == {SAMPLE_URL}
+    added = {
+        "source_revision_id",
+        "emitted_sections",
+        "effective_date",
+        "effective_basis",
+        "source_defects",
+    }
+    assert not any(added & set(_metadata(row)) for row in rows.values())
+
+
+@pytest.mark.parametrize(
+    ("html", "states"),
+    [
+        (SAMPLE_REVISION_HTML, r"render states \[42\]"),
+        (SAMPLE_HTML, "no startup script of the known form"),
+    ],
+)
+def test_a_render_of_another_revision_is_refused(tmp_path: Path, html: str, states: str) -> None:
+    # 99 is the page's current revision, which the render also names.
+    with pytest.raises(ValueError, match=f"manifest pins 99, .*{states}"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=99), html)
+    assert not (tmp_path / "corpus").exists()
+
+
+_NO_FORM = "no startup script of the known form"
+_NAMED_TWICE = "names wgRevisionId 2 times, not once"
+
+
+def _assert_refused(tmp_path: Path, html: str, reason: str) -> None:
+    with pytest.raises(ValueError, match=f"revision mismatch: manifest pins 42.*{reason}"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=42), html)
+    assert not (tmp_path / "corpus").exists()
+
+
+@pytest.mark.parametrize(
+    ("settings", "reason"),
+    [
+        ('{"wgRevisionId":42.0}', r"render states \['42.0'\]"),
+        ('{"wgRevisionId":42e1}', r"render states \['42e1'\]"),
+        ('{"wgRevisionId":420}', r"render states \[420\]"),
+        ('{"wgRevisionId":"42"}', r"render states \['42'\]"),
+        ('{"wgRevisionId":true}', r"render states \[True\]"),
+        ('{"wgCurRevisionId":42}', "render states none"),
+        ('{"other":{"wgRevisionId":42}}', "render states none"),
+        ('{"note":"wgRevisionId"}', "render states none"),
+        ("{}", "render states none"),
+        # One value is right, and the settings name the id again.
+        ('{"wgRevisionId":43,"wgRevisionId":42}', r"render states \[43, 42\]"),
+        ('{"wgRevisionId":42,"wgRevisionId":42}', r"render states \[42, 42\]"),
+        (r'{"wgRevisionId":42,"wg\u0052evisionId":99}', r"render states \[42, 99\]"),
+        ('{"wgRevisionId":42,"note":"wgRevisionId"}', _NAMED_TWICE),
+        ('{"wgRevisionId":42,"other":{"wgRevisionId":99}}', _NAMED_TWICE),
+        # The value is not one whole JSON object.
+        ('{"wgRevisionId":42', _NO_FORM),
+        ('{"wgRevisionId":42abc}', _NO_FORM),
+        ('{"wgRevisionId":42}.other', _NO_FORM),
+        ('{"wgRevisionId":42},{"a":1}', _NO_FORM),
+        ('{"wgRevisionId":42};a={}', _NO_FORM),
+        ('{"wgRevisionId":42}/* a */', _NO_FORM),
+        ('[{"wgRevisionId":42}]', _NO_FORM),
+        ('{"wgRevisionId":42,"a":NaN}', _NO_FORM),
+        ('{"wgRevisionId":42,"a":-Infinity}', _NO_FORM),
+        pytest.param(
+            '{"wgRevisionId":42,"a":' + "[" * 200_000 + "]" * 200_000 + "}", _NO_FORM, id="deep"
+        ),
+    ],
+)
+def test_settings_that_do_not_give_the_pinned_revision_once_are_refused(
+    tmp_path: Path, settings: str, reason: str
+) -> None:
+    script = f"{_OPENING}RLCONF={settings};{_ENDING}"
+    _assert_refused(tmp_path, _page(f"<script>{script}</script>"), reason)
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        "",
+        # The settings alone, or written or passed in another way.
+        _CONFIG_42,
+        f"{_CONFIG_42}{_ENDING}",
+        f"{_OPENING}{_CONFIG_42}",
+        f"{_OPENING}{_CONFIG_42.replace('=', ' = ')}{_ENDING}",
+        f'{_OPENING}mw.config.set({{"wgRevisionId":42}});{_ENDING}',
+        f"{_OPENING}other.{_CONFIG_42}{_ENDING}",
+        # Code before, inside or after the known form.
+        f"a();{_SCRIPT_42}",
+        f"{_SCRIPT_42}a();",
+        f"{_SCRIPT_42}\n",
+        f"{_OPENING}a();{_CONFIG_42}{_ENDING}",
+        f"{_OPENING}{_CONFIG_42}a();{_ENDING}",
+        f"{_OPENING}{_CONFIG_42}{_ENDING.replace(';RLPAGE', ';a();RLPAGE')}",
+        f"{_OPENING.replace('var cookie', 'a();var cookie')}{_CONFIG_42}{_ENDING}",
+        _SCRIPT_42.replace('"ready"};', '"ready"};a();b={};'),
+        _SCRIPT_42.replace('["site"];', '["site"];a();b=[];'),
+        _SCRIPT_42.replace('"ready"};', "NaN};"),
+        _SCRIPT_42.replace('["site"];', "[Infinity];"),
+        _SCRIPT_42.replace('className="', 'className="a";b="', 1),
+        _SCRIPT_42.replace('className="', 'className="\\"', 1),
+        # The words stand in a comment, a string, a regular expression or a template.
+        f"//{_SCRIPT_42}",
+        f"/*{_SCRIPT_42}*/",
+        f"<!--{_SCRIPT_42}",
+        f"--> ;{_CONFIG_42}",
+        f"a();\n--> ;{_CONFIG_42}{_ENDING}",
+        f"var a='{_CONFIG_42}';",
+        f"var a=`b;{_CONFIG_42}`;",
+        f"const x=`a${{`b;{_CONFIG_42}`}}`;",
+        f"/a;{_CONFIG_42}/;",
+        f"function f(){{return /a;{_CONFIG_42}/;}}",
+    ],
+)
+def test_a_startup_script_of_any_other_form_is_refused(tmp_path: Path, script: str) -> None:
+    _assert_refused(tmp_path, _page(f"<script>{script}</script>"), _NO_FORM)
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        _page("", f"<script>{_SCRIPT_42}</script>"),
+        _page("", f"<p>{_SCRIPT_42}</p>"),
+        _page(f"<!-- <script>{_SCRIPT_42}</script> -->"),
+        _page(f"<noscript><script>{_SCRIPT_42}</script></noscript>"),
+        _page(f"<template><script>{_SCRIPT_42}</script></template>"),
+        _page(f"<script>a();</script><script>{_SCRIPT_42}</script>"),
+        _page(f"<object><script>a();</script></object><script>{_SCRIPT_42}</script>"),
+        _page("<title>a</title>").replace(
+            "</html>", f"<head><script>{_SCRIPT_42}</script></head></html>"
+        ),
+        _page(f"<script>{_SCRIPT_42}</script>").replace("</html>", "<head></head></html>"),
+        *(
+            _page(f"<script {attribute}>{_SCRIPT_42}</script>")
+            for attribute in ('type="text/plain"', 'type="text/javascript"', 'src="a.js"', "async")
+        ),
+    ],
+)
+def test_a_startup_script_in_any_other_place_is_refused(tmp_path: Path, page: str) -> None:
+    _assert_refused(tmp_path, page, _NO_FORM)
+
+
+def test_a_setting_of_true_is_not_the_revision_1(tmp_path: Path) -> None:
+    html = _page(f'<script>{_OPENING}RLCONF={{"wgRevisionId":true}};{_ENDING}</script>')
+    with pytest.raises(ValueError, match=r"manifest pins 1, render states \[True\]"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=1), html)
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        '<script>mw.config.set("wgRevisionId",99);</script>',
+        '<script type="application/ecmascript">mw.config.set("wgRevisionId",99);</script>',
+        '<script type="text/plain">wgRevisionId</script>',
+        "<script>mw.config.values.wgRevisionId=99;</script>",
+        "<script>/* wgRevisionId */</script>",
+        "<!-- wgRevisionId -->",
+        '<meta name="wgRevisionId" content="42">',
+        "<p>wgRevisionId</p>",
+    ],
+)
+def test_a_page_that_names_the_revision_id_a_second_time_is_refused(
+    tmp_path: Path, second: str
+) -> None:
+    in_head, in_body = tmp_path / "head", tmp_path / "body"
+    in_head.mkdir()
+    in_body.mkdir()
+    script = f"<script>{_SCRIPT_42}</script>"
+    _assert_refused(in_head, _page(f"{script}{second}"), _NAMED_TWICE)
+    _assert_refused(in_body, _page(script, second), _NAMED_TWICE)
+
+
+def test_the_count_covers_the_part_of_a_truncated_page_that_is_cut_off() -> None:
+    source = IsraelOpenLawSource.from_mapping(_truncated_mapping(source_revision_id=42))
+    supplement = (source.supplement_files[0], SAMPLE_SUPPLEMENT_HTML.encode("utf-8"))
+    page = SAMPLE_TRUNCATED_HTML.replace(
+        "  <body>\n", f"  <head><script>{_SCRIPT_42}</script></head>\n  <body>\n"
+    )
+    assert parse_israel_openlaw_document(
+        source=source, primary_html=page.encode("utf-8"), supplements=(supplement,)
+    )
+    page = page.replace("</body>", '<script>mw.config.set("wgRevisionId",99);</script></body>')
+    with pytest.raises(ValueError, match=_NAMED_TWICE):
+        parse_israel_openlaw_document(
+            source=source, primary_html=page.encode("utf-8"), supplements=(supplement,)
+        )
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        _SCRIPT_42,
+        # Only the class list and the three values vary between captured pages.
+        _SCRIPT_42.replace('className="', 'className="another-class ', 1),
+        f'{_OPENING}RLCONF={{"wgTitle":"a \\"b\\"; RLSTATE={{}};","wgRevisionId":42}};{_ENDING}',
+        f"{_OPENING}{_CONFIG_42}\nRLSTATE={{}};RLPAGEMODULES=[];",
+    ],
+)
+def test_the_startup_script_of_a_captured_page_is_accepted(tmp_path: Path, script: str) -> None:
+    html = _page(
+        f'<meta charset="UTF-8"><title>a</title><script>{script}</script><script>b();</script>'
+    )
+    assert len(_extract(tmp_path, _sample_mapping(source_revision_id=42), html)) == 9
+
+
+def test_only_the_asked_for_sections_and_their_ancestors_are_written(tmp_path: Path) -> None:
+    whole = _extract(tmp_path, _sample_mapping())
+    part_path = tmp_path / "part"
+    part_path.mkdir()
+    rows = _extract(part_path, _sample_mapping(emit_sections=["103כ"]))
+
+    document = "il/statute/sample-ordinance"
+    chapter = f"{document}/part-1/chapter-1"
+    assert list(rows) == [
+        document,
+        f"{document}/part-1",
+        chapter,
+        f"{chapter}/sign-1",
+        f"{document}/section-103t",
+    ]
+    for path, row in rows.items():
+        assert _metadata(row).pop("emitted_sections") == ["103כ"]
+        assert (row.body, row.ordinal, row.parent_citation_path) == (
+            whole[path].body,
+            whole[path].ordinal,
+            whole[path].parent_citation_path,
+        )
+
+
+def test_a_partial_scope_still_checks_the_whole_pages_counts(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="expected_section_count mismatch.*expected 1, got 3"):
+        _extract(tmp_path, _sample_mapping(emit_sections=["2"], expected_section_count=1))
+    assert not (tmp_path / "corpus").exists()
+
+
+def test_a_start_date_and_a_defect_reach_only_their_section(tmp_path: Path) -> None:
+    rows = _extract(
+        tmp_path,
+        _sample_mapping(
+            section_start_dates=[
+                {"section": "2", "effective_date": "2025-01-01", "basis": "Section 1 says so."}
+            ],
+            source_defects=[
+                {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should read 121."}
+            ],
+        ),
+    )
+
+    section = rows.pop("il/statute/sample-ordinance/section-2")
+    assert _metadata(section)["effective_date"] == "2025-01-01"
+    assert _metadata(section)["effective_basis"] == "Section 1 says so."
+    assert _metadata(section)["source_defects"] == [
+        {"printed": "לפי סעיף 121ב", "note": "Should read 121."}
+    ]
+    assert section.body is not None and "לפי סעיף 121ב לפקודה" in section.body
+    for row in rows.values():
+        assert not {"effective_date", "source_defects"} & set(_metadata(row))
+
+
+_START = {"section": "2", "effective_date": "2025-01-01", "basis": "Section 1."}
+_DEFECT = {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should read 121."}
+
+
+@pytest.mark.parametrize(
+    ("overrides", "error"),
+    [
+        ({"source_revision_id": "42"}, "positive integer"),
+        ({"source_revision_id": True}, "positive integer"),
+        ({"source_revision_id": 0}, "positive integer"),
+        # The revision goes in its own field, where the render is checked against it.
+        ({"source_url": f"{SAMPLE_URL}?oldid=42"}, "/wiki/ page"),
+        ({"emit_sections": []}, "emit_sections"),
+        ({"emit_sections": "2"}, "emit_sections"),
+        ({"emit_sections": ["3"]}, "emit_sections names section '3'"),
+        ({"section_start_dates": _START}, "list of mappings"),
+        ({"section_start_dates": [_START, _START]}, "names a section twice"),
+        ({"section_start_dates": [{**_START, "effective_date": "2025"}]}, "isoformat"),
+        ({"section_start_dates": [{**_START, "basis": " "}]}, "non-empty basis"),
+        ({"section_start_dates": [{**_START, "section": "3"}]}, "names section '3'"),
+        ({"section_start_dates": [_START], "emit_sections": ["103כ"]}, "does not emit: 2"),
+        ({"source_defects": [_DEFECT], "emit_sections": ["103כ"]}, "does not emit: 2"),
+        # A corrected page, or a mistyped quotation, is not the recorded defect.
+        ({"source_defects": [{**_DEFECT, "printed": "סעיף 121ג"}]}, "exactly once"),
+        # One letter that the section prints many times.
+        ({"source_defects": [{**_DEFECT, "printed": "ס"}]}, "exactly once"),
+    ],
+)
+def test_a_wrong_dated_text_field_is_refused(
+    tmp_path: Path, overrides: dict[str, object], error: str
+) -> None:
+    with pytest.raises(ValueError, match=error):
+        _extract(tmp_path, _sample_mapping(**overrides))
+    assert not (tmp_path / "corpus").exists()
+
+
+def test_a_start_date_for_a_section_printed_twice_is_refused(tmp_path: Path) -> None:
+    anchor = '<div class="law-number tc_ selflink" id="סעיף_103כ">'
+    html = SAMPLE_HTML.replace(anchor, anchor.replace("103כ", "2"))
+    with pytest.raises(ValueError, match="more than one version"):
+        _extract(
+            tmp_path,
+            _sample_mapping(alternate_version_sections=["2"], section_start_dates=[_START]),
+            html,
+        )
+
+
+# --- section 121 of the Ordinance on 31 December 2025 -----------------------
+
+IL_121_2025_VERSION = "2026-12-24-il-ito-section-121-2025"
+IL_121_2025_MANIFEST = REPO_ROOT / "manifests" / "il-ito-section-121-2025-openlaw.yaml"
+ITO_2025 = "il/statute/income-tax-ordinance-as-of-2025-12-31"
+SECTION_121_2025_BODY = """\
+(א) המס על הכנסתו החייבת של יחיד בשנת המס יהיה כלהלן:
+(1) על כל שקל חדש מ־269,280 השקלים החדשים הראשונים – 31%;
+(2) על כל שקל חדש מ־560,280 שקלים חדשים עד 542,160 שקלים חדשים – 35%;
+(3) על כל שקל חדש נוסף – 47%.
+(ב) (1) על אף האמור בסעיף קטן (א)(1) ובכפוף לאמור בפסקה (2), לגבי הכנסה חייבת בשנת המס מיגיעה אישית ולגבי הכנסה חייבת בשנת המס של יחיד שמלאו לו 60 שנים, יחולו שיעורים אלה:
+(א) על כל שקל חדש מ־84,120 השקלים החדשים הראשונים – 10%;
+(ב) על כל שקל חדש מ־84,121 שקלים חדשים עד 120,720 שקלים חדשים – 14%;
+(ג) על כל שקל חדש מ־120,721 שקלים חדשים עד 193,800 שקלים חדשים – 20%;
+(ד) על כל שקל חדש מ־193,801 שקלים חדשים עד 269,280 שקלים חדשים – 31%.
+(2) השיעורים המופחתים הקבועים בפסקה (1) לא יחולו על הכנסה שחייבים לגביה בניהול פנקסי חשבונות ולא נוהלו לגביה פנקסים קבילים."""
+
+
+def _excerpt_mapping(**overrides: object) -> dict[str, object]:
+    """The checked-in manifest row, with the counts of the checked-in excerpt."""
+    row = yaml.safe_load(IL_121_2025_MANIFEST.read_text(encoding="utf-8"))["documents"][0]
+    for name in ("render_truncated_after_section", "supplement_files"):
+        del row[name]
+    row.update(
+        {name: 0 for name in row if name.startswith("expected_")},
+        expected_part_count=1,
+        expected_section_count=1,
+    )
+    row.update(overrides)
+    return row
+
+
+def _assert_section_121_as_of_2025(row: ProvisionRecord) -> None:
+    metadata = _metadata(row)
+    assert row.body == SECTION_121_2025_BODY
+    assert row.heading == "שיעור המס ליחיד"
+    assert row.source_url == "https://he.wikisource.org/w/index.php?oldid=2971879"
+    # The start date is section 121's own. The other two date the page revision, and
+    # they agree, so the encoder takes neither for the start of a rule.
+    assert metadata["effective_date"] == "2025-01-01"
+    assert (row.expression_date, row.source_as_of) == ("2025-12-31", "2025-12-31")
+    basis = str(metadata["effective_basis"])
+    assert "120ב(ה)(1)" in basis and "Sefer HaChukim 3342" in basis
+    # The freeze fixes the amounts. The 2016 law enacted the wording.
+    assert "Sefer HaChukim 2592" in basis and "1 January 2017" in basis
+    assert "Inferred from these" in basis
+    (defect,) = metadata["source_defects"]  # type: ignore[misc]
+    assert defect["printed"] == SECTION_121_2025_BODY.splitlines()[2]
+    assert "269,281 to 560,280" in defect["note"]
+
+
+def test_the_2025_manifest_pins_the_revision_the_counts_and_the_start_date() -> None:
+    (source,) = IsraelOpenLawManifest.load(IL_121_2025_MANIFEST).documents
+    current = next(
+        item
+        for item in IsraelOpenLawManifest.load(IL_PILOT_MANIFEST).documents
+        if item.instrument_slug == "income-tax-ordinance"
+    )
+
+    assert source.source_revision_id == 2971879
+    assert source.sha256 == "33e8ef54f1f72af98991cd1b540466007a4dc81c42d79c09cb742c03468592f3"
+    assert source.document_citation_path == ITO_2025
+    assert source.emit_sections == ("121",)
+    assert [(item.section, item.effective_date) for item in source.section_start_dates] == [
+        ("121", "2025-01-01")
+    ]
+    counts = (577, 16, 4, 16, 41, 31)
+    # The two consolidations have the same structure; the pilot tests check the
+    # current one against its own captured page.
+    for item in (source, current):
+        assert (
+            item.expected_section_count,
+            item.expected_schedule_item_count,
+            item.expected_schedule_count,
+            item.expected_part_count,
+            item.expected_chapter_count,
+            item.expected_sign_count,
+        ) == counts
+
+
+def test_the_2025_page_excerpt_gives_the_earlier_section_121(tmp_path: Path) -> None:
+    html = IL_121_2025_EXCERPT.read_text(encoding="utf-8")
+    rows = _extract(tmp_path, _excerpt_mapping(), html)
+
+    assert list(rows) == [ITO_2025, f"{ITO_2025}/part-1", f"{ITO_2025}/section-121"]
+    section = rows[f"{ITO_2025}/section-121"]
+    # The exact body also shows that the notes and the six tables stay out of it.
+    _assert_section_121_as_of_2025(section)
+    assert html.count("<table") == 6
+    assert _metadata(section)["amendment_history"] == "[תיקון: תשע״ז־6]"
+    assert _metadata(section)["editorial_notes"] == [
+        "(הערת עורך לדוגמה)",
+        "הערה לדוגמה עם קישור לדוגמה בתוכה.",
+        "להלן טבלאות לדוגמה:",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("overrides", "error"),
+    [
+        # 3079834 is the current revision, which this render names too.
+        ({"source_revision_id": 3079834}, "revision mismatch"),
+        ({"expected_section_count": 2}, "expected_section_count mismatch"),
+    ],
+)
+def test_the_2025_page_excerpt_refuses_a_wrong_revision_or_count(
+    tmp_path: Path, overrides: dict[str, object], error: str
+) -> None:
+    html = IL_121_2025_EXCERPT.read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match=error):
+        _extract(tmp_path, _excerpt_mapping(**overrides), html)
+
+
+def test_the_whole_2025_page_gives_three_rows(tmp_path: Path) -> None:
+    """Runs once the scope's sources are placed, and must run once it is locked."""
+    lock = REPO_ROOT / ".axiom" / "corpus-locks" / "il" / "statute" / f"{IL_121_2025_VERSION}.json"
+    corpus = REPO_ROOT / "data" / "corpus"
+    source_dir = corpus / "sources" / "il" / "statute" / IL_121_2025_VERSION / "openlaw"
+    if not lock.exists() and not source_dir.exists():
+        pytest.skip(f"{IL_121_2025_VERSION} is not ingested yet")
+
+    report = extract_israel_openlaw(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version=IL_121_2025_VERSION,
+        manifest_path=IL_121_2025_MANIFEST,
+        source_dir=source_dir,
+    )
+    assert (report.section_count, report.schedule_item_count) == (577, 16)
+    assert report.navigation_count == 92
+    assert report.coverage.complete
+    provisions = load_provisions(report.provisions_path)
+    assert [row.citation_path for row in provisions] == [
+        ITO_2025,
+        f"{ITO_2025}/part-11",
+        f"{ITO_2025}/section-121",
+    ]
+    _assert_section_121_as_of_2025(provisions[-1])
+    if lock.exists():
+        committed = corpus / "provisions" / "il" / "statute" / f"{IL_121_2025_VERSION}.jsonl"
+        assert load_provisions(committed) == provisions

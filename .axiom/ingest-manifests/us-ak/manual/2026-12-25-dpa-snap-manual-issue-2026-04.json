@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04.json",
+      "sha256": "8320216734edf86a5fdd1a5f9799a50d49ff8fadd00d1238accee2aab6a464f6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04.json",
+      "sha256": "fab7ef78d793d6c2184782ea8c678d71dc4d7df9823b64a0b2466e2ce2c85a3a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04.jsonl",
+      "sha256": "a786bc3c6a892ec069fbe11099e330dd2227e37194b5f4db292e5e000a208860"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/official-documents/ak-dpa-snap-602-604-2-e--edition-2026-10.html",
+      "sha256": "23284b576227afda444528a858ac38cb7e35abbaf29b39f3fff8ba78eee98be9"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/official-documents/ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26.html",
+      "sha256": "309c2b5d767e9096e2f662086e7c5ed265ab5e15d6bee4ac31c9cbb30a83d735"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/provenance/ak-dpa-snap-602-604-2-e--edition-2026-10.json",
+      "sha256": "3d9670811b24ab5559fa6e99569684ffea5b7c39d6fd7f85cc29ee1a765df70c"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/provenance/ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26.json",
+      "sha256": "dcdc1310defb134bb5222cdee1fadfe952e911754eac9488a478875b94aaee37"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-dpa-snap-manual-issue-2026-04 --manifest manifests/us-ak-dpa-snap-manual-issue-2026-04.yaml (run note: docs/ingest-runs/2026-12-25-dpa-snap-manual-issue-2026-04-us-ak.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:22:48.590337+00:00",
+  "jurisdiction": "us-ak",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dRBcSotw60sWmJt6eNR0uLUrWYAa/am+qYi2EZ0L9nxPhSW1wGAjmmGrmStfy/CSXYUZGnVJz9Rm/kWnNu2cDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-dpa-snap-manual-issue-2026-04"
+}

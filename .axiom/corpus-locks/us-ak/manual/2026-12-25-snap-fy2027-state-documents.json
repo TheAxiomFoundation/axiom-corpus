@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "manual",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "ae1081712b486d97347387b5533a1e454d05f7145a2025c4832d67d43f3db0fb", "size": 336},
+    {"path": "data/corpus/inventory/us-ak/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "b43a83037337f3751607cc20ff2be97e1aff2739916c4f3826b3db2113c35574", "size": 4994},
+    {"path": "data/corpus/provisions/us-ak/manual/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "53528987086031bf092433c9ba750efa7406f3dae8d26df02a8c20c646601d4e", "size": 9164},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ak-dpa-snap-addenda-addendum-4--edition-2026-10.html", "sha256": "a7cd6987b35696a8d53d89f7361fbcf1c41801d788871794cef03dbe12cb97f7", "size": 138372},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-25-snap-fy2027-state-documents/provenance/ak-dpa-snap-addenda-addendum-4--edition-2026-10.json", "sha256": "580c7b876ac6c0062771e69e6a3d171d59e51058669fa4c390a6de5351d78c23", "size": 644}
+  ]
+}

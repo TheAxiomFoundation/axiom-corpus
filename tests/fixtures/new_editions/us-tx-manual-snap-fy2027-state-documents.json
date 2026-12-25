@@ -1,0 +1,74 @@
+{
+  "scope": "us-tx/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-tx-manual-snap-fy2027-state-documents.yaml",
+  "rows": 179,
+  "provisions_sha256": "c4d3cbe476cc5537463169143f6e170d87a55ae3915d9b7f3f473a0cef332972",
+  "inventory_sha256": "55da3f321f9c3c535cd8a4aa2da5a7a2d4468fd7ae223f12d61ece5a2c98c037",
+  "coverage_sha256": "9b668c995910344a8faf18413a541bf7a99a7490e004260e9b267eec76be47e6",
+  "expect": {
+    "tx-twh-c-120-snap-deduction-amounts--edition-2026-10": {
+      "block-1": [
+        "Revision 26-4; Effective Oct. 1, 2026"
+      ],
+      "block-2": [
+        "1 $1,729 $1,330 $2,195",
+        "4 $3,575 $2,750 $4,538",
+        "Each additional person $616 $474 $781"
+      ],
+      "block-4": [
+        "three or less members, deduct $217.",
+        "six or more members, deduct $308.",
+        "Homeless shelter standard deduction of $205.66.",
+        "Maximum excess shelter deduction of $769.",
+        "Standard utility allowance (SUA) of $464.",
+        "Basic utility allowance (BUA) of $417.",
+        "Telephone standard deduction of $64."
+      ],
+      "block-7": [
+        "Add $225 for each additional person",
+        "maximum monthly allotment of $3,887."
+      ],
+      "block-10": [
+        "minimum monthly allotment of $25"
+      ]
+    },
+    "tx-hhs-texas-works-a-1420--edition-2026-11": {
+      "block-1": [
+        "Revision 12-3; Effective July 1, 2012"
+      ],
+      "block-44": [
+        "Revision 26-4; Effective Oct. 1, 2026"
+      ],
+      "block-45": [
+        "72.5"
+      ],
+      "block-47": [
+        "Revision 26-5; Effective Nov. 1, 2026"
+      ],
+      "block-49": [
+        "Budget the SME"
+      ],
+      "block-71": [
+        "Revision 26-4; Effective Oct. 1, 2026"
+      ],
+      "block-72": [
+        "and the household has an elderly or disabled member."
+      ],
+      "block-77": [
+        "Revision 26-4; Effective Oct. 1, 2026"
+      ]
+    },
+    "tx-hhs-texas-works-b-470-categorically-eligible-households--edition-2026-11": {
+      "block-5": [
+        "Revision 26-5; Effective Nov. 1, 2026"
+      ],
+      "block-7": [
+        "For TANF-NC, the gross income limit is 165% of the Federal Poverty Level (FPL) and the resource limit is $5,000."
+      ],
+      "block-8": [
+        "$3,000 for households with no elderly or disabled household member",
+        "$4,750 for households with at least one member who is elderly or disabled."
+      ]
+    }
+  }
+}

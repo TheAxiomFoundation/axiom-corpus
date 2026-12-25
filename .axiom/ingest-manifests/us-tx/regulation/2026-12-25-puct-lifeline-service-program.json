@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/regulation/2026-12-25-puct-lifeline-service-program.json",
+      "sha256": "222c4c2f8d9bfea3749c7295d0b4e2687ca8d3a248b82debb27bf3c3f83292d6"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/regulation/2026-12-25-puct-lifeline-service-program.json",
+      "sha256": "eb62c736af141dabbf0f0d9c66a77c574d291c2411c922bae6b7b2cca8118b89"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/regulation/2026-12-25-puct-lifeline-service-program.jsonl",
+      "sha256": "e5a9d2c1428efeeaafdd2ab6ad4b11d06f0615f849cdc897b96f221327fd9989"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-25-puct-lifeline-service-program/official-documents/tx-puct-16-tac-26-412.pdf",
+      "sha256": "f6ae42f8eb27e0488684dc58e1d0b0b130b09717f0ffcb313e45e351a9c5d7e3"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-25-puct-lifeline-service-program/provenance/tx-puct-16-tac-26-412.json",
+      "sha256": "b3e102cb7fa1873ff8447e11dd16d758aadd44a547cd39309e6d3062ee855dbf"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-puct-lifeline-service-program --manifest manifests/us-tx-regulation-puct-lifeline-service-program.yaml (run note: docs/ingest-runs/2026-12-25-puct-lifeline-service-program.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-25T12:31:41.230534+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kmvPyAJCqWraA/qYzCOXlLngPIXaj7b4zVheqq165yTD4h5xBRU8wjwPVA3/4XOMjbBkecD8MTciaue3KzZ9Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-puct-lifeline-service-program"
+}

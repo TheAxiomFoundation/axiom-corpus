@@ -1,0 +1,31 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "statute",
+  "version": "2026-12-25-malegislature-mgl-chapter-117a",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a.json", "sha256": "efce0b6e5ccc0a7c658bcbdcf6ab22c63519a2829d50febfbf79e33d001535da", "size": 343},
+    {"path": "data/corpus/inventory/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a.json", "sha256": "03ee194830df39992cd289de50f6820ace810ec1a9b4c2b0ed0242ad072a3ede", "size": 26153},
+    {"path": "data/corpus/provisions/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a.jsonl", "sha256": "0514ce9cb42c97b8d8f5a283cd250cc6e84020c73c0a2613129fad71fc23008a", "size": 40408},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-1.html", "sha256": "c0edf00e0b50cb7bc2ddf1553e96423a881d199ba2d5e221f1ffe4f2603910b4", "size": 74993},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-10.html", "sha256": "e8dbd205722277184299f13204d6682b04d07173d4b8bff6ea2e08dabc9a810a", "size": 73253},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-2.html", "sha256": "02bbb021609e80bd041899623ca5cf2485fa8cddf254014643e24f57b81c25ec", "size": 74601},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-3.html", "sha256": "021543bb05d46a8b5e4899afba813b66f4d38a3ef0a7a5ee0562e5687b1999e1", "size": 74252},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-4.html", "sha256": "ccb13a556575aa58e27d76920871873fc983e979ca7252cdc92ec0a3f391f723", "size": 73605},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-5.html", "sha256": "d414e59eba07e7c6cc17a5fbd25195fb0bd3ae91e65ec14ef2494fbe05f95790", "size": 73804},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-6.html", "sha256": "126a7f3b5b96397546f81dfbf4fa9b7d613fe43d72d5e9247016d28ffe6c0128", "size": 73841},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-7.html", "sha256": "f7958c91e53cc58c8f0b5aacc0fd78f7627d30e038a7fe03fac44324e43de523", "size": 73625},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-8.html", "sha256": "8f0a2cf13c3f0c198467642561dec1e2393259b5d0c8fe01d64459f55a38ad18", "size": 74548},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/official-documents/us-ma-mgl-117a-9.html", "sha256": "5f8552033cf6ad19dfb7071fe80a2435c710e2f13b6cf5b915f982c2161a355b", "size": 74202},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-1.json", "sha256": "e3626a5947d6fd848b03ee631f0ffa2d9c0a6d1849085f58e6580416376df174", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-10.json", "sha256": "b985a33f77b4dcc4cb440fc19f84b555c5d06af5cb1ea65667a843ce7b282b5f", "size": 620},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-2.json", "sha256": "c0fd5c80743c37ddb88154b3951843ab74b5b0e8ae6f2c357cc5390db75bebd6", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-3.json", "sha256": "aabb1cb612d51cfe97a91c569a3685fa18566b75b6a4d9777776d2b23e6a4646", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-4.json", "sha256": "1932d46d51c6af8f6b9a100f4587f3535dadb5c56ea2bdd03617beea1cb112bb", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-5.json", "sha256": "41cceda8dc49db848aa1ef77a5893e085f54a5deb5eba43fa5e3ebf8b9416754", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-6.json", "sha256": "a61cd44adae0b4d28f66886886af7696509071b5c9809755f168b907a4f3a049", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-7.json", "sha256": "ac1af271403eeef704a2367b46be3e3b6f43e81a34cceafec9c84df755f21772", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-8.json", "sha256": "3be9fb90edfb91b2a485b317611524504001db09b2468e257fad1dc359a8bd18", "size": 617},
+    {"path": "data/corpus/sources/us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a/provenance/us-ma-mgl-117a-9.json", "sha256": "84e7c1a88f983b5a8f71d2bde512cc89af5b4e70ce837127d33a5f0ad5e2e1e7", "size": 617}
+  ]
+}
