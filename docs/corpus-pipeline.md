@@ -568,10 +568,12 @@ extraction:
 
 `ruled_table_rows` takes plain grids only. Extraction stops with an error that names the
 page if a named page has no such table, if cells are merged, if a line reaches over the
-edge of a row, if the PDF draws a row in pieces, or if a cell lists several bare amounts
-under one another. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
+edge of a row, if the PDF draws a row in pieces, if a cell lists several bare amounts
+under one another, if a row stands before the first section, or if `drop_lines` or
+`drop_line_patterns` matches a row. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
 `text_replacements`, `join_line_end_hyphens` or `section_subdivisions`. A table row is
-never read as a heading or a part of one, whatever the patterns match.
+never read as a heading or a part of one, as a page header, or as the line of a
+start or stop pattern, whatever the patterns match.
 A pattern that matches no line is an error too. Compare each named page with a picture of
 it, and do so again after an update of PyMuPDF, whose table finder gives the cells.
 

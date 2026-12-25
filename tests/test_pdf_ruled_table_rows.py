@@ -294,3 +294,46 @@ def test_other_readers_refuse_both_keys(key: str, value: Any, segmentation: str 
     ):
         with pytest.raises(ValueError, match=f"{key} supports only PDF labeled_sections"):
             _extract_blocks(content, source_format, source_url="", title="", extraction=extraction)
+
+
+MARKS = [["Field", "Value"], ["Page", "14"], ["Section", "101"], ["Amount", "$4,573"]]
+MARK_ROWS = "Field Value\nPage 14\nSection 101\nAmount $4,573"
+
+
+def test_a_table_row_before_the_first_section_stops_the_extraction() -> None:
+    content = pdf([RATES[1:], "1. Other", "Text.", RATES])
+    with pytest.raises(ValueError, match="page 1: .*before the first section: 'Over"):
+        blocks(content, ruled_table_rows=[1])
+
+
+def test_a_row_that_reads_like_a_page_mark_stays() -> None:
+    content = pdf(["1. References", "As follows:", MARKS])
+    assert bodies(content, ruled_table_rows=[1]) == [f"As follows:\n\n{MARK_ROWS}"]
+
+
+@pytest.mark.parametrize(
+    "filters", [{"drop_lines": ["Page 14"]}, {"drop_line_patterns": [r"^Section \d+$"]}]
+)
+def test_a_filter_that_matches_a_row_stops_the_extraction(filters: dict[str, Any]) -> None:
+    content = pdf(["1. References", MARKS])
+    with pytest.raises(ValueError, match="matches a row of ruled_table_rows"):
+        blocks(content, ruled_table_rows=[1], **filters)
+
+
+def test_a_row_is_no_page_header() -> None:
+    content = pdf(["1. References", "As follows:"], [MARKS[1:]])
+    patterns = [r"Page \d+", r"Section \d+"]
+    assert bodies(content, ruled_table_rows=[2], page_header_patterns=patterns) == [
+        "As follows:\n\nPage 14\nSection 101\nAmount $4,573"
+    ]
+
+
+def test_a_row_neither_starts_nor_ends_the_text() -> None:
+    content = pdf(["1. References", MARKS, "Section 7", "2. Next", MARKS, "Text.", "End 5"])
+    after = {"start_after_pattern": r"^Section \d+$", "ruled_table_rows": [1]}
+    assert blocks(content, **after) == [("2 Next", f"{MARK_ROWS}\n\nText. End 5")]
+    window = {"start_page": 1, "end_page": 1, "start_at_pattern": r"^Section|^2\."}
+    window["stop_at_pattern"] = r"^Page|^End"
+    assert blocks(content, page_windows=[window], ruled_table_rows=[1]) == [
+        ("2 Next", f"{MARK_ROWS}\n\nText.")
+    ]
