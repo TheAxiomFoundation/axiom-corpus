@@ -3,6 +3,7 @@ import subprocess
 from base64 import b64encode
 from pathlib import Path
 
+import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -671,7 +672,10 @@ def test_verify_scope_tracked_cli_rejects_untracked_inventory_source(tmp_path, c
     output = capsys.readouterr().out
 
     assert exit_code == 1
-    assert "data/corpus/sources/dk/statute/2026-07-12-example/official-documents/new source.pdf" in output
+    assert (
+        "data/corpus/sources/dk/statute/2026-07-12-example/official-documents/new source.pdf"
+        in output
+    )
     assert "git add -f" in output
 
 
@@ -693,9 +697,7 @@ def test_verify_scope_tracked_cli_accepts_staged_uncommitted_source(tmp_path, ca
     assert "Verified 1 referenced files across 1 inventory scopes." in output
 
 
-def test_verify_scope_tracked_cli_uses_staged_inventory_when_worktree_is_clean(
-    tmp_path, capsys
-):
+def test_verify_scope_tracked_cli_uses_staged_inventory_when_worktree_is_clean(tmp_path, capsys):
     repo = _init_git_repo(tmp_path / "repo")
     clean_path = "sources/dk/statute/v1/official-documents/tracked.pdf"
     missing_path = "sources/dk/statute/v1/official-documents/missing.pdf"
@@ -717,9 +719,7 @@ def test_verify_scope_tracked_cli_uses_staged_inventory_when_worktree_is_clean(
     assert f"data/corpus/{missing_path}" in output
 
 
-def test_verify_scope_tracked_cli_ignores_unstaged_inventory_when_index_is_clean(
-    tmp_path, capsys
-):
+def test_verify_scope_tracked_cli_ignores_unstaged_inventory_when_index_is_clean(tmp_path, capsys):
     repo = _init_git_repo(tmp_path / "repo")
     clean_path = "sources/dk/statute/v1/official-documents/tracked.pdf"
     missing_path = "sources/dk/statute/v1/official-documents/missing.pdf"
@@ -739,9 +739,7 @@ def test_verify_scope_tracked_cli_ignores_unstaged_inventory_when_index_is_clean
     assert "Verified 1 referenced files across 1 inventory scopes." in output
 
 
-def test_verify_scope_tracked_cli_rejects_untracked_signed_manifest_file(
-    tmp_path, capsys
-):
+def test_verify_scope_tracked_cli_rejects_untracked_signed_manifest_file(tmp_path, capsys):
     repo = _init_git_repo(tmp_path / "repo")
     missing = "data/corpus/provisions/dk/statute/v1.jsonl"
     manifest = repo / ".axiom/ingest-manifests/dk/statute/v1.json"
@@ -780,9 +778,7 @@ def _write_scope_manifest(repo, applied_files):
     return manifest
 
 
-def test_verify_scope_tracked_cli_uses_staged_manifest_when_worktree_is_clean(
-    tmp_path, capsys
-):
+def test_verify_scope_tracked_cli_uses_staged_manifest_when_worktree_is_clean(tmp_path, capsys):
     repo = _init_git_repo(tmp_path / "repo")
     tracked = "data/corpus/provisions/dk/statute/tracked.jsonl"
     missing = "data/corpus/provisions/dk/statute/missing.jsonl"
@@ -804,9 +800,7 @@ def test_verify_scope_tracked_cli_uses_staged_manifest_when_worktree_is_clean(
     assert missing in output
 
 
-def test_verify_scope_tracked_cli_ignores_unstaged_manifest_when_index_is_clean(
-    tmp_path, capsys
-):
+def test_verify_scope_tracked_cli_ignores_unstaged_manifest_when_index_is_clean(tmp_path, capsys):
     repo = _init_git_repo(tmp_path / "repo")
     tracked = "data/corpus/provisions/dk/statute/tracked.jsonl"
     missing = "data/corpus/provisions/dk/statute/missing.jsonl"
@@ -833,9 +827,7 @@ def test_verify_scope_tracked_cli_ignores_deleted_manifest_entries(tmp_path, cap
     artifact = repo / live
     artifact.parent.mkdir(parents=True)
     artifact.write_text("{}\n")
-    manifest = _write_scope_manifest(
-        repo, [{"path": live}, {"path": deleted, "deleted": True}]
-    )
+    manifest = _write_scope_manifest(repo, [{"path": live}, {"path": deleted, "deleted": True}])
     _git(repo, "add", "-f", artifact.relative_to(repo), manifest.relative_to(repo))
 
     assert main(["verify-scope-tracked", "--repo", str(repo)]) == 0
@@ -849,16 +841,10 @@ def test_verify_scope_tracked_cli_ignores_deleted_manifest_entries(tmp_path, cap
 
 
 def _add_filter_scope(repo, jurisdiction, document_class, version, *, tracked):
-    source_path = (
-        f"sources/{jurisdiction}/{document_class}/{version}/official-documents/source.pdf"
-    )
-    inventory = repo / (
-        f"data/corpus/inventory/{jurisdiction}/{document_class}/{version}.json"
-    )
+    source_path = f"sources/{jurisdiction}/{document_class}/{version}/official-documents/source.pdf"
+    inventory = repo / (f"data/corpus/inventory/{jurisdiction}/{document_class}/{version}.json")
     inventory.parent.mkdir(parents=True, exist_ok=True)
-    inventory.write_text(
-        json.dumps({"items": [{"source_path": source_path}]}) + "\n"
-    )
+    inventory.write_text(json.dumps({"items": [{"source_path": source_path}]}) + "\n")
     _git(repo, "add", "-f", inventory.relative_to(repo))
     if tracked:
         source = repo / "data/corpus" / source_path
@@ -975,9 +961,7 @@ def test_extract_ecfr_cli(tmp_path, capsys, monkeypatch):
     assert '"provisions_written": 1' in output
 
 
-def test_extract_ecfr_cli_rejects_failed_transcription_rebuild(
-    tmp_path, capsys, monkeypatch
-):
+def test_extract_ecfr_cli_rejects_failed_transcription_rebuild(tmp_path, capsys, monkeypatch):
     import axiom_corpus.corpus.cli as cli
 
     base = tmp_path / "corpus"
@@ -993,9 +977,7 @@ def test_extract_ecfr_cli_rejects_failed_transcription_rebuild(
     )
     manifest = tmp_path / "graphics.json"
     manifest.write_text(
-        '{"graphics":{"ER07OC94.022":{"sha256":"'
-        + "a" * 64
-        + '","text":"X = (a * b) / c"}}}'
+        '{"graphics":{"ER07OC94.022":{"sha256":"' + "a" * 64 + '","text":"X = (a * b) / c"}}}'
     )
 
     def fake_extract(*args, **kwargs):
@@ -1373,6 +1355,7 @@ def test_extract_uk_legislation_cli(tmp_path, capsys, monkeypatch):
 def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     import axiom_corpus.corpus.cli as cli
 
+    own_lines: list[bool] = []
     base = tmp_path / "corpus"
     source_xml = tmp_path / "nz.xml"
     source_xml.write_text("<act />")
@@ -1396,6 +1379,7 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
         assert kwargs["source_as_of"] == "2026-06-16"
         assert kwargs["expression_date"].isoformat() == "2026-04-01"
         assert kwargs["limit"] == 10
+        own_lines.append(kwargs["own_lines"])
         return NZLegislationExtractReport(
             version="2026-06-16-nz",
             source_count=1,
@@ -1419,7 +1403,7 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(cli, "extract_nz_legislation", fake_extract)
 
     exit_code = main(
-        [
+        arguments := [
             "extract-nz-legislation",
             "--base",
             str(base),
@@ -1435,6 +1419,8 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
             "2026-04-01",
             "--limit",
             "10",
+            "--label-lines",
+            "own",
         ]
     )
     output = capsys.readouterr().out
@@ -1442,6 +1428,19 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     assert exit_code == 0
     assert '"jurisdiction": "nz"' in output
     assert '"document_class": "statute"' in output
+
+    # The choice changes the stored text, so a run has to state it.
+    main([*arguments[:-1], "joined"])
+    assert own_lines == [True, False]
+    with pytest.raises(SystemExit):
+        main(arguments[:-2])
+    assert "--label-lines" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        main([*arguments[:-1], "invalid"])
+    assert "invalid choice" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        main(["extract-nz-legislation", "--help"])
+    assert "publisher_spans=False" in capsys.readouterr().out
 
 
 def test_extract_belgian_eli_cli(tmp_path, capsys, monkeypatch):
