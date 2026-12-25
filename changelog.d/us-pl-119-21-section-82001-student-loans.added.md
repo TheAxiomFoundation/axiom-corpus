@@ -1,0 +1,1 @@
+Add `us/statute/2026-12-25-pl-119-21-section-82001-student-loans`: section 82001(d) and (f) of Public Law 119-21, which add 20 U.S.C. 1087e(q) and change 20 U.S.C. 1098e, and the line with the day of approval. Each amending row names the provisions that it adds or changes, the day on which the change began, and the row that prints that day.

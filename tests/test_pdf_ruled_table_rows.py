@@ -1,0 +1,349 @@
+"""``ruled_table_rows`` and ``paragraph_start_pattern`` of PDF ``labeled_sections``."""
+
+from typing import Any
+
+import fitz
+import pytest
+
+from axiom_corpus.corpus.documents import (
+    _extract_blocks,
+    _pdf_page_styled_lines,
+    _with_ruled_table_rows,
+)
+
+LEFT, WIDTHS, HEIGHT = 72, (180, 120, 120), 40
+SECTIONS = {
+    "segmentation": "labeled_sections",
+    "section_heading_pattern": r"^(?P<label>\d+)\. (?P<heading>.+)$",
+}
+
+
+def table(page: Any, top: float, rows: list[list[str]], *, order: list[int] | None = None) -> float:
+    """Draw a ruled table; each printed line of a cell is a line of its own. Return its end."""
+    for number in order or range(len(rows)):
+        left, y = float(LEFT), top + number * HEIGHT
+        for text, width in zip(rows[number], WIDTHS, strict=False):
+            page.draw_rect(fitz.Rect(left, y, left + width, y + HEIGHT), width=0.5)
+            for place, line in enumerate(text.split("\n")):
+                page.insert_text((left + 4, y + 12 + place * 12), line, fontsize=9)
+            left += width
+    return top + len(rows) * HEIGHT
+
+
+def pdf(*pages: list[Any]) -> bytes:
+    """Pages of text lines and tables (lists of rows), from top to bottom."""
+    document = fitz.open()
+    for items in pages:
+        page, y = document.new_page(), 60.0
+        for item in items:
+            if isinstance(item, str):
+                page.insert_text((LEFT, y), item, fontsize=9)
+                y += 20
+            else:
+                y = table(page, y, item) + 20
+    return bytes(document.tobytes())
+
+
+def blocks(content: bytes, **extraction: Any) -> list[tuple[str | None, str]]:
+    found = _extract_blocks(
+        content, "pdf", source_url="", title="", extraction=SECTIONS | extraction
+    )
+    return [(block.heading, block.body) for block in found]
+
+
+def bodies(content: bytes, **extraction: Any) -> list[str]:
+    return [body for _heading, body in blocks(content, **extraction)]
+
+
+RATES = [
+    ["If income is:", "The tax is:"],
+    ["Over $100 but\nnot over $200", "$10.00 plus 12% of\nthe excess over $100"],
+    ["Over $200", "$22.00 plus 22% of\nthe excess over $200"],
+]
+
+
+def test_each_table_row_is_one_line_and_the_table_a_paragraph() -> None:
+    content = pdf(["1. Rates", "The rates are", "as follows:", RATES, "They apply", "in 2027."])
+    assert bodies(content, ruled_table_rows=[1]) == [
+        "The rates are as follows:\n\n"
+        "If income is: The tax is:\n"
+        "Over $100 but not over $200 $10.00 plus 12% of the excess over $100\n"
+        "Over $200 $22.00 plus 22% of the excess over $200\n\n"
+        "They apply in 2027."
+    ]
+
+
+def test_without_the_key_the_text_is_as_before() -> None:
+    content = pdf(["1. Rates", "The rates are", "as follows:", RATES, "They apply", "in 2027."])
+    assert bodies(content) == [
+        "The rates are as follows: If income is: The tax is: Over $100 but not over $200 "
+        "$10.00 plus 12% of the excess over $100 Over $200 $22.00 plus 22% of the excess over "
+        "$200 They apply in 2027."
+    ]
+
+
+def test_a_table_goes_on_over_the_page_end() -> None:
+    content = pdf(["1. Rates", "As follows:", RATES[:2]], [RATES[2:], "They apply."])
+    assert bodies(content, ruled_table_rows=[1, 2]) == [
+        "As follows:\n\n"
+        "If income is: The tax is:\n"
+        "Over $100 but not over $200 $10.00 plus 12% of the excess over $100\n"
+        "Over $200 $22.00 plus 22% of the excess over $200\n\n"
+        "They apply."
+    ]
+
+
+def test_only_the_named_pages_have_table_lines() -> None:
+    content = pdf(["1. Rates", RATES], ["2. More", RATES])
+    first, second = bodies(content, ruled_table_rows=[2])
+    assert "\n" not in first
+    assert second.count("\n") == 2
+
+
+def test_an_empty_cell_keeps_its_place() -> None:
+    content = pdf(["1. Amounts", [["Size", "Gross", "Net"], ["1", "", "$20"], ["2", "$30", ""]]])
+    assert bodies(content, ruled_table_rows=[1]) == ["Size Gross Net\n1 |  | $20\n2 $30"]
+
+
+def test_a_cell_that_lists_amounts_stops_the_extraction() -> None:
+    content = pdf(["1. Amounts", [["Size", "Amount"], ["One\nTwo", "$10\n$20"]]])
+    with pytest.raises(ValueError, match="page 1: .*lists several amounts"):
+        bodies(content, ruled_table_rows=[1])
+
+
+def test_merged_cells_stop_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. Amounts", fontsize=9)
+    page.draw_rect(fitz.Rect(72, 80, 312, 120), width=0.5)
+    page.insert_text((76, 92), "Both columns", fontsize=9)
+    table(page, 120, [["One", "$10"], ["Two", "$20"]])
+    page.draw_line((252, 120), (252, 200), width=0.5)
+    with pytest.raises(ValueError, match="page 1: .*merged cells"):
+        bodies(bytes(document.tobytes()), ruled_table_rows=[1])
+
+
+def test_a_row_drawn_in_pieces_stops_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. Amounts", fontsize=9)
+    table(page, 80, [["One", ""], ["Two", "$20"]])
+    page.insert_text((256, 92), "$10", fontsize=9)
+    with pytest.raises(ValueError, match="page 1: .*drawn in pieces"):
+        bodies(bytes(document.tobytes()), ruled_table_rows=[1])
+
+
+def test_a_line_over_the_edge_of_a_table_stops_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. Amounts", fontsize=9)
+    table(page, 80, [["One", "$10"], ["Two", "$20"]])
+    page.insert_text((300, 92), "and words that go on beside the table here", fontsize=9)
+    with pytest.raises(ValueError, match="page 1: .*reaches over the edge"):
+        bodies(bytes(document.tobytes()), ruled_table_rows=[1])
+
+
+def test_a_row_reaches_from_its_first_printed_line_to_its_last() -> None:
+    page = fitz.open(stream=pdf(["1. Rates", RATES]), filetype="pdf")[0]
+    printed = {line.text: line.extent for line in _pdf_page_styled_lines(page, extraction={})}
+    first, last = printed["Over $100 but"], printed["the excess over $100"]
+    rows = _pdf_page_styled_lines(page, extraction={"ruled_table_rows": [1]})
+    row = next(line for line in rows if line.text.startswith("Over $100 but not"))
+    assert first is not None and last is not None
+    assert row.extent == (first[0], last[1])
+
+
+def test_lines_that_the_page_does_not_print_stop_the_extraction() -> None:
+    page = fitz.open(stream=pdf(["1. Rates", RATES]), filetype="pdf")[0]
+    with pytest.raises(ValueError, match="page 1: .*cannot place the page's lines"):
+        _with_ruled_table_rows(page, (), extraction={})
+
+
+@pytest.mark.parametrize("pages", [[1, 2], [1, 3]])
+def test_a_named_page_without_a_table_stops_the_extraction(pages: list[int]) -> None:
+    content = pdf(["1. Rates", RATES], ["Text only."])
+    with pytest.raises(ValueError, match=rf"gave no table row: \[{pages[1]}\]"):
+        bodies(content, ruled_table_rows=pages)
+
+
+@pytest.mark.parametrize("value", [True, [], [0], [1, 1], ["1"], [True], 1])
+def test_the_pages_must_be_a_list_of_numbers(value: object) -> None:
+    with pytest.raises(ValueError, match="must be a list of different page numbers"):
+        bodies(pdf(["1. Rates", RATES]), ruled_table_rows=value)
+
+
+def test_a_paragraph_starts_where_the_pattern_matches() -> None:
+    content = pdf(
+        ["1. Credit", "(1) The credit", "is $10.", "(2) The part (1) refundable", "is $5."]
+    )
+    assert bodies(content) == ["(1) The credit is $10. (2) The part (1) refundable is $5."]
+    assert bodies(content, paragraph_start_pattern=r"^\(\d\) ") == [
+        "(1) The credit is $10.\n\n(2) The part (1) refundable is $5."
+    ]
+
+
+def test_the_pattern_leaves_table_lines_alone() -> None:
+    content = pdf(
+        ["1. Credit", "As follows:", [["(1) One", "$10"], ["(2) Two", "$20"]], "(3) End."]
+    )
+    assert bodies(content, paragraph_start_pattern=r"^\(\d\) ", ruled_table_rows=[1]) == [
+        "As follows:\n\n(1) One $10\n(2) Two $20\n\n(3) End."
+    ]
+
+
+def test_a_pattern_that_matches_nothing_stops_the_extraction() -> None:
+    with pytest.raises(ValueError, match="paragraph_start_pattern matched no line"):
+        bodies(pdf(["1. Credit", "It is $10."]), paragraph_start_pattern=r"^\(\d\) ")
+
+
+@pytest.mark.parametrize("value", ["", True, ["x"]])
+def test_the_pattern_must_be_a_text(value: object) -> None:
+    with pytest.raises(ValueError, match="paragraph_start_pattern must be a pattern"):
+        bodies(pdf(["1. Credit", "It is $10."]), paragraph_start_pattern=value)
+
+
+def test_a_pattern_that_matches_only_table_lines_stops_the_extraction() -> None:
+    content = pdf(["1. Credit", "As follows:", [["(1) One", "$10"], ["(2) Two", "$20"]]])
+    with pytest.raises(ValueError, match="paragraph_start_pattern matched no line"):
+        bodies(content, paragraph_start_pattern=r"^\(\d\) ", ruled_table_rows=[1])
+
+
+CHILDREN = [["Item", "Amount"], ["1. One child", "$4,573"], ["2. Two children", "$7,552"]]
+
+
+@pytest.mark.parametrize("drop_repeated", [True, False])
+def test_a_table_row_that_looks_like_a_heading_stays_in_its_section(drop_repeated: bool) -> None:
+    content = pdf(["1. Amounts", "The amounts are:", CHILDREN, "2. Other", "Text."])
+    assert blocks(content, ruled_table_rows=[1], drop_repeated_section_headings=drop_repeated) == [
+        (
+            "1 Amounts",
+            "The amounts are:\n\nItem Amount\n1. One child $4,573\n2. Two children $7,552",
+        ),
+        ("2 Other", "Text."),
+    ]
+
+
+SHORT = [["A", "$1"], ["B", "$2"]]
+LABELS = {"section_heading_pattern": None, "section_label_pattern": r"^(?P<label>\d+)\.$"}
+
+
+@pytest.mark.parametrize(
+    "extraction",
+    [
+        {},
+        {"section_heading_requires_bold": False},
+        {"heading_continuation_pattern": "^(?P<heading>.+)$"},
+        LABELS,
+        LABELS | {"label_only_heading_pattern": "^.+$"},
+    ],
+    ids=["by its look", "not bold", "by a pattern", "label only", "label and a heading pattern"],
+)
+def test_a_table_row_under_a_title_is_no_part_of_it(extraction: dict[str, Any]) -> None:
+    title = "1." if "section_label_pattern" in extraction else "1. Rates"
+    heading = title.replace("1. ", "1 ").rstrip(".")
+    extraction = {key: value for key, value in extraction.items() if value is not None}
+    keys = {"segmentation": "labeled_sections"} if title == "1." else SECTIONS
+    found = _extract_blocks(
+        pdf([title, SHORT]),
+        "pdf",
+        source_url="",
+        title="",
+        extraction=keys | extraction | {"ruled_table_rows": [1]},
+    )
+    assert [(block.heading, block.body) for block in found] == [(heading, "A $1\nB $2")]
+
+
+def test_a_table_row_is_not_the_title_of_a_repeated_reserved_section() -> None:
+    content = pdf(["1.", "Reserved"], ["1.", [["Reserved", ""], ["B", "$2"]]])
+    keys = LABELS | {"label_only_heading_pattern": "^Reserved$", "reserved_section_labels": ["1"]}
+    with pytest.raises(ValueError, match="conflicts with repeated section '1'"):
+        bodies(content, **keys, ruled_table_rows=[2])
+
+
+def test_a_table_row_is_not_dropped_as_the_rest_of_a_repeated_title() -> None:
+    content = pdf(["1. Rates", "for 2027", "Text."], ["1. Rates", [["for 2027", ""], ["B", "$2"]]])
+    keys = {"heading_continuation_pattern": "^(?P<heading>for 2027)$", "ruled_table_rows": [2]}
+    assert blocks(content, **keys) == [("1 Rates for 2027", "Text.\n\nfor 2027\nB $2")]
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "ocr",
+        "force_ocr",
+        "sort_text",
+        "text_replacements",
+        "join_line_end_hyphens",
+        "section_subdivisions",
+    ],
+)
+def test_keys_that_change_the_text_are_refused(key: str) -> None:
+    value = {"text_replacements": {"a": "b"}, "section_subdivisions": "cdss-mpp"}.get(key, True)
+    with pytest.raises(ValueError, match=f"ruled_table_rows does not support {key}"):
+        bodies(pdf(["1. Rates", RATES]), ruled_table_rows=[1], **{key: value})
+
+
+@pytest.mark.parametrize(
+    ("key", "value"), [("ruled_table_rows", [1]), ("paragraph_start_pattern", "^x")]
+)
+@pytest.mark.parametrize("segmentation", [None, "single_block", "numbered_sections"])
+def test_other_readers_refuse_both_keys(key: str, value: Any, segmentation: str | None) -> None:
+    for content, source_format, extraction in (
+        (pdf(["1. Rates", RATES]), "pdf", {"segmentation": segmentation, key: value}),
+        (b"<main><p>Text</p></main>", "html", {key: value}),
+    ):
+        with pytest.raises(ValueError, match=f"{key} supports only PDF labeled_sections"):
+            _extract_blocks(content, source_format, source_url="", title="", extraction=extraction)
+
+
+MARKS = [["Field", "Value"], ["Page", "14"], ["Section", "101"], ["Amount", "$4,573"]]
+MARK_ROWS = "Field Value\nPage 14\nSection 101\nAmount $4,573"
+
+
+def test_a_table_row_before_the_first_section_stops_the_extraction() -> None:
+    content = pdf([RATES[1:], "1. Other", "Text.", RATES])
+    with pytest.raises(ValueError, match="page 1: .*before the first section: 'Over"):
+        blocks(content, ruled_table_rows=[1])
+
+
+def test_a_row_in_the_place_of_a_needed_heading_stops_the_extraction() -> None:
+    needed = {"label_only_heading_pattern": "^[A-Z][a-z]+$", "label_only_requires_heading": True}
+    keys = LABELS | needed | {"ruled_table_rows": [1]}
+    content = pdf(["1.", "Prior", "Text.", "2.", "Rates", RATES])
+    assert [heading for heading, _body in blocks(content, **keys)] == ["1 Prior", "2 Rates"]
+    content = pdf(["1.", "Prior", "Text.", "2.", RATES, "3.", "Other"])
+    with pytest.raises(ValueError, match="page 1: a row .* the section label '2\\.' needs"):
+        blocks(content, **keys)
+
+
+def test_a_row_that_reads_like_a_page_mark_stays() -> None:
+    content = pdf(["1. References", "As follows:", MARKS])
+    assert bodies(content, ruled_table_rows=[1]) == [f"As follows:\n\n{MARK_ROWS}"]
+
+
+@pytest.mark.parametrize(
+    "filters", [{"drop_lines": ["Page 14"]}, {"drop_line_patterns": [r"^Section \d+$"]}]
+)
+def test_a_filter_that_matches_a_row_stops_the_extraction(filters: dict[str, Any]) -> None:
+    content = pdf(["1. References", MARKS])
+    with pytest.raises(ValueError, match="matches a row of ruled_table_rows"):
+        blocks(content, ruled_table_rows=[1], **filters)
+
+
+def test_a_row_is_no_page_header() -> None:
+    content = pdf(["1. References", "As follows:"], [MARKS[1:]])
+    patterns = [r"Page \d+", r"Section \d+"]
+    assert bodies(content, ruled_table_rows=[2], page_header_patterns=patterns) == [
+        "As follows:\n\nPage 14\nSection 101\nAmount $4,573"
+    ]
+
+
+def test_a_row_neither_starts_nor_ends_the_text() -> None:
+    content = pdf(["1. References", MARKS, "Section 7", "2. Next", MARKS, "Text.", "End 5"])
+    after = {"start_after_pattern": r"^Section \d+$", "ruled_table_rows": [1]}
+    assert blocks(content, **after) == [("2 Next", f"{MARK_ROWS}\n\nText. End 5")]
+    window = {"start_page": 1, "end_page": 1, "start_at_pattern": r"^Section|^2\."}
+    window["stop_at_pattern"] = r"^Page|^End"
+    assert blocks(content, page_windows=[window], ruled_table_rows=[1]) == [
+        ("2 Next", f"{MARK_ROWS}\n\nText.")
+    ]

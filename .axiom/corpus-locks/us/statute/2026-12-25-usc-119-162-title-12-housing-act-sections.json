@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-25-usc-119-162-title-12-housing-act-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections.json", "sha256": "d22bac6bc4e5c518afebf0bfd03776c538c00f27720d94506335808991c65842", "size": 357},
+    {"path": "data/corpus/inventory/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections.json", "sha256": "dcba0ec369c3b305529c83255d0f1ccebc967c15071828ce61611abf36c34f6b", "size": 1360047},
+    {"path": "data/corpus/provisions/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections.jsonl", "sha256": "c1f0b04520a5c7ce563abbc3afffaaaca668e992ac0c3df7987707ff34c39545", "size": 2740142},
+    {"path": "data/corpus/sources/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections/olrc/xml_usc12@119-162not155.zip", "sha256": "2a1b82320f7f4ef23e10c3597423c4f037f24930e4a7dc39abae37a0d19d821b", "size": 3938297}
+  ]
+}
