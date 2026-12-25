@@ -33,6 +33,7 @@ from axiom_corpus.corpus.ingest_manifests import (
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.successors import refuse_base_writes
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
@@ -353,6 +354,7 @@ def _document_records(
             source_format=expected,
             source_as_of=entry.get("source_as_of"),
             expression_date=entry.get("expression_date"),
+            language=config.get("language", entry.get("language")),
             extraction=config.get("extraction"),
             metadata={"fetched_at": row.fetched_at},
         )
@@ -539,6 +541,13 @@ def _federal_register_records(
 def recover(
     entry: dict[str, Any], fetched_dir: Path, *, base: Path, repo: Path, dry_run: bool
 ) -> RecoveryResult:
+    if not dry_run:
+        refuse_base_writes(
+            base,
+            [(entry["jurisdiction"], entry["document_class"], entry["version"])],
+            checkouts=[repo],
+            ingest_manifests=repo / ".axiom/ingest-manifests",
+        )
     assert_ecfr_recovery_supported(entry, base=base)
     rows = _select_files(entry, load_fetched_files(fetched_dir))
     destination = base

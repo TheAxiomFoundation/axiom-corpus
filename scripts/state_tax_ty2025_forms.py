@@ -29,13 +29,7 @@ TAX_YEAR = "2025"
 EXPRESSION_DATE = "2025-01-01"  # tax-year-2025 returns cover calendar year 2025
 RUN_NOTE = "docs/ingest-runs/2026-09-15-tax.md"
 SINGLE_BLOCK = {"segmentation": "single_block"}
-# tax.ohio.gov answers the corpus client with a 404 whose body is a "403 Error Page" and
-# serves a Chrome user agent (documented in docs/ingest-runs/2026-09-14-state-tax-statute-ty2026.md);
-# michigan.gov answers 403 to non-browser clients and is served to a chrome120 TLS fingerprint
-# (documented in docs/ingest-runs/2026-09-10-wic-fns-guidance-and-state-manuals.md and
-# docs/ingest-runs/2026-09-14-liheap-matrix-ssi-standards.md). The extractor tries the corpus
-# client first and falls back to curl_cffi with the named fingerprint, TLS verified.
-BROWSER_FALLBACK = {"browser_user_agent": True, "browser_impersonation": "chrome120"}
+# If a publisher refuses the corpus client, use an official download or a retained copy.
 
 
 def _doc(
@@ -286,23 +280,22 @@ STATES: dict[str, dict[str, Any]] = {
         "publisher": "Michigan Department of Treasury",
         "index_url": "https://www.michigan.gov/taxes/iit-forms/2025-individual-income-tax-forms",
         "index_document_count": 57,
-        "index_count_method": "distinct PDF hrefs on the 2025 Individual Income Tax Forms page (served to the Chrome fingerprint only)",
+        "index_count_method": "distinct PDF hrefs on the 2025 Individual Income Tax Forms page",
         "elements": ["F01", "F02", "F03", "F04", "F05"],
         "documents": [
             _doc("us-mi", "treasury", "form-mi-1040", title="2025 MI-1040 Michigan Individual Income Tax Return",
                  url="https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040.pdf?rev=c1d9fa606c614f799b4aa38843fa87f4&hash=CFBA1487FAEED3EF2D548B7E52D889BA",
                  subtype="return_form", authority="Michigan Department of Treasury",
                  index_url="https://www.michigan.gov/taxes/iit-forms/2025-individual-income-tax-forms",
-                 pages=3, first_line="2025 MICHIGAN Individual Income Tax Return MI-1040", request=BROWSER_FALLBACK,
-                 note="michigan.gov answers HTTP 403 to the corpus client on every page and PDF path and serves the chrome120 fingerprint (browser fallback documented for this host in the 2026-09-10 WIC and 2026-09-14 LIHEAP run notes)."),
+                 pages=3, first_line="2025 MICHIGAN Individual Income Tax Return MI-1040"),
             _doc("us-mi", "treasury", "mi-1040-book", title="2025 Michigan Individual Income Tax Forms and Instructions (MI-1040 Book)",
                  url="https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf?rev=5c0c79baa2d54570bd4a1f82749c0ecd&hash=FB9893FCE181585B595C00563B0FE271",
                  subtype="instructions", authority="Michigan Department of Treasury",
                  index_url="https://www.michigan.gov/taxes/iit-forms/2025-individual-income-tax-forms",
-                 pages=40, first_line="Individual Income Tax FORMS AND INSTRUCTIONS MICHIGAN 2025", request=BROWSER_FALLBACK,
+                 pages=40, first_line="Individual Income Tax FORMS AND INSTRUCTIONS MICHIGAN 2025",
                  note="Michigan has a flat 4.25% rate and publishes no tax table; the exemption amounts are printed in the book."),
         ],
-        "notes": "michigan.gov needs the documented chrome120 fallback (corpus client 403 site-wide).",
+        "notes": "The corpus client received HTTP 403 from michigan.gov.",
     },
     "us-mn": {
         "publisher": "Minnesota Department of Revenue",
@@ -429,15 +422,14 @@ STATES: dict[str, dict[str, Any]] = {
             _doc("us-oh", "odt", "form-it-1040", title="2025 Ohio IT 1040 Individual Income Tax Return (original, fillable bundle with schedules)",
                  url="https://tax.ohio.gov/static/forms/ohio_individual/individual/2025/1040-bundle-original-fi.pdf", subtype="return_form",
                  authority="Ohio Department of Taxation", index_url="https://tax.ohio.gov/individual/get-a-form",
-                 pages=13, first_line="2025 Ohio IT 1040 Individual Income Tax Return", request=BROWSER_FALLBACK,
-                 note="tax.ohio.gov answers the corpus client with a 404 whose body is a 403 error page and serves a Chrome user agent (browser fallback documented for this host in the 2026-09-14 run note)."),
+                 pages=13, first_line="2025 Ohio IT 1040 Individual Income Tax Return"),
             _doc("us-oh", "odt", "it-1040-sd-100-instructions", title="Tax Year 2025 Instructions for Filing Original and Amended Individual Income Tax (IT 1040) and School District Income Tax (SD 100)",
                  url="https://dam.assets.ohio.gov/image/upload/v1767095693/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf", subtype="instructions",
                  authority="Ohio Department of Taxation", index_url="https://tax.ohio.gov/individual/get-a-form",
                  pages=64, first_line="Tax Year 2025 Instructions for Filing Original and Amended: Individual Income Tax (IT 1040), School District Income Tax (SD 100)",
                  note="Hosted on the state's dam.assets.ohio.gov asset host, which serves the corpus client; the brackets are on page 18 (Ohio publishes brackets, no tax table)."),
         ],
-        "notes": "tax.ohio.gov needs the documented Chrome fallback; dam.assets.ohio.gov served the corpus client.",
+        "notes": "dam.assets.ohio.gov served the corpus client.",
     },
     "us-or": {
         "publisher": "Oregon Department of Revenue",
@@ -630,10 +622,9 @@ def build_forms(*, verify_only: bool = False) -> None:
                 response.close()
             except Exception as exc:  # noqa: BLE001
                 ok, response, ctype = False, None, repr(exc)
-            expected_fallback = bool(doc.get("request"))
             status = response.status_code if response is not None else "---"
-            print(f"{'ok ' if ok or expected_fallback else 'BAD'} {status} {ctype[:28]:28} {doc['source_id']}")
-            failures += 0 if (ok or expected_fallback) else 1
+            print(f"{'ok ' if ok else 'BAD'} {status} {ctype[:28]:28} {doc['source_id']}")
+            failures += 0 if ok else 1
         print(f"verified {len(documents)} documents, {failures} failures")
         return
     for jurisdiction, state in STATES.items():

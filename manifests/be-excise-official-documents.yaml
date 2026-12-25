@@ -1,6 +1,7 @@
 documents:
   - source_id: be-excise-alcohol-justel-current-law
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Loi concernant la structure et les taux des droits d'accise sur l'alcool et les boissons alcoolisees
     source_url: https://www.ejustice.just.fgov.be/eli/loi/1998/01/07/1998003047/justel
@@ -39,6 +40,7 @@ documents:
       source_note: Current consolidated Justel text exposes the rate articles for beer, wine, other fermented beverages, intermediate products, and ethyl alcohol.
   - source_id: be-excise-tobacco-justel-current-law
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Loi relative au regime fiscal des tabacs manufactures
     source_url: https://www.ejustice.just.fgov.be/eli/loi/1997/04/03/1997003241/justel
@@ -60,6 +62,7 @@ documents:
       source_note: Current consolidated Justel text exposes Article 3 rates for tobacco products and products assimilated to manufactured tobacco.
   - source_id: be-excise-energy-products-justel-program-law
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Loi-programme du 27 decembre 2004, produits energetiques et electricite
     source_url: https://www.ejustice.just.fgov.be/eli/loi/2004/12/27/2004021170/justel

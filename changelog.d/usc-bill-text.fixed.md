@@ -1,0 +1,1 @@
+Reject bill comparison text in the statute scopes of new releases. Every statute provisions file that is present is searched. If it is absent because R2 holds the scope, a new federal selection is refused, but scopes of other jurisdictions are not checked.

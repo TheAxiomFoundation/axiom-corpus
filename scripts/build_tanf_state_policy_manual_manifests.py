@@ -14,10 +14,8 @@ blocked and needs-review rows from a US network: SC, KY, TN, VT, NM, NE build ma
 OR and OH are descriptor manifests for the existing OAR/OAC adapters; NY stays blocked.
 The Nebraska builder needs ``REQUESTS_CA_BUNDLE`` (certifi plus data/certs/digicert-*.pem).
 
-Every index is fetched live from the publisher. Some publishers (Montana DPHHS,
-Mississippi SoS, CDSS) answer plain HTTP clients with 403/reset pages, so index
-fetches use curl-cffi browser impersonation; the manifests carry
-``request: browser_impersonation: true`` where the document host needs it.
+Indexes are fetched under our own client name. A refusal stops the run.
+An optional HEAD request supplies no modification date if refused.
 
     uv run python scripts/build_tanf_state_policy_manual_manifests.py \
         [--mo-title-cache <json>]
@@ -43,14 +41,16 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
 
+import requests
 import yaml
-from curl_cffi import requests as curl_requests
+
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE_PATH = ROOT / "manifests" / "tanf-agent-queue.yaml"
 VERSION = "2026-09-10-tanf-state-policy-manual"
 SOURCE_AS_OF = dt.date.today().isoformat()
-IMPERSONATE = "chrome"
+HEADERS = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
 DISCOVERED_VIA = "manual-review:tanf-agent-queue; index {index}"
 
 BATCH_1 = ("us-ca", "us-co", "us-dc", "us-mo", "us-ms", "us-mt", "us-nd", "us-ny", "us-ok", "us-or")
@@ -409,17 +409,28 @@ OK_EXTRACTION = {
 }
 
 
+def _head_metadata(response: requests.Response) -> requests.Response:
+    if response.status_code in (403, 406):
+        # A refusal's date describes the error page, not the document.
+        response.headers.pop("Last-Modified", None)
+    return response
+
+
 def fetch(url: str, *, attempts: int = 3, head: bool = False) -> Any:
     last: Exception | None = None
     for attempt in range(attempts):
         try:
-            if head:
-                return curl_requests.head(
-                    url, impersonate=IMPERSONATE, timeout=120, allow_redirects=True
-                )
-            return curl_requests.get(
-                url, impersonate=IMPERSONATE, timeout=120, allow_redirects=True
+            response = (requests.head if head else requests.get)(
+                url, headers=HEADERS, timeout=120, allow_redirects=True
             )
+            if head:
+                return _head_metadata(response)
+            if response.status_code in (403, 406):
+                # Never read as an absent page: the run stops before it writes a manifest.
+                raise SystemExit(f"{url}: refused with HTTP {response.status_code}")
+            if "charset" not in (response.headers.get("content-type") or "").lower():
+                response.encoding = "utf-8"  # not the Latin-1 that requests assumes
+            return response
         except Exception as exc:  # noqa: BLE001 - retry any transport failure
             last = exc
             time.sleep(2 * (attempt + 1))
@@ -456,10 +467,12 @@ def base_doc(
     extra: dict[str, Any] | None = None,
     request: dict[str, Any] | None = None,
     extraction: dict[str, Any] | None = None,
+    language: str | None = None,
 ) -> dict[str, Any]:
     doc: dict[str, Any] = {
         "source_id": source_id,
         "jurisdiction": jurisdiction,
+        **({"language": language} if language else {}),
         "document_class": document_class,
         "title": title,
         "source_url": source_url,
@@ -526,7 +539,6 @@ def build_ca() -> dict[str, Any]:
                     "source_last_modified": expression,
                     "extraction_note": "styled_labeled_sections merges page-break heading restatements; running heads dropped",
                 },
-                request={"browser_impersonation": True},
                 extraction=EAS_EXTRACTION,
             )
         )
@@ -780,7 +792,6 @@ def build_ms() -> dict[str, Any]:
             "extraction_granularity": "pdf_page",
             "extraction_note": "page-level; the manual is paginated by chapter (1000-, 2000- ...) without machine-stable section labels",
         },
-        request={"browser_impersonation": True},
     )
     return {
         "docs": [doc],
@@ -845,7 +856,6 @@ def build_mt() -> dict[str, Any]:
                     "official_effective_date": date_text,
                     "extraction_granularity": "pdf_page",
                 },
-                request={"browser_impersonation": True},
             )
         )
     return {
@@ -1005,9 +1015,7 @@ def build_ok() -> dict[str, Any]:
             "title_number": "340",
             "chapter_number": "10",
             "segment_counts": counts,
-            "access_note": "rules.ok.gov and the tecuity rules API answer plain clients with Cloudflare 403; fetched with browser impersonation (same API as us-ok-snap-rules)",
         },
-        request={"browser_impersonation": True, "browser_impersonation_direct": True},
         extraction=OK_EXTRACTION,
     )
     doc["download_url"] = api
@@ -1133,7 +1141,6 @@ def build_va() -> dict[str, Any]:
                     "extraction_granularity": "pdf_page",
                     "extraction_note": "page-level; each page carries a transmittal date (e.g. 10/23) in its running head",
                 },
-                request={"browser_impersonation": True},
             )
         )
     return {
@@ -1198,7 +1205,6 @@ def build_sd() -> dict[str, Any]:
                     "chapter": ":".join(parts[:3]),
                     "extraction_note": "JSON 'Html' field rendered as the rule text; the source note at the end of each rule carries its history",
                 },
-                request={"browser_impersonation": True},
                 extraction={"json_html_field": "Html"},
             )
         )
@@ -1266,7 +1272,6 @@ def build_nh() -> dict[str, Any]:
                     "manual_scope": "combined Family Assistance Manual: FANF cash assistance, medical assistance categories, NH child care scholarship",
                 },
                 # dhhs.nh.gov answers plain clients with an Akamai "Access Denied" 403
-                request={"browser_impersonation": True},
                 extraction={"html_drop_selectors": ["#header", ".no-print", ".navBtnCusStyle"]},
             )
         )
@@ -1291,7 +1296,7 @@ def build_id() -> dict[str, Any]:
     import requests as plain_requests  # adminrules.idaho.gov rejects curl-cffi's chrome TLS profile; plain requests verify fine
 
     index = "https://adminrules.idaho.gov/current-rules/"
-    headers = {"User-Agent": "axiom-corpus-ingest/1.0"}
+    headers = HEADERS
     page = plain_requests.get(index, timeout=60, headers=headers).text
     nonce = re.search(r'dfmFetchDocuments = \{"nonce":"([0-9a-f]+)"', page).group(1)
     listing = plain_requests.post(
@@ -1307,7 +1312,7 @@ def build_id() -> dict[str, Any]:
         raise RuntimeError(f"expected one IDAPA 16.03.08 link, found {target}")
     href, text = target[0]
     url = "https://adminrules.idaho.gov" + href
-    head = plain_requests.head(url, timeout=60, headers=headers)
+    head = plain_fetch(url, head=True, timeout=60)
     modified = http_date(head.headers.get("last-modified")) or SOURCE_AS_OF
     body = plain_requests.get(url, timeout=120, headers=headers).content
     import fitz
@@ -1430,7 +1435,6 @@ def build_la() -> dict[str, Any]:
                     "extraction_granularity": "pdf_page",
                     "extraction_note": "the effective date is printed in each document's header block; PowerDMS sends no Last-Modified",
                 },
-                request={"browser_impersonation": True},
             )
         )
     return {
@@ -1639,13 +1643,14 @@ RETRY_STAMP = "2026-09-10T21:34Z"
 RETRY_NOTE = f"Retried {RETRY_STAMP} from a US network (batch 4): the publisher answered plain and browser clients"
 
 
-def plain_fetch(url: str, *, head: bool = False, timeout: int = 120, user_agent: str = "axiom-corpus-ingest") -> Any:
-    """Plain ``requests`` fetch for hosts where curl-cffi's chrome TLS profile is not wanted (honours REQUESTS_CA_BUNDLE)."""
+def plain_fetch(url: str, *, head: bool = False, timeout: int = 120, user_agent: str = OFFICIAL_DOCUMENT_USER_AGENT) -> Any:
+    """Fetch with requests, honouring REQUESTS_CA_BUNDLE."""
     import requests as plain_requests
 
     headers = {"User-Agent": user_agent}
     if head:
-        return plain_requests.head(url, timeout=timeout, headers=headers, allow_redirects=True)
+        response = plain_requests.head(url, timeout=timeout, headers=headers, allow_redirects=True)
+        return _head_metadata(response)
     response = plain_requests.get(url, timeout=timeout, headers=headers, allow_redirects=True)
     response.raise_for_status()
     return response
@@ -2107,7 +2112,7 @@ def build_ne() -> dict[str, Any]:
 def build_or() -> dict[str, Any]:
     """OAR chapter 461 descriptor: the existing extract-oregon-administrative-rules adapter does the extraction."""
     chapter_url = "https://secure.sos.state.or.us/oard/displayChapterRules.action?selectedChapter=90"
-    page = plain_fetch(chapter_url, user_agent="axiom-corpus/0.1 (max@axiom-foundation.org)").text
+    page = plain_fetch(chapter_url).text
     divisions = sorted(set(re.findall(r"Division (\d+)(?:&nbsp;|\s)*-(?:&nbsp;|\s)*([^<]+?)\s*<", page)), key=lambda d: int(d[0]))
     rules = set(re.findall(r"ruleVrsnRsn=(\d+)", page))
     if not divisions or not rules:
@@ -2166,7 +2171,7 @@ def build_oh() -> dict[str, Any]:
     """OAC 5101:1 descriptor: the existing extract-ohio-administrative-code adapter does the extraction."""
     host = "https://codes.ohio.gov"
     agency_url = host + "/ohio-administrative-code/5101:1"
-    page = plain_fetch(agency_url, user_agent="axiom-corpus/0.1 (max@axiom-foundation.org)").text
+    page = plain_fetch(agency_url).text
     chapters = []
     for href, text in links(page):
         if re.match(r"^/ohio-administrative-code/chapter-5101:1-\d+$", href):
@@ -2175,7 +2180,7 @@ def build_oh() -> dict[str, Any]:
         raise RuntimeError("no 5101:1 chapter links on codes.ohio.gov")
     rule_count = 0
     for _, _, url in chapters:
-        rule_count += len(set(re.findall(r'href="/ohio-administrative-code/rule-5101:1-[\d.\-]+"', plain_fetch(url, user_agent="axiom-corpus/0.1 (max@axiom-foundation.org)").text)))
+        rule_count += len(set(re.findall(r'href="/ohio-administrative-code/rule-5101:1-[\d.\-]+"', plain_fetch(url).text)))
     run_id = f"{VERSION}-agency-5101-1"
     doc = base_doc(
         source_id="us-oh-odjfs-oac-5101-1",
@@ -2301,6 +2306,7 @@ def build_pr() -> dict[str, Any]:
     doc = base_doc(
         source_id="us-pr-adsef-reglamento-7653-tanf",
         jurisdiction="us-pr",
+        language="es",
         document_class="regulation",
         title=(
             "Reglamento Num. 7653: Normas de Certificacion para la Determinacion de Elegibilidad a Solicitantes y "

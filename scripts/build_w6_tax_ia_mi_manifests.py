@@ -2,8 +2,7 @@
 Iowa, Idaho, Illinois, Indiana, Kansas, Kentucky, Louisiana, Massachusetts, Maryland, Maine
 and Michigan (state individual income tax, EITC and CTC documents).
 
-Static tables only: every URL below was fetched and read on 2026-10-06 (corpus user agent;
-michigan.gov with the documented chrome120 fallback).  The script writes one
+Static tables only: every URL below was fetched and read on 2026-10-06. The script writes one
 ``extract-official-documents`` manifest per (jurisdiction, document class) and, with
 ``--work-order``, the decisions CSV (one row per work-order row).
 
@@ -42,12 +41,6 @@ AUTHORITY = {
     "us-me": "Maine Revenue Services",
     "us-mi": "Michigan Department of Treasury",
 }
-MICHIGAN_REQUEST = {"browser_user_agent": True, "browser_impersonation": "chrome120"}
-MICHIGAN_NOTE = (
-    "michigan.gov answers HTTP 403 to the corpus client and serves the chrome120 fingerprint "
-    "(browser fallback documented for this host in the 2026-09-10 WIC, 2026-09-14 LIHEAP and "
-    "2026-09-15 wave-5 tax run notes)."
-)
 
 
 def version(jurisdiction: str, document_class: str) -> str:
@@ -245,9 +238,7 @@ doc("us-il", "guidance", "https://gov.illinois.gov/newsroom/press-release.25425.
 doc("us-in", "statute", "https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0243/SB0243.05.ENRH.pdf",
     "us-in/statute/session-laws/2026/sb0243",
     "Senate Enrolled Act 243 (124th General Assembly, Second Regular Session, 2026), enrolled version", None,
-    "session_law", ids=["https://iga.in.gov/legislative/2026/bills/senate/243"],
-    note="iga.in.gov serves its JavaScript application shell to the corpus user agent and the PDF to the "
-    "extractor's built-in browser user agent fallback (not an access-denied page).")
+    "session_law", ids=["https://iga.in.gov/legislative/2026/bills/senate/243"])
 doc("us-in", "guidance", "https://www.in.gov/dor/files/ib117.pdf", "us-in/guidance/dor/income-tax-information-bulletin-117",
     "Income Tax Information Bulletin #117 (Indiana Department of Revenue)", None, "bulletin")
 doc("us-in", "guidance", "https://www.in.gov/dor/files/ib98.pdf", "us-in/guidance/dor/income-tax-information-bulletin-98",
@@ -577,7 +568,7 @@ for ty, name, slug, title, sub in [
 ]:
     old = f"{MI_OLD}/ty{ty}/{name.rsplit('.', 1)[0].lower()}"
     doc("us-mi", "form", f"{MI}/TY{ty}/{name}", f"us-mi/form/treasury/ty{ty}/{slug}", title, ty, sub,
-        request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE, ids=[old])
+        ids=[old])
 for ty, name, slug, title, sub in [
     (2021, "Book-1040-Instructions-Only.pdf", "mi-1040-instructions", "2021 Michigan MI-1040 Individual Income Tax Instructions (instructions only)", "instructions"),
     (2022, "4884.pdf", "form-4884", "2022 Form 4884 Michigan Pension Schedule", "schedule"),
@@ -585,15 +576,13 @@ for ty, name, slug, title, sub in [
     (2022, "Schedule-1.pdf", "schedule-1", "2022 Michigan Schedule 1 Additions and Subtractions", "schedule"),
     (2024, "4884-Instructions.pdf", "form-4884-instructions", "2024 Form 4884 Pension Schedule Instructions", "instructions"),
 ]:
-    doc("us-mi", "form", f"{MI}/TY{ty}/{name}", f"us-mi/form/treasury/ty{ty}/{slug}", title, ty, sub,
-        request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    doc("us-mi", "form", f"{MI}/TY{ty}/{name}", f"us-mi/form/treasury/ty{ty}/{slug}", title, ty, sub)
 doc("us-mi", "form", "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2025/446_Withholding-Guide_2025.pdf",
     "us-mi/form/treasury/ty2025/446-withholding-guide", "2025 Michigan Income Tax Withholding Guide (Form 446, Rev. 01-25)", 2025,
-    "withholding_guide", request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    "withholding_guide")
 doc("us-mi", "form", "https://www.michigan.gov/-/media/Project/Websites/ors/ORS-Forms/R0012X_Income_Tax_Withholding_Authorization.pdf",
     "us-mi/form/ors/r0012x-income-tax-withholding-authorization",
-    "R0012X Income Tax Withholding Authorization (Office of Retirement Services)", None, "withholding_form",
-    request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    "R0012X Income Tax Withholding Authorization (Office of Retirement Services)", None, "withholding_form")
 MIG = "https://www.michigan.gov"
 for url, path, title, sub in [
     (f"{MIG}/taxes/iit/tax-guidance/tax-situations/retirement-and-pension-benefits",
@@ -614,13 +603,12 @@ for url, path, title, sub in [
     extra = {}
     if path.endswith("retirement-and-pension-benefits"):
         extra["ids"] = [f"{MIG}/taxes/iit/retirement-and-pension-benefits"]
-    doc("us-mi", "guidance", url, path, title, None, sub, sel="section#pagebody", request=MICHIGAN_REQUEST,
-        note=MICHIGAN_NOTE, **extra)
+    doc("us-mi", "guidance", url, path, title, None, sub, sel="section#pagebody",
+        **extra)
 doc("us-mi", "guidance",
     f"{MIG}/treasury/-/media/Project/Websites/treasury/Uncategorized/2023/Economic-Reports-and-Notices-2023/Home-Heating-Expenses-Reported-by-Home-Heating-Credit-Filers/rpt-text_2021data.pdf",
     "us-mi/guidance/treasury/reports/home-heating-expenses-2021-data",
-    "2021 Home Heating Expenses Reported by Home Heating Credit Filers (Office of Revenue and Tax Analysis)", None, "report",
-    request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    "2021 Home Heating Expenses Reported by Home Heating Credit Filers (Office of Revenue and Tax Analysis)", None, "report")
 doc("us-mi", "guidance", "https://www.legislature.mi.gov/Publications/TaxpayerGuide.pdf",
     "us-mi/guidance/legislature/taxpayers-guide-2025", "Michigan Taxpayer's Guide for the 2025 tax year (Michigan Legislature)",
     None, "publication")
@@ -650,8 +638,7 @@ HELD = {
 }
 OUTREACH_ILGA = (
     "ilga.gov answers HTTP 403 'Access Denied ... Automated Request Blocked' to the corpus client "
-    "(2026-10-06, one retry; wave-5 recorded the same block); the extractor's browser user agent "
-    "receives the page, which a reviewer may allow; not worked around"
+    "(2026-10-06, one retry; wave-5 recorded the same block)."
 )
 
 

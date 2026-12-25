@@ -11,14 +11,13 @@ the publisher's own origin host fns-prod.azureedge.us (the same Drupal site; the
 existing manifests/us-snap-guidance.yaml already downloads FNS files from that host).
 Memo pages carry no text of their own: each embeds its PDF from the USDA guidance
 portal (www.usda.gov/sites/default/files/guidance-documents/...), which serves PDFs
-only to browser-impersonated clients; the extractor's existing
-``request: browser_impersonation`` option handles that. The Income Eligibility
+only to browser-impersonated clients (2026-09-10), so a new capture needs an official
+download or retained copies. The Income Eligibility
 Guidelines notices are taken from govinfo.gov (Federal Register), which the FNA memo
 #2026-5 / #2025-4 pages cite.
 
 States (first batch: the ten largest by population): one manifest per state built from
 the state WIC agency's own manual index page; one document per policy/chapter PDF.
-
 TLS: www.cdph.ca.gov (California) presents a chain that certifi cannot complete
 (issuer Sectigo Public Server Authentication CA OV R36) and www.dhs.state.il.us
 (Illinois) omits its Entrust OV TLS Issuing RSA CA 2 intermediate. Both public
@@ -73,22 +72,18 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_AS_OF = dt.date.today().isoformat()
 FEDERAL_VERSION = "2026-09-10-wic-fns-guidance"
 STATE_VERSION = "2026-09-10-wic-state-policy-manual"
-UA = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-    )
-}
+UA = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
 FNA_ORIGIN = "https://fns-prod.azureedge.us"
 FNA_CANONICAL = "https://www.fna.usda.gov"
 FNA_MEMO_INDEX = "/resources?f%5B0%5D=program%3A32&f%5B1%5D=resource_type%3A160"
 FNA_GUIDANCE_INDEX = "/resources?f%5B0%5D=program%3A32&f%5B1%5D=resource_type%3A401"
 FNA_FR_INDEX = "/resources?f%5B0%5D=program%3A32&f%5B1%5D=resource_type%3A16"
-IMPERSONATE = {"browser_impersonation": True, "browser_impersonation_direct": True}
 # wic.health.pa.gov stalls urllib3 keep-alive downloads mid-body; the extractor's curl
 # range backend exists for exactly that case.
 CURL_RANGES = {"range_fetch": True, "range_backend": "curl"}
@@ -110,13 +105,7 @@ def ca_bundle() -> Path:
     return out
 
 
-def get(url: str, *, verify: str | bool = True, impersonate: bool = False) -> bytes:
-    if impersonate:
-        from curl_cffi import requests as curl_requests
-
-        resp = curl_requests.get(url, headers=UA, timeout=90, impersonate="chrome120")
-        resp.raise_for_status()
-        return resp.content
+def get(url: str, *, verify: str | bool = True) -> bytes:
     for attempt in range(1, 4):  # wic.health.pa.gov intermittently stalls mid-response
         try:
             # keep-alive responses from wic.health.pa.gov stall mid-body (Connection: close does not);
@@ -126,8 +115,9 @@ def get(url: str, *, verify: str | bool = True, impersonate: bool = False) -> by
             resp = requests.get(url, headers=headers, timeout=90, verify=verify)
             resp.raise_for_status()
             return resp.content
-        except requests.RequestException:
-            if attempt == 3:
+        except requests.RequestException as exc:
+            refused = exc.response is not None and exc.response.status_code in (403, 406)
+            if refused or attempt == 3:
                 raise
             time.sleep(2 * attempt)
     raise RuntimeError(url)
@@ -255,7 +245,6 @@ def build_federal() -> tuple[str, int, dict]:
             "source_as_of": SOURCE_AS_OF,
             "expression_date": memo_date,
             "citation_path": f"us/guidance/fns/wic/policy-memo/{number}",
-            "request": dict(IMPERSONATE),
             "extraction": dict(SINGLE_BLOCK),
             "metadata": {
                 "primary_source": True,
@@ -271,7 +260,7 @@ def build_federal() -> tuple[str, int, dict]:
                 "access_note": (
                     "www.fna.usda.gov / www.fns.usda.gov answer HTTP 403 to every client; the memo page was read from the "
                     "publisher's origin host fns-prod.azureedge.us and carries only an embedded PDF from the USDA guidance "
-                    "portal, which is downloaded with browser impersonation."
+                    "portal."
                 ),
             },
         })
@@ -281,10 +270,11 @@ def build_federal() -> tuple[str, int, dict]:
 # --------------------------------------------------------------------------- states
 
 def state_doc(jur: str, agency: str, label: str, title: str, url: str, *, authority: str, index_url: str,
-              manual: str, request: dict | None = None, extra: dict | None = None) -> dict:
+              manual: str, request: dict | None = None, extra: dict | None = None, language: str | None = None) -> dict:
     doc = {
         "source_id": f"{jur}-wic-manual-{label.lower()}",
         "jurisdiction": jur,
+        **({"language": language} if language else {}),
         "document_class": "manual",
         "title": title,
         "source_url": url,
@@ -323,7 +313,8 @@ def build_ca(bundle: Path) -> tuple[str, int, dict]:
             continue
         families["wppm_policy_pdf"] += 1
         label, title = m.group(1), m.group(2)
-        if title.lower().endswith("- spanish"):
+        language = "es" if title.lower().endswith("- spanish") else None
+        if language:
             label = f"{label}-es"
         if label in seen:  # the index links two files under one policy number
             seen[label] += 1
@@ -333,7 +324,7 @@ def build_ca(bundle: Path) -> tuple[str, int, dict]:
         docs.append(state_doc(
             "us-ca", "cdph", label, f"California WIC Policy and Procedures Manual WPPM #{m.group(1)}: {title}",
             urljoin(index, a["href"]), authority="California Department of Public Health, WIC Division",
-            index_url=index, manual="WIC Policy and Procedures Manual (WPPM)",
+            index_url=index, manual="WIC Policy and Procedures Manual (WPPM)", language=language,
             extra={"tls_note": "extraction uses REQUESTS_CA_BUNDLE = certifi + data/certs/sectigo-public-server-authentication-ca-ov-r36.pem"},
         ))
     if len(docs) < 100:
@@ -343,7 +334,7 @@ def build_ca(bundle: Path) -> tuple[str, int, dict]:
 
 def build_tx() -> tuple[str, int, dict]:
     index = "https://www.hhs.texas.gov/providers/wic-providers/wic-policy-procedures-manual"
-    page = soup_of(get(index, impersonate=True))
+    page = soup_of(get(index))
     main = page.select_one("main") or page
     docs, families = [], {"policy_pdf": 0, "policy_pdf_working_draft": 0, "complete_manual_pdf": 0}
     for a in main.find_all("a", href=True):
@@ -362,8 +353,8 @@ def build_tx() -> tuple[str, int, dict]:
         docs.append(state_doc(
             "us-tx", "hhsc", label, f"Texas WIC Policy and Procedures Manual {m.group(1)}:{m.group(2)}{' (T)' if draft else ''} {m.group(4)}",
             urljoin(index, a["href"]), authority="Texas Health and Human Services Commission, WIC",
-            index_url=index, manual="Texas WIC Policy and Procedures Manual", request=IMPERSONATE,
-            extra={"working_draft": draft, "access_note": "hhs.texas.gov answers 403 to non-browser clients; fetched with browser impersonation"},
+            index_url=index, manual="Texas WIC Policy and Procedures Manual",
+            extra={"working_draft": draft},
         ))
     if len(docs) < 100:
         raise RuntimeError(f"TX index yielded only {len(docs)} policies")
@@ -408,7 +399,7 @@ def build_ga() -> tuple[str, int, dict]:
 
 def build_mi() -> tuple[str, int, dict]:
     index = "https://www.michigan.gov/mdhhs/assistance-programs/wic/wic-staff/wicpolicymanual/mi-wic-policy-manual-table-of-contents"
-    page = soup_of(get(index, impersonate=True))
+    page = soup_of(get(index))
     main = page.select_one("main") or page
     docs, families = [], {"numbered_policy_or_exhibit_pdf": 0, "unnumbered_attachment_pdf": 0, "policy_index_pdf": 0}
     for li in main.find_all("li"):
@@ -429,8 +420,7 @@ def build_mi() -> tuple[str, int, dict]:
         docs.append(state_doc(
             "us-mi", "mdhhs", label, f"MI-WIC Policy Manual {label}: {text}",
             urljoin(index, a["href"]), authority="Michigan Department of Health and Human Services, WIC Division",
-            index_url=index, manual="MI-WIC Policy Manual", request=IMPERSONATE,
-            extra={"access_note": "michigan.gov answers 403 to non-browser clients; fetched with browser impersonation"},
+            index_url=index, manual="MI-WIC Policy Manual",
         ))
     if len(docs) < 80:
         raise RuntimeError(f"MI index yielded only {len(docs)} policies")
@@ -1780,7 +1770,7 @@ def main(argv: list[str] | None = None) -> int:
             "notes": (
                 "FNS became the Food and Nutrition Administration on 2026-06-01; www.fns.usda.gov and www.fna.usda.gov answer 403 "
                 "to every client, so the index and memo pages were read from the publisher's origin host fns-prod.azureedge.us and "
-                "the memo PDFs from the USDA guidance portal with browser impersonation. Taken: FY2025 memos #2025-1..#2025-5, "
+                "the memo PDFs from the USDA guidance portal. Taken: FY2025 memos #2025-1..#2025-5, "
                 "FY2026 memos #2026-1, #2026-2, #2026-4, #2026-5 (no #2026-3 is listed), and the 2025-2026 and 2026-2027 Income "
                 "Eligibility Guidelines Federal Register notices from govinfo. 7 CFR 246 is already in the corpus "
                 "(data/corpus/provisions/us/regulation/2026-07-13-recovery-r2026-07-17-dedup.jsonl, 268 provisions under "

@@ -248,7 +248,7 @@ STATES: dict[str, State] = {
         docs=[d(slug="", title="Arizona DES LIHEAP Policy (CCSD), Rev. 16A, effective July 1, 2026",
                 url="https://des.az.gov/sites/default/files/dl/CCSD-LIHEAP-Policy.pdf",
                 expression_date="2026-07-01", expression_note="printed 'Effective Date: 07/01/2026' (Rev. 16A)",
-                pages=41, matrix_pages="39", request={"browser_impersonation": "chrome120"})],
+                pages=41, matrix_pages="39")],
     ),
     "us-co": State(
         name="Colorado",
@@ -378,7 +378,7 @@ STATES: dict[str, State] = {
         docs=[d(slug="mpsc/meap-policy-manual", title="Michigan Energy Assistance Program (MEAP) Policy and Procedure Manual, FY 2024 (v1.0)",
                 url="https://www.michigan.gov/mpsc/-/media/Project/Websites/mpsc/consumer/meap/2024/2024_MEAP_Policy_Manual.pdf",
                 expression_date="2023-10-01", expression_note="printed 'Effective October 1, 2023 for Fiscal Year 2024'",
-                pages=78, request={"browser_impersonation": "chrome120"}),
+                pages=78),
             d(slug="mdhhs/erm/301", title="Michigan MDHHS Emergency Relief Manual ERM 301: Energy Services (ERB 2026-002, April 1, 2026)",
                 url="https://mdhhs-pres-prod.michigan.gov/olmweb/ex/ER/Public/ERM/301.pdf",
                 expression_date="2026-04-01", expression_note="printed 'ERB 2026-002 4-1-2026'; payment limits effective October 1, 2025 on page 13",
@@ -468,7 +468,7 @@ STATES: dict[str, State] = {
         docs=[d(slug="", title="New Hampshire Fuel Assistance Program Policy and Procedures Manual, Program Year 2026-2027",
                 url="https://www.energy.nh.gov/sites/g/files/ehbemt551/files/inline-documents/sonh/fuel-assistance-program-procedures-manual.pdf",
                 expression_date="2026-08-10", expression_note="PDF dated 2026-08-10; the manual is for Program Year 2027 (2026-10-01 to 2027-09-30) and prints no day-level effective date",
-                pages=103, matrix_pages="19,78", request={"browser_impersonation": "chrome120"}),
+                pages=103, matrix_pages="19,78"),
             ch_matrix("NH", "New Hampshire Fuel Assistance PY26 plan attachment: Program Benefits tables", 2, "2025-10-01", "PY26 (2025-10-01 to 2026-09-30) benefit tables; PDF dated 2025-12-19")],
     ),
     "us-nj": State(

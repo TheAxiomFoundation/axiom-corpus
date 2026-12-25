@@ -1,0 +1,79 @@
+version: 2026-12-25-cpuc-california-lifeline
+documents:
+- source_id: ca-cpuc-decision-25-11-008
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cpuc/decision-25-11-008
+  title: 'California Public Utilities Commission Decision 25-11-008: Decision Adopting General Order 153-A and Resolving Proceeding Issues'
+  source_url: https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M588/K222/588222074.PDF
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-11-20'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-decision-25-11-008.pdf
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: commission_decision
+    edition: Decision 25-11-008 November 20, 2025; Date of Issuance 11/25/2025
+    effective_start: '2025-11-20'
+    proceeding: Rulemaking 20-02-008
+    source_last_modified: '2025-11-25'
+    source_sha256: b4caf633d8fc1b80c64df0bdf50167b1396867b14d37dbc94a2c681acd9d1e93
+- source_id: ca-cpuc-decision-26-10-034
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cpuc/decision-26-10-034
+  title: 'California Public Utilities Commission Decision 26-10-034: Decision Establishing Specific Support Amounts and Minimum Service Standards and Revising General Order 153-A'
+  source_url: https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M623/K366/623366201.PDF
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-08'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-decision-26-10-034.pdf
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: commission_decision
+    edition: Decision 26-10-034 October 8, 2026; Date of Issuance 10/14/2026
+    effective_start: '2026-10-08'
+    proceeding: Rulemaking 25-11-005
+    attachment_note: 'Attachment 2 stands below this path. Attachment 3, the revised General Order 153-A, stands at us-ca/regulation/cpuc/general-order-153-a--edition-2026-10. Attachment 1 isn''t in the scope: it prints excerpts of the same text with struck and new words side by side and tells them apart by colour only.'
+    source_last_modified: '2026-10-14'
+    source_sha256: 6467240f0e5c6c8ecc20083048e525c95bf07d3ba4e2876fbc2566355d126a9e
+- source_id: ca-cpuc-decision-26-10-034-attachment-2
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cpuc/decision-26-10-034/attachment-2
+  title: 'California Public Utilities Commission Decision 26-10-034, Attachment 2: survey of retail wireless rates'
+  source_url: https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M623/K366/623366202.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-08'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-decision-26-10-034-attachment-2.pdf
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: commission_decision_attachment
+    edition: Attachment 2 to Decision 26-10-034 October 8, 2026
+    effective_start: '2026-10-08'
+    proceeding: Rulemaking 25-11-005
+    source_last_modified: '2026-10-09'
+    source_sha256: b93935ad9254125991766ea20e0593022a3ebb63432a2bb6edd8e45f7c18ecf3
+- source_id: ca-cpuc-california-lifeline-income-limits-2026-2027
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cpuc/california-lifeline-income-limits/2026-2027
+  title: 'California Public Utilities Commission Administrative Letter 11: California LifeLine Program household income limits effective June 1, 2026, through May 31, 2027'
+  source_url: https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/communications-division/documents/lifeline/notices-for-carriers/income-limits/2026-2027-california-lifeline-income-limits.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-06-01'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-california-lifeline-income-limits-2026-2027.pdf
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: administrative_letter
+    edition: April 15, 2026; Administrative Letter 11; effective June 1, 2026, to May 31, 2027
+    effective_start: '2026-06-01'
+    effective_end: '2027-05-31'
+    source_last_modified: '2026-04-21'
+    source_sha256: 0b3d24eb8f19905592d167d9639a808917dc7850d6c79fe1d35874cf990e757c

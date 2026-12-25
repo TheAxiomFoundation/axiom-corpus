@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "statute",
+  "version": "2026-12-25-wa-legislature-rcw-28a-235",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235.json", "sha256": "69b6e1e2a3866d8b34eaeba902e9c7fbf2732d83e391914d46d15cc39d284d87", "size": 339},
+    {"path": "data/corpus/inventory/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235.json", "sha256": "68adb28a4a9cec475cb5896c702d05e4ceffa9611b2160491a437ac1052bc473", "size": 49739},
+    {"path": "data/corpus/provisions/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235.jsonl", "sha256": "ef434a9149f5193caf9424b390de5f6bb0a82663f4d6c000dcd0d08144ba5da9", "size": 107047},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235/washington-rcw-html/chapters/chapter-28a.235-full.html", "sha256": "680d5354eacc2fbfe7cbcd66a3d4dec783497688b182143fb80751ce1c439f4a", "size": 244166},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235/washington-rcw-html/index.html", "sha256": "95ad6c0e3b8e79d6ae244e19acb1bb88d692897b0db3df8663bd547b94640df2", "size": 129968},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235/washington-rcw-html/titles/title-28a.html", "sha256": "ebc88feefb420464fbc5915eac2ad727e486bdd0a53c1b3c6a1e4b38fe0281aa", "size": 168667}
+  ]
+}

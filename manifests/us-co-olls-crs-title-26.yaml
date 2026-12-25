@@ -1,0 +1,78 @@
+version: 2026-12-25-olls-crs-title-26
+documents:
+- source_id: us-co-crs-2026-title-26
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Revised Statutes 2026, Title 26 (Human Services Code)
+  source_url: https://olls.info/crs/crs2026-title-26.htm
+  source_as_of: '2026-12-25'
+  expression_date: '2026-12-25'
+  citation_path: us-co/statute/26
+  source_format: html
+  metadata:
+    primary_source: true
+    source_authority: Colorado Office of Legislative Legal Services
+    edition: Colorado Revised Statutes 2026
+    expression_date_note: The file prints its edition, 'Colorado Revised Statutes 2026', and no day. The date is the day of the download.
+    source_scope_note: 'The whole title: articles 1 to 25, every section, with the source and editor''s notes that follow it. Left out: the case annotations (57 boxes headed ANNOTATION), which aren''t statute, as in title 39, and the list of sections before each article, which repeats the section headings.'
+    source_last_modified: '2026-10-02'
+    source_sha256: 1bd63ca7d72edf6bd8c2965ebd461570fded37aa6e1e11b82ac12abd08c66f4e
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>26-\d+(?:\.\d+)?-\d+(?:\.\d+)?)(?=\.? )\.?\s+(?P<heading>.+)$
+    section_label_pattern: ^(?P<label>(?:TITLE|ARTICLE) \d+(?:\.\d+)?)$
+    section_label_replacements:
+      TITLE 26: title-26
+      ARTICLE 1: article-1
+      ARTICLE 2: article-2
+      ARTICLE 3: article-3
+      ARTICLE 3.1: article-3.1
+      ARTICLE 4: article-4
+      ARTICLE 4.5: article-4.5
+      ARTICLE 4.6: article-4.6
+      ARTICLE 5: article-5
+      ARTICLE 5.3: article-5.3
+      ARTICLE 5.4: article-5.4
+      ARTICLE 5.5: article-5.5
+      ARTICLE 5.7: article-5.7
+      ARTICLE 5.9: article-5.9
+      ARTICLE 6: article-6
+      ARTICLE 6.2: article-6.2
+      ARTICLE 6.4: article-6.4
+      ARTICLE 6.5: article-6.5
+      ARTICLE 6.7: article-6.7
+      ARTICLE 6.8: article-6.8
+      ARTICLE 6.9: article-6.9
+      ARTICLE 7: article-7
+      ARTICLE 7.5: article-7.5
+      ARTICLE 7.6: article-7.6
+      ARTICLE 7.8: article-7.8
+      ARTICLE 8: article-8
+      ARTICLE 8.1: article-8.1
+      ARTICLE 8.2: article-8.2
+      ARTICLE 8.3: article-8.3
+      ARTICLE 8.5: article-8.5
+      ARTICLE 8.7: article-8.7
+      ARTICLE 9: article-9
+      ARTICLE 10: article-10
+      ARTICLE 11: article-11
+      ARTICLE 11.5: article-11.5
+      ARTICLE 12: article-12
+      ARTICLE 13: article-13
+      ARTICLE 13.5: article-13.5
+      ARTICLE 15: article-15
+      ARTICLE 16: article-16
+      ARTICLE 17: article-17
+      ARTICLE 18: article-18
+      ARTICLE 19: article-19
+      ARTICLE 20: article-20
+      ARTICLE 21: article-21
+      ARTICLE 22: article-22
+      ARTICLE 23: article-23
+      ARTICLE 24: article-24
+      ARTICLE 25: article-25
+    html_drop_selectors:
+    - div:has(> p:last-of-type:-soup-contains("ANNOTATION")) + span + div
+    - p[style="text-align:center"]
+    - p[style*="-1.25in"]:not(:-soup-contains("Art."))
+  local_path: ../data/corpus/sources/us-co/statute/2026-12-25-olls-crs-title-26/official-documents/us-co-crs-2026-title-26.html

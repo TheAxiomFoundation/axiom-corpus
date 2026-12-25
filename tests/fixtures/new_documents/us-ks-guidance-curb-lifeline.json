@@ -1,0 +1,30 @@
+{
+  "scope": "us-ks/guidance/2026-12-25-curb-lifeline",
+  "manifest": "manifests/us-ks-guidance-curb-lifeline.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-curb-lifeline",
+    "--manifest",
+    "manifests/us-ks-guidance-curb-lifeline.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-curb-lifeline.md",
+  "documents": {
+    "ks-curb-lifeline-program-affordable-connectivity-program": "us-ks/guidance/curb/lifeline-program-affordable-connectivity-program"
+  },
+  "rows": 2,
+  "provisions_sha256": "45d11a246eed0a00432a57f8bf57518b524c24301f5a90de471b48ce774c44fe",
+  "inventory_sha256": "1f3b876c2a7ba6450cd54f43be7cfbf30d822410c83e2845194fa274b14b168e",
+  "coverage_sha256": "91111d0d465054be1064b9910e5cc4aaa3ce4f02aeb6315501ebe6802c357371",
+  "expect": {
+    "ks-curb-lifeline-program-affordable-connectivity-program": {
+      "page-1": [
+        "the Kansas Lifeline Service Program offers $7.77 per month",
+        "2022 Lifeline Income Eligibility Guidelines 135%",
+        "1 $18,347 2 $24,719",
+        "Each additional person $ 6,372",
+        "Total federal and state discounts of up to $17.02 per month"
+      ]
+    }
+  }
+}

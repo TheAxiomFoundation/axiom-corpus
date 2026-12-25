@@ -21,8 +21,8 @@ with topics. This generator takes, per state:
 Records tagged only with other topics (reimbursement, drugs, managed care, ...) and untagged
 records are inventoried per state in the queue row's `index_families` and not taken.
 
-medicaid.gov answers plain clients HTTP 403 (Akamai "Access Denied") and answers curl_cffi
-browser impersonation; every document therefore carries `request: browser_impersonation_direct`.
+On 2026-09-13 medicaid.gov answered our own client HTTP 403 (Akamai "Access Denied"), and the
+capture named a browser. A new run names our own client, so it stops there while that holds.
 Nothing is worked around: medicaid.gov is the publisher, no mirror is used.
 
     uv run python scripts/build_cms_state_plan_manifests.py --program medicaid --only us-wy
@@ -41,7 +41,10 @@ import time
 from pathlib import Path
 from typing import Any
 
+import requests
 import yaml
+
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_AS_OF = "2026-09-13"
@@ -94,7 +97,6 @@ STATES = {
     "us-tn": "Tennessee", "us-tx": "Texas", "us-ut": "Utah", "us-vt": "Vermont", "us-va": "Virginia",
     "us-wa": "Washington", "us-wv": "West Virginia", "us-wi": "Wisconsin", "us-wy": "Wyoming",
 }
-IMPERSONATE = "chrome120"
 PAGE_SIZE = 100
 INVENTORY = ROOT / "docs" / "ingest-runs" / "2026-09-13-cms-state-plans-inventory.json"
 
@@ -119,17 +121,18 @@ class FetchError(RuntimeError):
 
 
 def fetch(url: str) -> tuple[str, float]:
-    """GET through curl_cffi browser impersonation (plain clients get Akamai 403). TLS verified."""
-    from curl_cffi import requests as curl_requests
-
+    """GET under our own client's name; a refusal ends the run. TLS verified."""
+    headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
     start = time.time()
     last: tuple[int | None, int, str] = (None, 0, "")
     for attempt in range(4):
         try:
-            resp = curl_requests.get(url, impersonate=IMPERSONATE, timeout=120, allow_redirects=True)
+            resp = requests.get(url, headers=headers, timeout=120, allow_redirects=True)
         except Exception as exc:  # noqa: BLE001 - transient network errors are retried, then reported
             last = (None, 0, repr(exc)[:200])
         else:
+            if "charset" not in (resp.headers.get("content-type") or "").lower():
+                resp.encoding = "utf-8"  # not the Latin-1 that requests assumes
             if resp.status_code == 200:
                 return resp.text, time.time() - start
             last = (resp.status_code, len(resp.content), (resp.text or "")[:120].replace("\n", " "))
@@ -270,7 +273,6 @@ def build_documents(program: str, jur: str, listing: dict[str, Any]) -> tuple[li
     spec = PROGRAMS[program]
     name = STATES[jur]
     root = f"{jur}/policy/cms/{spec['path_root']}"
-    request = {"browser_impersonation_direct": True}
     common_meta = {
         "primary_source": True,
         "source_authority": "Centers for Medicare & Medicaid Services (medicaid.gov)",
@@ -278,7 +280,7 @@ def build_documents(program: str, jur: str, listing: dict[str, Any]) -> tuple[li
         "state": name,
         "source_discovery_group": f"{jur}/policy/cms-{spec['stem']}",
         "discovered_via": f"manual-review:{program}-agent-queue state-plan row; CMS SPA index {spec['index']}",
-        "publisher_note": "medicaid.gov answers plain clients HTTP 403 (Akamai); fetched with curl_cffi browser impersonation, TLS verified",
+        "publisher_note": "TLS verified",
     }
     docs: list[dict[str, Any]] = []
     n_pages = len(listing["pages"])
@@ -294,7 +296,6 @@ def build_documents(program: str, jur: str, listing: dict[str, Any]) -> tuple[li
             "source_as_of": SOURCE_AS_OF,
             "expression_date": SOURCE_AS_OF,
             "citation_path": f"{root}/spa-index/p{number:02d}",
-            "request": request,
             "extraction": copy.deepcopy(INDEX_PAGE_EXTRACTION),
             "metadata": {**common_meta, "document_subtype": "cms_spa_index_page", "index_page": number,
                          "index_pages": n_pages, "index_records_on_page": page["records"],
@@ -338,7 +339,6 @@ def build_documents(program: str, jur: str, listing: dict[str, Any]) -> tuple[li
                 "source_as_of": SOURCE_AS_OF,
                 "expression_date": expression,
                 "citation_path": path,
-                "request": request,
                 "extraction": {"ocr": True} if fmt == "pdf" else {},
                 "metadata": {
                     **common_meta,
@@ -378,14 +378,14 @@ def queue_note(program: str, info: dict[str, Any]) -> str:
             f"{info['pdf_documents']} PDF(s) of the {info['taken_records']} records tagged with an eligibility-bearing topic "
             f"({', '.join(topics)}); records tagged only with other topics and untagged records are inventoried in index_families "
             f"and not taken. Approval packages carry the approved state plan pages (attachment 2.2-A, 2.6-A supplements, "
-            f"4.18, MACPro S-series pages for Medicaid; sections 4-9 pages for CHIP). medicaid.gov answers plain clients HTTP 403 "
-            f"(Akamai) and answers curl_cffi browser impersonation (request: browser_impersonation_direct); TLS verified, no mirror. "
+            f"4.18, MACPro S-series pages for Medicaid; sections 4-9 pages for CHIP). "
+            f"TLS verified, no mirror. "
             f"Generator: scripts/build_cms_state_plan_manifests.py --program {program}.")
 
 
 def blocked_note(program: str, exc: FetchError) -> str:
     return (f"CMS state plan row (2026-09-13): blocked at the publisher: {exc.url} answered HTTP {exc.status} "
-            f"({exc.size} bytes, {exc.seconds:.1f} s) {exc.detail!r} to curl_cffi {IMPERSONATE} impersonation after retries; "
+            f"({exc.size} bytes, {exc.seconds:.1f} s) {exc.detail!r} to our own client; "
             f"no workaround attempted. Generator: scripts/build_cms_state_plan_manifests.py --program {program}.")
 
 

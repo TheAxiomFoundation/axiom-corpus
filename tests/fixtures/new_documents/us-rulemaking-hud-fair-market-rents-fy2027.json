@@ -1,0 +1,34 @@
+{
+  "manifest": "manifests/us-rulemaking-hud-fair-market-rents-fy2027.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-hud-fair-market-rents-fy2027",
+    "--manifest",
+    "manifests/us-rulemaking-hud-fair-market-rents-fy2027.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-us-hud-fair-market-rents-fy2027.md",
+  "documents": {
+    "fr-2026-17891": "us/rulemaking/federal-register/2026-09-01/2026-17891"
+  },
+  "scope": "us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027",
+  "rows": 8,
+  "provisions_sha256": "a399b5c4912723d2931984e8399167c12bbd85e5f2dd44c01c3ab8fd394e148e",
+  "inventory_sha256": "741fa00c2e5a009122f5dacecb097a92c0ab1626eb0087317b60636e784b300f",
+  "coverage_sha256": "76ec5a29b93acdd86ee78cec2a2511581fe95ac001bffbef36a6d5e6ef7ac160",
+  "expect": {
+    "fr-2026-17891": {
+      "page-1": [
+        "Effective Date of FY 2027 FMRs: October 1, 2026"
+      ],
+      "page-4": [
+        "HUD derives FMRs for units with more than four bedrooms by adding 15 percent to the four-bedroom FMR for each extra bedroom",
+        "by subtracting 25 percent from the zero-bedroom FMR"
+      ],
+      "page-5": [
+        "may be no less than 90 percent of the prior year’s FMRs for units with the same number of bedrooms",
+        "is $1,014"
+      ]
+    }
+  }
+}

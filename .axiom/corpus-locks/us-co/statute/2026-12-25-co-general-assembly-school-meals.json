@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "statute",
+  "version": "2026-12-25-co-general-assembly-school-meals",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/statute/2026-12-25-co-general-assembly-school-meals.json", "sha256": "b2cd24fe6fc69263a9e2eeb50c959e9f5c8579267ad1b9ca71329def724bf13d", "size": 342},
+    {"path": "data/corpus/inventory/us-co/statute/2026-12-25-co-general-assembly-school-meals.json", "sha256": "7ecfa94835fd7d96189e75a73f69c4541717c245c627415e45115ab06f31badf", "size": 12562},
+    {"path": "data/corpus/provisions/us-co/statute/2026-12-25-co-general-assembly-school-meals.jsonl", "sha256": "f06b591bf20c12e75cf1cc1db021f7468c403d8b1e75a5b4dd3e45bff992ef55", "size": 27403},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-25-co-general-assembly-school-meals/official-documents/us-co-statute-session-laws-2025-sb25b-003.pdf", "sha256": "1577a5b3687b1bbdc6cc641701590feecfcc0d714638c31c098670ed9ede960a", "size": 94648},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-25-co-general-assembly-school-meals/provenance/us-co-statute-session-laws-2025-sb25b-003.json", "sha256": "12fbb596ccf42ed3e7c485640c28a5ca6cbbd540ae084f4c2b38ec3f112302f5", "size": 705}
+  ]
+}

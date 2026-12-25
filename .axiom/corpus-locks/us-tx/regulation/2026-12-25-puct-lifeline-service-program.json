@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "regulation",
+  "version": "2026-12-25-puct-lifeline-service-program",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/regulation/2026-12-25-puct-lifeline-service-program.json", "sha256": "222c4c2f8d9bfea3749c7295d0b4e2687ca8d3a248b82debb27bf3c3f83292d6", "size": 342},
+    {"path": "data/corpus/inventory/us-tx/regulation/2026-12-25-puct-lifeline-service-program.json", "sha256": "eb62c736af141dabbf0f0d9c66a77c574d291c2411c922bae6b7b2cca8118b89", "size": 10239},
+    {"path": "data/corpus/provisions/us-tx/regulation/2026-12-25-puct-lifeline-service-program.jsonl", "sha256": "e5a9d2c1428efeeaafdd2ab6ad4b11d06f0615f849cdc897b96f221327fd9989", "size": 37239},
+    {"path": "data/corpus/sources/us-tx/regulation/2026-12-25-puct-lifeline-service-program/official-documents/tx-puct-16-tac-26-412.pdf", "sha256": "f6ae42f8eb27e0488684dc58e1d0b0b130b09717f0ffcb313e45e351a9c5d7e3", "size": 54998},
+    {"path": "data/corpus/sources/us-tx/regulation/2026-12-25-puct-lifeline-service-program/provenance/tx-puct-16-tac-26-412.json", "sha256": "b3e102cb7fa1873ff8447e11dd16d758aadd44a547cd39309e6d3062ee855dbf", "size": 687}
+  ]
+}

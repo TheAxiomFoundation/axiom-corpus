@@ -1,7 +1,5 @@
 import base64
 import json
-import sys
-import types
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -16,15 +14,11 @@ from openpyxl import Workbook  # type: ignore[import-untyped]
 from axiom_corpus.corpus import documents as documents_module
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.documents import (
-    OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION,
-    OFFICIAL_DOCUMENT_BROWSER_USER_AGENT,
     OFFICIAL_DOCUMENT_USER_AGENT,
     OfficialDocumentManifest,
     OfficialDocumentSource,
-    _browser_impersonation_headers,
     _date_text,
     _download_document,
-    _download_document_by_browser_impersonation,
     _download_document_by_curl_ranges,
     _download_document_by_ranges,
     _DownloadedDocument,
@@ -951,438 +945,6 @@ def test_pdf_text_replacements_preserve_normalized_bold_heading_styles(
     assert blocks[0].body == "Body text."
 
 
-def test_download_document_retries_browser_user_agent_on_forbidden():
-    class FakeResponse:
-        def __init__(self, status_code: int, content: bytes = b""):
-            self.status_code = status_code
-            self.content = content
-            self.headers = {"content-type": "application/pdf"}
-            self.url = "https://example.test/doc.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            if self.status_code >= 400:
-                raise AssertionError("final response should not be an error")
-
-    class FakeSession:
-        def __init__(self):
-            self.headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
-            self.calls: list[dict[str, str]] = []
-
-        def get(self, url, *, headers=None, timeout=None, allow_redirects=None, verify=None):
-            del url, timeout, allow_redirects, verify
-            self.calls.append(dict(headers or self.headers))
-            if len(self.calls) == 1:
-                return FakeResponse(403)
-            return FakeResponse(200, b"%PDF-1.7")
-
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="form",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-    )
-    session = FakeSession()
-
-    downloaded = _download_document(source, session=session)  # pyright: ignore[reportPrivateUsage]
-
-    assert downloaded.content == b"%PDF-1.7"
-    assert session.calls[0]["User-Agent"] == OFFICIAL_DOCUMENT_USER_AGENT
-    assert session.calls[1]["User-Agent"] == OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-
-
-def test_download_document_retries_browser_user_agent_on_declared_pdf_html_challenge():
-    class FakeResponse:
-        def __init__(self, content: bytes, content_type: str):
-            self.status_code = 200
-            self.content = content
-            self.headers = {"content-type": content_type}
-            self.url = "https://example.test/doc.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            return None
-
-        def iter_content(self, chunk_size: int):
-            del chunk_size
-            yield self.content
-
-    class FakeSession:
-        def __init__(self):
-            self.headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
-            self.calls: list[dict[str, str]] = []
-
-        def get(self, url, *, headers=None, timeout=None, allow_redirects=None, verify=None):
-            del url, timeout, allow_redirects, verify
-            self.calls.append(dict(headers or self.headers))
-            if len(self.calls) == 1:
-                return FakeResponse(b"<html><body>challenge</body></html>", "text/html")
-            return FakeResponse(b"%PDF-1.7", "application/pdf")
-
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="form",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-        source_format="pdf",
-    )
-    session = FakeSession()
-
-    downloaded = _download_document(source, session=session)  # pyright: ignore[reportPrivateUsage]
-
-    assert downloaded.content == b"%PDF-1.7"
-    assert session.calls[0]["User-Agent"] == OFFICIAL_DOCUMENT_USER_AGENT
-    assert session.calls[1]["User-Agent"] == OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-
-
-def test_download_document_retries_browser_user_agent_on_pdf_access_denial():
-    blocked_pdf = fitz.open()
-    page = blocked_pdf.new_page()
-    page.insert_text((72, 72), "The request is blocked.\n20260717T135819Z-request-id")
-    blocked_content = blocked_pdf.tobytes()
-
-    class FakeResponse:
-        def __init__(self, content: bytes):
-            self.status_code = 200
-            self.content = content
-            self.headers = {"content-type": "application/pdf"}
-            self.url = "https://example.test/doc.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            return None
-
-    class FakeSession:
-        def __init__(self):
-            self.headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
-            self.calls: list[dict[str, str]] = []
-
-        def get(self, url, *, headers=None, timeout=None, allow_redirects=None, verify=None):
-            del url, timeout, allow_redirects, verify
-            self.calls.append(dict(headers or self.headers))
-            if len(self.calls) == 1:
-                return FakeResponse(blocked_content)
-            return FakeResponse(b"%PDF-1.7")
-
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="manual",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-        source_format="pdf",
-    )
-    session = FakeSession()
-
-    downloaded = _download_document(source, session=session)  # pyright: ignore[reportPrivateUsage]
-
-    assert downloaded.content == b"%PDF-1.7"
-    assert session.calls[0]["User-Agent"] == OFFICIAL_DOCUMENT_USER_AGENT
-    assert session.calls[1]["User-Agent"] == OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-
-
-def test_download_document_rejects_pdf_access_denial_after_browser_retry():
-    blocked_pdf = fitz.open()
-    page = blocked_pdf.new_page()
-    page.insert_text((72, 72), "The request is blocked.\n20260717T135819Z-request-id")
-    blocked_content = blocked_pdf.tobytes()
-
-    class FakeResponse:
-        status_code = 200
-        content = blocked_content
-        headers = {"content-type": "application/pdf"}
-        url = "https://example.test/doc.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            return None
-
-    class FakeSession:
-        def __init__(self):
-            self.headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
-
-        def get(self, url, *, headers=None, timeout=None, allow_redirects=None, verify=None):
-            del url, headers, timeout, allow_redirects, verify
-            return FakeResponse()
-
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="manual",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-        source_format="pdf",
-    )
-
-    with pytest.raises(RuntimeError, match="remained access-blocked"):
-        _download_document(source, session=FakeSession())  # pyright: ignore[reportPrivateUsage]
-
-
-def test_download_document_uses_browser_impersonation_after_browser_ua_fallback(monkeypatch):
-    class FakeResponse:
-        status_code = 403
-        content = b"<html><body>blocked</body></html>"
-        headers = {"content-type": "text/html"}
-        url = "https://example.test/doc.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            raise AssertionError("impersonation should fetch the final response")
-
-    class FakeSession:
-        def __init__(self):
-            self.headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
-            self.calls: list[dict[str, str]] = []
-
-        def get(self, url, *, headers=None, timeout=None, allow_redirects=None, verify=None):
-            del url, timeout, allow_redirects, verify
-            self.calls.append(dict(headers or self.headers))
-            return FakeResponse()
-
-    impersonation_calls: list[dict[str, object]] = []
-
-    def fake_impersonation_download(source, download_url, *, headers, verify, impersonate):
-        impersonation_calls.append(
-            {
-                "source_id": source.source_id,
-                "download_url": download_url,
-                "headers": headers,
-                "verify": verify,
-                "impersonate": impersonate,
-            }
-        )
-        return _DownloadedDocument(
-            source=source,
-            content=b"%PDF-1.7",
-            content_type="application/pdf",
-            final_url=download_url,
-        )
-
-    monkeypatch.setattr(
-        documents_module,
-        "_download_document_by_browser_impersonation",
-        fake_impersonation_download,
-    )
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="form",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-        source_format="pdf",
-        request={"browser_impersonation": True, "verify_tls": False},
-    )
-    session = FakeSession()
-
-    downloaded = _download_document(source, session=session)  # pyright: ignore[reportPrivateUsage]
-
-    assert downloaded.content == b"%PDF-1.7"
-    assert session.calls[0]["User-Agent"] == OFFICIAL_DOCUMENT_USER_AGENT
-    assert session.calls[1]["User-Agent"] == OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-    assert impersonation_calls == [
-        {
-            "source_id": "doc",
-            "download_url": "https://example.test/doc.pdf",
-            "headers": {"User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT},
-            "verify": False,
-            "impersonate": OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION,
-        }
-    ]
-
-
-def test_browser_impersonation_headers_follow_the_impersonated_profile():
-    chrome_headers = _browser_impersonation_headers(None, impersonate="chrome120")
-    explicit = _browser_impersonation_headers(
-        {"User-Agent": "custom", "Accept": "text/html"}, impersonate="chrome131"
-    )
-    safari_headers = _browser_impersonation_headers(
-        {"User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT, "Accept": "text/html"},
-        impersonate="safari17_0",
-    )
-    firefox_headers = _browser_impersonation_headers(None, impersonate="firefox133")
-
-    assert chrome_headers == {"User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT}
-    assert explicit == {"User-Agent": "custom", "Accept": "text/html"}
-    assert safari_headers == {"Accept": "text/html"}
-    assert firefox_headers == {}
-
-
-def test_download_document_can_use_browser_impersonation_directly(monkeypatch):
-    class UnusedSession:
-        headers = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
-
-        def get(self, *args, **kwargs):
-            raise AssertionError("direct browser impersonation must bypass requests")
-
-    impersonation_calls: list[dict[str, object]] = []
-
-    def fake_impersonation_download(source, download_url, *, headers, verify, impersonate):
-        impersonation_calls.append(
-            {
-                "source_id": source.source_id,
-                "download_url": download_url,
-                "headers": headers,
-                "verify": verify,
-                "impersonate": impersonate,
-            }
-        )
-        return _DownloadedDocument(
-            source=source,
-            content=b"<html>official</html>",
-            content_type="text/html",
-            final_url=download_url,
-        )
-
-    monkeypatch.setattr(
-        documents_module,
-        "_download_document_by_browser_impersonation",
-        fake_impersonation_download,
-    )
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="ca",
-        document_class="policy",
-        title="Document",
-        source_url="https://example.test/doc",
-        source_format="html",
-        request={
-            "browser_user_agent": True,
-            "browser_impersonation_direct": True,
-            "verify_tls": False,
-        },
-    )
-
-    downloaded = _download_document(source, session=UnusedSession())  # pyright: ignore[reportPrivateUsage]
-
-    assert downloaded.content == b"<html>official</html>"
-    assert impersonation_calls == [
-        {
-            "source_id": "doc",
-            "download_url": "https://example.test/doc",
-            "headers": {"User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT},
-            "verify": False,
-            "impersonate": OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION,
-        }
-    ]
-
-
-def test_download_document_by_browser_impersonation_uses_curl_cffi(monkeypatch):
-    class FakeResponse:
-        status_code = 200
-        content = b"%PDF-1.7"
-        headers = {"content-type": "application/pdf"}
-        url = "https://example.test/final.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            return None
-
-    calls: list[dict[str, object]] = []
-
-    def fake_get(url, **kwargs):
-        calls.append({"url": url, **kwargs})
-        return FakeResponse()
-
-    fake_curl_cffi = types.SimpleNamespace(requests=types.SimpleNamespace(get=fake_get))
-    monkeypatch.setitem(sys.modules, "curl_cffi", fake_curl_cffi)
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="form",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-    )
-
-    downloaded = _download_document_by_browser_impersonation(
-        source,
-        "https://example.test/doc.pdf",
-        headers={"Accept": "application/pdf"},
-        verify=False,
-        impersonate="chrome120",
-    )
-
-    assert downloaded.content == b"%PDF-1.7"
-    assert downloaded.content_type == "application/pdf"
-    assert downloaded.final_url == "https://example.test/final.pdf"
-    assert calls == [
-        {
-            "url": "https://example.test/doc.pdf",
-            "headers": {
-                "User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT,
-                "Accept": "application/pdf",
-            },
-            "timeout": 90,
-            "allow_redirects": True,
-            "verify": False,
-            "impersonate": "chrome120",
-        }
-    ]
-
-
-def test_download_document_by_browser_impersonation_rejects_pdf_access_denial(monkeypatch):
-    blocked_pdf = fitz.open()
-    page = blocked_pdf.new_page()
-    page.insert_text((72, 72), "The request is blocked.\n20260717T135819Z-request-id")
-    blocked_content = blocked_pdf.tobytes()
-
-    class FakeResponse:
-        status_code = 200
-        content = blocked_content
-        headers = {"content-type": "application/pdf"}
-        url = "https://example.test/doc.pdf"
-
-        def close(self):
-            return None
-
-        def raise_for_status(self):
-            return None
-
-    calls = 0
-
-    def fake_get(url, **kwargs):
-        nonlocal calls
-        del url, kwargs
-        calls += 1
-        return FakeResponse()
-
-    fake_curl_cffi = types.SimpleNamespace(requests=types.SimpleNamespace(get=fake_get))
-    monkeypatch.setitem(sys.modules, "curl_cffi", fake_curl_cffi)
-    monkeypatch.setattr(documents_module.time, "sleep", lambda seconds: None)
-    source = OfficialDocumentSource(
-        source_id="doc",
-        jurisdiction="us-test",
-        document_class="manual",
-        title="Document",
-        source_url="https://example.test/doc.pdf",
-        source_format="pdf",
-    )
-
-    with pytest.raises(RuntimeError, match="after browser impersonation"):
-        _download_document_by_browser_impersonation(
-            source,
-            source.source_url,
-            headers=None,
-            verify=True,
-            impersonate="chrome120",
-        )
-
-    assert calls == 4
-
-
 def test_download_document_retries_transient_request_errors(monkeypatch):
     class FakeResponse:
         status_code = 200
@@ -1522,7 +1084,7 @@ def test_download_document_supports_range_fetch():
             request_headers = headers or {}
             range_header = str(request_headers["Range"])
             self.ranges.append(range_header)
-            self.user_agents.append(str(request_headers["User-Agent"]))
+            self.user_agents.append(str({**self.headers, **request_headers}["User-Agent"]))
             requested = range_header.removeprefix("bytes=")
             start_text, end_text = requested.split("-", 1)
             start = int(start_text)
@@ -1549,14 +1111,14 @@ def test_download_document_supports_range_fetch():
 
     assert downloaded.content == payload
     assert session.ranges == ["bytes=0-4", "bytes=5-9", "bytes=10-14", "bytes=15-19"]
-    assert session.user_agents == [OFFICIAL_DOCUMENT_BROWSER_USER_AGENT] * 4
+    assert session.user_agents == [OFFICIAL_DOCUMENT_USER_AGENT] * 4
 
 
 def test_download_document_supports_curl_range_backend(monkeypatch):
     payload = b"%PDF-1.7\nexample"
     commands: list[list[str]] = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, stdout):
         assert check is True
         commands.append(list(command))
         range_index = command.index("-H") + 1
@@ -1580,7 +1142,10 @@ def test_download_document_supports_curl_range_backend(monkeypatch):
             )
         )
         body_path.write_bytes(payload[start : end + 1])
+        assert command[command.index("--write-out") + 1] == "%{url_effective}"
+        return documents_module.subprocess.CompletedProcess(command, 0, effective_url.encode())
 
+    effective_url = "https://example.test/final"
     monkeypatch.setattr(documents_module.subprocess, "run", fake_run)
     source = OfficialDocumentSource(
         source_id="doc",
@@ -1602,9 +1167,15 @@ def test_download_document_supports_curl_range_backend(monkeypatch):
 
     assert downloaded.content == payload
     assert [command[command.index("-A") + 1] for command in commands] == [
-        OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
+        OFFICIAL_DOCUMENT_USER_AGENT
     ] * 4
     assert all("--insecure" in command for command in commands)
+    assert downloaded.final_url == effective_url
+
+    effective_url = "https://validate.perfdrive.com/check"
+    with pytest.raises(documents_module.OfficialDocumentRefusedError, match="check page"):
+        _download_document(source, session=requests.Session())
+    assert len(commands) == 5
 
 
 class FakeRangeResponse:
@@ -1755,19 +1326,23 @@ def test_download_document_by_ranges_rejects_full_after_partial_and_empty_unknow
             chunk_size=2,
         )
 
-    downloaded = _download_document_by_ranges(
-        source,
-        "https://example.test/file",
-        session=FakeRangeSession([FakeRangeResponse(206, b"", content_range="bytes 0-0/*")]),
-        headers=None,
-        verify=True,
-        chunk_size=2,
-    )
-    assert downloaded.content == b""
+    with pytest.raises(documents_module.OfficialDocumentRefusedError, match="empty body"):
+        _download_document_by_ranges(
+            source,
+            "https://example.test/file",
+            session=FakeRangeSession([FakeRangeResponse(206, b"", content_range="bytes 0-0/*")]),
+            headers=None,
+            verify=True,
+            chunk_size=2,
+        )
 
 
 def test_get_with_retries_retries_retryable_status(monkeypatch) -> None:
     class RetryableResponse:
+        url = "https://example.test/file"
+        headers: dict[str, str] = {}
+        content = b""
+
         def __init__(self, status_code: int) -> None:
             self.status_code = status_code
             self.closed = False
@@ -1812,7 +1387,7 @@ def test_download_document_by_curl_ranges_handles_error_edges(monkeypatch) -> No
     responses: list[tuple[int, str | None, bytes]] = []
     commands: list[list[str]] = []
 
-    def fake_run(command, check):
+    def fake_run(command, check, stdout):
         assert check is True
         commands.append(list(command))
         status, content_range, body = responses.pop(0)
@@ -1827,6 +1402,7 @@ def test_download_document_by_curl_ranges_handles_error_edges(monkeypatch) -> No
             header_lines.append(f"Content-Range: {content_range}")
         header_path.write_text("\r\n".join([*header_lines, "", ""]))
         body_path.write_bytes(body)
+        return documents_module.subprocess.CompletedProcess(command, 0, command[-1].encode())
 
     monkeypatch.setattr(documents_module.subprocess, "run", fake_run)
 
@@ -1874,14 +1450,14 @@ def test_download_document_by_curl_ranges_handles_error_edges(monkeypatch) -> No
         )
 
     responses[:] = [(206, "bytes 0-0/*", b"")]
-    downloaded = _download_document_by_curl_ranges(
-        source,
-        "https://example.test/file",
-        headers=None,
-        verify=True,
-        chunk_size=2,
-    )
-    assert downloaded.content == b""
+    with pytest.raises(documents_module.OfficialDocumentRefusedError, match="empty body"):
+        _download_document_by_curl_ranges(
+            source,
+            "https://example.test/file",
+            headers=None,
+            verify=True,
+            chunk_size=2,
+        )
 
 
 def test_legacy_word_document_text_uses_tool_and_reports_errors(monkeypatch) -> None:
@@ -2034,10 +1610,11 @@ documents:
     source_format: pdf
     language: da
     local_path: {json.dumps(str(pdf_path))}
-  - source_id: default-language-act
+  - source_id: english-language-act
     jurisdiction: dk
+    language: en
     document_class: statute
-    title: Default Language Act
+    title: English Language Act
     source_url: https://example.dk/act.pdf
     source_format: pdf
     local_path: {json.dumps(str(english_pdf_path))}
@@ -2061,10 +1638,10 @@ documents:
     danish_page = next(record for record in danish_records if record.kind == "page")
     assert danish_page.body is not None
     assert "børne- og ungeydelse" in danish_page.body
-    default_records = [
-        record for record in records if record.source_id == "default-language-act"
+    english_records = [
+        record for record in records if record.source_id == "english-language-act"
     ]
-    assert default_records and all(record.language == "en" for record in default_records)
+    assert english_records and all(record.language == "en" for record in english_records)
 
 
 def test_official_document_language_rejects_unquoted_yaml_boolean() -> None:
@@ -2102,6 +1679,7 @@ def test_extract_official_documents_from_filtered_xlsx_rows(tmp_path: Path) -> N
 documents:
   - source_id: statbel-health-index
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: Statbel health index workbook
     source_url: https://statbel.fgov.be/en/open-data/consumer-price-index-and-health-index
@@ -2203,6 +1781,7 @@ def test_extract_official_documents_from_legacy_xls_rows(tmp_path: Path) -> None
 documents:
   - source_id: be-onss-ffe-rates
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: ONSS FFE rates
     source_url: https://www.socialsecurity.be/site_fr/Infos/instructs/documents/xls/FFE_2025.xls
@@ -3117,6 +2696,7 @@ def test_extract_official_documents_segments_html_anchor_range(tmp_path: Path) -
 documents:
   - source_id: be-program-law-article-419
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Belgian Program Law Article 419
     source_url: https://www.ejustice.just.fgov.be/eli/loi/2004/12/27/2004021170/justel
@@ -3182,6 +2762,7 @@ def test_extract_official_documents_segments_multiple_html_anchor_ranges(
 documents:
   - source_id: be-alcohol-law
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Belgian Alcohol Excise Law
     source_url: https://www.ejustice.just.fgov.be/eli/loi/1998/01/07/1998003047/justel
@@ -3551,6 +3132,7 @@ def test_extract_official_documents_from_json_html_field_as_single_block(
 documents:
   - source_id: flanders-article
     jurisdiction: be-vlg
+    language: nl
     document_class: statute
     title: "Flanders article"
     source_url: https://example.test/flanders-article
@@ -3595,6 +3177,7 @@ def test_extract_official_documents_from_json_base64_html_field(
 documents:
   - source_id: fisconet-article-48
     jurisdiction: be-bru
+    language: fr
     document_class: statute
     title: "FisconetPlus article 48"
     source_url: https://example.test/fisconet-article-48

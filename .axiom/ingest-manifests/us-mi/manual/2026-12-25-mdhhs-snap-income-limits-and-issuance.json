@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance.json",
+      "sha256": "165828be87ae0eb319b03d5169e0e407781001f63108979d6a2325bee5b7dd5c"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance.json",
+      "sha256": "405e9af2c6eaca80b3613e964bd144ff9cbcfe676ac874f05c31f9f76d075983"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance.jsonl",
+      "sha256": "217279aa14e8df9e058c2048523ba9f8c64b9367e1061b0a6209110554ed79ed"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance/official-documents/mi-mdhhs-rft-250--edition-2026-10.pdf",
+      "sha256": "b28f5a190d760dd8f1706b43c5729fc18f7e03d6397af9a5abacf0856f065fa0"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance/official-documents/mi-mdhhs-rft-260--edition-2026-10.pdf",
+      "sha256": "21e33388eb421bc202eaef32277baaa399e3d5f9a9fc7a28b90b678f7f61278b"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance/provenance/mi-mdhhs-rft-250--edition-2026-10.json",
+      "sha256": "4ffedb23f9efd3bc7acba240c8e3d40225c26bcbe9a78e79dd848275b86c794b"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance/provenance/mi-mdhhs-rft-260--edition-2026-10.json",
+      "sha256": "1ba9310287531430f79cd2311ae410e848e64b2d5e78018a42836826a236fbe4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-mdhhs-snap-income-limits-and-issuance --manifest manifests/us-mi-mdhhs-snap-income-limits-and-issuance.yaml (run note: docs/ingest-runs/2026-12-25-mdhhs-snap-income-limits-and-issuance-us-mi.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 88,
+    "missing_count": 0,
+    "provision_count": 88,
+    "source_count": 88
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:22:39.284038+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "KvqsHHbHqrX3UlPN0CQYtmZFQDGGfZrkIQNhQ591bFak6sGED62L53toJ4mBIJDFB3XAuAfLyPkNHwmKNyECAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-mdhhs-snap-income-limits-and-issuance"
+}

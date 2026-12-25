@@ -410,9 +410,6 @@ def source_format(probe_rec: dict[str, Any], url: str) -> str:
 # What is taken (row -> manifest entry) and what is decided without extraction
 # --------------------------------------------------------------------------------------
 
-IMPERSONATE = {
-    "browser_impersonation": True
-}  # documented for mass.gov, michigan.gov (CCDF/TANF plan runs)
 
 # row -> (document_class, citation_path, overrides)
 # overrides: title, url (source_url when it differs from bundle_url), download_url, format, extraction,
@@ -759,13 +756,12 @@ for i, n in (
     (217, "financial-assistance-procedures-manual-for-subsidy-administrators"),
     (219, "board-vote-improves-access-to-ccfa"),
 ):
-    take(i, "policy", f"us-ma/policy/eec/ccdf/{n}", request=IMPERSONATE)
+    take(i, "policy", f"us-ma/policy/eec/ccdf/{n}")
 # 606 CMR: the agency's posted regulation files (Cornell and Justia are mirrors)
 take(
     209,
     "regulation",
     "us-ma/regulation/eec/606-cmr/10",
-    request=IMPERSONATE,
     url="https://www.mass.gov/doc/child-care-financial-assistance-regulations-606-cmr-1000/download",
     title="Massachusetts Department of Early Education and Care: 606 CMR 10.00, Child Care Financial Assistance",
     subtype="agency_posted_regulation",
@@ -775,7 +771,6 @@ take(
     211,
     "regulation",
     "us-ma/regulation/eec/606-cmr/7",
-    request=IMPERSONATE,
     url="https://www.mass.gov/doc/606-cmr-700-regulations-for-family-group-school-age-child-care-programs/download",
     title="Massachusetts Department of Early Education and Care: 606 CMR 7.00, Standards for the Licensure or "
     "Approval of Family Child Care; Small Group and School Age and Large Group and School Age Child Care Programs",
@@ -878,7 +873,6 @@ take(
     "us-in/regulation/iac/470/10.3",
     download_url="https://drxya2s1hkmtl.cloudfront.net/api/adminCodeArticle?doc_stage=public&edition_year=2026&title_num=470&article_num=10.3",
     format="json",
-    request={"browser_impersonation": True, "browser_impersonation_direct": True},
     extraction={
         "json_html_field": "iar_iac_article_doc.doc_html",
         "html_drop_selectors": ["ol.toc"],
@@ -929,7 +923,7 @@ for i, n in (
     (254, "state-plans-and-federal-regulations-a"),
     (255, "state-plans-and-federal-regulations-b"),
 ):
-    take(i, "policy", f"us-mi/policy/mdhhs/tanf/{n}", request=IMPERSONATE)
+    take(i, "policy", f"us-mi/policy/mdhhs/tanf/{n}")
 # us-mn
 take(256, "policy", "us-mn/policy/dhs/ccdf/dhs-6413n")
 take(257, "policy", "us-mn/policy/dhs/ccdf/dhs-6441f")
@@ -1025,7 +1019,6 @@ take(
     324,
     "statute",
     "us-nc/statute/chapter-108a/108a-27-01",
-    request={"browser_user_agent": True},
     title="North Carolina General Statutes section 108A-27.01, Income eligibility and payment level for Work First Family Assistance",
     note="entry copied from manifests/us-nc-work-first-statute-official-documents.yaml (May-July 2026, never extracted)",
 )

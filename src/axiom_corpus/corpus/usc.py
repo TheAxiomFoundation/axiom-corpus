@@ -18,6 +18,7 @@ from xml.etree import ElementTree as ET
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.successors import refuse_base_writes
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 USC_READER_BASE = "https://uscode.house.gov/view.xhtml"
@@ -1443,6 +1444,7 @@ def extract_usc(
         xml_content, title, law_text_only=law_text_only, numbered_lines=numbered_lines
     )
     run_id = usc_run_id(version, document.title, limit)
+    refuse_base_writes(store.root, [("us", DocumentClass.STATUTE.value, run_id)])
     if source_relative_name is None:
         source_relative_name = _usc_source_relative_name(document.title)
     source_artifact_path = store.source_path(
@@ -1546,6 +1548,7 @@ def extract_usc_directory(
     source_files = tuple(_iter_uslm_source_files(Path(source_dir), only_title_token))
     if not source_files:
         raise ValueError(f"no USLM XML files found in {source_dir}")
+    refuse_base_writes(store.root, [("us", DocumentClass.STATUTE.value, run_id)])
 
     all_items: list[SourceInventoryItem] = []
     all_records: list[ProvisionRecord] = []

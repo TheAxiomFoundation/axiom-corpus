@@ -20,6 +20,7 @@ from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -29,7 +30,7 @@ MONTANA_RULES_API_BASE_URL = f"{MONTANA_RULES_BASE_URL}/api/policy-library-publi
 MONTANA_RULES_COLLECTION_NAME = "Administrative Rules of Montana"
 MONTANA_RULES_JSON_FORMAT = "montana-rules-json"
 MONTANA_RULES_HTML_FORMAT = "montana-rules-html"
-MONTANA_RULES_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+MONTANA_RULES_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 _SOURCE_PREFIX = "montana-rules"
 _ARM_REF_RE = re.compile(r"\bARM\s+(?P<cite>\d{1,2}\.\d{1,3}\.\d{1,4})\b")

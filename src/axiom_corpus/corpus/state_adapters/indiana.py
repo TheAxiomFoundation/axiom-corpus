@@ -19,17 +19,15 @@ from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 INDIANA_CODE_BASE_URL = "https://iga.in.gov/ic/"
 INDIANA_CODE_SOURCE_FORMAT = "indiana-code-html"
 INDIANA_CODE_DEFAULT_YEAR = 2025
-INDIANA_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 Chrome/120 Safari/537.36"
-)
 
 _HEADING_KINDS = ("title", "article", "chapter", "section")
 _IC_TEXT_RE = re.compile(r"\bIC\s+(?P<cite>\d+(?:[-.]\d+[A-Za-z]?)+(?:-[A-Za-z])?)\b")
@@ -409,7 +407,7 @@ def _indiana_source_zip_bytes(
 
     response = requests.get(
         source_url,
-        headers={"User-Agent": INDIANA_USER_AGENT},
+        headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
         timeout=120,
     )
     response.raise_for_status()
@@ -648,10 +646,19 @@ def _looks_like_source_history(text: str) -> bool:
     )
 
 
+# Lines of the publisher, which are no law: "Note: This repeal of section effective 1-1-2026." and
+# "[Pre-1975 Property Tax Recodification Citation: 6-1-20-8 part.]".
+_EDITOR_LINE_RE = re.compile(
+    r"^(?:(?:Revisor's )?Note:.*|\[[^\[\]\n]* Recodification Citations?:[^\[\]\n]*\])$", re.M
+)
+
+
 def _status(provision: IndianaCodeProvision) -> str | None:
-    heading = (provision.heading or "").lower()
-    body = (provision.body or "").lower()
-    if "repealed" in heading or body.startswith("repealed"):
+    heading = re.sub(r"^(Repealed) provision\.?$", r"\1", provision.heading or "", flags=re.I)
+    body = provision.body or ("" if provision.kind == "section" else None)
+    if body:
+        body = _EDITOR_LINE_RE.sub("", body)
+    if section_label(heading, body, "repealed"):
         return "repealed"
     for note in provision.notes:
         normalized = note.lower()
