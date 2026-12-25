@@ -1,0 +1,26 @@
+{
+  "scope": "us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast",
+  "reader": "official-documents",
+  "manifest": "manifests/us-ar-school-breakfast-statute.yaml",
+  "rows": 6,
+  "roots": [
+    "us-ar/statute/session-laws/2025r/act-123"
+  ],
+  "provisions_sha256": "003d0d75fc996ff8584990b092111b58862b5ec2530749646106d840b3896d54",
+  "inventory_sha256": "5da8ed8fbb77ecf95c85c6ba24158bf2f9a2c3aaf5bfb65bb4c376e5a9b6d1e0",
+  "coverage_sha256": "2a67c76345c8bf0f2c2a37890cc2c84e64313ef38c0f22c5f35a0f1bb2e0ea34",
+  "expect": {
+    "us-ar/statute/session-laws/2025r/act-123/page-2": [
+      "Beginning with the 2025-2026 school year and each school year",
+      "or federal program shall be provided one (1) breakfast at no cost during each",
+      "exceed the rate of reimbursement to public schools established by the"
+    ],
+    "us-ar/statute/session-laws/2025r/act-123/page-3": [
+      "[-Restricted Reserve Fund to be used to address food insecurity and health-]",
+      "{+Food Insecurity Fund+}; and"
+    ],
+    "us-ar/statute/session-laws/2025r/act-123/page-5": [
+      "APPROVED: 2/20/25"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-nv-dss-income-limit-charts-snap-fy2027
+  jurisdiction: us-nv
+  document_class: guidance
+  title: 'Income Limit Charts: SNAP Income Test and Allotment COLA Changes, Effective October 1, 2026'
+  source_url: https://www.dss.nv.gov/access-nv/eligibility-payments-manual/income-limit-charts/
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-nv/guidance/dss/income-limit-charts-snap/fy2027
+  local_path: ../data/corpus/sources/us-nv/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-nv-dss-income-limit-charts-snap-fy2027.html
+  metadata:
+    primary_source: true
+    source_authority: Nevada Department of Health and Human Services, Division of Social Services
+    program: SNAP
+    source_discovery_group: us-nv/guidance
+    index_url: https://www.dss.nv.gov/access-nv/eligibility-payments-manual/income-limit-charts/
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: income_limit_chart_page
+    edition: 'SNAP Income Test/Allotment COLA Changes – Effective October 1, 2026 (page foot: Last updated 09/30/2026)'
+    source_sha256: 687b3e7f14886695816a1311fc3d96b263596e03667e58259a5a4b4c27e6c332
+    fiscal_year: '2027'
+    expression_date_note: the day printed over the SNAP chart; the page also holds charts of other programs with years of their own
+  extraction:
+    html_keep_default_drop_selectors:
+    - button
+    html_text_selector: h1, h2.title-block, .GeneralDetail > .RichText, .accordion-block .title-subsection, .accordion-block .RichText p, .accordion-block .RichText table

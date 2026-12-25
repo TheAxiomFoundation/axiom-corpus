@@ -1,0 +1,30 @@
+{
+  "scope": "us-ca/policy/2026-12-25-cdss-acl-25-36",
+  "manifest": "manifests/us-ca-cdss-acl-25-36.yaml",
+  "rows": 5,
+  "provisions_sha256": "0eb9ef9e85d51803bd1acf50dab1911dd146bd7bc86a13c553beb8ade5fa2dce",
+  "inventory_sha256": "4c2c7395664f4a439001c2d1f8dc240f4d4121596de794d413caf0f6c1d4d7f3",
+  "coverage_sha256": "bb4db263888c4b14d0633f5766fceaad93aad7b47c33800be374f33d89b37643",
+  "expect": {
+    "us-ca-cdss-tanf-acl-25-36": {
+      "page-1": [
+        "ALL COUNTY LETTER NO. 25-36",
+        "effective July 1, 2025"
+      ],
+      "page-2": [
+        "REFERENCE: WELFARE & INSTITUTIONS CODE SECTIONS 1450, 11452, AND 11453",
+        "3.42 percent Cost of Living Adjustment"
+      ],
+      "page-3": [
+        "the new IIK amounts must be used prospectively as soon as timely and adequate notice can be provided"
+      ],
+      "page-4": [
+        "July 1, 2025, to June 30, 2026",
+        "3 $1,892 613 105 632 204",
+        "More than 10 Add $36 for each extra person Region 2 FY 2025-26 CNI 3.42%",
+        "3 $1,795 584 105 632 204",
+        "10 $3,858 613 111 1,586 677"
+      ]
+    }
+  }
+}

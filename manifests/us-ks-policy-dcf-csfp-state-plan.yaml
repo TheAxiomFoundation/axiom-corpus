@@ -1,0 +1,23 @@
+version: 2026-12-25-dcf-csfp-state-plan
+documents:
+- source_id: ks-dcf-csfp-state-plan
+  jurisdiction: us-ks
+  document_class: policy
+  title: Kansas Commodity Supplemental Food Program (CSFP) State Plan, with the letter of approval
+  source_url: https://www.dcf.ks.gov/services/ees/Documents/Food_Distribution_Programs/CSFPStatePlan.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-04-11'
+  citation_path: us-ks/policy/dcf/csfp-state-plan
+  source_format: pdf
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families, Economic and Employment Services
+    document_subtype: state_plan_pdf
+    edition: Effective April 11, 2025
+    effective_start: '2025-04-11'
+    approval: Approved by the USDA Food and Nutrition Service, Mountain Plains Regional Office, May 14, 2025 (page 1 of the file)
+    source_last_modified: '2025-05-19'
+    source_sha256: a9eb715f8e1c73ec378122859b94838794e0419995cd8eb5c4b73f43f75f9ae6
+  local_path: ../data/corpus/sources/us-ks/policy/2026-12-25-dcf-csfp-state-plan/official-documents/ks-dcf-csfp-state-plan.pdf

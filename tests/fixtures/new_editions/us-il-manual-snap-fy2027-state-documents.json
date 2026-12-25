@@ -1,0 +1,67 @@
+{
+  "scope": "us-il/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-il-manual-snap-fy2027-state-documents.yaml",
+  "rows": 24,
+  "provisions_sha256": "29678704c577a413662df50d9438bdb694ff5555a9c598036e963bd8f3dad939",
+  "inventory_sha256": "153440c44b7c6ab8acc7962506b3b7fe5cafa276577e33a14783f83142eb0e65",
+  "coverage_sha256": "baff49dd481e0c0cba23776add6cdf18fdf53c931b57ee2374dde8ca2621ae01",
+  "expect": {
+    "il-dhs-csmm-67224--edition-2026-10": {
+      "block-1": [
+        "10/25- 09/26 10/26- 09/27",
+        "$16 $15 $16 $15 $16 $19 $20 $23 $24 $25"
+      ]
+    },
+    "il-dhs-csmm-43242--edition-2026-10": {
+      "block-1": [
+        "at or below the 200% FPL Gross Monthly Income Standards are Categorically Eligible for SNAP.",
+        "Number in SNAP Household 10/01/26- 09/30/27 1 $2,660 2 3,607 3 4,554 4 5,500",
+        "Each Additional Person +947"
+      ]
+    },
+    "il-dhs-csmm-80836--edition-2026-10": {
+      "block-1": [
+        "Number in SNAP Household 10/01/26- 09/30/27 1 $2195 2 2,976 3 3,757 4 4,538",
+        "10 9,224",
+        "Each Additional Person +781"
+      ]
+    },
+    "il-dhs-csmm-21868--edition-2026-10": {
+      "block-1": [
+        "10/25- 09/26 10/26- 09/27",
+        "$1,255 $1,305 $1,330",
+        "2,600 2,680 2,750",
+        "+449 +459 +474"
+      ]
+    },
+    "il-dhs-csmm-21871--edition-2026-10": {
+      "block-5": [
+        "10/25 - 09/26 10/26 - 09/27",
+        "$200 $205 $213",
+        "213 219 225",
+        "250 257 264",
+        "287 295 304"
+      ],
+      "block-8": [
+        "10/25 - 09/26- $744",
+        "10/26-09/27- $796"
+      ],
+      "block-10": [
+        "10/26-09/27 565"
+      ],
+      "block-12": [
+        "10/26-09/27 472"
+      ],
+      "block-13": [
+        "10/26-09/27 80"
+      ],
+      "block-14": [
+        "Effective October 2026, the Homeless Shelter Standard is increased to $206",
+        "10/26 - 09/27 206"
+      ],
+      "block-15": [
+        "10/26 - 09/27 69.00"
+      ]
+    }
+  }
+}

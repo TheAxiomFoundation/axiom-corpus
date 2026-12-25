@@ -1,0 +1,47 @@
+version: 2026-12-25-cpuc-california-lifeline
+documents:
+- source_id: ca-cpuc-general-order-153-a
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/cpuc/general-order-153-a
+  title: 'California Public Utilities Commission General Order 153-A: Procedures for Administration of the Moore Universal Telephone Service Act (California LifeLine Program)'
+  source_url: https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M588/K780/588780806.PDF
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-11-20'
+  local_path: ../data/corpus/sources/us-ca/regulation/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-general-order-153-a.pdf
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: general_order
+    edition: Superseded by GO 153-A; Effective November 20, 2025; D.25-11-008
+    effective_start: '2025-11-20'
+    adopted_by: Decision 25-11-008
+    adopted_by_citation_path: us-ca/guidance/cpuc/decision-25-11-008
+    amendment_note: Text of November 2025 as printed; amended September 17 and October 14, 2026. The October 2026 text stands at general-order-153-a--edition-2026-10.
+    source_last_modified: '2025-11-25'
+    source_sha256: fab29a0298c551b70360cb818b6b27fed5080cf041564b834282c0d3ae9b8028
+- source_id: ca-cpuc-general-order-153-a--edition-2026-10
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/cpuc/general-order-153-a--edition-2026-10
+  title: 'California Public Utilities Commission General Order 153-A: Procedures for Administration of the Moore Universal Telephone Service Act (California LifeLine Program) (October 2026 edition)'
+  source_url: https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M623/K379/623379328.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-14'
+  local_path: ../data/corpus/sources/us-ca/regulation/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-general-order-153-a--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: general_order
+    edition: Amended October 8, 2026, Effective October 8, 2026; [D.26-10-XXX] (Attachment 3 of Decision 26-10-034)
+    effective_start: '2026-10-14'
+    adopted_by: Decision 26-10-034, Ordering Paragraph 15
+    adopted_by_citation_path: us-ca/guidance/cpuc/decision-26-10-034
+    expression_date_note: Ordering Paragraph 15 of Decision 26-10-034 makes this text effective upon the issuance date, 10/14/2026; the heading prints October 8, 2026. Wireless Tier 1 starts February 1, 2027; Tiers 2 and 3 and Section 8.6 start later (pages 79 and 80 of the decision).
+    supersedes_edition: General Order 153-A as amended September 17, 2026 by D.26-09-046
+    variant: edition-2026-10
+    canonical_citation_path: us-ca/regulation/cpuc/general-order-153-a
+    source_last_modified: '2026-10-09'
+    source_sha256: b781a66b68ebd26d3aa85dc596aefd6df35d544774d0dc32299213c19b496617

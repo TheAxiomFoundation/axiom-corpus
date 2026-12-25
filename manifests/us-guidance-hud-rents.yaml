@@ -1,0 +1,48 @@
+version: 2026-12-25-hud-rents
+documents:
+- source_id: hud-pih-2026-15
+  jurisdiction: us
+  document_class: guidance
+  title: 'PIH Notice 2026-15: compliance deadline for sections 102 and 104 of HOTMA and alternative HUD-50058 reporting instructions'
+  source_url: https://www.hud.gov/sites/default/files/hudclips/documents/PIH-2026-15.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-05-14'
+  citation_path: us/guidance/hud/pih/2026-15
+  source_format: pdf
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Housing and Urban Development
+    edition: 'Notice PIH 2026-15, issued May 14, 2026'
+    expression_date_note: "The day on which the notice was issued, as printed. The notice sets the compliance day January 1, 2027, for most agencies."
+    amends: Notice PIH 2024-38
+    source_last_modified: '2026-12-04'
+    source_sha256: 3bcaaae5c61ac7ec14129ff6d8251febeb565b959e2d57a2c66bd006d35c964c
+  local_path: ../data/corpus/sources/us/guidance/2026-12-25-hud-rents/official-documents/hud-pih-2026-15.pdf
+- source_id: hud-fair-market-rents-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: Fair market rents for fiscal year 2026, all areas (HUD open data)
+  source_url: https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Fair_Market_Rents/FeatureServer/0
+  download_url: https://hudgis-hud.opendata.arcgis.com/api/download/v1/items/12d2516901f947b5bb4da4e780e35f07/csv?layers=0
+  source_as_of: '2026-12-25'
+  expression_date: '2025-10-01'
+  citation_path: us/guidance/hud/fair-market-rents/fy2026
+  source_format: csv
+  extraction:
+    citation_suffix: table
+    heading: Fair market rents by area and number of bedrooms, fiscal year 2026
+    csv_columns: [FMR_AREANAME, FMR_0BDR, FMR_1BDR, FMR_2BDR, FMR_3BDR, FMR_4BDR, FMR_CODE]
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Housing and Urban Development
+    edition: 'FY2026: Oct. 1 - Sept. 30'
+    edition_note: "HUD prints 'Date of Coverage: FY2026 : Oct. 1 - Sept. 30' in the description of the data set (item 12d2516901f947b5bb4da4e780e35f07), not in the file. HUD last changed the data on September 30, 2025."
+    effective_start: '2025-10-01'
+    effective_end: '2026-09-30'
+    fiscal_year: '2026'
+    source_scope_note: "Every area of the file with its five rents. Left out: OBJECTID, Shape__Area and Shape__Length, which are the map's numbers. The file gives rents by area, not by county, and none for more than four bedrooms."
+    source_last_modified: '2026-06-26'
+    source_sha256: 40c5c1c10ceb809de7e23d137864a4ce631a6c546fed4bc8c51a93a9990bd09d
+  local_path: ../data/corpus/sources/us/guidance/2026-12-25-hud-rents/official-documents/hud-fair-market-rents-fy2026.csv

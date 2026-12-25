@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "acab6becc748ba5af3c0489e058071211d19c0aee88d7e50027a3337fc4f7ca2"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "2eec613c9fb404aa4112dfca8ae1c49168be67fc43fab0f3687d1670961222d2"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "71e60b739e2c6af98ae690261ca88fe97cc1f45614865ad59403d537dd3040b7"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/official-documents/md-dhs-snap-106-abawds--edition-2026-08.pdf",
+      "sha256": "b8cc764f1412635d767caf7aa907c520d459dcf13d93940a82a2d4e6751cdeca"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/official-documents/md-dhs-snap-115-categorical-eligibility--edition-2026-12.pdf",
+      "sha256": "10b23a6de0965bd723e330e85261491ea9a32df291d4073b66c790e2094613fd"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/official-documents/md-dhs-snap-200-resources--edition-2026-10.pdf",
+      "sha256": "dbdfdd47b5af31b598c50694977c4e57ca84f4eb889392d788c4c38731231a5e"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/official-documents/md-dhs-snap-600-standards--edition-2026-10.pdf",
+      "sha256": "367ec8203a0d2f61f261185a6be03627ce55ce0cd0a91c71910bf97ef577334f"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/provenance/md-dhs-snap-106-abawds--edition-2026-08.json",
+      "sha256": "6c8da775ef6e4bc04b23edc984077e63b458395cfe520322bb5668c14e1a5c5b"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/provenance/md-dhs-snap-115-categorical-eligibility--edition-2026-12.json",
+      "sha256": "d3f11aabe968126deb586064a2503ce1e90cadbe1604a693e24b3b301d090e99"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/provenance/md-dhs-snap-200-resources--edition-2026-10.json",
+      "sha256": "395adf5db41b87f56a85ba83b46f529f8dedfdf8721d1b253684777fbe1914d1"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-25-snap-fy2027-state-documents/provenance/md-dhs-snap-600-standards--edition-2026-10.json",
+      "sha256": "092b9640cef5607325648001a816b6b7446b4ed173ccb132eae1c62535055ace"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-md-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-md.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 35,
+    "missing_count": 0,
+    "provision_count": 35,
+    "source_count": 35
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:21:29.264348+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "k7ohtWJ/dAiTfiikcm1HvgG7oX3FVHXUPOerVCZxJlummdqRWUH/eZwvRRhKAj50SEZ1v7wrMGwFXB6u5oOkBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "us-co/statute/2026-12-25-co-olls-crs-title-22",
+  "reader": "colorado-revised-statutes",
+  "rows": 27,
+  "roots": [
+    "us-co/statute/22"
+  ],
+  "provisions_sha256": "ca0e9a6861bdc169fdca5112614442e8471af9e455d674950aaa530cdce70185",
+  "inventory_sha256": "bd7fe0a61288dc314048024cb59010ab160cb6036deb755dc8f16a3b94dd8f2d",
+  "coverage_sha256": "50a0e05edc0c6a4a12c0c82911e9d07d5fae85a8671a117819a0475314f845dc",
+  "expect": {
+    "us-co/statute/22/22-82.9-204": [
+      "Offers eligible meals, without charge, to all students enrolled in the public schools that are served by the participating school food authority",
+      "For eligible meals served before January 1, 2026"
+    ],
+    "us-co/statute/22/22-82.9-211": [
+      "exceeds one thousand dollars, rather than twelve thousand dollars",
+      "two thousand dollars, rather than sixteen thousand dollars"
+    ],
+    "us-co/statute/22/22-82.9-213": [
+      "by limiting itemized or standard state income tax deductions to $1,000 for single tax return filers and $2,000 for joint tax return filers"
+    ],
+    "us-co/statute/22/22-82.9-103": [
+      "(3) \"School lunch program\" means the federal \"Richard B. Russell National School Lunch Act\" created in 42 U.S.C. sec. 1751 et seq."
+    ]
+  }
+}
