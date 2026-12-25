@@ -86,7 +86,8 @@ _NOTICE_ACT = (
     r"(?:(?:, and |, | and )\d[A-Z0-9]*(?:[.-][A-Z0-9]+)*(?:\([A-Z0-9]+\))*)*)?"
 )
 _SECTION_NOTICE_RE = re.compile(
-    r"(?P<open>\[)?(?P<label>(?:This section is (?:hereby )?)?[a-z]+(?: for future use)?)"
+    r"(?P<open>\[)?(?P<label>(?:This section is (?:hereby )?)?"
+    r"(?:Repealed|Reserved(?: for future use)?))"
     rf"(?:,? {_NOTICE_ACT})?(?:,? {_NOTICE_DATE})?\.?(?(open)\]\.?)",
     re.I,
 )

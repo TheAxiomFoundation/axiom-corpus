@@ -38,6 +38,15 @@ _PREFIX_RE = re.compile(
     r"(?P<display_id>\S+)\s*(?P<heading>.*)$",
     re.I,
 )
+# What the publisher adds to a repeal notice and the shared status rule doesn't know. Only
+# the status is decided without it: the stored text keeps every word.
+_NOTICE_NOTE_RE = re.compile(
+    r"IN THE \d{4} (?:REGULAR|FIRST SPECIAL|SECOND SPECIAL) SESSION"
+    r"|THIS IS NOT IN THE CURRENT CODE SUPPLEMENT"
+    r"|As to effective date,? see the Code Commissioner’s Notes(?: in the (?:code )?supplement)?"
+)
+_TITLE_10_NOTICE = "All provisions of Title 10 have been repealed or transferred to Title 10A"
+_SECTION_SIGN_RE = re.compile(r"&(?:amp;)?sect;")
 
 _SCAFFOLD_QUERY = """
 query codeOfAlabamaScaffold {
@@ -824,16 +833,9 @@ def _alabama_metadata(node: AlabamaNode, body: str | None) -> dict[str, Any]:
         "section_range": node.section_range,
         "effective_date": node.effective_date,
         "supersession_date": node.supersession_date,
+        "status": _alabama_status(node, body),
     }
     metadata.update({key: value for key, value in optional.items() if value})
-    if node.kind == "section":
-        status = section_label(node.heading, body or "", "repealed")
-    else:
-        # Container titles can start with "Repealed." before the old name.
-        parts = (node.title, node.content_html, node.history)
-        status = "repealed" if any("repealed" in part.lower() for part in parts if part) else None
-    if status:
-        metadata["status"] = status
     references = _alabama_references_to(node)
     if references:
         metadata["references_to"] = list(references)
@@ -862,6 +864,14 @@ def _alabama_references_to(node: AlabamaNode) -> tuple[str, ...]:
         if section != node.display_id:
             refs.append(f"us-al/statute/{section}")
     return tuple(_dedupe_preserve_order(refs))
+
+
+def _alabama_status(node: AlabamaNode, body: str | None) -> str | None:
+    if node.kind != "section":
+        # A chapter or an article prints only its title, such as "Repealed. Aeronautics."
+        return "repealed" if "repealed" in (node.title or "").lower() else None
+    notice = _SECTION_SIGN_RE.sub("§", body or "").replace(_TITLE_10_NOTICE, "Repealed")
+    return section_label(node.heading, _NOTICE_NOTE_RE.sub("", notice), "repealed")
 
 
 def _alabama_source_url(node: AlabamaNode) -> str:

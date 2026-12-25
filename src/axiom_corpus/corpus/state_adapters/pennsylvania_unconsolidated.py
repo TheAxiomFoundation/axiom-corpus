@@ -256,9 +256,10 @@ def parse_pennsylvania_unconsolidated_article_html(
         # Keep notes and history in the printed body, outside the status decision.
         law = "\n".join(line for line in body_lines if line not in notes and line not in history)
         status = section_label(heading, law, "repealed", "expired")
-        # A parenthetical naming this section can itself be the entire repeal notice.
-        if not status and not law and len(history) == 1:
-            status = section_label(None, history[0], "repealed")
+        # Without any law, the last line of the history says what became of the section.
+        if not status and not law and history:
+            last = history[-1].replace(", effective immediately", "")
+            status = section_label(None, last, "repealed")
         provisions.append(
             PennsylvaniaUnconsolidatedProvision(
                 kind="section",

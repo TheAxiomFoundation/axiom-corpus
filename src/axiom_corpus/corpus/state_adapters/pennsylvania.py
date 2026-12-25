@@ -20,7 +20,6 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -369,8 +368,6 @@ def parse_pennsylvania_title_html(
         references_to = tuple(
             ref for ref in dict.fromkeys(references) if ref != f"us-pa/statute/{parsed_title}/{section}"
         )
-        # Keep notes and history in the printed body, outside the status decision.
-        law = "\n".join(line for line in body_lines if line not in notes and line not in history)
         provisions.append(
             PennsylvaniaProvision(
                 kind="section",
@@ -385,7 +382,7 @@ def parse_pennsylvania_title_html(
                 references_to=references_to,
                 source_history=tuple(dict.fromkeys(history)),
                 notes=tuple(dict.fromkeys(notes)),
-                status=section_label(section_heading, law, "repealed", "expired"),
+                status=_section_status(section_heading, body_text, notes, history),
             )
         )
     return tuple(provisions)
@@ -921,6 +918,20 @@ def _date_text(value: date | str | None, fallback: str) -> str:
     if isinstance(value, date):
         return value.isoformat()
     return value
+
+
+def _section_status(
+    heading: str | None,
+    body: str | None,
+    notes: tuple[str, ...] | list[str],
+    history: tuple[str, ...] | list[str],
+) -> str | None:
+    joined = " ".join([heading or "", body or "", *notes, *history]).lower()
+    if "repealed" in joined[:200]:
+        return "repealed"
+    if "expired" in joined[:200]:
+        return "expired"
+    return None
 
 
 def _is_note(text: str) -> bool:

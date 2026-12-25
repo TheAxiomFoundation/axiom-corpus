@@ -1,1 +1,1 @@
-Use the shared section status rule in Alabama, both Pennsylvania statute readers and South Carolina. A reference to a repeal in printed law no longer marks the section repealed.
+Use the shared section status rule in Alabama, Pennsylvania's unconsolidated acts and South Carolina. A section in force that only mentions a repeal is no longer marked repealed. Alabama's repeal notices keep the status when the publisher adds words of its own, such as "This is not in the current code supplement."
