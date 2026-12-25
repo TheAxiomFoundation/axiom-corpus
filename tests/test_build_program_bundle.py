@@ -1228,7 +1228,7 @@ def test_snap_bundle_covers_primary_rules_and_marked_sources():
     loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     snap = yaml.load((root / "program-bundles/snap.yaml").read_text(), Loader=loader)
     listed = {
-        (layer["jurisdiction"], doc["key"]): doc["scope"]
+        (layer["jurisdiction"], doc["key"]): doc
         for layer in snap["layers"]
         for doc in layer["full"]
     }
@@ -1241,7 +1241,11 @@ def test_snap_bundle_covers_primary_rules_and_marked_sources():
         "us-wv/manual/bfa/income-maintenance-manual",
         "us-wa/regulation/388/388-450",
     }
-    missing = {key for key in required if listed.get((key.split("/")[0], key)) != "in"}
+    missing = {
+        key
+        for key in required
+        if listed.get((key.split("/")[0], key), {}).get("scope") != "in"
+    }
     assert not missing
     marked = set()
     for path in root.glob("us-??-*.yaml"):
@@ -1261,7 +1265,10 @@ def test_snap_bundle_covers_primary_rules_and_marked_sources():
                 if flagged or (snap_manifest and key):
                     marked.add((path.name[:5], key or doc["source_url"]))
     assert required <= {key for _, key in marked}
-    assert not {item for item in marked if listed.get(item) not in {"in", "excluded"}}
+    for item in marked:
+        doc = listed[item]
+        if doc["scope"] != "in":
+            assert doc["scope"] == "excluded" and doc.get("reason", "").strip(), item
 
 
 def test_repeated_portal_entry_preserves_index_exclusion(tmp_path, monkeypatch):
@@ -1272,6 +1279,7 @@ def test_repeated_portal_entry_preserves_index_exclusion(tmp_path, monkeypatch):
     out = bundle.build_program(cfg, "snap", {"references": []}, None, manifests, index)
     full = next(layer["full"] for layer in out["layers"] if layer["jurisdiction"] == "us-ca")
     assert [d["scope"] for d in full] == ["excluded"]
+
 
 def state_documents(tmp_path, monkeypatch, manifests, pid="snap"):
     cfg = config(tmp_path, monkeypatch)
@@ -1305,3 +1313,80 @@ def test_washington_capture_dates():
     assert manifest["version"] == "2026-06-25-388-450"
     doc = manifest["documents"][0]
     assert doc["source_as_of"] == doc["expression_date"] == "2026-06-03"
+
+
+def test_file_address_across_manifests(tmp_path, monkeypatch):
+    url = "https://example.org/a.pdf"
+    portal = "https://example.org/index"
+    manifests = {
+        "manifests/us-ca-snap-a.yaml": [
+            {"citation_path": "us-ca/a", "source_url": portal, "download_url": url}
+        ],
+        "manifests/us-ca-snap-b.yaml": [
+            {"citation_path": "us-ca/b", "source_url": url},
+            {"citation_path": "us-ca/c", "source_url": portal, "download_url": url + "2"},
+        ],
+    }
+    a, b, c = state_documents(tmp_path, monkeypatch, manifests)
+    assert a["scope"] == c["scope"] == "in"
+    assert b["scope"] == "excluded" and a["key"] in b["reason"]
+
+
+def test_manual_topics_distinguish_snap_and_cash(tmp_path, monkeypatch):
+    titles = [
+        "221 Household Composition - FEP",
+        "441 Income Disregards - Financial",
+        "Child Care and SNAP",
+        "425-13 Adoption Assistance Payments for Children with Special Needs",
+        "425-21 Child Care Paid by the Non-Applicant Parent",
+        "427-2 State Funded Child Care Subsidies",
+        "530-42 Assets of a FEP Recipient",
+    ]
+    docs = [
+        {
+            "citation_path": f"us-ca/manual/{i}",
+            "title": title,
+            "metadata": {
+                "includes_snap_policy": True,
+                "document_subtype": "integrated_eligibility_manual_topic",
+            },
+        }
+        for i, title in enumerate(titles)
+    ]
+    docs.append({**docs[0], "citation_path": "us-ca/manual/215-2b-status-snap-tanf"})
+    full = state_documents(tmp_path, monkeypatch, {"manifests/us-ca-manuals.yaml": docs})
+    assert [d["scope"] for d in full] == ["excluded"] * 2 + ["in"] * 6
+    assert all(d["reason"] for d in full[:2])
+
+
+def test_manual_landing_page(tmp_path, monkeypatch):
+    doc = {
+        "citation_path": "us-ca/manual/home",
+        "metadata": {"document_subtype": "manual_landing_page_snapshot"},
+    }
+    (entry,) = state_documents(tmp_path, monkeypatch, {"manifests/us-ca-snap.yaml": [doc]})
+    assert entry["scope"] == "excluded" and "Index" in entry["reason"]
+
+
+def test_duplicate_files_and_expired_table_in_bundles():
+    root = bundle.REPO / "manifests"
+    cfg = yaml.safe_load((root / "program-bundles/programs.config.yaml").read_text())
+    cases = [
+        ("medicaid", "us-nm-medicaid-state-plan", ("/nm-22-0016/approval-document",)),
+        ("income_tax", "us-wi-tax-forms", ("2025-schedulesb-inst-7163d493ed",)),
+        ("snap", "us-ok-snap-policy", ("/appendix-c-3/landing-page", "/allotment-table-data")),
+    ]
+    for program, name, suffixes in cases:
+        path = root / f"{name}.yaml"
+        docs = yaml.safe_load(path.read_text())["documents"]
+        manifests = {f"manifests/{path.name}": docs}
+        index = bundle.index_manifests(manifests, {})
+        out = bundle.build_program(cfg, program, {"references": []}, None, manifests, index)
+        full = [d for layer in out["layers"] for d in layer["full"]]
+        for suffix in suffixes:
+            (entry,) = [d for d in full if d["key"].endswith(suffix)]
+            assert entry["scope"] == "excluded"
+            if program == "snap":
+                assert "2025" in entry["reason"]
+            else:
+                assert "us-" in entry["reason"]

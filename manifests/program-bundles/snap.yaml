@@ -66,7 +66,7 @@ tiers:
     known_sources: 12
     in_scope_by_layer:
       federal: 238
-      state: 8966
+      state: 8796
 layers:
 - jurisdiction: us
   screener:
@@ -12042,7 +12042,8 @@ layers:
     sources:
     - manifests/us-ct-snap-manual.yaml
     manifest: manifests/us-ct-snap-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-ct/manual/dss/snap/toc
     name: Connecticut DSS SNAP Policy Manual official table of contents
@@ -83921,7 +83922,8 @@ layers:
     sources:
     - manifests/us-nd-snap-manual.yaml
     manifest: manifests/us-nd-snap-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-nd/manual/hhs/snap/navigation/toc
     name: North Dakota HHS SNAP Policy Manual official table of contents
@@ -84676,7 +84678,8 @@ layers:
     sources:
     - manifests/us-ok-snap-policy.yaml
     manifest: manifests/us-ok-snap-policy.yaml
-    scope: in
+    scope: excluded
+    reason: The October 1, 2025 allotment table expired before FY 2027
     part: Benefit amount
   - key: us-ok/policy/okdhs/snap/appendix-c-3/allotment-table-data
     name: OKDHS Appendix C-3 SNAP Allotment Table data
@@ -84686,7 +84689,8 @@ layers:
     sources:
     - manifests/us-ok-snap-policy.yaml
     manifest: manifests/us-ok-snap-policy.yaml
-    scope: in
+    scope: excluded
+    reason: The October 1, 2025 allotment table expired before FY 2027
     part: Benefit amount
   - key: us-ok/policy/okdhs/snap/appendix-c-3-a
     name: 'OKDHS Appendix C-3-A: Maximum Gross Income Limits and Benefit Allotments for FNS Declared Disasters'
@@ -86766,8 +86770,9 @@ layers:
     sources:
     - manifests/us-pa-snap-handbook.yaml
     manifest: manifests/us-pa-snap-handbook.yaml
-    scope: in
+    scope: excluded
     part: Deductions
+    reason: Same file already listed at us-pa/manual/dhs/560-6-child-support-deduction
   - key: us-pa/manual/dhs/snap/560-income-deductions-560-7-homeless-shelter-deduction
     name: 'Pennsylvania SNAP Handbook: 560.7 Homeless Shelter Deduction'
     layer: state
@@ -92683,7 +92688,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/100-general-information-and-provisions-110-4-releasing-information-to-sources-other-than-the-custome
     name: 110-4 Releasing Information to Sources Other Than the Customer
@@ -92923,7 +92929,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-1a-family-employment-program-fep-diversion-general-informat
     name: 205-1A Family Employment Program (FEP) - Diversion - General Information
@@ -92933,7 +92940,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-1b-transitional-fep-cash-assistance-tca-and-extended-servic
     name: 205-1B Transitional FEP Cash Assistance (TCA) and Extended Services
@@ -92943,7 +92951,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-2-family-employment-program-two-parent-fep-tp-general-infor
     name: 205-2 Family Employment Program – Two Parent (FEP-TP) - General Information
@@ -92953,7 +92962,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-3-specified-relative-general-information-htm
     name: 205-3 Specified Relative - General Information
@@ -92973,7 +92983,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-5-refugee-cash-assistance-rca-general-information-htm
     name: 205-5 Refugee Cash Assistance (RCA) - General Information
@@ -92983,7 +92994,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-5a-refugee-transitional-cash-assistance-htm
     name: 205-5A Refugee Transitional Cash Assistance
@@ -92993,7 +93005,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-6-general-assistance-ga-general-information-htm
     name: 205-6 General Assistance (GA) - General Information
@@ -93003,7 +93016,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-8-emergency-assistance-homeless-prevention-program-ea-gener
     name: 205-8 Emergency Assistance - Homeless Prevention Program (EA) - General Information
@@ -93013,7 +93027,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-9-special-emergency-assistance-program-for-transient-person
     name: 205-9 Special Emergency Assistance Program for Transient Persons - General Information
@@ -93023,7 +93038,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-205-10-state-supplemental-payments-to-ssi-recipients-general-in
     name: 205-10 State Supplemental Payments to SSI Recipients - General Information
@@ -93053,7 +93069,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-1-child-care-for-fep-customers-general-information-htm
     name: 210-1 Child Care for FEP Customers - General Information
@@ -93063,7 +93080,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-2-child-care-for-fep-diversion-customers-general-informatio
     name: 210-2 Child Care for FEP Diversion Customers - General Information
@@ -93073,7 +93091,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-3-employment-support-child-care-escc-general-information-ht
     name: 210-3 Employment Support Child Care (ESCC) - General Information
@@ -93083,7 +93102,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-4-fep-cases-closed-for-increased-income-transitional-child-
     name: 210-4 FEP Cases Closed for Increased Income - Transitional Child Care - General Information
@@ -93093,7 +93113,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-5-child-care-for-homeless-customers-general-information-htm
     name: 210-5 Child Care for Homeless Customers - General Information
@@ -93103,7 +93124,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7-child-care-in-unusual-situations-htm
     name: 210-7 Child Care in Unusual Situations
@@ -93113,7 +93135,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7a-child-care-for-children-with-special-needs-htm
     name: 210-7A Child Care for Children with Special Needs
@@ -93123,7 +93146,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7b-child-care-during-study-time-htm
     name: 210-7B Child Care During Study Time
@@ -93133,7 +93157,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7d-child-care-for-evening-shift-or-sleep-time-htm
     name: 210-7D Child Care for Evening Shift or Sleep Time
@@ -93143,7 +93168,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7e-child-care-for-employment-at-home-htm
     name: 210-7E Child Care for Employment at Home
@@ -93153,7 +93179,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7g-child-care-and-head-start-htm
     name: 210-7G Child Care and Head Start
@@ -93163,7 +93190,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7h-employer-as-a-designated-child-care-provider-htm
     name: 210-7H Employer as a Designated Child Care Provider
@@ -93173,7 +93201,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-8-child-care-for-rca-customers-general-information-htm
     name: 210-8 Child Care for RCA Customers - General Information
@@ -93183,7 +93212,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-10-changes-during-365-day-certification-period-htm
     name: 210-10 Changes During 365-Day Certification Period
@@ -93203,7 +93233,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-215-us-citizenship-and-non-citizen-status-requirements-htm
     name: 215 U.S. Citizenship and Non-Citizen Status Requirements
@@ -93243,7 +93274,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-215-2b-eligible-non-citizen-status-snap-tanf-non-fep-and-tanf-n
     name: 215-2B Eligible Non-Citizen Status - GA, TANF Non-FEP, and TANF Needy Family
@@ -93263,7 +93295,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-215-2d-eligible-non-citizens-status-snap-htm
     name: 215-2D Eligible Non-citizens Status - SNAP
@@ -93353,7 +93386,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-220-household-composition-for-financial-programs-htm
     name: 220 Household Composition - Financial Programs
@@ -93373,7 +93407,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-1-ssi-recipients-fep-htm
     name: 221-1 SSI Recipients - FEP
@@ -93383,7 +93418,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-2-adopted-children-who-receive-special-needs-assistance-fep
     name: 221-2 Adopted Children who Receive Special Needs Assistance - FEP
@@ -93393,7 +93429,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-3-foster-care-recipients-fep-htm
     name: 221-3 Foster Care Recipients - FEP
@@ -93403,7 +93440,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-4-former-stepchildren-fep-htm
     name: 221-4 Former Stepchildren - FEP
@@ -93413,7 +93451,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-5-school-attendance-for-children-fep-htm
     name: 221-5 School Attendance for Children - FEP
@@ -93423,7 +93462,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-6-who-must-be-included-in-the-fep-household-htm
     name: 221-6 Who Must be Included in the FEP Household
@@ -93433,7 +93473,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-7-determining-if-the-parent-is-residing-in-the-home-fep-htm
     name: 221-7 Determining if the Parent is Residing in the Home - FEP
@@ -93443,7 +93484,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-8-establishing-parental-relationship-fep-htm
     name: 221-8 Establishing Parental Relationship - FEP
@@ -93453,7 +93495,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-9-marriage-financial-assistance-htm
     name: 221-9 Marriage - Financial Assistance
@@ -93473,7 +93516,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-11-parents-under-age-18-fep-fep-tp-htm
     name: 221-11 Parents Under Age 18 - FEP, FEP-TP
@@ -93483,7 +93527,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-11a-unemancipated-parents-fep-fep-tp-htm
     name: 221-11A Unemancipated Parents - FEP, FEP-TP
@@ -93493,7 +93538,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-11b-unemancipated-parents-with-good-cause-not-to-live-with-
     name: 221-11B Unemancipated Parents with Good Cause not to Live with Their Parents - FEP, FEP-TP
@@ -93503,7 +93549,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-11c-parents-under-the-age-of-18-unemancipated-living-with-t
     name: 221-11C Parents Under the Age of 18, Unemancipated, Living With Their Parents - FEP, FEP-TP
@@ -93513,7 +93560,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-221-12-temporary-absence-from-the-home-fep-htm
     name: 221-12 Temporary Absence From the Home - FEP
@@ -93523,7 +93571,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-222-household-composition-fep-tp-htm
     name: 222 Household Composition - FEP-TP
@@ -93533,7 +93582,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-223-household-composition-specified-relative-htm
     name: 223 Household Composition - Specified Relative
@@ -93553,7 +93603,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-225-household-composition-rca-htm
     name: 225 Household Composition - RCA
@@ -93563,7 +93614,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-226-household-composition-ga-htm
     name: 226 Household Composition - GA
@@ -93573,7 +93625,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-228-household-composition-ea-htm
     name: 228 Household Composition - EA
@@ -93583,7 +93636,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-230-household-composition-snap-htm
     name: 230 Household Composition - SNAP
@@ -93633,7 +93687,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1-family-structure-escc-htm
     name: 240-1 Family Structure - ESCC
@@ -93643,7 +93698,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1a-single-parent-families-escc-htm
     name: 240-1A Single Parent Families - ESCC
@@ -93653,7 +93709,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1b-two-parent-families-escc-htm
     name: 240-1B Two Parent Families - ESCC
@@ -93663,7 +93720,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1c-multi-generational-families-escc-htm
     name: 240-1C Multi-Generational Families - ESCC
@@ -93673,7 +93731,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1d-related-adults-escc-htm
     name: 240-1D Related Adults - ESCC
@@ -93683,7 +93742,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1e-unrelated-adults-escc-htm
     name: 240-1E Unrelated Adults - ESCC
@@ -93693,7 +93753,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-1f-teen-parent-escc-htm
     name: 240-1F Teen Parent - ESCC
@@ -93703,7 +93764,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-2-establishing-parental-relationship-htm
     name: 240-2 Establishing Parental Relationship - ESCC
@@ -93713,7 +93775,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-2a-parents-escc-htm
     name: 240-2A Parents - ESCC
@@ -93723,7 +93786,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-2b-child-escc-htm
     name: 240-2B Child - ESCC
@@ -93733,7 +93797,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-2c-specified-relatives-escc-htm
     name: 240-2C Specified Relatives - ESCC
@@ -93743,7 +93808,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-3-ssi-recipients-hh-comp-escc-htm
     name: 240-3 SSI Recipients - Household Composition - ESCC
@@ -93753,7 +93819,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-4-foster-care-recipients-hh-comp-escc-htm
     name: 240-4 Foster Care Recipients - Household Composition - ESCC
@@ -93763,7 +93830,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-5-former-stepchildren-hh-comp-escc-htm
     name: 240-5 Former Stepchildren - Household Composition - ESCC
@@ -93773,7 +93841,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-240-6-determining-who-lives-together-htm
     name: 240-6 Determining Who Lives Together
@@ -93853,7 +93922,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-255-2-residents-of-institutions-ga-htm
     name: 255-2 Residents of Institutions - GA
@@ -93863,7 +93933,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-255-3-residents-of-institutions-snap-htm
     name: 255-3 Residents of Institutions - SNAP
@@ -93923,7 +93994,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-256-communal-dining-facilities-and-meal-delivery-service-snap-h
     name: 256 Communal Dining Facilities and Meal Delivery Service – SNAP
@@ -94073,7 +94145,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-268-same-sex-parents-htm
     name: 268 Same-Sex Parents
@@ -94123,7 +94196,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-281-1-fep-families-that-have-36-month-time-limit-htm
     name: 281-1 FEP Families That Have 36 Month Time Limit
@@ -94133,7 +94207,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-281-2-fep-families-that-do-not-have-36-month-time-limit-htm
     name: 281-2 FEP Families That Do Not Have 36-Month Time Limit
@@ -94143,7 +94218,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-281-3-extensions-to-the-fep-36-month-time-limit-htm
     name: 281-3 Extensions to the FEP 36 Month Time Limit
@@ -94153,7 +94229,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-282-time-limits-fep-tp-htm
     name: 282 Time Limits - Family Employment Program - Two-Parent
@@ -94163,7 +94240,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-283-time-limits-aa-htm
     name: 283 Time Limits - Adoption Assistance
@@ -94173,7 +94251,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-284-time-limits-rca-htm
     name: 284 Time Limits - Refugee Cash Assistance
@@ -94183,7 +94262,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-285-time-limits-ea-htm
     name: 285 Time Limits - Emergency Assistance
@@ -94193,7 +94273,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-286-time-limits-ga-htm
     name: 286 Time Limits - General Assistance
@@ -94203,7 +94284,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-288-time-limits-escc-for-training-education-activities-htm
     name: 288 Time Limits - Employment Support Child Care for Training/Education Activities
@@ -94213,7 +94295,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Work requirements
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-300-participation-requirements-htm
     name: 300 Participation Requirements
@@ -94253,7 +94336,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-305-4-duty-of-support-refusal-to-cooperate-fep-fep-tp-tca-htm
     name: 305-4 Duty of Support – Refusal to Cooperate – FEP, FEP-TP, TCA
@@ -94263,7 +94347,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-305-5-duty-of-support-good-cause-htm
     name: 305-5 Duty of Support – Good Cause
@@ -94323,7 +94408,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-320-financial-assistance-participation-requirements-htm
     name: 320 Financial Assistance Participation Requirements
@@ -94353,7 +94439,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-1b-children-participation-htm
     name: 321-1B Children Participation - FEP, RCA, SRG, FEP-TP, RCA-TP, AA
@@ -94363,7 +94450,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-1a-parent-specified-relative-participation-htm
     name: 321-1A Parent/Specified Relative Participation - FEP, RCA, SRG, FEP-TP, RCA-TP, AA
@@ -94373,7 +94461,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-2-enhanced-participation-fep-fep-tp-htm
     name: 321-2 Enhanced Participation - FEP, FEP-TP
@@ -94383,7 +94472,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-3-non-participation-activity-review-fep-htm
     name: 321-3 Non-Participation Activity Review - FEP
@@ -94393,7 +94483,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-4-problem-solving-process-fep-tp-tca-aa-htm
     name: 321-4 Problem Solving Process - FEP-TP, TCA, AA
@@ -94403,7 +94494,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-5-consequences-of-non-participation-or-non-compliance-fep-htm
     name: 321-5 Consequences of Non-Participation or Non-Compliance - FEP
@@ -94413,7 +94505,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-6-trial-participation-period-fep-htm
     name: 321-6 Trial Participation Period - FEP
@@ -94423,7 +94516,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-321-7-choosing-not-to-participate-fep-tp-tca-htm
     name: 321-7 Choosing not to Participate - FEP-TP, TCA
@@ -94433,7 +94527,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-322-rca-participation-htm
     name: 322 Refugee Cash Assistance Participation
@@ -94443,7 +94538,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-322-1-rca-who-must-participate-htm
     name: 322-1 RCA - Who Must Participate
@@ -94453,7 +94549,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-322-2-rca-what-is-participation-htm
     name: 322-2 RCA - What is Participation
@@ -94463,7 +94560,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-322-3-rca-disqualifications-for-choosing-not-to-participate-htm
     name: 322-3 RCA - Disqualifications for Choosing NOT to Participate
@@ -94473,7 +94571,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-322-4-rca-refusal-of-employment-prior-to-application-htm
     name: 322-4 RCA - Refusal of Employment Prior to Application
@@ -94483,7 +94582,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-322-5-rca-refusal-of-employment-while-receiving-rca-htm
     name: 322-5 RCA - Refusal of Employment While Receiving RCA
@@ -94493,7 +94593,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-323-ga-participation-htm
     name: 323 General Assistance Participation
@@ -94503,7 +94604,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-323-1-ga-spouse-participation-htm
     name: 323-1 GA - Spouse Participation
@@ -94513,7 +94615,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-323-2-ga-ssi-application-htm
     name: 323-2 GA - SSI Application
@@ -94523,7 +94626,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-323-3-ga-participation-requirements-htm
     name: 323-3 GA - Participation Requirements
@@ -94533,7 +94637,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-330-child-care-participation-requirements-htm
     name: 330 Child Care Participation Requirements
@@ -94543,7 +94648,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-330-1-fep-and-rca-child-care-participation-htm
     name: 330-1 FEP and RCA Child Care Participation
@@ -94553,7 +94659,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-330-2-escc-participation-htm
     name: 330-2 ESCC Participation
@@ -94563,7 +94670,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-330-3-determining-need-for-child-care-htm
     name: 330-3 Determining Need for Child Care
@@ -94573,7 +94681,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/300-participation-requirements-330-3a-provider-selection-and-charge-htm
     name: 330-3A Provider Selection and Charge
@@ -94873,7 +94982,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-401-1-income-of-children-financial-htm
     name: 401-1 Income of Children - Financial
@@ -94883,7 +94993,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-401-2-income-of-grandparents-financial-htm
     name: 401-2 Income of Grandparents - Financial
@@ -94893,7 +95004,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-401-3-income-of-a-specified-relative-financial-htm
     name: 401-3 Income of a Specified Relative - Financial
@@ -94903,7 +95015,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-401-4-sponsors-of-eligible-non-citizens-financial-htm
     name: 401-4 Sponsors of Eligible Non-Citizens - Financial
@@ -94913,7 +95026,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-402-whose-income-to-count-snap-htm
     name: 402 Whose Income to Count - SNAP
@@ -94983,7 +95097,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-403-1-income-of-sponsors-of-eligible-non-citizens-escc-htm
     name: 403-1 Income of Sponsors of Eligible Non-Citizens - ESCC
@@ -94993,7 +95108,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-410-income-limits-htm
     name: 410 Income Limits
@@ -95823,7 +95939,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-441-1-work-expense-allowance-financial-htm
     name: 441-1 Work Expense Allowance - Financial
@@ -95833,7 +95950,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-441-2-50-earned-income-disregard-financial-htm
     name: 441-2 50% Earned Income Disregard - Financial
@@ -95843,7 +95961,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-441-3-dependent-care-expense-financial-htm
     name: 441-3 Dependent Care Expense - Financial
@@ -95853,7 +95972,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-441-4-child-support-paid-deduction-financial-htm
     name: 441-4 Child Support Paid Deduction - Financial
@@ -95863,7 +95983,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-442-income-disregards-snap-htm
     name: 442 Income Disregards - SNAP
@@ -95953,7 +96074,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-443-1-earned-income-disregard-escc-htm
     name: 443-1 Earned Income Disregard - ESCC
@@ -95963,7 +96085,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-443-2-medical-expense-disregard-escc-htm
     name: 443-2 Medical Expense Disregard - ESCC
@@ -95973,7 +96096,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-443-3-child-support-received-disregard-ecc-htm
     name: 443-3 Child Support Received Disregard - ESCC
@@ -95983,7 +96107,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-443-4-child-support-alimony-paid-disregard-escc-htm
     name: 443-4 Child Support/Alimony Paid Disregard - ESCC
@@ -95993,7 +96118,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/400-income-standards-450-determination-of-a-best-estimate-of-income-htm
     name: 450 Determination of a Best Estimate of Income
@@ -96654,7 +96780,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-610-1-asset-test-financial-htm
     name: 610-1 Asset Test - Financial
@@ -96664,7 +96791,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Assets
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-610-2-income-tests-financial-htm
     name: 610-2 Income Tests - Financial
@@ -96674,7 +96802,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-610-3-issuance-determination-financial-htm
     name: 610-3 Issuance Determination - Financial
@@ -96684,7 +96813,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-610-4-pregnancy-allowance-fep-fep-tp-rca-htm
     name: 610-4 Pregnancy Allowance - FEP, FEP-TP, RCA
@@ -96694,7 +96824,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-615-eligibility-tests-and-issuance-determination-snap-htm
     name: 615 Eligibility Tests and Issuance Determination - SNAP
@@ -96744,7 +96875,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-620-1-needs-test-escc-htm
     name: 620-1 Needs Test - ESCC
@@ -96754,7 +96886,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-620-3-income-tests-escc-htm
     name: 620-3 Income Tests - ESCC
@@ -96764,7 +96897,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-620-4-issuance-determination-escc-htm
     name: 620-4 Issuance Determination - ESCC
@@ -96774,7 +96908,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-child-care-provider-requirements-htm
     name: 625 Child Care Provider Requirements
@@ -96784,7 +96919,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-1-child-care-settings-htm
     name: 625-1 Child Care Settings
@@ -96794,7 +96930,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-2-provider-definitions-htm
     name: 625-2 Provider Definitions
@@ -96834,7 +96971,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-3-dws-ffn-approved-provider-requirements-htm
     name: 625-3 DWS Family, Friend and Neighbor (FFN) Approved Provider Requirements
@@ -96854,7 +96992,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-6-child-endangerment-situations-htm
     name: 625-6 Child Endangerment Situations
@@ -96874,7 +97013,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-8-child-care-provider-no-longer-active-htm
     name: 625-8 Child Care Provider No Longer Active
@@ -96884,7 +97024,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-625-9-provider-reporting-requirements-htm
     name: 625-9 Provider Reporting Requirements
@@ -96944,7 +97085,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-630-3-burial-funds-htm
     name: 630-3 Burial Funds
@@ -97094,7 +97236,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-642-1-child-care-payment-to-provider-issuance-htm
     name: 642-1 Child Care Payment to Provider Issuance
@@ -97104,7 +97247,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-checks-and-warrants-child-care-checks-htm
     name: 643 Checks and Warrants- Child Care Checks
@@ -97114,7 +97258,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-2-lost-or-stolen-checks-child-care-htm
     name: 643-2 Lost or Stolen Checks - Child Care
@@ -97124,7 +97269,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-3-cashing-replacing-child-care-checks-htm
     name: 643-3 Cashing/Replacing Child Care Checks
@@ -97134,7 +97280,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-4-voiding-checks-child-care-htm
     name: 643-4 Voiding Checks - Child Care
@@ -97144,7 +97291,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-6-checks-returned-due-to-an-incorrect-address-child-care-htm
     name: 643-6 Checks Returned Due to an Incorrect Address - Child Care
@@ -97154,7 +97302,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-7-stop-payment-on-a-one-party-check-child-care-htm
     name: 643-7 Stop Payment on a One-Party Check - Child Care
@@ -97164,7 +97313,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-643-9-returning-checks-child-care-htm
     name: 643-9 Returning Checks - Child Care
@@ -97174,7 +97324,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-650-destruction-of-food-purchased-with-snap-assistance-htm
     name: 650 Destruction of Food Purchased with SNAP Assistance
@@ -97294,7 +97445,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Issuance and EBT
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-700-eligibility-processes-and-case-maintenance-htm
     name: 700 Eligibility Processes and Case Maintenance
@@ -97524,7 +97676,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-720-2-required-verifications-snap-htm
     name: 720-2 Required Verifications - SNAP
@@ -97544,7 +97697,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-720-4-methods-of-verification-htm
     name: 720-4 Methods of Verification
@@ -97644,7 +97798,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-730-eligibility-period-htm
     name: 730 Eligibility Period
@@ -97724,7 +97879,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-745-reopening-cases-without-a-new-application-htm
     name: 745 Reopening Cases Without a New Application
@@ -97924,7 +98080,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-750-6k-changing-child-care-providers-htm
     name: 750-6K Changing Child Care Providers
@@ -97934,7 +98091,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-750-6l-changes-to-snap-bens-based-on-failure-to-comply-
     name: 750-6L Changes to SNAP Benefits Based on Failure to Comply with Financial Requirements
@@ -97954,7 +98112,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Household and eligibility
   - key: us-ut/manual/dws/eligibility-manual/700-eligibility-process-and-case-maintenance-750-7-failure-to-report-htm
     name: 750-7 Failure to Report
@@ -98194,7 +98353,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/800-overpayments-and-underpayments-810-overpayment-referral-for-calculation-htm
     name: 810 Overpayment Referral for Calculation
@@ -98594,7 +98754,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/800-overpayments-and-underpayments-825-13-child-care-provider-disqualifications-htm
     name: 825-13 Child Care Provider Disqualifications
@@ -98604,7 +98765,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/800-overpayments-and-underpayments-825-14-provider-removal-from-dws-approved-provider-list-htm
     name: 825-14 Provider Removal From DWS Approved Provider List
@@ -99064,7 +99226,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-4-child-care-income-eligibility-an
     name: Table 4 - Child Care Income Eligibility and Co-Payment
@@ -99074,7 +99237,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-5-monthly-tiered-participation-max
     name: Table 5 - Child Care Monthly Tiered Participation Maximum
@@ -99084,7 +99248,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-7-child-care-computer-hourly-rate-
     name: Table 7 - Child Care Computer Hourly Rate per Participation Unit
@@ -99094,7 +99259,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-9-disaster-snap-monthly-income-lim
     name: Table 9 - Disaster SNAP Monthly Income Limits and Maximum Assistance
@@ -99114,7 +99280,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-12-special-needs-child-care-comput
     name: Table 12 - Special Needs Child Care Computer Hourly Rate Per Participation Unit
@@ -99124,7 +99291,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-13-special-needs-cc-monthly-tiered
     name: Table 13 - Special Needs Child Care Monthly Tiered Participation Maximum
@@ -99134,7 +99302,8 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
-    scope: in
+    scope: excluded
+    reason: Manual topic names another program without mentioning SNAP
     part: Benefit amount
   - key: us-ut/policy/snap-et-state-plan/ffy2026
     name: Utah SNAP E&T State Plan FFY 2026
@@ -99543,8 +99712,9 @@ layers:
     sources:
     - manifests/us-vt-snap-fy2026-state-transmittal.yaml
     manifest: manifests/us-vt-snap-fy2026-state-transmittal.yaml
-    scope: in
+    scope: excluded
     part: Other
+    reason: Same file already listed at us-vt/manual/dcf/3squaresvt/3100-tables
 - jurisdiction: us-va
   screener:
   - key: us-va/manual/dss/snap/full-manual

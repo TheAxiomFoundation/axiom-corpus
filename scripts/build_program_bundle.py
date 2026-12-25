@@ -38,7 +38,11 @@ one layer per state):
   federal layer, the program's federal law section by section
   (from its needs-closure schema) and its federal guidance manifests; in a
   state's layer, the state's own sources from its manifests for the program,
-  and the sources the config knows the corpus does not hold yet.
+  and the sources the config knows the corpus does not hold yet. Manifests
+  can supply both documents and parts. SNAP also reads explicitly flagged
+  entries in shared manuals and excludes topics specific to other programs.
+  Different paths within one manifest may share a portal. Across manifests,
+  the download address (or source address if absent) identifies the file.
 
 A state's bundle is its layer and the federal layer together, so the federal
 law is listed once. The bundles record membership, exclusions and parts only.
@@ -633,6 +637,29 @@ def index_manifests(
     return sorted(paths), by_url, titles
 
 
+def other_program_topic(doc: dict) -> bool:
+    """A mixed manual's SNAP flag covers the manual, not every topic."""
+    meta = doc.get("metadata") or {}
+    title = doc.get("title") or ""
+    return (
+        meta.get("includes_snap_policy") is True
+        and meta.get("document_subtype") == "integrated_eligibility_manual_topic"
+        and not re.search(r"\bSNAP\b", title, re.I)
+        and not re.search(r"\bsnap\b", doc.get("citation_path") or "", re.I)
+        # These topics discuss how payments or assets affect eligibility.
+        and not re.match(r"(425-13|425-21|427-2|530-42)\b", title)
+        and bool(
+            re.search(
+                r"\b(child care|FEP|ESCC|RCA|GA|AA|EA|TANF|family employment program|"
+                r"(general|adoption|emergency|refugee (transitional )?cash) assistance|"
+                r"financial$)\b",
+                title,
+                re.I,
+            )
+        )
+    )
+
+
 def build_program(
     cfg: dict,
     pid: str,
@@ -995,6 +1022,7 @@ def build_program(
         out: list[dict] = []
         by_key: dict[str, dict] = {}
         seen: set[tuple[tuple[str, str, str], str | None]] = set()
+        file_paths: dict[tuple[str, str, str], tuple[str, str]] = {}
 
         def place(entry: dict, out: list[dict] = out, by_key: dict[str, dict] = by_key) -> None:
             held = by_key.get(entry["key"])
@@ -1100,17 +1128,23 @@ def build_program(
                 if toc == 0 or meta.get("document_subtype") in (
                     "agency_policy_manual_index",
                     "agency_page",
+                    "manual_landing_page_snapshot",
                 ):
                     entry["scope"], entry["reason"] = (
                         "excluded",
                         "Index or overview page: no rules of its own",
+                    )
+                elif pid == "snap" and other_program_topic(doc):
+                    entry["scope"], entry["reason"] = (
+                        "excluded",
+                        "Manual topic names another program without mentioning SNAP",
                     )
                 elif back_year(
                     f"{cp or ''} {doc.get('title') or ''} {doc.get('source_url') or ''}", day
                 ):
                     entry["scope"], entry["reason"] = "excluded", reasons["back_year"]
                 for rule in state_cfg.get("exclude") or []:
-                    if _in_range(rule, manifest, toc):
+                    if _part_matches(rule, manifest, toc, entry):
                         entry["scope"], entry["reason"] = "excluded", rule["reason"]
                 entry["part"] = (
                     next(
@@ -1132,6 +1166,15 @@ def build_program(
                     if identity in seen:
                         continue
                     seen.add(identity)
+                # One manifest may split a document into several parts. Across
+                # manifests keep the first in-scope path for the actual file.
+                address = doc.get("download_url") or url
+                if address and cp and entry["scope"] == "in":
+                    file_key = url_key(normalize_url(address), aliases)
+                    owner, path = file_paths.setdefault(file_key, (manifest, cp))
+                    if owner != manifest and path != cp:
+                        entry["scope"] = "excluded"
+                        entry["reason"] = f"Same file already listed at {path}"
                 place(entry)
 
         for doc in state_cfg.get("known_sources") or []:

@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 256
-      state: 4886
+      state: 4880
 layers:
 - jurisdiction: us
   screener:
@@ -20992,8 +20992,9 @@ layers:
     sources:
     - manifests/us-hi-individual-income-tax-guidance-ty2026-amounts.yaml
     manifest: manifests/us-hi-individual-income-tax-guidance-ty2026-amounts.yaml
-    scope: in
+    scope: excluded
     part: Rates
+    reason: Same file already listed at us-hi/form/dotax/ty2025/tax-tables
 - jurisdiction: us-id
   screener:
   - key: us-id/form/istc/ty2025/form-39r
@@ -21870,8 +21871,9 @@ layers:
     sources:
     - manifests/us-id-tax-forms.yaml
     manifest: manifests/us-id-tax-forms.yaml
-    scope: in
+    scope: excluded
     part: Other
+    reason: Same file already listed at us-id/form/istc/ty2025/individual-income-tax-instructions
   - key: us-id/form/istc/ty2021/form-24-efo00086-2021-09-15
     name: EFO00086_09-15-2021
     layer: state
@@ -42837,8 +42839,9 @@ layers:
     sources:
     - manifests/us-mn-individual-income-tax-guidance-ty2026-amounts.yaml
     manifest: manifests/us-mn-individual-income-tax-guidance-ty2026-amounts.yaml
-    scope: in
+    scope: excluded
     part: Other
+    reason: Same file already listed at us-mn/guidance/department-of-revenue/inflation-adjusted-amounts/2026/income-tax-brackets
   - key: us-mn/guidance/department-of-revenue/ty2026/income-tax-rates-and-brackets
     name: Income Tax Rates and Brackets (tax year 2026)
     layer: state
@@ -94044,8 +94047,9 @@ layers:
     sources:
     - manifests/us-wi-tax-forms.yaml
     manifest: manifests/us-wi-tax-forms.yaml
-    scope: in
+    scope: excluded
     part: Rates
+    reason: Same file already listed at us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-schedulesb-inst/taxforms2021-2021-schedulesb-inst-335e1d38ff
   - key: us-wi/form/tax_forms/revenue.wi.gov/taxforms2021/2021-schedulead-inst/taxforms2021-2021-schedulead-inst-778c681ca9
     name: 2021-ScheduleAD-Inst
     layer: state
@@ -94054,8 +94058,9 @@ layers:
     sources:
     - manifests/us-wi-tax-forms.yaml
     manifest: manifests/us-wi-tax-forms.yaml
-    scope: in
+    scope: excluded
     part: Rates
+    reason: Same file already listed at us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-schedulead-inst/taxforms2021-2021-schedulead-inst-77dc60ab76
   - key: us-wi/form/tax_forms/revenue.wi.gov/taxforms2025/2025-schedulesb-inst/taxforms2025-2025-schedulesb-inst-7163d493ed
     name: 2025-ScheduleSB-Inst
     layer: state
@@ -94064,7 +94069,8 @@ layers:
     sources:
     - manifests/us-wi-tax-forms.yaml
     manifest: manifests/us-wi-tax-forms.yaml
-    scope: in
+    scope: excluded
+    reason: Same file already listed at us-wi/form/individual-income-tax/2025/schedule-sb-instructions
     part: Rates
 - jurisdiction: us-wy
   screener: []

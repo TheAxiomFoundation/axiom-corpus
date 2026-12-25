@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 161
-      state: 5445
+      state: 5442
 layers:
 - jurisdiction: us
   screener:
@@ -30210,7 +30210,8 @@ layers:
     sources:
     - manifests/us-mo-tanf-state-policy-manual.yaml
     manifest: manifests/us-mo-tanf-state-policy-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-mo/manual/dss/tanf/0200-005-00
     name: 'Missouri Temporary Assistance/Case Management Manual: 0200.005.00 Legal Basis'
@@ -45818,7 +45819,8 @@ layers:
     sources:
     - manifests/us-nd-tanf-ccdf-w6-ccap-manual.yaml
     manifest: manifests/us-nd-tanf-ccdf-w6-ccap-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-nd/manual/hhs/ccap/navigation/toc
     name: 'North Dakota HHS CCAP Policy Manual 400-28: official table of contents'
@@ -47253,7 +47255,8 @@ layers:
     sources:
     - manifests/us-nd-tanf-state-policy-manual.yaml
     manifest: manifests/us-nd-tanf-state-policy-manual.yaml
-    scope: in
+    scope: excluded
+    reason: 'Index or overview page: no rules of its own'
     part: Household and eligibility
   - key: us-nd/manual/hhs/tanf/navigation/toc
     name: North Dakota HHS TANF Policy Manual 400-19 official table of contents

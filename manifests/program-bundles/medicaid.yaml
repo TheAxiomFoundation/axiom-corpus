@@ -62,7 +62,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 497
-      state: 10657
+      state: 10654
 layers:
 - jurisdiction: us
   screener:
@@ -45015,8 +45015,9 @@ layers:
     sources:
     - manifests/us-id-medicaid-income-table.yaml
     manifest: manifests/us-id-medicaid-income-table.yaml
-    scope: in
+    scope: excluded
     part: Other
+    reason: Same file already listed at us-id/guidance/dhw/medicaid-program-income-limits
   - key: us-id/policy/cms/magi-verification-plan/idaho-verification-plan-template-final
     name: Idaho MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -45409,8 +45410,9 @@ layers:
     sources:
     - manifests/us-id-msp-income-standards-2026.yaml
     manifest: manifests/us-id-msp-income-standards-2026.yaml
-    scope: in
+    scope: excluded
     part: Other
+    reason: Same file already listed at us-id/guidance/dhw/medicaid-program-income-limits
 - jurisdiction: us-il
   screener:
   - key: us-il/guidance/hfs/all-kids/about
@@ -78990,7 +78992,8 @@ layers:
     sources:
     - manifests/us-nm-medicaid-state-plan.yaml
     manifest: manifests/us-nm-medicaid-state-plan.yaml
-    scope: in
+    scope: excluded
+    reason: Same file already listed at us-nm/policy/cms/medicaid-state-plan/spa/nc-22-0012/approval-document
     part: Other
   - key: us-nm/policy/cms/medicaid-state-plan/spa/nm-20-0019/approval-document
     name: 'New Mexico Medicaid SPA NM-20-0019: Approval Document (approved May 25, 2021, effective July 1, 2020)'
