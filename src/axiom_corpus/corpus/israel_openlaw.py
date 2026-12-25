@@ -18,7 +18,8 @@ An earlier text of the same page is a separate instrument with its own slug, suc
 as ``income-tax-ordinance-as-of-2025-12-31``.  Its manifest pins the page revision
 (``source_revision_id``) and can write only the sections that differ
 (``emit_sections``), with the day each applies from (``section_start_dates``, and
-``schedule_start_dates`` for a schedule or a part of one).
+``schedule_start_dates`` for a schedule or a part of one).  A line that the page prints
+wrongly is kept and flagged (``source_defects``, and ``schedule_defects`` for a schedule).
 
 Structure of the source markup (``div#law-content``):
 
@@ -389,6 +390,23 @@ class IsraelOpenLawSourceDefect:
 
 
 @dataclass(frozen=True)
+class IsraelOpenLawScheduleDefect:
+    """The same for a line of a schedule row, named as in ``IsraelOpenLawScheduleStart``."""
+
+    row: str
+    printed: str
+    note: str
+
+    @classmethod
+    def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        return cls(
+            row=_required_text(data, "row"),
+            printed=_required_text(data, "printed"),
+            note=_required_text(data, "note"),
+        )
+
+
+@dataclass(frozen=True)
 class IsraelOpenLawSource:
     """One hash-pinned Israeli consolidated statute snapshot."""
 
@@ -423,6 +441,7 @@ class IsraelOpenLawSource:
     section_start_dates: tuple[IsraelOpenLawSectionStart, ...] = ()
     schedule_start_dates: tuple[IsraelOpenLawScheduleStart, ...] = ()
     source_defects: tuple[IsraelOpenLawSourceDefect, ...] = ()
+    schedule_defects: tuple[IsraelOpenLawScheduleDefect, ...] = ()
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
@@ -586,10 +605,14 @@ class IsraelOpenLawSource:
         start_rows = [item.row for item in schedule_starts]
         if len(set(start_rows)) != len(start_rows):
             raise ValueError(f"Israel source {source_id} schedule_start_dates names a row twice")
-        if schedule_starts and emit_sections:
+        schedule_defects = tuple(
+            IsraelOpenLawScheduleDefect.from_mapping(row)
+            for row in _mapping_rows(data, "schedule_defects", source_id)
+        )
+        if emit_sections and (schedule_starts or schedule_defects):
             raise ValueError(
                 f"Israel source {source_id} emit_sections writes no schedule row, so "
-                "schedule_start_dates has nothing to date"
+                "schedule_start_dates and schedule_defects have no row to describe"
             )
         defects = tuple(
             IsraelOpenLawSourceDefect.from_mapping(row)
@@ -635,6 +658,7 @@ class IsraelOpenLawSource:
             section_start_dates=starts,
             schedule_start_dates=schedule_starts,
             source_defects=defects,
+            schedule_defects=schedule_defects,
         )
 
     @property
@@ -2381,57 +2405,59 @@ def _with_section_facts(
     """
     noted = list(provisions)
 
-    def add(ident: str, field_name: str, metadata: Mapping[str, Any]) -> str:
-        """Put ``metadata`` on the one section ``ident``, and return its body."""
+    def section_row(ident: str, field_name: str) -> int:
         found = _sections_named(source, noted, ident, field_name)
         if len(found) > 1:
             raise ValueError(
                 f"Israel source {source.source_id} {field_name} names section {ident!r}, "
                 "which the page prints in more than one version"
             )
-        provision = noted[found[0]]
-        noted[found[0]] = replace(provision, metadata={**provision.metadata, **metadata})
-        return provision.body or ""
+        return found[0]
 
-    for start in source.section_start_dates:
-        add(
-            start.section,
-            "section_start_dates",
-            {"effective_date": start.effective_date, "effective_basis": start.basis},
-        )
     schedule_rows = {
         provision.citation_path: index
         for index, provision in enumerate(noted)
         if provision.citation_path.startswith(f"{source.document_citation_path}/schedule-")
     }
-    for schedule_start in source.schedule_start_dates:
-        index = schedule_rows.get(f"{source.document_citation_path}/{schedule_start.row}")
+
+    def schedule_row(row: str, field_name: str) -> int:
+        index = schedule_rows.get(f"{source.document_citation_path}/{row}")
         if index is None:
             raise ValueError(
-                f"Israel source {source.source_id} schedule_start_dates names row "
-                f"{schedule_start.row!r}, which is no schedule row of the page"
+                f"Israel source {source.source_id} {field_name} names row {row!r}, "
+                "which is no schedule row of the page"
             )
+        return index
+
+    starts = [
+        (section_row(start.section, "section_start_dates"), start)
+        for start in source.section_start_dates
+    ] + [
+        (schedule_row(start.row, "schedule_start_dates"), start)
+        for start in source.schedule_start_dates
+    ]
+    for index, start in starts:
+        dated = {"effective_date": start.effective_date, "effective_basis": start.basis}
+        noted[index] = replace(noted[index], metadata={**noted[index].metadata, **dated})
+
+    defects: dict[int, list[dict[str, str]]] = {}
+    for index, name, defect in [
+        (section_row(defect.section, "source_defects"), f"section {defect.section!r}", defect)
+        for defect in source.source_defects
+    ] + [
+        (schedule_row(defect.row, "schedule_defects"), f"row {defect.row!r}", defect)
+        for defect in source.schedule_defects
+    ]:
+        if (noted[index].body or "").count(defect.printed) != 1:
+            raise ValueError(
+                f"Israel source {source.source_id} {name} does not print "
+                f"the declared defect exactly once: {defect.printed!r}"
+            )
+        defects.setdefault(index, []).append({"printed": defect.printed, "note": defect.note})
+    for index, found in defects.items():
         noted[index] = replace(
-            noted[index],
-            metadata={
-                **noted[index].metadata,
-                "effective_date": schedule_start.effective_date,
-                "effective_basis": schedule_start.basis,
-            },
+            noted[index], metadata={**noted[index].metadata, "source_defects": found}
         )
-    for ident in dict.fromkeys(defect.section for defect in source.source_defects):
-        defects = [defect for defect in source.source_defects if defect.section == ident]
-        body = add(
-            ident,
-            "source_defects",
-            {"source_defects": [{"printed": d.printed, "note": d.note} for d in defects]},
-        )
-        for defect in defects:
-            if body.count(defect.printed) != 1:
-                raise ValueError(
-                    f"Israel source {source.source_id} section {ident!r} does not print "
-                    f"the declared defect exactly once: {defect.printed!r}"
-                )
     return tuple(noted)
 
 
