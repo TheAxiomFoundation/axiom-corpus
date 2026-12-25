@@ -6,7 +6,7 @@ Date: 2026-12-25. Branch `claude/il-start-dates`. Manifest:
 
 The scope holds the same four laws as `il/statute/2026-09-29-il-taxben-contributions`, from
 the same captured files. No word of the law changes. Twenty-nine rows get a start date, and
-two rows get flags on lines that the page prints wrongly.
+five rows get flags on lines that the page prints wrongly.
 
 ## Why
 
@@ -39,13 +39,24 @@ the last day of the temporary words on national-civic service, 31 August 2026, a
 31 March 2026 set that day. The start used is that of the law's own words. No amount depends
 on it.
 
+Some rows print permanent words beside temporary ones that stand in their place: section 39ב
+of the Ordinance (temporary to 31 December 2027), and sections 340 and 340א and schedule J of
+the National Insurance Law (temporary to 31 December 2026). There the start is that of the
+temporary words. The permanent words do not apply until the temporary ones end, and a rule
+must not use them before then.
+
 ## How the dates were made
 
 1. Four AI agents read the acts in Sefer HaChukim, the gazette of laws, working back from the
    newest amendment that the page lists.
 2. Four other AI agents each took another agent's dates, opened the pages again and looked for
-   a later start. They confirmed every date but one, section 33א, and that one was changed.
-3. The text layer of the gazette's PDFs drops digits and swaps characters, so quotes, dates
+   a later start. They found one date wrong, section 33א, and it was changed. For section 36 of
+   the Ordinance and section 348 of the National Insurance Law they confirmed the acts and the
+   pages with another day (1 October 1977 and 31 March 2026). The days used here were chosen
+   afterwards, for the reasons above.
+3. Two more agents checked every date, page, amount and flag in the finished manifest against
+   the page images. They found four more misprints on the page, which are flagged now.
+4. The text layer of the gazette's PDFs drops digits and swaps characters, so quotes, dates
    and numbers were taken from the page images. Some older acts were read in the text layer
    only.
 
@@ -54,8 +65,8 @@ No person has reviewed the dates.
 **Not checked.** Not every older amendment of sections 40, 66, 120א and 120ב of the Ordinance,
 sections 1 and 68 of the National Insurance Law and section 14 of the Health Insurance Law was
 opened. Acts published after the page's own date were looked for by title, and some of them by
-a text search. No act was found that removes two amounts from section 120א, though the page has
-lacked them since 2015 at the latest.
+a text search. For schedule J, orders in Kovetz HaTakanot were not searched. No act was found
+that removes two amounts from section 120א, which the page does not have.
 
 ## Lines the page prints wrongly
 
@@ -79,8 +90,21 @@ The page's 0.33, 0.04 and 0.28 are the rates for 2014 (SH 2429, p. 266). Its 0.1
 1.67 are the rates from August 2009 to March 2011 (SH 2203, p. 259).
 `test_the_flagged_rates_are_what_keeps_schedule_j_from_adding_up` does the sums.
 
-**Section 342(ה)(3) and (4).** The page says column ה׳ of schedule J. SH 2023, section 66(3),
-p. 809, changed it to column ד׳.
+An agent compared every other rate in the two tables with the acts and found no other
+difference. In the table for 2025 and 2026, the heading of the deduction column for pay above
+the bracket still says 60% of the average wage. SH 3384, section 19(6), p. 396, changed those
+words in the whole schedule from 1 January 2026.
+
+**Section 342(ה)(3) and (4) of the National Insurance Law.** The page says column ה׳ of
+schedule J. SH 2023, section 66(3), p. 809, changed it to column ד׳.
+
+**Smaller ones, in the words.** None changes a figure.
+
+- Section 1 of the National Insurance Law, rule (4) for updating the basic amount: the page
+  leaves out the word for "previous" (SH 2691, p. 164, and SH 2932, section 18(1), p. 69).
+- Section 340א(א)(1) of the same law: a letter is missing (SH 3347, section 5, p. 176).
+- Section 121ב(ה) of the Ordinance: three words are printed twice (SH 3342, section 1(2),
+  p. 150).
 
 axiom-encode does not read `source_defects`, so whoever encodes these rows must be told.
 
@@ -91,7 +115,7 @@ uv run --extra dev axiom-corpus-ingest extract-il-openlaw --base data/corpus --v
 ```
 
 1,633 rows, and coverage is complete. A test compares them with the released scope: apart from
-the version, the ids and the snapshot paths, only the 29 dates and the flags on two rows
+the version, the ids and the snapshot paths, only the 29 dates and the flags on five rows
 differ.
 
 ### Check against the encoder

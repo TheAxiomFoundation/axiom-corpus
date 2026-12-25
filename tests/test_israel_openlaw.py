@@ -2237,8 +2237,11 @@ def test_the_start_date_scope_changes_only_the_dates_and_the_flags(tmp_path: Pat
         }, path
     assert dates == START_DATES
     assert {path: count for path, count in flags.items() if count} == {
+        f"{ITO}/section-121b": 1,
+        f"{NII}/section-1": 1,
+        f"{NII}/section-340a": 1,
         f"{NII}/section-342": 2,
-        f"{NII}/schedule-j/sign-1": 8,
+        f"{NII}/schedule-j/sign-1": 9,
     }
 
 
@@ -2264,7 +2267,9 @@ def test_the_flagged_rates_are_what_keeps_schedule_j_from_adding_up() -> None:
         if item.schedule_defects
     )
     # Item 7 prints the same line in both tables, so the manifest quotes it with item 6.
+    # The one flag that is not on a rate is on a column heading.
     quoted = [line for defect in source.schedule_defects for line in defect.printed.split("\n")]
+    quoted = [line for line in quoted if line[0].isdigit()]
     assert sorted(quoted) == sorted(
         tables[table][item - 1] for table, item in {key[:2] for key in gazette}
     )
