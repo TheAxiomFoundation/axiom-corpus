@@ -72,6 +72,11 @@ def test_a_label_in_parentheses_stays_with_its_text(own_lines: bool) -> None:
     assert _lines(xml, own_lines=own_lines) == ["if—", "(a) it is due; and", "(i) it is late."]
 
 
+def test_joined_keeps_inline_text_after_a_paragraph_on_a_new_line() -> None:
+    xml = "<para><para>(a) text</para><text>Next.</text></para>"
+    assert _lines(xml, own_lines=False) == ["(a) text", "Next."]
+
+
 def test_a_variable_in_parentheses_stays_with_its_definition() -> None:
     # Goods and Services Tax Act 1985, s 10.
     xml = (
