@@ -134,6 +134,18 @@ adapter's, for example:
 | Alabama | publisher node id | `us-al/statute/40-21-123--code-28957` |
 | California (LegInfo concurrent versions) | the version's dated clause, else its act | `us-ca/statute/wic/11450--operative-2024-07-01`, `us-ca/statute/rtc/17552.3--stats-2002-ch-35-sec-22` |
 
+The validator rejects a segment starting with `edition-` or `version-`
+below a document, including when more segments follow. For example, write
+`41--edition-2026-10/block-1` instead of `41/edition-2026-10/block-1`.
+A collection directly under the document class, such as
+`us/statute/edition-1994`, has no document parent.
+
+The two existing regulation roots `us-ia/regulation/iac/441/41/edition-2026-01-07`
+and `us-ky/regulation/kar/921/002/016/version-10142` may still carry their
+subdivisions. The JSON `child_variants` list also preserves older Flemish and
+Missouri statute paths only in the listed scope versions. Neither exception
+allows another edition under the same document.
+
 California gives every concurrent LegInfo version a variant path, including the
 one its carrier scope holds at the plain path, because LegInfo's picker makes
 the plain path's version depend on the capture session (see

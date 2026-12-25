@@ -394,6 +394,8 @@ def _assert_main_rows(page, section, expression_date="2026-09-14"):
     expected = _outcome(_reference_parse_idaho_section_page, page, **kwargs)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
+        # What another test left open can be cleaned up here at any moment.
+        warnings.simplefilter("ignore", ResourceWarning)
         actual = _outcome(parse_idaho_section_versions, page, **kwargs)
     if isinstance(expected, ValueError):
         assert type(actual) is type(expected)

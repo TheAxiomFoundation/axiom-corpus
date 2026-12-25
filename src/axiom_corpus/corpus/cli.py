@@ -347,7 +347,10 @@ def _cmd_sign_ingest_manifest(args: argparse.Namespace) -> int:
                 repo,
                 [(args.jurisdiction, args.document_class, args.version)],
                 deleted=[
-                    (path if path.is_absolute() else repo / path).resolve().relative_to(repo).as_posix()
+                    (path if path.is_absolute() else repo / path)
+                    .resolve()
+                    .relative_to(repo)
+                    .as_posix()
                     for path in deleted_files
                 ],
             )
@@ -657,9 +660,7 @@ def _cmd_generate_anchors(args: argparse.Namespace) -> int:
         # eCFR paragraph rows are spans of their section and are not parsed
         # again (anchor them with --asserted-parent <section>).
         targets = [
-            r.citation_path
-            for r in records
-            if (r.body or "").strip() and not is_span_row(r)
+            r.citation_path for r in records if (r.body or "").strip() and not is_span_row(r)
         ]
 
     anchors = []
@@ -667,8 +668,7 @@ def _cmd_generate_anchors(args: argparse.Namespace) -> int:
         record = by_path.get(citation_path)
         if record is None:
             print(
-                f"error: target provision {citation_path!r} not found in "
-                f"{args.provisions}",
+                f"error: target provision {citation_path!r} not found in {args.provisions}",
                 file=sys.stderr,
             )
             return 2
@@ -687,15 +687,12 @@ def _cmd_generate_anchors(args: argparse.Namespace) -> int:
             for candidate in records
             if candidate.citation_path.startswith(f"{citation_path}/")
         ]
-        anchors.extend(
-            generate_asserted_descendant_anchors(record, descendants)
-        )
+        anchors.extend(generate_asserted_descendant_anchors(record, descendants))
     for citation_path in stored_leaves:
         record = by_path.get(citation_path)
         if record is None:
             print(
-                f"error: stored-leaf provision {citation_path!r} not found in "
-                f"{args.provisions}",
+                f"error: stored-leaf provision {citation_path!r} not found in {args.provisions}",
                 file=sys.stderr,
             )
             return 2
@@ -707,9 +704,7 @@ def _cmd_generate_anchors(args: argparse.Namespace) -> int:
     written = write_anchors_jsonl(args.output, anchors)
     confidence_split: dict[str, int] = {}
     for anchor in anchors:
-        confidence_split[anchor.confidence] = (
-            confidence_split.get(anchor.confidence, 0) + 1
-        )
+        confidence_split[anchor.confidence] = confidence_split.get(anchor.confidence, 0) + 1
     print(
         json.dumps(
             {
@@ -1362,6 +1357,7 @@ def _cmd_extract_ecfr(args: argparse.Namespace) -> int:
             graphic_transcriptions=graphic_transcriptions,
             include_appendices=args.include_appendices,
             mark_section_images=args.mark_section_images,
+            keep_empty_cells=args.keep_empty_cells,
         )
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
@@ -1434,6 +1430,7 @@ def _cmd_extract_usc(args: argparse.Namespace) -> int:
         allowed_citation_paths=allowed_citation_paths,
         prior_release_point=args.prior_release_point,
         law_text_only=args.law_text_only,
+        numbered_lines=args.numbered_lines,
     )
     print(
         json.dumps(
@@ -1636,6 +1633,7 @@ def _cmd_extract_nz_legislation(args: argparse.Namespace) -> int:
         expression_date=expression_date,
         limit=args.limit,
         table_clauses=tuple(args.table_clauses or ()),
+        own_lines=args.label_lines == "own",
     )
     print(json.dumps(_nz_legislation_report_json(report), indent=2, sort_keys=True))
     return (
@@ -3292,15 +3290,12 @@ def _extract_state_statute_source(
             bill_html_url=_optional_text(options.get("bill_html_url"))
             or source.source_url
             or MISSISSIPPI_HB1_HTML_URL,
-            bill_pdf_url=_optional_text(options.get("bill_pdf_url"))
-            or MISSISSIPPI_HB1_PDF_URL,
-            signing_url=_optional_text(options.get("signing_url"))
-            or MISSISSIPPI_HB1_SIGNING_URL,
+            bill_pdf_url=_optional_text(options.get("bill_pdf_url")) or MISSISSIPPI_HB1_PDF_URL,
+            signing_url=_optional_text(options.get("signing_url")) or MISSISSIPPI_HB1_SIGNING_URL,
             rate_guidance_url=_optional_text(options.get("rate_guidance_url"))
             or MISSISSIPPI_DOR_RATES_URL,
             tax_year=_optional_int(options.get("tax_year")) or 2026,
-            request_delay_seconds=_optional_float(options.get("request_delay_seconds"))
-            or 0.05,
+            request_delay_seconds=_optional_float(options.get("request_delay_seconds")) or 0.05,
             timeout_seconds=_optional_float(options.get("timeout_seconds")) or 90.0,
             request_attempts=_optional_int(options.get("request_attempts")) or 3,
             legislature_verify_ssl=_optional_bool(
@@ -3328,9 +3323,7 @@ def _extract_state_statute_source(
             request_delay_seconds=_optional_float(options.get("request_delay_seconds")) or 0.25,
             timeout_seconds=_optional_float(options.get("timeout_seconds")) or 30.0,
             request_attempts=_optional_int(options.get("request_attempts")) or 2,
-            repeal_authority_2021_url=_optional_text(
-                options.get("repeal_authority_2021_url")
-            ),
+            repeal_authority_2021_url=_optional_text(options.get("repeal_authority_2021_url")),
             repeal_acceleration_2023_url=_optional_text(
                 options.get("repeal_acceleration_2023_url")
             ),
@@ -3632,10 +3625,7 @@ def _extract_state_statute_source(
             full_chapter_url=_optional_text(options.get("full_chapter_url"))
             or "https://legislature.vermont.gov/statutes/fullchapter/32/151",
             acts_registry_url=_optional_text(options.get("acts_registry_url"))
-            or (
-                "https://legislature.vermont.gov/"
-                "bill/loadBillActsAffectingStatutes/2026"
-            ),
+            or ("https://legislature.vermont.gov/bill/loadBillActsAffectingStatutes/2026"),
             act_152_url=_optional_text(options.get("act_152_url"))
             or (
                 "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT152/"
@@ -3646,8 +3636,7 @@ def _extract_state_statute_source(
                 "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT164/"
                 "ACT164%20As%20Enacted.pdf"
             ),
-            request_delay_seconds=_optional_float(options.get("request_delay_seconds"))
-            or 0.1,
+            request_delay_seconds=_optional_float(options.get("request_delay_seconds")) or 0.1,
             timeout_seconds=_optional_float(options.get("timeout_seconds")) or 90.0,
             request_attempts=_optional_int(options.get("request_attempts")) or 3,
             verify_ssl=_optional_bool(options.get("verify_ssl"), default=True),
@@ -4721,8 +4710,7 @@ def _load_nycrr_adopted_amendments(
                 text_end=str(raw_amendment["text_end"]),
                 adoption_confirmation=str(raw_amendment["adoption_confirmation"]),
                 clause_headings={
-                    str(label): str(clause["heading"])
-                    for label, clause in raw_clauses.items()
+                    str(label): str(clause["heading"]) for label, clause in raw_clauses.items()
                 },
                 required_text={
                     str(label): tuple(str(value) for value in clause.get("required_text", ()))
@@ -5730,9 +5718,7 @@ _COMMAND_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     (
         "Extract: manifest-driven official documents (any jurisdiction)",
-        (
-            "extract-official-documents",
-        ),
+        ("extract-official-documents",),
     ),
     (
         "Extract: US states and localities",
@@ -5846,9 +5832,7 @@ def _build_command_index(
             helps[name] = getattr(pseudo_action, "help", None) or ""
 
     # Aliases share their canonical command's parser object.
-    canonical_by_parser_id = {
-        id(sub.choices[name]): name for name in labels if name in sub.choices
-    }
+    canonical_by_parser_id = {id(sub.choices[name]): name for name in labels if name in sub.choices}
     canonical: list[str] = []
     aliases: dict[str, str] = {}
     for name, subparser in sub.choices.items():
@@ -6083,7 +6067,16 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "Leave a marker with the public address where a section prints a picture. "
-            "Without it the section's text says nothing of the picture."
+            "Without it the section's text says nothing of the picture. A picture that "
+            "--graphic-transcriptions names is saved, and its text takes the marker's place."
+        ),
+    )
+    extract_ecfr_cmd.add_argument(
+        "--keep-empty-cells",
+        action="store_true",
+        help=(
+            "Leave an empty table cell its place between the separators. Without it the "
+            "cells after it move into the wrong column."
         ),
     )
     extract_ecfr_cmd.add_argument("--allow-incomplete", action="store_true")
@@ -6143,6 +6136,14 @@ def build_parser() -> argparse.ArgumentParser:
             "Keep all of the law's text and nothing else in the rows: the House's footnotes "
             "go to the metadata, text beside a paragraph block stays, and a second "
             "provision with the same number has no row of its own (its parent's row says so)."
+        ),
+    )
+    extract_usc_cmd.add_argument(
+        "--numbered-lines",
+        action="store_true",
+        help=(
+            "Start nested provisions on separate lines. For captures, use both "
+            "--numbered-lines and --law-text-only to keep text beside paragraph blocks."
         ),
     )
     extract_usc_cmd.add_argument("--allow-incomplete", action="store_true")
@@ -6205,8 +6206,7 @@ def build_parser() -> argparse.ArgumentParser:
         "extract-am-arlis",
         help="Extract hash-pinned Armenian legal acts from local ARLIS HTML snapshots.",
         description=(
-            "Extract hash-pinned Armenian ARLIS statutes or regulations from local HTML "
-            "snapshots."
+            "Extract hash-pinned Armenian ARLIS statutes or regulations from local HTML snapshots."
         ),
     )
     extract_am_cmd.add_argument("--base", type=Path, required=True)
@@ -6281,6 +6281,17 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "PCO id of a schedule provision that prints numbered clauses as the rows of one "
             "table. Each clause also gets a row of its own."
+        ),
+    )
+    extract_nz_cmd.add_argument(
+        "--label-lines",
+        choices=("own", "joined"),
+        required=True,
+        help=(
+            "own: a heading or label below a line that starts with '(' gets a line of its own; "
+            "choose it for a new capture. joined restores the older line breaks. "
+            "To rebuild 2026-06-16-rulespec-nz-pco use the library with "
+            "publisher_spans=False, history_notes=False and own_lines=False."
         ),
     )
     extract_nz_cmd.add_argument("--allow-incomplete", action="store_true")
@@ -6738,9 +6749,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     extract_new_york_sections_cmd.add_argument("--source-dir", type=Path)
     extract_new_york_sections_cmd.add_argument("--download-dir", type=Path)
-    extract_new_york_sections_cmd.add_argument(
-        "--source-as-of", "--as-of", dest="source_as_of"
-    )
+    extract_new_york_sections_cmd.add_argument("--source-as-of", "--as-of", dest="source_as_of")
     extract_new_york_sections_cmd.add_argument("--expression-date")
     extract_new_york_sections_cmd.add_argument(
         "--api-key-env",
@@ -6750,12 +6759,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--api-base-url",
         default="https://legislation.nysenate.gov",
     )
-    extract_new_york_sections_cmd.add_argument(
-        "--allow-incomplete", action="store_true"
-    )
-    extract_new_york_sections_cmd.set_defaults(
-        func=_cmd_extract_new_york_openleg_sections
-    )
+    extract_new_york_sections_cmd.add_argument("--allow-incomplete", action="store_true")
+    extract_new_york_sections_cmd.set_defaults(func=_cmd_extract_new_york_openleg_sections)
 
     extract_nyc_admin_code_cmd = sub.add_parser(
         "extract-nyc-admin-code",
@@ -7113,9 +7118,7 @@ def build_parser() -> argparse.ArgumentParser:
     extract_nycrr_parts_cmd.add_argument("--base", type=Path, required=True)
     extract_nycrr_parts_cmd.add_argument("--version", required=True)
     extract_nycrr_parts_cmd.add_argument("--manifest", type=Path, required=True)
-    extract_nycrr_parts_cmd.add_argument(
-        "--source-as-of", "--as-of", dest="source_as_of"
-    )
+    extract_nycrr_parts_cmd.add_argument("--source-as-of", "--as-of", dest="source_as_of")
     extract_nycrr_parts_cmd.add_argument("--expression-date")
     extract_nycrr_parts_cmd.add_argument("--delay-seconds", type=float, default=0.25)
     extract_nycrr_parts_cmd.add_argument("--retry-attempts", type=int, default=4)
@@ -7353,8 +7356,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--output",
         type=Path,
         required=True,
-        help="Anchors JSONL to write (mirror the provisions layout under "
-        "data/corpus/anchors/).",
+        help="Anchors JSONL to write (mirror the provisions layout under data/corpus/anchors/).",
     )
     generate_anchors.add_argument(
         "--target",
@@ -7420,12 +7422,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     load_anchors_supabase.add_argument("--chunk-size", type=int, default=500)
     load_anchors_supabase.add_argument("--dry-run", action="store_true")
-    load_anchors_supabase.add_argument(
-        "--service-key-env", default=DEFAULT_SERVICE_KEY_ENV
-    )
-    load_anchors_supabase.add_argument(
-        "--access-token-env", default=DEFAULT_ACCESS_TOKEN_ENV
-    )
+    load_anchors_supabase.add_argument("--service-key-env", default=DEFAULT_SERVICE_KEY_ENV)
+    load_anchors_supabase.add_argument("--access-token-env", default=DEFAULT_ACCESS_TOKEN_ENV)
     load_anchors_supabase.set_defaults(func=_cmd_load_anchors_supabase)
 
     build_navigation = sub.add_parser(
@@ -8070,7 +8068,10 @@ def _corpus_wide_prefixes(args: argparse.Namespace, command: str) -> list[Path]:
             # another name in the lock that names it.
             if (scope := scope_for_path(_name_in(repo, path) or entry.path)) is not None
             # analytics globs "<version>.json" and "<version>-*.json"
-            and (fnmatch.fnmatchcase(scope[2], version) or fnmatch.fnmatchcase(scope[2], f"{version}-*"))
+            and (
+                fnmatch.fnmatchcase(scope[2], version)
+                or fnmatch.fnmatchcase(scope[2], f"{version}-*")
+            )
             and (not jurisdictions or scope[0] in jurisdictions)
             and (not document_classes or scope[1] in document_classes)
         ]
