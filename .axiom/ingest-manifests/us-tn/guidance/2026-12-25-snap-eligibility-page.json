@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tn/guidance/2026-12-25-snap-eligibility-page.json",
+      "sha256": "88217d5dce381295aef74b82bb7371181eec4c32ff9064def45a97f7a3179c3a"
+    },
+    {
+      "path": "data/corpus/inventory/us-tn/guidance/2026-12-25-snap-eligibility-page.json",
+      "sha256": "fe2169304078616c88b168f095a72f796a76a539c5512923b56af6b5367b6239"
+    },
+    {
+      "path": "data/corpus/provisions/us-tn/guidance/2026-12-25-snap-eligibility-page.jsonl",
+      "sha256": "52f1b8a9e1413af3c7300a5d046185f7ecac9a9ac30f091a622d156e90b0e159"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-25-snap-eligibility-page/official-documents/us-tn-dhs-snap-eligibility-information.html",
+      "sha256": "c839ccd49e283195ceeb10f9510213f6ca75ba0375d40541206ff435f90ffd3d"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-25-snap-eligibility-page/provenance/us-tn-dhs-snap-eligibility-information.json",
+      "sha256": "197883946d5155ff818f761a8746a0b8c9b881bfe2b5ae89488ae62c18dfa5f2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6d8f9ef669d8232db6a40afa2aeadeb64a2fd5ac",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-eligibility-page --manifest manifests/us-tn-guidance-snap-eligibility-page.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-tn.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 12,
+    "missing_count": 0,
+    "provision_count": 12,
+    "source_count": 12
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T21:49:30.536393+00:00",
+  "jurisdiction": "us-tn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "qhCGvB0iDNjWTDUg1RbvQXj4E8MwMRIffWpzWQe6bRoVrJJrVJHAxZu7f9Hcc5n2mIvotGXPh7JbureREkyZBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-eligibility-page"
+}

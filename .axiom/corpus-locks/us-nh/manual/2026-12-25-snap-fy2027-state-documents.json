@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nh",
+  "document_class": "manual",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-nh/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "c0991bdb3465c1ffa0744ec3d26e8f7ee21361f2692f49b749b73c47c5d069f0", "size": 339},
+    {"path": "data/corpus/inventory/us-nh/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "5211a2bd5a8398640e592951c65176ef6e2e6953f9d876340270e211557d75ca", "size": 75560},
+    {"path": "data/corpus/provisions/us-nh/manual/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "e6475d664fb83865bae50e5d6fbe4f38101da6732241562b127ffbc5e0646f65", "size": 101731},
+    {"path": "data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-601-table-e-snap-maximum-monthly-income-limits-fsm--edition-2026-10.html", "sha256": "52eae654f20be0688f6bad85914e58a511b7b7429eea026e1208894cc8be41dd", "size": 47515},
+    {"path": "data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-601-table-i-snap-deductions-fsm--edition-2026-10.html", "sha256": "62c5538537e8970f9a832da6cffa32718e176ae36fc9b93a3298082c47675684", "size": 27338},
+    {"path": "data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-nh-dhhs-sr-26-26.html", "sha256": "4c0e050595c29450ed16d497ab9897e8c9c62a23bd6e0f3dbec9deaf6b472a1b", "size": 116053},
+    {"path": "data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-601-table-e-snap-maximum-monthly-income-limits-fsm--edition-2026-10.json", "sha256": "6902fa93bc583e31e2f61d40f1f49b27e8dcb30d3fe0e8b5c1102fb6e2f7e13e", "size": 656},
+    {"path": "data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-601-table-i-snap-deductions-fsm--edition-2026-10.json", "sha256": "8a25cf93fc3c7c481cab6d8eefd42a6d4a494f6eec675f0265ba02676726e4cf", "size": 599},
+    {"path": "data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/provenance/us-nh-dhhs-sr-26-26.json", "sha256": "20f4064af479730a80feea1eb5e9e29541bb7efc90db316ac9c777a2b2186fb0", "size": 532}
+  ]
+}
