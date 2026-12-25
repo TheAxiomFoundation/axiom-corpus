@@ -260,9 +260,9 @@ def parse_pennsylvania_unconsolidated_article_html(
         # decides: the law's place, or without any the last line of the history, or without
         # history the heading ("This section is hereby repealed.").
         notice = law or (history[-1] if history else heading) or ""
-        if not status and "added" not in notice:
-            notice = notice.replace(", effective immediately", "")
-            status = section_label(None, notice, "repealed")
+        if not status and "added" not in notice.lower():
+            notice = re.sub(", effective immediately", "", notice, flags=re.I)
+            status = section_label(None, notice, "repealed", "expired")
         provisions.append(
             PennsylvaniaUnconsolidatedProvision(
                 kind="section",

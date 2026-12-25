@@ -380,7 +380,27 @@ def test_alabama_section_status(title, content, history, expected):
             "until amended or repealed by the board.</p>",
             None,
         ),
-        # Made up: a tax year to come, and a day that no calendar has.
+        (
+            "45-35-60",
+            "Salary and Expense Allowance. (Repealed Effective 6/1/25)",
+            "<p>REPEALED BY ACT 2025-132, EFFECTIVE JUNE 1, 2025.</p>",
+            "repealed",
+        ),
+        # Made up: another word that ends in "repealed", a day in the former law, a day after an
+        # abbreviation, a tax year to come, and a day that no calendar has.
+        ("1-1-1", "Fees. Unrepealed by Act 2020-1.", "<p>There is levied a fee.</p>", None),
+        (
+            "1-1-1",
+            "Fees.",
+            "<p>REPEALED BY ACT 2023-1.</p><p>The fee is effective January 1, 2030.</p>",
+            "repealed",
+        ),
+        (
+            "1-1-1",
+            "Fees.",
+            "<p>REPEALED BY ACT 2023-1, p. 5, EFFECTIVE JULY 1, 2030.</p><p>Law.</p>",
+            None,
+        ),
         (
             "1-1-1",
             "(Repealed for Taxable Years Beginning on or After January 1, 2030.) Fees.",
@@ -401,6 +421,60 @@ def test_alabama_printed_section_status(section, title, content, expected):
     )
     metadata = _alabama_metadata(node, _content_text(node.content_html), "2026-07-02")
     assert metadata.get("status") == expected
+
+
+# As printed in July 2026. The former law of 40-9-39.4 is shortened.
+@pytest.mark.parametrize(
+    ("section", "title", "content", "day_before", "day"),
+    [
+        (
+            "45-5-60.01",
+            "Additional Expense Allowance; Compensation.",
+            "<p>REPEALED BY ACT 2024-183, EFFECTIVE JANUARY 18, 2027.</p>",
+            "2027-01-17",
+            "2027-01-18",
+        ),
+        (
+            "25-4-121",
+            "Maximization of Unemployment Compensation Benefits During a Statewide State of "
+            "Emergency.",
+            "<p>THIS SECTION WAS REPEALED IN THE 2022 REGULAR SESSION BY ACT 2022-197 EFFECTIVE "
+            "JULY 1, 2022. THIS IS NOT IN THE CURRENT CODE SUPPLEMENT.</p>",
+            "2022-06-30",
+            "2022-07-01",
+        ),
+        (
+            "2-6-31",
+            "Use of Proceeds from Sale of Bonds.",
+            "<p>Repealed by Act 2011-575, p. 1231, &sect;30, effective June 9, 2011.</p>",
+            "2011-06-08",
+            "2011-06-09",
+        ),
+        (
+            "45-4-60",
+            "Office of Coroner Abolished.",
+            "<p>Repealed Act 2015-321 effective June 3, 2015.</p>",
+            "2015-06-02",
+            "2015-06-03",
+        ),
+        (
+            "40-9-39.4",
+            "Specified Community Foundation Entities. (Repealed by Act 2026-510, Effective Jan. 1, "
+            "2027)",
+            "<p><b>THIS SECTION WAS REPEALED BY ACT 2026-510, EFFECTIVE JANUARY 1, 2027.</b></p>"
+            "<p>(a) All of the following entities are exempted from sales and use taxes:</p>",
+            "2026-12-31",
+            "2027-01-01",
+        ),
+    ],
+)
+def test_alabama_repeal_counts_from_its_day(section, title, content, day_before, day):
+    node = AlabamaNode(
+        code_id="S1", display_id=section, title=f"Section {section} {title}", content_html=content
+    )
+    body = _content_text(content)
+    assert _alabama_metadata(node, body, day_before).get("status") is None
+    assert _alabama_metadata(node, body, day)["status"] == "repealed"
 
 
 @pytest.mark.parametrize(

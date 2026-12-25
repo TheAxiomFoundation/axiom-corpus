@@ -41,19 +41,17 @@ _PREFIX_RE = re.compile(
 # What the publisher adds to a repeal notice and the shared status rule doesn't know. Only
 # the status is decided without it: the stored text keeps every word.
 _NOTICE_NOTE_RE = re.compile(
-    r"IN THE \d{4} (?:REGULAR|FIRST SPECIAL|SECOND SPECIAL) SESSION"
-    r"|THIS IS NOT IN THE CURRENT CODE SUPPLEMENT"
-    r"|As to effective date,? see the Code Commissioner’s Notes(?: in the (?:code )?supplement)?"
+    r"As to effective date,? see the Code Commissioner’s Notes(?: in the (?:code )?supplement)?"
     r"|upon enactment by 35th jurisdiction of the Interstate Compact for Juveniles"
 )
-# A repeal that the publisher prints in the title or above the former text, and its day.
+# A repeal that the publisher prints in the title or above the former text. Its day follows.
 _ACT_NOTICE_RE = re.compile(
-    r"(?:T?HIS (?:CODE )?SECTION (?:WAS )?)?REPEALED (?:IN THE \d{4} [A-Z ]+ SESSION )?"
-    r"(?:(?:BY|PER) ACT \d{4}-\d+|(?=EFFECTIVE\b|FOR TAXABLE YEARS\b))(?P<when>[^.\n]*)",
+    r"\b(?:T?HIS (?:CODE )?SECTION (?:WAS )?)?REPEALED (?:IN THE \d{4} [A-Z ]+ SESSION )?"
+    r"(?:(?:BY|PER) ACT \d{4}-\d+|(?=EFFECTIVE\b|FOR TAXABLE YEARS\b))(?P<when>.*)",
     re.I,
 )
 _REPEAL_DAY_RE = re.compile(
-    r"\b(?:EFFECTIVE|BEGINNING|AFTER) ([A-Z]+ \d{1,2}, \d{4})(?!,? UNLESS\b)", re.I
+    r"\b(?:EFFECTIVE|BEGINNING|AFTER) ([A-Z]{3})[A-Z]*\.? (\d{1,2}, \d{4})(?!,? UNLESS\b)", re.I
 )
 _TITLE_10_NOTICE = "All provisions of Title 10 have been repealed or transferred to Title 10A"
 _SECTION_SIGN_RE = re.compile(r"&(?:amp;)?sect;")
@@ -881,26 +879,27 @@ def _alabama_status(node: AlabamaNode, body: str | None, as_of: str) -> str | No
         # A chapter or an article prints only its title, such as "Repealed. Aeronautics."
         return "repealed" if "repealed" in (node.title or "").lower() else None
     notice = _SECTION_SIGN_RE.sub("§", body or "").replace(_TITLE_10_NOTICE, "Repealed")
-    if status := section_label(node.heading, _NOTICE_NOTE_RE.sub("", notice), "repealed"):
-        return status
-    # The former text often stays below a notice. The section is repealed if the day has come.
-    notices = [*_ACT_NOTICE_RE.finditer(node.heading or "")]
-    if above := _ACT_NOTICE_RE.match(notice):
-        notices.append(above)
-    past = [_alabama_repeal_is_past(found["when"], as_of) for found in notices]
-    return "repealed" if past and all(past) else None
+    whole = section_label(node.heading, _NOTICE_NOTE_RE.sub("", notice), "repealed")
+    # The former text often stays below a notice, and the shared rule doesn't compare days.
+    # So the section is repealed only if no notice names a day that is still to come.
+    found = (_ACT_NOTICE_RE.search(node.heading or ""), _ACT_NOTICE_RE.match(notice))
+    whens = [match["when"] for match in found if match] + ([notice] if whole else [])
+    past = [_alabama_repeal_is_past(when, as_of) for when in whens]
+    if False in past:
+        return None
+    return "repealed" if whole or (past and all(past)) else None
 
 
-def _alabama_repeal_is_past(when: str, as_of: str) -> bool:
-    """Whether a repeal had taken effect on ``as_of``. A day that can't be read had not come."""
+def _alabama_repeal_is_past(when: str, as_of: str) -> bool | None:
+    """Whether a repeal had taken effect on ``as_of``, or None if its day can't be read."""
     if not re.search(r"\b(?:effective|years)\b", when, re.I):
         return True
     if (day := _REPEAL_DAY_RE.search(when)) is None:
-        return False
+        return None
     try:
-        return datetime.strptime(day[1], "%B %d, %Y").date().isoformat() <= as_of
+        return datetime.strptime(" ".join(day.groups()), "%b %d, %Y").date().isoformat() <= as_of
     except ValueError:
-        return False
+        return None
 
 
 def _alabama_source_url(node: AlabamaNode) -> str:

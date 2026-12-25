@@ -278,6 +278,14 @@ def test_pennsylvania_unconsolidated_section_status():
     <p>(312 repealed July 7, 2005, P.L.149, No.40)</p>
     <div class="Comment">19710002u313s</div>
     <p>Section 313. Repealed laws.</p>
+    <div class="Comment">19710002u314s</div>
+    <p>Section 314. Loans.</p>
+    <p>(314 REPEALED AND ADDED July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u315s</div>
+    <p>Section 315. Loans.</p>
+    <p>(315 REPEALED July 7, 2005, P.L.149, No.40, EFFECTIVE IMMEDIATELY)</p>
+    <div class="Comment">19710002u316s</div>
+    <p>Section 316. Loans.--Expired, effective immediately.</p>
     <div class="Comment">19710002u302.2s</div>
     <p>Section 302.2.&nbsp;&nbsp;Imposition of Tax.--(302.2 repealed Aug. 4, 1991, P.L.97, No.22)</p>
     </div>"""
@@ -297,6 +305,9 @@ def test_pennsylvania_unconsolidated_section_status():
         "311": None,
         "312": "expired",  # The heading's own label goes before the history.
         "313": None,
+        "314": None,
+        "315": "repealed",
+        "316": "expired",
         "302.2": "repealed",  # As the act prints it.
     }
     assert more[1].body == "Repealed by Act 40, effective immediately."
