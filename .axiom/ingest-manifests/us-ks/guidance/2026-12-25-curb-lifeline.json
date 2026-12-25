@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/guidance/2026-12-25-curb-lifeline.json",
+      "sha256": "91111d0d465054be1064b9910e5cc4aaa3ce4f02aeb6315501ebe6802c357371"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/guidance/2026-12-25-curb-lifeline.json",
+      "sha256": "1f3b876c2a7ba6450cd54f43be7cfbf30d822410c83e2845194fa274b14b168e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/guidance/2026-12-25-curb-lifeline.jsonl",
+      "sha256": "45d11a246eed0a00432a57f8bf57518b524c24301f5a90de471b48ce774c44fe"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/guidance/2026-12-25-curb-lifeline/official-documents/ks-curb-lifeline-program-affordable-connectivity-program.pdf",
+      "sha256": "ec47ff38b85f64b390c2a4ac42dc12458e25a7292ea56bc0e1533cbeb980e857"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/guidance/2026-12-25-curb-lifeline/provenance/ks-curb-lifeline-program-affordable-connectivity-program.json",
+      "sha256": "51b9a9ea775380ecb07a965080d82267e510a885304ed3874a44f3f463b1b5e2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-curb-lifeline --manifest manifests/us-ks-guidance-curb-lifeline.yaml (run note: docs/ingest-runs/2026-12-25-curb-lifeline.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T12:31:28.558129+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Z+vDeHACT+ARPOHnm/oxUw1PXahqLcxynT97QH4hNJ97z6iKFlZMmyIydj75ies7/3wIFKOUsDEID0kdDIj2Ag=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-curb-lifeline"
+}

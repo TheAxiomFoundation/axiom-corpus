@@ -1,0 +1,132 @@
+{
+  "scope": "us-nc/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-nc-manual-snap-fy2027-state-documents.yaml",
+  "rows": 92,
+  "provisions_sha256": "acd63d761814c4296a49ae2d15ddeaa42da5f9772b37e9b884369ef290912b24",
+  "inventory_sha256": "854f2cb94648eb15881485f07640ed5bcc0fb25eab8bdf492cce3ede8622ed0b",
+  "coverage_sha256": "47b5268f90d14d0dd8d3ca5ca0fd76b82adb0d044ffe6ec4eee02a221fe59cfd",
+  "expect": {
+    "nc-dhhs-fns-210--edition-2026-10": {
+      "page-1": [
+        "Change #04-2026 October 01, 2026",
+        "210.01"
+      ],
+      "page-3": [
+        "Note: Homeless youth are eligible for FNS."
+      ],
+      "page-5": [
+        "through age 64 (the month before the 65th birthday"
+      ],
+      "page-7": [
+        "within 20 days of submitting a request for information about the individual",
+        "b. Presents a felony arrest warrant; or"
+      ],
+      "page-10": [
+        "FNS unit members that receive $4,750 in lottery/gambling winnings are ineligible"
+      ],
+      "page-12": [
+        "210.07 VERIFICATION AND DOCUMENTATION OF SEPARATE HOUSEHOLD STATUS"
+      ]
+    },
+    "nc-dhhs-fns-220--edition-2026-10": {
+      "page-1": [
+        "CHANGE #04-2026 OCTOBER 01, 2026",
+        "220.01 CATEGORICAL ELIGIBILITY"
+      ],
+      "page-3": [
+        "lottery/gambling winnings of $4,750 or more cannot be considered categorical eligible"
+      ],
+      "page-7": [
+        "Section 220 Change #04-2026 October 01, 2026"
+      ]
+    },
+    "nc-dhhs-fns-240--edition-2026-11": {
+      "page-1": [
+        "Change #06-2026 November 1, 2026",
+        "The DSS-8569 Consolidated Work Notice is completed",
+        "240.01 DSS-8569 CONSOLIDATED WORK NOTICE REQUIREMENTS",
+        "register the individual for work within ten calendar days of receipt of the reported change"
+      ],
+      "page-4": [
+        "DSS-8209 Medical Report"
+      ],
+      "page-5": [
+        "training program through E&T (GED, ABE, etc.)"
+      ]
+    },
+    "nc-dhhs-fns-260--edition-2026-11": {
+      "page-1": [
+        "CHANGE #06-2026 NOVEMBER 1, 2026"
+      ],
+      "page-2": [
+        "earning at least $217.50 a week"
+      ],
+      "page-9": [
+        "2. An individual who is under age 18 on the date of application, or at recertification on the first day of the new certification period, is exempt"
+      ],
+      "page-10": [
+        "6. An individual who resides in a FNS household with a child under age 14 on the date of application"
+      ],
+      "page-27": [
+        "80 hours or more in any 30 consecutive days; or"
+      ],
+      "page-34": [
+        "Workforce Innovation and Opportunity Act (WIOA)",
+        "The $321 benefit divided by $7.25 equals 44 hours"
+      ],
+      "page-35": [
+        "D. Self-initiated Community Work Experience (work sites)"
+      ]
+    },
+    "nc-dhhs-fns-360--edition-2026-10": {
+      "page-1": [
+        "CHANGE #04-2026 OCTOBER 01, 2026",
+        "1 $217 2 $217 3 $217 4 $229 5 $268 6+ $308",
+        "SUA BUA TUA 1 $659 $406 $43 2 $723 $446 $43 3 $795 $491 $43 4 $866 $536 $43 5 or more $944 $584 $43"
+      ],
+      "page-2": [
+        "1. $4,750 for FNS units with a member age 60 or older or disabled. 2. $3,000 for all other FNS units.",
+        "$769 each month",
+        "$205.66 per month"
+      ],
+      "page-4": [
+        "1 $2,660 $1,729 $1,330 2 $3,608 $2,345 $1,804",
+        "8 $9,288 $6,037 $4,644 Each additional member (+) $948 (+) $616 (+) $474",
+        "1 $306 2 $562 3 $808 4 $1,023 5 $1,217 6 $1,463 7 $1,616 8 $1,841 Each additional member (+) $225"
+      ],
+      "page-5": [
+        "1 $2,195 2 $2,976 3 $3,757 4 $4,538 5 $5,319 6 $6,100 7 $6,881 8 $7,662 Each additional member (+) $781"
+      ],
+      "page-8": [
+        "minimum monthly allotment of $25"
+      ]
+    },
+    "nc-dhhs-fns-500--edition-2026-10": {
+      "page-1": [
+        "Change #04-2026 October 01, 2026",
+        "500.01 SIMPLIFIED REPORTING CATEGORY"
+      ],
+      "page-2": [
+        "receives lottery/gambling winnings of $4,750 or more",
+        "500.04"
+      ],
+      "page-4": [
+        "500.06 DETERMINING THE DATE OF CHANGE"
+      ]
+    },
+    "nc-dhhs-fns-600--edition-2026-11": {
+      "page-1": [
+        "Change #05 2026 November 01, 2026",
+        "600.02 SNAP ELIGIBILITY"
+      ],
+      "page-2": [
+        "1. The SNAP allotment amount is $125 if",
+        "2. The SNAP allotment amount is $174 if",
+        "3. The SNAP allotment amount is $215 if"
+      ],
+      "page-6": [
+        "gambling winnings in the amount of $4,750 or more"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-25-ecfr-title-24-part-960.json",
+      "sha256": "63cd73dad354b3215f59f2c70eb462bc431223c735e7a4be2ca028b2e9a43d2a"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-25-ecfr-title-24-part-960.json",
+      "sha256": "aa8a7ce4a559e98064c9a3648016022b7cf871987468d2a1e8858d05166ed67b"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-25-ecfr-title-24-part-960.jsonl",
+      "sha256": "9c2aa9b1afad03f9275b6722c1122b2370c2c596199c3a24e6c165ee2f1cc7d8"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-ecfr-title-24-part-960/ecfr/title-24-part-960.xml",
+      "sha256": "45da6e2dbfae2b043189f0249561b31a0b2304254838206da3d35d7e88315084"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-ecfr-title-24-part-960/provenance/title-24-part-960.json",
+      "sha256": "d85f0ac63d3347fd9e9511ca986bc0dfc26a5a2b622bd5805f5ffa15589c5aad"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-ecfr --base data/corpus --version 2026-12-25-ecfr --as-of 2026-12-22 --expression-date 2026-12-22 --source-xml data/corpus/sources/us/regulation/2026-12-25-ecfr-title-24-part-960/ecfr/title-24-part-960.xml --only-title 24 --only-part 960 --mark-section-images --workers 1 --section 960.101 --section 960.102 --section 960.103 --section 960.200 --section 960.201 --section 960.202 --section 960.203 --section 960.204 --section 960.205 --section 960.206 --section 960.208 --section 960.253 --section 960.255 --section 960.257 --section 960.259 --section 960.401 --section 960.403 --section 960.407 --section 960.503 --section 960.505 --section 960.507 --section 960.509 --section 960.600 --section 960.601 --section 960.603 --section 960.605 --section 960.607 --section 960.609 --section 960.701 --section 960.703 --section 960.705 --section 960.707 (run note: docs/ingest-runs/2026-12-25-us-ecfr-title-24-part-960.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 40,
+    "missing_count": 0,
+    "provision_count": 40,
+    "source_count": 40
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-25T12:30:25.214811+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "c0Gy44WTcoBv9GQO3OefSlzpd3r+un8rJyxdy6/BgJLvuLL0RaL1uOU+/65ntwvB9+8lgTZ21l8MmKrl/OFYCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-ecfr-title-24-part-960"
+}

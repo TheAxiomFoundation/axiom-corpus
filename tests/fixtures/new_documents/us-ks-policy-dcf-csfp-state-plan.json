@@ -1,0 +1,39 @@
+{
+  "manifest": "manifests/us-ks-policy-dcf-csfp-state-plan.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-dcf-csfp-state-plan",
+    "--manifest",
+    "manifests/us-ks-policy-dcf-csfp-state-plan.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-us-ks-dcf-csfp-state-plan.md",
+  "documents": {
+    "ks-dcf-csfp-state-plan": "us-ks/policy/dcf/csfp-state-plan"
+  },
+  "scope": "us-ks/policy/2026-12-25-dcf-csfp-state-plan",
+  "rows": 10,
+  "provisions_sha256": "1d9f8956837ab38a9c0834c4d775758b9d6b98ee147b3eab47fe394049737a25",
+  "inventory_sha256": "5ea1c2104a3e926b842a7123326305d15c039f0223fedaa4b042bfd3cdbaeca2",
+  "coverage_sha256": "9adc2df5f358c52716f968b74a932535f16a1f6ba8c1f248e5e1a33c07d19095",
+  "expect": {
+    "ks-dcf-csfp-state-plan": {
+      "page-1": [
+        "increases income eligibility guidelines from 130 percent of the U.S. Federal Poverty Guidelines to 150 percent"
+      ],
+      "page-2": [
+        "Effective April 11, 2025"
+      ],
+      "page-3": [
+        "Adults 60 years of age or older are eligible for CSFP if their household income is at or below 150% of the Federal Poverty Guidelines"
+      ],
+      "page-4": [
+        "Household income refers to gross income before deductions",
+        "Low Income Subsidy Program, or • Medicare Savings Programs"
+      ],
+      "page-7": [
+        "Certification will be for a period of three years, with reviews required annually"
+      ]
+    }
+  }
+}
