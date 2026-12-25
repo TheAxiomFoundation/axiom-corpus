@@ -2487,6 +2487,11 @@ def _assert_refused(tmp_path: Path, html: str, reason: str) -> None:
         ('{"wgRevisionId":42};a={}', _NO_FORM),
         ('{"wgRevisionId":42}/* a */', _NO_FORM),
         ('[{"wgRevisionId":42}]', _NO_FORM),
+        ('{"wgRevisionId":42,"a":NaN}', _NO_FORM),
+        ('{"wgRevisionId":42,"a":-Infinity}', _NO_FORM),
+        pytest.param(
+            '{"wgRevisionId":42,"a":' + "[" * 200_000 + "]" * 200_000 + "}", _NO_FORM, id="deep"
+        ),
     ],
 )
 def test_settings_that_do_not_give_the_pinned_revision_once_are_refused(
@@ -2517,6 +2522,8 @@ def test_settings_that_do_not_give_the_pinned_revision_once_are_refused(
         f"{_OPENING.replace('var cookie', 'a();var cookie')}{_CONFIG_42}{_ENDING}",
         _SCRIPT_42.replace('"ready"};', '"ready"};a();b={};'),
         _SCRIPT_42.replace('["site"];', '["site"];a();b=[];'),
+        _SCRIPT_42.replace('"ready"};', "NaN};"),
+        _SCRIPT_42.replace('["site"];', "[Infinity];"),
         _SCRIPT_42.replace('className="', 'className="a";b="', 1),
         _SCRIPT_42.replace('className="', 'className="\\"', 1),
         # The words stand in a comment, a string, a regular expression or a template.
@@ -2545,6 +2552,11 @@ def test_a_startup_script_of_any_other_form_is_refused(tmp_path: Path, script: s
         _page(f"<noscript><script>{_SCRIPT_42}</script></noscript>"),
         _page(f"<template><script>{_SCRIPT_42}</script></template>"),
         _page(f"<script>a();</script><script>{_SCRIPT_42}</script>"),
+        _page(f"<object><script>a();</script></object><script>{_SCRIPT_42}</script>"),
+        _page("<title>a</title>").replace(
+            "</html>", f"<head><script>{_SCRIPT_42}</script></head></html>"
+        ),
+        _page(f"<script>{_SCRIPT_42}</script>").replace("</html>", "<head></head></html>"),
         *(
             _page(f"<script {attribute}>{_SCRIPT_42}</script>")
             for attribute in ('type="text/plain"', 'type="text/javascript"', 'src="a.js"', "async")
@@ -2583,6 +2595,22 @@ def test_a_page_that_names_the_revision_id_a_second_time_is_refused(
     script = f"<script>{_SCRIPT_42}</script>"
     _assert_refused(in_head, _page(f"{script}{second}"), _NAMED_TWICE)
     _assert_refused(in_body, _page(script, second), _NAMED_TWICE)
+
+
+def test_the_count_covers_the_part_of_a_truncated_page_that_is_cut_off() -> None:
+    source = IsraelOpenLawSource.from_mapping(_truncated_mapping(source_revision_id=42))
+    supplement = (source.supplement_files[0], SAMPLE_SUPPLEMENT_HTML.encode("utf-8"))
+    page = SAMPLE_TRUNCATED_HTML.replace(
+        "  <body>\n", f"  <head><script>{_SCRIPT_42}</script></head>\n  <body>\n"
+    )
+    assert parse_israel_openlaw_document(
+        source=source, primary_html=page.encode("utf-8"), supplements=(supplement,)
+    )
+    page = page.replace("</body>", '<script>mw.config.set("wgRevisionId",99);</script></body>')
+    with pytest.raises(ValueError, match=_NAMED_TWICE):
+        parse_israel_openlaw_document(
+            source=source, primary_html=page.encode("utf-8"), supplements=(supplement,)
+        )
 
 
 @pytest.mark.parametrize(

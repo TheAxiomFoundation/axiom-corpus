@@ -986,6 +986,8 @@ def parse_israel_openlaw_document(
     provisions: list[IsraelOpenLawProvision] = []
 
     primary_text = primary_html.decode("utf-8", "replace")
+    # Checked before the cut below, so that nothing in the file goes uncounted.
+    _require_revision_id(primary_text, source)
     truncated_at = primary_text.find(_TRUNCATION_MARKER)
     if truncated_at >= 0:
         if source.render_truncated_after_section is None:
@@ -1101,7 +1103,6 @@ def _parse_fragment(
     parsed: list[IsraelOpenLawProvision] = []
 
     if primary:
-        _require_revision_id(html, soup, source)
         publication_history = _require_source_identity(root, source)
         parsed.append(
             IsraelOpenLawProvision(
@@ -1618,42 +1619,54 @@ def _strip_hebrew_punctuation(value: str) -> str:
     return normalized.strip()
 
 
+def _refuse_constant(name: str) -> object:
+    """Refuse NaN and the infinities, which Python reads and JSON does not have."""
+    raise ValueError(f"{name} is not a JSON value")
+
+
 def _startup_settings(soup: BeautifulSoup) -> tuple[tuple[str, object], ...] | None:
     """Return the settings in the page's startup script, or None if it has another form.
 
-    The script must be the first one directly in the page's head, have no attributes, and
-    match the known form from end to end.  Each of its three values must be one whole JSON value, so
-    no other code fits between them.
+    The script must be the first one in the file, stand directly in the file's only head,
+    have no attributes, and match the known form from end to end.  That is judged on the
+    page as lxml parses it.  Each of the script's three values must be one whole JSON
+    value, so no other code fits between them.
     """
-    script = soup.select_one("html > head > script")
-    if script is None or script.attrs:
+    heads = soup.find_all("head")
+    script = soup.find("script")
+    if len(heads) != 1 or not isinstance(script, Tag):
+        return None
+    if script.parent is not heads[0] or script.attrs:
         return None
     match = _STARTUP_SCRIPT_RE.fullmatch(script.get_text())
     if match is None:
         return None
     # Pairs keep a repeated name, and a number such as 42.0 stays text, not the integer 42.
-    decoder = json.JSONDecoder(object_pairs_hook=tuple, parse_float=str)
+    decoder = json.JSONDecoder(
+        object_pairs_hook=tuple, parse_float=str, parse_constant=_refuse_constant
+    )
     try:
         settings = decoder.decode(match["settings"])
-        json.loads(match["states"])
-        json.loads(match["modules"])
-    except ValueError:
+        decoder.decode(match["states"])
+        decoder.decode(match["modules"])
+    except (ValueError, RecursionError):
         return None
     return cast(tuple[tuple[str, object], ...], settings)
 
 
-def _require_revision_id(html: str, soup: BeautifulSoup, source: IsraelOpenLawSource) -> None:
+def _require_revision_id(html: str, source: IsraelOpenLawSource) -> None:
     """Refuse a render that is not the page revision the manifest pins.
 
-    The file must spell the setting's name once, and the startup script must set it to the
-    pinned integer.  This reads the page and does not run it: a script that builds the name
-    from parts goes unseen.  The manifest's sha256 is what fixes the file's bytes.
+    The whole file, with any part that is later cut off, must spell the setting's name
+    once, and the startup script must set it to the pinned integer.  This reads the page
+    and does not run it: a script that builds the name from parts, or writes it with an
+    escape, goes unseen.  The manifest's sha256 is what fixes the file's bytes.
     """
     pinned = source.source_revision_id
     if pinned is None:
         return
     mismatch = f"Israel source {source.source_id} revision mismatch: manifest pins {pinned}"
-    settings = _startup_settings(soup)
+    settings = _startup_settings(BeautifulSoup(html, "lxml"))
     if settings is None:
         raise ValueError(f"{mismatch}, and the page has no startup script of the known form")
     rendered = [value for name, value in settings if name == _REVISION_ID_KEY]
