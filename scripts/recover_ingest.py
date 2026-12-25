@@ -242,7 +242,8 @@ def _uscode_records(
     for row in rows:
         _assert_xml_kind(row, "uscode-olrc-xml")
         xml = decode_uslm_bytes(row.path.read_bytes())
-        document = parse_uslm_title(xml, title=entry.get("title"))
+        options = {key: entry[key] for key in ("numbered_lines", "law_text_only") if key in entry}
+        document = parse_uslm_title(xml, title=entry.get("title"), **options)
         inventory = _build_usc_inventory(
             document,
             run_id=None,
