@@ -269,3 +269,23 @@ def test_rebuild_refuses_to_write_a_queue_that_lost_a_row_or_a_family() -> None:
     stripped = {key: value for key, value in rebuilt_plan.items() if key != "additional_families"}
     with pytest.raises(SystemExit, match="drop additional_families from 1 rows: us-in"):
         ccdf.refuse_if_rows_lost([kept, plan], [kept, stripped])
+
+
+def test_followup_manifests_keep_committed_bytes(monkeypatch: pytest.MonkeyPatch) -> None:
+    queue = committed_queue()
+    paths = (REPO_ROOT / "manifests").glob("us-*-ccdf-state-plan-appendix-fy2025-2027.yaml")
+    urls = {
+        path.name.split("-")[1]: yaml.safe_load(path.read_text())["documents"][0]["source_url"]
+        for path in paths
+    }
+    compared = []
+
+    def compare(path: Path, data: str) -> int:
+        assert path.read_bytes() == data.encode(), path.name
+        compared.append(path)
+        return len(data)
+
+    monkeypatch.setattr(Path, "write_text", compare)
+    assert ccdf.build_appendices(queue, urls) == 51
+    assert ccdf.build_amendments(queue) == 11
+    assert len(set(compared)) == 62

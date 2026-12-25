@@ -278,7 +278,7 @@ RESOLUTIONS: dict[str, dict] = {
     "dc": {"status": "agent_ready", "url": "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/CCDF%20FFY%202025-2027%20For%20District%20of%20Columbia.pdf",
                "index": "https://osse.dc.gov/publication/dc-child-care-and-development-fund", "version": "Initial Plan", "plan_status": "Approved as of 2024-11-09 (amendment 1 and 2 approval letters posted separately, not taken)"},
     "fl": {"status": "agent_ready", "url": "https://www.fldoe.org/file/20628/2025-2027CCDFStatePlan.pdf",
-               "index": "https://www.fldoe.org/schools/early-learning/rep-pol-guide/ccdf-plan.stml", "version": "Initial Plan", "plan_status": "Approved as of 2024-11-09", "impersonation": True},
+               "index": "https://www.fldoe.org/schools/early-learning/rep-pol-guide/ccdf-plan.stml", "version": "Initial Plan", "plan_status": "Approved as of 2024-11-09"},
     "ga": {"status": "agent_ready", "url": "https://www.decal.ga.gov/documents/attachments/CCDFStatePlan25-27.pdf",
                "index": "https://www.decal.ga.gov/BftS/CCDFPlan.aspx", "version": "Amendment 2",
                "plan_status": ("Approved as of 2026-02-13 ('Child Care and Development Fund (CCDF) State Plan FFY 2025-2027' on the DECAL CCDF Plan page, "
@@ -316,11 +316,11 @@ RESOLUTIONS: dict[str, dict] = {
                "held": W7_HELD["md"],
                "reason": f"re-classified on the {W8_STAMP} index-repair re-probe: the row was blocked_primary_source on the strength of the HTML plan page alone, and the plan FILE is in fact retrievable from the publisher's own host. The about/ccdf-state-plan landing page the relocated ACF index links answers HTTP 200 (117,402 bytes plain, 117,401 bytes chrome120) and its only FFY 2025-2027 entry, https://earlychildhood.marylandpublicschools.org/2025-2027-ccdf-plan, still answers HTTP 403 'Access denied' (cloudflare; 107,562 bytes plain, 107,560 bytes chrome120) - but the plan PDF the wave-7 run located on the same host, /system/files/filedepot/12/acf-118_ccdf_ffy_2025-2027_plan_approved_updated_6.25.25_amendment_request_1.pdf, answers HTTP 200 application/pdf, 3,053,686 bytes, to the plain client. Not taken here, because the plan text is already held: the wave-7 state-benefits run of 2026-10-12 extracted Maryland Amendment 1 (approved 2025-06-24) from that file to the same 42 citation paths under us-md/policy/acf/ccdf-plan/fy2025-2027 (scope us-md/policy/2026-10-12-w7-state-benefits-policy-md, docs/ingest-runs/2026-10-12-w7-state-benefits.md). The HTML page block is real and recorded, but it no longer makes the jurisdiction unavailable; a reviewer should decide whether this row retires into the wave-7 scope"},
     "ma": {"status": "agent_ready", "url": "https://www.mass.gov/doc/20241108-approved-2025-2027-ccdf-state-plan/download",
-               "index": "https://www.mass.gov/lists/child-care-and-development-fund-ccdf-state-plans", "version": "Initial Plan", "plan_status": "Approved as of 2024-11-09 (amendment 1 and 2 consolidated plans posted separately, not taken)", "impersonation": True},
+               "index": "https://www.mass.gov/lists/child-care-and-development-fund-ccdf-state-plans", "version": "Initial Plan", "plan_status": "Approved as of 2024-11-09 (amendment 1 and 2 consolidated plans posted separately, not taken)"},
     "mi": {"status": "agent_ready", "url": "https://www.michigan.gov/mileap/-/media/Project/Websites/mileap/Documents/Early-Childhood-Education/Child-Development-and-Care/data-and-reporting/CARS-118-FFY2025-2027-CCDF-Plan-Print-Template.pdf?rev=7d0ee04737634947b4883ee964af46a7&hash=C3B5F436B5ECD5F2D57742378BDE464C",
-               "index": "https://www.michigan.gov/mileap/early-childhood-education/early-learners-and-care/cdc/data-and-reporting", "version": "Amendment 2", "plan_status": "Approved as of 2026-03-12 (state posts Amendment 1 and 2 consolidated plans and the Appendix; initial approved plan not posted)", "impersonation": True},
+               "index": "https://www.michigan.gov/mileap/early-childhood-education/early-learners-and-care/cdc/data-and-reporting", "version": "Amendment 2", "plan_status": "Approved as of 2026-03-12 (state posts Amendment 1 and 2 consolidated plans and the Appendix; initial approved plan not posted)"},
     "mn": {"status": "agent_ready", "url": "https://dcyf.mn.gov/sites/default/files/2026-09/CCDF%2025_27_plan_round_3_amendments.pdf",
-               "index": "https://dcyf.mn.gov/child-care-and-development-fund", "version": "Amendment 3", "plan_status": "Approved as of 2026-08-11 ('Amended 25-27 CCDF Plan', the only FFY 2025-2027 version posted by the Department of Children, Youth, and Families, which replaced DHS as Lead Agency; the mn.gov page the ACF index links is a meta-refresh to this page; retry 2 2026-09-10T21:35Z from a US network: plain requests are still redirected to the validate.perfdrive.com challenge, curl_cffi chrome impersonation now completes TLS verification and receives the page and the PDF)", "impersonation": True},
+               "index": "https://dcyf.mn.gov/child-care-and-development-fund", "version": "Amendment 3", "plan_status": "Approved as of 2026-08-11 ('Amended 25-27 CCDF Plan', the only FFY 2025-2027 version posted by the Department of Children, Youth, and Families, which replaced DHS as Lead Agency; the mn.gov page the ACF index links is a meta-refresh to this page; retry 2 2026-09-10T21:35Z from a US network: plain requests are still redirected to the validate.perfdrive.com challenge, curl_cffi chrome impersonation now completes TLS verification and receives the page and the PDF)"},
     "ms": {"status": "agent_ready", "url": "https://www.mdhs.ms.gov/wp-content/uploads/2025/01/ACF-118-CCDF-FFY-2025-2027-For-Mississippi.pdf",
                "index": "https://www.mdhs.ms.gov/eccd/reports-archives/", "version": "Initial Plan",
                "plan_status": "Approved as of 2024-11-09 (located on retry 2026-09-10: the State Plans page still lists only 2022-2024; the plan is '2025 - 2027 CCDF Triennial State Plan' on the ECCD 'Child Care Reports & Archives' page, whose /document/2025-2027-ccdf-triennial-state-plan/ landing URL 302s to this PDF; the Appendix is posted separately, not taken)"},
@@ -334,7 +334,7 @@ RESOLUTIONS: dict[str, dict] = {
     "nv": {"status": "agent_ready", "url": "https://www.dss.nv.gov/uploadedFiles/dwssnvgov/content/Care/ACF-118%20CCDF%20FFY%202025-2027%20For%20Nevada_Final%20Submission.pdf",
                "index": "https://www.dss.nv.gov/programs/child-care/", "version": "Initial Plan", "plan_status": "Approved as of 2024-11-09 (dwss.nv.gov index link redirects to dss.nv.gov)"},
     "nh": {"status": "agent_ready", "url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents2/ccdf-state-plan-2025-2027.pdf",
-               "index": INDEX, "version": "Initial Plan", "plan_status": "Certified as of 2024-09-26 (submitted version linked directly from the ACF index; approved print not posted)", "impersonation": True},
+               "index": INDEX, "version": "Initial Plan", "plan_status": "Certified as of 2024-09-26 (submitted version linked directly from the ACF index; approved print not posted)"},
     "nj": {"status": "agent_ready", "url": "https://www.childcarenj.gov/ChildCareNJ/media/media_library/CCDF_State_Plan_for_New_Jersey_FFY25-27.pdf",
                "index": INDEX, "version": "Initial Plan", "plan_status": "Certified as of 2024-09-27 (submitted version linked directly from the ACF index; approved print not posted; the PDF answered HTTP 200 on retry 2 2026-09-10T21:35Z from a US network after HTTP 403 cloudflare on the first two passes)"},
     "nm": {"status": "agent_ready", "url": "https://www.nmececd.org/wp-content/uploads/2025/04/Approved-FFY2025-2027-Child-Care-and-Development-Fund-State-Plan.pdf",
@@ -387,7 +387,7 @@ RESOLUTIONS: dict[str, dict] = {
                "reason": "publisher's site lists only a CCDF preprint draft for FFY 2019-2021; no FFY 2025-2027 plan found; retried 2026-09-10: the home page still lists the 2019-2021 preprint draft and the Office of Child Care & Regulatory Services page lists the FFY 2022-2024 plan (submitted 2021-09-17), policy memoranda and the 2022 market rate survey; site search for 'CCDF 2025' returns nothing; no FFY 2025-2027 plan; re-read 2026-09-11T21:15Z (territories pass): unchanged, the Office of Child Care & Regulatory Services page (36 PDFs) lists the FFY 2022-2024 plan (submitted 9-17-2021), the 2019 policy memoranda 101-106, the subsidy rules, the 2022 market rate survey and the ACF-218 QPR for FFY 2022; no FFY 2025-2027 plan; "
                f"re-read {W8_STAMP} against the relocated ACF index, whose Virgin Islands row links only dhs.vi.gov: unchanged (HTTP 200, 153,741 bytes); the only CCDF plan document the home page links is 'CCDF State Plan Preprint FFY - 2019-2021 Draft' (wp-content/uploads/2023/02/OCCRS_CCDF-PREPRINT-FFY-2019-2021.pdf); no FFY 2025-2027 plan, so the row stays needs_review"},
     "va": {"status": "agent_ready", "url": "https://www.childcare.virginia.gov/home/showpublisheddocument/55566/638647472799800000",
-               "index": "https://www.childcare.virginia.gov/reports-resources/administrative-program-manuals-reports-and-data/virginia-child-care-plan", "version": "Initial Plan", "plan_status": "Certified as of 2024-10-01 (the publisher labels it \"Virginia's Approved 2025-2027 CCDF State Plan\"; the CARS print carries Plan Status Certified and no approval print is posted; retry 2 2026-09-10T21:35Z from a US network: plain requests still get HTTP 403 AkamaiGHost, curl_cffi chrome impersonation receives the page and the PDF)", "impersonation": True},
+               "index": "https://www.childcare.virginia.gov/reports-resources/administrative-program-manuals-reports-and-data/virginia-child-care-plan", "version": "Initial Plan", "plan_status": "Certified as of 2024-10-01 (the publisher labels it \"Virginia's Approved 2025-2027 CCDF State Plan\"; the CARS print carries Plan Status Certified and no approval print is posted; retry 2 2026-09-10T21:35Z from a US network: plain requests still get HTTP 403 AkamaiGHost, curl_cffi chrome impersonation receives the page and the PDF)"},
     "wa": {"status": "agent_ready", "url": "https://www.dcyf.wa.gov/sites/default/files/pdf/2025-2027-CCDF-Current-Plan.pdf",
                "index": "https://www.dcyf.wa.gov/about/government-affairs/ccdf", "version": "Initial Plan", "plan_status": "Certified as of 2024-09-25 ('2025-2027 CCDF Plan'; Amendment 1 posted separately, not taken)"},
     "wv": {"status": "agent_ready", "url": "https://bfa.wv.gov/media/39915/download?inline",
@@ -452,6 +452,20 @@ def one_row(states: list[dict], target_manifest: str) -> dict:
     return matches[0]
 
 
+def keep_request(stem: str, version: str, doc: dict) -> None:
+    """Keep capture settings only for the same document in the same scope."""
+    path = ROOT / "manifests" / f"{stem}.yaml"
+    if not path.is_file():
+        return
+    committed = yaml.safe_load(path.read_text()) or {}
+    if committed.get("version") != version:
+        return
+    for old in committed.get("documents", []):
+        if old["source_id"] == doc["source_id"] and "request" in old:
+            doc["request"] = old["request"]
+            return
+
+
 def ready_row_fields(code: str, name: str, res: dict, appendix_url: str | None, *,
                      version: str | None = None, source_as_of: str | None = None) -> dict:
     """Write the one-document manifest of an agent_ready jurisdiction and return its queue-row fields.
@@ -479,14 +493,7 @@ def ready_row_fields(code: str, name: str, res: dict, appendix_url: str | None, 
         "expression_date": EXPRESSION_DATE,
         "citation_path": f"{jur}/policy/acf/ccdf-plan/fy{FY}",
     }
-    # A committed manifest records how its scope was captured, and its bytes are signed: a rebuild of the
-    # same version keeps its request settings. A new version gets none.
-    committed_path = ROOT / "manifests" / f"{stem}.yaml"
-    if committed_path.is_file():
-        committed = yaml.safe_load(committed_path.read_text()) or {}
-        kept = ((committed.get("documents") or [{}])[0]).get("request")
-        if kept and committed.get("version") == version:
-            doc["request"] = kept
+    keep_request(stem, version, doc)
     doc["extraction"] = res.get("extraction", CARS_EXTRACTION)
     doc["metadata"] = {
         "primary_source": True,
@@ -603,7 +610,7 @@ AMENDMENTS: dict[str, dict] = {
     "dc": {"index": "https://osse.dc.gov/publication/dc-child-care-and-development-fund", "docs": [
         ("amendment-1-approval-letter", "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20FFY%202025-2027%20CCDF%20Plan%20Amendment%201%20Approval%20Letter.pdf", "Amendment 1 approval letter", "2024-10-01", {"letter": True}),
         ("amendment-2-approval-letter", "https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/DC%20FFY%202025-2027%20CCDF%20Plan%20Amendment%202%20Approval%20Letter_0.pdf", "Amendment 2 approval letter", "2026-05-28", {"letter": True})]},
-    "ma": {"index": "https://www.mass.gov/lists/child-care-and-development-fund-ccdf-state-plans", "impersonation": True, "docs": [
+    "ma": {"index": "https://www.mass.gov/lists/child-care-and-development-fund-ccdf-state-plans", "docs": [
         ("amendment-1", "https://www.mass.gov/doc/ma-eec-ccdf-state-plan-ffy-2025-2027-amend-1/download", "Amendment 1", "2026-03-02", {}),
         ("amendment-2", "https://www.mass.gov/doc/ma-eec-ccdf-state-plan-ffy-2025-2027-amend-2/download", "Amendment 2", "2026-04-27", {})]},
     "me": {"index": "https://www.maine.gov/dhhs/ocfs/provider-resources/child-care-subsidy-information-for-providers", "docs": [
@@ -741,6 +748,7 @@ def build_appendices(queue: dict, appendix_urls: dict[str, str]) -> int:
     written = 0
     for code in STATES_51:
         jur = f"us-{code}"
+        stem = f"{jur}-ccdf-state-plan-appendix-fy{FY}"
         name = next(n for n, c in CODES.items() if c == code)
         url = appendix_urls[code]
         doc = {
@@ -753,14 +761,16 @@ def build_appendices(queue: dict, appendix_urls: dict[str, str]) -> int:
             "source_as_of": FOLLOWUP_AS_OF,
             "expression_date": EXPRESSION_DATE,
             "citation_path": f"{jur}/policy/acf/ccdf-plan/fy{FY}-appendix-1",
+        }
+        keep_request(stem, APPENDIX_VERSION, doc)
+        doc.update({
             "extraction": APPENDIX_EXTRACTION,
             "metadata": _followup_metadata(jur, subtype="state_plan_appendix_pdf", index=INDEX,
                                            discovered=f"manual-review:ccdf-agent-queue additional_families; index {INDEX}"),
-        }
+        })
         doc["metadata"]["appendix"] = "Appendix 1: Lead Agency Implementation Plan for federal non-compliances (ACF-hosted accepted copy)"
         doc["metadata"]["closure_elements"] = ["ccdf-s27"]
         manifest = {"version": APPENDIX_VERSION, "documents": [doc]}
-        stem = f"{jur}-ccdf-state-plan-appendix-fy{FY}"
         (ROOT / "manifests" / f"{stem}.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True, width=120))
         written += 1
         attach_family(queue, jur, {
@@ -780,6 +790,7 @@ def build_amendments(queue: dict) -> int:
     written = 0
     for code, spec in AMENDMENTS.items():
         jur = f"us-{code}"
+        stem = f"{jur}-ccdf-state-plan-amendments-fy{FY}"
         name = next(n for n, c in CODES.items() if c == code)
         docs = []
         for label, url, version_text, approved, extra in spec["docs"]:
@@ -795,6 +806,7 @@ def build_amendments(queue: dict) -> int:
                 "expression_date": approved or EXPRESSION_DATE,
                 "citation_path": f"{jur}/policy/acf/ccdf-plan/fy{FY}-{label}",
             }
+            keep_request(stem, AMENDMENT_VERSION, doc)
             doc["extraction"] = {"segmentation": "single_block"} if letter else extra.get("extraction", CARS_EXTRACTION)
             doc["metadata"] = _followup_metadata(jur, subtype="amendment_approval_letter_pdf" if letter else "state_plan_amendment_pdf",
                                                  index=spec["index"], discovered=f"manual-review:ccdf-agent-queue additional_families; index {spec['index']}")
@@ -806,7 +818,6 @@ def build_amendments(queue: dict) -> int:
             doc["metadata"]["closure_elements"] = ["ccdf-s28"]
             docs.append(doc)
         manifest = {"version": AMENDMENT_VERSION, "documents": docs}
-        stem = f"{jur}-ccdf-state-plan-amendments-fy{FY}"
         (ROOT / "manifests" / f"{stem}.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True, width=120))
         written += 1
         note = (f"Separately posted FFY {FY} amendments taken {FOLLOWUP_AS_OF} (closure ccdf-s28): "
