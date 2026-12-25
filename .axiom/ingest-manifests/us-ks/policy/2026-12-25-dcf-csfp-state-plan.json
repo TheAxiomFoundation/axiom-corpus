@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/policy/2026-12-25-dcf-csfp-state-plan.json",
+      "sha256": "9adc2df5f358c52716f968b74a932535f16a1f6ba8c1f248e5e1a33c07d19095"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/policy/2026-12-25-dcf-csfp-state-plan.json",
+      "sha256": "5ea1c2104a3e926b842a7123326305d15c039f0223fedaa4b042bfd3cdbaeca2"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/policy/2026-12-25-dcf-csfp-state-plan.jsonl",
+      "sha256": "1d9f8956837ab38a9c0834c4d775758b9d6b98ee147b3eab47fe394049737a25"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/policy/2026-12-25-dcf-csfp-state-plan/official-documents/ks-dcf-csfp-state-plan.pdf",
+      "sha256": "a9eb715f8e1c73ec378122859b94838794e0419995cd8eb5c4b73f43f75f9ae6"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/policy/2026-12-25-dcf-csfp-state-plan/provenance/ks-dcf-csfp-state-plan.json",
+      "sha256": "ed35330d99734d5df2bf8d91f2b3cd3e651a58b5337ab11c7e7e5f5db2baf29e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-dcf-csfp-state-plan --manifest manifests/us-ks-policy-dcf-csfp-state-plan.yaml (run note: docs/ingest-runs/2026-12-25-us-ks-dcf-csfp-state-plan.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-25T12:30:49.611592+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "n6rW9DngmijmMIP17Hl1S5hIuzEgKeFgfaAS1fryfDwSgymsv+bbpb8Dd7M43jCYg3XAc9hgV3zNYeo6K1A1Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-dcf-csfp-state-plan"
+}

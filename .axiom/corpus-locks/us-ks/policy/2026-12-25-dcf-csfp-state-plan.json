@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "policy",
+  "version": "2026-12-25-dcf-csfp-state-plan",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/policy/2026-12-25-dcf-csfp-state-plan.json", "sha256": "9adc2df5f358c52716f968b74a932535f16a1f6ba8c1f248e5e1a33c07d19095", "size": 331},
+    {"path": "data/corpus/inventory/us-ks/policy/2026-12-25-dcf-csfp-state-plan.json", "sha256": "5ea1c2104a3e926b842a7123326305d15c039f0223fedaa4b042bfd3cdbaeca2", "size": 13884},
+    {"path": "data/corpus/provisions/us-ks/policy/2026-12-25-dcf-csfp-state-plan.jsonl", "sha256": "1d9f8956837ab38a9c0834c4d775758b9d6b98ee147b3eab47fe394049737a25", "size": 30173},
+    {"path": "data/corpus/sources/us-ks/policy/2026-12-25-dcf-csfp-state-plan/official-documents/ks-dcf-csfp-state-plan.pdf", "sha256": "a9eb715f8e1c73ec378122859b94838794e0419995cd8eb5c4b73f43f75f9ae6", "size": 635270},
+    {"path": "data/corpus/sources/us-ks/policy/2026-12-25-dcf-csfp-state-plan/provenance/ks-dcf-csfp-state-plan.json", "sha256": "ed35330d99734d5df2bf8d91f2b3cd3e651a58b5337ab11c7e7e5f5db2baf29e", "size": 679}
+  ]
+}

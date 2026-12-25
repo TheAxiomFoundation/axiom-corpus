@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "guidance",
+  "version": "2026-12-25-puc-oregon-lifeline",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/guidance/2026-12-25-puc-oregon-lifeline.json", "sha256": "828be22e9ac06de67d598ecf30babf0e990cb43f1c8f16b513a5299fe7b8b061", "size": 333},
+    {"path": "data/corpus/inventory/us-or/guidance/2026-12-25-puc-oregon-lifeline.json", "sha256": "41800c16094a35487130964321a16a886027501431d3d6c46f52bbc165671c27", "size": 54751},
+    {"path": "data/corpus/provisions/us-or/guidance/2026-12-25-puc-oregon-lifeline.jsonl", "sha256": "6b67955b98e946c5e057e5b4c922342a9bcaf18246b17784887ec7ff77b56cc2", "size": 129049},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline/official-documents/or-puc-order-26-107.pdf", "sha256": "99f86538bf28e243e907852b82d4e915f1f603ca6b6b9d814263e90f59f18759", "size": 3990510},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline/provenance/or-puc-order-26-107.json", "sha256": "0a0cc07cf76685c5772193d923d3ac20686215cd165870f68e888234904167ac", "size": 607}
+  ]
+}
