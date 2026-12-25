@@ -5,9 +5,14 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from axiom_corpus.converters.nz_pco import render_nz_pco_legal_text, render_nz_pco_marked_text
+from axiom_corpus.converters.nz_pco import (
+    NZPCOConverter,
+    render_nz_pco_legal_text,
+    render_nz_pco_marked_text,
+)
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.nz_legislation import extract_nz_legislation
+from axiom_corpus.corpus.nz_publisher_spans import publisher_spans_metadata
 
 # Section CD 44 of the Income Tax Act 2007, cut from the publisher's XML.
 FORMULA = (
@@ -94,7 +99,7 @@ def test_the_extractor_uses_the_choice_for_sections_and_schedules(tmp_path) -> N
         "<cover><title>Income Tax Act 2007</title></cover>"
         f'<body><prov id="P1"><label>CD 44</label><heading>Amount</heading>{CD_44}</prov></body>'
         f'<schedule.group><schedule id="S1"><label>1</label><heading>Rates</heading>{schedule}'
-        "</schedule></schedule.group></act>",
+        f'<part id="P2"><label>2</label>{schedule}</part></schedule></schedule.group></act>',
         encoding="utf-8",
     )
     for own_lines in (True, False):
@@ -106,5 +111,27 @@ def test_the_extractor_uses_the_choice_for_sections_and_schedules(tmp_path) -> N
         ).class_reports
         rows = map(json.loads, report.provisions_path.read_text("utf-8").splitlines())
         bodies = [row["body"] for row in rows if row.get("body") and "receipt" in row["body"]]
-        assert len(bodies) == 2
+        assert len(bodies) == 3
         assert all(("\n2\nIn the formula" in body) is own_lines for body in bodies)
+
+
+def test_recursive_subprovision_uses_own_lines():
+    converter = NZPCOConverter(own_lines=True)
+    element = ET.fromstring(f"<subprov><label>1</label>{CD_44}</subprov>")
+    assert "\n2\nIn the formula" in converter._parse_subprovision(element).text
+
+
+def test_standalone_label_can_restore_publisher_spans():
+    xml = ET.fromstring(CD_44.replace(">2<", ">2A<"))
+    joined = render_nz_pco_marked_text(xml)
+    own = render_nz_pco_marked_text(xml, own_lines=True)
+    assert joined.text.replace("\n", " ") == own.text.replace("\n", " ")
+    assert publisher_spans_metadata(joined, joined.text) == {
+        "publisher_spans_refused": "label_is_not_an_enumerator"
+    }
+    spans = publisher_spans_metadata(own, own.text)["publisher_spans"]
+    assert [own.text[start:end] for start, end, kind in spans if kind == "label"] == [
+        "1",
+        "2A",
+        "a",
+    ]

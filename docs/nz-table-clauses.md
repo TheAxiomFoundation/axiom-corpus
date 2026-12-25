@@ -7,7 +7,7 @@ extractor gives the whole table one row, such as
 `nz/statute/act/public/2018/0032/schedule/4/part/7/clause/lms118453`. The Act itself and
 the publisher's amendment notes cite the clauses: "Schedule 4 Part 7 clause 7".
 
-`extract-nz-legislation --table-clauses LMS118453` also gives each clause of that table a
+`extract-nz-legislation --label-lines own --table-clauses LMS118453` also gives each clause of that table a
 row: `…/schedule/4/part/7/clause/1` to `…/clause/8`. Repeat the option for each provision.
 The library call is `extract_nz_legislation(table_clauses=[...])`. Nothing is guessed: a
 table that no one names stays one row, and other New Zealand scopes don't change.

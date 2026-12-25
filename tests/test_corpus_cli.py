@@ -1435,6 +1435,12 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     with pytest.raises(SystemExit):
         main(arguments[:-2])
     assert "--label-lines" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        main([*arguments[:-1], "invalid"])
+    assert "invalid choice" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        main(["extract-nz-legislation", "--help"])
+    assert "publisher_spans=False" in capsys.readouterr().out
 
 
 def test_extract_belgian_eli_cli(tmp_path, capsys, monkeypatch):

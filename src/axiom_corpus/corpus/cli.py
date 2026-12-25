@@ -6212,8 +6212,9 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help=(
             "own: a heading or label below a line that starts with '(' gets a line of its own; "
-            "choose it for a new capture. joined: it is run into that line, as in the scopes "
-            "locked until 2026-12-24, and only rebuilds one of them."
+            "choose it for a new capture. joined restores the older line breaks. "
+            "To rebuild 2026-06-16-rulespec-nz-pco use the library with "
+            "publisher_spans=False, history_notes=False and own_lines=False."
         ),
     )
     extract_nz_cmd.add_argument("--allow-incomplete", action="store_true")
