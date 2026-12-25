@@ -3,6 +3,7 @@
 A verified text can take the marker's place. ``keep_empty_cells`` keeps a table's columns.
 """
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -233,3 +234,65 @@ def test_absolute_publisher_addresses(
     monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
     blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
     assert blocks[1] == "Picture (ER01NO99.000, verified official image): part / whole"
+
+
+@pytest.mark.parametrize("option", ["keep_empty_cells", "mark_section_images"])
+def test_cache_requires_the_same_rendering_options(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, option: str
+) -> None:
+    enabled = {option: True}
+    expected = _extract(tmp_path / "fresh", **enabled)
+    assert _extract(tmp_path) == UNMARKED
+    assert _extract(tmp_path, **enabled) == expected != UNMARKED
+    assert _extract(tmp_path) == UNMARKED
+
+    calls = []
+    parse = ecfr.iter_ecfr_title_provisions
+
+    def tracked(*args: Any, **kwargs: Any) -> Any:
+        calls.append(True)
+        return parse(*args, **kwargs)
+
+    monkeypatch.setattr(ecfr, "iter_ecfr_title_provisions", tracked)
+    assert _extract(tmp_path) == UNMARKED
+    assert not calls
+    coverage = tmp_path / "coverage/us/regulation/v-title-34-part-685.json"
+    data = json.loads(coverage.read_text())
+    data["rows_sha256"] = "0" * 64
+    coverage.write_text(json.dumps(data))
+    assert _extract(tmp_path) == UNMARKED
+    assert calls
+    calls.clear()
+    data = json.loads(coverage.read_text())
+    data.pop("rendering_options", None)
+    coverage.write_text(json.dumps(data))
+    assert _extract(tmp_path) == UNMARKED
+    assert calls
+
+
+def test_cache_does_not_keep_transcriptions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    assert _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS) != MARKED
+    assert _extract(tmp_path, mark_section_images=True) == MARKED
+    assert _extract(tmp_path) == UNMARKED
+
+
+@pytest.mark.parametrize("keep", [False, True])
+def test_subpart_section_and_nested_appendices(keep: bool) -> None:
+    table = "<TABLE><TR><TD/><TD>cell</TD></TR><TR><TD/><TD/></TR></TABLE>"
+    xml = f"""<DIV5 N="685" TYPE="PART"><HEAD>PART 685—LOANS</HEAD>
+    <DIV6 N="A" TYPE="SUBPART"><HEAD>Subpart A—General</HEAD>
+    <DIV8 N="685.203" TYPE="SECTION"><HEAD>§ 685.203 Loan limits.</HEAD>{table}</DIV8>
+    <DIV9 N="Appendix to Subpart A of Part 685" TYPE="APPENDIX">
+    <HEAD>Appendix to Subpart A of Part 685</HEAD>{table}</DIV9></DIV6>
+    <DIV9 N="Appendix to Subchapter D" TYPE="APPENDIX">
+    <HEAD>Appendix to Subchapter D</HEAD>{table}</DIV9></DIV5>"""
+    records = ecfr.iter_ecfr_title_provisions(
+        xml,
+        (ecfr.EcfrPartTarget(34, "685", subchapter="D"),),
+        version="v",
+        source_path="fixture.xml",
+        include_appendices=True,
+        keep_empty_cells=keep,
+    )
+    assert [record.body for record in records if record.body] == [" | cell" if keep else "cell"] * 3

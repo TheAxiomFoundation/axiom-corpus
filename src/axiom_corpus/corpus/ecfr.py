@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import gzip
+import hashlib
 import json
 import logging
 import re
@@ -3562,12 +3563,37 @@ def extract_ecfr(
             )
         )
 
+    provisions_path = store.provisions_path("us", DocumentClass.REGULATION, run_id)
+    coverage_path = store.coverage_path("us", DocumentClass.REGULATION, run_id)
+    rendering_options = {
+        "mark_section_images": mark_section_images,
+        "keep_empty_cells": keep_empty_cells,
+        "include_appendices": include_appendices,
+        "graphic_transcriptions": bool(graphic_transcriptions),
+        "as_of": as_of,
+        "expression_date": expression_date_text,
+    }
+
+    def rows_digest() -> str:
+        with provisions_path.open("rb") as rows:
+            return hashlib.file_digest(rows, "sha256").hexdigest()
+
     existing_records = {
         record.citation_path: record
-        for record in load_provisions(store.provisions_path("us", DocumentClass.REGULATION, run_id))
+        for record in load_provisions(provisions_path)
         if record.citation_path in allowed_citation_paths
     }
     inventory_path = store.inventory_path("us", DocumentClass.REGULATION, run_id)
+    # Coverage can be absent or left over from an interrupted write of another run.
+    compatible = False
+    if existing_records and coverage_path.is_file() and not (graphic_transcriptions or only_sections):
+        with contextlib.suppress(ValueError):
+            cached = json.loads(coverage_path.read_text(encoding="utf-8"))
+            compatible = (
+                isinstance(cached, dict)
+                and cached.get("rendering_options") == rendering_options
+                and cached.get("rows_sha256") == rows_digest()
+            )
     cached_sources = {
         item.citation_path: (item.source_path, item.sha256)
         for item in load_source_inventory_references(inventory_path)
@@ -3611,13 +3637,7 @@ def extract_ecfr(
             ):
                 # Reuse the verified digest; never rehash skipped cached rows
                 # against bytes that were not checked with their inventory.
-                if (
-                    paths <= set(existing_records)
-                    and not graphic_transcriptions
-                    and not only_sections
-                    # The cached rows can come from a run without the markers or the cells.
-                    and not (mark_section_images or keep_empty_cells)
-                ):
+                if compatible and paths <= set(existing_records):
                     source_sha256_by_title[title] = source_sha256
                     continue
             else:
@@ -3817,8 +3837,7 @@ def extract_ecfr(
         expression_date=expression_date_text,
         failed_titles=failed_titles,
     )
-    provisions_path = store.provisions_path("us", DocumentClass.REGULATION, run_id)
-    store.write_provisions(provisions_path, records)
+    rows_sha256 = store.write_provisions(provisions_path, records)
     coverage = compare_provision_coverage(
         inventory.items,
         records,
@@ -3826,13 +3845,14 @@ def extract_ecfr(
         document_class=DocumentClass.REGULATION.value,
         version=run_id,
     )
-    coverage_path = store.coverage_path("us", DocumentClass.REGULATION, run_id)
     store.write_json(
         coverage_path,
         {
             **coverage.to_mapping(),
             "appendices_left_out": [entry.to_mapping() for entry in inventory.appendices_left_out],
             "section_selectors": list(dict.fromkeys(only_sections)),
+            "rendering_options": None if failed_titles else rendering_options,
+            "rows_sha256": rows_sha256,
         },
     )
     return EcfrExtractReport(
