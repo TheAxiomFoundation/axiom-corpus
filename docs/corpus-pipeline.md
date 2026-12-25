@@ -568,12 +568,10 @@ extraction:
 
 `ruled_table_rows` takes plain grids only. Extraction stops with an error that names the
 page if a named page has no such table, if cells are merged, if a line reaches over the
-edge of a row, if the PDF draws a row in pieces, if a cell lists several bare amounts
-under one another, if a row stands before the first section, or if `drop_lines` or
-`drop_line_patterns` matches a row. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
+edge of a row, if the PDF draws a row in pieces, or if a cell lists several bare amounts
+under one another. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
 `text_replacements`, `join_line_end_hyphens` or `section_subdivisions`. A table row is
-never read as a heading or a part of one, as a page header, or as the line of a
-start or stop pattern, whatever the patterns match.
+never read as a heading or a part of one, whatever the patterns match.
 A pattern that matches no line is an error too. Compare each named page with a picture of
 it, and do so again after an update of PyMuPDF, whose table finder gives the cells.
 
@@ -680,12 +678,11 @@ successor differs only in those URLs, their media types and the version.
 
 ### Tables in PDFs (`table_rows`, and lists of pages)
 
-A PDF holds no tables, only words and lines in the order in which the file draws
-them. So the default text of a page can put an amount away from its label: all
-labels of a table first and then all amounts, two tables beside each other run
-together, or a table after the text that is printed below it. Three opt-in
-`extraction` keys of an official-document manifest set the order. Without them
-extraction is unchanged.
+The default text of a PDF page comes in the order in which the file draws it. So it
+can put an amount away from its label: all labels of a table first and then all
+amounts, two tables beside each other run together, or a table after the text that is
+printed below it. Three opt-in `extraction` keys of an official-document manifest set
+the order. Without them extraction is unchanged.
 
 - `sort_text` writes the page printed line by printed line, across all columns. It
   keeps a table without ruled lines together, and it mixes columns of running text.
@@ -694,6 +691,10 @@ extraction is unchanged.
 - `table_rows` finds the tables of a page and writes each of them row by row, at its
   own place. The rest of the page keeps the PDF's own order, or the order of
   `sort_text` or `sort_blocks` if the page has one of these too.
+
+Use `table_rows` for a document that gives one row per page, the default, and
+`ruled_table_rows` (see "Tables and paragraphs in PDF sections" above) for one that
+`labeled_sections` cuts into sections; each key is refused where the other belongs.
 
 `sort_text` and `sort_blocks` take `true` for every page or a list of pages;
 `table_rows` takes only a list. The pages count from 1, as the PDF counts them:
@@ -731,7 +732,8 @@ A table is a paragraph of its own in the row, with one line for each table row:
   `None`, a line with a sum of money or a percentage, such as `$50 per month`, or one that
   starts with a number, such as `30 days`. A list is a cell in which most lines are of
   this kind. Amounts with words don't count if a line of the cell starts with a small
-  letter, because running text looks like that.
+  letter, because running text looks like that. An amount with a word that is the only
+  line of its cell counts if a cell with several labels stands on its left.
 - The amounts of such a row can stand a little lower or higher than their labels. Each
   belongs to the nearest line of the labels, up to half the height of the amount away.
   This holds for a column with a single amount too, if amounts stand on several lines.
@@ -741,13 +743,20 @@ A table is a paragraph of its own in the row, with one line for each table row:
   around a page has, each of them is a line of the row.
 - A table that the file draws after the text below it moves to its printed place. If
   it still stands in the wrong place, name the page in `sort_blocks` as well.
+- A grid whose words all stand in one cell, such as a title with an empty box beside it,
+  is a paragraph without bars.
 
-PyMuPDF's `find_tables` finds the tables: first those with ruled lines, then those that
-only shaded boxes show, where no ruled table stands or inside one cell of a ruled table.
-In a table of the second kind each shaded box is a row, so a wrapped label can take
-several lines. Extraction stops with an error that names the page:
+PyMuPDF's `find_tables` finds the tables by the lines and shaded boxes that the page
+draws. A PDF can also mark its tables for screen readers (`/Table`, `/TR`, `/TD`), but
+this extraction doesn't use such marks. The finder gives first the tables with ruled
+lines, then those that only shaded boxes show, where no ruled table stands or inside one
+cell of a ruled table. In a table of the second kind each shaded box is a row, so a
+wrapped label can take several lines. Extraction stops with an error that names the page:
 
-- if the page has no table, or if the page or most text of a table is turned;
+- if the finder gives no grid with words in two cells of one row: a page without lines
+  and shading has no grid, and in a border around a page or a box around text the words
+  don't stand side by side;
+- if the page or most text of a table is turned;
 - if an amount beside several labels has no label within half its height, stands about as
   near to a second one, or shares its label with another amount of its cell;
 - if a cell of several lines holds two or more amounts, or a line with a sum of money
@@ -756,7 +765,8 @@ several lines. Extraction stops with an error that names the page:
 - if a cell that reaches over several rows holds a list;
 - if a table that only shading shows leaves or fills a ruled cell, if other words of the
   cell stand beside it, or if an amount stands alone in its shaded row while the cell has
-  words in other columns;
+  words in other columns (an amount with a word, such as `30 days`, only if some of those
+  words stand on its left or right, because running text has such amounts too);
 - if shaded rows with an amount or with words in several columns go on outside a ruled
   table;
 - if the words of the finished text, without the bars, aren't exactly the words of the
@@ -764,6 +774,15 @@ several lines. Extraction stops with an error that names the page:
 
 Some things still come out wrong without an error:
 
+- If the finder misses one table of a page and gives another, the first stays in the order
+  of the default text. It can also take other ruled lines for a table, such as a page
+  border with words in two cells of one of its rows.
+- If a real table stands inside the border around a page, words in the rim of the border,
+  such as the page number, can stand behind a bar for each empty cell before them.
+- A head or foot of the page that the file draws before or after everything else counts as
+  text around the table. If it has more lines than the text between the two, the table
+  can stand on the wrong side of that text, such as above its own instructions. Name the
+  page in `sort_blocks` as well.
 - A list of words alone, such as `Exempt` and `Counted` beside two labels, is written
   after all the labels. So is a list in which no more than half of the lines are amounts,
   if these are percentages or if only one line is an amount, with a word.

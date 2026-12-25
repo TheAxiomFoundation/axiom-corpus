@@ -2245,13 +2245,14 @@ def _pdf_check_layered_page_text(
     )
 
 
-# Tables of PDF pages (opt-in with the ``table_rows`` extraction key). A PDF holds no
-# tables, only words and lines in the order they were drawn, so the default text of a
-# page can put an amount away from its label. On a page that ``table_rows`` names,
-# PyMuPDF's table finder gives the boxes of the tables and their cells, and the page's
-# own characters go into them: a word belongs to the cell its middle is in, so no word
-# is lost or doubled, and ``_pdf_page_table_text`` compares the words to be sure. (The
-# finder's own ``extract()`` doubles words where cells overlap.)
+# Tables of PDF pages (opt-in with the ``table_rows`` extraction key). The default text of
+# a page comes in the order in which the file draws it, so it can put an amount away from
+# its label. On a page that ``table_rows`` names, PyMuPDF's table finder gives the boxes of
+# the tables and their cells from the lines and shaded boxes that the page draws. (Some
+# files mark their tables too, with ``/Table`` and ``/TD``; this reader doesn't use the
+# marks.) The page's own characters go into the cells: a word belongs to the cell its
+# middle is in, so no word is lost or doubled, and ``_pdf_page_table_text`` compares the
+# words to be sure. (The finder's own ``extract()`` doubles words where cells overlap.)
 
 # Words whose baselines differ by at most this much (points) stand on one printed line,
 # as in PyMuPDF's own sorted text.
@@ -2261,7 +2262,7 @@ _PDF_PRINTED_LINE_TOLERANCE = 3.0
 # "None" are. A sum of money, a percentage and a number with its unit are amounts with a
 # word too: "$930 per month", "30 days". "1. Rent" is a numbered label.
 _PDF_CELL_WORD = re.compile(r"(?<![^\W\d_])(?!(?:yes|none)\b)[^\W\d_]{3}", re.IGNORECASE)
-_PDF_CELL_AMOUNT = re.compile(r"[$£€]\s?\d|\d\s?%|^\d[\d,.–-]*(?<!\.)\s")
+_PDF_CELL_AMOUNT = re.compile(r"[$£€]\s?[\d.]|\d\s?%|^\d[\d,.–-]*(?<!\.)\s")
 _PDF_CELL_SUM = re.compile(r"[$£€]\s?[\d.,]+")
 
 
@@ -2342,7 +2343,9 @@ def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: 
                 across, along = line.get("dir", (1.0, 0.0))
                 table.turned += 1 if abs(along) > across else -1
     filled = [table for table in tables if table.cells]
-    if not filled:
+    # A page border or a box around text is a grid for the finder too. In a table two cells
+    # of a row have words.
+    if all(len(table.cells) == len({row for row, _cell in table.cells}) for table in filled):
         raise ValueError(f"PDF page {page_number}: table_rows names it, but it has no table")
     if any(table.turned > 0 for table in filled):
         raise ValueError(f"PDF page {page_number}: table_rows cannot read a turned table")
@@ -2424,6 +2427,14 @@ def _pdf_box_holds(outer: _PdfRect, inner: _PdfRect) -> bool:
     return outer[0] <= x <= outer[2] and outer[1] <= y <= outer[3]
 
 
+def _pdf_side_by_side(one: _PdfRect, other: _PdfRect) -> bool:
+    """Whether neither of the boxes reaches to the left and right of the other's middle."""
+    return not any(
+        left[0] <= (right[0] + right[2]) / 2 <= left[2]
+        for left, right in ((one, other), (other, one))
+    )
+
+
 def _pdf_shaded_tables(
     blocks: list[dict[str, Any]],
     ruled: list[_PdfTable],
@@ -2438,7 +2449,8 @@ def _pdf_shaded_tables(
     page is refused if its rows can't be told: if such a grid isn't clear inside the cell
     (its boxes can join the rules of the cell), if other words of the cell stand beside
     it, if it goes on outside the ruled table with a row of its own, or if an amount
-    stands alone in its row while the cell has words in other columns too.
+    stands alone in its row while the cell has words in other columns too. An amount with a
+    word counts only if such words stand on its left or right, not above and below it.
     """
     inside: list[_PdfTable] = []
     clear = True
@@ -2451,14 +2463,17 @@ def _pdf_shaded_tables(
                 row = places.setdefault(place, {}).setdefault(owner[1], {})
                 row.setdefault(owner[2], []).append(words)
         for place, rows in places.items():
-            columns = {number for row in rows.values() for number in row}
             filled = sum(len(row) > 1 for row in rows.values())
-            alone = any(
-                _pdf_is_amount(_pdf_join_words(cell_words).text)
+            cells = [
+                (len(row) == 1, number, _pdf_join_words(cell_words))
                 for row in rows.values()
-                if len(row) == 1
-                for cell_words in row.values()
-            )
+                for number, cell_words in row.items()
+            ]
+            alone = [
+                (number, amount)
+                for single, number, amount in cells
+                if single and _pdf_is_amount(amount.text)
+            ]
             if place is None:
                 clear = clear and not filled and not alone
             elif filled > 1:
@@ -2469,8 +2484,18 @@ def _pdf_shaded_tables(
                     for cells in table.rows
                     for cell in cells
                 )
-            elif len(columns) > 1:
-                clear = clear and not alone
+            else:
+                # A line of running text can hold an amount too, "exceed $30 in a quarter". Its
+                # other lines stand above and below it, also those in another column.
+                clear = clear and not any(
+                    other != number
+                    and (
+                        _PDF_CELL_WORD.search(amount.text) is None
+                        or _pdf_side_by_side(words.box, amount.box)
+                    )
+                    for number, amount in alone
+                    for _single, other, words in cells
+                )
     beside = (
         words.text
         and grid.box[1] <= (words.box[1] + words.box[3]) / 2 <= grid.box[3]
@@ -2578,11 +2603,11 @@ def _pdf_join_cells(cells: list[list[_PdfWords]]) -> _PdfWords:
 
 
 def _pdf_is_amount(text: str) -> bool:
-    """Whether a printed line is an amount or a mark without a word, or starts with a sum.
+    """Whether a printed line is an amount or a mark, with a word or without.
 
     A heading can have brackets and abbreviations without a word: "(S.O.N.)", "(MM)".
     """
-    if _PDF_CELL_SUM.match(text):
+    if _PDF_CELL_AMOUNT.search(text):
         return True
     return (
         _PDF_CELL_WORD.search(text) is None
@@ -2596,7 +2621,7 @@ def _pdf_amounts(cell: list[_PdfWords]) -> list[str]:
     return [
         line.text
         for line in cell
-        if _PDF_CELL_WORD.search(line.text) is None or _PDF_CELL_AMOUNT.search(line.text)
+        if _PDF_CELL_WORD.search(line.text) is None or _pdf_is_amount(line.text)
     ]
 
 
@@ -2643,12 +2668,17 @@ def _pdf_align_lists(
                     f"{[line.text for line in cells[number]]} are amounts beside other lines "
                     "of the table or running text"
                 )
+    if not labels:
+        return cells, False
     amounts = [
         number
         for number, cell in enumerate(cells)
-        if cell and number not in labels and _pdf_is_list(cell)
+        if cell
+        and number not in labels
+        # One line with a word, such as "30 days", is an amount if a label stands on its left.
+        and (_pdf_is_list(cell) or (number > labels[0] and _pdf_amounts(cell)))
     ]
-    if not labels or len(_pdf_printed_lines([line for n in amounts for line in cells[n]])) < 2:
+    if len(_pdf_printed_lines([line for n in amounts for line in cells[n]])) < 2:
         return cells, False
     baselines = [
         group[0].baseline
@@ -2717,6 +2747,9 @@ def _pdf_table_row_lines(
                 f"PDF page {page_number}: table_rows cannot tell which row of the table each "
                 f"of the amounts {[line.text for line in cells[number]]} stands in"
             )
+    if len(table.cells) == 1:
+        # A frame around text: there is no row in which an empty cell has a place to keep.
+        cells = [cell for cell in cells if cell]
     cells, listed = _pdf_align_lists(cells, page_number=page_number)
     lines = [line for cell in cells for line in cell]
     if listed:
@@ -3913,11 +3946,6 @@ def _extract_labeled_pdf_section_blocks(
         if current_label is not None:
             current_body.append(line)
             current_body_pages.append(page)
-        elif is_table_row(index):
-            raise ValueError(
-                f"PDF page {page}: ruled_table_rows found a table row before the first "
-                f"section: {line!r}"
-            )
         index += 1
     flush()
     unmatched = sorted(set(citation_suffix_replacements) - matched_suffix_keys)
@@ -4786,7 +4814,7 @@ def _filtered_pdf_styled_lines(
     for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         for line, style in kept:
             if not started:
-                if start_after_re is not None and _matches_running_text(start_after_re, line):
+                if start_after_re is not None and start_after_re.search(line):
                     started = True
                 continue
             lines.append((line, page_index, style))
@@ -4910,15 +4938,11 @@ def _windowed_pdf_styled_lines(
             continue
         for line, style in kept:
             if not started[id(page_window)]:
-                if page_window.start_at_re is not None and _matches_running_text(
-                    page_window.start_at_re, line
-                ):
+                if page_window.start_at_re is not None and page_window.start_at_re.search(line):
                     started[id(page_window)] = True
                     lines.append((line, page_index, style))
                 continue
-            if page_window.stop_at_re is not None and _matches_running_text(
-                page_window.stop_at_re, line
-            ):
+            if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
                 stopped[id(page_window)] = True
                 break
             lines.append((line, page_index, style))
@@ -5015,18 +5039,9 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
 
 
 class _PdfTableRow(str):
-    """A PDF line that holds one whole row of a table and stays a line in its section.
-
-    Its joined cells can read like a heading, a page header or a mark of the page
-    (``Section`` beside ``101``), so nothing but the section's text takes it.
-    """
+    """A PDF line that holds one whole row of a table and stays a line in its section."""
 
     __slots__ = ()
-
-
-def _matches_running_text(pattern: re.Pattern[str], line: str) -> bool:
-    """Whether a mark that starts or ends the text matches a line that is no table row."""
-    return not isinstance(line, _PdfTableRow) and pattern.search(line) is not None
 
 
 # A printed line that is an amount and nothing else.
@@ -7118,7 +7133,7 @@ def _without_page_header[PageLine: tuple[Any, ...]](
     """
     header_length = 0
     for page_line, pattern in zip(page_lines, patterns, strict=False):
-        if isinstance(page_line[0], _PdfTableRow) or pattern.fullmatch(page_line[0]) is None:
+        if pattern.fullmatch(page_line[0]) is None:
             break
         header_length += 1
     return page_lines[header_length:]
@@ -7234,12 +7249,6 @@ def _same_pdf_row(first: tuple[float, float], second: tuple[float, float]) -> bo
 def _drop_pdf_line(
     line: str, drop_lines: set[str], drop_line_patterns: tuple[re.Pattern[str], ...]
 ) -> bool:
-    if isinstance(line, _PdfTableRow):
-        if line in drop_lines or any(pattern.search(line) for pattern in drop_line_patterns):
-            raise ValueError(
-                f"drop_lines or drop_line_patterns matches a row of ruled_table_rows: {line!r}"
-            )
-        return False
     if line in drop_lines:
         return True
     if re.match(r"^Page \d+$", line):

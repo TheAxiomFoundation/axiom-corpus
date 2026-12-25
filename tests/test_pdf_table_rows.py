@@ -201,6 +201,11 @@ def test_tables_side_by_side_are_written_one_after_the_other() -> None:
             id="amounts at the middle of a wrapped label",
         ),
         pytest.param(
+            [("Each other\nmember", "\n$616", "Paid monthly")],
+            "Each other member $616 Paid monthly",
+            id="one amount and one line of words",
+        ),
+        pytest.param(
             [("1", "$348", "\n$2,660", "\n$2,660"), ("2", "$612", "\n$3,607", "\n$3,607")],
             "1 $348 $2,660 $2,660\n2 $612 $3,607 $3,607",
             id="amounts lower in the row than their label",
@@ -296,6 +301,25 @@ def test_the_cells_of_a_row(rows: list[tuple[str, ...]], expected: str) -> None:
     assert _table_body(_pdf(_Table(xs, 100, rows))) == expected
 
 
+@pytest.mark.parametrize(
+    "amount", ["30 days", "$50 a month", "Over $35", "20% of pay", "$.50 a day", "($50 a month)"]
+)
+def test_one_amount_with_a_word_stands_beside_its_label(amount: str) -> None:
+    xs = (72, 190, 300, 410)
+    labels = "Heating\nTelephone"
+    first = _pdf(_Table(xs, 100, [(labels, amount, "\n$6")]))
+    second = _pdf(_Table(xs, 100, [(labels, "$6", f"\n{amount}")]))
+    both = _pdf(_Table(xs, 100, [(labels, amount, f"\n{amount}")]))
+
+    assert _table_body(first) == f"Heating {amount}\nTelephone |  | $6"
+    assert _table_body(second) == f"Heating $6\nTelephone |  | {amount}"
+    assert _table_body(both) == f"Heating {amount}\nTelephone |  | {amount}"
+
+    between = _lower(labels, (0, "$6"), (7, amount))
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which line"):
+        _bodies(between, table_rows=[1])
+
+
 def _merged(rows: list[tuple[str, ...]], **merged: tuple[int, int]) -> bytes:
     """Draw a table with a ``tall`` or ``wide`` cell, named by its row and column."""
     document = fitz.open()
@@ -313,14 +337,6 @@ def test_a_cell_over_two_rows_has_an_empty_place_in_the_second() -> None:
     assert _table_body(_merged(rows, tall=(1, 1))) == (
         "Size Gross Net\n1 $1,729 $1,330\n2 |  | $1,804"
     )
-
-
-def test_a_list_in_a_cell_over_two_rows_is_refused() -> None:
-    # The two labels have rows of their own, and the amounts share one cell.
-    rows = [("Utility", "Gross", "Net"), ("Heating", "$930\n$50", "$5"), ("Telephone", "", "$6")]
-
-    with pytest.raises(ValueError, match=r"cannot tell which row .*\['\$930', '\$50'\]"):
-        _bodies(_merged(rows, tall=(1, 1)), table_rows=[1])
 
 
 def test_a_list_in_a_cell_over_two_rows_is_refused() -> None:
@@ -653,12 +669,60 @@ def test_a_shaded_table_that_fills_a_ruled_cell_is_refused() -> None:
         [("Size", "Limit"), ("1", ""), ("", "$562")],
         [("Heating", ""), ("", "$930 a month")],
         [("Heating", ""), ("", "Yes")],
+        [("Heating", ""), ("", "30 days")],
+        [("Heating", ""), ("", "Over $35")],
+        [("Heating", ""), ("", "20% of pay")],
+        [("Heating", ""), ("", "($50)")],
+        [("Heating costs", ""), ("", "30 days")],
+        [("", "Heating"), ("$930 a month", "")],
     ],
 )
 def test_a_shaded_row_with_an_amount_alone_is_refused(rows: list[tuple[str, ...]]) -> None:
     # The page prints no limit beside size 1, and joined the row would read "1 $562".
     with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
         _bodies(_shaded_in_frame(104, ((70, 130, 190), rows)), table_rows=[1])
+
+
+def _shaded_lines(*lines: str) -> bytes:
+    """Lines of text in a ruled cell, each in a shaded box of its own.
+
+    An empty box beside the first two puts them in another column than the last two.
+    """
+    frame = [("STANDARDS", "ASSETS"), ("\n" * 6, "Vehicle: excluded")]
+    document = fitz.open()
+    page = _page(document, _Table((60, 330, 560), 80, frame))
+    for index, line in enumerate(lines):
+        for left, right in ((70, 100), (100, 250)) if index < 2 else ((70, 250),):
+            box = fitz.Rect(left, 104 + index * LEADING, right, 118 + index * LEADING)
+            page.draw_rect(box, color=None, fill=(0.9, 0.9, 0.9))
+        _text(page, 102, 115 + index * LEADING, line)
+    return document.tobytes()
+
+
+def test_a_shaded_line_of_running_text_with_an_amount_is_text() -> None:
+    first = "Exclude money if it", "does not"
+    for third in ("exceed $30 in a quarter", "exceed 10% of all pay", "reach $5"):
+        text = " ".join([*first, third, "for one home."])
+        assert _table_body(_shaded_lines(*first, third, "for one home.")) == (
+            f"STANDARDS ASSETS\n{text} Vehicle: excluded"
+        )
+
+    # An amount without a word can be one of a column.
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(_shaded_lines(*first, "$30", "for one home."), table_rows=[1])
+
+
+@pytest.mark.parametrize("doubtful_first", [True, False])
+def test_a_clear_grid_does_not_excuse_a_doubtful_one_in_a_cell(doubtful_first: bool) -> None:
+    grids = [
+        [("Heating", ""), ("", "$930")],
+        [("Example", ""), ("22", "Ann applies."), ("", "She waits.")],
+    ]
+    columns = ((70, 130, 190), (200, 260, 320))
+    places = zip(columns, grids if doubtful_first else reversed(grids), strict=True)
+
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(_shaded_in_frame(104, *places), table_rows=[1])
 
 
 @pytest.mark.parametrize("side", ["left", "top", "right", "bottom"])
@@ -716,6 +780,28 @@ def test_a_shaded_table_with_only_some_rows_ruled_is_refused(
         _bodies(document.tobytes(), table_rows=[1])
 
 
+@pytest.mark.parametrize("doubtful_first", [True, False])
+@pytest.mark.parametrize("last", [("2", "$562"), ("", "$562")], ids=["a row", "an amount alone"])
+def test_a_clear_grid_does_not_excuse_a_doubtful_one_outside_a_table(
+    last: tuple[str, str], doubtful_first: bool
+) -> None:
+    # Of one table the last shaded row has no rules. Above the other a shaded title stands.
+    document = fitz.open()
+    page = document.new_page()
+    top, title = (100, 300) if doubtful_first else (300, 100)
+    partly = _Table((72, 160, 260), top, [*SIZES[:2], last])
+    partly.shading(page)
+    _Table((72, 160, 260), top, SIZES[:2]).rules(page)
+    for index in range(3):
+        partly.row(page, index)
+    page.draw_rect(fitz.Rect(72, title, 260, title + 20), color=None, fill=(0.9, 0.9, 0.9))
+    _text(page, 77, title + 14, "Monthly limits")
+    _Table((72, 160, 260), title + 20, SIZES).draw(page)
+
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(document.tobytes(), table_rows=[1])
+
+
 def test_a_shaded_title_above_a_ruled_table_is_text() -> None:
     document = fitz.open()
     page = document.new_page()
@@ -753,6 +839,34 @@ def test_a_table_inside_a_page_border_stands_among_the_lines_around_it() -> None
         "SNAP manual Volume 73\nCodes of admission\nfor non-citizens\nSize Amount\n1 $306\n"
         "2 $562\nA non-immigrant is a person\nadmitted for a time."
     )
+
+
+BORDER = _Table((50, 300, 560), 50, [("", ""), ("\n" * 20, "")])
+
+
+@pytest.mark.parametrize("foot", [None, "338"], ids=["one cell", "one cell in each of two rows"])
+def test_a_page_border_around_text_is_no_table(foot: str | None) -> None:
+    # The finder takes the ornaments of South Carolina's border for the cells of a grid.
+    parts = [BORDER, (310, 100, "PROCESSING STANDARDS", "Call the client within 6 days.")]
+    content = _pdf(*parts, *([(60, 64, foot)] if foot else []))
+    with pytest.raises(ValueError, match="page 1: table_rows names it, but it has no table"):
+        _bodies(content, table_rows=[1])
+
+    # A table inside the border is read, and the words around it get no bars.
+    content = _pdf(BORDER, (310, 100, "Limits"), _Table((320, 380, 440), 130, SIZES))
+    assert _table_body(content) == "Limits\nSize Amount\n1 $306\n2 $562"
+
+
+def test_text_with_an_empty_box_beside_it_has_no_bar() -> None:
+    # The title of New Mexico's card stands in such a box, above the tables.
+    title = _Table((50, 80, 400), 50, [("", "CASH ASSISTANCE\nOctober 1, 2026")])
+    table = _Table((72, 160, 260), 120, SIZES)
+
+    assert _table_body(_pdf(title, table)) == (
+        "CASH ASSISTANCE October 1, 2026\n\nSize Amount\n1 $306\n2 $562"
+    )
+    with pytest.raises(ValueError, match="page 1: table_rows names it, but it has no table"):
+        _bodies(_pdf(title), table_rows=[1])
 
 
 # 2. The text around a table ------------------------------------------------------
@@ -844,6 +958,21 @@ def test_a_footer_drawn_first_does_not_pull_the_table_up() -> None:
     )
 
     assert _table_body(content) == ("Change 04-2026 390 Resources\n\nSize Amount\n1 $306\n2 $562")
+
+
+def test_sort_blocks_places_a_table_that_a_long_footer_pulls_up() -> None:
+    # The footer has more lines than the text above the table, and the file draws it first.
+    content = _pdf(
+        (72, 700, "21", "Section 390", "Change 04-2026"),
+        (72, 72, "3. Use the chart below."),
+        _Table((72, 160, 260), 100, SIZES),
+        (72, 200, "EXAMPLE: Ann has $740."),
+    )
+
+    assert _table_body(content, sort_blocks=[1]) == (
+        "3. Use the chart below.\n\nSize Amount\n1 $306\n2 $562\n\n"
+        "EXAMPLE: Ann has $740. 21 Section 390 Change 04-2026"
+    )
 
 
 def test_table_rows_with_a_sorting_option() -> None:
@@ -982,6 +1111,11 @@ def test_other_values_are_refused(key: str, value: Any) -> None:
         (
             {"sort_blocks": True, "table_rows": [1, 3], "text_replacements": {"a": "b"}},
             r"with sort_blocks and table_rows \(pages 1, 3\) do not support text_replacements",
+        ),
+        ({"table_rows": [1], "ruled_table_rows": [1]}, "ruled_table_rows supports only PDF"),
+        (
+            {"table_rows": [1], "ruled_table_rows": [1], "segmentation": "labeled_sections"},
+            "support only the default per-page",
         ),
         ({"sort_text": [2], "segmentation": "single_block"}, "support only the default per-page"),
         ({"table_rows": [2], "segmentation": "single_block"}, "support only the default per-page"),
