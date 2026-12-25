@@ -9,7 +9,7 @@ import re
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 import requests
@@ -187,3 +187,42 @@ def test_crawl_records_refusal():
     assert asyncio.run(crawler._crawl_page_for_links(client, URL, 0)) == (set(), [], 0)
     assert len(crawler.stats.errors) == 1
     assert URL in crawler.stats.errors[0] and "403" in crawler.stats.errors[0]
+
+
+def test_snap_refusals_stop_enumeration_and_retries(answer):
+    builder = _builder("build_snap_state_manual_completion_manifests")
+    agents = answer(403)
+    with pytest.raises(RuntimeError, match="refused with HTTP 403"):
+        builder.build_nh()
+    with pytest.raises(requests.HTTPError, match="403"):
+        builder.fetch_territory_index(URL, must_contain="Plan")
+    assert len(agents) == 2
+
+
+def test_hawaii_refusal_is_not_a_dead_link(monkeypatch):
+    builder = _builder("build_medicaid_state_eligibility_manual_manifests")
+    page = '<tr><td>17-1701</td><td><a href="https://files.hawaii.gov/test.pdf">Rule</a></td></tr>'
+    response = requests.Response()
+    response.status_code = 403
+    error = requests.HTTPError("403", response=response)
+    monkeypatch.setattr(builder, "fetch", Mock(side_effect=[page, error]))
+    with pytest.raises(requests.HTTPError, match="403"):
+        builder.build_hi()
+
+
+def test_tax_probe_stops_at_refused_head(answer):
+    builder = _builder("build_tax_forms_manifests")
+    agents = answer(403)
+    assert builder._probe(requests.Session(), {"source_url": URL})[0] == 403
+    assert len(agents) == 1
+
+
+def test_builders_decode_utf8_without_charset(answer):
+    california = _builder("build_medicaid_ca_ccr_section_manifests")
+    cms = _builder("build_cms_state_plan_manifests")
+    ssi = _builder("build_ssi_state_supplement_manifests")
+    body = "Policy – " + " ".join(california.EXPECTED_FURNITURE)
+    answer(200, body.encode())
+    assert california._fetch(URL) == body
+    assert cms.fetch(URL)[0] == body
+    assert ssi.fetch_cached(URL, None, pause=0) == body
