@@ -615,6 +615,65 @@ locked scope's own bytes, by re-extraction with the committed manifest or, for
 recovery-batch scopes, by rewriting only the leaked URL. It then checks that the
 successor differs only in those URLs, their media types and the version.
 
+### Tables in PDFs (`table_rows`, and lists of pages)
+
+A PDF holds no tables, only words and lines in the order in which the file draws
+them. So the default text of a page can put an amount away from its label: all
+labels of a table first and then all amounts, two tables beside each other run
+together, or a table after the text that is printed below it. Three opt-in
+`extraction` keys of an official-document manifest set the order. Without them
+extraction is unchanged.
+
+- `sort_text` writes the page printed line by printed line, across all columns. It
+  keeps a table without ruled lines together, and it mixes columns of running text.
+- `sort_blocks` orders the page's text blocks from top to bottom (see the next
+  section).
+- `table_rows` finds the tables of a page and writes each of them row by row, at its
+  own place. The rest of the page keeps the PDF's own order, or the order of
+  `sort_text` or `sort_blocks` if the page has one of these too.
+
+`sort_text` and `sort_blocks` take `true` for every page or a list of pages;
+`table_rows` takes only a list. The pages count from 1, as the PDF counts them:
+
+```yaml
+extraction:
+  sort_text: [220]
+  table_rows: [128, 180, 182, 233]
+```
+
+A page can't be read with both `sort_text` and `sort_blocks`. Lists and
+`table_rows` work only with the default per-page segmentation, and `table_rows`
+doesn't work with `ocr`, `force_ocr`, `text_replacements` or on a page that
+`amendment_markup` marks. A value that isn't such a list, a page named twice and a
+page that the PDF doesn't have stop the extraction before the first page is read.
+
+A table is a paragraph of its own in the row, with one line for each table row:
+
+- The cells of a row follow each other from left to right. The printed lines of one
+  cell are joined, so a wrapped label or heading stays whole.
+- A cell can hold a list: several amounts or marks under one another, each beside its
+  own line of another cell. Then each of them starts a line of its own:
+  `HSUA (Heating Standard Utility Allowance) $930`. An amount or mark is a printed
+  line without a word of three letters, such as `$306`, `9-17`, `N` or `Yes`; a list
+  is a cell in which most lines are of this kind.
+- A cell that reaches over several rows stands in the first of them.
+- Tables beside each other are written one after the other, the left one first. A
+  table inside a cell of another table is written whole, among the rows of the outer
+  one.
+- A table that the file draws after the text below it moves to its printed place. If
+  it still stands in the wrong place, name the page in `sort_blocks` as well.
+
+PyMuPDF's `find_tables` finds the tables: first those with ruled lines, then, where
+none of these stands, those that only shaded boxes show. In a table of the second
+kind each shaded box is a row, so a wrapped label can take several lines. Extraction
+stops with an error that names the page if the page has no table, if it's turned, or
+if the words of the finished text aren't exactly the words of the page's default text.
+
+The check on the words doesn't show whether they stand in the right order. **Look at
+each page that you name as a picture, and compare every amount and its label with the
+row.** A new PyMuPDF version can find tables differently, so do this again after an
+update.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
@@ -653,8 +712,9 @@ such PDFs. Without them extraction is unchanged.
     stretch reads as part of that insertion, keeps its delimiters and draws a
     warning. Extraction fails if a listed phrase never occurs as an underlined
     stretch in the marked pages.
-- `sort_blocks: true` orders a page's text blocks top to bottom, so a boxed note
-  drawn last in the content stream is read where it is printed. This is
+- `sort_blocks: true` (or a list of pages, see the section above) orders a page's
+  text blocks top to bottom, so a boxed note drawn last in the content stream is read
+  where it is printed. This is
   PyMuPDF's block sort, not the order `sort_text: true` gives. Each page is
   checked to hold the same characters as the default text.
 - `ignore_actual_text: true` extracts the glyphs drawn inside marked content
@@ -664,7 +724,8 @@ such PDFs. Without them extraction is unchanged.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements` and
-`sort_text`. They read the page's character layer, PyMuPDF's `rawdict`: the
+`sort_text` (a `sort_text` list may name other pages than these two keys). They read
+the page's character layer, PyMuPDF's `rawdict`: the
 characters with their positions. `rawdict` leaves out some glyphs that
 PyMuPDF's plain-text printer prints: a line whose box has no area, and the last
 span of a line (a run in its own font, size or colour) when that span's box has
