@@ -876,7 +876,8 @@ def _download_document_by_ranges(
             )
         if response.status_code != 206:
             response.close()
-            _require_document(source, response_content, content_type, final_url)
+            if response.status_code < 300:
+                _require_document(source, response_content, content_type, final_url)
             raise RuntimeError(
                 f"range fetch for {source.source_id} returned HTTP {response.status_code}"
             )
