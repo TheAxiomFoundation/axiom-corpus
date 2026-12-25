@@ -315,9 +315,12 @@ addresses. Other references keep a marker and trigger no section picture downloa
 With `--keep-empty-cells`, empty cells retain their columns in sections and appendices.
 Entirely empty rows are still omitted. Both rendering switches default to off.
 
-Coverage records the rendering options and the SHA-256 of the provision file.
-The reader reparses the XML when either is missing or differs. Section selections
-and runs supplying transcriptions always reparse.
+A run with `--keep-empty-cells` records its rendering options and the SHA-256 of the
+provision file in the coverage file, and reuses saved rows only if both fit. Every other
+run writes the same coverage bytes as before, because signed scopes pin them. A run
+without any of the three options reuses saved rows unless a row holds text that only an
+option writes: a section's picture marker, a verified text or an empty cell. Section
+selections, runs supplying transcriptions and runs that only mark pictures always reparse.
 
 The retained 20 CFR 416 source remains a 622-entry inventory by default, and its
 approved 14-record deeming slice reproduces the prior producer's bytes. The

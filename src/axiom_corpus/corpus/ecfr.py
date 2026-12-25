@@ -3469,6 +3469,16 @@ def iter_ecfr_title_provisions(
                     yield record
 
 
+# A row holds one of these only if a rendering option wrote it.
+_OPTION_TEXT = re.compile(r", verified official image\): |^ \| |\|  \||\| $", re.MULTILINE)
+
+
+def _holds_option_text(record: ProvisionRecord) -> bool:
+    body = record.body or ""
+    marked = record.kind == "section" and "[Official source image: " in body
+    return marked or bool(_OPTION_TEXT.search(body))
+
+
 def extract_ecfr(
     store: CorpusArtifactStore,
     version: str,
@@ -3584,16 +3594,24 @@ def extract_ecfr(
         if record.citation_path in allowed_citation_paths
     }
     inventory_path = store.inventory_path("us", DocumentClass.REGULATION, run_id)
-    # Coverage can be absent or left over from an interrupted write of another run.
-    compatible = False
-    if existing_records and coverage_path.is_file() and not (graphic_transcriptions or only_sections):
-        with contextlib.suppress(ValueError):
-            cached = json.loads(coverage_path.read_text(encoding="utf-8"))
-            compatible = (
-                isinstance(cached, dict)
-                and cached.get("rendering_options") == rendering_options
-                and cached.get("rows_sha256") == rows_digest()
-            )
+    reusable: set[str] = set()
+    if graphic_transcriptions or only_sections:
+        pass
+    elif keep_empty_cells:
+        # Coverage can be absent or left over from an interrupted write of another run.
+        if existing_records and coverage_path.is_file():
+            with contextlib.suppress(ValueError):
+                cached = json.loads(coverage_path.read_text(encoding="utf-8"))
+                if (
+                    isinstance(cached, dict)
+                    and cached.get("rendering_options") == rendering_options
+                    and cached.get("rows_sha256") == rows_digest()
+                ):
+                    reusable = set(existing_records)
+    elif not mark_section_images:
+        reusable = {
+            path for path, record in existing_records.items() if not _holds_option_text(record)
+        }
     cached_sources = {
         item.citation_path: (item.source_path, item.sha256)
         for item in load_source_inventory_references(inventory_path)
@@ -3637,7 +3655,7 @@ def extract_ecfr(
             ):
                 # Reuse the verified digest; never rehash skipped cached rows
                 # against bytes that were not checked with their inventory.
-                if compatible and paths <= set(existing_records):
+                if paths <= reusable:
                     source_sha256_by_title[title] = source_sha256
                     continue
             else:
@@ -3845,16 +3863,16 @@ def extract_ecfr(
         document_class=DocumentClass.REGULATION.value,
         version=run_id,
     )
-    store.write_json(
-        coverage_path,
-        {
-            **coverage.to_mapping(),
-            "appendices_left_out": [entry.to_mapping() for entry in inventory.appendices_left_out],
-            "section_selectors": list(dict.fromkeys(only_sections)),
-            "rendering_options": None if failed_titles else rendering_options,
-            "rows_sha256": rows_sha256,
-        },
-    )
+    coverage_file = {
+        **coverage.to_mapping(),
+        "appendices_left_out": [entry.to_mapping() for entry in inventory.appendices_left_out],
+        "section_selectors": list(dict.fromkeys(only_sections)),
+    }
+    if keep_empty_cells:
+        # Signed scopes pin the coverage bytes of every run without this option.
+        coverage_file["rendering_options"] = None if failed_titles else rendering_options
+        coverage_file["rows_sha256"] = rows_sha256
+    store.write_json(coverage_path, coverage_file)
     return EcfrExtractReport(
         title_count=len(structures),
         part_count=inventory.part_count,

@@ -236,17 +236,30 @@ def test_absolute_publisher_addresses(
     assert blocks[1] == "Picture (ER01NO99.000, verified official image): part / whole"
 
 
-@pytest.mark.parametrize("option", ["keep_empty_cells", "mark_section_images"])
-def test_cache_requires_the_same_rendering_options(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, option: str
-) -> None:
-    enabled = {option: True}
-    expected = _extract(tmp_path / "fresh", **enabled)
-    assert _extract(tmp_path) == UNMARKED
-    assert _extract(tmp_path, **enabled) == expected != UNMARKED
-    assert _extract(tmp_path) == UNMARKED
+COVERAGE = "coverage/us/regulation/v-title-34-part-685.json"
+OPTIONS: dict[str, dict[str, Any]] = {
+    "keep_empty_cells": {"keep_empty_cells": True},
+    "mark_section_images": {"mark_section_images": True},
+    "graphic_transcriptions": {
+        "graphic_transcriptions": {
+            "ER01NO99.003": ecfr.EcfrGraphicTranscription(
+                sha256_bytes(PICTURES["ER01NO99.003"]), "a / b"
+            )
+        }
+    },
+}
 
-    calls = []
+
+def _rows(base: Path, **options: Any) -> list[str]:
+    _extract(base, include_appendices=True, **options)
+    stored = load_provisions(base / "provisions/us/regulation/v-title-34-part-685.jsonl")
+    return [record.body or "" for record in stored]
+
+
+@pytest.fixture
+def readings(monkeypatch: pytest.MonkeyPatch) -> list[bool]:
+    """One entry for each reading of the title's XML into rows."""
+    calls: list[bool] = []
     parse = ecfr.iter_ecfr_title_provisions
 
     def tracked(*args: Any, **kwargs: Any) -> Any:
@@ -254,27 +267,120 @@ def test_cache_requires_the_same_rendering_options(
         return parse(*args, **kwargs)
 
     monkeypatch.setattr(ecfr, "iter_ecfr_title_provisions", tracked)
-    assert _extract(tmp_path) == UNMARKED
-    assert not calls
-    coverage = tmp_path / "coverage/us/regulation/v-title-34-part-685.json"
-    data = json.loads(coverage.read_text())
-    data["rows_sha256"] = "0" * 64
-    coverage.write_text(json.dumps(data))
-    assert _extract(tmp_path) == UNMARKED
-    assert calls
-    calls.clear()
-    data = json.loads(coverage.read_text())
-    data.pop("rendering_options", None)
-    coverage.write_text(json.dumps(data))
-    assert _extract(tmp_path) == UNMARKED
-    assert calls
-
-
-def test_cache_does_not_keep_transcriptions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
-    assert _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS) != MARKED
-    assert _extract(tmp_path, mark_section_images=True) == MARKED
-    assert _extract(tmp_path) == UNMARKED
+    return calls
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {},
+        {"mark_section_images": True},
+        {"graphic_transcriptions": TEXTS},
+        {"mark_section_images": True, "graphic_transcriptions": TEXTS},
+    ],
+)
+def test_signed_scopes_without_empty_cells_rebuild_to_the_same_coverage_bytes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, options: dict[str, Any]
+) -> None:
+    # The hash is that of the reader before it had ``keep_empty_cells``.
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    _extract(tmp_path, **options)
+    assert sha256_bytes((tmp_path / COVERAGE).read_bytes()) == (
+        "b1a14bf6da3cd477c05e517bdb6fa8279d412dcf0bd46f1b8224df2a491a2540"
+    )
+
+
+@pytest.mark.parametrize("option", OPTIONS)
+def test_a_run_never_takes_over_the_rows_of_other_rendering_options(
+    tmp_path: Path, readings: list[bool], option: str
+) -> None:
+    plain, changed = _rows(tmp_path / "plain"), _rows(tmp_path / "changed", **OPTIONS[option])
+    assert plain != changed
+    assert _rows(tmp_path) == plain
+    assert _rows(tmp_path, **OPTIONS[option]) == changed
+    # A plain run knows an option's rows by their text, also when no coverage file names it.
+    (tmp_path / COVERAGE).unlink()
+    assert _rows(tmp_path) == plain
+
+
+def test_a_plain_run_reuses_plain_rows_without_a_look_at_the_coverage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, readings: list[bool]
+) -> None:
+    # An appendix marks its picture in every run.
+    picture = '<HEAD>Appendix A</HEAD><img src="/graphics/er01no99.000.gif"/>'
+    xml = XML.replace("<HEAD>Appendix A</HEAD>", picture)
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    plain = _rows(tmp_path)
+    assert plain[2].startswith("[Official source image: ")
+    (tmp_path / COVERAGE).unlink()
+    readings.clear()
+    assert _rows(tmp_path) == plain
+    assert not readings
+
+
+@pytest.mark.parametrize(
+    ("row", "option"),
+    [
+        ("<TD/><TD>a</TD>", True),
+        ("<TD>a</TD><TD/><TD>b</TD>", True),
+        ("<TD>a</TD><TD/>", True),
+        ("<TD>a</TD><TD>b</TD>", False),
+    ],
+)
+def test_a_plain_run_knows_an_empty_cell_at_each_place_of_a_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, readings: list[bool], row: str, option: bool
+) -> None:
+    xml = XML.replace("<TR><TD> </TD><TD>cell", f"<TR><TD>x</TD></TR><TR>{row}</TR><TR><TD>cell")
+    monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
+    plain = _rows(tmp_path / "plain")
+    _rows(tmp_path, keep_empty_cells=True)
+    readings.clear()
+    assert _rows(tmp_path) == plain
+    assert bool(readings) is option
+
+
+def test_rows_with_empty_cells_are_reused_only_if_options_and_rows_fit_the_coverage(
+    tmp_path: Path, readings: list[bool]
+) -> None:
+    options = {"keep_empty_cells": True}
+    kept = _rows(tmp_path, **options)
+    marked = _rows(tmp_path, mark_section_images=True, **options)
+    assert _rows(tmp_path, **options) == kept != marked
+    readings.clear()
+    assert _rows(tmp_path, **options) == kept
+    assert not readings
+    coverage = tmp_path / COVERAGE
+    stored = json.loads(coverage.read_text())
+    for damaged in (
+        {**stored, "rows_sha256": "0" * 64},
+        {**stored, "rendering_options": None},
+        {key: value for key, value in stored.items() if key != "rendering_options"},
+        [],
+    ):
+        coverage.write_text(json.dumps(damaged))
+        readings.clear()
+        assert _rows(tmp_path, **options) == kept
+        assert readings
+        assert json.loads(coverage.read_text()) == stored
+
+
+def test_rows_that_a_failed_run_left_are_read_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, readings: list[bool]
+) -> None:
+    kept = _rows(tmp_path / "fresh", keep_empty_cells=True)
+    assert _rows(tmp_path) != kept
+    for picture in (tmp_path / "sources").rglob("*.png"):
+        picture.unlink()
+
+    def refuse(identifier: str) -> bytes:
+        raise ValueError(f"no {identifier}")
+
+    with monkeypatch.context() as broken:
+        broken.setattr(ecfr, "fetch_ecfr_graphic", refuse)
+        with pytest.raises(AssertionError, match="no ER01NO99.003"):
+            _rows(tmp_path, keep_empty_cells=True)
+    assert _rows(tmp_path, keep_empty_cells=True) == kept
 
 
 @pytest.mark.parametrize("keep", [False, True])
