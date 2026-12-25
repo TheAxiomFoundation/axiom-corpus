@@ -6551,7 +6551,8 @@ def _extract_html_blocks(
 
     ``html_join_inline_text: true`` reads the inline pieces of a line as the page
     prints them (``_join_html_strings``), for a publisher that splits a number or word
-    over several elements. It changes the text of a block, not where a block starts.
+    over several elements. It changes the text of a block, not where a block starts. The
+    navigation filter reads that text, so it can keep or drop another block than before.
     """
     config = extraction or {}
     join_inline = _html_joins_inline_text(extraction)

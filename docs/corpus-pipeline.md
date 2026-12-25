@@ -605,7 +605,10 @@ extraction:
 ```
 
 Inline pieces then join where the page has no white space between them (`21.526,79`). The
-option changes only spaces, never which rows there are. These still part words:
+option changes only the spaces in a text. The navigation filter and the label patterns of
+`labeled_sections` read the joined text too, so a row can appear or drop out: two links
+without a space between them, `Accueil` and `Contact`, become the row `AccueilContact`.
+These still part words:
 
 - a block, a table cell, a line break, an image, and any element that is not a known
   inline element;
@@ -616,6 +619,9 @@ option changes only spaces, never which rows there are. These still part words:
 - an inline element with a `class`, or with a box, a position or a margin of its own in
   its `style`. The reader does not read style sheets, so it cannot see whether one raises
   the class. A number split at such an element stays split.
+
+Pieces that only a style sheet or a script keeps apart grow together: `145` with a footnote
+link `6` beside it reads `1456`, unless the link is raised by a tag or a style of its own.
 
 The option changes stored rows, so use it only for a new scope. Compare the numbers of the
 rows with the page before you sign.
