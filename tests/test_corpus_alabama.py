@@ -386,6 +386,28 @@ def test_alabama_section_status(title, content, history, expected):
             "<p>REPEALED BY ACT 2025-132, EFFECTIVE JUNE 1, 2025.</p>",
             "repealed",
         ),
+        (
+            "40-18-422",
+            "Tax Credit for Eligible Employers of Apprentices. [Repealed]",
+            "<p>(a) For tax years beginning on or after January 1, 2017, through the tax year "
+            "beginning January 1, 2019, an Alabama income tax credit is allowed for eligible "
+            "employers.</p>",
+            "repealed",
+        ),
+        # Made up: the same label over a notice whose day is to come or unread, and in other words.
+        (
+            "1-1-1",
+            "Fees. [Repealed]",
+            "<p>REPEALED BY ACT 2023-1, EFFECTIVE JULY 1, 2030.</p><p>Law.</p>",
+            None,
+        ),
+        (
+            "1-1-1",
+            "Fees. [Repealed]",
+            "<p>REPEALED BY ACT 2023-1, EFFECTIVE JUEN 1, 2023.</p><p>Law.</p>",
+            None,
+        ),
+        ("1-1-1", "Laws Not Repealed.", "<p>These laws stay in force.</p>", None),
         # Made up: another word that ends in "repealed", a day in the former law, a day after an
         # abbreviation, a tax year to come, and a day that no calendar has.
         ("1-1-1", "Fees. Unrepealed by Act 2020-1.", "<p>There is levied a fee.</p>", None),

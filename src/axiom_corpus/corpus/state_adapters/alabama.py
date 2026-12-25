@@ -887,7 +887,9 @@ def _alabama_status(node: AlabamaNode, body: str | None, as_of: str) -> str | No
     past = [_alabama_repeal_is_past(when, as_of) for when in whens]
     if False in past:
         return None
-    return "repealed" if whole or (past and all(past)) else None
+    # A bare "[Repealed]" in the title counts too: the publisher often prints it over the former text.
+    label = section_label(node.heading, None, "repealed")
+    return "repealed" if whole or ((label or past) and all(past)) else None
 
 
 def _alabama_repeal_is_past(when: str, as_of: str) -> bool | None:
