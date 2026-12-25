@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "statute",
+  "version": "2026-12-18-fiscal-code-article-xvi-w2",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2.json", "sha256": "9b449a1ad3d210dfd190d33bb8c282ee9d173cbd481d0849db186a3f1a2c2edf", "size": 336},
+    {"path": "data/corpus/inventory/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2.json", "sha256": "bd51610f195f603ec006c326ff6cfbe89f4931969136dfc42d7ceeddd8d0a91e", "size": 9864},
+    {"path": "data/corpus/provisions/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2.jsonl", "sha256": "f887b4ec349e64dd28269ad853de2297588dd0e58e669630460aa71af9f1087f", "size": 15466},
+    {"path": "data/corpus/sources/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2/official-documents/us-pa-fiscal-code-working-pennsylvanians-tax-credit.html", "sha256": "ee8c9499cd226af74e351a70aa034d21374e51a4254fa32d3eb5f71bfe8e49bd", "size": 6484592}
+  ]
+}

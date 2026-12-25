@@ -1,0 +1,46 @@
+version: 2026-12-18-fiscal-code-article-xvi-w2
+documents:
+- source_id: us-pa-fiscal-code-working-pennsylvanians-tax-credit
+  jurisdiction: us-pa
+  document_class: statute
+  title: The Fiscal Code, Article XVI-W.2, Working Pennsylvanians Tax Credit
+  source_url: https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?act=176&iFrame=true&sessInd=0&smthLwInd=0&txtType=HTM&yr=1929
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-08-31'
+  citation_path: us-pa/statute/act-1929-176/article-xvi-w.2
+  request:
+    browser_user_agent: true
+  extraction:
+    segmentation: anchor_range
+    anchor_ranges:
+    - html_start_selector: div.Comment:-soup-contains("19290176u1601-W.2s") + p
+      html_stop_selector: div.Comment:-soup-contains("19290176u1602-W.2s")
+      citation_suffix: section-1601-w.2
+      section_heading: Scope of article
+    - html_start_selector: div.Comment:-soup-contains("19290176u1602-W.2s") + p
+      html_stop_selector: div.Comment:-soup-contains("19290176u1603-W.2s")
+      citation_suffix: section-1602-w.2
+      section_heading: Definitions
+    - html_start_selector: div.Comment:-soup-contains("19290176u1603-W.2s") + p
+      html_stop_selector: div.Comment:-soup-contains("19290176u1604-W.2s")
+      citation_suffix: section-1603-w.2
+      section_heading: Working Pennsylvanians tax credit
+    - html_start_selector: div.Comment:-soup-contains("19290176u1604-W.2s") + p
+      html_stop_selector: div.Comment:-soup-contains("19290176u1605-W.2s")
+      citation_suffix: section-1604-w.2
+      section_heading: Eligibility
+    - html_start_selector: div.Comment:-soup-contains("19290176u1605-W.2s") + p
+      html_stop_selector: div.Comment:-soup-contains("19290176u1606-W.2s")
+      citation_suffix: section-1605-w.2
+      section_heading: Regulations
+    - html_start_selector: div.Comment:-soup-contains("19290176u1606-W.2s") + p
+      html_stop_selector: div.Comment:-soup-contains("19290176u1601-Xh")
+      citation_suffix: section-1606-w.2
+      section_heading: Applicability
+  metadata:
+    primary_source: true
+    program: individual_income_tax
+    document_subtype: fiscal_code_article
+    source_authority: Pennsylvania General Assembly
+    expression_date_note: Revision date in the Fiscal Code HTML metadata.
