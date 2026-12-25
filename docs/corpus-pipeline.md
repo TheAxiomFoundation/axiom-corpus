@@ -546,6 +546,33 @@ that many pages. Where that matters, drop the page number with
 bare number the page cannot place, OCR text or text that does not run left to
 right, is dropped wherever it sits.
 
+### Tables and paragraphs in PDF sections
+
+`labeled_sections` writes the running text of a PDF section as one paragraph. Two opt-in
+keys keep more of the printed form. Without them extraction is unchanged.
+
+- `ruled_table_rows` is a list of PDF pages, counted from 1. On these pages each row of a
+  table with ruled lines becomes one line, its cells from left to right, and the table is
+  a paragraph of its own. A table that goes on over the page end stays together if both
+  pages are named, and two tables with nothing printed between them are one paragraph.
+  An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
+- `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
+  such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
+
+```yaml
+extraction:
+  segmentation: labeled_sections
+  paragraph_start_pattern: '^\(\d\) '
+  ruled_table_rows: [5, 6, 7]
+```
+
+`ruled_table_rows` takes plain grids only. Extraction stops with an error that names the
+page if a named page has no such table, if cells are merged, if a line reaches over the
+edge of a row, if the PDF draws a row in pieces, or if a cell lists several amounts under
+one another. It doesn't work with `ocr`, `force_ocr`, `sort_text` or `text_replacements`.
+A pattern that matches no line is an error too. Compare each named page with a picture of
+it, and do so again after an update of PyMuPDF, whose table finder gives the cells.
+
 ### Dated sections in PDFs (`dated_sections`)
 
 Some agency manuals open every section with a numbered heading and, right

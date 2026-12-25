@@ -1,0 +1,1 @@
+Add Rev. Proc. 2026-35 (tax amounts for 2027) with one row for each section, in place of one for each page. PDF `labeled_sections` can now write each row of a ruled table as one line (`ruled_table_rows`) and start a new paragraph where a pattern matches (`paragraph_start_pattern`).
