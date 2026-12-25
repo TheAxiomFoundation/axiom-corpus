@@ -19,6 +19,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._printed_page import PLAIN, is_service_notice
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -40,6 +41,53 @@ _HREF_RE = re.compile(r"""href\s*=\s*["'](?P<href>[^"']+)["']""", re.IGNORECASE)
 _ILCS_CITATION_RE = re.compile(
     r"\((?P<chapter>\d+)\s+ILCS\s+(?P<act>\d+)\s*/\s*(?P<section>[^)]+)\)"
 )
+# A printed citation, section label or source note.
+_MARK_RE = re.compile(
+    _ILCS_CITATION_RE.pattern
+    + r"|(?P<label>\bSect?\b\.?|\u00a7|(?P<word>\bSection\b))\s*"
+    + r"(?P<number>\d[\w-]*(?:\.\d[\w-]*)*)(?P<dot>\.(?!\d))?"
+    # A source note that isn't closed ends where the next provision begins.
+    + r"|(?P<source>\(Source:(?:(?!\nSec\b)[^()]|\((?!\d+\s+ILCS)[^()]*\))*\)?)",
+    re.I,
+)
+# An editor's note between them.
+_NOTE = (
+    r"(?:\((?:from\b|was \d+ ILCS\b|Text of\b"
+    r"|(?:This )?(?:Section|Article|Act) (?:scheduled|may contain)\b)[^()]*\)"
+    r"|\bfrom Ch\. [\d /]+, par\. [\w.-]+)"
+)
+_NOTES_RE = re.compile(rf"(?:\s|{_NOTE})*", re.I)
+# A reference that a line break splits, such as "as provided by" / "Section 3."
+_UNFINISHED_RE = re.compile(
+    r"(?:[,;:(]|\b(?:U\. ?S\. ?C\.(?: ?A\.)?|USC|C\. ?F\. ?R\.|CFR|Stat\.|Act|Code|Title \d+|and|or|of|in|by"
+    r"|to|under|with|from|see|than|per|through|this|the|such|said|for|on|as|except"
+    r"|notwithstanding))\s*$",
+    re.I,
+)
+_ELSEWHERE_RE = re.compile(
+    r"\b(?:Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia"
+    r"|Hawaii|Idaho|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan"
+    r"|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New (?:Hampshire|Jersey|Mexico|York)"
+    r"|(?:North|South) (?:Carolina|Dakota)|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|Tennessee"
+    r"|Texas|Utah|Vermont|Virginia|Washington|Wisconsin|Wyoming|District of Columbia|Puerto Rico"
+    r"|United States|Federal)\b",
+    re.I,
+)
+_CODE_RE = re.compile(r"\b(?:Code|Codified|Statutes?|Laws?|Legislat\w+|Regulations?)\b", re.I)
+_FEDERAL_RE = re.compile(r"\b(?:U\. ?S\. ?C|C\. ?F\. ?R)\b")
+# A caption is short and has none of these words, which make a sentence, a reference or a notice.
+_SENTENCE = """
+abolishes accrue accrues adopts affects agree agrees all allows amends any applies apply are
+authorize authorizes be become becomes been begins belong belongs blank can commit commits consent
+consents constitute constitutes continue continues create creates declares do does each entitles
+establishes every exceeds excludes exist exists expired expires extends finds follow follows govern
+governs had has have if ilcs impairs includes is it made makes may means modifies must no nothing
+omitted pays pertains prevails prohibit prohibits provide provides reduces relates remain remains
+renumbered repealed repeals require requires reserved shall such supersede supersedes supplements
+survive survives take takes terminates that these this vest vests violates waive waives was were
+when which who will
+"""
+_SENTENCE_WORDS = frozenset(_SENTENCE.split())
 _SECTION_HEADING_RE = re.compile(r"^(?:Sec\.|Section)\s+", re.IGNORECASE)
 
 
@@ -184,23 +232,26 @@ def parse_illinois_ilcs_section(
     document: IllinoisIlcsDocumentName,
 ) -> IllinoisIlcsSection:
     """Extract the canonical citation, heading, body, and references from an ILCS section page."""
-    text = _html_text(html)
-    citation_match = _ILCS_CITATION_RE.search(text)
-    if citation_match:
-        chapter = citation_match.group("chapter")
-        act = citation_match.group("act")
-        section = citation_match.group("section").strip()
-        citation = f"{chapter} ILCS {act}/{section}"
-    elif document.citation:
-        section = document.section or ""
-        citation = document.citation
-    else:
+    soup = BeautifulSoup(html, "html.parser")
+    text = _html_text(soup)
+    if not document.section or not document.citation:
         raise ValueError(f"ILCS section page has no citation: {document.stem}")
+    if soup.title:
+        _check_top_line(" ".join(soup.title.get_text().split()).translate(PLAIN), document)
+        soup.title.decompose()
+    page = _html_text(soup)
+    plain = page.translate(PLAIN)
+    printed, law = _own_section(plain, document)
+    section = plain[printed].strip()
+    heading_number = page[printed].strip()
+    citation = f"{document.chapter_int} ILCS {document.act_int}/{section}"
+    if _has_no_law(law):
+        raise ValueError(f"ILCS section {citation} has no law text")
 
-    heading = _section_heading(text, section)
+    heading = _section_heading(text, heading_number)
     references = tuple(
         f"{match.group('chapter')} ILCS {match.group('act')}/{match.group('section').strip()}"
-        for match in _ILCS_CITATION_RE.finditer(text)
+        for match in _ILCS_CITATION_RE.finditer(text.translate(PLAIN))
     )
     return IllinoisIlcsSection(
         document=document,
@@ -210,6 +261,106 @@ def parse_illinois_ilcs_section(
         body=text,
         references_to=tuple(dict.fromkeys(ref for ref in references if ref != citation)),
     )
+
+
+def _check_top_line(line: str, document: IllinoisIlcsDocumentName) -> None:
+    """Refuse a title, or a line above the section, that names another section or code."""
+    named = re.search(r"\b(\d+) ILCS (\d+)(?:/(\d[\w.-]*))?", line, re.I)
+    if named:
+        act = f"{named[1]} ILCS {named[2]}/"
+        section = (named[3] or document.section or "").rstrip(".-")
+        if f"{act}{section}".casefold() != (document.citation or "").casefold():
+            raise ValueError(f"ILCS title or top line names {named[0]}, not {document.citation}")
+    elsewhere = _ELSEWHERE_RE.search(line) and _CODE_RE.search(line)
+    if elsewhere or _FEDERAL_RE.search(line):
+        raise ValueError(f"page title or top line names another code: {line}")
+
+
+def _own_section(plain: str, document: IllinoisIlcsDocumentName) -> tuple[slice, str]:
+    """Return where the page prints its section number, and the law below it.
+
+    Every provision that begins on the page must be the expected one.
+    """
+    printed: slice | None = None
+    own_word: bool | None = None  # whether the page's own label is the whole word "Section"
+    law: list[str] = []
+    law_start: int | None = None
+    joint = -1  # where the next provision or label stands if nothing but notes is between
+    for mark in _MARK_RE.finditer(plain):
+        after = _notes_end(plain, mark.end())
+        if mark["source"]:
+            if law_start is not None:
+                law.append(plain[law_start : mark.start()])
+            law_start, joint = None, after
+            continue
+        top = mark.start() == 0 or plain[mark.start() - 1] == "\n"
+        begins = mark.start() == joint or (top and printed is None)
+        if mark["label"]:
+            word = mark["word"] is not None
+            found, expected = mark["number"], document.section or ""
+            if printed and own_word in (None, word):
+                begins = begins or _label_begins(plain, mark, top, first=own_word is None)
+        else:
+            found = f"{mark['chapter']} ILCS {mark['act']}/{mark['section'].strip()}"
+            expected = document.citation or ""
+            following = _MARK_RE.match(plain, after)
+            if following and following["dot"]:
+                begins = True
+        if not begins:
+            continue  # a reference in the law
+        if found.casefold() != expected.casefold():
+            named = f"section {found}" if mark["label"] else found
+            raise ValueError(f"ILCS page names {named}, expected {expected}")
+        if printed is None:
+            printed = slice(*mark.span("number" if mark["label"] else "section"))
+            if mark["label"]:
+                for line in plain[: mark.start()].splitlines():
+                    _check_top_line(line, document)
+        if law_start is not None and joint == -1:
+            law.append(plain[law_start : mark.start()])
+        law_start = mark.end()
+        if mark["label"]:
+            own_word, joint = word, -1
+        else:
+            joint = after
+    if printed is None:
+        raise ValueError(f"ILCS page names no section: {document.stem}")
+    if law_start is not None:
+        law.append(plain[law_start:])
+    return printed, re.sub(_NOTE, " ", " ".join(law), flags=re.I)
+
+
+def _label_begins(plain: str, mark: re.Match[str], top: bool, *, first: bool) -> bool:
+    """Whether a label below the first citation or label begins a provision.
+
+    The law can break a line before a reference, as in "provided by" / "Section 3.", so only
+    a label in the page's own style counts, and only where the text above it has ended.
+    """
+    if first and top and not mark["word"]:
+        return True
+    before = plain[max(0, mark.start() - 40) : mark.start()].rstrip()
+    if _UNFINISHED_RE.search(before):
+        return False
+    ended = before.endswith((".", ")"))
+    return (top or ended) if mark["dot"] else (ended and not mark["word"])
+
+
+def _notes_end(plain: str, start: int) -> int:
+    match = _NOTES_RE.match(plain, start)
+    return match.end() if match else start
+
+
+def _has_no_law(law: str) -> bool:
+    """Whether a caption, an outage notice or both are all that stands below the number."""
+    words = re.findall(r"\w+", law.casefold())
+    if is_service_notice(law) or (len(words) <= 12 and _SENTENCE_WORDS.isdisjoint(words)):
+        return True
+    for end in re.finditer(r"\.\s|\n", law):
+        if not _SENTENCE_WORDS.isdisjoint(re.findall(r"\w+", law[: end.end()].casefold())):
+            break
+        if is_service_notice(law[end.end() :]):
+            return True
+    return False
 
 
 def extract_illinois_ilcs(
@@ -268,6 +419,8 @@ def extract_illinois_ilcs(
         )
 
     items: list[SourceInventoryItem] = []
+    rejected: dict[str, SourceInventoryItem] = {}
+    accepted: dict[str, str] = {}
     records: list[ProvisionRecord] = []
     source_paths: list[Path] = []
     seen: set[str] = set()
@@ -378,10 +531,29 @@ def extract_illinois_ilcs(
         except ValueError as exc:
             skipped_source_count += 1
             errors.append(f"{relative_name}: {exc}")
+            if document.section:
+                rejected[document.citation_path.casefold()] = _inventory_item(
+                    citation_path=document.citation_path,
+                    source_url=source_url,
+                    source_path=source_key,
+                    sha256=sha256,
+                    metadata={
+                        "kind": "section",
+                        "chapter": str(document.chapter_int),
+                        "act": str(document.act_int),
+                        "section": document.section,
+                        "parent_citation_path": act_path,
+                        "source_id": document.stem,
+                    },
+                )
             continue
-        if section.citation_path in seen:
+        # Copies of a section can print or name it in another case.
+        identity = section.citation_path.casefold()
+        if identity in accepted:
+            if accepted[identity] != section.body:
+                errors.append(f"{relative_name}: another copy of {section.citation} differs")
             continue
-        seen.add(section.citation_path)
+        accepted[identity] = section.body
         section_count += 1
         ordinal = sequence.get(document.stem)
         items.append(
@@ -430,13 +602,18 @@ def extract_illinois_ilcs(
         if remaining is not None:
             remaining -= 1
 
+    # A usable copy takes precedence, then a saved page, then a listing.
+    items.extend(item for identity, item in rejected.items() if identity not in accepted)
+    recorded_sections = {*accepted, *rejected}
+
     # A section document the remote run could not fetch stays in the
     # inventory, sourced from the listing that named it, so coverage reports
     # it as missing instead of dropping it.
     recorded_listings: dict[str, tuple[str, str]] = {}
     for failure in remote_failures:
         document = failure.document
-        if document.section is None or document.citation_path in seen:
+        identity = document.citation_path.casefold()
+        if document.section is None or identity in recorded_sections:
             continue
         listing = failure.listing
         if listing is None:
@@ -456,7 +633,7 @@ def extract_illinois_ilcs(
             )
             recorded_listings[listing.relative_name] = recorded
             source_paths.append(artifact_path)
-        seen.add(document.citation_path)
+        recorded_sections.add(identity)
         items.append(
             _inventory_item(
                 citation_path=document.citation_path,
@@ -901,8 +1078,7 @@ def _fetch_remote_section_sequence(
     )
 
 
-def _html_text(html: str | bytes) -> str:
-    soup = BeautifulSoup(html, "html.parser")
+def _html_text(soup: BeautifulSoup) -> str:
     for tag in soup(["script", "style"]):
         tag.decompose()
     lines = [
@@ -927,7 +1103,7 @@ def _section_heading(text: str, section: str) -> str | None:
 
 
 def _act_title(data: bytes) -> str | None:
-    text = _html_text(data)
+    text = _html_text(BeautifulSoup(data, "html.parser"))
     for line in text.splitlines():
         if line.endswith("Act.") or line.endswith("Act"):
             return line

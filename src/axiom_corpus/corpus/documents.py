@@ -19,6 +19,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
+from difflib import get_close_matches
 from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
@@ -45,6 +46,7 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.mpp_subdivisions import split_mpp_subdivisions
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -163,6 +165,14 @@ class OfficialDocumentSource:
                 raise ValueError(
                     f"official document {self.source_id!r} has an unusable {name} {value!r}; "
                     f"write {form}"
+                )
+        extraction = self.extraction or {}
+        if "no_text_reason" in extraction:
+            reason = extraction["no_text_reason"]
+            if not isinstance(reason, str) or not _has_text(reason):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable no_text_reason "
+                    f"{reason!r}; write why the document has no text to keep"
                 )
 
     @classmethod
@@ -295,6 +305,8 @@ class OfficialDocumentExtractReport:
     coverage_path: Path
     coverage: ProvisionCoverageReport
     source_paths: tuple[Path, ...]
+    # Source ids that gave no text, as their manifest entries say.
+    documents_without_text: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -340,7 +352,12 @@ def extract_official_documents(
     limit: int | None = None,
     progress_stream: TextIO | None = None,
 ) -> OfficialDocumentExtractReport:
-    """Snapshot official HTML/PDF documents and extract normalized records."""
+    """Snapshot official HTML/PDF documents and extract normalized records.
+
+    Coverage compares citation paths, not text, so a document that gave no text would
+    count as covered by its bare root row. The run stops instead, before it writes any
+    row, unless the manifest says the document has none (``_text_refusal``).
+    """
     manifest = OfficialDocumentManifest.load(manifest_path)
     manifest.require_unique_sources()
     documents = _select_documents(manifest.documents, only_source_id=only_source_id, limit=limit)
@@ -367,6 +384,8 @@ def extract_official_documents(
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
+    documents_without_text: list[str] = []
+    refused: list[str] = []
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -393,6 +412,11 @@ def extract_official_documents(
             )
         )
         block_count += len(blocks)
+        if not any(_has_text(block.body) for block in blocks):
+            documents_without_text.append(source.source_id)
+        refusal = _text_refusal(source, source_format, blocks)
+        if refusal is not None:
+            refused.append(refusal)  # read the rest, so that one run names them all
         inventory.extend(
             _inventory_items(
                 source,
@@ -416,6 +440,14 @@ def extract_official_documents(
                 content_type=downloaded.content_type,
                 final_url=downloaded.final_url,
             )
+        )
+
+    if refused:
+        raise ValueError(
+            f"{len(refused)} of {len(documents)} official documents refused, no rows written. "
+            "A document that gave no text needs other extraction settings (content selector, "
+            "section pattern, page filter, OCR) or, if it has no text to keep, an "
+            "extraction.no_text_reason that says why:\n" + "\n".join(refused)
         )
 
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
@@ -443,6 +475,38 @@ def extract_official_documents(
         coverage_path=coverage_path,
         coverage=coverage,
         source_paths=tuple(source_paths),
+        documents_without_text=tuple(documents_without_text),
+    )
+
+
+def _has_text(text: str) -> bool:
+    """Whether a text holds a letter or digit of any script."""
+    return any(character.isalnum() for character in text)
+
+
+def _text_refusal(
+    source: OfficialDocumentSource, source_format: str, blocks: tuple[_DocumentBlock, ...]
+) -> str | None:
+    """Return why a document's text, or its lack of any, stops the run; None if it does not.
+
+    A manifest entry says that a document has no text to keep with
+    ``extraction.no_text_reason`` or, for JSON, with ``segmentation: source_only``. A
+    reason on a document that did give text is refused too: left in place, it would hide
+    the next loss.
+    """
+    extraction = source.extraction or {}
+    reason = extraction.get("no_text_reason")
+    if any(_has_text(block.body) for block in blocks):
+        if reason is None:
+            return None
+        return f"- {source.source_id}: gave text; remove its no_text_reason {reason!r}"
+    if reason is not None or (
+        source_format == "json" and extraction.get("segmentation") == "source_only"
+    ):
+        return None
+    return (
+        f"- {source.source_id}: {len(blocks)} blocks read from its {source_format} source, "
+        "none with text"
     )
 
 
@@ -1206,10 +1270,15 @@ def _extract_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     if source_format not in {"html", "json"}:
         _reject_declared_navigation(extraction or {}, f"reads {source_format}")
+    if (extraction or {}).get("page_revision_stamp") is not None and (
+        source_format != "docx" or (extraction or {}).get("segmentation") != "labeled_sections"
+    ):
+        raise ValueError("page_revision_stamp supports only DOCX labeled_sections")
     if source_format == "pdf":
         return _extract_pdf_blocks(content, extraction=extraction)
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1414,6 +1483,7 @@ def _extract_pdf_blocks(
         and extraction_config.get("section_citation_suffix_replacements") is not None
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -2908,6 +2978,7 @@ def _extract_labeled_pdf_section_blocks(
     join_hyphens = extraction.get("join_line_end_hyphens", False)
     if not isinstance(join_hyphens, bool):
         raise ValueError("join_line_end_hyphens must be true or false")
+    subdivisions = _section_subdivisions(extraction, supported=True)
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -2953,6 +3024,11 @@ def _extract_labeled_pdf_section_blocks(
             label_replacements=label_replacements,
         )
 
+    def section_text(body_lines: list[str]) -> str:
+        return _normalize_text(
+            _join_line_end_hyphens(body_lines) if join_hyphens else "\n".join(body_lines)
+        )
+
     def flush() -> None:
         nonlocal current_label, current_citation_label, current_heading
         nonlocal current_body, current_body_pages
@@ -2965,9 +3041,7 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text(
-            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
-        )
+        body = section_text(current_body)
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -2995,6 +3069,28 @@ def _extract_labeled_pdf_section_blocks(
                 metadata=metadata,
             )
         )
+        if subdivisions:
+            for part in split_mpp_subdivisions(current_body, section=current_label):
+                part_pages = current_body_pages[part.start : part.end]
+                parent = f".{part.parent_number}" if part.parent_number else ""
+                part_metadata: dict[str, Any] = {
+                    "citation_suffix": f"{current_citation_label}.{part.number}",
+                    "parent_citation_suffix": f"{current_citation_label}{parent}",
+                    "section_label": f"{current_label}.{part.number}",
+                    "page_start": min(part_pages),
+                    "page_end": max(part_pages),
+                }
+                if part.starts_in_handbook:
+                    part_metadata["starts_in_handbook"] = True
+                sections.append(
+                    _DocumentBlock(
+                        kind="subsection",
+                        ordinal=len(sections) + 1,
+                        heading=f"{current_label}.{part.number}",
+                        body=section_text(current_body[part.start : part.end]),
+                        metadata=part_metadata,
+                    )
+                )
         current_label = None
         current_citation_label = None
         current_heading = None
@@ -3535,6 +3631,84 @@ def _require_start_marker(started: bool, pattern: object, *, context: str) -> No
         raise ValueError(f"{context}: start_after_pattern did not match: {str(pattern)!r}")
 
 
+def _docx_page_revision_stamps(
+    lines: tuple[str, ...], config: object
+) -> tuple[tuple[str, date] | None, ...]:
+    """Give each line the revision stamp of the page whose text it is.
+
+    ``page_start_pattern`` matches the first line of a page header and
+    ``stamp_line_pattern`` its last, with the month and year in a ``stamp`` group.
+    The header stands *above* the text of its page, so the header of a section's
+    first page is in the body of the section before it: a stamp read from a body
+    can be the date of the next section.
+
+    A stamp is (as printed, first day of the month); a header line has none. A page
+    without a stamp, and text or a stamp outside a page, is an error: the text would
+    otherwise take the date of the page before it. That still happens on a page whose
+    header neither pattern matches: this reader cannot see it, so count the pages.
+    """
+    if config is None:
+        return (None,) * len(lines)
+    keys = {"page_start_pattern", "stamp_line_pattern"}
+    if not isinstance(config, dict) or set(config) != keys:
+        raise ValueError(f"page_revision_stamp must be a mapping with the keys {sorted(keys)}")
+    page_start_re = re.compile(str(config["page_start_pattern"]))
+    stamp_line_re = re.compile(str(config["stamp_line_pattern"]))
+    if "stamp" not in stamp_line_re.groupindex:
+        raise ValueError("page_revision_stamp: stamp_line_pattern needs a stamp group")
+
+    stamps: list[tuple[str, date] | None] = []
+    current: tuple[str, date] | None = None
+    page_start: str | None = None  # set from the first line of a header to its stamp
+    for line in lines:
+        if page_start_re.search(line):
+            if page_start is not None:
+                break
+            page_start = line
+            stamps.append(None)
+        elif stamp_line := stamp_line_re.search(line):
+            if page_start is None:
+                raise ValueError(f"page_revision_stamp: stamp outside a page header: {line!r}")
+            current, page_start = _printed_revision_stamp(stamp_line["stamp"] or ""), None
+            stamps.append(None)
+        elif page_start is None and current is None:
+            raise ValueError(f"page_revision_stamp: text before the first page: {line!r}")
+        else:
+            stamps.append(current if page_start is None else None)
+    if page_start is not None:
+        raise ValueError(f"page_revision_stamp: a page has no stamp: {page_start!r}")
+    return tuple(stamps)
+
+
+def _printed_revision_stamp(text: str) -> tuple[str, date]:
+    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``.
+
+    A year outside 1900 to 2099 is a misprint or not a year.
+    """
+    printed = re.sub(r"\s+(?=[./])|(?<=/)\s+|(?<=\d)\s+(?=\d)", "", text.strip())
+    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/((?:19|20)[0-9]{2})", printed)
+    if match is None:
+        raise ValueError(f"page_revision_stamp: not a month and year: {text!r}")
+    return printed, date(int(match[2]), int(match[1]), 1)
+
+
+def _revision_stamp_metadata(stamps: list[tuple[str, date]]) -> dict[str, Any]:
+    """Metadata of a section whose text stands on pages with these stamps.
+
+    If all pages have one month, it is the section's revision date. If not, no one
+    month dates the whole text, so only the printed stamps are recorded.
+    """
+    if not stamps:
+        return {}
+    metadata: dict[str, Any] = {
+        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _day in stamps))
+    }
+    days = {day for _printed, day in stamps}
+    if len(days) == 1:
+        metadata["manual_revision_date"] = days.pop().isoformat()
+    return metadata
+
+
 def _extract_labeled_docx_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -3565,10 +3739,11 @@ def _extract_labeled_docx_section_blocks(
     current_label: str | None = None
     current_heading: str | None = None
     current_body: list[str] = []
+    current_stamps: list[tuple[str, date]] = []
     started = start_after_re is None
 
     def flush() -> None:
-        nonlocal current_label, current_heading, current_body
+        nonlocal current_label, current_heading, current_body, current_stamps
         if current_label is None:
             return
         sections.append(
@@ -3580,14 +3755,18 @@ def _extract_labeled_docx_section_blocks(
                 metadata={
                     "citation_suffix": current_label,
                     "section_label": current_label,
+                    **_revision_stamp_metadata(current_stamps),
                 },
             )
         )
         current_label = None
         current_heading = None
         current_body = []
+        current_stamps = []
 
-    for line in _docx_lines(content):
+    lines = _docx_lines(content)
+    stamps = _docx_page_revision_stamps(lines, extraction.get("page_revision_stamp"))
+    for line, stamp in zip(lines, stamps, strict=True):
         if not started:
             if start_after_re is not None and start_after_re.search(line):
                 started = True
@@ -3610,9 +3789,12 @@ def _extract_labeled_docx_section_blocks(
             current_label = label
             current_heading = heading or label
             current_body = []
+            current_stamps = [stamp] if stamp is not None else []
             continue
         if current_label is not None:
             current_body.append(line)
+            if stamp is not None:
+                current_stamps.append(stamp)
     _require_start_marker(started, start_after_pattern, context="labeled_sections DOCX")
     flush()
     return tuple(sections)
@@ -4008,6 +4190,9 @@ def _windowed_pdf_styled_lines(
     manifest entry capture discontiguous sections of a large statute PDF —
     one source snapshot instead of one per slice — while keeping stray
     neighbour-section fragments out of the extracted bodies.
+
+    A window whose ``start_at_pattern`` never matches is an error, and so is a window
+    that keeps no text: the rest of the document would hide the loss.
     """
     windows = _parse_pdf_page_windows(extraction)
     drop_lines = {str(line).strip() for line in extraction.get("drop_lines", ())}
@@ -4054,10 +4239,24 @@ def _windowed_pdf_styled_lines(
                 break
             lines.append((line, page_index, style))
     for window in windows:
+        window_pages = range(window.start_page, window.end_page + 1)
+        read = [
+            line.text[:120] for page, on_page in pages if page in window_pages for line in on_page
+        ]
+        context = f"PDF page window {window.start_page}-{window.end_page} of {page_count} pages"
         if window.start_at_re is not None and not started[id(window)]:
+            pattern = window.start_at_re.pattern
+            # OCR misreads signs ("§" as "8" or "$"), so show the lines nearest the pattern.
+            closest = get_close_matches(pattern, read, n=3, cutoff=0.0)
             raise ValueError(
-                f"PDF page window {window.start_page}-{window.end_page} of {page_count} "
-                f"pages: start_at_pattern did not match: {window.start_at_re.pattern!r}"
+                f"{context}: start_at_pattern did not match: {pattern!r}; "
+                f"closest of the {len(read)} lines read: {closest!r}"
+            )
+        if extraction.get("no_text_reason") is None and not any(
+            page in window_pages and _has_text(line) for line, page, _style in lines
+        ):
+            raise ValueError(
+                f"{context}: no text kept; {len(read)} lines read, the first {read[:3]!r}"
             )
     return tuple(lines)
 
@@ -7138,6 +7337,24 @@ def _section_citation_suffix_replacements(extraction: dict[str, Any]) -> dict[st
     return replacements
 
 
+def _section_subdivisions(extraction: dict[str, Any], *, supported: bool) -> bool:
+    """Whether the manifest asks for a row for each numbered part of a section.
+
+    ``section_subdivisions: cdss-mpp`` (PDF ``labeled_sections`` only) reads the numbers
+    that California's Manual of Policies and Procedures prints (``mpp_subdivisions``). The
+    section's own row is the same with and without it. Each part's row holds the part as
+    printed, with the parts below it, and is a child of the part or section that holds it.
+    """
+    value = extraction.get("section_subdivisions")
+    if value is None:
+        return False
+    if not supported:
+        raise ValueError("section_subdivisions supports only PDF labeled_sections")
+    if value != "cdss-mpp":
+        raise ValueError(f"section_subdivisions must be 'cdss-mpp', not {value!r}")
+    return True
+
+
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
     raw = extraction.get("text_replacements")
     if raw is None:
@@ -7616,10 +7833,17 @@ def _provision_records(
     ]
     block_paths = tuple(_block_citation_path(source, block) for block in blocks)
     available_parent_paths = {root_path, *block_paths}
+    levels: dict[str, int] = {}
     for block, citation_path in zip(blocks, block_paths, strict=True):
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        parent_suffix = block.metadata.get("parent_citation_suffix")
+        if parent_suffix is not None:
+            # A numbered part (49-025.11) stands beside its section in the path.
+            parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
+            level = levels.get(parent_citation_path, 0) + 1
+        levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
                 f"document block citation path {citation_path!r} has missing parent "
@@ -7666,6 +7890,11 @@ def _source_metadata(
     block_count: int,
 ) -> dict[str, Any]:
     metadata = dict(source.metadata or {})
+    if (source.extraction or {}).get("page_revision_stamp") is not None and (
+        "manual_revision_date" in metadata
+    ):
+        # A section with several stamps would take the document's date.
+        raise ValueError(f"{source.source_id}: page_revision_stamp and manual_revision_date")
     metadata.update(
         {
             "title": source.title,
