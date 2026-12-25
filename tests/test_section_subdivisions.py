@@ -3,7 +3,12 @@
 import fitz
 import pytest
 
-from axiom_corpus.corpus.documents import _extract_blocks
+from axiom_corpus.corpus.documents import (
+    OfficialDocumentSource,
+    _extract_blocks,
+    _inventory_items,
+    _provision_records,
+)
 
 # Lines of MPP 49-025 as pages 19 to 22 of the publisher's CAPI regulations print them.
 # Each page repeats the section's number and title.
@@ -128,3 +133,99 @@ def test_the_option_is_refused_where_it_would_do_nothing() -> None:
     ):
         with pytest.raises(ValueError, match="supports only PDF labeled_sections"):
             _blocks(PAGES, extraction, source_format)
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        [".1 See subsection", ".2", "of this section."],
+        [".1 The maximum rate is", ".2", "percent."],
+        [".1 First. .2 Second."],
+        [".1 See section", ".2 Applies."],
+        [".1 As described in sections", ".2 Applies."],
+    ],
+)
+def test_unclear_start_reports_location(lines):
+    with pytest.raises(ValueError, match=r"page 1.*line .*\.2"):
+        _blocks([["49-025", "AGE", *lines]], DOTTED)
+
+
+def test_inline_reference_is_text():
+    assert (
+        _blocks([["49-025", "AGE", ".1 See .2 for exceptions."]], DOTTED)[1].body
+        == "See .2 for exceptions."
+    )
+
+
+@pytest.mark.parametrize("tail", [" .2 SECOND", " : Lost body."])
+def test_repeated_heading_cannot_discard_law(tail):
+    pattern = r"^(?P<label>49-\d+) (?P<heading>.*?)(?: : (?P<body>.*))?$"
+    with pytest.raises(ValueError, match="page 2"):
+        _blocks(
+            [["49-025 AGE", ".1 First."], ["49-025 AGE" + tail, "The second rule."]],
+            dict(DOTTED, section_heading_pattern=pattern),
+        )
+
+
+def test_marker_and_wrapped_text_keep_their_pages():
+    pages = [["49-025", "AGE", ".1 First."], ["HANDBOOK BEGINS HERE"], [".11 Eighty-"], ["five."]]
+    _, first, example = _blocks(pages, dict(DOTTED, join_line_end_hyphens=True))
+    assert first.metadata["page_end"] == 1
+    assert example.body == "HANDBOOK BEGINS HERE Eighty-five."
+    assert (example.metadata["page_start"], example.metadata["page_end"]) == (2, 4)
+    _, _, example = _blocks([pages[0] + pages[1], pages[2]], DOTTED)
+    assert (example.metadata["page_start"], example.metadata["page_end"]) == (1, 2)
+
+
+@pytest.mark.parametrize(
+    ("label", "starts", "footer", "page"),
+    [
+        (
+            "49-060",
+            [".1 First.", ".2 Second.", ".3 Third.", ".31 First.", ".32"],
+            "Effective 7/1/08",
+            "Page 660.47a",
+        ),
+        ("49-020", [".1 First.", ".2 Second.", ".21"], "Effective 2/5/09", "Page 660.15a"),
+    ],
+)
+def test_successor_drops_only_capi_footer_lines(label, starts, footer, page):
+    pages = [[label, "RULE", *starts, "Effective 7/1/08 for applicants.", footer, page]]
+    assert _blocks(pages, DOTTED)[-1].body.endswith(f"{footer} {page}")
+    successor = dict(
+        DOTTED, drop_line_patterns=[r"^Effective \d{1,2}/\d{1,2}/\d{2}$", r"^Page 660\.\d+[a-z]$"]
+    )
+    assert _blocks(pages, successor)[-1].body == "Effective 7/1/08 for applicants."
+
+
+def test_serialized_sections_keep_text_and_order_but_count_all_blocks():
+    source = OfficialDocumentSource(
+        "manual", "us-ca", "regulation", "Manual", "https://example.org/manual.pdf"
+    )
+
+    def records(options):
+        blocks = _blocks(
+            PAGES, dict(options, section_citation_suffix_replacements={"49-025": "age"})
+        )
+        args = {
+            "blocks": blocks,
+            "source_key": "manual.pdf",
+            "source_format": "pdf",
+            "content_type": "application/pdf",
+            "final_url": source.source_url,
+        }
+        inventory = _inventory_items(source, source_sha="a" * 64, **args)
+        rows = _provision_records(
+            source, version="v1", source_as_of="2026-01-01", expression_date="2026-01-01", **args
+        )
+        for row in (*inventory, *rows):
+            assert row.to_mapping()["metadata"]["block_count"] == len(blocks)
+        return [row.to_mapping() for row in rows]
+
+    plain = records(EXTRACTION)
+    dotted = records(DOTTED)
+    for row in plain:
+        row["metadata"]["block_count"] = 7
+    assert dotted[:3] == plain
+    assert dotted[4]["citation_path"] == dotted[1]["citation_path"] + "/1/11"
+    assert dotted[4]["identifiers"]["corpus:subdivision_of"] == dotted[1]["citation_path"]

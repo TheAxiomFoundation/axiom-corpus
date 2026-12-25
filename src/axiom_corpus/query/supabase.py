@@ -75,6 +75,12 @@ class Rule:
         value = (self.identifiers or {}).get("corpus:table_row")
         return str(value) if value else None
 
+    @property
+    def subdivision_of(self) -> str | None:
+        """Path of the PDF section that also prints this subdivision."""
+        value = (self.identifiers or {}).get("corpus:subdivision_of")
+        return str(value) if value else None
+
 
 def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
     """The rows of ``children`` whose text is not already shown by a containing row.
@@ -86,13 +92,14 @@ def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
     their paragraph rows are dropped there too.
 
     A New Zealand clause row (``corpus:table_row``) repeats rows of a table that
-    another row holds whole. It is dropped where that row is shown with its body.
+    another row holds whole. A dotted subdivision repeats part of a PDF section.
+    Drop either when the containing body is shown.
     """
     shown = [rule, *children]
     with_body = {row.citation_path for row in shown if row.body and row.citation_path}
     out = []
     for child in children:
-        if child.table_row in with_body:
+        if child.table_row in with_body or child.subdivision_of in with_body:
             continue
         source = child.span_of
         path = child.citation_path
@@ -140,7 +147,11 @@ def _checked_identifiers(data: dict[str, Any]) -> dict[str, Any] | None:
 
 def _without_spans(rows: list[Rule]) -> list[Rule]:
     """The rows that aren't a second view of another row's text."""
-    return [row for row in rows if row.span_of is None and row.table_row is None]
+    return [
+        row
+        for row in rows
+        if row.span_of is None and row.table_row is None and row.subdivision_of is None
+    ]
 
 
 @dataclass
@@ -316,8 +327,8 @@ class SupabaseQuery:
             deep: If True, fetch ALL descendants recursively (not just direct children)
             include_spans: Also return the rows that show another row's text a
                 second time: eCFR paragraph rows (``corpus:span_of``), whose
-                bodies are slices of their section's body, and New Zealand clause
-                rows (``corpus:table_row``), which repeat rows of a table. Off by
+                bodies are slices of their section's body, New Zealand clause
+                rows (``corpus:table_row``), and PDF subdivisions (``corpus:subdivision_of``). Off by
                 default, so a caller sees the rows it saw before such rows
                 existed. The path of such a row gives it either way.
 
@@ -534,8 +545,8 @@ class SupabaseQuery:
             query: Search query
             jurisdiction: Optional jurisdiction filter
             limit: Maximum results
-            include_spans: Also return eCFR paragraph rows (``corpus:span_of``)
-                and New Zealand clause rows (``corpus:table_row``). Off by
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``),
+                New Zealand clause rows (``corpus:table_row``), and PDF subdivisions. Off by
                 default: they are left out before ``limit`` applies, by reading
                 further pages, so a caller gets the rows it got before such rows
                 existed.

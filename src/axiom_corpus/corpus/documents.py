@@ -280,6 +280,7 @@ class _DocumentBlock:
     heading: str | None
     body: str
     metadata: dict[str, Any]
+    subdivision_of: str | None = None
 
 
 def official_documents_run_id(
@@ -2844,12 +2845,22 @@ def _dotted_subdivisions(
     """
     last = before = ""
     own: tuple[str, list[str], list[int]] | None = None
-    for line, page in zip(lines, pages, strict=True):
+    for index, (line, page) in enumerate(zip(lines, pages, strict=True)):
+        location = f"section {section}, page {page}, body line {index + 1} {line!r}"
         match = _DOTTED_LABEL_RE.match(line)
+        if re.search(r"\s\.\d+(?:\s+[A-Z]|$)", line):
+            raise ValueError(f"{location} has an unclear subdivision number within the line")
+        if (
+            match
+            and not match["text"]
+            and index + 1 < len(lines)
+            and re.match(r"[a-z]", lines[index + 1])
+        ):
+            raise ValueError(f"{location} may continue a sentence")
         above, before = before, line
         if match is None:
             if re.match(r"^\.\d", line):
-                raise ValueError(f"section {section} has an unclear subdivision number: {line!r}")
+                raise ValueError(f"{location} has an unclear subdivision number")
             if own is not None:
                 own[1].append(line)
                 own[2].append(page)
@@ -2859,9 +2870,9 @@ def _dotted_subdivisions(
             f"{last[:level]}{int(last[level]) + 1}" for level in range(len(last))
         }
         if number not in following:
-            raise ValueError(f"section {section} prints .{number} after .{last or '(nothing)'}")
+            raise ValueError(f"{location} prints .{number} after .{last or '(nothing)'}")
         if _REFERENCE_END_RE.search(above):
-            raise ValueError(f"section {section} prints .{number} after a reference: {above!r}")
+            raise ValueError(f"{location} prints .{number} after a reference: {above!r}")
         opened = [above] if above == "HANDBOOK BEGINS HERE" else []
         if own is not None:
             if opened:
@@ -2869,7 +2880,8 @@ def _dotted_subdivisions(
                 own[2].pop()
             yield own
         last = number
-        own = (number, [*opened, *([match["text"]] if match["text"] else [])], [page])
+        own_pages = [pages[index - 1], page] if opened else [page]
+        own = (number, [*opened, *([match["text"]] if match["text"] else [])], own_pages)
     if own is not None:
         yield own
 
@@ -3022,6 +3034,7 @@ def _extract_labeled_pdf_section_blocks(
                         kind="subsection",
                         ordinal=len(children) + 1,
                         heading=f"{current_label}.{number}",
+                        subdivision_of=current_citation_label,
                         body=_normalize_text(
                             _join_line_end_hyphens(own_lines)
                             if join_hyphens
@@ -3080,6 +3093,11 @@ def _extract_labeled_pdf_section_blocks(
             heading_style = line_styles[index] if heading_requires_bold else 0
             consumed_label_heading = False
             if drop_repeated and citation_label == current_citation_label:
+                if subdivisions is not None and (inline_body or re.search(r"\s\.\d", line)):
+                    raise ValueError(
+                        f"repeated heading on page {page}, line {index + 1} "
+                        f"holds body text or a subdivision: {line!r}"
+                    )
                 repeated_heading_text = heading_text
                 consumed_repeated_heading = False
                 if current_label in reserved_labels or label in reserved_labels:
@@ -7645,6 +7663,15 @@ def _provision_records(
                 citation_path=citation_path,
                 body=block.body,
                 heading=block.heading,
+                identifiers=(
+                    {
+                        "corpus:subdivision_of": (
+                            f"{root_path}/{_block_citation_suffix(source, block.subdivision_of)}"
+                        )
+                    }
+                    if block.subdivision_of
+                    else None
+                ),
                 citation_label=f"{source.title} {block.ordinal}",
                 version=version,
                 source_url=source.source_url,
