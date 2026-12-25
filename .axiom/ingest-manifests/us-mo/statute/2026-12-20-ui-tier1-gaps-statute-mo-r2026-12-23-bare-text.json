@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text.json",
+      "sha256": "e2d1c573882b26ba2c7c82a88cc5ab546d75204115b8cfbb37b0d2ce144e67f4"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text.json",
+      "sha256": "6ccef21b81b417080c955892ad7989a6b5fcc8011995b98cebdfe93cb1ffcf82"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text.jsonl",
+      "sha256": "9676b0ea0487d86e57cce4647bad3308ffa5ec1e1dc338ef7ff45d4036e5ac3b"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text/official-documents/us-mo-statute-288-288-030.html",
+      "sha256": "1d783ee6395d5ec19d613d7aea8ae569b31dc2d87b1c7fb7abb9436783cb4bb5"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text/official-documents/us-mo-statute-288-288-036.html",
+      "sha256": "28ed9c602961658b379d9db11283fde75017df519f16bb0a45a45632bc44db69"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text/official-documents/us-mo-statute-288-288-038.html",
+      "sha256": "f29b5e7f9f423c4cb0f15bd56cd4cfdb2bf6625a242202866fdddfbaead5e8e0"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text/official-documents/us-mo-statute-288-288-040-version-2019-08-28.html",
+      "sha256": "b548b9e6e998ab6516c598d85a73b4f5168dfcac540bf007ebc83ea4226b8071"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text/official-documents/us-mo-statute-288-288-040.html",
+      "sha256": "b44341dde8ab0092dbe8301167b85c346a40640cb32d141cc7bf20f4bcb425db"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text/official-documents/us-mo-statute-288-288-060.html",
+      "sha256": "a87d050faa035e2d1d5c11f6a283dc3682919391c5389e4a5f53efd9a625e83e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "913c3259f51290275f6543b19ae48fbb916c0ea5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.mo_bare_text_successors --key ui"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 12,
+    "missing_count": 0,
+    "provision_count": 12,
+    "source_count": 12
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T21:31:13.053701+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YgoNs0JeWcSG2Hzjpks0EyIhja2gmMQpXCKjroyUyJBwfE5ZRmR6t9k4MTlNnYzkQq54Yt9ocgk2o5N1mSfAAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-mo-r2026-12-23-bare-text"
+}

@@ -104,6 +104,27 @@ _LEGACY_WORD_DOCUMENT_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 _PREFORMATTED_TAGS = {"pre"}
 _TEXT_TAGS = _HEADING_TAGS | _PREFORMATTED_TAGS | {"p", "li", "table", "blockquote"}
+# Elements that start a block of their own when no text tag encloses them.
+_HTML_CONTAINER_TAGS = {
+    "address",
+    "article",
+    "body",
+    "center",
+    "dd",
+    "details",
+    "div",
+    "dl",
+    "dt",
+    "fieldset",
+    "figcaption",
+    "figure",
+    "form",
+    "main",
+    "ol",
+    "section",
+    "summary",
+    "ul",
+}
 _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK BEGINS HERE",
     "HANDBOOK CONTINUES",
@@ -6536,6 +6557,15 @@ def _extract_html_blocks(
         for node in soup.select(selector):
             node.decompose()
     root = _html_content_root(soup, extraction=extraction)
+    if config.get("html_bare_text") and (
+        config.get("html_text_selector")
+        or config.get("segmentation") in {"labeled_sections", "anchor_range"}
+        or root.select_one("#page_content") is not None
+    ):
+        raise ValueError(
+            "html_bare_text works only with the heading walk, not with html_text_selector, "
+            "labeled_sections, anchor_range or a WebWorks page"
+        )
     title = _document_title(soup) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
@@ -6599,6 +6629,8 @@ def _extract_html_blocks(
     # root, as it did before ``pre`` was a text node, so text outside every text tag
     # stays in the row.
     read_text_outside_pre = bool((extraction or {}).get("html_text_selector"))
+    if config.get("html_bare_text"):
+        _wrap_bare_html_text(soup, root)
     for node in _html_text_nodes(root, extraction=extraction):
         if br_breaks and node.name not in _PREFORMATTED_TAGS:
             text = _normalize_text(node.get_text(" "))
@@ -7616,6 +7648,47 @@ def _html_text_nodes(root: Tag, *, extraction: dict[str, Any] | None) -> tuple[T
         for node in selected
         if not any(id(parent) in selected_ids for parent in node.parents)
     )
+
+
+def _wrap_bare_html_text(soup: BeautifulSoup, root: Tag) -> None:
+    """Put each run of text under ``root`` that no text tag encloses in a ``p`` of its own.
+
+    The heading walk reads text tags only (``_TEXT_TAGS``), so it drops, without a
+    message, text that stands directly in a ``div``: a note box, or the words after a
+    list or a stray ``</p>``. ``html_bare_text: true`` turns this on for a page whose
+    content root holds such text. A run is a series of siblings that hold no text tag
+    and no container, so a sentence with links or bold words stays one paragraph. The
+    parser joins two runs that only a stray ``</p>`` separates; they stay one run.
+    """
+    if root.name in _TEXT_TAGS or _inside_text_tag(root, root):
+        return
+    run: list[Any] = []
+
+    def close() -> None:
+        text = "".join(
+            node.get_text() if isinstance(node, Tag) else str(node) for node in run
+        )
+        if any(character.isalnum() for character in text):
+            paragraph = soup.new_tag("p")
+            run[0].insert_before(paragraph)
+            for node in run:
+                paragraph.append(node.extract())
+        run.clear()
+
+    for child in list(root.children):
+        if isinstance(child, Tag):
+            if child.name in _TEXT_TAGS or child.name == "hr":
+                close()
+            elif child.name in _HTML_CONTAINER_TAGS or child.find(
+                [*_TEXT_TAGS, *_HTML_CONTAINER_TAGS]
+            ):
+                close()
+                _wrap_bare_html_text(soup, child)
+            else:
+                run.append(child)
+        elif type(child) is NavigableString:
+            run.append(child)
+    close()
 
 
 def _inside_text_tag(node: Tag, root: Tag) -> bool:
