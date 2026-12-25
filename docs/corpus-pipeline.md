@@ -605,9 +605,25 @@ extraction:
 ```
 
 Inline pieces then join where the page has no white space between them (`21.526,79`). The
-option changes only the spaces in a text. The navigation filter and the label patterns of
-`labeled_sections` read the joined text too, so a row can appear or drop out: two links
-without a space between them, `Accueil` and `Contact`, become the row `AccueilContact`.
+option takes only `true` or `false`; any other value, `"false"` in quotes too, is an error
+that names the document.
+
+What the page hides inside a line is left out and parts nothing: `145`, a hidden `6` and `7`
+read `1457`. That is an inline element with `hidden` or `display:none`, or any hidden
+element without text, such as a line break. A hidden block with text, such as a section that
+opens on a click, keeps its text, apart from the text around it. Nothing else in a text
+changes but its spaces.
+
+The patterns of `labeled_sections` and the navigation filter read the joined text, so a row
+can appear or drop out:
+
+- a heading pattern that finds a split number behaves differently with the option on. Where
+  a page prints `20.` in two pieces, `(?P<label>\d(?: \d)?)\.` finds `2 0.` without the option
+  and nothing with it, and section 20 runs on in the row of the section before it. A pattern
+  for the whole number (`\d+`) finds it only with the option;
+- two links without a space between them, `Accueil` and `Contact`, become the row
+  `AccueilContact`.
+
 These still part words:
 
 - a block, a table cell, a line break, an image, and any element that is not a known
@@ -615,10 +631,19 @@ These still part words:
 - a raised or lowered figure (`sup`, `sub`, `vertical-align`), on both sides: `145` with a
   raised `6` reads `145 6`, as without the option. A raised figure in two pieces is one
   figure;
-- struck text, and the place of an element that a drop selector removes;
+- struck text, and the place of an element that a drop selector removes, unless the page
+  hides that element;
 - an inline element with a `class`, or with a box, a position or a margin of its own in
   its `style`. The reader does not read style sheets, so it cannot see whether one raises
-  the class. A number split at such an element stays split.
+  the class. A number split at such an element stays split;
+- an inline element with a `style` that the reader cannot read whole. Of the declarations
+  with one name the last counts, and one marked `!important` before all others.
+
+Preformatted text is never joined or separated by the option. A `pre` element reads as its
+source has it, with the option and without, so `145` with a raised `6` and then `7` reads
+`14567` there. Only a `pre` that is read as a part of something else (a table, a list item, a
+`blockquote`, an `anchor_range`, an HTML field that is read as one text) is read like the
+text around it, with the option too.
 
 Pieces that only a style sheet or a script keeps apart grow together: `145` with a footnote
 link `6` beside it reads `1456`, unless the link is raised by a tag or a style of its own.
@@ -632,6 +657,11 @@ A date cell of an `.xls` or `.xlsx` workbook reads as `2025-02-01T00:00:00`, whe
 workbook counts its days from 1900 or 1904. Before 25 December 2026 a date cell of an `.xls`
 file read as its day number (`45689`). A filter or column name that is a date must have
 the same form as the row.
+
+A number format can have parts for positive numbers, negative numbers and zero. In an `.xls`
+file a number is a date only if the part for it is one: with `0;yyyy-mm-dd`, `45689` stays
+`45689`. A negative number stays a number, and so does one in a format whose parts have
+conditions of their own (`[<100]0;yyyy-mm-dd`).
 
 ### Retained copies (`local_path`)
 

@@ -36,7 +36,7 @@ import yaml
 from bs4 import BeautifulSoup, FeatureNotFound
 from bs4.element import Comment, NavigableString, Tag
 from openpyxl import load_workbook
-from openpyxl.styles.numbers import is_timedelta_format
+from openpyxl.styles.numbers import is_date_format, is_timedelta_format
 from openpyxl.utils.datetime import CALENDAR_MAC_1904, WINDOWS_EPOCH, from_excel
 from urllib3.exceptions import InsecureRequestWarning
 
@@ -115,6 +115,12 @@ _INLINE_TAGS = {
     "span", "strike", "strong", "sub", "sup", "time", "tt", "u", "var", "wbr",
 }
 _STRUCK_TAGS = {"del", "s", "strike"}
+# What a style's declarations are not divided at: a comment, a quoted text, brackets.
+_STYLE_UNIT_RE = re.compile(
+    r"""/\*.*?\*/|"[^"\\]*"|'[^'\\]*'|\((?:[^()"'\\]|"[^"\\]*"|'[^'\\]*')*\)""", re.DOTALL
+)
+# What a number format prints as it stands, or as a gap: "text", \x, _x and *x.
+_NUMBER_FORMAT_TEXT_RE = re.compile(r'"[^"]*"|[\\_*].')
 _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK BEGINS HERE",
     "HANDBOOK CONTINUES",
@@ -185,6 +191,10 @@ class OfficialDocumentSource:
                     f"official document {self.source_id!r} has an unusable no_text_reason "
                     f"{reason!r}; write why the document has no text to keep"
                 )
+        try:
+            _html_joins_inline_text(extraction)
+        except ValueError as error:
+            raise ValueError(f"official document {self.source_id!r}: {error}") from error
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
@@ -3508,19 +3518,41 @@ def _xls_cell_value(
 
     An ``.xls`` file stores a date as a day number; the cell's type says that it is a
     date and the workbook's ``datemode`` whether the days count from 1900 or 1904. A
-    number that is no date in that system stays a number.
+    number that is no date in that system stays a number, and so does one that its format
+    does not set as a date (``_xls_date_format``).
     """
     value = worksheet.cell_value(row, column)
     if worksheet.cell_type(row, column) != xlrd.XL_CELL_DATE:
         return value
     styled = formats()
     style = styled.xf_list[styled.sheet_by_name(worksheet.name).cell_xf_index(row, column)]
-    number_format = styled.format_map[style.format_key].format_str
+    date_format = _xls_date_format(styled.format_map[style.format_key].format_str, value)
+    if date_format is None:
+        return value
     epoch = CALENDAR_MAC_1904 if workbook.datemode else WINDOWS_EPOCH
     try:
-        return from_excel(value, epoch, timedelta=is_timedelta_format(number_format))
+        return from_excel(value, epoch, timedelta=is_timedelta_format(date_format))
     except (OverflowError, ValueError):
         return value
+
+
+def _xls_date_format(number_format: str | None, value: float) -> str | None:
+    """Return the part of a cell's number format for ``value``, if that part is a date.
+
+    xlrd calls a format a date as a whole, but its parts, divided by semicolons, are for
+    positive numbers, for negative ones, for zero and for text: ``0;yyyy-mm-dd`` prints
+    45689 as 45689. Without a part of its own, zero has the first. A negative number has
+    no date, whatever its part says, because the days count up from the first. A part with
+    a condition of its own (``[<100]0;yyyy-mm-dd``) applies to other numbers than these,
+    so the number stays as it is.
+    """
+    # xlrd knows the built-in East Asian date formats by their number only.
+    plain = _NUMBER_FORMAT_TEXT_RE.sub("", "yyyy" if number_format is None else number_format)
+    first, *others = plain.split(";")
+    part = others[1] if value == 0 and len(others) > 1 and "@" not in others[1] else first
+    if value < 0 or re.search(r"\[[<>=]", plain) or not is_date_format(part):
+        return None
+    return part
 
 
 def _spreadsheet_block_metadata(
@@ -6551,8 +6583,9 @@ def _extract_html_blocks(
 
     ``html_join_inline_text: true`` reads the inline pieces of a line as the page
     prints them (``_join_html_strings``), for a publisher that splits a number or word
-    over several elements. It changes the text of a block, not where a block starts. The
-    navigation filter reads that text, so it can keep or drop another block than before.
+    over several elements. The patterns of ``labeled_sections`` and the navigation filter
+    read the joined text, so a heading pattern that finds a split number can find other
+    sections than without the option, and the filter can keep or drop another block.
     """
     config = extraction or {}
     join_inline = _html_joins_inline_text(extraction)
@@ -7691,13 +7724,17 @@ def _inside_text_tag(node: Tag, root: Tag) -> bool:
 
 
 def _html_joins_inline_text(extraction: dict[str, Any] | None) -> bool:
-    return bool((extraction or {}).get("html_join_inline_text"))
+    value = (extraction or {}).get("html_join_inline_text", False)
+    if not isinstance(value, bool):
+        raise ValueError(f"html_join_inline_text must be true or false, not {value!r}")
+    return value
 
 
 def _drop_html_node(node: Tag, *, join_inline: bool) -> None:
     """Remove ``node``. Where pieces are joined, a space stays in its place, so that a
-    dropped element (a struck amount, for example) never joins what stood around it."""
-    if join_inline and not node.decomposed:
+    dropped element (a struck amount, for example) never joins what stood around it. An
+    element that the page hides leaves no space: the page shows none."""
+    if join_inline and not node.decomposed and not _html_is_hidden(node):
         node.insert_before(" ")
     node.decompose()
 
@@ -7709,12 +7746,12 @@ def _html_text(node: Tag, *, join_inline: bool, strip: bool = True) -> str:
     the page parts (``_join_html_strings``).
     """
     if join_inline:
-        return _join_html_strings(node.strings, strip=strip)
+        return _join_html_strings(node.strings, node, strip=strip)
     return node.get_text(" ", strip=strip)
 
 
-def _join_html_strings(strings: Iterable[Any], *, strip: bool = True) -> str:
-    """Join strings in document order, with a space only where the page parts them.
+def _join_html_strings(strings: Iterable[Any], root: Tag, *, strip: bool = True) -> str:
+    """Join strings of ``root`` in order, with a space only where the page parts them.
 
     Opt-in (``html_join_inline_text: true``). Some publishers' pages print one number in
     several inline elements (``<span>21.526</span><span>,79</span>``), which reads
@@ -7722,7 +7759,8 @@ def _join_html_strings(strings: Iterable[Any], *, strip: bool = True) -> str:
     inline elements stands between them (``_html_inline_setting``) and the page sets both
     the same way. So a block, a line break, a table cell or an image parts them, and a
     raised, lowered or struck figure stays apart from the text on both sides, as it does
-    without the option. White space the page prints is kept. ``strip`` makes the white
+    without the option. What the page hides inside a line is left out and parts nothing
+    (``_html_is_left_out``). White space the page prints is kept. ``strip`` makes the white
     space around a string one space, so a line break in the source is no paragraph.
     """
     pieces: list[str] = []
@@ -7730,7 +7768,7 @@ def _join_html_strings(strings: Iterable[Any], *, strip: bool = True) -> str:
     place: tuple[Any, ...] = ()
     for string in strings:
         text = str(string)
-        if not text:
+        if not text or _html_is_left_out(string, root):
             continue
         if strip:
             before = " " if text[0].isspace() else ""
@@ -7738,7 +7776,7 @@ def _join_html_strings(strings: Iterable[Any], *, strip: bool = True) -> str:
             text = f"{before}{text.strip()}{after}"
         previous_place, place = place, _html_inline_place(string)
         if previous is not None and (
-            place != previous_place or _html_parts_between(previous, string)
+            place != previous_place or _html_parts_between(previous, string, root)
         ):
             pieces.append(" ")
         pieces.append(text)
@@ -7746,14 +7784,43 @@ def _join_html_strings(strings: Iterable[Any], *, strip: bool = True) -> str:
     return "".join(pieces)
 
 
-def _html_parts_between(previous: NavigableString, string: NavigableString) -> bool:
+def _html_parts_between(previous: NavigableString, string: NavigableString, root: Tag) -> bool:
     """Whether an element that parts words, such as ``br``, starts between two strings."""
     for element in previous.next_elements:
         if element is string:
             return False
-        if isinstance(element, Tag) and _html_inline_setting(element) is None:
+        if (
+            isinstance(element, Tag)
+            and _html_inline_setting(element) is None
+            and not _html_is_left_out(element, root)
+        ):
             return True
     return False
+
+
+def _html_is_left_out(element: Any, root: Tag) -> bool:
+    """Whether the page hides ``element`` inside a line of ``root``.
+
+    It does if an inline element around it is hidden, or a hidden one without text, such
+    as a line break. A hidden block that has text keeps it, parted from the text around it
+    as without the option: a page often hides the text of a section until a click.
+    """
+    while element is not None and element is not root:
+        if (
+            isinstance(element, Tag)
+            and _html_is_hidden(element)
+            and (element.name in _INLINE_TAGS or not element.get_text(strip=True))
+        ):
+            return True
+        element = element.parent
+    return False
+
+
+def _html_is_hidden(tag: Tag) -> bool:
+    """Whether an element's ``hidden`` attribute or its own style keeps it off the page."""
+    style = _html_style(tag)
+    shown = "none" if tag.has_attr("hidden") else "inline"
+    return style is not None and style.get("display", shown) == "none"
 
 
 def _html_inline_place(string: NavigableString) -> tuple[Any, ...]:
@@ -7773,22 +7840,24 @@ def _html_inline_setting(tag: Tag) -> str | None:
     how it raises, lowers or strikes it. ``None`` for an element that parts words.
 
     An inline element parts words when its style gives it a box, a position or a margin
-    of its own, and also when it has a class: the page's style sheet can raise the class,
-    and the reader does not read style sheets. A split number then stays split, where
-    joining could make a wrong one ("145" and a raised "6" as "1456").
+    of its own, leaves its place empty (``visibility``) or cannot be read (``_html_style``),
+    and also when it has a class: the page's style sheet can raise the class, and the
+    reader does not read style sheets. A split number then stays split, where joining could
+    make a wrong one ("145" and a raised "6" as "1456").
     """
     if tag.name not in _INLINE_TAGS or any(tag.get_attribute_list("class")):
         return None
-    style = {
-        name.strip().lower(): value.strip().lower()
-        for name, _, value in (
-            declaration.partition(":") for declaration in str(tag.get("style") or "").split(";")
-        )
-    }
-    if style.get("display", "inline") != "inline" or "position" in style or "float" in style:
+    style = _html_style(tag)
+    if style is None or "position" in style or "float" in style:
         return None
+    if (
+        style.get("display", "inline") != "inline"
+        or style.get("visibility", "visible") != "visible"
+    ):
+        return None
+    # A bracket: the value is computed, or stands in the style sheet (``var(--gap)``).
     if any(
-        name.startswith(("margin", "padding")) and re.search(r"[1-9]", value)
+        name.startswith(("margin", "padding")) and re.search(r"[1-9(]", value)
         for name, value in style.items()
     ):
         return None
@@ -7798,11 +7867,43 @@ def _html_inline_setting(tag: Tag) -> str | None:
         level = style.get("vertical-align", "baseline")
         setting = "" if level == "baseline" else level
     if tag.name in _STRUCK_TAGS or any(
-        name.startswith("text-decoration") and "line-through" in value
+        name.startswith("text-decoration") and re.search(r"line-through|var\(", value)
         for name, value in style.items()
     ):
         setting += " struck"
     return setting
+
+
+def _html_style(tag: Tag) -> dict[str, str] | None:
+    """The declarations in an element's ``style``, as a browser weighs them.
+
+    The last one of a name counts, and one marked ``!important`` before all others.
+    Comments are removed. ``None`` if a part of the style is not such a declaration.
+    """
+    style = str(tag.get("style") or "").lower()
+    if re.search(r"""["'()\\{}]|/\*""", _STYLE_UNIT_RE.sub("", style)):
+        return None
+    style = _STYLE_UNIT_RE.sub(
+        lambda unit: " " if unit[0].startswith("/*") else unit[0].replace(";", ","), style
+    )
+    values: dict[str, str] = {}
+    important: set[str] = set()
+    for declaration in style.split(";"):
+        if not declaration.strip():
+            continue
+        name, _, setting = declaration.partition(":")
+        value, mark, priority = setting.partition("!")
+        name, value = name.strip(), value.strip()
+        if not re.fullmatch(r"[-\w]+", name) or not value:
+            return None
+        if mark and priority.strip() != "important":
+            return None
+        if mark:
+            important.add(name)
+        elif name in important:
+            continue
+        values[name] = value
+    return values
 
 
 def _html_node_text(node: Tag, *, join_inline: bool = False) -> str:
@@ -7855,7 +7956,7 @@ def _html_root_text(root: Tag, *, join_inline: bool = False) -> str:
 
     def flush_run() -> None:
         text = _normalize_text(
-            _join_html_strings(run)
+            _join_html_strings(run, root)
             if join_inline
             else " ".join(stripped for string in run if (stripped := string.strip()))
         )
