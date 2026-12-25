@@ -1,0 +1,71 @@
+{
+  "scope": "us-mt/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-mt-manual-snap-fy2027-state-documents.yaml",
+  "rows": 24,
+  "provisions_sha256": "338eb2c3fe4f08fcdb62377c777469f066143662960e9455e740a7d02386a37a",
+  "inventory_sha256": "091a35b3102f466c3cf4420c0872f2f9356c2e2013959b88cdea6449903dcadf",
+  "coverage_sha256": "56eb4b088e399a4d806e2fcdef458286022093ce807525a740123ec941b582ab",
+  "expect": {
+    "mt-dphhs-snap-snap001-table-of-standards-gmi-nmi-thrifty-food--edition-2026-10": {
+      "page-1": [
+        "October 1, 2026, to September 30, 2027.",
+        "Gross Monthly Income 1 $ 2660 2 $ 3608 3 $ 4554 4 $ 5500",
+        "Gross Monthly Income 1 $ 1729 2 $ 2345 3 $ 2960 4 $ 3575 5 $ 4191"
+      ],
+      "page-2": [
+        "6 $ 4806 7 $ 5421 8 $ 6037 Each Additional Member + 616",
+        "1 $ 2195 2 $ 2976"
+      ],
+      "page-3": [
+        "1 $ 1330 2 $ 1804 3 $ 2277 4 $ 2750",
+        "Minimum SNAP Allotment is $ 25.",
+        "1 $ 306 2 $ 562 3 $ 808 4 $ 1023",
+        "Maximum Shelter Deduction- $ 769.00"
+      ],
+      "page-4": [
+        "Homeless Shelter Deduction- $ 205.66",
+        "Effective Date: October 1, 2026"
+      ]
+    },
+    "mt-dphhs-snap-snap304-1-categorical-and-expanded-categorical-eli--edition-2026-10": {
+      "page-1": [
+        "SNAP 304-1",
+        "Supersedes: SNAP 304-1 (10/01/2024)"
+      ],
+      "page-2": [
+        "with a resource limit of $4,750."
+      ],
+      "page-4": [
+        "Effective Date: October 1, 2026"
+      ]
+    },
+    "mt-dphhs-snap-snap602-2-deductions-earned-standard-dependent-car--edition-2026-10": {
+      "page-1": [
+        "SNAP 602-2"
+      ],
+      "page-2": [
+        "household size of six or more is $308.",
+        "household size of five is $268",
+        "household size of 4 is $229.",
+        "household size of 3 or less is $217"
+      ],
+      "page-4": [
+        "Effective Date: October 1, 2026"
+      ]
+    },
+    "mt-dphhs-snap-snap602-4-shelter-deductions--edition-2026-10": {
+      "page-1": [
+        "SNAP 602-4"
+      ],
+      "page-7": [
+        "The SUA is a $826.00 utility expense",
+        "LUA is a $276.00 utility expense"
+      ],
+      "page-8": [
+        "OUA is a $121.00 utility expense",
+        "The telephone allowance is a $35.00 utility expense",
+        "Effective Date: October 1, 2026"
+      ]
+    }
+  }
+}

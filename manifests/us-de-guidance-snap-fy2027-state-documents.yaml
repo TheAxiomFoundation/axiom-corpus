@@ -1,0 +1,30 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-de-dss-snap-income-limits-and-maximum-benefits-fy2027
+  jurisdiction: us-de
+  document_class: guidance
+  title: 'SNAP: Food Benefit Income Eligibility Limits and Maximum Benefit Amounts, October 1, 2026 to September 30, 2027'
+  source_url: https://dhss.delaware.gov/dss/division-of-social-services/snap/
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-de/guidance/dss/snap-income-limits-and-maximum-benefits/fy2027
+  local_path: ../data/corpus/sources/us-de/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-de-dss-snap-income-limits-and-maximum-benefits-fy2027.html
+  metadata:
+    primary_source: true
+    source_authority: Delaware Health and Social Services, Division of Social Services
+    program: SNAP
+    source_discovery_group: us-de/guidance
+    index_url: https://dhss.delaware.gov/dss/division-of-social-services/snap/
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: agency_program_page
+    fiscal_year: '2027'
+    edition: October 1, 2026 – September 30, 2027 (printed over the table "Income Limits and Benefit Amounts"; the page itself prints no date)
+    supersedes_edition: October 1, 2025 – September 30, 2026
+    source_sha256: da7bcc50e33cb9160f9d35f487d8605dff4d5f43ca9b313f2f6ac893278bdf22
+    expression_date_note: the first day printed over the table of income limits and benefit amounts; the rest of the page is undated
+  extraction:
+    html_drop_selectors:
+    - '#menu-sidebar-menu'
