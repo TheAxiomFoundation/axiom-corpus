@@ -134,6 +134,8 @@ def test_without_the_option_a_space_stands_between_any_two_strings(extraction) -
         # Raised in ways that only the page's style sheet or its layout shows.
         '<span class="note">6</span>',
         '<span style="position:relative;top:-4pt">6</span>',
+        '<span style="font-variant-position:super">6</span>',
+        '<span style="font-variant-position:sub">6</span>',
         # Styles that are not read whole.
         '<span style="vertical-\\61 lign:super">6</span>',
         '<span style="vertical-align:super;vertical-align:">6</span>',
@@ -247,6 +249,55 @@ def test_a_hidden_element_around_the_text_that_is_read_does_not_hide_it() -> Non
     assert _bodies(page, JOIN) == ["21.526,79"]
     page = f"<html><body><span hidden><div id='c'>{SPLIT}<pre>7</pre></div></span></body></html>"
     assert _bodies(page, {**JOIN, "html_content_selector": "#c"}) == ["21.526,79\n7"]
+
+
+def test_a_hidden_element_that_is_selected_is_not_read() -> None:
+    page = "<html><body><span hidden>Old amount 300</span><span>Amount 400</span></body></html>"
+    spans = {"html_text_selector": "span"}
+
+    assert _bodies(page, {**spans, **JOIN}) == ["Amount 400"]
+    assert _bodies(page, spans) == ["Old amount 300\n\nAmount 400"]
+
+
+@pytest.mark.parametrize("law", ["<span hidden>100</span>", "<b hidden>100</b><br>", ""])
+def test_the_rest_of_the_page_does_not_stand_in_for_a_selection_without_text(law: str) -> None:
+    page = f"<html><body><div id='law'>{law}</div><p>Other provision 999</p></body></html>"
+
+    assert _bodies(page, {**JOIN, "html_text_selector": "#law"}) == []
+    # Without the option, and for a selector that matches nothing, as it always was.
+    without = "100" if law else "Other provision 999"
+    assert _bodies(page, {"html_text_selector": "#law"}) == [without]
+    assert _bodies(page, {**JOIN, "html_text_selector": "#none"}) == ["Other provision 999"]
+
+
+@pytest.mark.parametrize(
+    "raised",
+    [
+        '<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup>',
+        '<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup>',
+        '<a href="#fn1"><sup>1</sup></a><a href="#fn2"><sup>2</sup></a>',
+        # Some pages give all their footnotes one address.
+        '<sup><a href="javascript:void(0)">1</a></sup><sup><a href="javascript:void(0)">2</a></sup>',
+        '<sup><a href="#fn1">1</a></sup><sup>2</sup>',
+    ],
+)
+def test_raised_figures_of_two_links_are_two_references(raised: str) -> None:
+    assert _line(f"Art. 145{raised}", JOIN) == _line(f"Art. 145{raised}") == "Art. 145 1 2"
+
+
+@pytest.mark.parametrize(
+    "raised",
+    [
+        '<sup><a href="#fn12"><b>1</b><b>2</b></a></sup>',
+        '<a href="#fn12"><sup>1</sup><sup>2</sup></a>',
+    ],
+)
+def test_a_raised_figure_in_two_pieces_of_one_link_is_one_figure(raised: str) -> None:
+    assert _line(f"Art. 145{raised}", JOIN) == "Art. 145 12"
+
+
+def test_a_link_in_the_line_does_not_part_a_number() -> None:
+    assert _line('21.<a href="#n">526</a>,79', JOIN) == "21.526,79"
 
 
 def test_a_raised_figure_in_two_pieces_is_one_figure() -> None:
@@ -464,8 +515,10 @@ def test_the_option_leaves_preformatted_text_as_it_is() -> None:
     page = f"<html><body><p>x</p>{pre}</body></html>"
 
     assert _bodies(page, JOIN) == _bodies(page) == ["x\n\n14567 21.526\n8"]
-    # Only what a drop selector takes out leaves its gap there too.
-    assert _bodies(page, {**JOIN, "html_drop_selectors": ["sup"]}) == ["x\n\n145 7 21.526\n8"]
+    # Only what a drop selector takes out leaves its gap there too, with the option alone.
+    dropped = {"html_drop_selectors": ["sup"]}
+    assert _bodies(page, {**dropped, **JOIN}) == ["x\n\n145 7 21.526\n8"]
+    assert _bodies(page, dropped) == ["x\n\n1457 21.526\n8"]
     # In a table it is read with the table, like any other element.
     table = f"<html><body><table><tr><td>{pre}</td></tr></table></body></html>"
     assert _bodies(table) == ["145 6 7 21. 526 8"]
@@ -521,6 +574,13 @@ def test_a_range_of_a_page_has_no_option_of_its_own(value: object) -> None:
     ranges[1]["html_join_inline_text"] = value  # type: ignore[assignment]
     with pytest.raises(ValueError, match="'fr-17': .* not for anchor_ranges"):
         source({})
+
+
+def test_a_range_that_is_no_mapping_is_named_when_the_page_is_read() -> None:
+    options = {**JOIN, "segmentation": "anchor_range", "anchor_ranges": [None]}
+
+    with pytest.raises(ValueError, match="anchor_ranges entries must be mappings"):
+        _line("x", options)
 
 
 def test_the_title_of_a_page_is_whole() -> None:

@@ -6687,7 +6687,8 @@ def _extract_html_blocks(
     # root, as it did before ``pre`` was a text node, so text outside every text tag
     # stays in the row.
     read_text_outside_pre = bool((extraction or {}).get("html_text_selector"))
-    for node in _html_text_nodes(root, extraction=extraction):
+    text_nodes = _html_text_nodes(root, extraction=extraction)
+    for node in text_nodes:
         if br_breaks and node.name not in _PREFORMATTED_TAGS:
             text = _normalize_text(_html_text(node, join_inline=join_inline, strip=False))
         else:
@@ -6704,7 +6705,9 @@ def _extract_html_blocks(
         parts.append(text)
         nodes.append(node)
     flush()
-    if blocks.position and read_text_outside_pre:
+    # Where hidden text is left out, what ``html_text_selector`` matched can have none left.
+    # The rest of the page is no substitute for it.
+    if read_text_outside_pre and (blocks.position or (join_inline and text_nodes)):
         return blocks.kept()
     # The root fallback numbers its one block afresh: the ``pre`` blocks the walk
     # numbered are replaced, not kept.
@@ -7818,19 +7821,17 @@ def _html_parts_between(previous: NavigableString, string: NavigableString, root
 
 
 def _html_is_left_out(element: Any, root: Tag) -> bool:
-    """Whether ``element`` is or stands in a hidden inline element of a line of ``root``.
+    """Whether ``element`` is or stands in a hidden inline element, up to ``root`` itself.
 
     Any other hidden element reads as without the option: a hidden block keeps its text,
-    because a page often hides the text of a section until a click.
+    because a page often hides the text of a section until a click. What stands around
+    ``root`` isn't looked at.
     """
-    while element is not None and element is not root:
-        if (
-            isinstance(element, Tag)
-            and element.name in _INLINE_TAGS
-            and _html_is_hidden(element)
-        ):
+    for part in (element, *element.parents):
+        if isinstance(part, Tag) and part.name in _INLINE_TAGS and _html_is_hidden(part):
             return True
-        element = element.parent
+        if part is root:
+            break
     return False
 
 
@@ -7842,32 +7843,38 @@ def _html_is_hidden(tag: Tag) -> bool:
 
 
 def _html_inline_place(string: NavigableString) -> tuple[Any, ...]:
-    """The element whose line ``string`` runs in, and how the inline elements between set it."""
+    """The element whose line ``string`` runs in, and how the inline elements between set it.
+
+    For a raised, lowered or struck string also its link: two raised figures side by side
+    are two references if each has a link of its own.
+    """
+    line: int | None = None
     settings: list[str] = []
     for parent in string.parents:
         setting = _html_inline_setting(parent)
         if setting is None:
-            return (id(parent), *settings)
+            line = id(parent)
+            break
         if setting:
             settings.append(setting)
-    return (None, *settings)
+    return (line, *settings, id(string.find_parent("a"))) if settings else (line,)
 
 
 def _html_inline_setting(tag: Tag) -> str | None:
     """How an inline element sets its text: ``""`` in the line, as the text around it, or
     how it raises, lowers or strikes it. ``None`` for an element that parts words.
 
-    An inline element parts words when its style gives it a ``display``, a position, a
-    margin or a padding of its own, leaves its place empty (``visibility``) or cannot be read
-    (``_html_style``; a border alone does not part),
-    and also when it has a class: the page's style sheet can raise the class, and the
-    reader does not read style sheets. A split number then stays split, where joining could
-    make a wrong one ("145" and a raised "6" as "1456").
+    An inline element parts words when its style gives it a ``display`` other than
+    ``inline``, a ``position``, a ``float``, a ``font-variant-position``, or a margin or a
+    padding that isn't zero, when the style leaves its place empty (``visibility``) or
+    cannot be read (``_html_style``), and also when it has a class: the page's style sheet
+    can raise the class, and the reader does not read style sheets. A split number then
+    stays split, where joining could make a wrong one ("145" and a raised "6" as "1456").
     """
     if tag.name not in _INLINE_TAGS or any(tag.get_attribute_list("class")):
         return None
     style = _html_style(tag)
-    if style is None or "position" in style or "float" in style:
+    if style is None or {"position", "float", "font-variant-position"} & style.keys():
         return None
     if (
         style.get("display", "inline") != "inline"
@@ -7949,7 +7956,8 @@ def _html_root_text(root: Tag, *, join_inline: bool = False) -> str:
     """Return the text of the whole content root, for a page read by the root fallback.
 
     Every string under ``root`` is read stripped and joined by spaces
-    (``_normalize_text``; ``join_inline``: only where the page parts them), except that each outermost ``pre`` is read by
+    (``_normalize_text``; ``join_inline``: only where the page parts them), except that
+    each outermost ``pre`` is read by
     ``_html_node_text`` and set off by a line break on each side. Without a ``pre``
     this is the fallback's text as it always was. With one, ``_normalize_text`` of the
     result is the old fallback text, except inside the ``pre``, where the printed

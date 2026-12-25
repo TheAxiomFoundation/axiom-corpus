@@ -639,6 +639,10 @@ without the option: a block, such as a section that opens on a click, keeps its 
 from the text around it, and a line break parts. Nothing else in a text changes but its
 spaces.
 
+With the option, what `html_text_selector` matched is all that is read. If none of it has
+text that is read, the document has no text and the run refuses it. Without the option, and
+if the selector matches nothing, the reader takes the whole page then.
+
 The patterns of `labeled_sections` and the navigation filter read the joined text, so a row
 can appear or drop out:
 
@@ -655,13 +659,16 @@ These still part words:
   inline element;
 - a raised or lowered figure (`sup`, `sub`, `vertical-align`), on both sides: `145` with a
   raised `6` reads `145 6`, as without the option. A raised figure in two pieces is one
-  figure;
+  figure, unless one of them is in a link that the other isn't in: the footnotes `1` and `2`
+  don't read `12`;
 - struck text, and the place of an element that a drop selector removes, unless the page
   hides that element;
-- an inline element with a `class`, or with a `display`, a position, a margin or a padding
-  of its own in its `style`. The reader does not read style sheets, so it cannot see whether
-  one raises the class. A number split at such an element stays split. A border alone does
-  not part;
+- an inline element with a `class`. The reader does not read style sheets, so it cannot see
+  whether one raises the class. A number split at such an element stays split;
+- an inline element whose `style` has a `display` other than `inline`, a `position`, a
+  `float`, a `font-variant-position`, a `visibility` other than `visible`, or a margin or a
+  padding that is not zero or that is computed (`var(--gap)`). A border alone does not part,
+  nor does `display:inline` or `margin:0`;
 - an inline element with a `style` that the reader cannot read whole, such as one with
   brackets in brackets (`rgb(var(--ink))`). It reads as without the option, also when it is
   hidden. Of the declarations with one name the last counts, and one marked `!important`
@@ -669,9 +676,10 @@ These still part words:
 
 Preformatted text is not joined by the option. A `pre` element reads as its source has it,
 with the option and without, so `145` with a raised `6` and then `7` reads `14567` there. Only
-an element that a drop selector takes out leaves a space there too, with the option on. Only a `pre` that is read as a part of something else (a table, a list item, a
-`blockquote`, an `anchor_range`, an HTML field that is read as one text) is read like the
-text around it, with the option too.
+an element that a drop selector takes out leaves a space there too, with the option on. A
+`pre` that is read as a part of something else (a table, a list item, a `blockquote`, an
+`anchor_range`, an HTML field that is read as one text) is read like the text around it, with
+the option too.
 
 Pieces that only a style sheet or a script keeps apart grow together: `145` with a footnote
 link `6` beside it reads `1456`, unless the link is raised by a tag or a style of its own.
