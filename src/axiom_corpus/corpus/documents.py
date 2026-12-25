@@ -3240,6 +3240,11 @@ def _extract_labeled_pdf_section_blocks(
                     heading_text = lines[index + 1][0]
                     consumed_label_heading = True
                 elif label_requires_heading:
+                    if index + 1 < len(lines) and is_table_row(index + 1):
+                        raise ValueError(
+                            f"PDF page {page}: a row of ruled_table_rows stands where the "
+                            f"section label {line!r} needs its heading"
+                        )
                     if current_label is not None:
                         current_body.append(line)
                         current_body_pages.append(page)

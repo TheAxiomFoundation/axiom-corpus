@@ -566,11 +566,11 @@ extraction:
   ruled_table_rows: [5, 6, 7]
 ```
 
-`ruled_table_rows` takes plain grids only. Extraction stops with an error that names the
-page if a named page has no such table, if cells are merged, if a line reaches over the
-edge of a row, if the PDF draws a row in pieces, if a cell lists several bare amounts
-under one another, if a row stands before the first section, or if `drop_lines` or
-`drop_line_patterns` matches a row. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
+`ruled_table_rows` takes plain grids only. Extraction stops with an error if a named page
+has no such table, if cells are merged, if a line reaches over the edge of a row, if the
+PDF draws a row in pieces, if a cell lists several bare amounts under one another, if a row
+stands before the first section or where a section label needs its heading
+(`label_only_requires_heading`), or if `drop_lines` or `drop_line_patterns` matches a row. It doesn't work with `ocr`, `force_ocr`, `sort_text`,
 `text_replacements`, `join_line_end_hyphens` or `section_subdivisions`. A table row is
 never read as a heading or a part of one, as a page header, or as the line of a
 start or stop pattern, whatever the patterns match.
@@ -583,7 +583,8 @@ Extraction doesn't stop in these cases, so look for them in the comparison:
   ruled one.
 - A cell with amounts in other forms stays one line, for example `$10 a month/$20 a month`,
   `$10 - $19` or `-$10`.
-- A cell that the PDF draws from bottom to top reads backwards.
+- A cell that the PDF draws from bottom to top reads backwards, and so do whole rows: the
+  lines stay in the order in which the page draws them.
 
 ### Dated sections in PDFs (`dated_sections`)
 
