@@ -277,6 +277,30 @@ axiom-corpus-ingest extract-usc \
   --source-xml data/uscode/usc26.xml
 ```
 
+For a new numbered-line capture, pass both `--numbered-lines` and
+`--law-text-only` to `axiom-corpus-ingest extract-usc`. The first starts each
+nested provision on a line and ends the line when a provision or continuation
+closes. Numbering inside quotations, notes and tables does not start a new
+line. The second keeps text beside paragraph blocks and moves editorial
+footnotes to metadata.
+Use the same options with section filters and the release dates. Set
+`numbered_lines: true` and `law_text_only: true` on the corresponding XML
+recovery plan entry. Leave these keys absent for older captures that used
+neither option.
+
+Before the first capture, compare each local House title (12, 20, 26 and 42)
+with the rows produced by both options. For example, run
+
+```bash
+uv run python scripts/compare_usc_title_rows.py usc20.xml --numbered-lines --law-text-only
+```
+
+The script also accepts a single-member House ZIP. It checks each section and
+its descendant rows against XML words in order, excluding each row’s own
+number and heading. It reports mixed lines as a citation path and a one-based
+line number. A word mismatch prevents line alignment for that row. Investigate
+any difference or mixed line (exit status 1) before capture.
+
 The title is inferred from USLM `docNumber` or identifiers by default. If
 `--source-as-of` and `--expression-date` are omitted, the adapter uses each
 USLM file's `dcterms:created` date when present. Targeted smoke runs can use
