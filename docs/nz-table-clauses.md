@@ -9,8 +9,8 @@ the publisher's amendment notes cite the clauses: "Schedule 4 Part 7 clause 7".
 
 `extract-nz-legislation --label-lines own --table-clauses LMS118453` also gives each clause of that table a
 row: `…/schedule/4/part/7/clause/1` to `…/clause/8`. Repeat the option for each provision.
-The library call is `extract_nz_legislation(table_clauses=[...])`. Nothing is guessed: a
-table that no one names stays one row, and other New Zealand scopes don't change.
+The library call is `extract_nz_legislation(table_clauses=[...], own_lines=True)`.
+Nothing is guessed: a table that no one names stays one row, and other New Zealand scopes don't change.
 
 ## What a clause row holds
 
