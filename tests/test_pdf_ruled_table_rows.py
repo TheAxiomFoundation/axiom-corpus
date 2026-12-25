@@ -306,6 +306,16 @@ def test_a_table_row_before_the_first_section_stops_the_extraction() -> None:
         blocks(content, ruled_table_rows=[1])
 
 
+def test_a_row_in_the_place_of_a_needed_heading_stops_the_extraction() -> None:
+    needed = {"label_only_heading_pattern": "^[A-Z][a-z]+$", "label_only_requires_heading": True}
+    keys = LABELS | needed | {"ruled_table_rows": [1]}
+    content = pdf(["1.", "Prior", "Text.", "2.", "Rates", RATES])
+    assert [heading for heading, _body in blocks(content, **keys)] == ["1 Prior", "2 Rates"]
+    content = pdf(["1.", "Prior", "Text.", "2.", RATES, "3.", "Other"])
+    with pytest.raises(ValueError, match="page 1: a row .* the section label '2\\.' needs"):
+        blocks(content, **keys)
+
+
 def test_a_row_that_reads_like_a_page_mark_stays() -> None:
     content = pdf(["1. References", "As follows:", MARKS])
     assert bodies(content, ruled_table_rows=[1]) == [f"As follows:\n\n{MARK_ROWS}"]

@@ -3880,6 +3880,11 @@ def _extract_labeled_pdf_section_blocks(
                     heading_text = lines[index + 1][0]
                     consumed_label_heading = True
                 elif label_requires_heading:
+                    if index + 1 < len(lines) and is_table_row(index + 1):
+                        raise ValueError(
+                            f"PDF page {page}: a row of ruled_table_rows stands where the "
+                            f"section label {line!r} needs its heading"
+                        )
                     if current_label is not None:
                         current_body.append(line)
                         current_body_pages.append(page)
@@ -3946,6 +3951,11 @@ def _extract_labeled_pdf_section_blocks(
         if current_label is not None:
             current_body.append(line)
             current_body_pages.append(page)
+        elif is_table_row(index):
+            raise ValueError(
+                f"PDF page {page}: ruled_table_rows found a table row before the first "
+                f"section: {line!r}"
+            )
         index += 1
     flush()
     unmatched = sorted(set(citation_suffix_replacements) - matched_suffix_keys)
@@ -4814,7 +4824,7 @@ def _filtered_pdf_styled_lines(
     for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         for line, style in kept:
             if not started:
-                if start_after_re is not None and start_after_re.search(line):
+                if start_after_re is not None and _matches_running_text(start_after_re, line):
                     started = True
                 continue
             lines.append((line, page_index, style))
@@ -4938,11 +4948,15 @@ def _windowed_pdf_styled_lines(
             continue
         for line, style in kept:
             if not started[id(page_window)]:
-                if page_window.start_at_re is not None and page_window.start_at_re.search(line):
+                if page_window.start_at_re is not None and _matches_running_text(
+                    page_window.start_at_re, line
+                ):
                     started[id(page_window)] = True
                     lines.append((line, page_index, style))
                 continue
-            if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
+            if page_window.stop_at_re is not None and _matches_running_text(
+                page_window.stop_at_re, line
+            ):
                 stopped[id(page_window)] = True
                 break
             lines.append((line, page_index, style))
@@ -5039,9 +5053,18 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
 
 
 class _PdfTableRow(str):
-    """A PDF line that holds one whole row of a table and stays a line in its section."""
+    """A PDF line that holds one whole row of a table and stays a line in its section.
+
+    Its joined cells can read like a heading, a page header or a mark of the page
+    (``Section`` beside ``101``), so nothing but the section's text takes it.
+    """
 
     __slots__ = ()
+
+
+def _matches_running_text(pattern: re.Pattern[str], line: str) -> bool:
+    """Whether a mark that starts or ends the text matches a line that is no table row."""
+    return not isinstance(line, _PdfTableRow) and pattern.search(line) is not None
 
 
 # A printed line that is an amount and nothing else.
@@ -7133,7 +7156,7 @@ def _without_page_header[PageLine: tuple[Any, ...]](
     """
     header_length = 0
     for page_line, pattern in zip(page_lines, patterns, strict=False):
-        if pattern.fullmatch(page_line[0]) is None:
+        if isinstance(page_line[0], _PdfTableRow) or pattern.fullmatch(page_line[0]) is None:
             break
         header_length += 1
     return page_lines[header_length:]
@@ -7249,6 +7272,12 @@ def _same_pdf_row(first: tuple[float, float], second: tuple[float, float]) -> bo
 def _drop_pdf_line(
     line: str, drop_lines: set[str], drop_line_patterns: tuple[re.Pattern[str], ...]
 ) -> bool:
+    if isinstance(line, _PdfTableRow):
+        if line in drop_lines or any(pattern.search(line) for pattern in drop_line_patterns):
+            raise ValueError(
+                f"drop_lines or drop_line_patterns matches a row of ruled_table_rows: {line!r}"
+            )
+        return False
     if line in drop_lines:
         return True
     if re.match(r"^Page \d+$", line):
