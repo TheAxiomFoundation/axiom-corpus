@@ -8,6 +8,7 @@ nothing changes without these options.
 
 from __future__ import annotations
 
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -42,11 +43,18 @@ class _Table:
             height = LEADING * max(cell.count("\n") + 1 for cell in row) + 6
             self.ys.append(self.ys[-1] + height)
 
-    def rules(self, page: Any) -> None:
-        for y in self.ys:
-            page.draw_line((self.xs[0], y), (self.xs[-1], y))
-        for x in self.xs:
-            page.draw_line((x, self.ys[0]), (x, self.ys[-1]))
+    def rules(
+        self, page: Any, *, tall: tuple[int, int] | None = None, wide: tuple[int, int] | None = None
+    ) -> None:
+        """Draw the rules, but not the one below the ``tall`` cell or right of the ``wide`` one."""
+        for row, y in enumerate(self.ys):
+            for column, (left, right) in enumerate(pairwise(self.xs)):
+                if (row - 1, column) != tall:
+                    page.draw_line((left, y), (right, y))
+        for column, x in enumerate(self.xs):
+            for row, (top, bottom) in enumerate(pairwise(self.ys)):
+                if (row, column - 1) != wide:
+                    page.draw_line((x, top), (x, bottom))
 
     def shading(self, page: Any) -> None:
         for top, bottom in zip(self.ys, self.ys[1:], strict=False):
@@ -87,10 +95,13 @@ def _bodies(content: bytes, **extraction: Any) -> list[str]:
 
 
 def _table_body(content: bytes, **extraction: Any) -> str:
-    """The one page read with ``table_rows``, holding each word of the page once."""
+    """The one page read with ``table_rows``, holding each word of the page once.
+
+    The bars that keep the place of an empty cell are no words of the page.
+    """
     (default,) = _bodies(content)
     (body,) = _bodies(content, table_rows=[1], **extraction)
-    assert sorted(body.split()) == sorted(default.split())
+    assert sorted(word for word in body.split() if word != "|") == sorted(default.split())
     return body
 
 
@@ -145,8 +156,8 @@ def test_tables_side_by_side_are_written_one_after_the_other() -> None:
                 ("Cash", "Y", "", "390.06"),
                 ("Liens\n- Liquid\n- Not liquid and not\nto be sold", "", "\nN\nN", "\n\n390.14"),
             ],
-            "Resources\n- Incorporated N 390.14\n- Unincorporated Y\nCash Y 390.06\n"
-            "Liens\n- Liquid N\n- Not liquid and not N 390.14\nto be sold",
+            "Resources\n- Incorporated |  | N | 390.14\n- Unincorporated Y\nCash | Y |  | 390.06\n"
+            "Liens\n- Liquid |  | N\n- Not liquid and not |  | N | 390.14\nto be sold",
             id="yes-or-no marks beside the second and third line",
         ),
         pytest.param(
@@ -199,12 +210,102 @@ def test_tables_side_by_side_are_written_one_after_the_other() -> None:
             "(A) Advances Wages paid before the work is done. Not if paid for travel.",
             id="columns of running text",
         ),
+        pytest.param(
+            [
+                ("", "SNAP", "TDAP", "OHEP"),
+                ("1", "$306", "$348", "$2,660"),
+                ("2", "$562", "", "$3,607"),
+                ("3", "", "", "$4,553"),
+                ("4", "", "$1,023", ""),
+            ],
+            "| SNAP | TDAP | OHEP\n1 $306 $348 $2,660\n2 | $562 |  | $3,607\n"
+            "3 |  |  | $4,553\n4 |  | $1,023",
+            id="an empty cell before a filled one keeps its place",
+        ),
+        pytest.param(
+            [("1\n2\n3", "$1,729\n\n$2,960", "$1,330\n$1,804\n")],
+            "1 $1,729 $1,330\n2 |  | $1,804\n3 $2,960",
+            id="a missing amount in a list keeps its place",
+        ),
+        pytest.param(
+            [("Heating\nTelephone\nWater", "$930 per month\n$50 per month\n$36 per month")],
+            "Heating $930 per month\nTelephone $50 per month\nWater $36 per month",
+            id="a list of amounts with a unit",
+        ),
+        pytest.param(
+            [("Earned income\nCare\nMedical\nHomeless", "20%\nActual costs\nOver $35\n$206")],
+            "Earned income 20%\nCare Actual costs\nMedical Over $35\nHomeless $206",
+            id="a list of which one amount is a word",
+        ),
+        pytest.param(
+            [("Earned income\nCosts of a home", "20% of gross pay\n50 % of net income")],
+            "Earned income 20% of gross pay\nCosts of a home 50 % of net income",
+            id="a list of percentages with words",
+        ),
+        pytest.param(
+            [("Example 1", "Ann pays $150 for\nmedicine. It rises\nto $160 in May.")],
+            "Example 1 Ann pays $150 for medicine. It rises to $160 in May.",
+            id="running text with sums of money",
+        ),
+        pytest.param(
+            [("Ann is 70 and\nlives alone.", "She pays $150 for\nrent and $20 for gas.")],
+            "Ann is 70 and lives alone. She pays $150 for rent and $20 for gas.",
+            id="running text with a sum in each line beside other text",
+        ),
+        pytest.param(
+            [("+136", "\nMember $947", "Member $947\nup to households\nof 10 members")],
+            "+136 Member $947 Member $947 up to households of 10 members",
+            id="sums in single lines beside a wrapped text",
+        ),
     ],
 )
 def test_the_cells_of_a_row(rows: list[tuple[str, ...]], expected: str) -> None:
     xs = (72, 190, 300, 410, 520)[: len(rows[0]) + 1]
 
     assert _table_body(_pdf(_Table(xs, 100, rows))) == expected
+
+
+def _merged(rows: list[tuple[str, ...]], **merged: tuple[int, int]) -> bytes:
+    """Draw a table with a ``tall`` or ``wide`` cell, named by its row and column."""
+    document = fitz.open()
+    page = document.new_page()
+    table = _Table((72, 160, 260, 360), 100, rows)
+    table.rules(page, **merged)
+    for index in range(len(rows)):
+        table.row(page, index)
+    return document.tobytes()
+
+
+def test_a_cell_over_two_rows_has_an_empty_place_in_the_second() -> None:
+    rows = [("Size", "Gross", "Net"), ("1", "$1,729", "$1,330"), ("2", "", "$1,804")]
+
+    assert _table_body(_merged(rows, tall=(1, 1))) == (
+        "Size Gross Net\n1 $1,729 $1,330\n2 |  | $1,804"
+    )
+
+
+def test_a_cell_over_two_columns_is_one_cell() -> None:
+    rows = [("Size", "Monthly limits", ""), ("1", "$1,729", "$1,330")]
+
+    assert _table_body(_merged(rows, wide=(0, 1))) == "Size Monthly limits\n1 $1,729 $1,330"
+
+
+def test_a_bar_that_the_page_prints_is_a_word_like_any_other() -> None:
+    content = _pdf((72, 72, "SNAP | TANF"), _Table((72, 160, 260, 360), 100, [("2", "", "$9")]))
+    (body,) = _bodies(content, table_rows=[1])
+
+    assert body == "SNAP | TANF\n\n2 |  | $9"
+
+
+def test_characters_without_width_are_left_out() -> None:
+    document = fitz.open()
+    page = _page(document, _Table((72, 160, 260), 100, [("Size", ""), ("1", "$306")]))
+    writer = fitz.TextWriter(page.rect)
+    writer.append((165, 112), "Amo\u200bunt \ufeff", font=fitz.Font("helv"), fontsize=10)
+    writer.write_text(page)
+
+    assert "\u200b" in page.get_text()
+    assert _table_body(document.tobytes()) == "Size Amount\n1 $306"
 
 
 def test_an_amount_can_stand_a_little_lower_than_its_label() -> None:
@@ -260,7 +361,36 @@ def test_tables_inside_a_frame_are_written_whole() -> None:
 
     assert _table_body(document.tobytes()) == (
         "STANDARDS ASSETS\nShelter $769\nHomeless $205.66\nSize 4 $229\nSize 5 $268\n"
-        "Vehicle: excluded"
+        "| Vehicle: excluded"
+    )
+
+
+def test_only_the_lines_of_a_cell_around_a_table_stay_apart() -> None:
+    # The cell of the small table has one line of its own, a title, and stays in its row.
+    # The cell beside it has two lines and holds no table, so it stays whole.
+    frame = _Table((60, 330, 560), 80, [("Homeless" + "\n" * 4, "Count the cost of\nhousing.")])
+    content = _pdf(frame, _Table((70, 160, 250), 102, [("Standard", "$205.66")]))
+
+    assert _table_body(content) == "Homeless Count the cost of housing.\nStandard $205.66"
+
+
+def test_a_table_inside_a_page_border_stands_among_the_lines_around_it() -> None:
+    # South Carolina's manual frames its pages, and the finder takes the frame for a table.
+    document = fitz.open()
+    page = _page(
+        document,
+        _Table((50, 300, 560), 50, [("SNAP manual", "Volume 73"), ("\n" * 20, "")]),
+        (60, 100, "Codes of admission"),
+        (60, 114, "for non-citizens"),
+        _Table((72, 160, 260), 130, SIZES),
+        (60, 220, "A non-immigrant is a person", "admitted for a time."),
+    )
+    # The cell with the text reaches over both columns.
+    page.draw_rect(fitz.Rect(299, 71, 301, 73), color=None, fill=(1, 1, 1))
+
+    assert _table_body(document.tobytes()) == (
+        "SNAP manual Volume 73\nCodes of admission\nfor non-citizens\nSize Amount\n1 $306\n"
+        "2 $562\nA non-immigrant is a person\nadmitted for a time."
     )
 
 
@@ -317,6 +447,32 @@ def test_a_late_table_stands_between_the_headings_above_and_below_it() -> None:
     content = _pdf((72, 72, "Limits"), (72, 200, "Assets"), _Table((220, 290, 360), 100, SIZES))
 
     assert _table_body(content) == "Limits\n\nSize Amount\n1 $306\n2 $562\n\nAssets"
+
+
+def test_a_heading_that_touches_the_table_stands_above_it() -> None:
+    # The boxes of the heading and the table overlap by a point, as Maryland's do.
+    content = _pdf(
+        _Table((72, 160, 260), 100, SIZES),
+        (72, 98, "A heading that reaches over the right side of the table"),
+        (72, 180, "Below"),
+    )
+
+    assert _table_body(content) == (
+        "A heading that reaches over the right side of the table\n\n"
+        "Size Amount\n1 $306\n2 $562\n\nBelow"
+    )
+
+
+def test_blank_lines_do_not_place_a_table() -> None:
+    # The file draws two blank lines at the foot of the page before the heading.
+    content = _pdf(
+        (72, 60, "Standards"),
+        (72, 700, " ", " "),
+        (72, 80, "Income limits"),
+        _Table((72, 160, 260), 100, SIZES),
+    )
+
+    assert _table_body(content) == "Standards\n\nIncome limits\n\nSize Amount\n1 $306\n2 $562"
 
 
 def test_a_footer_drawn_first_does_not_pull_the_table_up() -> None:
@@ -471,6 +627,43 @@ def test_a_turned_page_is_refused() -> None:
 
     with pytest.raises(ValueError, match="page 1: table_rows .*turned"):
         _bodies(document.tobytes(), table_rows=[1])
+
+
+def _turned_text(rotate: int) -> bytes:
+    """An upright page with a table whose heading, or every cell, is written upwards."""
+    document = fitz.open()
+    table = _Table((72, 100, 128, 228), 100, [("", "", "\n" * 4), ("1", "$306", "Yes")])
+    page = document.new_page()
+    table.rules(page)
+    table.row(page, 1)
+    for index, words in enumerate(("Household size", "Amount")):
+        page.insert_text((90 + index * 28, 174), words, fontsize=10, rotate=90)
+    for index, words in enumerate(("Up", "to", "$25")):
+        page.insert_text((140 + index * 20, 174), words, fontsize=10, rotate=rotate)
+    return document.tobytes()
+
+
+def test_a_table_with_turned_text_is_refused_but_not_one_with_turned_headings() -> None:
+    assert _table_body(_turned_text(0)) == "Household size Amount Up to $25\n1 $306 Yes"
+    with pytest.raises(ValueError, match="page 1: table_rows .*turned table"):
+        _bodies(_turned_text(90), table_rows=[1])
+
+
+@pytest.mark.parametrize("key", ["sort_text", "sort_blocks", "table_rows"])
+def test_a_list_of_pages_is_refused_on_other_formats(key: str) -> None:
+    def read(extraction: dict[str, Any]) -> list[str]:
+        blocks = documents_module._extract_blocks(
+            b"<html><body><p>Size 1 $306</p></body></html>",
+            "html",
+            source_url="https://example.gov/limits",
+            title=None,
+            extraction=extraction,
+        )
+        return [block.body for block in blocks]
+
+    with pytest.raises(ValueError, match=f"{key}: a list of pages supports only PDF, not html"):
+        read({key: [1]})
+    assert read({"sort_text": True}) == read({})
 
 
 @pytest.mark.parametrize(

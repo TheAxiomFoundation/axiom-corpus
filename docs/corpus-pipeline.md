@@ -641,33 +641,56 @@ extraction:
   table_rows: [128, 180, 182, 233]
 ```
 
+The rows of the document (`page-1`, `page-2`) count only the pages that have text. After
+a page without text their numbers are lower than the PDF's.
+
 A page can't be read with both `sort_text` and `sort_blocks`. Lists and
 `table_rows` work only with the default per-page segmentation, and `table_rows`
 doesn't work with `ocr`, `force_ocr`, `text_replacements` or on a page that
-`amendment_markup` marks. A value that isn't such a list, a page named twice and a
-page that the PDF doesn't have stop the extraction before the first page is read.
+`amendment_markup` marks. A value that isn't such a list, a page named twice, a page
+that the PDF doesn't have and a list on a document that isn't a PDF stop the extraction
+before the first page is read.
 
 A table is a paragraph of its own in the row, with one line for each table row:
 
 - The cells of a row follow each other from left to right. The printed lines of one
   cell are joined, so a wrapped label or heading stays whole.
+- Where an empty cell stands before a filled one, bars part the cells of the line, so
+  that the place of the empty cell stays: `2 | $612 |  | $3,607`. A line without such a
+  gap has no bars. A place is also empty if the words of its cell stand on other lines:
+  those of a cell that reaches over several rows stand in the first of them, and a cell
+  can hold a table of its own.
 - A cell can hold a list: several amounts or marks under one another, each beside its
   own line of another cell. Then the row is written printed line by printed line:
   `HSUA (Heating Standard Utility Allowance) $930`. An amount or mark is a printed
-  line without a word of three letters, such as `$306`, `9-17`, `N` or `Yes`; a list
-  is a cell in which most lines are of this kind.
-- A cell that reaches over several rows stands in the first of them.
+  line without a word of three letters, such as `$306`, `9-17`, `N` or `Yes`, or one with
+  a sum in dollars or a percentage, such as `$50 per month`. A list is a cell in which
+  most lines are of this kind. Sums with words don't count if a line of the cell starts
+  with a small letter, because then it's running text.
 - Tables beside each other are written one after the other, the left one first. A
   table inside a cell of another table is written whole, among the rows of the outer
-  one.
+  one. If that cell has several printed lines of its own, as the border around a page
+  has, each of them is a line of the row.
 - A table that the file draws after the text below it moves to its printed place. If
   it still stands in the wrong place, name the page in `sort_blocks` as well.
 
 PyMuPDF's `find_tables` finds the tables: first those with ruled lines, then, where
 none of these stands, those that only shaded boxes show. In a table of the second
 kind each shaded box is a row, so a wrapped label can take several lines. Extraction
-stops with an error that names the page if the page has no table, if it's turned, or
-if the words of the finished text aren't exactly the words of the page's default text.
+stops with an error that names the page if the page has no table, if the page or most
+text of a table is turned, or if the words of the finished text, without the bars, aren't
+exactly the words of the page's default text.
+
+Three things still come out wrong without an error:
+
+- A list of words alone, such as `Exempt` and `Counted` beside two labels, is written
+  after all the labels. So is a list in which only half of the lines are amounts.
+- A cell that reaches over several columns has one place. So an amount after it stands
+  one or more places too early in its line.
+- On a chart of boxes the finder can take the frames around the boxes for the cells of
+  one table. Then a heading and a note of the box beside it can share a line, as on
+  Connecticut's chart of program standards: `AABD / MAABD / LTSS No asset test if ...`,
+  where the note belongs to another program.
 
 The check on the words doesn't show whether they stand in the right order. **Look at
 each page that you name as a picture, and compare every amount and its label with the

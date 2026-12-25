@@ -1283,6 +1283,10 @@ def _extract_blocks(
         raise ValueError("page_revision_stamp supports only DOCX labeled_sections")
     if source_format == "pdf":
         return _extract_pdf_blocks(content, extraction=extraction)
+    if page_lists := _pdf_page_lists(extraction or {}):
+        raise ValueError(
+            f"{' and '.join(page_lists)}: a list of pages supports only PDF, not {source_format}"
+        )
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
     _section_subdivisions(extraction or {}, supported=False)
@@ -2241,15 +2245,21 @@ def _pdf_check_layered_page_text(
 _PDF_PRINTED_LINE_TOLERANCE = 3.0
 # A line of a table cell with a word in it (three letters in a row) is a label or
 # running text; one without is an amount or a mark, as "$306", "9-17", "N" and "Yes" are.
+# A sum of money or a percentage is an amount with a word too: "$930 per month".
 _PDF_CELL_WORD = re.compile(r"(?!yes\b)[^\W\d_]{3}", re.IGNORECASE)
+_PDF_CELL_AMOUNT = re.compile(r"\$\s?\d|\d\s?%")
 
 
 class _PdfWords(NamedTuple):
-    """Words that stand together on one printed line; an empty text is a blank line."""
+    """Words that stand together on one printed line; an empty text is a blank line.
+
+    ``bars`` counts the bars in the text that the reader put between cells.
+    """
 
     text: str
     box: _PdfRect
     baseline: float
+    bars: int = 0
 
     def texts(self) -> list[str]:
         return [self.text]
@@ -2261,13 +2271,15 @@ class _PdfTable:
 
     ``cells`` holds the words of each cell by row and cell number, ``drawn_before`` the
     first words outside every table that the PDF draws after this table begins, and
-    ``lines`` the finished lines, with any table inside this one between them.
+    ``lines`` the finished lines, with any table inside this one between them. ``turned``
+    is above zero if most of its lines aren't horizontal.
     """
 
     box: _PdfRect
     rows: list[list[_PdfRect]]
     cells: dict[tuple[int, int], list[_PdfWords]]
     drawn_before: _PdfWords | None = None
+    turned: int = 0
     lines: list[_PdfWords | _PdfTable] = field(default_factory=list)
 
     def texts(self) -> list[str]:
@@ -2309,17 +2321,25 @@ def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: 
                 if not table.cells:
                     waiting.append(table)
                 table.cells.setdefault((row, cell), []).append(words)
+                across, along = line.get("dir", (1.0, 0.0))
+                table.turned += 1 if abs(along) > across else -1
     filled = [table for table in tables if table.cells]
     if not filled:
         raise ValueError(f"PDF page {page_number}: table_rows names it, but it has no table")
+    if any(table.turned > 0 for table in filled):
+        raise ValueError(f"PDF page {page_number}: table_rows cannot read a turned table")
     sort_text = bool(extraction.get("sort_text"))
     lines: list[_PdfWords | _PdfTable] = [
         *(_pdf_printed_lines([words for words in outside if words.text]) if sort_text else outside)
     ]
+    bars = 0
     for table in filled:
         table.lines.extend(
-            line for row in range(len(table.rows)) for line in _pdf_table_row_lines(table, row)
+            line
+            for row in range(len(table.rows))
+            for line in _pdf_table_row_lines(table, row, tables=filled)
         )
+        bars += sum(line.bars for line in table.lines if isinstance(line, _PdfWords))
         drawn = next(
             (place for place, item in enumerate(lines) if item is table.drawn_before), len(lines)
         )
@@ -2328,15 +2348,13 @@ def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: 
     paragraphs: list[str] = []
     for is_table, items in groupby(lines, key=lambda item: isinstance(item, _PdfTable)):
         if is_table:
-            paragraphs.extend(
-                _normalize_preformatted_text("\n".join(item.texts())) for item in items
-            )
+            paragraphs.extend("\n".join(item.texts()) for item in items)
         else:
             paragraphs.append(
                 _normalize_text("\n".join(text for item in items for text in item.texts()))
             )
     text = "\n\n".join(paragraph for paragraph in paragraphs if paragraph)
-    before, after = Counter(page_words.split()), Counter(text.split())
+    before, after = Counter([*page_words.split(), *["|"] * bars]), Counter(text.split())
     if before != after:
         raise ValueError(
             f"PDF page {page_number}: table_rows "
@@ -2368,9 +2386,13 @@ def _pdf_page_tables(page: Any, *, page_number: int) -> list[_PdfTable]:
             box = _pdf_rect(fitz.Rect(table.bbox))
             if any(_pdf_box_holds(box, other) or _pdf_box_holds(other, box) for other in ruled):
                 continue
-            rows = [
-                [_pdf_rect(fitz.Rect(cell)) for cell in row.cells if cell] for row in table.rows
-            ]
+            rows: list[list[_PdfRect]] = []
+            for row in table.rows:
+                cells = [_pdf_rect(fitz.Rect(cell)) for cell in row.cells if cell]
+                # A cell that reaches down from the row above has a place in this row too.
+                # Its words stand in the first of its rows, so here it is an empty cell.
+                taller = [cell for cell in rows[-1] if cell[3] > cells[0][1]] if rows else []
+                rows.append(sorted([*cells, *taller]))
             tables.append(_PdfTable(box=box, rows=rows, cells={}))
     return sorted(tables, key=lambda table: (table.box[1], table.box[0]))
 
@@ -2396,7 +2418,7 @@ def _pdf_line_words_by_cell(
         box = word[0]["bbox"]
         for char in word[1:]:
             box = _pdf_union_rect(box, char["bbox"])
-        text = "" if is_space else "".join(char["c"] for char in word)
+        text = "" if is_space else _normalize_text("".join(char["c"] for char in word))
         words.append((_pdf_cell_at(box, tables), _PdfWords(text, box, float(word[0]["origin"][1]))))
     printed = [(owner, word) for owner, word in words if word.text]
     if not printed:
@@ -2423,32 +2445,70 @@ def _pdf_join_words(words: list[_PdfWords]) -> _PdfWords:
     return _PdfWords(" ".join(word.text for word in words), box, words[0].baseline)
 
 
-def _pdf_printed_lines(words: list[_PdfWords]) -> list[_PdfWords]:
-    """Join the words that stand on one printed line, from left to right."""
+def _pdf_printed_line_groups(words: list[_PdfWords]) -> list[list[_PdfWords]]:
+    """Group the words that stand on one printed line, from left to right."""
     lines: list[list[_PdfWords]] = []
     for item in sorted(words, key=lambda item: item.baseline):
         if lines and item.baseline - lines[-1][0].baseline <= _PDF_PRINTED_LINE_TOLERANCE:
             lines[-1].append(item)
         else:
             lines.append([item])
-    return [_pdf_join_words(sorted(line, key=lambda item: item.box[0])) for line in lines]
+    return [sorted(line, key=lambda item: item.box[0]) for line in lines]
 
 
-def _pdf_table_row_lines(table: _PdfTable, row: int) -> list[_PdfWords]:
+def _pdf_printed_lines(words: list[_PdfWords]) -> list[_PdfWords]:
+    """Join the words that stand on one printed line, from left to right."""
+    return [_pdf_join_words(line) for line in _pdf_printed_line_groups(words)]
+
+
+def _pdf_join_cells(cells: list[list[_PdfWords]]) -> _PdfWords:
+    """Write the cells of a row, or of a printed line of it, one after the other.
+
+    If one of them is empty and stands before a filled one, bars part the cells:
+    ``2 | $612 |  | $3,607``. So the place of the empty cell stays, and the amount after
+    it doesn't read as the amount of another column.
+    """
+    line = _pdf_join_words([item for cell in cells for item in cell])
+    while not cells[-1]:
+        cells = cells[:-1]
+    if all(cells):
+        return line
+    text = " | ".join(" ".join(item.text for item in cell) for cell in cells)
+    return line._replace(text=text.lstrip(), bars=len(cells) - 1)
+
+
+def _pdf_table_row_lines(table: _PdfTable, row: int, *, tables: list[_PdfTable]) -> list[_PdfWords]:
     """Write one row of a table: its cells one after the other, from left to right.
 
     A cell can hold a list: several amounts or marks under one another, each beside its
     own line of another cell. Then the row is written printed line by printed line. One
     amount alone is no list, since it can stand at the middle of a wrapped label.
+
+    A cell can also hold one of the ``tables``, as the border around a page does. Its own
+    printed lines stay apart, so that the table finds its place among them.
     """
     cells = [
-        _pdf_printed_lines(table.cells[row, cell])
-        for cell in range(len(table.rows[row]))
-        if (row, cell) in table.cells
+        _pdf_printed_lines(table.cells.get((row, cell), [])) for cell in range(len(table.rows[row]))
     ]
+    around: list[_PdfWords] = []
+    for number, box in enumerate(table.rows[row]):
+        if len(cells[number]) > 1 and any(
+            other.box[3] - other.box[1] < table.box[3] - table.box[1]
+            and _pdf_box_holds(box, other.box)
+            for other in tables
+        ):
+            around.extend(cells[number])
+            cells[number] = []
     listed: list[float] = []
     for cell in cells:
-        amounts = sum(_PDF_CELL_WORD.search(line.text) is None for line in cell)
+        # Running text can name a sum in most of its lines too. But a line of it that goes
+        # on from the line before mostly starts with a small letter.
+        items = len(cell) > 1 and not any(line.text[0].islower() for line in cell)
+        amounts = sum(
+            _PDF_CELL_WORD.search(line.text) is None
+            or (items and _PDF_CELL_AMOUNT.search(line.text) is not None)
+            for line in cell
+        )
         if amounts * 2 <= len(cell):
             continue
         for line in cell:
@@ -2465,8 +2525,11 @@ def _pdf_table_row_lines(table: _PdfTable, row: int) -> list[_PdfWords]:
                 listed.append(line.baseline)
     lines = [line for cell in cells for line in cell]
     if listed and max(listed) - min(listed) > _PDF_PRINTED_LINE_TOLERANCE:
-        return _pdf_printed_lines(lines)
-    return [_pdf_join_words(lines)] if lines else []
+        return [
+            _pdf_join_cells([[item for item in cell if item in line] for cell in cells])
+            for line in _pdf_printed_line_groups(lines)
+        ] + around
+    return ([_pdf_join_cells(cells)] if lines else []) + around
 
 
 def _pdf_place_table(
