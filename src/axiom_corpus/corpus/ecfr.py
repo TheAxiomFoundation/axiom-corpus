@@ -422,25 +422,24 @@ def _table_text(
 ) -> str:
     """One line per row. With ``keep_empty_cells`` each value stands in its column.
 
-    An empty field is then an empty cell, a further column of the cell before it, or a place
-    that a cell of an earlier row covers. A line ends with the last cell of its own row.
+    An empty field is then a cell without text, a further column of the cell before it, or a
+    place that a cell of an earlier row covers. A line ends with the last cell of its own row.
     """
     rows: list[str] = []
-    groups = {
-        row: group
-        for group in elem.iter()
-        if _local_name(group.tag) in {"TABLE", "THEAD", "TBODY", "TFOOT"}
-        for row in group.iter()
-    }
-    # For each group of rows, the columns that a cell covers further down, and for how many rows.
-    covered: dict[ET.Element, dict[int, int]] = {}
+    parents = {child: parent for parent in elem.iter() for child in parent}
+    # By the parent of the rows: the columns that a cell covers further down, for how many rows.
+    covered: dict[ET.Element | None, dict[int, int]] = {}
     for row in elem.iter():
-        if _local_name(row.tag) != "TR":
+        tag, parent = _local_name(row.tag), parents.get(row)
+        if tag in {"THEAD", "TBODY", "TFOOT"}:
+            # As in HTML, no cell covers rows beyond the start or the end of a group.
+            covered.pop(parent, None)
+        if tag != "TR":
             continue
         fields: list[str] = []
         column = 0
-        above = covered.get(groups[row], {})
-        below = {place: left - 1 for place, left in above.items() if left > 1}
+        above = covered.get(parent, {})
+        below = {place: left - 1 for place, left in above.items()}
         for cell in row:
             if _local_name(cell.tag) not in {"TH", "TD"}:
                 continue
@@ -449,21 +448,23 @@ def _table_text(
                 while column in above:
                     column += 1
                 fields += [""] * (column - len(fields))
-                places = range(column, column + _cell_span(cell, "colspan"))
-                if (height := _cell_span(cell, "rowspan")) > 1:
-                    below |= dict.fromkeys(places, height - 1)
+                left = _cell_span(cell, "rowspan", 65534) - 1
+                places = range(column, column + _cell_span(cell, "colspan", 1000))
+                below |= {place: max(left, below.get(place, 0)) for place in places}
                 column = places.stop
             if text or keep_empty_cells:
                 fields.append(text)
-        covered[groups[row]] = below
+        covered[parent] = {place: left for place, left in below.items() if left}
         if any(fields):
             rows.append(" | ".join(fields))
     return "\n".join(rows)
 
 
-def _cell_span(cell: ET.Element, name: str) -> int:
-    value = cell.get(name, "")
-    return max(1, int(value)) if value.isdecimal() else 1
+def _cell_span(cell: ET.Element, name: str, most: int) -> int:
+    """How many places the cell takes, read as in HTML: a ``rowspan`` of 0 takes every row."""
+    digits = re.match(r"\s*\+?([0-9]+)", cell.get(name, ""))
+    span = min(int(digits[1]), most) if digits else 1
+    return span or (most if name == "rowspan" else 1)
 
 
 def _table_caption_text(
@@ -2408,7 +2409,7 @@ def _section_body(
             if text:
                 blocks.append((text, kind))
 
-        def text_block(child: ET.Element, text: str) -> None:
+        def text_block(child: ET.Element, text: str, caption: str = "") -> None:
             add(text)
             if formulas is not None:
                 # Flattening consumes the text, but MATH still owns every
@@ -2420,11 +2421,11 @@ def _section_body(
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
             elif mark_section_images:
-                markers = (
-                    picture_marker(img) for img in _non_math_images(child) if img not in pictures
-                )
+                images = _non_math_images(child)
+                markers = (pictures.get(image) or picture_marker(image) for image in images)
                 for text_marker in dict.fromkeys(markers):
-                    add(text_marker)
+                    if _clean_text(f"[{text_marker}]") not in f"{caption} {text}":
+                        add(text_marker)
 
         def render(child: ET.Element, tag: str) -> None:
             if tag in _SECTION_SKIPPED_TAGS:
@@ -2436,16 +2437,7 @@ def _section_body(
                 if caption:
                     add(f"[Table caption: {caption}]")
                 table = _table_text(child, keep_empty_cells=keep_empty_cells, pictures=pictures)
-                text_block(child, table)
-                in_text = {
-                    node
-                    for part in child.iter()
-                    if _local_name(part.tag) in {"TH", "TD", "CAPTION"}
-                    for node in part.iter()
-                }
-                for image in _non_math_images(child):
-                    if image in pictures and image not in in_text:
-                        add(pictures[image])
+                text_block(child, table, caption)
             elif tag == "MATH":
                 if formulas is not None:
                     visit(child, kind, label, formulas=formulas)
@@ -3616,6 +3608,7 @@ def extract_ecfr(
     rendering_options = {
         "mark_section_images": mark_section_images,
         "keep_empty_cells": keep_empty_cells,
+        "table_layout": 2,  # Before 2, a cell that spans columns or rows took one place.
         "include_appendices": include_appendices,
         "graphic_transcriptions": bool(graphic_transcriptions),
         "as_of": as_of,

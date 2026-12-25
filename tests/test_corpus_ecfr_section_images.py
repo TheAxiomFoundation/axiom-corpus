@@ -354,7 +354,10 @@ def test_rows_with_empty_cells_are_reused_only_if_options_and_rows_fit_the_cover
     assert not readings
     coverage = tmp_path / COVERAGE
     stored = json.loads(coverage.read_text())
+    # Rows of the older layout, where a cell that spans columns took one place.
+    older = {k: v for k, v in stored["rendering_options"].items() if k != "table_layout"}
     for damaged in (
+        {**stored, "rendering_options": older},
         {**stored, "rows_sha256": "0" * 64},
         {**stored, "rendering_options": None},
         {key: value for key, value in stored.items() if key != "rendering_options"},
@@ -406,20 +409,15 @@ def test_subpart_section_and_nested_appendices(keep: bool) -> None:
     assert [record.body for record in records if record.body] == [" | cell" if keep else "cell"] * 3
 
 
-FIXTURES = Path(__file__).parent / "fixtures/ecfr_section_text"
-
-
-def _table(rows: str) -> ET.Element:
-    return ET.fromstring(f"<TABLE>{rows}</TABLE>")
-
-
 @pytest.mark.parametrize(
     ("rows", "lines"),
     [
         # A cell that spans columns, with a text, empty, and at the end of its row.
-        ('<TR><TD colspan="2">a</TD><TD>b</TD></TR>', ["a |  | b"]),
-        ('<TR><TD colspan="2"/><TD>b</TD></TR><TR><TD>c</TD><TD/></TR>', [" |  | b", "c | "]),
-        ('<TR><TD>a</TD><TD colspan="3">b</TD></TR>', ["a | b"]),
+        (
+            '<TR><TD colspan="2">a</TD><TD>b</TD></TR><TR><TD colspan="2"/><TD>c</TD></TR>'
+            '<TR><TD>d</TD><TD/></TR><TR><TD>e</TD><TD colspan="3">f</TD></TR>',
+            ["a |  | b", " |  | c", "d | ", "e | f"],
+        ),
         # A cell that covers rows below: at the left, in the middle, at the right.
         (
             '<TR><TD rowspan="2">a</TD><TD>b</TD><TD>c</TD></TR>'
@@ -446,10 +444,31 @@ def _table(rows: str) -> ET.Element:
             "<TR><TD>b</TD></TR>",
             ["a | n", "n", " | b"],
         ),
+        (
+            '<TR><TD rowspan="3">a</TD></TR><TBODY><TR><TD>b</TD></TR></TBODY><TR><TD>c</TD></TR>',
+            ["a", "b", "c"],
+        ),
+        # Three rows, one of them without a cell of its own. A shorter cell doesn't end a longer.
+        (
+            '<TR><TD rowspan="3">a</TD><TD rowspan="2">b</TD></TR><TR/>'
+            "<TR><TD>c</TD></TR><TR><TD>d</TD></TR>",
+            ["a | b", " | c", "d"],
+        ),
+        (
+            '<TR><TD>a</TD><TD rowspan="4">b</TD></TR><TR><TD colspan="2" rowspan="2">c</TD></TR>'
+            "<TR><TD>d</TD></TR><TR><TD>e</TD><TD>f</TD></TR>",
+            ["a | b", "c", " |  | d", "e |  | f"],
+        ),
+        # HTML reads the leading digits. No rows means all rows, and no columns means one.
+        (
+            '<TR><TD rowspan="0">a</TD><TD colspan=" 2px">b</TD><TD colspan="0">c</TD>'
+            '<TD colspan="x">d</TD><TD>e</TD></TR><TR><TD>f</TD></TR><TR><TD>g</TD></TR>',
+            ["a | b |  | c | d | e", " | f", " | g"],
+        ),
     ],
 )
 def test_each_value_stands_in_its_column(rows: str, lines: list[str]) -> None:
-    table = _table(rows)
+    table = ET.fromstring(f"<TABLE>{rows}</TABLE>")
     assert ecfr._table_text(table, keep_empty_cells=True).split("\n") == lines
     plain = [" | ".join(field for field in line.split(" | ") if field) for line in lines]
     assert ecfr._table_text(table).split("\n") == [line.removesuffix(" |") for line in plain]
@@ -457,8 +476,8 @@ def test_each_value_stands_in_its_column(rows: str, lines: list[str]) -> None:
 
 def test_a_total_does_not_stand_among_the_amounts_it_adds_up() -> None:
     """26 CFR 1.661(c)-2(b): the deductions stand in the second column, their total in the third."""
-    section = ET.parse(FIXTURES / "26-cfr-1-661-c-2.xml").getroot()
-    body = ecfr._section_body(section, keep_empty_cells=True)
+    source = Path(__file__).parent / "fixtures/ecfr_section_text/26-cfr-1-661-c-2.xml"
+    body = ecfr._section_body(ET.parse(source).getroot(), keep_empty_cells=True)
     table = next(block for block in body.split("\n\n") if "Less:" in block and "$2,000" in block)
     assert table.split("\n")[3:] == [
         "Rents |  | 20,000",
@@ -472,11 +491,23 @@ def test_a_total_does_not_stand_among_the_amounts_it_adds_up() -> None:
     ]
 
 
-@pytest.mark.parametrize("rows", ["{}<TR><TD>x</TD></TR>", "<TR>{}<TD>x</TD></TR>"])
-def test_a_verified_picture_outside_the_cells_is_not_lost(rows: str) -> None:
-    table = rows.format('<img src="/graphics/er01no99.000.gif"/>')
-    section = ET.fromstring(f"<DIV8><TABLE><CAPTION>c</CAPTION>{table}</TABLE></DIV8>")
-    texts = {"ER01NO99.000": "part / whole"}
-    body = ecfr._section_body(section, texts, mark_section_images=True)
-    picture = "Picture (ER01NO99.000, verified official image): part / whole"
-    assert body.split("\n\n") == ["[Table caption: c]", "x", picture]
+@pytest.mark.parametrize(
+    ("table", "blocks"),
+    [
+        ("<TR><TD>x</TD></TR>{0}{1}", ["x", "{0}", "{1}"]),
+        ("<TR>{1}<TD>x</TD>{0}</TR>", ["x", "{1}", "{0}"]),
+        ("<TR><TH>{0}</TH><TD>x{0}</TD></TR>{1}", ["[{0}] | x[{0}]", "{1}"]),
+        ("<CAPTION>{0}</CAPTION><TR><TD>x</TD></TR>", ["[Table caption: [{0}]]", "x"]),
+        # The reader prints only a caption that stands directly in its table.
+        ("<TBODY><CAPTION>{0}</CAPTION><TR><TD>x</TD></TR></TBODY>", ["x", "{0}"]),
+    ],
+)
+def test_a_table_loses_or_repeats_no_verified_picture(table: str, blocks: list[str]) -> None:
+    names = ("er01no99.000", "er01no99.001")
+    images = [f'<img src="/graphics/{name}.gif"/>' for name in names]
+    section = ET.fromstring(f"<DIV8><TABLE>{table.format(*images)}</TABLE></DIV8>")
+    # The second picture has no text, so its marker stands there. A cell keeps one space of two.
+    body = ecfr._section_body(section, {"ER01NO99.000": "a  / b"}, mark_section_images=True)
+    text = "Picture (ER01NO99.000, verified official image): a / b"
+    printed = body.replace("a  / b", "a / b").split("\n\n")
+    assert printed == [block.format(text, _marker(1)) for block in blocks]

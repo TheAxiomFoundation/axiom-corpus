@@ -25,6 +25,10 @@ the five sections. The source is the eCFR's file of the part as of December 22, 
 | Rows | 91,157 | `c2a6ae347e2057d9ee66417a414e35c1bd8fd588860b90809202f74249088b78` |
 | Inventory | 5,366 | `2e9df45cae54a6ac204bc337b055d54fe10dfd5221b694f6eb02189e081625de` |
 | Source, `title-26-part-25.xml` | 957,803 | `94e5d32a3cedde06f432f7b0406f2e948a9095bd2a0fdf05e11f756d543a1dfd` |
+| Coverage | 821 | `e1262d858787480a53de86b9e5dafdeeff5284cad67814ff3ef2b670c6f109ea` |
+| Picture texts, `transcriptions.json` | 4,047 | `59c7a9a6591848b1d3edfeb4cfb086c11b6ab0c1482c48a9876cce9994a7e2c4` |
+
+The other files are the six pictures below.
 
 ## Tables and pictures
 
@@ -74,14 +78,16 @@ axiom-corpus-ingest sign-ingest-manifest --jurisdiction us --document-class regu
 ```
 
 The first command asks the eCFR for the list of sections and the part, and the Federal Register for the
-pictures. It builds in a folder of its own. If the source, the inventory, the rows or a picture differ from
-this build, it writes nothing into the corpus folder, says which files differ and stops. Keep the `&&`: the
-signer takes every file of the scope that it finds. A later selector can then add the scope.
+pictures. It builds in a folder of its own and compares all eleven files with this build. If one differs, it
+writes nothing into the corpus folder, gives the new SHA-256 of each file that differs, and says where the
+refused build is. A picture that differs stops the reader before that, and the reader names it. Keep the
+`&&`: the signer takes every file of the scope that it finds. A later selector can then add the scope.
 
 The eCFR has served other bytes for a past date before: four table attributes in 47 CFR part 54
 ([note](./2026-10-29-ecfr-section-text-successors.md)), and once the list of sections of title 45. If the rows
-are the same and only the source or the inventory differs, look at the difference, then change the hash in
-the script with a pull request.
+aren't among the files that differ, look at the difference, then change the hashes in the script and in this
+note with a pull request. A later change of the eCFR reader can change the rows or the coverage file too, and
+no test notices that before the scope is stored. Then the script refuses, and the rows need a new check.
 
 ## Left out
 

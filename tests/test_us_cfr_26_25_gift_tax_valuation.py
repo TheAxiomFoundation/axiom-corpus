@@ -2,6 +2,8 @@
 
 import json
 import re
+import sys
+import tempfile
 from collections.abc import Iterator
 from decimal import Decimal
 from hashlib import sha256
@@ -144,12 +146,34 @@ def _files(folder: Path) -> dict[str, bytes]:
     return {path.relative_to(folder).as_posix(): path.read_bytes() for path in paths}
 
 
+@pytest.fixture
+def made(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
+    """The files that the command makes: the checked build, unless a test changes them."""
+    files = {name: name.encode() for name in recipe.CHECKED}
+    for name, content in files.items():
+        monkeypatch.setitem(recipe.CHECKED, name, sha256(content).hexdigest())
+
+    def command(arguments: list[str]) -> int:
+        for name, content in files.items():
+            path = Path(arguments[2]) / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        return 0
+
+    monkeypatch.setattr(recipe, "corpus_cli", command)
+    monkeypatch.setattr(sys, "argv", ["recipe"])
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "own").mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path / "own"))
+    return files
+
+
 def test_recipe_arguments_and_command_failure(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, made: dict[str, bytes], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     def fail(arguments: list[str]) -> int:
         own = Path(arguments[2])
-        assert own != tmp_path and not _files(own)
+        assert own.parent == tmp_path / "own" and not _files(own)
         (own / "half-read").write_bytes(b"x")
         expected = ["extract-ecfr", "--base", str(own)]
         expected += ["--version", "2026-12-24-gift-tax-valuation"]
@@ -164,66 +188,84 @@ def test_recipe_arguments_and_command_failure(
 
     monkeypatch.setattr(recipe, "corpus_cli", fail)
     with pytest.raises(SystemExit, match="26 CFR part 25 could not be read"):
-        recipe.build(base=tmp_path)
-    assert not _files(tmp_path)
+        recipe.main()
+    assert not (tmp_path / "data").exists()
 
 
-@pytest.fixture
-def made(monkeypatch: pytest.MonkeyPatch) -> dict[str, bytes]:
-    """The files that the command makes. A test may change them."""
-    names = (recipe.SOURCE, recipe.INVENTORY, recipe.ROWS)
-    assert set(recipe.CHECKED) == set(names)
-    files = {name: name.encode() for name in names}
-    for name, content in files.items():
-        monkeypatch.setitem(recipe.CHECKED, name, sha256(content).hexdigest())
-    files[recipe.SOURCE.replace("title-26-part-25.xml", "graphics/a.png")] = b"picture"
-
-    def command(arguments: list[str]) -> int:
-        for name, content in files.items():
-            path = Path(arguments[2]) / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
-        return 0
-
-    monkeypatch.setattr(recipe, "corpus_cli", command)
-    return files
-
-
-@pytest.mark.parametrize("bad", [recipe.SOURCE, recipe.INVENTORY, recipe.ROWS])
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        *((name, b"other") for name in recipe.CHECKED),
+        (recipe.ROWS, None),
+        (f"{recipe.SOURCES}/ecfr/one-more.xml", b"other"),
+    ],
+)
 def test_a_refused_build_leaves_nothing_to_sign(
-    tmp_path: Path, made: dict[str, bytes], bad: str
+    tmp_path: Path, made: dict[str, bytes], name: str, content: bytes | None
 ) -> None:
-    good, made[bad] = made[bad], b"other"
-    with pytest.raises(SystemExit) as error:
-        recipe.build(base=tmp_path)
-    different, same = str(error.value).splitlines()[1:]
-    assert different == f"Different: {bad}"
-    assert set(same.removeprefix("The same: ").split(", ")) == set(recipe.CHECKED) - {bad}
-    assert not _files(tmp_path)
+    checked = dict(made)
+    made |= {name: content or b""}
+    if content is None:
+        del made[name]
+    with pytest.raises(SystemExit) as refusal:
+        recipe.main()
+    assert not (tmp_path / "data").exists()
+    # The refused build and the hash of each file that differs are there to look at.
+    [own] = (tmp_path / "own").iterdir()
+    assert _files(own) == made
+    first, *different = str(refusal.value).splitlines()
+    assert first.startswith("Don't sign") and str(own) in first
+    digest = sha256(content).hexdigest() if content else "missing"
+    assert different == [f"{digest}  {name}"]
     # The next run asks the publisher again, so a wrong answer doesn't last.
-    made[bad] = good
-    recipe.build(base=tmp_path)
-    assert _files(tmp_path) == made
-    recipe.build(base=tmp_path)
-    assert _files(tmp_path) == made
+    made.clear()
+    made |= checked
+    recipe.main()
+    assert _files(tmp_path / "data/corpus") == checked
 
 
-def test_a_file_that_the_build_does_not_make_is_refused(
-    tmp_path: Path, made: dict[str, bytes]
+def test_a_good_build_replaces_what_is_there(
+    tmp_path: Path,
+    made: dict[str, bytes],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    stray = (tmp_path / recipe.SOURCE).parent / "graphics/tmp123"
-    stray.parent.mkdir(parents=True)
-    stray.write_bytes(b"half a picture")
-    with pytest.raises(SystemExit, match="Delete these files first: .*graphics/tmp123$"):
-        recipe.build(base=tmp_path)
-    assert list(_files(tmp_path)) == [stray.relative_to(tmp_path).as_posix()]
+    corpus, other = tmp_path / "corpus", tmp_path / "other"
+    for name in made:
+        (corpus / name).parent.mkdir(parents=True, exist_ok=True)
+        (corpus / name).write_bytes(name.encode()[:9])
+    (corpus / recipe.ROWS).replace(other)
+    (corpus / recipe.ROWS).symlink_to(other)
+    monkeypatch.setattr(sys, "argv", ["recipe", "--base", "corpus"])
+    recipe.main()
+    assert _files(corpus) == made
+    assert not (corpus / recipe.ROWS).is_symlink() and other.read_bytes() == b"provision"
+    assert capsys.readouterr().out.splitlines()[-1] == f"The checked build is in {corpus}"
+    assert not list((tmp_path / "own").iterdir())
+
+
+@pytest.mark.parametrize("stray", ["ecfr/graphics/tmp123", "title-26-part-25.xml", "fr/.a.tmp"])
+def test_a_file_that_the_build_does_not_make_is_refused(
+    tmp_path: Path, made: dict[str, bytes], stray: str
+) -> None:
+    corpus = tmp_path / "data/corpus"
+    path = corpus / recipe.SOURCES / stray
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"half a file")
+    with pytest.raises(SystemExit, match=f"Delete these files first: .*{stray}$"):
+        recipe.main()
+    assert list(_files(corpus)) == [f"{recipe.SOURCES}/{stray}"]
 
 
 def test_the_note_signs_only_after_a_good_build() -> None:
     note = (ROOT / "docs/ingest-runs/2026-12-24-gift-tax-valuation.md").read_text(encoding="utf-8")
     block = note.split("## For the signing machine")[1].split("```")[1]
-    assert block.startswith("\npython -m scripts.repro.us_cfr_26_25_gift_tax_valuation &&\n")
-    assert all(digest in note for digest in recipe.CHECKED.values())
+    build = "python -m scripts.repro.us_cfr_26_25_gift_tax_valuation"
+    sign = "axiom-corpus-ingest sign-ingest-manifest --jurisdiction us --document-class regulation"
+    sign += f" --version {recipe.VERSION} --command '{build}' --lock --push"
+    assert " ".join(block.replace("\\\n", "").split()) == f"{build} && {sign}"
+    hashes = note + (ROOT / recipe.PICTURE_TEXTS).read_text(encoding="utf-8")
+    assert all(digest in hashes for digest in recipe.CHECKED.values())
 
 
 def test_comparison_keeps_pictures_inside_paragraphs_and_cells() -> None:
