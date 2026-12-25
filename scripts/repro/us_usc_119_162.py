@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 
 from axiom_corpus.corpus.cli import main as corpus_cli
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.successors import refuse_base_writes
 from scripts.self_contain_usc_scope import self_contain_scope
 
 POINT = "119-162not155"
@@ -47,6 +48,9 @@ def build(title: str, *, base: Path = Path("data/corpus")) -> None:
     version = f"{run}-title-{title}"
     name = f"xml_usc{title}@{POINT}.zip"
     saved = base / f"sources/us/statute/{version}/olrc/{name}"
+    refuse_base_writes(
+        base, [("us", "statute", version)], outputs=("inventory", "provisions", "coverage")
+    )
     ensure_corpus_paths([saved.absolute()])
     with TemporaryDirectory() as folder:
         own = Path(folder)
@@ -59,6 +63,9 @@ def build(title: str, *, base: Path = Path("data/corpus")) -> None:
         if corpus_cli(arguments):
             raise SystemExit(f"title {title} could not be read")
         self_contain_scope(own, jurisdiction="us", document_class="statute", version=version)
+        refuse_base_writes(
+            base, [("us", "statute", version)], outputs=("inventory", "provisions", "coverage")
+        )
         for made in (
             f"inventory/us/statute/{version}.json",
             f"provisions/us/statute/{version}.jsonl",
