@@ -2258,6 +2258,7 @@ _PDF_PRINTED_LINE_TOLERANCE = 3.0
 # word too: "$930 per month", "30 days". "1. Rent" is a numbered label.
 _PDF_CELL_WORD = re.compile(r"(?<![^\W\d_])(?!(?:yes|none)\b)[^\W\d_]{3}", re.IGNORECASE)
 _PDF_CELL_AMOUNT = re.compile(r"[$£€]\s?\d|\d\s?%|^\d[\d,.–-]*(?<!\.)\s")
+_PDF_CELL_SUM = re.compile(r"[$£€]\s?[\d.,]+")
 
 
 class _PdfWords(NamedTuple):
@@ -2429,33 +2430,43 @@ def _pdf_shaded_tables(
     """Return the shaded tables that stand inside one cell of a ruled table.
 
     Most grids only cut the cells of a ruled table along its shaded lines of text. A grid
-    is a table if it sets words of one ruled cell, or words outside every ruled table, in
-    several columns on several rows. If it isn't clear inside one cell then (its boxes can
-    join the rules of the cell, or only some of its rows are ruled), or if other words of
-    the cell stand beside it, its rows can't be told, and the page is refused.
+    is a table if it sets words of one ruled cell in several columns on several rows. The
+    page is refused if its rows can't be told: if such a grid isn't clear inside the cell
+    (its boxes can join the rules of the cell), if other words of the cell stand beside
+    it, if it goes on outside the ruled table with a row of its own, or if an amount
+    stands alone in its row while the cell has words in other columns too.
     """
     inside: list[_PdfTable] = []
     clear = True
     for grid in grids:
-        columns: dict[tuple[int, int, int] | None, dict[int, set[int]]] = {}
+        places: dict[tuple[int, int, int] | None, dict[int, dict[int, list[_PdfWords]]]] = {}
         for owner, words in _pdf_words_by_cell(blocks, [grid]):
             if owner is not None:
                 cell = _pdf_cell_at(words.box, ruled)
                 place = (ruled.index(cell[0]), cell[1], cell[2]) if cell else None
-                columns.setdefault(place, {}).setdefault(owner[1], set()).add(owner[2])
-        if any(
-            sum(len(numbers) > 1 for numbers in rows.values()) > 1 for rows in columns.values()
-        ):
-            inside.append(grid)
-            clear = clear and any(
-                cell[0] <= grid.box[0]
-                and cell[1] <= grid.box[1]
-                and cell[2] >= grid.box[2]
-                and cell[3] >= grid.box[3]
-                for table in ruled
-                for cells in table.rows
-                for cell in cells
+                row = places.setdefault(place, {}).setdefault(owner[1], {})
+                row.setdefault(owner[2], []).append(words)
+        for place, rows in places.items():
+            columns = {number for row in rows.values() for number in row}
+            filled = sum(len(row) > 1 for row in rows.values())
+            alone = any(
+                _pdf_is_amount(_pdf_join_words(cell_words).text)
+                for row in rows.values()
+                if len(row) == 1
+                for cell_words in row.values()
             )
+            if place is None:
+                clear = clear and not filled and not alone
+            elif filled > 1:
+                inside.append(grid)
+                clear = clear and any(
+                    fitz.Rect(cell).contains(fitz.Rect(grid.box))
+                    for table in ruled
+                    for cells in table.rows
+                    for cell in cells
+                )
+            elif len(columns) > 1:
+                clear = clear and not alone
     beside = (
         words.text
         and grid.box[1] <= (words.box[1] + words.box[3]) / 2 <= grid.box[3]
@@ -2506,12 +2517,20 @@ def _pdf_line_words_by_cell(
 
 
 def _pdf_cell_at(box: _PdfRect, tables: list[_PdfTable]) -> tuple[_PdfTable, int, int] | None:
-    """The table cell in which the middle of ``box`` stands, in the innermost table."""
+    """The table cell in which the middle of ``box`` stands, in the innermost table.
+
+    Where shaded boxes stand in a ruled cell, the finder gives both, and the smaller counts.
+    """
     for table in reversed(tables):
-        for row, cells in enumerate(table.rows):
-            for number, cell in enumerate(cells):
-                if _pdf_box_holds(cell, box):
-                    return table, row, number
+        holding = [
+            ((cell[2] - cell[0]) * (cell[3] - cell[1]), row, number)
+            for row, cells in enumerate(table.rows)
+            for number, cell in enumerate(cells)
+            if _pdf_box_holds(cell, box)
+        ]
+        if holding:
+            _area, row, number = min(holding)
+            return table, row, number
     return None
 
 
@@ -2554,98 +2573,113 @@ def _pdf_join_cells(cells: list[list[_PdfWords]]) -> _PdfWords:
     return line._replace(text=text.lstrip(), bars=len(cells) - 1)
 
 
+def _pdf_is_amount(text: str) -> bool:
+    """Whether a printed line is an amount or a mark without a word, or starts with a sum.
+
+    A heading can have brackets and abbreviations without a word: "(S.O.N.)", "(MM)".
+    """
+    if _PDF_CELL_SUM.match(text):
+        return True
+    return (
+        _PDF_CELL_WORD.search(text) is None
+        and text[0] != "("
+        and any(char.isalnum() for char in text)
+    )
+
+
+def _pdf_amounts(cell: list[_PdfWords]) -> list[str]:
+    """Return the printed lines of a cell that are amounts or marks, with a word or without."""
+    return [
+        line.text
+        for line in cell
+        if _PDF_CELL_WORD.search(line.text) is None or _PDF_CELL_AMOUNT.search(line.text)
+    ]
+
+
 def _pdf_is_list(cell: list[_PdfWords]) -> bool:
     """Whether most printed lines of a cell are amounts or marks.
 
-    Running text can name a sum in most of its lines too. But a line of it that goes on
-    from the line before mostly starts with a small letter.
+    A line with a word counts only in a cell of several lines of which none starts with a
+    small letter: running text can name a sum in most of its lines too, but a line of it
+    that goes on from the line before mostly starts with a small letter.
     """
-    items = len(cell) > 1 and not any(line.text[0].islower() for line in cell)
-    amounts = sum(
-        _PDF_CELL_WORD.search(line.text) is None
-        or (items and _PDF_CELL_AMOUNT.search(line.text) is not None)
-        for line in cell
-    )
-    return amounts * 2 > len(cell)
+    if len(cell) > 1 and not any(line.text[0].islower() for line in cell):
+        return len(_pdf_amounts(cell)) * 2 > len(cell)
+    return sum(_PDF_CELL_WORD.search(line.text) is None for line in cell) * 2 > len(cell)
 
 
-def _pdf_align_lists(cells: list[list[_PdfWords]], *, page_number: int) -> list[list[_PdfWords]]:
-    """Give the amounts of each list the baselines of their labels, if these differ a little.
+def _pdf_align_lists(
+    cells: list[list[_PdfWords]], *, page_number: int
+) -> tuple[list[list[_PdfWords]], bool]:
+    """Put each amount of a row on the line of its label, if the row holds several of them.
 
-    A cell can print its lines a few points lower than the cell with the labels. The
-    labels are the lines of a cell with several lines that is no list itself or, where
-    there is none, of the first cell with several lines. Of two such cells the one counts
-    that moves fewer amounts, then the first one.
+    The labels are the lines of the cells with several lines that are no list themselves
+    or, where there is none, of the first cell with several lines. The second value says
+    whether amounts stand beside several labels, so that the row has to be written printed
+    line by printed line. If they all stand on one line, that is the middle of a wrapped
+    label. The page is refused if an amount doesn't clearly belong to one line of the
+    labels, or if a cell beside the labels isn't clearly a list and holds amounts.
     """
     several = [number for number, cell in enumerate(cells) if len(cell) > 1]
     lists = [number for number in several if _pdf_is_list(cells[number])]
     labels = [number for number in several if number not in lists] or several[:1]
-    aligned = list(cells)
-    for number in lists:
-        cell = cells[number]
-        fits: list[list[_PdfWords]] = []
-        doubtful = False
-        for other in labels:
-            if other == number or not any(
-                abs(line.baseline - label.baseline) <= line.box[3] - line.box[1]
-                for line in cell
-                for label in cells[other]
+    if len(several) > 1:
+        for number in several:
+            # Headings have percentages and abbreviations too: "138% / FPL", "(S.O.N.)".
+            doubtful = [
+                text
+                for text in _pdf_amounts(cells[number])
+                if "%" not in text and (text.isalpha() or any(char.isdigit() for char in text))
+            ]
+            if number not in lists and (
+                len(doubtful) > 1 or any(map(_PDF_CELL_SUM.fullmatch, doubtful))
             ):
-                continue
-            found = _pdf_beside_labels(cell, cells[other])
-            if found is None:
-                doubtful = True
-            else:
-                fits.append(found)
-        if fits:
-            aligned[number] = min(
-                fits, key=lambda found: sum(a != b for a, b in zip(found, cell, strict=True))
-            )
-        elif doubtful:
+                raise ValueError(
+                    f"PDF page {page_number}: table_rows cannot tell whether the lines "
+                    f"{[line.text for line in cells[number]]} are amounts beside other lines "
+                    "of the table or running text"
+                )
+    amounts = [
+        number
+        for number, cell in enumerate(cells)
+        if cell and number not in labels and _pdf_is_list(cell)
+    ]
+    if not labels or len(_pdf_printed_lines([line for n in amounts for line in cells[n]])) < 2:
+        return cells, False
+    baselines = [
+        group[0].baseline
+        for group in _pdf_printed_line_groups([line for n in labels for line in cells[n]])
+    ]
+    aligned = list(cells)
+    for number in amounts:
+        found = _pdf_beside_labels(cells[number], baselines)
+        if found is None:
             raise ValueError(
                 f"PDF page {page_number}: table_rows cannot tell which line of the table each "
-                f"of the amounts {[line.text for line in cell]} stands beside"
+                f"of the amounts {[line.text for line in cells[number]]} stands beside"
             )
-    return aligned
+        aligned[number] = found
+    return aligned, True
 
 
-def _pdf_beside_labels(amounts: list[_PdfWords], labels: list[_PdfWords]) -> list[_PdfWords] | None:
+def _pdf_beside_labels(amounts: list[_PdfWords], labels: list[float]) -> list[_PdfWords] | None:
     """Return the amounts on the baselines of their labels, or None if one is doubtful.
 
-    An amount without a label on its own printed line belongs to the nearest label that
-    no other amount stands beside, up to half the height of the text away. It is doubtful
-    if another label is about as near, if two amounts have the same nearest label, or if
-    the nearest is farther away but by less than a line.
+    An amount belongs to the nearest label, up to half the height of its text away. It is
+    doubtful if there is none, if another label is about as near, or if a second amount
+    has the same one.
     """
-    beside = {
-        place
-        for place, label in enumerate(labels)
-        for line in amounts
-        if abs(line.baseline - label.baseline) <= _PDF_PRINTED_LINE_TOLERANCE
-    }
     aligned: list[_PdfWords] = []
-    chosen: set[int] = set()
     for line in amounts:
-        height = line.box[3] - line.box[1]
-        offsets = [abs(line.baseline - label.baseline) for label in labels]
-        near = sorted(
-            (offset, place)
-            for place, offset in enumerate(offsets)
-            if offset <= height and place not in beside
-        )
-        if min(offsets) > _PDF_PRINTED_LINE_TOLERANCE and near:
-            offset, place = near[0]
-            next_offset = near[1][0] if len(near) > 1 else math.inf
-            if (
-                place in chosen
-                or offset * 2 > height
-                or next_offset - offset < _PDF_PRINTED_LINE_TOLERANCE
-            ):
-                return None
-            chosen.add(place)
-            line = line._replace(baseline=labels[place].baseline)
-        aligned.append(line)
-    return aligned
+        offset, baseline = min((abs(line.baseline - label), label) for label in labels)
+        if offset * 2 > line.box[3] - line.box[1] or any(
+            abs(line.baseline - label) - offset < _PDF_PRINTED_LINE_TOLERANCE
+            for label in labels
+            if label != baseline
+        ):
+            return None
+        aligned.append(line._replace(baseline=baseline))
+    return aligned if len({line.baseline for line in aligned}) == len(aligned) else None
 
 
 def _pdf_table_row_lines(
@@ -2655,7 +2689,8 @@ def _pdf_table_row_lines(
 
     A cell can hold a list: several amounts or marks under one another, each beside its
     own line of another cell. Then the row is written printed line by printed line. One
-    amount alone is no list, since it can stand at the middle of a wrapped label.
+    amount alone is no list, since it can stand at the middle of a wrapped label. A list
+    in a cell that reaches over several rows is refused.
 
     A cell can also hold one of the ``tables``, as the border around a page does. Its own
     printed lines stay apart, so that the table finds its place among them.
@@ -2664,6 +2699,7 @@ def _pdf_table_row_lines(
         _pdf_printed_lines(table.cells.get((row, cell), [])) for cell in range(len(table.rows[row]))
     ]
     around: list[_PdfWords] = []
+    below = table.rows[row + 1] if row + 1 < len(table.rows) else []
     for number, box in enumerate(table.rows[row]):
         if len(cells[number]) > 1 and any(
             other.box[3] - other.box[1] < table.box[3] - table.box[1]
@@ -2672,25 +2708,14 @@ def _pdf_table_row_lines(
         ):
             around.extend(cells[number])
             cells[number] = []
-    cells = _pdf_align_lists(cells, page_number=page_number)
-    listed: list[float] = []
-    for cell in cells:
-        if not _pdf_is_list(cell):
-            continue
-        for line in cell:
-            beside = [
-                other
-                for other in cells
-                if other is not cell
-                and any(
-                    abs(item.baseline - line.baseline) <= _PDF_PRINTED_LINE_TOLERANCE
-                    for item in other
-                )
-            ]
-            if beside and max(len(other) for other in (cell, *beside)) > 1:
-                listed.append(line.baseline)
+        elif box in below and len(cells[number]) > 1 and _pdf_is_list(cells[number]):
+            raise ValueError(
+                f"PDF page {page_number}: table_rows cannot tell which row of the table each "
+                f"of the amounts {[line.text for line in cells[number]]} stands in"
+            )
+    cells, listed = _pdf_align_lists(cells, page_number=page_number)
     lines = [line for cell in cells for line in cell]
-    if listed and max(listed) - min(listed) > _PDF_PRINTED_LINE_TOLERANCE:
+    if listed:
         return [
             _pdf_join_cells([[item for item in cell if item in line] for cell in cells])
             for line in _pdf_printed_line_groups(lines)

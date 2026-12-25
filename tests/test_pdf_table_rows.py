@@ -268,9 +268,20 @@ def test_tables_side_by_side_are_written_one_after_the_other() -> None:
             id="running text with sums of money",
         ),
         pytest.param(
-            [("Ann is 70 and\nlives alone.", "She pays $150 for\nrent and $20 for gas.")],
-            "Ann is 70 and lives alone. She pays $150 for rent and $20 for gas.",
-            id="running text with a sum in each line beside other text",
+            [("Ann is 70 and\nlives alone.", "She pays a rent of\n$150 for a room.")],
+            "Ann is 70 and lives alone. She pays a rent of $150 for a room.",
+            id="running text with one sum beside other text",
+        ),
+        pytest.param(
+            [
+                (
+                    "TFA\nPayment\nStandard",
+                    "Adults Ages\n19 to 64\n138%\nFPL",
+                    "TFA\nNeed\n(S.O.N.)\n(M.N.)",
+                )
+            ],
+            "TFA Payment Standard Adults Ages 19 to 64 138% FPL TFA Need (S.O.N.) (M.N.)",
+            id="wrapped headings with percentages and abbreviations",
         ),
         pytest.param(
             [("+136", "\nMember $947", "Member $947\nup to households\nof 10 members")],
@@ -301,6 +312,27 @@ def test_a_cell_over_two_rows_has_an_empty_place_in_the_second() -> None:
 
     assert _table_body(_merged(rows, tall=(1, 1))) == (
         "Size Gross Net\n1 $1,729 $1,330\n2 |  | $1,804"
+    )
+
+
+def test_a_list_in_a_cell_over_two_rows_is_refused() -> None:
+    # The two labels have rows of their own, and the amounts share one cell.
+    rows = [("Utility", "Gross", "Net"), ("Heating", "$930\n$50", "$5"), ("Telephone", "", "$6")]
+
+    with pytest.raises(ValueError, match=r"cannot tell which row .*\['\$930', '\$50'\]"):
+        _bodies(_merged(rows, tall=(1, 1)), table_rows=[1])
+
+
+def test_a_list_in_a_cell_over_two_rows_is_refused() -> None:
+    # The two labels have rows of their own, and the amounts share one cell.
+    rows = [("Utility", "Gross", "Net"), ("Heating", "$930\n$50", "$5"), ("Telephone", "", "$6")]
+
+    with pytest.raises(ValueError, match=r"cannot tell which row .*\['\$930', '\$50'\]"):
+        _bodies(_merged(rows, tall=(1, 1)), table_rows=[1])
+
+    rows[1] = ("Heating", "Paid\neach month", "$5")
+    assert _table_body(_merged(rows, tall=(1, 1))) == (
+        "Utility Gross Net\nHeating Paid each month $5\nTelephone |  | $6"
     )
 
 
@@ -357,10 +389,22 @@ def test_an_amount_can_stand_a_little_lower_or_higher_than_its_label(points: flo
         ),
         pytest.param("1\n2", [(4, "$306\n$562")], "1 $306\n2 $562", id="labels that are numbers"),
         pytest.param(
-            "Heating\nTelephone\n",
-            [(4, "$930\n$50\n$36")],
-            "Heating $930\nTelephone $50\n| $36",
-            id="an amount below the last label",
+            "Heating\nTelephone",
+            [(-2.5, "$930\n$50"), (2.5, "$5\n$6")],
+            "Heating $930 $5\nTelephone $50 $6",
+            id="one column a little higher and one a little lower",
+        ),
+        pytest.param(
+            "Heating\nTelephone",
+            [(4, "$930"), (4, "$5\n$6")],
+            "Heating $930 $5\nTelephone |  | $6",
+            id="a missing amount in the first column",
+        ),
+        pytest.param(
+            "Heating\nTelephone",
+            [(4, "$930"), (4, "\n$6")],
+            "Heating $930\nTelephone |  | $6",
+            id="one amount in each column, on different lines",
         ),
         pytest.param(
             "Heating\nTelephone",
@@ -376,9 +420,15 @@ def test_an_amount_can_stand_a_little_lower_or_higher_than_its_label(points: flo
         ),
         pytest.param(
             "Heating\nTelephone",
-            [(4, "$930\n$50"), (8, "Paid each\nmonth only")],
+            [(1, "Paid each\nmonth only"), (0, "$930\n$50")],
+            "Heating Paid each $930\nTelephone month only $50",
+            id="two cells with labels on nearly one line",
+        ),
+        pytest.param(
+            "Heating\nTelephone",
+            [(1, "$930\n$50"), (6, "Paid each\nmonth only")],
             "Heating $930\n|  | Paid each\nTelephone $50\n|  | month only",
-            id="the first of two cells as near",
+            id="the nearer of two cells",
         ),
         pytest.param(
             "Heating\nTelephone\n\n\n\n",
@@ -406,27 +456,69 @@ def test_lower_amounts_in_other_rows(
     assert _table_body(_lower(labels, *columns)) == expected
 
 
-def test_an_amount_less_than_a_line_below_the_last_label_stands_alone() -> None:
-    content = _lower("Heating\nTelephone\n", (0, "$930\n$50\n$36"), leading=13)
-
-    assert _table_body(content) == "Heating $930\nTelephone $50\n| $36"
-
-
 @pytest.mark.parametrize(
-    ("labels", "points", "leading"),
+    ("labels", "columns", "leading"),
     [
-        pytest.param("Heating\nTelephone", 6, 14, id="nearly in the middle"),
-        pytest.param("Heating\nTelephone", 7, 14, id="in the middle"),
-        pytest.param("Heating\nTelephone", 9, 14, id="nearer to the next label"),
-        pytest.param("Heating\n\nTelephone", 8, 28, id="far from the nearest"),
-        pytest.param("Heating\n\nTelephone", -6, 12, id="two beside the first label"),
+        pytest.param("Heating\nTelephone", [(6, "$930\n$50")], 14, id="nearly in the middle"),
+        pytest.param("Heating\nTelephone", [(7, "$930\n$50")], 14, id="in the middle"),
+        pytest.param("Heating\nTelephone", [(9, "$930\n$50")], 14, id="nearer to the next label"),
+        pytest.param("Heating\n\nTelephone", [(8, "$930\n$50")], 28, id="far from the nearest"),
+        pytest.param("Heating\n\nTelephone", [(-6, "$930\n$50")], 12, id="two beside one label"),
+        pytest.param("Heating\nTelephone\n", [(4, "$930\n$50\n$36")], 14, id="one too many"),
+        pytest.param("Heating\nTelephone\n", [(0, "$930\n$50\n$36")], 13, id="one below the last"),
+        pytest.param(
+            "Heating\nTelephone",
+            [(4, "$930\n$50"), (8, "Paid each\nmonth only")],
+            14,
+            id="between the lines of two cells",
+        ),
+        pytest.param(
+            "Heating\nTelephone",
+            [(0, "$930\n$50"), (7, "$5")],
+            14,
+            id="a single amount in the middle",
+        ),
     ],
 )
 def test_amounts_between_the_lines_of_their_labels_are_refused(
-    labels: str, points: float, leading: float
+    labels: str, columns: list[tuple[float, str]], leading: float
 ) -> None:
-    with pytest.raises(ValueError, match=r"page 1: table_rows cannot tell .*\['\$930', '\$50'\]"):
-        _bodies(_lower(labels, (points, "$930\n$50"), leading=leading), table_rows=[1])
+    with pytest.raises(ValueError, match=r"page 1: table_rows cannot tell which line .*\['\$"):
+        _bodies(_lower(labels, *columns, leading=leading), table_rows=[1])
+
+
+def test_an_amount_as_near_to_a_label_with_an_amount_is_refused() -> None:
+    # The second amount stands ten points from both labels, and "Heating" has one already.
+    document = fitz.open()
+    page = _page(document, _Table((72, 190, 260), 100, [("\n\n", "")]))
+    for x, y, words, size in (
+        (77, 119, "Heating", 10),
+        (77, 139, "Telephone", 10),
+        (195, 116, "$930", 15),
+        (195, 129, "$50", 15),
+    ):
+        page.insert_text((x, y), words, fontname="helv", fontsize=size)
+
+    with pytest.raises(ValueError, match=r"cannot tell which line .*\['\$930', '\$50'\]"):
+        _bodies(document.tobytes(), table_rows=[1])
+
+
+@pytest.mark.parametrize(
+    "amounts",
+    [
+        pytest.param("$930 per month\nup to $50", id="a line starts with a small letter"),
+        pytest.param("$930\nActual costs", id="a sum and a word"),
+        pytest.param("Yes\nNot counted\nCounted\nNo", id="half of the lines are marks"),
+        pytest.param("She pays $150 for\nrent and $20 for gas.", id="running text"),
+    ],
+)
+def test_lines_that_may_be_amounts_or_running_text_are_refused(amounts: str) -> None:
+    labels = "Heating\nTelephone" + "\nWater\nOther" * (amounts.count("\n") // 3)
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell whether the lines"):
+        _bodies(_pdf(_Table((72, 190, 330), 100, [(labels, amounts)])), table_rows=[1])
+
+    one_label = _pdf(_Table((72, 190, 330), 100, [("Heating", amounts)]))
+    assert _table_body(one_label) == f"Heating {' '.join(amounts.split())}"
 
 
 def test_shading_does_not_cut_the_rows_of_a_ruled_table() -> None:
@@ -519,6 +611,11 @@ def _shaded_in_frame(top: float, *tables: tuple[tuple[float, ...], list[tuple[st
             id="one row with two filled cells is no table",
         ),
         pytest.param(
+            [((70, 130, 190), [("Credits of", ""), ("", "..."), ("", "(MM)")])],
+            "Credits of ... (MM) Vehicle: excluded",
+            id="an abbreviation or a sign alone in its row is no amount",
+        ),
+        pytest.param(
             [((70, 190), [("Wages count,",), ("and so do tips.",)])],
             "Wages count, and so do tips. Vehicle: excluded",
             id="shaded lines of text are no table",
@@ -550,6 +647,35 @@ def test_a_shaded_table_that_fills_a_ruled_cell_is_refused() -> None:
     assert _table_body(one_line) == "STANDARDS ASSETS\nSize Amount Vehicle: excluded"
 
 
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [("Size", "Limit"), ("1", ""), ("", "$562")],
+        [("Heating", ""), ("", "$930 a month")],
+        [("Heating", ""), ("", "Yes")],
+    ],
+)
+def test_a_shaded_row_with_an_amount_alone_is_refused(rows: list[tuple[str, ...]]) -> None:
+    # The page prints no limit beside size 1, and joined the row would read "1 $562".
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(_shaded_in_frame(104, ((70, 130, 190), rows)), table_rows=[1])
+
+
+@pytest.mark.parametrize("side", ["left", "top", "right", "bottom"])
+def test_a_shaded_table_that_leaves_its_ruled_cell_is_refused(side: str) -> None:
+    # The cell reaches from 100 to 300 and from 100 to 218.
+    left, top = {"left": 95, "right": 185}.get(side, 140), {"top": 95, "bottom": 163}.get(side, 130)
+    document = fitz.open()
+    page = document.new_page()
+    shaded = _Table((left, left + 60, left + 120), top, SIZES)
+    shaded.shading(page)
+    _Table((100, 300, 400), 100, [("\n" * 7, "Vehicle")]).draw(page)
+    for index in range(3):
+        shaded.row(page, index)
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(document.tobytes(), table_rows=[1])
+
+
 def test_words_beside_a_shaded_table_in_a_ruled_cell_are_refused() -> None:
     document = fitz.open("pdf", _shaded_in_frame(124, ((70, 130, 190), SIZES)))
     _text(document[0], 70, 114, "Limits")
@@ -564,19 +690,40 @@ def test_words_beside_a_shaded_table_in_a_ruled_cell_are_refused() -> None:
         _bodies(document.tobytes(), table_rows=[1])
 
 
-@pytest.mark.parametrize("ruled", [0, 1])
-def test_a_shaded_table_with_a_single_ruled_row_is_refused(ruled: int) -> None:
-    # The rules around one row are a table for the finder, and the other rows are none.
+@pytest.mark.parametrize(
+    ("ruled", "rows"),
+    [
+        pytest.param([0], SIZES, id="the first row"),
+        pytest.param([1], SIZES, id="the second row"),
+        pytest.param([0, 1], SIZES, id="all but the last row"),
+        pytest.param([0, 1], [*SIZES[:2], ("", "$562")], id="all but an amount alone"),
+    ],
+)
+def test_a_shaded_table_with_only_some_rows_ruled_is_refused(
+    ruled: list[int], rows: list[tuple[str, ...]]
+) -> None:
+    # The rules around some rows are a table for the finder, and the other rows are none.
     document = fitz.open()
-    shaded = _Table((72, 160, 260), 100, SIZES)
+    shaded = _Table((72, 160, 260), 100, rows)
     page = document.new_page()
     shaded.shading(page)
-    _Table((72, 160, 260), shaded.ys[ruled], SIZES[:1]).rules(page)
+    _Table((72, 160, 260), shaded.ys[ruled[0]], [rows[index] for index in ruled]).rules(page)
     for index in range(3):
-        shaded.row(page, index)
+        for x, words in reversed(list(zip(shaded.xs, rows[index], strict=False))):
+            _text(page, x + 5, shaded.ys[index] + 12, words)
 
     with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
         _bodies(document.tobytes(), table_rows=[1])
+
+
+def test_a_shaded_title_above_a_ruled_table_is_text() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.draw_rect(fitz.Rect(72, 80, 260, 100), color=None, fill=(0.9, 0.9, 0.9))
+    _text(page, 77, 94, "Monthly limits")
+    _Table((72, 160, 260), 100, SIZES).draw(page)
+
+    assert _table_body(document.tobytes()) == "Monthly limits\n\nSize Amount\n1 $306\n2 $562"
 
 
 def test_only_the_lines_of_a_cell_around_a_table_stay_apart() -> None:
@@ -764,13 +911,28 @@ def test_the_two_sorting_options_can_name_different_pages() -> None:
 
 
 def test_marked_pages_can_follow_pages_with_tables() -> None:
-    content = _three_pages()
-    markup = {"start_page": 2}
+    document = fitz.open("pdf", _three_pages())
+    # A stroke through "below." and a rule under "column." on every page.
+    for page in document:
+        for word, height in (("below.", 0.62), ("column.", 0.9)):
+            (box,) = page.search_for(word)
+            y = box.y0 + height * box.height
+            page.draw_line((box.x0, y), (box.x1, y), width=0.6)
+    options = {"sort_text": [1], "table_rows": [1], "amendment_markup": {"start_page": 2}}
+    first, second, third = documents_module._extract_pdf_blocks(
+        document.tobytes(), extraction=options
+    )
 
-    assert _bodies(content, sort_text=[1], table_rows=[1], amendment_markup=markup) == [
-        _bodies(content, sort_text=True, table_rows=[1])[0],
-        *_bodies(content, amendment_markup=markup)[1:],
-    ]
+    assert first.body == ("Size Amount\n1 $306\n2 $562\n\nText of page 1 A second below. column.")
+    assert "amendment_markup" not in first.metadata
+    for number, page in ((2, second), (3, third)):
+        assert f"Text of page {number} [-below.-] A second {{+column.+}}" in page.body
+        assert page.metadata["amendment_markup"]["deleted"] == "[-text-]"
+
+    options["amendment_markup"] = {"start_page": 3}
+    _first, plain, marked = _bodies(document.tobytes(), **options)
+    assert "below. A second column." in plain
+    assert marked == third.body
 
 
 @pytest.fixture

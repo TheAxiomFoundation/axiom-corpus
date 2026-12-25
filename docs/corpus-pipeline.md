@@ -641,8 +641,9 @@ extraction:
   table_rows: [128, 180, 182, 233]
 ```
 
-The rows of the document (`page-1`, `page-2`) count only the pages that have text. After
-a page without text their numbers are lower than the PDF's.
+By default the rows of the document (`page-1`, `page-2`) count only the pages that have
+text. After a page without text their numbers are lower than the PDF's. With
+`page_citation_prefix` they carry the PDF's own page number.
 
 A page can't be read with both `sort_text` and `sort_blocks`. Lists and
 `table_rows` work only with the default per-page segmentation, and `table_rows`
@@ -667,9 +668,10 @@ A table is a paragraph of its own in the row, with one line for each table row:
   `None`, a line with a sum of money or a percentage, such as `$50 per month`, or one that
   starts with a number, such as `30 days`. A list is a cell in which most lines are of
   this kind. Amounts with words don't count if a line of the cell starts with a small
-  letter, because then it's running text.
-- The amounts of a list can stand a little lower or higher than their labels. Then each
-  belongs to the nearest label, up to half the height of the text away.
+  letter, because running text looks like that.
+- The amounts of such a row can stand a little lower or higher than their labels. Each
+  belongs to the nearest line of the labels, up to half the height of the amount away.
+  This holds for a column with a single amount too, if amounts stand on several lines.
 - Tables beside each other are written one after the other, the left one first. A
   table that the finder shows inside a cell of another table is written whole, among the
   rows of the outer one. If that cell has several printed lines of its own, as the border
@@ -683,10 +685,17 @@ In a table of the second kind each shaded box is a row, so a wrapped label can t
 several lines. Extraction stops with an error that names the page:
 
 - if the page has no table, or if the page or most text of a table is turned;
-- if an amount of a list stands about as near to one label as to the next, or more than
-  half the height of the text but less than a line away from the nearest;
-- if a table that only shading shows fills a ruled cell, so that its boxes join the ruled
-  lines, if other words of the cell stand beside it, or if only some of its rows are ruled;
+- if an amount beside several labels has no label within half its height, stands about as
+  near to a second one, or shares its label with another amount of its cell;
+- if a cell of several lines holds two or more amounts, or a line with a sum of money
+  alone, but isn't a list, and another cell of the row has several lines too: `$930 per
+  month` and `up to $50`, for example, can be two amounts or running text;
+- if a cell that reaches over several rows holds a list;
+- if a table that only shading shows leaves or fills a ruled cell, if other words of the
+  cell stand beside it, or if an amount stands alone in its shaded row while the cell has
+  words in other columns;
+- if shaded rows with an amount or with words in several columns go on outside a ruled
+  table;
 - if the words of the finished text, without the bars, aren't exactly the words of the
   page's default text.
 
@@ -694,8 +703,10 @@ Some things still come out wrong without an error:
 
 - A list of words alone, such as `Exempt` and `Counted` beside two labels, is written
   after all the labels. So is a list in which no more than half of the lines are amounts,
-  and one of amounts with words in which a line starts with a small letter, such as
-  `$930 per month` and `up to $50`.
+  if these are percentages or if only one line is an amount, with a word.
+- One amount beside a cell of several lines is written after all of them, because they
+  can be one wrapped label. If they are two labels, the line doesn't tell to which of
+  them the amount belongs. The same holds for several amounts on one printed line.
 - A cell that reaches over several columns has one place. So an amount after it stands
   one or more places too early in its line.
 - A column without shading of a table that only shading shows stands outside that table,
