@@ -27,7 +27,13 @@ BASE = REPO / "data/corpus"
 PLAN = REPO / "us-source-recovery-plan.json"
 VERSION = "2026-07-13-recovery"
 SCOPE = ("us", "statute", VERSION)
-TITLE_IDS = {"uscode-title-5", "uscode-title-8", "uscode-title-20", "uscode-title-26", "uscode-title-37"}
+TITLE_IDS = {
+    "uscode-title-5",
+    "uscode-title-8",
+    "uscode-title-20",
+    "uscode-title-26",
+    "uscode-title-37",
+}
 
 
 def _sha256(data: bytes) -> str:
@@ -52,9 +58,7 @@ def main() -> int:
     store = CorpusArtifactStore(BASE)
     plan = json.loads(PLAN.read_text())
     entries = {
-        row["document_id"]: row
-        for row in plan["documents"]
-        if row["document_id"] in TITLE_IDS
+        row["document_id"]: row for row in plan["documents"] if row["document_id"] in TITLE_IDS
     }
     if set(entries) != TITLE_IDS:
         raise ValueError(f"missing federal title plan entries: {sorted(TITLE_IDS - set(entries))}")
@@ -109,7 +113,9 @@ def main() -> int:
                 source_download_url=url,
                 allowed_citation_paths=allowed,
             )
-            excerpt_items = [replace(row, source_path=source_key) for row in excerpt_inventory.items]
+            excerpt_items = [
+                replace(row, source_path=source_key) for row in excerpt_inventory.items
+            ]
             excerpt_records = list(
                 _iter_usc_provisions(
                     excerpt_document,
@@ -128,9 +134,7 @@ def main() -> int:
                 old_record = old_records_by_path.get(target)
                 if old_item is None or old_record is None:
                     raise ValueError(f"no previously verified exact row for {target}")
-                excerpt_items.append(
-                    replace(old_item, source_path=source_key, sha256=excerpt_sha)
-                )
+                excerpt_items.append(replace(old_item, source_path=source_key, sha256=excerpt_sha))
                 excerpt_records.append(replace(old_record, source_path=source_key))
             paths = {row.citation_path for row in excerpt_records}
             missing = section_targets - paths
@@ -156,11 +160,7 @@ def main() -> int:
         full_source.unlink()
         full_provenance.unlink()
 
-    requested = {
-        str(path)
-        for entry in entries.values()
-        for path in entry["covers_citation_paths"]
-    }
+    requested = {str(path) for entry in entries.values() for path in entry["covers_citation_paths"]}
     if resolved != requested:
         raise ValueError(f"citation reconciliation failed: {sorted(requested - resolved)}")
 
@@ -197,7 +197,18 @@ def main() -> int:
         for path in sorted(artifacts)
     ]
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"requested": len(requested), "resolved": len(resolved), "rows": len(records), "sources": len(generated_sources), "coverage": coverage.to_mapping()}, indent=2))
+    print(
+        json.dumps(
+            {
+                "requested": len(requested),
+                "resolved": len(resolved),
+                "rows": len(records),
+                "sources": len(generated_sources),
+                "coverage": coverage.to_mapping(),
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

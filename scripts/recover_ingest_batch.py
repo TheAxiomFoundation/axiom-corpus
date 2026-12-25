@@ -268,7 +268,9 @@ def _ecfr_paragraph_records(
             continue
         anchors = generate_anchors_for_provision(section)
         requested = [
-            target for target in (target_paths or []) if target.startswith(section.citation_path + "/")
+            target
+            for target in (target_paths or [])
+            if target.startswith(section.citation_path + "/")
         ]
         by_path = {anchor.citation_path: anchor for anchor in anchors}
         # A lowercase alpha top-level label can be read as a roman child by the
@@ -373,7 +375,9 @@ def _plan_document_id(path: Path, document_ids: set[str]) -> str | None:
         document_id = "release-scope-us-guidance-2026-05-02-irs-rev-proc-2025-32"
     if document_id in document_ids:
         return document_id
-    matches = [candidate for candidate in document_ids if candidate.replace("/", "_") == document_id]
+    matches = [
+        candidate for candidate in document_ids if candidate.replace("/", "_") == document_id
+    ]
     if len(matches) > 1:
         raise ValueError(f"ambiguous fetch-safe document id {document_id}: {matches}")
     return matches[0] if matches else None
@@ -458,13 +462,23 @@ def _targeted_state_html(
         target, str(provenance["url"]), source_key, "html", str(provenance["sha256"]), metadata
     )
     record = ProvisionRecord(
-        id=deterministic_provision_id(target), jurisdiction=str(entry["jurisdiction"]),
-        document_class=str(entry["document_class"]), citation_path=target, body=text,
-        citation_label=label, version=str(entry["proposed_version"]),
-        source_url=str(provenance["url"]), source_path=source_key,
-        source_id=str(entry["document_id"]), source_format="html",
-        source_as_of="2026-07-13", expression_date="2026-07-13", level=2,
-        ordinal=1, kind="section", metadata=metadata,
+        id=deterministic_provision_id(target),
+        jurisdiction=str(entry["jurisdiction"]),
+        document_class=str(entry["document_class"]),
+        citation_path=target,
+        body=text,
+        citation_label=label,
+        version=str(entry["proposed_version"]),
+        source_url=str(provenance["url"]),
+        source_path=source_key,
+        source_id=str(entry["document_id"]),
+        source_format="html",
+        source_as_of="2026-07-13",
+        expression_date="2026-07-13",
+        level=2,
+        ordinal=1,
+        kind="section",
+        metadata=metadata,
     )
     return [item], [record]
 
@@ -587,9 +601,7 @@ def _targeted_multi_section_html(
     for section_path in section_paths:
         label = section_path.rsplit("/", 1)[-1]
         pattern = re.compile(rf"^§+\s*{re.escape(label)}(?:\.|\s)", re.I)
-        matches = [
-            (start, heading) for start, heading in heading_starts if pattern.search(heading)
-        ]
+        matches = [(start, heading) for start, heading in heading_starts if pattern.search(heading)]
         if not matches:
             raise ValueError(f"state statute page does not contain declared section {label}")
         if len(matches) > 1:
@@ -611,15 +623,27 @@ def _targeted_multi_section_html(
         metadata = dict(common_metadata)
         if record_selection is not None:
             metadata["version_selection"] = record_selection
-        records.append(ProvisionRecord(
-            id=deterministic_provision_id(section_path), jurisdiction=str(entry["jurisdiction"]),
-            document_class=str(entry["document_class"]), citation_path=section_path,
-            body=text[start:end].strip(), citation_label=label,
-            version=str(entry["proposed_version"]), source_url=str(provenance["url"]),
-            source_path=source_key, source_id=str(entry["document_id"]), source_format="html",
-            source_as_of="2026-07-13", expression_date="2026-07-13", level=2,
-            ordinal=index + 1, kind="section", metadata=metadata,
-        ))
+        records.append(
+            ProvisionRecord(
+                id=deterministic_provision_id(section_path),
+                jurisdiction=str(entry["jurisdiction"]),
+                document_class=str(entry["document_class"]),
+                citation_path=section_path,
+                body=text[start:end].strip(),
+                citation_label=label,
+                version=str(entry["proposed_version"]),
+                source_url=str(provenance["url"]),
+                source_path=source_key,
+                source_id=str(entry["document_id"]),
+                source_format="html",
+                source_as_of="2026-07-13",
+                expression_date="2026-07-13",
+                level=2,
+                ordinal=index + 1,
+                kind="section",
+                metadata=metadata,
+            )
+        )
     records.extend(_ecfr_paragraph_records(records, targets))
     paths = {row.citation_path for row in records}
     by_section = {row.citation_path: row for row in records if row.kind == "section"}
@@ -635,20 +659,35 @@ def _targeted_multi_section_html(
             continue
         following = re.search(r"\s\([A-Za-z]\d*\)\s+", (parent.body or "")[match.end() :])
         end = match.end() + following.start() if following else len(parent.body or "")
-        records.append(replace(
-            parent, id=deterministic_provision_id(target), citation_path=target,
-            body=(parent.body or "")[match.start():end].strip(), citation_label=label,
-            parent_citation_path=parent_path, parent_id=parent.id, level=parent.level + 1,
-            ordinal=len(records) + 1, kind="paragraph",
-        ))
+        records.append(
+            replace(
+                parent,
+                id=deterministic_provision_id(target),
+                citation_path=target,
+                body=(parent.body or "")[match.start() : end].strip(),
+                citation_label=label,
+                parent_citation_path=parent_path,
+                parent_id=parent.id,
+                level=parent.level + 1,
+                ordinal=len(records) + 1,
+                kind="paragraph",
+            )
+        )
         paths.add(target)
     if not all(target in paths for target in targets):
         missing = [target for target in targets if target not in paths]
         raise ValueError(f"state statute paragraph extraction missed declared targets: {missing}")
-    items = [SourceInventoryItem(
-        row.citation_path, str(provenance["url"]), source_key, "html",
-        str(provenance["sha256"]), row.metadata,
-    ) for row in records]
+    items = [
+        SourceInventoryItem(
+            row.citation_path,
+            str(provenance["url"]),
+            source_key,
+            "html",
+            str(provenance["sha256"]),
+            row.metadata,
+        )
+        for row in records
+    ]
     return items, records
 
 
@@ -730,9 +769,7 @@ def _generic(
     extract_data = data
     if source_format == "html":
         decoded = data.decode("utf-8-sig", errors="replace")
-        visible = BeautifulSoup(decoded, "lxml").get_text(
-            " ", strip=True
-        )
+        visible = BeautifulSoup(decoded, "lxml").get_text(" ", strip=True)
         if len(visible) < 200 or "enable JavaScript" in visible:
             raise ValueError(
                 "unrecoverable: official response is an application shell with no legal text"
@@ -865,29 +902,37 @@ def _assembled_html_pages(
             "recovery_parser": entry["parser"],
             "role": page["role"],
         }
-        items.append(SourceInventoryItem(
-            citation, str(page["source_url"]), source_key, "html",
-            str(provenance["sha256"]), metadata,
-        ))
-        records.append(ProvisionRecord(
-            id=deterministic_provision_id(citation),
-            jurisdiction=str(entry["jurisdiction"]),
-            document_class=str(entry["document_class"]),
-            citation_path=citation,
-            body=body,
-            citation_label=str(page["section_identifier"]),
-            version=str(entry["proposed_version"]),
-            source_url=str(page["source_url"]),
-            source_path=source_key,
-            source_id=f"az-des-faa5-{safe_segment(str(page['name']))}",
-            source_format="html",
-            source_as_of="2025-10-30",
-            expression_date="2025-10-30",
-            level=citation.count("/") - 1,
-            ordinal=ordinal,
-            kind="section",
-            metadata=metadata,
-        ))
+        items.append(
+            SourceInventoryItem(
+                citation,
+                str(page["source_url"]),
+                source_key,
+                "html",
+                str(provenance["sha256"]),
+                metadata,
+            )
+        )
+        records.append(
+            ProvisionRecord(
+                id=deterministic_provision_id(citation),
+                jurisdiction=str(entry["jurisdiction"]),
+                document_class=str(entry["document_class"]),
+                citation_path=citation,
+                body=body,
+                citation_label=str(page["section_identifier"]),
+                version=str(entry["proposed_version"]),
+                source_url=str(page["source_url"]),
+                source_path=source_key,
+                source_id=f"az-des-faa5-{safe_segment(str(page['name']))}",
+                source_format="html",
+                source_as_of="2025-10-30",
+                expression_date="2025-10-30",
+                level=citation.count("/") - 1,
+                ordinal=ordinal,
+                kind="section",
+                metadata=metadata,
+            )
+        )
     if by_citation:
         raise ValueError(f"assembled HTML provenance pages lack markers: {sorted(by_citation)}")
     return items, records
@@ -913,9 +958,7 @@ def _materialize_planned_targets(
         candidates: list[ProvisionRecord]
         if label.startswith("page-"):
             candidates = [
-                record
-                for record in records
-                if record.citation_path.rsplit("/", 1)[-1] == label
+                record for record in records if record.citation_path.rsplit("/", 1)[-1] == label
             ]
         else:
             printed = label.replace("-", "[:-]")
@@ -1108,9 +1151,7 @@ def _parse(
     if parser == "usc:uslm-xml":
         xml = decode_uslm_bytes(data)
         if "uslm" not in xml[:2000].lower():
-            raise ValueError(
-                "unrecoverable: official response is XHTML, not a USLM title snapshot"
-            )
+            raise ValueError("unrecoverable: official response is XHTML, not a USLM title snapshot")
         usc_title: int | None = (
             int(str(entry["document_id"]).removeprefix("uscode-title-"))
             if str(entry["document_id"]).startswith("uscode-title-")
@@ -1156,8 +1197,7 @@ def main() -> int:
     previously_parsed = {
         key
         for key, value in previous_results.items()
-        if not key.startswith("_")
-        and value.get("parsed") is True
+        if not key.startswith("_") and value.get("parsed") is True
     }
     files: dict[str, Path] = {}
     only_document_id = os.environ.get("AXIOM_RECOVERY_ONLY_DOCUMENT_ID")
@@ -1329,8 +1369,7 @@ def main() -> int:
         if inventory_path.exists() and not replace_scope:
             inventory_payload = json.loads(inventory_path.read_text())
             existing_items = [
-                SourceInventoryItem.from_mapping(row)
-                for row in inventory_payload.get("items", [])
+                SourceInventoryItem.from_mapping(row) for row in inventory_payload.get("items", [])
             ]
         if provisions_path.exists() and not replace_scope:
             existing_records = [
@@ -1350,7 +1389,9 @@ def main() -> int:
         records = existing_records + [
             row for row in records if row.citation_path not in existing_record_paths
         ]
-        items = existing_items + [row for row in items if row.citation_path not in existing_item_paths]
+        items = existing_items + [
+            row for row in items if row.citation_path not in existing_item_paths
+        ]
         store.write_inventory(inventory_path, items)
         store.write_provisions(provisions_path, records)
         coverage = compare_provision_coverage(
@@ -1536,8 +1577,7 @@ def main() -> int:
             ),
             "explicit_documented_exclusions": exclusions,
             "all_exclusions_have_citations_reasons_and_tracking": all(
-                row["citations"] and row["reason"] and row["tracking_issue"]
-                for row in exclusions
+                row["citations"] and row["reason"] and row["tracking_issue"] for row in exclusions
             ),
             "parse_failures_reviewed": True,
             "ready_to_sign": (
