@@ -19,6 +19,7 @@ from bs4.element import Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -678,6 +679,11 @@ def parse_kansas_chapter_page(
     return chapter, tuple(articles), tuple(listings)
 
 
+def _is_statute_table(tag: Tag) -> bool:
+    """A table of the section, not one that the page puts around the whole section."""
+    return tag.name == "table" and tag.find(class_="stat_number") is None
+
+
 def parse_kansas_section_page(
     html: str | bytes,
     *,
@@ -691,7 +697,7 @@ def parse_kansas_section_page(
         raise ValueError("missing printable statute container")
     statute_blocks = [
         tag
-        for tag in print_container.find_all(["p", "ul"])
+        for tag in print_container.find_all(["p", "ul", "table"])
         if isinstance(tag, Tag)
         and (
             (
@@ -705,7 +711,10 @@ def parse_kansas_section_page(
                 )
             )
             or (tag.name == "ul" and "leaders" in tag.get("class", []))
+            or _is_statute_table(tag)
         )
+        # The paragraphs of a table cell are read with the table.
+        and not any(_is_statute_table(parent) for parent in tag.parents)
     ]
     statute_paragraphs = [
         tag
@@ -728,6 +737,7 @@ def parse_kansas_section_page(
     )
     heading = heading or "Reserved"
 
+    segments: list[str | None] = []
     body_lines: list[str] = []
     source_history: list[str] = []
     for block in statute_blocks:
@@ -737,6 +747,12 @@ def parse_kansas_section_page(
             if history:
                 source_history.append(history)
             continue
+        if block.name == "table":
+            # Prose is one line in this reader; a table keeps one line per row.
+            table_lines = html_table_lines(block)
+            segments.extend([_normalize_body("\n".join(body_lines)), *table_lines])
+            body_lines = []
+            continue
         text = (
             _statute_rate_table_text(block)
             if block.name == "ul"
@@ -744,7 +760,8 @@ def parse_kansas_section_page(
         )
         if text:
             body_lines.append(text)
-    body = _normalize_body("\n".join(body_lines))
+    segments.append(_normalize_body("\n".join(body_lines)))
+    body = "\n".join(segment for segment in segments if segment) or None
     status = _status(heading, body, source_history)
     references_to = tuple(_extract_references("\n".join([heading, body or ""])))
     return KansasSection(

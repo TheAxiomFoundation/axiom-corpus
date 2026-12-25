@@ -13,10 +13,12 @@ from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
+from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -873,15 +875,43 @@ def _content_text(content_html: str | None) -> str | None:
     if not content_html:
         return None
     soup = BeautifulSoup(content_html, "lxml")
-    paragraphs = [
-        _clean_text(paragraph)
-        for paragraph in soup.find_all("p")
-        if _clean_text(paragraph)
-    ]
-    if paragraphs:
-        return "\n".join(paragraphs)
-    text = _clean_text(soup)
-    return text or None
+    if soup.find(["p", "table"]) is None:
+        return _clean_text(soup) or None
+    return "\n".join(line for line in _content_lines(soup) if line) or None
+
+
+def _content_lines(container: Tag) -> list[str]:
+    """Return the paragraphs, table rows and loose text of ``container`` in order.
+
+    The publisher sends most tables with CALS names (``row``, ``entry``), others with
+    HTML names. Text beside the paragraphs is a line of its own.
+    """
+    lines: list[str] = []
+    loose: list[str] = []
+
+    def close() -> None:
+        lines.append(_clean_text(" ".join(loose)))
+        loose.clear()
+
+    for child in container.children:
+        if isinstance(child, Tag):
+            if child.name == "table":
+                close()
+                lines.extend(
+                    html_table_lines(child, rows=("row", "tr"), cells=("entry", "td", "th"))
+                )
+            elif child.name != "p" and child.find(["p", "table"]):
+                close()
+                lines.extend(_content_lines(child))
+            elif child.name == "p":
+                close()
+                lines.append(_clean_text(child))
+            else:
+                loose.append(_clean_text(child))
+        elif type(child) is NavigableString:
+            loose.append(str(child))
+    close()
+    return lines
 
 
 def _parse_title_parts(

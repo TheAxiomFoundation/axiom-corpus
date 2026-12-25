@@ -1,0 +1,85 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables.json",
+      "sha256": "f035128df05b6817979bb8a62ec04069e5d9218e137bd887d0b881b7c3116f24"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables.json",
+      "sha256": "216e31a227f30d68f855d5a3ca74d735514002df9ff8b83d456ea82b9082ad36"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables.jsonl",
+      "sha256": "11f38075e0a4968ca319bbca8ba87a6350b0aa0317c63a4cf99231694822dfb6"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/index.html",
+      "sha256": "4d32b362c404cb48bf7c9e9f980e529cc11325271cef552f8e3e6f8a079663e0"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/index.html",
+      "sha256": "ea340e8180a0cb053185b013df7447db62dfbb6a91327d801da7bd16ec46cdf6"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc01/index.html",
+      "sha256": "02f4146f597b98c0bbf5f7a90a6c8a9a8e06677167c715a476fcf15c06a45fbc"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc02/index.html",
+      "sha256": "e541fec9a7f59e89efb497549405d120b4587f5e6e4332c54c7437b2a8957d07"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc03/index.html",
+      "sha256": "1836da411da1cf70631fc821f8efe15f61b3ab4efb69e186696f85199e10167a"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc04/index.html",
+      "sha256": "fb4b2d263d23559b6fa07ccfc02e465ba2387df35c042a94741d27e3a9f4d2b4"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc05/index.html",
+      "sha256": "5f07f400dd4df32fc98538e00baf68637aafe5cc9347e463aeec3c3fe862918e"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc06/index.html",
+      "sha256": "c55c47a22828cff39bedb66660acdf587f10da63f3835c7b038cd30da2c521e7"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/c033/sc07/index.html",
+      "sha256": "b7c6bb823487dc0632e0fa0e64e1e05bd39ee45408956911f62e35b48880b989"
+    },
+    {
+      "path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables/delaware-code-html/title19/index.html",
+      "sha256": "1389d3f040b0ac6f0c16dde3665df22d629ec99c7a384d60dd8da0f6b1294fa2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "bab21be920376684669790cf3cb89afa5d8539b7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.state_code_rate_tables_successors --state us-de"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 81,
+    "missing_count": 0,
+    "provision_count": 81,
+    "source_count": 81
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T20:52:02.847695+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "asmPm817k3AGW3ki0RQzA8UhLh8zgczqmiYqhgyO7tG3+SBLo0+oR/oXjt0elWPGo5tneNWsxI4O9HhGo+L3Dg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33-r2026-12-23-tables"
+}
