@@ -21,7 +21,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from difflib import get_close_matches
 from io import BytesIO, StringIO
-from itertools import groupby, pairwise
+from itertools import groupby
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
@@ -2451,16 +2451,15 @@ def _pdf_table_row_lines(table: _PdfTable, row: int) -> list[_PdfWords]:
     """Write one row of a table: its cells one after the other, from left to right.
 
     A cell can hold a list: several amounts or marks under one another, each beside its
-    own line of another cell. Then each of them starts a line of its own, with what the
-    other cells print from that height to the next. One amount alone starts none, since
-    it can stand at the middle of a wrapped label.
+    own line of another cell. Then the row is written printed line by printed line. One
+    amount alone is no list, since it can stand at the middle of a wrapped label.
     """
     cells = [
         _pdf_printed_lines(table.cells[row, cell])
         for cell in range(len(table.rows[row]))
         if (row, cell) in table.cells
     ]
-    starts: list[float] = []
+    listed: list[float] = []
     for cell in cells:
         amounts = sum(_PDF_CELL_WORD.search(line.text) is None for line in cell)
         if amounts * 2 <= len(cell):
@@ -2476,18 +2475,11 @@ def _pdf_table_row_lines(table: _PdfTable, row: int) -> list[_PdfWords]:
                 )
             ]
             if beside and max(len(other) for other in (cell, *beside)) > 1:
-                starts.append(line.baseline)
-    cuts = [-math.inf]
-    for start in sorted(starts):
-        if start - _PDF_PRINTED_LINE_TOLERANCE > cuts[-1] + _PDF_PRINTED_LINE_TOLERANCE:
-            cuts.append(start - _PDF_PRINTED_LINE_TOLERANCE)
-    if len(cuts) < 3:
-        cuts = cuts[:1]
-    lines = [
-        [line for cell in cells for line in cell if top <= line.baseline < bottom]
-        for top, bottom in pairwise([*cuts, math.inf])
-    ]
-    return [_pdf_join_words(line) for line in lines if line]
+                listed.append(line.baseline)
+    lines = [line for cell in cells for line in cell]
+    if listed and max(listed) - min(listed) > _PDF_PRINTED_LINE_TOLERANCE:
+        return _pdf_printed_lines(lines)
+    return [_pdf_join_words(lines)] if lines else []
 
 
 def _pdf_place_table(

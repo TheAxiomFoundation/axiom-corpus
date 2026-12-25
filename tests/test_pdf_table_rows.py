@@ -145,8 +145,13 @@ def test_tables_side_by_side_are_written_one_after_the_other() -> None:
                 ("Liens\n- Liquid\n- Not liquid and not\nto be sold", "", "\nN\nN", "\n\n390.14"),
             ],
             "Resources\n- Incorporated N 390.14\n- Unincorporated Y\nCash Y 390.06\n"
-            "Liens\n- Liquid N\n- Not liquid and not to be sold N 390.14",
+            "Liens\n- Liquid N\n- Not liquid and not N 390.14\nto be sold",
             id="yes-or-no marks beside the second and third line",
+        ),
+        pytest.param(
+            [("Heating\nTelephone\nShelter\nHomeless\nOther", "$930\n$50\n\n$206")],
+            "Heating $930\nTelephone $50\nShelter\nHomeless $206\nOther",
+            id="a label without an amount stands alone",
         ),
         pytest.param(
             [("Utilities\nHeating\nTelephone", "\n$930\n$50"), ("Shelter", "$769")],

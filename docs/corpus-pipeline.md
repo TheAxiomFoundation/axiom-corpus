@@ -652,7 +652,7 @@ A table is a paragraph of its own in the row, with one line for each table row:
 - The cells of a row follow each other from left to right. The printed lines of one
   cell are joined, so a wrapped label or heading stays whole.
 - A cell can hold a list: several amounts or marks under one another, each beside its
-  own line of another cell. Then each of them starts a line of its own:
+  own line of another cell. Then the row is written printed line by printed line:
   `HSUA (Heating Standard Utility Allowance) $930`. An amount or mark is a printed
   line without a word of three letters, such as `$306`, `9-17`, `N` or `Yes`; a list
   is a cell in which most lines are of this kind.
