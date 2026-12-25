@@ -60,7 +60,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 74
-      state: 1033
+      state: 1034
 layers:
 - jurisdiction: us
   screener:
@@ -3355,6 +3355,16 @@ layers:
     manifest: manifests/us-ga-ccdf-state-plan-appendix-fy2025-2027.yaml
     scope: in
     part: Household and eligibility
+  - key: us-ga/policy/acf/ccdf-plan/fy2025-2027
+    name: Georgia CCDF Plan, FFY 2025-2027
+    layer: state
+    citation_path: us-ga/policy/acf/ccdf-plan/fy2025-2027
+    source_url: https://www.decal.ga.gov/documents/attachments/CCDFStatePlan25-27.pdf
+    sources:
+    - manifests/us-ga-ccdf-state-plan-fy2025-2027.yaml
+    manifest: manifests/us-ga-ccdf-state-plan-fy2025-2027.yaml
+    scope: in
+    part: Other
   - key: us-ga/manual/dfcs/tanf-policy-manual-pdf-export
     name: 'Georgia Division of Family and Children Services (PAMMS): Division of Family and Children Services: TANF
       Policy Manual'

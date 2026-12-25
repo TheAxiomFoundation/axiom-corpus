@@ -597,13 +597,17 @@ def load_manifests() -> dict[str, list[dict]]:
             data = yaml.safe_load(f.read_text(errors="ignore"))
         except yaml.YAMLError:
             continue
-        docs = data.get("documents") if isinstance(data, dict) else None
-        if isinstance(docs, list):
-            out[f"manifests/{f.name}"] = [
+        if not isinstance(data, dict):
+            continue
+        for field in ("documents", "parts"):
+            docs = data.get(field)
+            if not isinstance(docs, list):
+                continue
+            out.setdefault(f"manifests/{f.name}", []).extend(
                 {**d, "citation_path": document_path(d)} if d.get("citation_path") else d
                 for d in docs
                 if isinstance(d, dict)
-            ]
+            )
     return out
 
 
@@ -990,7 +994,7 @@ def build_program(
         state_cfg = overrides.get(st) or {}
         out: list[dict] = []
         by_key: dict[str, dict] = {}
-        seen: dict[tuple[str, str], dict] = {}
+        seen: set[tuple[tuple[str, str, str], str | None]] = set()
 
         def place(entry: dict, out: list[dict] = out, by_key: dict[str, dict] = by_key) -> None:
             held = by_key.get(entry["key"])
@@ -1055,17 +1059,23 @@ def build_program(
                     continue
                 if own_manifests and own_manifests.search(name):
                     pick = docs
-                elif own_documents and not any(rx.search(name) for rx in all_state_patterns):
-                    # A manual shared by programs: the documents that name this one.
+                else:
+                    shared = not any(rx.search(name) for rx in all_state_patterns)
                     pick = [
                         d
                         for d in docs
-                        if own_documents.search(
-                            f"{d.get('citation_path') or ''} {d.get('title') or ''}"
+                        if (
+                            pid == "snap"
+                            and (d.get("metadata") or {}).get("includes_snap_policy") is True
+                        )
+                        or (
+                            shared
+                            and own_documents
+                            and own_documents.search(
+                                f"{d.get('citation_path') or ''} {d.get('title') or ''}"
+                            )
                         )
                     ]
-                else:
-                    continue
             for doc in pick:
                 meta = doc.get("metadata") or {}
                 toc = meta.get("toc_sequence")
@@ -1115,14 +1125,13 @@ def build_program(
                     or "Other"
                 )
                 url = entry["source_url"]
+                # A portal may serve several paths. place() merges alternate
+                # addresses for one path; keep the first identical entry here.
                 if url:
-                    dup = seen.get(url_key(normalize_url(url), aliases))
-                    if dup is not None:
-                        if dup["citation_path"] or not entry["citation_path"]:
-                            continue
-                        out.remove(dup)
-                        by_key.pop(dup["key"], None)
-                    seen[url_key(normalize_url(url), aliases)] = entry
+                    identity = (url_key(normalize_url(url), aliases), cp)
+                    if identity in seen:
+                        continue
+                    seen.add(identity)
                 place(entry)
 
         for doc in state_cfg.get("known_sources") or []:

@@ -59,7 +59,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 6
-      state: 858
+      state: 859
 layers:
 - jurisdiction: us
   screener:
@@ -14479,6 +14479,16 @@ layers:
     sources:
     - manifests/us-ut-manuals.yaml
     manifest: manifests/us-ut-manuals.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-ut/regulation/admin-rules/r994-401
+    name: Utah Admin. Code R994-401, Eligibility for Benefits
+    layer: state
+    citation_path: us-ut/regulation/admin-rules/r994-401
+    source_url: https://adminrules.utah.gov/Rule/2241/51/4501/undefined
+    sources:
+    - manifests/us-ut-ui-tier1-gaps-regulation.yaml
+    manifest: manifests/us-ut-ui-tier1-gaps-regulation.yaml
     scope: in
     part: Benefit amount
 - jurisdiction: us-vt
