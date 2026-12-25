@@ -1,0 +1,26 @@
+{
+  "scope": "us-nv/guidance/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-nv-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 3,
+  "provisions_sha256": "53494b1ed2196a28cb6813de617b005566ce6cacaaddfe592a31994eeebded10",
+  "inventory_sha256": "31f196dc0336563858f3369e8f0fc51d9a3d5d9972351121821ff27c722383be",
+  "coverage_sha256": "15e45e96a716ac6f0103f4d0cc3d1695981ab726a421c4ca5fc4b413573e9a01",
+  "expect": {
+    "us-nv-dss-income-limit-charts-snap-fy2027": {
+      "block-1": [
+        "Please note: These charts are intended as a general guideline"
+      ],
+      "block-2": [
+        "Supplemental Nutrition Assistance Program (SNAP)",
+        "SNAP Income Test/Allotment COLA Changes – Effective October 1, 2026",
+        "Household Size Maximum Net (100% Of Poverty) Maximum Gross (130% Of Poverty) Maximum Gross (200% of Poverty) (CAT ELIG) Maximum Allotment",
+        "1 $1,330.00 $1,729.00 $2,660.00 $306.00",
+        "4 $2,750.00 $3,575.00 $5,500.00 $1,023.00",
+        "8 $4,644.00 $6,037.00 $9,288.00 $1,841.00",
+        "Each Additional Person $474.00 $616.00 $948.00 $225.00",
+        "Minimum Allotment 1 or 2 Persons $25.00",
+        "Energy Assistance Program (EAP) FY 2027 Program Year"
+      ]
+    }
+  }
+}

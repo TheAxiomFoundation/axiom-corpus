@@ -1,0 +1,163 @@
+version: 2026-12-25-puc-oregon-lifeline
+documents:
+- source_id: or-puc-order-26-107
+  jurisdiction: us-or
+  document_class: guidance
+  citation_path: us-or/guidance/puc/order-26-107
+  title: 'Oregon Public Utility Commission Order No. 26-107 (AR 675): permanent rules adopted for the Oregon Lifeline program, OAR 860-033-0005 to 860-033-0110'
+  source_url: https://apps.puc.state.or.us/orders/2026ords/26-107.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline/official-documents/or-puc-order-26-107.pdf
+  extraction:
+    text_replacements:
+      wireless, or other radio common carrier remitted an excessive amount and that refunding the excess: wireless, or other {+radio+} common carrier remitted an excessive amount and that refunding the excess
+      aBaF'ederal and Oregon Lifeline eligibility can be determined or verified. Failure to do so may result in: '[-and-]{+Federal and Oregon+} Lifeline eligibility can be determined or verified. Failure to do so may result in'
+      (1) Upon request and availability, a-HOT.AP 0fa Federal or Oregon Lifeline customer is entitled to Toll: (1) Upon request and availability, [-an OTAP or-]{+a Federal or Oregon+} Lifeline customer is entitled to Toll
+      a:adFederal and Oregon Lifeline marketing materials to be released in the State of Oregon at least five: '[-and-]{+Federal and Oregon+} Lifeline marketing materials to be released in the State of Oregon at least five'
+      voluntarily de-enrolled or were de-enrolled for failure to use the OTA.P orFederal and Oregon Lifeline: voluntarily de-enrolled or were de-enrolled for failure to use the [-OTAP or-]{+Federal and Oregon+} Lifeline
+      that allows an G+APOregon Lifeline recipient to choose to block the completion of outgoing toll calls: that allows an [-OTAP-]{+Oregon Lifeline+} recipient to choose to block the completion of outgoing toll calls
+      each retail subscriber with access to the telecommunications relay service, including OTAP er Federal: each retail subscriber with access to the telecommunications relay service, including [-OTAP or-] {+Federal+}
+      (c) For a customer that receives the OTAPOregon Lifeline supported service at no charge, the State of: (c) For a customer that receives the [-OTAP-]{+Oregon Lifeline+} supported service at no charge, the State of
+      keep all OTi\.P anelFederal and Oregon Lifeline records and supporting documentation for three years,: keep all [-OTAP and-]{+Federal and Oregon+} Lifeline records and supporting documentation for three years,
+      er-thethe Federal or Oregon Lifeline program in advertising, marketing materials or other outreach to: '[-or the-]{+the Federal or Oregon+} Lifeline program in advertising, marketing materials or other outreach to'
+      amount to each retail subscriber with access to the telecommunications relay service, including OTAP: amount to each retail subscriber with access to the telecommunications relay service, including [-OTAP-]
+      the OTAP aRa theFederal and Oregon Lifeline discount to an eligible customer for wireless service on: the [-OTAP and the-]{+Federal and Oregon+} Lifeline discount to an eligible customer for wireless service on
+      Oregon Lifeline customer are part of a separate household, the applicant must complete and submit to: '{+Oregon+} Lifeline customer are part of a separate household, the applicant must complete and submit to'
+      (including email, web, and social networking media), and outdoor signage, that describe the OTAP or: (including email, web, and social networking media), and outdoor signage, that describe the [-OTAP or-]
+      Eligible Telecommunications Carriers to offer Federal Lifeline supported services in Oregon and may: Eligible Telecommunications Carriers to offer {+Federal+} Lifeline supported services in Oregon and may
+      Oregon Lifeline data as confidential information, to the extent allowed by law, and OTAP aRdFederal: '{+Oregon+} Lifeline data as confidential information, to the extent allowed by law, and [-OTAP and-]{+Federal+}'
+      Oregon Lifeline can be separately identified. The Eligible Telecommunications Provider must provide: '{+Oregon+} Lifeline can be separately identified. The Eligible Telecommunications Provider must provide'
+      '(2) Order Activity Report: The Order Activity Report is a listing of all OT.AP orFederal and Oregon': '(2) Order Activity Report: The Order Activity Report is a listing of all [-OTAP or-]{+Federal and Oregon+}'
+      (1) An Eligible Telecommunications Provider may not conceal or misstate a material fact about OT.AP: (1) An Eligible Telecommunications Provider may not conceal or misstate a material fact about [-OTAP-]
+      (5) "Duplicate Support" means a customer is receiving OTAP or Federal or Oregon Lifeline supported: (5) "Duplicate Support" means a customer is receiving [-OTAP or-] {+Federal or Oregon+} Lifeline supported
+      OTAP orFederal or Oregon Lifeline supported service within the 15-day notice period will result in: '[-OTAP or-]{+Federal or Oregon+} Lifeline supported service within the 15-day notice period will result in'
+      Eligible Telecommunications Provider offers QTAP.Oregon Lifeline supported service at no charge to: Eligible Telecommunications Provider offers [-OTAP-]{+Oregon Lifeline+} supported service at no charge to
+      QTAP.Oregon Lifeline Reimbursement Form no later than three years from its date. If the Commission: '[-OTAP-]{+Oregon Lifeline+} Reimbursement Form no later than three years from its date. If the Commission'
+      Providers and must maintain accounting records so that costs associated with OT.AP anelFederal and: Providers and must maintain accounting records so that costs associated with [-OTAP and-]{+Federal and+}
+      electronic No Match Report within five business days in a format accessible by the Commission that: electronic No Match Report {+within five business days+} in a format accessible by the Commission that
+      (a) Any discrepancy that prevents a customer from receiving the OTAP orFederal and Oregon Lifeline: (a) Any discrepancy that prevents a customer from receiving the [-OTAP or-]{+Federal and Oregon+} Lifeline
+      (a) That the Eligible Telecommunications Provider's offering is an OT.it\P a:ad Federal and Oregon: (a) That the Eligible Telecommunications Provider's offering is a[-n OTAP and-] {+Federal and Oregon+}
+      (15) "Low-income customer" means an individual who demonstrates eligibility for Federal or Oregon: (15) "Low-income customer" means an individual who demonstrates eligibility for {+Federal or Oregon+}
+      (1) The Oregon Telephoae A.ssistaneeLifeline Program (OTAP) is designed to provide a reduced rate: (1) The Oregon [-Telephone Assistance-]{+Lifeline+} Program [-(OTAP)-] is designed to provide a reduced rate
+      (b) The Eligible Telecommunications Provider must de-enroll the customer from the OTA,P orFederal: (b) The Eligible Telecommunications Provider must de-enroll the customer from the [-OTAP or-]{+Federal+}
+      (13) If a customer does not use the OT.AP orFederal or Oregon Lifeline supported service that the: (13) If a customer does not use the [-OTAP or-]{+Federal or Oregon+} Lifeline supported service that the
+      must submit to the Commission an application for OT.AP orFederal or Oregon Lifeline benefits on a: must submit to the Commission an application for [-OTAP or-]{+Federal or Oregon+} Lifeline benefits on a
+      (1) A residential customer qualifying for the OTAP anelFederal and Oregon Lifeline benefit pays a: (1) A residential customer qualifying for the [-OTAP and-]{+Federal and Oregon+} Lifeline benefit pays a
+      Lifeline supported service at no charge to the low-income customer demonstrates to the Commission: '{+Lifeline+} supported service at no charge to the low-income customer demonstrates to the Commission'
+      (2) An Eligible Telecommunications Provider may not charge the OTA.P ofFederal or Oregon Lifeline: (2) An Eligible Telecommunications Provider may not charge the [-OTAP or-]Federal or Oregon Lifeline
+      (2) An Eligible Telecommunications Provider must explain in plain language and disclose in OT.A,P: (2) An Eligible Telecommunications Provider must explain in plain language and disclose in [-OTAP-]
+      in a household are receiving OTAP or Federal or Oregon Lifeline supported services concurrently.: in a household are receiving [-OTAP or-] {+Federal or Oregon+} Lifeline supported services concurrently.
+      QTAP.Oregon Lifeline if the customer, one or more of the customer's dependents or the customer's: '[-OTAP-]{+Oregon Lifeline+} if the customer, one or more of the customer''s dependents or the customer''s'
+      Telecommunications Provider may not terminate the customer'!l. OTAP orFederal or Oregon Lifeline: Telecommunications Provider may not terminate the customer's [-OTAP or-]{+Federal or Oregon+} Lifeline
+      Eligible Telecommunications Provider to activate the OTAP orFederal or Oregon Lifeline supported: Eligible Telecommunications Provider to activate the [-OTAP or-]{+Federal or Oregon+} Lifeline supported
+      (a) An Eligible Telecommunications Provider offering OTAPOregon Lifeline supported service at no: (a) An Eligible Telecommunications Provider offering [-OTAP-]{+Oregon Lifeline+} supported service at no
+      and data by its QTAP.Oregon Lifeline customers to the Commission in an electronic format that is: and data by its [-OTAP-]{+Oregon Lifeline+} customers to the Commission in an electronic format that is
+      '(6) OTAP anelFederal and Oregon Lifeline Records: Each Eligible Telecommunications Provider must': '(6) [-OTAP and-]{+Federal and Oregon+} Lifeline Records: Each Eligible Telecommunications Provider must'
+      Commission or its authorized representative all OT.AP andFederal and Oregon Lifeline records and: Commission or its authorized representative all [-OTAP and-]{+Federal and Oregon+} Lifeline records and
+      Commission as eligible to provide QTAPOregon Lifeline supported services to its qualifying low-: Commission as eligible to provide [-OTAP-]{+Oregon Lifeline supported services+} to its qualifying low-
+      (13) "Federal Lifeline" means a program established by the Federal Communications Commission as: (13) "{+Federal+} Lifeline" means a program established by the Federal Communications Commission as
+      the Commission is unable to determine if an applicant and a current OTJ\.P or Federal or Oregon: the Commission is unable to determine if an applicant and a current [-OTAP or-] {+Federal or Oregon+}
+      (24) "Service Type" means the following type of Federal or Oregon Lifeline supported service to: (24) "Service Type" means the following type of {+Federal or Oregon+} Lifeline supported service to
+      eligibility requirements QTAP.Oregon Lifeline discounts with all service offerings that include: eligibility requirements [-OTAP-]{+Oregon Lifeline+} discounts with all service offerings that include
+      '(1) A low-income customer demonstrates eligibility for: OTAP aBelFederal and Oregon Lifeline by': '(1) A low-income customer demonstrates eligibility for : [-OTAP and-]{+Federal and Oregon+} Lifeline by'
+      (8) The OTAP erFederal or Oregon Lifeline benefit is limited to one single line, or single line: (8) The [-OTAP or-]{+Federal or Oregon+} Lifeline benefit is limited to one single line, or single line
+      (a) If the Commission is unable to determine that an applicant and a current OT.AP erFederal or: (a) If the Commission is unable to determine that an applicant and a current [-OTAP or-]{+Federal or+}
+      provided to each customer enrolled in QTAP.the Oregon Lifeline program by the Commission. If an: provided to each customer enrolled in [-OTAP-]{+the Oregon Lifeline program+} by the Commission. If an
+      all OTAP orFederal and Oregon Lifeline customers whose telephone numbers, addresses, or service: all [-OTAP or-]{+Federal and Oregon+} Lifeline customers whose telephone numbers, addresses, or service
+      (b) That OLA_.p arul Lifelinethe Federal and Oregon Lifeline programs are government assistance: (b) That [-OTAP and Lifeline-]{+the Federal and Oregon Lifeline programs+} are government assistance
+      (d) That only eligible low-income customers may enroll in OL'\P a:adFederal and Oregon Lifeline: (d) That only eligible low-income customers may enroll in [-OTAP and-]{+Federal and Oregon+} Lifeline
+      or ifno amount is due, on a monthly statement, as a separate line item named "RSPF Surcharge.": or if no amount is due, on a monthly statement, as a separate line item named "RSPF Surcharge."
+      months of OTAP orFederal or Oregon Lifeline benefits credited to the customer's account if the: months of [-OTAP or-]{+Federal or Oregon+} Lifeline benefits credited to the customer's account if the
+      Telecommunications Provider, the customer is not required to reapply for the OL\P orFederal or: Telecommunications Provider, the customer is not required to reapply for the [-OTAP or-]{+Federal or+}
+      (2) OTAP a-aelFederal and Oregon Lifeline benefits become effective on the date the Commission: (2) [-OTAP and-]{+Federal and Oregon+} Lifeline benefits become effective on the date the Commission
+      programs, and specifies a five-business day submission requirement for the ''No Match" report.: programs, and specifies a five-business day submission requirement for the "No Match" report.
+      name and Commission-assigned QTAPOregon Lifeline Identification Number. Except as specified in: name and Commission-assigned [-OTAP-]{+Oregon Lifeline+} Identification Number. Except as specified in
+      (c) The name of the Eligible Telecommunications Provider or offering the OL'\P a:adFederal and: (c) The name of the Eligible Telecommunications Provider or offering the [-OTAP and-]{+Federal and+}
+      (t) That OTAP andFederal and Oregon Lifeline supported services are limited to one benefit per: (f) That [-OTAP and-]{+Federal and Oregon+} Lifeline supported services are limited to one benefit per
+      (19) "mAP-Oregon Lifeline Reimbursement Form 750" means the reporting form identified by that: (19) "[-OTAP-]{+Oregon Lifeline+} Reimbursement Form 750" means the reporting form identified by that
+      de-enrollment from OTA,P orFederal or Oregon Lifeline program. If the customer uses the OT.AP: de-enrollment from [-OTAP or-]{+Federal or Oregon+} Lifeline program. If the customer uses the [-OTAP-]
+      Provider must submit a monthly QTAPOregon Lifeline Reimbursement Form on or before the eighth: Provider must submit a monthly [-OTAP-]{+Oregon Lifeline+} Reimbursement Form on or before the eighth
+      (17) "Oregon TelephoHe Assistanee Program" or "OTAP"Lifeline" means a program established by: (17) "Oregon [-Telephone Assistance Program" or "OTAP"-]{+Lifeline+}" means a program established by
+      or Oregon Lifeline eligible subscribers. The surcharge is applied on a per-instrument basis.: '{+or Oregon+} Lifeline eligible subscribers. The surcharge is applied on a per-instrument basis.'
+      must include the customer's first and last name and Commission-assigned G+AP-Oregon Lifeline: must include the customer's first and last name and Commission-assigned [-OTAP-]{+Oregon Lifeline+}
+      (3) The Eligible Telecommunications Provider must provide to the Commission copies of OT,'\P: (3) The Eligible Telecommunications Provider must provide to the Commission copies of [-OTAP-]
+      Lifeline supported services or the OregoH TelephoHe Assistanee Program in OAR 860-033-0030.: Lifeline supported services [-or the Oregon Telephone Assistance Program-] in OAR 860-033-0030.
+      (3) Eligible Telecommunications Providers and the Commission must treat OTAP aRaFederal and: (3) Eligible Telecommunications Providers and the Commission must treat [-OTAP and-]{+Federal and+}
+      number of the member of the customer's household upon whom eligibility is based before OTAP: number of the member of the customer's household upon whom eligibility is based before [-OTAP-]
+      or Oregon Lifeline program within five business days of notice from the Commission that the: '{+or Oregon+} Lifeline program within five business days of notice from the Commission that the'
+      (b) For a customer paying a monthly rate, the State of Oregon support ofup to $-W15.00. The: (b) For a customer paying a monthly rate, the State of Oregon support of up to $[-10-]{+15+}.00. The
+      customer may not receive a monthly QTAPFederal and Oregon Lifeline benefit in excess of the: customer may not receive a monthly [-OTAP-]{+Federal and Oregon+} Lifeline benefit in excess of the
+      Oregon support of $10.00. If an Eligible Telecommunications Provider that offers QTAPOregon: Oregon support of $10.00. If an Eligible Telecommunications Provider that offers [-OTAP-]{+Oregon+}
+      provide benefits that are in addition to those offered iH-by the Federal Lifeline program.: provide benefits that are in addition to those offered [-in-] {+by the Federal+} Lifeline {+program+}.
+      (9) The name of the OTAP erFederal or Oregon Lifeline applicant must appear on the billing: (9) The name of the [-OTAP or-]{+Federal or Oregon+} Lifeline applicant must appear on the billing
+      State Bulletin to correct an error in OAR 860-033-0035(1 )(c) in the original notice. The: State Bulletin to correct an error in OAR 860-033-0035(1)(c) in the original notice. The
+      Oregon State Treasury that supports the-Oregon Telephone Assistance Program Lifeline, the: Oregon State Treasury that supports [-the-] Oregon [-Telephone Assistance Program-] {+Lifeline+}, the
+      Telecommunications Provider to de-enroll the customer from the OTAP aaaFederal and Oregon: Telecommunications Provider to de-enroll the customer from the [-OTAP and-]{+Federal and Oregon+}
+      (3) An Eligible Telecommunications Provider that offers OTAP orFederal or Oregon Lifeline: (3) An Eligible Telecommunications Provider that offers [-OTAP or-]{+Federal or Oregon+} Lifeline
+      QTAP.Oregon Lifeline Reimbursement Form and that the refund would have a material adverse: '[-OTAP-]{+Oregon Lifeline+} Reimbursement Form and that the refund would have a material adverse'
+      customer is no longer eligible for the OTAP Rf.l:cl Federal and Oregon Lifeline program.: customer is no longer eligible for the [-OTAP and-] {+Federal and Oregon+} Lifeline program.
+      (g) That OT.AP aru!Federal and Oregon Lifeline supported services are non-transferable.: (g) That [-OTAP and-]{+Federal and Oregon+} Lifeline supported services are non-transferable.
+      eF-Federal or Oregon Lifeline eligible subscribers. The RSPF surcharge is applied on a: '[-or-] {+Federal or Oregon+} Lifeline eligible subscribers. The RSPF surcharge is applied on a'
+      'RULE TITLE: Oregoa Telephoae AssistaRee Pfogi:am (OTAP) aBaFederal and Oregon Lifeline': 'RULE TITLE: [-Oregon Telephone Assistance Program (OTAP) and-]{+Federal and Oregon+} Lifeline'
+      Staff first notes in its comments that it does not have concerns with OCT A's general: Staff first notes in its comments that it does not have concerns with OCTA's general
+      such public dollars. AHO appreciates Staffs presentation of its reasoning behind the: such public dollars. AHD appreciates Staff's presentation of its reasoning behind the
+      listing of all OTAP and Federal and Oregon Lifeline customers for which the Eligible: listing of all [-OTAP and-] {+Federal and Oregon+} Lifeline customers for which the Eligible
+      and Oregon Lifeline data may be used only for Federal and Oregon Lifeline purposes.: '{+and Oregon+} Lifeline data may be used only for Federal and Oregon Lifeline purposes.'
+      erFederal or Oregon supported service within the 15-day notice period, the Eligible: '[-or-]{+Federal or Oregon+} supported service within the 15-day notice period, the Eligible'
+      initiation date and Commission-assigned QTAP.Oregon Lifeline Identification Number.: initiation date and Commission-assigned [-OTAP-]{+Oregon Lifeline+} Identification Number.
+      'RULE TITLE: OTAP anelFederal and Oregon Lifeline Accounting, Reporting and Auditing': 'RULE TITLE: [-OTAP and-]{+Federal and Oregon+} Lifeline Accounting, Reporting and Auditing'
+      relay service, including OTAP er Federal or Oregon Lifeline eligible subscribers.: relay service, including [-OTAP or-] {+Federal or Oregon+} Lifeline eligible subscribers.
+      from the customer'g OTAP orFederal or Oregon Lifeline service initiation date.: from the customer's [-OTAP or-]{+Federal or Oregon+} Lifeline service initiation date.
+      AHO recommends the Commission adopt Staff's proposed rule amendments with no: AHD recommends the Commission adopt Staff's proposed rule amendments with no
+      partners to advise on rule development and implementation in Phase 11. 1: partners to advise on rule development and implementation in Phase II.1
+      in Oregon Administrative Rule 860-033-0035(1 )(c) remains essential. 6: in Oregon Administrative Rule 860-033-0035(1)(c) remains essential.6
+      activating the OTAP orFederal or Oregon Lifeline supported service.: activating the [-OTAP or-]{+Federal or Oregon+} Lifeline supported service.
+      Provider that provides OTAP orFederal and Oregon Lifeline benefits.: Provider that provides [-OTAP or-]{+Federal and Oregon+} Lifeline benefits.
+      'Telecommunications Provider. The monthly OTAP benefit includes:': 'Telecommunications Provider. The monthly [-OTAP-] benefit includes:'
+      'RULE TITLE: OTAP anelFederal and Oregon Lifeline Eligibility': 'RULE TITLE: [-OTAP and-]{+Federal and Oregon+} Lifeline Eligibility'
+      next phase of the rulemaking to address OCT A's concerns.: next phase of the rulemaking to address OCTA's concerns.
+      'RULE TITLE: OTAP anelFederal and Oregon Lifeline Benefits': 'RULE TITLE: [-OTAP and-]{+Federal and Oregon+} Lifeline Benefits'
+      Federal or Oregon Lifeline supported service offering.: '{+Federal or Oregon+} Lifeline supported service offering.'
+      'RULE TITLE: QTAP.Oregon Lifeline Compensable Expenses': 'RULE TITLE: [-OTAP-]{+Oregon Lifeline+} Compensable Expenses'
+      'and-Federal and Oregon Lifeline marketing materials:': '[-and-] {+Federal and Oregon+} Lifeline marketing materials:'
+      for OTAP erFederal or Oregon Lifeline benefits.: for [-OTAP or-]{+Federal or Oregon+} Lifeline benefits.
+      QTAP-Federal or Oregon Lifeline benefit.: '[-OTAP-]{+Federal or Oregon+} Lifeline benefit.'
+      Oregon Lifeline supported service;: '{+Oregon+} Lifeline supported service;'
+      (3) Collection ofRSPF Surcharge.: (3) Collection of RSPF Surcharge.
+      C.F .R. § 54 Subpart E (2019).: C.F.R. § 54 Subpart E (2019).
+      'AHO Analysis and Conclusion:': 'AHD Analysis and Conclusion:'
+      Oregon Lifeline benefits.: '{+Oregon+} Lifeline benefits.'
+      '-------------': ''
+      6 /d. at 4.: 8 Id. at 4.
+      prov1s10ns.: provisions.
+      Apr012026: Apr 01 2026
+      )?:----: ''
+      Page2: Page 2
+      Page4: Page 4
+      ORDERNO. 26-107: ORDER NO. 26-107
+      AR675: AR 675
+      ' of28': ' of 28'
+      '( a) ': '(a) '
+      '( b) ': '(b) '
+      '( c) ': '(c) '
+      '( d) ': '(d) '
+      '( e) ': '(e) '
+      '( 4) ': '(4) '
+      '( 5) ': '(5) '
+      '( 6) ': '(6) '
+      USC§ 101: USC § 101
+      service -: service —
+      (e) Bundle -: (e) Bundle —
+  metadata:
+    primary_source: true
+    source_authority: Oregon Public Utility Commission
+    document_subtype: commission_order
+    edition: Order No. 26-107, entered Apr 01 2026
+    effective_start: '2026-04-01'
+    docket: AR 675
+    expression_date_note: 'Page 1 prints ''Made, entered, and effective Apr 01 2026''. The decision was made at the public meeting of March 31, 2026. For the rules in Attachment 1 (pages 8 to 29) the order prints no day: ''The permanent rules become effective upon filing with the Secretary of State.'''
+    text_note: 'The file is a scan with the commission''s own text layer. Attachment 1 prints struck and new words side by side; the text layer can''t show that and misreads most struck words. text_replacements in the manifest corrects the layer line by line from the page pictures: [-struck-] and {+new+}.'
+    source_last_modified: '2026-04-01'
+    source_sha256: 99f86538bf28e243e907852b82d4e915f1f603ca6b6b9d814263e90f59f18759

@@ -28,7 +28,7 @@ from collections import Counter
 
 import requests
 
-from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 
 INDEX_URL = "https://info.nystateofhealth.ny.gov/AssistorToolKit"
 DOCUMENT_SUFFIX = re.compile(r"\.(pdf|docx?|xlsx?|pptx?)(\?|$)", re.IGNORECASE)
@@ -96,7 +96,7 @@ def main() -> int:
     response = requests.get(
         INDEX_URL,
         timeout=60,
-        headers={"User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT},
+        headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
     )
     response.raise_for_status()
     report = inventory(response.text)

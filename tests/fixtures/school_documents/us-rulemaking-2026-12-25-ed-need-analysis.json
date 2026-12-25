@@ -1,0 +1,55 @@
+{
+  "scope": "us/rulemaking/2026-12-25-ed-need-analysis",
+  "reader": "official-documents",
+  "manifest": "manifests/us-ed-need-analysis-notices.yaml",
+  "rows": 10,
+  "roots": [
+    "us/rulemaking/federal-register/2025-06-05/2025-10243",
+    "us/rulemaking/federal-register/2026-06-02/2026-10986"
+  ],
+  "provisions_sha256": "caa91459da57dad307174cfd7dd46d6ca3a57eb662f26494af43de2d6919cb30",
+  "inventory_sha256": "e16dc1fd0388cb0eda33aa4f9254daffb60b32918fdb6ae9594989e9a21bfc63",
+  "coverage_sha256": "06a060482dc9b9cf815cff58cfcdea613a4f03455f76557ab6ddd6f3ba834dc8",
+  "expect": {
+    "us/rulemaking/federal-register/2025-06-05/2025-10243/page-1": [
+      "Federal Need Analysis Methodology for the 2026–27 Award Year"
+    ],
+    "us/rulemaking/federal-register/2025-06-05/2025-10243/page-2": [
+      "The IPA for dependent students is $11,770.",
+      "$29,190",
+      "For each additional family member add $6,990.",
+      "$54,950",
+      "$18,310",
+      "$175,001 to $520,000",
+      "$70,000 + 50% of NW over $175,000."
+    ],
+    "us/rulemaking/federal-register/2025-06-05/2025-10243/page-3": [
+      "Less than −$8,500",
+      "−$1,870.",
+      "−$8,500 to $21,800",
+      "$4,796 + 25% of AAI over $21,800."
+    ],
+    "us/rulemaking/federal-register/2025-06-05/2025-10243/page-4": [
+      "$11,870 + 47% of AAI over $43,900.",
+      "the lesser of $5,000 or 35% of the total earned income"
+    ],
+    "us/rulemaking/federal-register/2026-06-02/2026-10986/page-1": [
+      "Federal Need Analysis Methodology for the 2027–28 Award Year"
+    ],
+    "us/rulemaking/federal-register/2026-06-02/2026-10986/page-2": [
+      "The IPA for dependent students is $12,220.",
+      "$30,300",
+      "For each additional family member, add $7,260.",
+      "$57,050",
+      "$19,000",
+      "$72,000 + 50% of NW over $180,000."
+    ],
+    "us/rulemaking/federal-register/2026-06-02/2026-10986/page-3": [
+      "Less than − $8,900",
+      "− $1,958",
+      "$4,972 + 25% of AAI over $22,600.",
+      "$12,336 + 47% of AAI over $45,600.",
+      "the lesser of $5,200 or 35% of the total earned income"
+    ]
+  }
+}

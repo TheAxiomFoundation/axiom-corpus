@@ -17,12 +17,13 @@ from bs4 import BeautifulSoup, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 WASHINGTON_WAC_BASE_URL = "https://app.leg.wa.gov/WAC/default.aspx"
 WASHINGTON_WAC_SOURCE_FORMAT = "washington-wac-html"
-WASHINGTON_WAC_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+WASHINGTON_WAC_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 
 @dataclass(frozen=True)

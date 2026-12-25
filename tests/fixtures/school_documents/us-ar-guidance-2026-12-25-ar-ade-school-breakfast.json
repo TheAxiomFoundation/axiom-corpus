@@ -1,0 +1,22 @@
+{
+  "scope": "us-ar/guidance/2026-12-25-ar-ade-school-breakfast",
+  "reader": "official-documents",
+  "manifest": "manifests/us-ar-school-breakfast-guidance.yaml",
+  "rows": 5,
+  "roots": [
+    "us-ar/guidance/ade/viewapprovedmemo-5752"
+  ],
+  "provisions_sha256": "b6d1894a1fd0b3310357bea29b4d58c89f251fa23f58aa41de20649e6f1c4b64",
+  "inventory_sha256": "aef509ad880af8d7ef044714a19bec1562872ef2d3f432366b6755b18f591c4c",
+  "coverage_sha256": "63c551043a9d28d489aba83389517910699821fef537e8635f6287a0a9b55d86",
+  "expect": {
+    "us-ar/guidance/ade/viewapprovedmemo-5752/block-2": [
+      "Memo Number COM-25-080",
+      "Memo Date 6/16/2025"
+    ],
+    "us-ar/guidance/ade/viewapprovedmemo-5752/block-4": [
+      "The state will give $0.30 for each reduced-price breakfast and $0.40 for each reduced-price lunch.",
+      "will be eligible to receive one breakfast at no cost each school day"
+    ]
+  }
+}

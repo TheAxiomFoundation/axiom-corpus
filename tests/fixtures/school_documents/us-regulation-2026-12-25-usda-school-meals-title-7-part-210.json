@@ -1,0 +1,26 @@
+{
+  "scope": "us/regulation/2026-12-25-usda-school-meals-title-7-part-210",
+  "reader": "ecfr",
+  "rows": 43,
+  "roots": [
+    "us/regulation/7/210"
+  ],
+  "provisions_sha256": "3e2ad1a1379d47c9bd3ba3b01a8b14a1c2e0361825c873d36b51d697919ea8a8",
+  "inventory_sha256": "1e98712787266712a07a911990d2f0e6d6aacf696c70887e5f49dd181c9e9d75",
+  "coverage_sha256": "8adc4462ed7530912b37a4f97aea483583a3b84ed1566e871e2cba532e3be2b7",
+  "expect": {
+    "us/regulation/7/210/9": [
+      "the charge for a reduced price afterschool snack must not exceed 15 cents;"
+    ],
+    "us/regulation/7/210/10": [
+      "Minimum-Maximum Calories (kcal) | 550-650 | 600-700 | 750-850.",
+      "Sodium Limit: Must be implemented by July 1, 2027 | ≤935 mg | ≤1,035 mg | ≤1,080 mg."
+    ],
+    "us/regulation/7/210/19": [
+      "may disregard an overpayment if the overpayment does not exceed $600."
+    ],
+    "us/regulation/7/210/appendix-a": [
+      "X = (a * b) / c"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "guidance",
+  "version": "2026-12-25-curb-lifeline",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/guidance/2026-12-25-curb-lifeline.json", "sha256": "91111d0d465054be1064b9910e5cc4aaa3ce4f02aeb6315501ebe6802c357371", "size": 324},
+    {"path": "data/corpus/inventory/us-ks/guidance/2026-12-25-curb-lifeline.json", "sha256": "1f3b876c2a7ba6450cd54f43be7cfbf30d822410c83e2845194fa274b14b168e", "size": 3247},
+    {"path": "data/corpus/provisions/us-ks/guidance/2026-12-25-curb-lifeline.jsonl", "sha256": "45d11a246eed0a00432a57f8bf57518b524c24301f5a90de471b48ce774c44fe", "size": 7174},
+    {"path": "data/corpus/sources/us-ks/guidance/2026-12-25-curb-lifeline/official-documents/ks-curb-lifeline-program-affordable-connectivity-program.pdf", "sha256": "ec47ff38b85f64b390c2a4ac42dc12458e25a7292ea56bc0e1533cbeb980e857", "size": 138302},
+    {"path": "data/corpus/sources/us-ks/guidance/2026-12-25-curb-lifeline/provenance/ks-curb-lifeline-program-affordable-connectivity-program.json", "sha256": "51b9a9ea775380ecb07a965080d82267e510a885304ed3874a44f3f463b1b5e2", "size": 733}
+  ]
+}

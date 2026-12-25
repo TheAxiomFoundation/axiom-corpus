@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast.json",
+      "sha256": "2a67c76345c8bf0f2c2a37890cc2c84e64313ef38c0f22c5f35a0f1bb2e0ea34"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast.json",
+      "sha256": "5da8ed8fbb77ecf95c85c6ba24158bf2f9a2c3aaf5bfb65bb4c376e5a9b6d1e0"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast.jsonl",
+      "sha256": "003d0d75fc996ff8584990b092111b58862b5ec2530749646106d840b3896d54"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast/official-documents/us-ar-statute-session-laws-2025r-act-123.pdf",
+      "sha256": "426534a83c1856ebd499712673dd02e156461dd489923238da9402ea7f9e499d"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast/provenance/us-ar-statute-session-laws-2025r-act-123.json",
+      "sha256": "99ecd1d303119cca731fb45330985982172926b9ca69b07b2fd92c9358eea24d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8eff3ce944e490c4c43de6ae262c3ecc87fa82be",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-ar-general-assembly-school-breakfast --manifest manifests/us-ar-school-breakfast-statute.yaml (run note: docs/ingest-runs/2026-12-25-ar-school-breakfast.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T12:34:18.108141+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+4b4p0lq4L3ATEEb+O5dleUCvMq5WVVTpcKejtLgRuf7vq/NYMf/9FhKDRd7FQsLl2tttQDdxTDwg8Yd0sbTDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-ar-general-assembly-school-breakfast"
+}

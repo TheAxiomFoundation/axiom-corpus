@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "regulation",
+  "version": "2026-12-25-cpuc-california-lifeline",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/regulation/2026-12-25-cpuc-california-lifeline.json", "sha256": "b4332d54436794789b6bc459dce6ae0c6303ca16e9d68868af4668b1c91b935f", "size": 343},
+    {"path": "data/corpus/inventory/us-ca/regulation/2026-12-25-cpuc-california-lifeline.json", "sha256": "d7a7fc614157d6c758216595b269585aaac4d44c8b9cac9a0142edd995df89b1", "size": 231066},
+    {"path": "data/corpus/provisions/us-ca/regulation/2026-12-25-cpuc-california-lifeline.jsonl", "sha256": "7024b40524849127147dbf333549d78bc0f7b6909ca6a7224155dbec30fe1886", "size": 618669},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-general-order-153-a--edition-2026-10.pdf", "sha256": "b781a66b68ebd26d3aa85dc596aefd6df35d544774d0dc32299213c19b496617", "size": 375473},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-general-order-153-a.pdf", "sha256": "fab29a0298c551b70360cb818b6b27fed5080cf041564b834282c0d3ae9b8028", "size": 2843434},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-25-cpuc-california-lifeline/provenance/ca-cpuc-general-order-153-a--edition-2026-10.json", "sha256": "ef5d5599e5672fe43b139ac8b92684cfb275538d6f2e0b5a7a1c4c6e9cae439f", "size": 675},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-25-cpuc-california-lifeline/provenance/ca-cpuc-general-order-153-a.json", "sha256": "32c517c1188ea1a100238899383d1d216c9d1e838477baee77d84878c59c5558", "size": 659}
+  ]
+}

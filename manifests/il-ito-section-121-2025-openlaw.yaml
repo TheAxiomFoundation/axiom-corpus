@@ -1,0 +1,96 @@
+# Israel: section 121 of the Income Tax Ordinance (the rate bands for individuals) as
+# it stood on 31 December 2025, for encoding tax year 2025.
+#
+# The released scope 2026-09-29-il-taxben-contributions carries the current text, whose
+# section 121 already has the limits that amendment 288 put in force on 1 January 2026
+# (Economic Efficiency Law 2026, Sefer HaChukim 3511, sections 5 and 6). A rule for
+# 2025 needs the earlier wording. A release cannot hold one citation path twice, so
+# the earlier wording gets its own instrument slug. Denmark names a dated text by its
+# consolidation (dk/statute/lbk-724-2022 beside lbk-603-2025) and Germany by the
+# version's first day (de/statute/bgb/fassung-2002-01-01/1594). This slug names the
+# consolidation's date: the page revision shows the text on that day.
+#
+# It is the same page as the pilot's, at an earlier revision. The adapter refuses a
+# snapshot whose own wgRevisionId is not source_revision_id, and links every row to
+# that revision. It parses the whole Ordinance and checks all six counts, then writes
+# three rows: the document, part 11 (חלק ז׳) and section 121.
+#
+# source_as_of is the date of the revision, not of the capture (2026-09-06T11:48Z),
+# and it equals expression_date. Neither is a start date for a rule. The start date is
+# section 121's own effective_date below. It is inferred, and basis gives the evidence.
+#
+# Source tier: see manifests/il-taxben-pilot-openlaw.yaml. The law's text carries no
+# copyright (Copyright Act 2007, section 6). The rest of the page is the work of its
+# Wikisource contributors, under CC BY-SA 4.0, as its footer states
+# (https://creativecommons.org/licenses/by-sa/4.0/). The adapter leaves the editors'
+# notes and tables out of the body; short notes and the amendment list go in metadata.
+# Run note: docs/ingest-runs/2026-12-24-il-ito-section-121-2025.md.
+documents:
+  - source_id: income-tax-ordinance-as-of-2025-12-31
+    jurisdiction: il
+    document_class: statute
+    instrument_slug: income-tax-ordinance-as-of-2025-12-31
+    israel_law_id: "2000944"
+    title: "פקודת מס הכנסה [נוסח חדש]"
+    title_en: "Income Tax Ordinance [New Version]"
+    source_url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    source_revision_id: 2971879
+    source_file: ito-wikisource-2025-rev2971879.html
+    sha256: "33e8ef54f1f72af98991cd1b540466007a4dc81c42d79c09cb742c03468592f3"
+    source_as_of: "2025-12-31"
+    expression_date: "2025-12-31"
+    expression_date_basis: "he.wikisource.org page revision 2971879, saved 2025-12-31T17:00:31Z, the last revision of the page in calendar 2025: the page history lists 2972035, saved 2026-01-01T04:30:35Z, as the next one. This dates the consolidation, not the day its wording took effect."
+    source_tier: consolidation-knesset-linked
+    language: he
+    expected_section_count: 577
+    expected_schedule_item_count: 16
+    expected_schedule_count: 4
+    expected_part_count: 16
+    expected_chapter_count: 41
+    expected_sign_count: 31
+    emit_sections: ["121"]
+    section_start_dates:
+      - section: "121"
+        effective_date: "2025-01-01"
+        basis: >-
+          Sefer HaChukim 2592, 29 December 2016, sections 87(4), 89 and 164 (pp. 272-273
+          and 318), enacted this wording for income from 1 January 2017. It is the last
+          amendment the page lists for section 121 (תשע״ז־6). Section 120ב(ה)(1) of the
+          Ordinance sets the amounts of tax years 2025 to 2027 as they stood on 1 January
+          2024, after rounding. The Economic Efficiency Law for 2025 (tax update freeze and
+          surtax), Sefer HaChukim 3342, 26 December 2024, pp. 150-152, adds that rule in
+          section 1(1) and starts on 1 January 2025 under section 3(א). Inferred from these:
+          the wording applies from the first day of tax year 2025. The same amounts already
+          applied in 2024. This row does not claim that year.
+    source_defects:
+      - section: "121"
+        printed: "(2) על כל שקל חדש מ־560,280 שקלים חדשים עד 542,160 שקלים חדשים – 35%;"
+        note: >-
+          Misprint in the consolidation, kept as printed: the upper limit is below the
+          lower one. The page's update of 11 January 2024 (revision 2831983) put the new
+          upper limit where the lower one belongs. Do not cite this line for the limits of
+          the 35% band. The band for 2025 is 269,281 to 560,280. Knesset Finance
+          Committee, record 889 of 8 March 2026, states both ends: 301,201 replaces
+          269,281, and the ceiling of 560,280 stays as it was. That is an explanation
+          given in committee, not enacted words. By the page's amendment list, the last
+          law before 2026 to print the line is Sefer HaChukim 2592, 29 December 2016,
+          p. 272, section 87(4), with 238,801 to 496,920. Our calculation: the general
+          consumer price index was 33,603,084.6456 for November 2016 and 37,887,864.6176
+          for November 2023 (both on September 1951 = 100; Central Bureau of Statistics
+          data, Bank of Israel series CP_1951), a ratio of 1.1275115. The limits 238,800
+          and 496,920, times that ratio and rounded to the nearest 120, give 269,280 and
+          560,280.
+    # This revision's full-page render reaches MediaWiki's post-expand include limit
+    # (2097152 of 2097152 bytes) inside section 236ג and drops the rest. The adapter
+    # cuts the page at the start of that section and reads the rest from the supplement.
+    render_truncated_after_section: "236ב1"
+    supplement_files:
+      - source_file: ito-wikisource-2025-tail-236c-247.html
+        sha256: "f1598d9dc71470f42fc843b57438a471563d883857bcd735f4e475cd350f1031"
+        note: >-
+          Sections 236ג to 247 and the four schedules, rendered from revision 2971879's
+          own wikitext with the MediaWiki action=parse API. It completes the counts and
+          supplies no row that is written.
+    excluded_headings:
+      - "תוכן עניינים"
+      - "מונחים המשמשים בפקודת מס הכנסה"

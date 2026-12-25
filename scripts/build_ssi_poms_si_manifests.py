@@ -430,7 +430,6 @@ def build_documents(
                             "source_as_of": family.source_as_of,
                             "expression_date": effective or family.source_as_of,
                             "citation_path": f"us/manual/ssa/poms/{part.lower()}/{number}/redacted-pdf",
-                            "request": {"browser_impersonation": True},
                             "metadata": {k: v for k, v in metadata.items() if v is not None},
                         }
                     )
@@ -448,7 +447,6 @@ def build_documents(
                         "citation_path": f"us/manual/ssa/poms/{part.lower()}/{number}",
                         # secure.ssa.gov served plain requests during discovery; the option only
                         # enables the extractor's browser fallback if SSA starts rejecting them.
-                        "request": {"browser_impersonation": True},
                         "extraction": EXTRACTION,
                         "metadata": {k: v for k, v in metadata.items() if v is not None},
                     }

@@ -15,7 +15,7 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
@@ -25,6 +25,7 @@ from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
 from typing import Any, NamedTuple, Self, TextIO, cast
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 import fitz
@@ -52,12 +53,32 @@ OFFICIAL_DOCUMENT_USER_AGENT = (
     "Axiom/1.0 (Legal Archive; contact@axiom-foundation.org) "
     "https://github.com/TheAxiomFoundation/axiom-corpus"
 )
-OFFICIAL_DOCUMENT_BROWSER_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+# Request settings that recorded how a past capture named a browser. Signed
+# manifests keep them; a new download ignores them.
+_IGNORED_BROWSER_SETTINGS = (
+    "browser_impersonation",
+    "browser_impersonation_direct",
+    "browser_user_agent",
 )
-OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION = "chrome120"
-_BROWSER_FALLBACK_STATUSES = {403, 404, 406}
+_REFUSAL_STATUSES = {403, 406}
+# Response headers a bot check answers with, whatever the status.
+_CHECK_PAGE_HEADERS = {
+    "cf-mitigated": {"challenge"},
+    "x-amzn-waf-action": {"challenge", "captcha"},
+}
+# Whole titles of the check and refusal pages that answer with HTTP 200.
+_CHECK_PAGE_TITLES = {
+    "access denied",
+    "attention required! | cloudflare",
+    "just a moment...",
+    "pardon our interruption",
+    "radware page",
+    "request rejected",
+}
+# Scripts of a bot check. A page that also has text is the site's own page.
+_CHECK_PAGE_SCRIPTS = (b"_Incapsula_Resource", b"_cf_chl_opt", b"/TSPD/")
+_CHECK_PAGE_MAX_TEXT = 200
+_CHECK_PAGE_TITLE_RE = re.compile(rb"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _REQUEST_RETRY_STATUSES = {429, 500, 502, 503, 504}
 _REQUEST_RETRY_ATTEMPTS = 4
 _REQUEST_RETRY_BASE_DELAY_SECONDS = 0.5
@@ -221,6 +242,17 @@ class _ManifestLoader(yaml.SafeLoader):
         return node
 
 
+class OfficialDocumentRefusedError(RuntimeError):
+    """A site refused an official document, so it is not asked for it again."""
+
+    def __init__(self, url: str, reason: str) -> None:
+        site = urlsplit(url).hostname or url
+        super().__init__(
+            f"{site} refused {url} ({reason}). It is not asked again: use an official "
+            "download, or a retained copy (local_path)"
+        )
+
+
 @dataclass(frozen=True)
 class OfficialDocumentManifest:
     """Manifest of primary official documents for one corpus scope."""
@@ -334,6 +366,7 @@ def extract_official_documents(
     jurisdiction, document_class = _single_scope(documents)
     for source in documents:
         _record_language(source)  # refuse before downloading or writing anything
+    _warn_ignored_browser_settings(documents)
     run_id = official_documents_run_id(version, only_source_id=only_source_id, limit=limit)
     default_source_as_of = source_as_of or version
     default_expression_date = _date_text(expression_date, default_source_as_of)
@@ -538,20 +571,6 @@ def _download_document(
             download_url,
             config=_browser_render_config(request_config["browser_render"]),
         )
-    if request_config.get("browser_impersonation_direct"):
-        impersonation_config = request_config.get("browser_impersonation")
-        impersonate = (
-            OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION
-            if impersonation_config in (None, True)
-            else str(impersonation_config)
-        )
-        return _download_document_by_browser_impersonation(
-            source,
-            download_url,
-            headers=request_headers,
-            verify=verify,
-            impersonate=impersonate,
-        )
     if request_config.get("range_fetch"):
         if request_config.get("range_backend") == "curl":
             return _download_document_by_curl_ranges(
@@ -578,111 +597,18 @@ def _download_document(
         fresh_session.headers.update(session.headers)
         session = fresh_session
     response = _get_with_retries(session, download_url, headers=request_headers, verify=verify)
-    if _needs_browser_fallback(source, response):
+    content_type = response.headers.get("content-type")
+    if reason := _response_refusal(response):
         response.close()
-        headers = {str(key): str(value) for key, value in session.headers.items()}
-        headers["User-Agent"] = OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-        response = _get_with_retries(session, download_url, headers=headers, verify=verify)
-    if _needs_browser_fallback(source, response) and request_config.get("browser_impersonation"):
-        response.close()
-        impersonation_config = request_config.get("browser_impersonation")
-        impersonate = (
-            OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION
-            if impersonation_config is True
-            else str(impersonation_config)
-        )
-        return _download_document_by_browser_impersonation(
-            source,
-            download_url,
-            headers={**(request_headers or {}), "User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT},
-            verify=verify,
-            impersonate=impersonate,
-        )
-    if _needs_browser_fallback(source, response):
-        response.close()
-        raise RuntimeError(f"official document remained access-blocked: {download_url}")
+        raise OfficialDocumentRefusedError(download_url, reason)
     response.raise_for_status()
+    _require_document(source, response.content, content_type, response.url)
     return _DownloadedDocument(
         source=source,
         content=response.content,
-        content_type=response.headers.get("content-type"),
+        content_type=content_type,
         final_url=response.url,
     )
-
-
-def _browser_impersonation_headers(
-    headers: dict[str, str] | None,
-    *,
-    impersonate: str,
-) -> dict[str, str]:
-    """Headers for a curl_cffi fetch that stay consistent with the impersonated browser.
-
-    Chromium profiles (the default ``chrome120``, ``edge``) keep the official Chrome
-    User-Agent. For a Safari or Firefox profile no User-Agent is forced: a Chrome
-    User-Agent on a Safari TLS fingerprint is itself a bot signal (Cloudflare answers
-    HTTP 403 to it), so curl_cffi sends the profile's own User-Agent instead.
-    """
-    request_headers = dict(headers or {})
-    if impersonate.startswith(("chrome", "edge")):
-        request_headers.setdefault("User-Agent", OFFICIAL_DOCUMENT_BROWSER_USER_AGENT)
-    else:
-        request_headers.pop("User-Agent", None)
-    return request_headers
-
-
-def _download_document_by_browser_impersonation(
-    source: OfficialDocumentSource,
-    download_url: str,
-    *,
-    headers: dict[str, str] | None,
-    verify: bool,
-    impersonate: str,
-) -> _DownloadedDocument:
-    """Fetch a document through curl_cffi for sources blocked by TLS fingerprinting."""
-    try:
-        from curl_cffi import requests as curl_requests
-    except ImportError as exc:  # pragma: no cover - exercised only in incomplete installs
-        raise RuntimeError("browser_impersonation official-document fetches require curl-cffi") from exc
-
-    request_headers = _browser_impersonation_headers(headers, impersonate=impersonate)
-    for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
-        try:
-            response = curl_requests.get(
-                download_url,
-                headers=request_headers,
-                timeout=90,
-                allow_redirects=True,
-                verify=verify,
-                impersonate=cast(Any, impersonate),
-            )
-            if (
-                response.status_code in _REQUEST_RETRY_STATUSES
-                and attempt < _REQUEST_RETRY_ATTEMPTS
-            ):
-                cast(Any, response).close()
-                _sleep_before_retry(attempt)
-                continue
-            cast(Any, response).raise_for_status()
-            if _needs_browser_fallback(source, cast(requests.Response, response)):
-                cast(Any, response).close()
-                if attempt < _REQUEST_RETRY_ATTEMPTS:
-                    _sleep_before_retry(attempt)
-                    continue
-                raise RuntimeError(
-                    f"official document remained access-blocked after browser "
-                    f"impersonation: {download_url}"
-                )
-            return _DownloadedDocument(
-                source=source,
-                content=response.content,
-                content_type=response.headers.get("content-type"),
-                final_url=str(response.url),
-            )
-        except Exception:
-            if attempt >= _REQUEST_RETRY_ATTEMPTS:
-                raise
-            _sleep_before_retry(attempt)
-    raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
 
 
 _BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
@@ -770,16 +696,18 @@ def _download_document_by_browser_render(
         try:
             final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
             break
-        except ImportError:
+        except (ImportError, OfficialDocumentRefusedError):
             raise
         except Exception:
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
-    html = _flatten_rendered_frames(main_html, frames)
+    content = _flatten_rendered_frames(main_html, frames).encode("utf-8")
+    # The text can stand in a frame, so the whole page is checked, not the outer one.
+    _require_document(source, content, "text/html", final_url)
     return _DownloadedDocument(
         source=source,
-        content=html.encode("utf-8"),
+        content=content,
         content_type="text/html; charset=utf-8",
         final_url=final_url,
     )
@@ -799,21 +727,29 @@ def _render_page_in_browser(
         else:
             browser = playwright.chromium.launch(headless=True)
         try:
-            page = browser.new_page()
-            page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
-            if config.wait_for_selector:
-                page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
-                # Single-page apps fetch more content once the element appears.
-                page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
-            child_frames = page.main_frame.child_frames
-            if config.frame_wait_selector:
-                for frame in child_frames:
-                    frame.wait_for_function(
-                        "selector => { const node = document.querySelector(selector);"
-                        " return !!node && node.textContent.trim().length > 0; }",
-                        arg=config.frame_wait_selector,
-                        timeout=config.timeout_ms,
-                    )
+            page = browser.new_page(user_agent=OFFICIAL_DOCUMENT_USER_AGENT)
+            response = page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            if response and (reason := _refusal_reason(response.status, response.headers)):
+                raise OfficialDocumentRefusedError(url, reason)
+            try:
+                if config.wait_for_selector:
+                    page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
+                    # Single-page apps fetch more content once the element appears.
+                    page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
+                if config.frame_wait_selector:
+                    for frame in page.main_frame.child_frames:
+                        frame.wait_for_function(
+                            "selector => { const node = document.querySelector(selector);"
+                            " return !!node && node.textContent.trim().length > 0; }",
+                            arg=config.frame_wait_selector,
+                            timeout=config.timeout_ms,
+                        )
+            except Exception:
+                # The text of a real page can come late, so the page is read as a
+                # check page only when the wait fails.
+                if _is_check_host(page.url) or _is_check_page(page.content().encode(), "text/html"):
+                    raise OfficialDocumentRefusedError(url, "a check page") from None
+                raise
             page.wait_for_timeout(config.settle_ms)
             page.main_frame.evaluate(
                 "attribute => document.querySelectorAll('iframe')"
@@ -920,6 +856,9 @@ def _download_document_by_ranges(
             verify=verify,
             stream=True,
         )
+        if reason := _response_refusal(response):
+            response.close()
+            raise OfficialDocumentRefusedError(download_url, reason)
         response.raise_for_status()
         content_type = response.headers.get("content-type") or content_type
         final_url = response.url
@@ -930,6 +869,7 @@ def _download_document_by_ranges(
                 raise RuntimeError(
                     f"range fetch for {source.source_id} returned full response after partial chunks"
                 )
+            _require_document(source, response_content, content_type, final_url)
             return _DownloadedDocument(
                 source=source,
                 content=response_content,
@@ -938,6 +878,8 @@ def _download_document_by_ranges(
             )
         if response.status_code != 206:
             response.close()
+            if response.status_code < 300:
+                _require_document(source, response_content, content_type, final_url)
             raise RuntimeError(
                 f"range fetch for {source.source_id} returned HTTP {response.status_code}"
             )
@@ -956,6 +898,7 @@ def _download_document_by_ranges(
             total = range_total
         if not chunks[-1] and total is None:
             break
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
@@ -993,6 +936,8 @@ def _download_document_by_curl_ranges(
                 "--fail",
                 "--silent",
                 "--show-error",
+                "--write-out",
+                "%{url_effective}",
                 "--connect-timeout",
                 "10",
                 "--max-time",
@@ -1017,10 +962,24 @@ def _download_document_by_curl_ranges(
                     download_url,
                 ]
             )
-            subprocess.run(command, check=True)
+            header_path.unlink(missing_ok=True)
+            try:
+                result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
+                final_url = result.stdout.decode()
+            except subprocess.CalledProcessError:
+                # curl fails on HTTP errors but still writes their headers.
+                if header_path.exists() and header_path.stat().st_size:
+                    failed = _parse_curl_header_dump(header_path.read_text(errors="replace"))
+                    if reason := _refusal_reason(*failed):
+                        raise OfficialDocumentRefusedError(download_url, reason) from None
+                raise
             status_code, response_headers = _parse_curl_header_dump(
                 header_path.read_text(errors="replace")
             )
+            if _is_check_host(final_url):
+                raise OfficialDocumentRefusedError(download_url, "a check page")
+            if reason := _refusal_reason(status_code, response_headers):
+                raise OfficialDocumentRefusedError(download_url, reason)
             response_content = body_path.read_bytes()
             content_type = response_headers.get("content-type") or content_type
             if status_code == 200:
@@ -1028,13 +987,16 @@ def _download_document_by_curl_ranges(
                     raise RuntimeError(
                         f"curl range fetch for {source.source_id} returned full response after partial chunks"
                     )
+                _require_document(source, response_content, content_type, final_url)
                 return _DownloadedDocument(
                     source=source,
                     content=response_content,
                     content_type=content_type,
-                    final_url=download_url,
+                    final_url=final_url,
                 )
             if status_code != 206:
+                if status_code < 300:
+                    _require_document(source, response_content, content_type, final_url)
                 raise RuntimeError(
                     f"curl range fetch for {source.source_id} returned HTTP {status_code}"
                 )
@@ -1051,11 +1013,12 @@ def _download_document_by_curl_ranges(
                 total = range_total
             if not response_content and total is None:
                 break
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
         content_type=content_type,
-        final_url=download_url,
+        final_url=final_url,
     )
 
 
@@ -1094,8 +1057,6 @@ def _parse_curl_header_dump(header_dump: str) -> tuple[int, dict[str, str]]:
 
 def _request_headers_from_config(request_config: dict[str, Any]) -> dict[str, str] | None:
     headers: dict[str, str] = {}
-    if request_config.get("browser_user_agent"):
-        headers["User-Agent"] = OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
     cookies = request_config.get("cookies")
     if isinstance(cookies, dict) and cookies:
         # Publisher-declared cookies (for example the govt.westlaw.com browser-check
@@ -1104,18 +1065,92 @@ def _request_headers_from_config(request_config: dict[str, Any]) -> dict[str, st
     return headers or None
 
 
-def _needs_browser_fallback(
-    source: OfficialDocumentSource,
-    response: requests.Response,
-) -> bool:
-    if response.status_code in _BROWSER_FALLBACK_STATUSES:
+def _ignored_browser_settings(source: OfficialDocumentSource) -> set[str]:
+    """The settings of one document that would have named a browser."""
+    request_config = source.request or {}
+    ignored = {key for key in _IGNORED_BROWSER_SETTINGS if request_config.get(key)}
+    headers = request_config.get("headers")
+    if isinstance(headers, dict) and any(
+        str(key).lower() == "user-agent" and value != OFFICIAL_DOCUMENT_USER_AGENT
+        for key, value in headers.items()
+    ):
+        ignored.add("headers.User-Agent")
+    return ignored
+
+
+def _warn_ignored_browser_settings(documents: Sequence[OfficialDocumentSource]) -> None:
+    """Say once per run which settings the downloads ignore."""
+    ignoring = [
+        settings
+        for source in documents
+        if not source.local_path and (settings := _ignored_browser_settings(source))
+    ]
+    if ignoring:
+        warnings.warn(
+            f"ignored in {len(ignoring)} of {len(documents)} documents: "
+            f"{', '.join(sorted(set().union(*ignoring)))}. Every download names our own client",
+            stacklevel=3,
+        )
+
+
+def _refusal_reason(status_code: int, headers: Mapping[str, str]) -> str | None:
+    """Why the status or headers of a response are a refusal, if they are."""
+    for name, values in _CHECK_PAGE_HEADERS.items():
+        if (headers.get(name) or "").strip().lower() in values:
+            return f"HTTP {status_code}, a check page"
+    return f"HTTP {status_code}" if status_code in _REFUSAL_STATUSES else None
+
+
+def _is_html(content: bytes, content_type: str | None) -> bool:
+    return "html" in (content_type or "").lower() or content[:1024].lstrip().lower().startswith(
+        (b"<!doctype html", b"<html")
+    )
+
+
+def _is_check_page(content: bytes, content_type: str | None) -> bool:
+    if not _is_html(content, content_type):
+        return False
+    match = _CHECK_PAGE_TITLE_RE.search(content)
+    title = " ".join(match.group(1).decode("utf-8", "replace").split()).lower() if match else ""
+    if title in _CHECK_PAGE_TITLES:
         return True
-    declared_format = (source.source_format or "").lower()
-    content_type = (response.headers.get("content-type") or "").lower()
-    stripped = response.content.lstrip()
-    if declared_format == "pdf" and not response.content.startswith(b"%PDF"):
-        return "html" in content_type or stripped.startswith((b"<!doctype", b"<html"))
-    return declared_format == "pdf" and _pdf_is_access_denial(response.content)
+    if not any(script in content for script in _CHECK_PAGE_SCRIPTS):
+        return False
+    soup = BeautifulSoup(content, "html.parser")
+    for element in soup(["script", "style", "noscript"]):
+        element.decompose()
+    return len(" ".join(soup.get_text(" ").split())) <= _CHECK_PAGE_MAX_TEXT
+
+
+def _is_check_host(url: str) -> bool:
+    return urlsplit(url).hostname in {"unblock.federalregister.gov", "validate.perfdrive.com"}
+
+
+def _response_refusal(response: requests.Response) -> str | None:
+    """Why a response is a refusal, if its status, headers or error page say so."""
+    if _is_check_host(response.url):
+        return "a check page"
+    reason = _refusal_reason(response.status_code, response.headers)
+    if reason or response.status_code < 400:
+        return reason
+    is_check = _is_check_page(response.content, response.headers.get("content-type"))
+    return f"HTTP {response.status_code}, a check page" if is_check else None
+
+
+def _require_document(
+    source: OfficialDocumentSource, content: bytes, content_type: str | None, url: str
+) -> None:
+    """Refuse a served body that is a check or refusal page, not the document."""
+    if _is_check_host(url) or _is_check_page(content, content_type):
+        raise OfficialDocumentRefusedError(url, "a check page")
+    if not content:
+        raise OfficialDocumentRefusedError(url, "an empty body")
+    if (source.source_format or "").lower() != "pdf":
+        return
+    if not content.startswith(b"%PDF") and _is_html(content, content_type):
+        raise OfficialDocumentRefusedError(url, "a web page in place of the PDF")
+    if _pdf_is_access_denial(content):
+        raise OfficialDocumentRefusedError(url, "a refusal in place of the PDF")
 
 
 def _pdf_is_access_denial(content: bytes) -> bool:
@@ -1158,6 +1193,7 @@ def _get_with_retries(
                 response = session.get(url, **kwargs)
             if (
                 response.status_code in _REQUEST_RETRY_STATUSES
+                and _response_refusal(response) is None
                 and attempt < _REQUEST_RETRY_ATTEMPTS
             ):
                 response.close()

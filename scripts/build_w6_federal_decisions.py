@@ -877,8 +877,6 @@ def main() -> None:
                 note += BUNDLE_NOTES.get(url, "")
             if doc.download_url:
                 note += f"; text from the embedded file {doc.download_url}"
-            if doc.request and doc.request.get("browser_impersonation"):
-                note += "; fetched with the documented chrome120 browser_impersonation option"
         elif key in USC_ROWS:
             version, path, title = USC_ROWS[key]
             scope = f"us/statute/{version}"

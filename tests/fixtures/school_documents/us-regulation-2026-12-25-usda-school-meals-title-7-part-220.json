@@ -1,0 +1,22 @@
+{
+  "scope": "us/regulation/2026-12-25-usda-school-meals-title-7-part-220",
+  "reader": "ecfr",
+  "rows": 26,
+  "roots": [
+    "us/regulation/7/220"
+  ],
+  "provisions_sha256": "72d2a77c5138434e3cd185340b353d46aa4758872d3b6ac04e86b02c7aae9fe5",
+  "inventory_sha256": "a5741c6bd1d1113dd864e69dd657803af0953d38d60edec0ebee13496fe932b8",
+  "coverage_sha256": "b861af8beb953534d8541150910561d1b181cfd1246e0c99ee3d93d6f07d2dd7",
+  "expect": {
+    "us/regulation/7/220/9": [
+      "(2) At least 40 percent of the lunches served to students at the school"
+    ],
+    "us/regulation/7/220/15": [
+      "may disregard an overpayment if the overpayment does not exceed $600."
+    ],
+    "us/regulation/7/220/8": [
+      "Table 1 to Paragraph (c) Introductory Text—School Breakfast Program Meal Pattern"
+    ]
+  }
+}
