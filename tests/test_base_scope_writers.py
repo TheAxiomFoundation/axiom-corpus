@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+import zipfile
 from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,6 +19,7 @@ from scripts import (
     repair_us_release_source_references,
     slim_us_recovery_statutes,
 )
+from scripts.repro import us_usc_119_162
 from scripts.self_contain_usc_scope import self_contain_scope
 from tests.test_corpus_usc import SAMPLE_USLM
 
@@ -392,6 +394,56 @@ def test_repair_checks_discovered_targets(tmp_path, monkeypatch, stage):
     with pytest.raises(ValueError, match="base scopes.*us/statute/other"):
         _repair(repo, monkeypatch, "", reports=iter(reports))
     assert _tree(repo) == before
+
+
+def test_rebuild_checks_copy_destination(tmp_path, monkeypatch):
+    rebuild = us_usc_119_162
+    run = rebuild.SCOPES["26"][0]
+    monkeypatch.setitem(rebuild.SCOPES, "26", (run, "32"))
+    version = run + "-title-26"
+    repo = _checkout(tmp_path, layer="base", key_scope=("us", "statute", version))
+    for base in (tmp_path / "scratch", repo / "data/corpus"):
+        saved = base / "sources/us/statute" / version / "olrc" / f"xml_usc26@{rebuild.POINT}.zip"
+        saved.parent.mkdir(parents=True)
+        with zipfile.ZipFile(saved, "w") as archive:
+            archive.writestr("usc26.xml", SAMPLE_USLM)
+        before = _tree(base)
+        if base == repo / "data/corpus":
+            monkeypatch.setattr(rebuild, "ensure_corpus_paths", _stop)
+            with pytest.raises(ValueError, match=f"base scopes.*{version}"):
+                rebuild.build("26", base=base)
+            assert _tree(base) == before
+        else:
+            rebuild.build("26", base=base)
+            once = _tree(base)
+            assert len(once) == len(before) + 3
+            rebuild.build("26", base=base)
+            assert _tree(base) == once
+
+
+def test_rebuild_rechecks_after_scratch_work(tmp_path, monkeypatch):
+    rebuild = us_usc_119_162
+    repo = _checkout(tmp_path, layer="primary")
+    base = repo / "data/corpus"
+    monkeypatch.setitem(rebuild.SCOPES, "26", ("run", "32"))
+    version = "run-title-26"
+    saved = base / "sources/us/statute" / version / "olrc" / f"xml_usc26@{rebuild.POINT}.zip"
+    saved.parent.mkdir(parents=True)
+    with zipfile.ZipFile(saved, "w") as archive:
+        archive.writestr("usc26.xml", SAMPLE_USLM)
+    backup = tmp_path / "backup"
+    backup.write_text("original")
+    store = CorpusArtifactStore(base)
+
+    def finish(*args, **kwargs):
+        self_contain_scope(*args, **kwargs)
+        store.provisions_path("us", "statute", version).hardlink_to(backup)
+
+    monkeypatch.setattr(rebuild, "self_contain_scope", finish)
+    with pytest.raises(ValueError, match="shares its file"):
+        rebuild.build("26", base=base)
+    assert backup.read_text() == "original"
+    assert not store.inventory_path("us", "statute", version).exists()
 
 
 @pytest.mark.parametrize("kind", ["inventory", "source"])
