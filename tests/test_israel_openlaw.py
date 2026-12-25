@@ -2684,7 +2684,40 @@ def test_a_start_date_and_a_defect_reach_only_their_section(tmp_path: Path) -> N
         assert not {"effective_date", "source_defects"} & set(_metadata(row))
 
 
+def test_a_schedule_start_date_reaches_only_the_row_it_names(tmp_path: Path) -> None:
+    for name in ("plain", "dated"):
+        (tmp_path / name).mkdir()
+    plain = _extract(tmp_path / "plain", _sample_mapping())
+    dated = _extract(
+        tmp_path / "dated",
+        _sample_mapping(
+            schedule_start_dates=[
+                {
+                    "row": "schedule-p1/item-a",
+                    "effective_date": "2026-01-01",
+                    "basis": "Section 21 says so.",
+                }
+            ]
+        ),
+    )
+
+    assert list(dated) == list(plain)
+    named = "il/statute/sample-ordinance/schedule-p1/item-a"
+    assert _metadata(dated[named]) == {
+        **_metadata(plain[named]),
+        "effective_date": "2026-01-01",
+        "effective_basis": "Section 21 says so.",
+    }
+    # The schedule above it, and every other row, keeps no date.
+    for path in set(plain) - {named}:
+        assert _metadata(dated[path]) == _metadata(plain[path])
+    assert {path: row.body for path, row in dated.items()} == {
+        path: row.body for path, row in plain.items()
+    }
+
+
 _START = {"section": "2", "effective_date": "2025-01-01", "basis": "Section 1."}
+_ROW_START = {"row": "schedule-p1", "effective_date": "2025-01-01", "basis": "Section 1."}
 _DEFECT = {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should read 121."}
 
 
@@ -2705,6 +2738,17 @@ _DEFECT = {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should r
         ({"section_start_dates": [{**_START, "basis": " "}]}, "non-empty basis"),
         ({"section_start_dates": [{**_START, "section": "3"}]}, "names section '3'"),
         ({"section_start_dates": [_START], "emit_sections": ["103כ"]}, "does not emit: 2"),
+        ({"schedule_start_dates": _ROW_START}, "list of mappings"),
+        ({"schedule_start_dates": [_ROW_START, _ROW_START]}, "names a row twice"),
+        ({"schedule_start_dates": [{**_ROW_START, "effective_date": "2025"}]}, "isoformat"),
+        ({"schedule_start_dates": [{**_ROW_START, "basis": " "}]}, "non-empty basis"),
+        ({"schedule_start_dates": [{**_ROW_START, "row": "schedule-p2"}]}, "no schedule row"),
+        # A section takes its date from section_start_dates, by its printed number.
+        ({"schedule_start_dates": [{**_ROW_START, "row": "section-2"}]}, "no schedule row"),
+        (
+            {"schedule_start_dates": [_ROW_START], "emit_sections": ["2"]},
+            "nothing to date",
+        ),
         ({"source_defects": [_DEFECT], "emit_sections": ["103כ"]}, "does not emit: 2"),
         # A corrected page, or a mistyped quotation, is not the recorded defect.
         ({"source_defects": [{**_DEFECT, "printed": "סעיף 121ג"}]}, "exactly once"),

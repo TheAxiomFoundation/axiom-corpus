@@ -17,7 +17,8 @@ parsed before the first artifact is written.
 An earlier text of the same page is a separate instrument with its own slug, such
 as ``income-tax-ordinance-as-of-2025-12-31``.  Its manifest pins the page revision
 (``source_revision_id``) and can write only the sections that differ
-(``emit_sections``), with the day each applies from (``section_start_dates``).
+(``emit_sections``), with the day each applies from (``section_start_dates``, and
+``schedule_start_dates`` for a schedule or a part of one).
 
 Structure of the source markup (``div#law-content``):
 
@@ -349,6 +350,28 @@ class IsraelOpenLawSectionStart:
 
 
 @dataclass(frozen=True)
+class IsraelOpenLawScheduleStart:
+    """The day from which one schedule row's captured wording applies, and why.
+
+    ``row`` is the citation path below the instrument, such as ``schedule-j/sign-1``.
+    A schedule's heading and its table are separate rows, and a date on one says
+    nothing about the other, so the manifest names each row it dates.
+    """
+
+    row: str
+    effective_date: str
+    basis: str
+
+    @classmethod
+    def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        return cls(
+            row=_required_text(data, "row"),
+            effective_date=_required_iso_date(data, "effective_date"),
+            basis=_required_text(data, "basis"),
+        )
+
+
+@dataclass(frozen=True)
 class IsraelOpenLawSourceDefect:
     """A line the page prints wrongly, kept as printed and flagged on its row."""
 
@@ -398,6 +421,7 @@ class IsraelOpenLawSource:
     # The page is still parsed whole and its counts still checked.
     emit_sections: tuple[str, ...] = ()
     section_start_dates: tuple[IsraelOpenLawSectionStart, ...] = ()
+    schedule_start_dates: tuple[IsraelOpenLawScheduleStart, ...] = ()
     source_defects: tuple[IsraelOpenLawSourceDefect, ...] = ()
 
     @classmethod
@@ -555,6 +579,18 @@ class IsraelOpenLawSource:
         start_sections = [item.section for item in starts]
         if len(set(start_sections)) != len(start_sections):
             raise ValueError(f"Israel source {source_id} section_start_dates names a section twice")
+        schedule_starts = tuple(
+            IsraelOpenLawScheduleStart.from_mapping(row)
+            for row in _mapping_rows(data, "schedule_start_dates", source_id)
+        )
+        start_rows = [item.row for item in schedule_starts]
+        if len(set(start_rows)) != len(start_rows):
+            raise ValueError(f"Israel source {source_id} schedule_start_dates names a row twice")
+        if schedule_starts and emit_sections:
+            raise ValueError(
+                f"Israel source {source_id} emit_sections writes no schedule row, so "
+                "schedule_start_dates has nothing to date"
+            )
         defects = tuple(
             IsraelOpenLawSourceDefect.from_mapping(row)
             for row in _mapping_rows(data, "source_defects", source_id)
@@ -597,6 +633,7 @@ class IsraelOpenLawSource:
                 unicodedata.normalize("NFC", item.strip()) for item in emit_sections
             ),
             section_start_dates=starts,
+            schedule_start_dates=schedule_starts,
             source_defects=defects,
         )
 
@@ -2337,7 +2374,7 @@ def _with_section_facts(
     source: IsraelOpenLawSource,
     provisions: Sequence[IsraelOpenLawProvision],
 ) -> tuple[IsraelOpenLawProvision, ...]:
-    """Put the manifest's start dates and printed defects on their sections.
+    """Put the manifest's start dates and printed defects on their rows.
 
     A section printed in two versions is refused: the manifest names it by its
     number, which does not say which version is meant.
@@ -2361,6 +2398,26 @@ def _with_section_facts(
             start.section,
             "section_start_dates",
             {"effective_date": start.effective_date, "effective_basis": start.basis},
+        )
+    schedule_rows = {
+        provision.citation_path: index
+        for index, provision in enumerate(noted)
+        if provision.citation_path.startswith(f"{source.document_citation_path}/schedule-")
+    }
+    for schedule_start in source.schedule_start_dates:
+        index = schedule_rows.get(f"{source.document_citation_path}/{schedule_start.row}")
+        if index is None:
+            raise ValueError(
+                f"Israel source {source.source_id} schedule_start_dates names row "
+                f"{schedule_start.row!r}, which is no schedule row of the page"
+            )
+        noted[index] = replace(
+            noted[index],
+            metadata={
+                **noted[index].metadata,
+                "effective_date": schedule_start.effective_date,
+                "effective_basis": schedule_start.basis,
+            },
         )
     for ident in dict.fromkeys(defect.section for defect in source.source_defects):
         defects = [defect for defect in source.source_defects if defect.section == ident]
