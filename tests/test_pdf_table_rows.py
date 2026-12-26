@@ -1666,7 +1666,9 @@ def test_refusal_preserves_accepted_files(tmp_path: Path, second_document: bool)
     if second_document:
         blank = tmp_path / "blank.pdf"
         blank.write_bytes(_pdf())
-        options = LINES.replace("306", "360") + f"""  - source_id: blank
+        options = (
+            LINES.replace("306", "360")
+            + f"""  - source_id: blank
     jurisdiction: us
     document_class: guidance
     title: Blank
@@ -1674,6 +1676,7 @@ def test_refusal_preserves_accepted_files(tmp_path: Path, second_document: bool)
     local_path: {blank}
     citation_path: us/guidance/blank
 """
+        )
         message = "1 of 2 official documents refused"
 
     with pytest.raises(ValueError, match=message):
