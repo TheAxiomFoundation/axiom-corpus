@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-26-medicare-part-b-premiums-2027.json",
+      "sha256": "d86b0a48ca3183982d2d7296153b4e01102025ee7c1fa8764ebd040bbfd40c5a"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-26-medicare-part-b-premiums-2027.json",
+      "sha256": "4c26a449e26ad8667d62e364bedc3653717fffcba661648add8ca0d1401a347d"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-26-medicare-part-b-premiums-2027.jsonl",
+      "sha256": "60554f117457d19e97cd06ebbb616ca98fa1fa3ab5d9ea3643deecbb19fcb42c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-medicare-part-b-premiums-2027/official-documents/us-cms-cy2027-part-b-premiums-by-income.pdf",
+      "sha256": "62ffe8771eb2131e01350b30c85c39c3ba8dd8ea673d2a28678341d047dc3d1f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0dc4ff9e794a15f581509b53ad762691460cf5af",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-medicare-part-b-premiums-2027 --manifest manifests/us-cms-part-b-premiums-2027.yaml (run note: docs/ingest-runs/2026-12-26-medicare-part-b-premiums-2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-26T16:38:01.849763+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GqUVc1s0kl6xSApOZ3RIpL0enmWCqkfh23jNsdY8HSkHw4UV2RlVY0Nzv9XsQJHciA5l5kAQzzpyywBjm+ZvCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-medicare-part-b-premiums-2027"
+}
