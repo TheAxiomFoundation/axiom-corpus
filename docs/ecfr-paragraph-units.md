@@ -85,8 +85,8 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    `renderer_page_has_an_invalid_paragraph_id`, `paragraph_holds_a_table`).
    A top-level paragraph whose block holds any `table` element is refused,
    whatever the table holds: the stored body's `|` cell separators are not
-   checked against the cells (fail closed). "Policy knobs" below names one
-   option that checks them, and one for an id printed twice.
+   checked against the cells (fail closed). "Policy knobs" below has the two
+   exceptions: a table that a key names, and an id printed twice.
    Every character the comparison leaves out, other than white space, must
    belong to exactly one own span, or the top-level paragraph is refused. A
    `|` is any character whose NFKC form holds one (U+FF5C, for example). A
@@ -231,34 +231,39 @@ every size and depth. A row is cheap and the encoder picks its targets, so a
 size floor would only make the set of citable paragraphs depend on an
 arbitrary number.
 
-Two more options admit paragraphs that rule 2 refuses. They are off by
-default, so a scope built without them comes out the same. A key of
-`scripts/repro/ecfr_paragraph_successors.py` names the options it uses, and a
-later run over its rows has to use them too.
+Two exceptions admit paragraphs that rule 2 refuses. A scope built without them
+comes out the same. A key of `scripts/repro/ecfr_paragraph_successors.py` names
+the ones it uses, and a later run over its rows has to use them too.
 
-- `checked_tables`: a paragraph with a table is admitted if the stored body
-  separates the table as the page does. One `|` stands between two cells of a
-  row, a line break stands before and after each row, neither stands inside a
-  cell, and the run holds no other `|`. A table with an empty cell, a cell
-  that prints a `|`, or a paragraph block inside a cell stays refused.
+- `checked_tables` names single tables: the citation path of the paragraph that
+  holds the table, its rows and its columns. Every other table refuses its
+  paragraph. The named table passes in one plain form:
+  - every place of the grid has its own cell with text, no cell holds a heading
+    or a paragraph block, and the table ends its paragraph's text;
+  - the stored body has ` | ` between two cells of a row, one line feed between
+    two rows, an empty line before and after the table, and nothing but spaces
+    inside a cell.
+
+  The evidence doesn't record `rowspan` or `colspan`. So whoever adds a table to
+  a key reads its rows and columns on eCFR's page: with a merged cell, a place
+  of the grid has no cell of its own, and the table is refused.
 - `merge_repeated_ids`: an id below a top-level paragraph that eCFR prints
   twice names no single text. It gets no row, and neither do the paragraphs
   below it. Their text belongs to the own spans of the nearest paragraph
-  above. The run report names such ids in the section's `detail`. A top-level
-  id printed twice stays refused.
+  above. The run report names the repeated id in the section's `detail`. A
+  top-level id printed twice stays refused.
 
 Both serve 7 CFR 273.8 (key `snap-273-8-e-h`). There eCFR prints the id
 `(e)(2)(iv)` twice, for "Any other retirement plan or arrangement" and "Any
-other retirement account", and (h)(4) holds a table. The key builds on the same
-section-text scope as `snap-273-2-8-text` and adds 65 rows, for (e), (h) and
-the paragraphs below them. Every row of the `snap-273-2-8-text` successor keeps
-its path, id, text and spans. The rows of (f), (g) and (i) get a new `ordinal`,
-because (e) now stands before them. A release selects this successor in place
-of the other one.
+other retirement account", and (h)(4) holds a table of six rows and two columns.
+The key builds on the same section-text scope as `snap-273-2-8-text` and adds 65
+rows, for (e), (h) and the paragraphs below them. Every row of the
+`snap-273-2-8-text` successor keeps its path, id, text and spans.
 
-With `checked_tables`, 273.18(b), (d), (f), (g) and (k) would get rows too. No
-key builds them yet. 273.18(c) and (e) stay refused: their tables have empty
-cells.
+`ordinal` counts the paragraph rows of a section from 0, so rows that stand
+after new ones move: in 273.8 the 18 rows of (f) and (g) by 56, for (e), and the
+three rows of (i) by 65, for (e) and (h). A release selects this successor in
+place of the other one.
 
 ## Row shape
 

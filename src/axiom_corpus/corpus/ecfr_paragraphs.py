@@ -48,6 +48,9 @@ supplied, and they must still equal, field by field, the rows that the section
 body and that evidence give. Every such row must lie below the section its
 ``assertion_frontier`` names (:func:`materialize_paragraph_records`).
 
+Two exceptions can be asked for, both in :class:`ParagraphPolicy`: a table that
+a build names, and an id below a top-level paragraph that eCFR prints twice.
+
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
 """
@@ -58,7 +61,6 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -781,8 +783,8 @@ class SectionAlignment:
     blocks: tuple[BlockSpan, ...]
     refused: tuple[tuple[str, str], ...]
     top_level: tuple[str, ...]
-    #: For each block of an admitted paragraph, the paragraph whose row holds its text.
-    holder: Mapping[str, str] = field(default_factory=dict)
+    #: Ids that eCFR prints more than once inside the admitted paragraphs.
+    repeated: tuple[str, ...] = ()
 
 
 @dataclass
@@ -802,7 +804,7 @@ def align_section(
     body: str,
     evidence: SectionParagraphIds,
     *,
-    checked_tables: bool = False,
+    checked_tables: Sequence[tuple[str, int, int]] = (),
     merge_repeated_ids: bool = False,
 ) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
@@ -836,26 +838,38 @@ def align_section(
             return False
         return not normalize_text(gap(k), keep_pipes=True)
 
-    def faithful_table(begin: int, run: TextRun) -> bool:
-        """The body separates a table's cells and rows as the page does.
+    grids = {path: (rows, columns) for path, rows, columns in checked_tables}
 
-        One ``|`` stands between two cells of a row, a line break before and
-        after each row, neither inside a cell, and no other ``|`` in the run.
+    def grid(owner: str) -> tuple[int, int]:
+        """Rows and columns of the table that the policy names in ``owner``."""
+        return grids.get(f"{evidence.citation_path}/{owner}", (0, 0))
+
+    def faithful_table(begin: int, run: TextRun) -> bool:
+        """The run ends with a plain table, written in the body as the adapter writes one.
+
+        ``" | "`` stands between two cells of a row, one line feed between two
+        rows, an empty line before and after the table, and nothing but spaces
+        inside a cell. The run has no other ``|``.
         """
+        columns = grid(run.owner)[1]
         marks: dict[int, str] = {}
+        at = run.table_cells[0][0]
         for index, (start, end, table, row) in enumerate(run.table_cells):
-            same_row = index > 0 and run.table_cells[index - 1][1:] == (start, table, row)
-            marks.update(dict.fromkeys(range(start + 1, end), ""))
-            marks.update({start: _PIPE if same_row else "\n", end: "\n"})
-        for k in range(run.chars + 1):
-            between, mark = gap(begin + k), marks.get(k)
-            if normalize_text(between, keep_pipes=True) != (_PIPE if mark == _PIPE else ""):
+            if (start, table, row) != (at, 0, index // columns):
                 return False
-            if begin + k == len(normal):
-                continue
-            if mark is not None and ("\n" in between) != (mark == "\n"):
-                return False
-        return run.pipes_digest is None
+            marks[start] = " | " if index % columns else "\n" if index else "\n\n"
+            at = end
+        after, table_start = begin + run.chars, min(marks)
+        return (
+            run.pipes_digest is None
+            and at == run.chars
+            and (after == len(normal) or gap(after) == "\n\n")
+            and not any(normalize_text(gap(begin + k), keep_pipes=True) for k in range(table_start))
+            and all(
+                gap(begin + k) == marks[k] if k in marks else not gap(begin + k).strip(" ")
+                for k in range(table_start, run.chars)
+            )
+        )
 
     def faithful_pipes(begin: int, stop: int, run: TextRun) -> bool:
         """Every ``|`` inside a run is the page's own.
@@ -913,24 +927,27 @@ def align_section(
         else:
             groups.append(_Group(key, [(index, run)]))
     seen_keys: set[str] = set()
-    cells: Counter[str] = Counter()
     for group in groups:
         if group.key and group.key in seen_keys:
             refused.setdefault(group.key, REASON_SPLIT_BLOCK)
         seen_keys.add(group.key)
-        if group.key:
-            cells[group.key] += sum(len(run.table_cells) for _, run in group.runs)
+        for run in (run for _, run in group.runs if group.key and run.table_cells):
+            # A named table lies whole in one run of its paragraph, so no cell
+            # holds a heading or a paragraph block.
+            rows, columns = grid(run.owner)
+            if run.heading or len(run.table_cells) != rows * columns:
+                refused.setdefault(group.key, REASON_TABLE)
     # Any table element in a top-level paragraph's block refuses it, whatever
-    # text the table holds (an empty table, a table of "|" only), unless its
-    # cells are to be checked: then each must hold text that a run records.
+    # text the table holds (an empty table, a table of "|" only). Only a table
+    # that the policy names passes, if every place of its grid has its own cell
+    # with text: a merged, empty or self-closing cell leaves a place without one.
     for owner, _, table_rows in evidence.tables:
         if owner:
-            sizes = [stop - start for row in table_rows for start, stop in row]
-            if not (checked_tables and sizes and all(sizes)):
+            rows, columns = grid(owner)
+            if not rows or [
+                [stop > start for start, stop in row] for row in table_rows
+            ] != [[True] * columns] * rows:
                 refused.setdefault(owner.split("/")[0], REASON_TABLE)
-            cells[owner.split("/")[0]] -= len(sizes)
-    for key in (key for key, unseen in cells.items() if unseen):
-        refused.setdefault(key, REASON_TABLE)
 
     previous_end: int | None = 0
     for group in groups:
@@ -961,11 +978,12 @@ def align_section(
                     group.reason = REASON_TEXT_DIFFERS
                     break
                 matched_runs.append((run_index, run))
-                if run.table_cells and not faithful_table(cursor, run):
+                named_table = bool(run.table_cells) and grid(run.owner) != (0, 0)
+                if named_table and not faithful_table(cursor, run):
                     refused.setdefault(group.key, REASON_TABLE)
                 if (
                     run.chars == 0  # a run of "|" only: no place in the body to map
-                    or not (run.table_cells or faithful_pipes(cursor, cursor + run.chars, run))
+                    or not (named_table or faithful_pipes(cursor, cursor + run.chars, run))
                     or not faithful_edge(cursor)
                 ):
                     group.reason = REASON_UNFAITHFUL_EDGE
@@ -1007,7 +1025,7 @@ def align_section(
         if paragraph_id not in seen_keys:
             refused.setdefault(paragraph_id, REASON_EMPTY_BLOCK)
 
-    flush = set(evidence.flush_paragraph_ids)
+    flush = {holder[pid] for pid in evidence.flush_paragraph_ids if pid in holder}
     blocks: list[BlockSpan] = []
     for group in groups:
         if not group.key or group.key in refused:
@@ -1061,7 +1079,9 @@ def align_section(
             for key in sorted(refused, key=lambda key: (order.get(key, len(order)), key))
         ),
         top_level=top_level,
-        holder={pid: held_by for pid, held_by in holder.items() if pid.split("/")[0] not in refused},
+        repeated=tuple(
+            pid for pid, count in counts.items() if count > 1 and pid.split("/")[0] not in refused
+        ),
     )
 
 
@@ -1085,9 +1105,11 @@ class ParagraphPolicy:
 
     min_section_chars: int = 0
     max_depth: int | None = None
-    #: Admit a paragraph with a table if every cell and row stands in the body
-    #: as on the page: cells apart by one ``|``, rows by a line break.
-    checked_tables: bool = False
+    #: The tables to check instead of refusing their paragraph, each as the
+    #: citation path of the paragraph that holds it, its rows and its columns.
+    #: The evidence doesn't record ``rowspan`` or ``colspan``, so the grid is
+    #: read on the page; a cell for every place of it means none is merged.
+    checked_tables: tuple[tuple[str, int, int], ...] = ()
     #: An id below a top-level paragraph that eCFR prints twice names no single
     #: text. It gets no row; its text belongs to the paragraph above it.
     merge_repeated_ids: bool = False
@@ -1097,6 +1119,8 @@ class ParagraphPolicy:
             raise ValueError("min_section_chars must be >= 0")
         if self.max_depth is not None and self.max_depth < 0:
             raise ValueError("max_depth must be >= 0 or None")
+        if any(rows < 1 or columns < 1 for _, rows, columns in self.checked_tables):
+            raise ValueError("a checked table has at least one row and one column")
 
 
 @dataclass(frozen=True)
@@ -1167,7 +1191,6 @@ def section_paragraph_units(
         if alignment.refused
         else STATUS_ALL_CONFIRMED
     )
-    merged = [pid for pid, held_by in alignment.holder.items() if held_by != pid]
     return units, SectionOutcome(
         citation_path=path,
         body_chars=len(body),
@@ -1175,7 +1198,11 @@ def section_paragraph_units(
         published=len(evidence.paragraph_ids),
         units=len(units),
         refused=alignment.refused,
-        detail=f"eCFR prints the id twice, no row: {', '.join(merged)}" if merged else None,
+        detail=(
+            "printed more than once, so no row at or below: " + ", ".join(alignment.repeated)
+            if alignment.repeated
+            else None
+        ),
     )
 
 

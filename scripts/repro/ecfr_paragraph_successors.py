@@ -36,7 +36,7 @@ import os
 import shutil
 from collections import Counter
 from copy import deepcopy
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -96,7 +96,12 @@ SCOPES: dict[str, dict[str, Any]] = {
     "snap-273-8-e-h": {
         "old": _SNAP_273_TEXT_2_8,
         "new": f"{_SNAP_273_TEXT_2_8}-r2026-12-26-ecfr-paragraphs",
-        "policy": {"checked_tables": True, "merge_repeated_ids": True},
+        # The table in (h)(4) has six rows and two columns on eCFR's page, no
+        # cell merged.
+        "policy": {
+            "checked_tables": (("us/regulation/7/273/8/h/4", 6, 2),),
+            "merge_repeated_ids": True,
+        },
     },
     "title-26-part-1": {
         "old": _TITLE_26_PART_1,
@@ -387,7 +392,11 @@ def build(
             "retrieved": list(evidence.retrieved_dates),
             "sections": len(evidence.sections),
         },
-        "policy": asdict(policy),
+        "policy": {
+            "min_section_chars": policy.min_section_chars,
+            "max_depth": policy.max_depth,
+            **SCOPES[key].get("policy", {}),
+        },
         "predecessor_rows": len(original),
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),
