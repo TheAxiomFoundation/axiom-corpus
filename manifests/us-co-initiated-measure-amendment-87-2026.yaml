@@ -1,0 +1,130 @@
+# Colorado's graduated income tax from 2027, adopted November 3, 2026. Run note: docs/ingest-runs/2026-12-26-co-amendment-87.md.
+version: 2026-12-26-co-amendment-87
+documents:
+- source_id: us-co-2026-amendment-87-final-text
+  jurisdiction: us-co
+  document_class: statute
+  title: 'Colorado Amendment 87 of 2026 (Initiative 2025-2026 #195), final text'
+  source_url: https://www.sos.state.co.us/pubs/elections/Initiatives/titleBoard/filings/2025-2026/195Final.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us-co/statute/initiated-measures/2026/amendment-87
+  extraction:
+    page_citation_prefix: page
+    amendment_markup: true
+  metadata:
+    primary_source: true
+    source_authority: Colorado Secretary of State
+    document_subtype: initiated_measure
+    initiative_number: '2025-2026 #195'
+    ballot_number: Amendment 87
+    expression_date_note: The new rates count for taxable years commencing on or after January 1, 2027, as the text says. The measure prints no effective date of its own. Article V, section 1(4)(a) of the constitution puts an approved measure in force from the Governor's declaration of the vote, not later than thirty days after the vote has been canvassed. The Secretary of State certified the votes on November 27, 2026.
+    adoption: 'Adopted at the general election of November 3, 2026: Yes 1,372,882 (51.72 %), No 1,281,592 (48.28 %).'
+    adoption_source: Statewide abstract of votes cast, certified by the Secretary of State on November 27, 2026, file pages 1 and 47
+    adoption_source_url: https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf
+    adoption_source_sha256: c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549
+    ballot_number_source_url: https://www.coloradosos.gov/pubs/elections/Initiatives/ballot/contacts/2026.html
+    text_note: Struck words stand between [- and -]. New words are in capitals, as printed.
+    source_sha256: d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802
+    run_note: docs/ingest-runs/2026-12-26-co-amendment-87.md
+- source_id: us-co-2026-amendment-87-section-3
+  jurisdiction: us-co
+  document_class: statute
+  title: 'Colorado Amendment 87 of 2026 (Initiative 2025-2026 #195), section 3: C.R.S. 39-22-104, income tax imposed on individuals, estates, and trusts'
+  source_url: https://www.sos.state.co.us/pubs/elections/Initiatives/titleBoard/filings/2025-2026/195Final.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us-co/statute/initiated-measures/2026/amendment-87-section-3
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 3
+      end_page: 5
+      start_at_pattern: ^39-22-104\. Income tax imposed on individuals, estates, and trusts
+      stop_at_pattern: ^SECTION 4\.
+    drop_line_patterns:
+    - ^\d$
+    section_heading_pattern: '^(?:preference performance statement - legislative declaration - definitions - repeal\. )?(?P<label>\(1\.7\)\(c\)|\(1\.8\)\(a\)|\(b\)(?= FOR PURPOSES)|\(2\)(?= Prior to))(?: (?P<body>.+))?$'
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    section_citation_suffix_replacements:
+      (1.7)(c): 1.7-c
+      (1.8)(a): 1.8-a
+      (b): 1.8-b
+      (2): '2'
+    paragraph_start_pattern: '^\((?:I|II|III|IV|V|VI)\) FOR '
+    join_line_end_hyphens: true
+    text_replacements:
+      (1.5), or (1.7),: (1.5), (1.7),
+  metadata:
+    primary_source: true
+    source_authority: Colorado Secretary of State
+    document_subtype: initiated_measure
+    initiative_number: '2025-2026 #195'
+    ballot_number: Amendment 87
+    expression_date_note: The new rates count for taxable years commencing on or after January 1, 2027, as the text says. The measure prints no effective date of its own. Article V, section 1(4)(a) of the constitution puts an approved measure in force from the Governor's declaration of the vote, not later than thirty days after the vote has been canvassed. The Secretary of State certified the votes on November 27, 2026.
+    adoption: 'Adopted at the general election of November 3, 2026: Yes 1,372,882 (51.72 %), No 1,281,592 (48.28 %).'
+    adoption_source: Statewide abstract of votes cast, certified by the Secretary of State on November 27, 2026, file pages 1 and 47
+    adoption_source_url: https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf
+    adoption_source_sha256: c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549
+    ballot_number_source_url: https://www.coloradosos.gov/pubs/elections/Initiatives/ballot/contacts/2026.html
+    amends: 'C.R.S. 39-22-104: amends (1.7)(c) and (2), adds (1.8)'
+    amendment_targets:
+    - us-co/statute/39/39-22-104/1.7/c
+    - us-co/statute/39/39-22-104/1.8
+    - us-co/statute/39/39-22-104/2
+    commencement_date: '2027-01-01'
+    commencement_citation_path: us-co/statute/initiated-measures/2026/amendment-87-section-3/1.8-a
+    text_note: New words are in capitals, as printed. The one struck word, "or" before "(1.7)" in subsection (2), is left out; the row of the whole measure marks it.
+    source_sha256: d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802
+    run_note: docs/ingest-runs/2026-12-26-co-amendment-87.md
+- source_id: us-co-2026-amendment-87-section-4
+  jurisdiction: us-co
+  document_class: statute
+  title: 'Colorado Amendment 87 of 2026 (Initiative 2025-2026 #195), section 4: C.R.S. 39-22-301, corporate tax imposed'
+  source_url: https://www.sos.state.co.us/pubs/elections/Initiatives/titleBoard/filings/2025-2026/195Final.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us-co/statute/initiated-measures/2026/amendment-87-section-4
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 5
+      end_page: 6
+      start_at_pattern: ^39-22-301\. Corporate tax imposed
+      stop_at_pattern: ^SECTION 5\.
+    drop_line_patterns:
+    - ^\d$
+    section_heading_pattern: ^(?:39-22-301\. Corporate tax imposed – repeal\. )?(?P<label>\(1\)\(d\)\(I\)\([KL]\))\.? (?P<body>.+)$
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    section_citation_suffix_replacements:
+      (1)(d)(I)(K): 1-d-i-k
+      (1)(d)(I)(L): 1-d-i-l
+    paragraph_start_pattern: '^\((?:i|ii|iii|iv|v|vi)\) FOR '
+    join_line_end_hyphens: true
+  metadata:
+    primary_source: true
+    source_authority: Colorado Secretary of State
+    document_subtype: initiated_measure
+    initiative_number: '2025-2026 #195'
+    ballot_number: Amendment 87
+    expression_date_note: The new rates count for taxable years commencing on or after January 1, 2027, as the text says. The measure prints no effective date of its own. Article V, section 1(4)(a) of the constitution puts an approved measure in force from the Governor's declaration of the vote, not later than thirty days after the vote has been canvassed. The Secretary of State certified the votes on November 27, 2026.
+    adoption: 'Adopted at the general election of November 3, 2026: Yes 1,372,882 (51.72 %), No 1,281,592 (48.28 %).'
+    adoption_source: Statewide abstract of votes cast, certified by the Secretary of State on November 27, 2026, file pages 1 and 47
+    adoption_source_url: https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf
+    adoption_source_sha256: c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549
+    ballot_number_source_url: https://www.coloradosos.gov/pubs/elections/Initiatives/ballot/contacts/2026.html
+    amends: 'C.R.S. 39-22-301: amends (1)(d)(I)(K), adds (1)(d)(I)(L)'
+    amendment_targets:
+    - us-co/statute/39/39-22-301/1/d/I/K
+    - us-co/statute/39/39-22-301/1/d/I/L
+    commencement_date: '2027-01-01'
+    commencement_citation_path: us-co/statute/initiated-measures/2026/amendment-87-section-4/1-d-i-l
+    text_note: New words are in capitals, as printed. Section 4 strikes no words.
+    source_sha256: d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802
+    run_note: docs/ingest-runs/2026-12-26-co-amendment-87.md
