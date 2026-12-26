@@ -1544,6 +1544,68 @@ def test_a_number_drawn_between_two_tables_has_to_be_listed_if_one_moves() -> No
     assert body == "Limits at 130%\n\nSize Amount\n1 $306\n2 $562\n\n3 $808"
 
 
+def test_with_sort_text_the_order_is_that_of_the_sorted_page() -> None:
+    # Three baselines two points apart: sort_text joins them in another way than the rows.
+    content = _pdf(
+        _Table((72, 160, 260), 100, [("Size", "Amount"), ("1", "$306")]),
+        (300, 134.5, "$50"),
+        (400, 130, "a month"),
+    )
+    assert _bodies(content, sort_text=True) == ["Size Amount 1 $306 $50 a month"]
+    listed = ["Size Amount", "1 $306"]
+
+    with pytest.raises(ValueError, match=r"line 'a month \$50', but table_row_text does not"):
+        _bodies(content, sort_text=[1], table_rows=[1], table_row_text={1: listed})
+
+
+def test_the_text_between_two_tables_is_one_line() -> None:
+    content = _pdf(
+        (72, 40, "Standard deductions"),
+        (72, 72, "These amounts apply", "from October 1."),
+        _Table((72, 160, 260), 100, SIZES),
+        (72, 200, "Net"),
+        _Table((72, 160, 260), 210, [("Size", "Amount"), ("", "$7")]),
+    )
+    # The same column heads stand over both tables, so nobody can list them.
+    text = "Standard deductions These amounts apply from October 1."
+    listed = [text, "1 $306", "2 $562", "Net", "| $7"]
+
+    (body,) = _bodies(content, table_rows=[1], table_row_text={1: listed})
+
+    assert body == (f"{text}\n\nSize Amount\n1 $306\n2 $562\n\nNet\n\nSize Amount\n| $7")
+
+
+def test_a_figure_that_only_changes_places_with_later_words_has_moved() -> None:
+    rows = [("Size", "$306")]
+    content = _pdf(_Table((72, 160, 260), 100, rows), (72, 72, "130%"))
+    assert _bodies(content) == ["Size $306 130%"]
+
+    with pytest.raises(ValueError, match="line '130%', but table_row_text does not"):
+        _bodies(content, table_rows=[1], table_row_text={1: ["Size $306"]})
+
+
+def test_a_figure_between_two_tables_that_change_places_has_moved() -> None:
+    # The same number of words stands before it, but other ones.
+    content = _pdf(
+        _Table((72, 160, 260), 250, [("Net", "$7")]),
+        (72, 200, "130%"),
+        _Table((72, 160, 260), 100, [("Gross", "$9")]),
+    )
+    rows = ["Gross $9", "Net $7"]
+    assert _bodies(content) == ["Net $7 130% Gross $9"]
+
+    with pytest.raises(ValueError, match="line '130%', but table_row_text does not"):
+        _bodies(content, table_rows=[1], table_row_text={1: rows})
+
+
+def test_the_bars_of_a_row_do_not_move_the_figures_after_it() -> None:
+    content = _pdf(_Table((72, 160, 260, 360), 100, [("2", "", "$9")]), (72, 200, "Page 7"))
+
+    (body,) = _bodies(content, table_rows=[1], table_row_text={1: ["2 |  | $9"]})
+
+    assert body == "2 |  | $9\n\nPage 7"
+
+
 def test_moved_words_without_a_number_need_not_be_listed() -> None:
     content = _pdf((72, 300, "Paid each month."), _Table((72, 160, 260), 100, SIZES))
     listed = {1: ["1 $306", "2 $562"]}

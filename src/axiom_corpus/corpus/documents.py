@@ -2331,15 +2331,13 @@ _PDF_CELL_SUM = re.compile(r"[$£€]\s?[\d.,]+")
 class _PdfWords(NamedTuple):
     """Words that stand together on one printed line; an empty text is a blank line.
 
-    ``bars`` counts the bars in the text that the reader put between cells. ``drawn`` holds
-    the places that the words have in the drawing order of the page.
+    ``bars`` counts the bars in the text that the reader put between cells.
     """
 
     text: str
     box: _PdfRect
     baseline: float
     bars: int = 0
-    drawn: tuple[int, ...] = ()
 
     def texts(self) -> list[str]:
         return [self.text]
@@ -2434,12 +2432,11 @@ def _pdf_page_table_paragraphs(
     tables.sort(key=lambda table: (table.box[1], table.box[0]))
     outside: list[_PdfWords] = []
     waiting: list[_PdfTable] = []
-    pieces: list[_PdfWords] = []
+    before_rows: list[str] = []  # the words in their order without table_rows
     for block in blocks:
         for line in block["lines"]:
             for owner, words in _pdf_line_words_by_cell(line, tables):
-                words = words._replace(drawn=(len(pieces),))
-                pieces.append(words)
+                before_rows.extend(words.text.split())
                 if owner is None:
                     outside.append(words)
                     for table in waiting:
@@ -2476,12 +2473,10 @@ def _pdf_page_table_paragraphs(
         )
         _pdf_place_table(table, lines, drawn=None if sort_text else drawn)
 
-    # The order without table_rows: the PDF's own, or printed line by printed line.
     if sort_text:
-        printed = _pdf_printed_line_groups([words for words in pieces if words.text])
-        pieces = [words for group in printed for words in group]
-    order = {words.drawn[0]: place for place, words in enumerate(pieces)}
-    moved = _pdf_moved_lines(lines, order)
+        before_rows = _normalize_text(_pdf_page_text(page, extraction=extraction)).split()
+
+    moved = _pdf_moved_figures(lines, before_rows)
 
     paragraphs: list[list[tuple[str, bool]]] = []
     for (is_table, has_text), group in groupby(
@@ -2495,12 +2490,7 @@ def _pdf_page_table_paragraphs(
             )
         elif has_text:
             texts = [text for item in items for text in item.texts()]
-            doubtful = any(
-                _PDF_CELL_FIGURE.search(item.text)
-                for item in items
-                if isinstance(item, _PdfWords) and item.drawn in moved
-            )
-            paragraphs.append([(" ".join(texts), doubtful)])
+            paragraphs.append([(" ".join(texts), any(id(item) in moved for item in items))])
     text = " ".join(line for paragraph in paragraphs for line, _doubtful in paragraph)
     before, after = Counter([*page_words.split(), *["|"] * bars]), Counter(text.split())
     if before != after:
@@ -2515,33 +2505,33 @@ def _pdf_page_table_paragraphs(
     return paragraphs
 
 
-def _pdf_moved_lines(
-    lines: list[_PdfWords | _PdfTable], order: dict[int, int]
-) -> set[tuple[int, ...]]:
-    """Return the ``drawn`` places of the lines that stand on another side of other words.
+def _pdf_moved_figures(lines: list[_PdfWords | _PdfTable], before_rows: list[str]) -> set[int]:
+    """Return the ``id`` of each line with a figure that ``table_rows`` moved.
 
-    ``order`` gives the place that each word has without ``table_rows``.
+    A figure is at its place if the same words stand before it as in ``before_rows``, the
+    page's words in their order without ``table_rows``, whatever the order among them.
     """
 
     def written(items: list[_PdfWords | _PdfTable]) -> Iterator[_PdfWords]:
         for item in items:
             if isinstance(item, _PdfTable):
                 yield from written(item.lines)
-            elif item.text:
+            else:
                 yield item
 
-    spans = [(item.drawn, [order[place] for place in item.drawn]) for item in written(lines)]
-    moved: set[tuple[int, ...]] = set()
-    latest = -1
-    for drawn, places in spans:
-        if min(places) < latest:
-            moved.add(drawn)
-        latest = max(latest, *places)
-    earliest = len(order)
-    for drawn, places in reversed(spans):
-        if max(places) > earliest:
-            moved.add(drawn)
-        earliest = min(earliest, *places)
+    moved: set[int] = set()
+    surplus: Counter[str] = Counter()
+    expected = iter(before_rows)
+    for line in written(lines):
+        words = line.text.split()
+        for _bar in range(line.bars):
+            words.remove("|")
+        for word in words:
+            before = next(expected, "")
+            if _PDF_CELL_FIGURE.search(word) and (word != before or any(surplus.values())):
+                moved.add(id(line))
+            surplus[word] += 1
+            surplus[before] -= 1
     return moved
 
 
@@ -2724,8 +2714,7 @@ def _pdf_join_words(words: list[_PdfWords]) -> _PdfWords:
     box = words[0].box
     for word in words[1:]:
         box = _pdf_union_rect(box, word.box)
-    drawn = tuple(place for word in words for place in word.drawn)
-    return _PdfWords(" ".join(word.text for word in words), box, words[0].baseline, drawn=drawn)
+    return _PdfWords(" ".join(word.text for word in words), box, words[0].baseline)
 
 
 def _pdf_printed_line_groups(words: list[_PdfWords]) -> list[list[_PdfWords]]:

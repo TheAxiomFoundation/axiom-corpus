@@ -828,13 +828,15 @@ the left one first. Write a line exactly as the reader does:
   whose first cell is empty starts with a bar: `| SNAP | TDAP`.
 - If a cell holds several amounts under one another, each beside its own label, each
   printed line of the row is a line: `Heating $930`, then `Telephone $50`.
-- Text outside the tables is one line for each paragraph.
+- All text between two tables, or before the first or after the last, is one line, headings
+  and paragraphs together, in the order of the rest of the page. Only a blank line that the
+  file itself holds, or a table, starts a new one.
 
 Put each line in quotation marks. Extraction stops with an error, before it writes any
 inventory, provision or coverage file, if
 
 - a page of `table_rows` has no lines in `table_row_text`, a page there isn't in
-  `table_rows`, or a list or a line is empty or a line is listed twice;
+  `table_rows`, a list or a line is empty, or a line is listed twice;
 - a listed line isn't a whole line of the page's text exactly once, or the lines stand in
   another order;
 - a digit, a dollar sign or a percent sign that `table_rows` wrote into a row, or moved past
@@ -845,8 +847,10 @@ inventory, provision or coverage file, if
 The error names the page, the first line that differs and the reader's own line that comes
 nearest. If that line says something else than the printed page, the reader can't write the
 page: take it out of `table_rows`. Don't copy the reader's line into the list. A heading or
-a row of words alone that you leave out isn't checked, so leave none out. A page that has
-the same row with an amount twice can't be written this way.
+a row of words alone that you leave out isn't checked, so leave none out. The
+one exception is a line of words that stands on the page twice, such as the same column
+heads over two tables: it can't be listed. A page that has the same row with an amount twice
+can't be written this way.
 
 The reader also refuses a page by itself, for example if it finds no table on it, if the page
 is turned, or if it can't tell which label an amount belongs to. Such an error says why. If a
