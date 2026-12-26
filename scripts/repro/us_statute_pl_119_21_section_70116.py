@@ -24,11 +24,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import xml.etree.ElementTree as ET
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from axiom_corpus.citations import extract_all
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.corpus_locks import parse_lock
 from axiom_corpus.corpus.coverage import compare_provision_coverage
@@ -81,6 +84,38 @@ AMENDMENTS: dict[str, dict[str, str]] = {
 }
 
 
+def _linked(href: str) -> str:
+    """The citation path of a link to the Code or to a public law."""
+    if code := re.fullmatch(r"/us/usc/t([0-9]+)/s([^/]+(?:/[^/]+)*?)(?:/etseq)?", href):
+        return f"us/statute/{code[1]}/{code[2]}"
+    law = re.fullmatch(r"/us/pl/([0-9]+)/([0-9]+)", href)
+    _require(law is not None, f"a link of another kind: {href}")
+    return f"us/statute/public-law/{law[1]}-{law[2]}" if law else ""
+
+
+def _links(element: ET.Element, *, margin: bool = False) -> Iterator[tuple[bool, str]]:
+    """Each link of a part, and whether it stands in a margin note."""
+    margin = margin or local_name(element.tag) == "sidenote"
+    if local_name(element.tag) == "ref" and (href := element.get("href")):
+        yield margin, _linked(href)
+    for child in element:
+        yield from _links(child, margin=margin)
+
+
+def citations(element: ET.Element, body: str, path: str) -> dict[str, list[str]]:
+    """What the act's own words cite, apart from what only its margin notes link to.
+
+    The words cite what the file links in them and what the corpus's extractor reads in them.
+    """
+    links = list(_links(element))
+    read = extract_all(body, jurisdiction="us", source_citation_path=path)
+    own = {to for margin, to in links if not margin} | {ref.target_citation_path for ref in read}
+    noted = {to for margin, to in links if margin} - own
+    return {"references_to": sorted(own)} | (
+        {"references_in_notes": sorted(noted)} if noted else {}
+    )
+
+
 def _row(document: ET.Element, section: ET.Element, letter: str, ordinal: int) -> dict[str, Any]:
     change = AMENDMENTS[letter]
     element = _one(
@@ -90,11 +125,6 @@ def _row(document: ET.Element, section: ET.Element, letter: str, ordinal: int) -
     body = text_of(element)
     _require(body.split("\n")[-1] == change["words"], f"({letter}) ends with other words")
     label = f"Pub. L. 119-21, § 70116({letter})"
-    codified = {
-        "us/statute/" + ref.get("href", "").removeprefix("/us/usc/t").replace("/s", "/", 1)
-        for ref in element.iter()
-        if ref.get("href", "").startswith("/us/usc/t")
-    }
     metadata = {
         "document_type": "amendment_act",
         "amends": [change["target"]],
@@ -106,7 +136,6 @@ def _row(document: ET.Element, section: ET.Element, letter: str, ordinal: int) -
         "subsection": letter,
         "statutes_at_large": {"volume": 139, "pages": _pages(document, element)},
         "margin_notes": _margin_notes(element, letter),
-        "references_to": sorted(codified),
         "detached_parent_citation_path": LAW,
         "kind": "subsection",
         "public_law": "119-21",
@@ -115,6 +144,7 @@ def _row(document: ET.Element, section: ET.Element, letter: str, ordinal: int) -
         "source_download_url": SOURCE_URL,
         "title": f"Public Law 119-21, § 70116({letter})",
     }
+    metadata |= citations(element, body, f"{SECTION_PATH}/{letter}")
     path = f"{SECTION_PATH}/{letter}"
     return {
         "body": body,

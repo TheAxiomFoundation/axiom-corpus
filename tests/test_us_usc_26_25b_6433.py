@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
+from axiom_corpus.citations import extract_all
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from scripts.repro import us_usc_26_24_32_152 as earlier
 from scripts.repro.us_usc_26_25b_6433 import STARTS, VERSION, build_sections
@@ -151,13 +152,21 @@ def test_a_paragraph_names_the_sentence_that_stands_behind_it(
     assert noted == {f"{root}/b/2", f"{root}/d/1"}
 
 
-def test_siblings_count_up_in_the_order_of_the_law() -> None:
-    siblings: dict[str | None, list[int]] = {}
-    for row in _rows(VERSION).values():
-        siblings.setdefault(row.get("parent_citation_path"), []).append(row["ordinal"])
-    assert max(map(len, siblings.values())) == 8
-    for parent, ordinals in siblings.items():
-        assert ordinals == sorted(set(ordinals)), parent
+def test_the_parts_are_numbered_in_the_order_of_the_law() -> None:
+    sections: dict[str, list[int]] = {}
+    for path, row in _rows(VERSION).items():
+        sections.setdefault("/".join(path.split("/")[:4]), []).append(row["ordinal"])
+    for section, (first, *parts) in sections.items():
+        assert parts == [first * 1000 + n for n in range(1, len(parts) + 1)], section
+        # A larger number loses its last digits in JavaScript, which sorts the parts on the site.
+        assert parts[-1] < 2**53
+
+
+def test_no_citation_that_the_extractor_reads_in_the_text_is_missing() -> None:
+    for path, row in _rows(VERSION).items():
+        found = extract_all(row["body"], jurisdiction="us", source_citation_path=path)
+        read = {"/".join(ref.target_citation_path.split("/")[:4]) for ref in found}
+        assert read <= set(row["metadata"]["references_to"]), path
 
 
 def test_a_citation_from_the_notes_is_no_citation_of_the_law() -> None:

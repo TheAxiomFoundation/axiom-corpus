@@ -111,7 +111,7 @@ def _finished[Row: (ProvisionRecord, SourceInventoryItem)](rows: tuple[Row, ...]
         metadata: dict[str, Any] = dict(row.metadata or {})
         metadata["effective_date"] = start.day
         metadata["effective_basis"] = f"{start.law}: “{start.words}”{start.more}"
-        if LATER == path or LATER.startswith(path + "/"):
+        if path == LATER or LATER.startswith(path + "/"):
             metadata["later_amendment_note"] = LATER_NOTE
         if path in BEHIND:
             governed, words = BEHIND[path]

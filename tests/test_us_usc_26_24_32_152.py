@@ -13,6 +13,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
+from axiom_corpus.citations import extract_all
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from scripts.repro.us_usc_26_24_32_152 import (
     FILE,
@@ -158,16 +159,21 @@ def test_the_start_of_a_section_is_the_day_after_the_one_its_note_prints(
             assert row["metadata"]["publication_name"] == "Online@119-162not155"
 
 
-def test_the_parts_of_every_part_are_numbered_in_the_order_of_the_law() -> None:
-    parts: dict[str, list[int]] = {}
-    for row in _rows(VERSION).values():
-        parts.setdefault(row.get("parent_citation_path") or "", []).append(row["ordinal"])
-    above = {path: row["ordinal"] for path, row in _rows(VERSION).items()}
-    for parent, ordinals in parts.items():
-        if parent in above:
-            assert ordinals == [above[parent] * 1000 + n for n in range(1, len(ordinals) + 1)], (
-                parent
-            )
+def test_the_parts_are_numbered_in_the_order_of_the_law() -> None:
+    sections: dict[str, list[int]] = {}
+    for path, row in _rows(VERSION).items():
+        sections.setdefault("/".join(path.split("/")[:4]), []).append(row["ordinal"])
+    for section, (first, *parts) in sections.items():
+        assert parts == [first * 1000 + n for n in range(1, len(parts) + 1)], section
+        # A larger number loses its last digits in JavaScript, which sorts the parts on the site.
+        assert parts[-1] < 2**53
+
+
+def test_no_citation_that_the_extractor_reads_in_the_text_is_missing() -> None:
+    for path, row in _rows(VERSION).items():
+        found = extract_all(row["body"], jurisdiction="us", source_citation_path=path)
+        read = {"/".join(ref.target_citation_path.split("/")[:4]) for ref in found}
+        assert read <= set(row["metadata"]["references_to"]), path
 
 
 def test_a_section_keeps_the_citations_of_its_notes_apart() -> None:

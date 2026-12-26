@@ -178,13 +178,14 @@ def as_printed[Row: (ProvisionRecord, SourceInventoryItem)](
     rows: list[Row], cited: dict[str, list[str]]
 ) -> list[Row]:
     """Number the parts in the order of the law, one line for each row of a table, and the law's own
-    citations apart from those that only the House's notes have (``references_in_notes``).
+    citations apart from those that only the House's notes link to (``references_in_notes``).
 
-    The reader counts a roman number as a word, so (iii) came after (iv). Here a part's number is its
-    parent's, three digits further, and its place among its parent's parts.
+    The reader counts a roman number as a word, so (iii) came after (iv), and it adds three digits for
+    each level, so a deep part has a number that JavaScript can't hold exactly. Here a section keeps its
+    number, and each part has the section's, three digits further, and its place in the section.
     """
     place: Counter[str] = Counter()
-    ordinals: dict[str, int | None] = {}
+    sections: dict[str, int] = {}
     done = []
     for row in rows:
         metadata = dict(row.metadata or {})
@@ -196,11 +197,15 @@ def as_printed[Row: (ProvisionRecord, SourceInventoryItem)](
         if isinstance(row, SourceInventoryItem):
             done.append(replace(row, metadata=metadata))
             continue
-        ordinal, parent = row.ordinal, row.parent_citation_path or ""
-        if (above := ordinals.get(parent)) is not None:
-            place[parent] += 1
-            ordinal = above * 1000 + place[parent]
-        ordinals[row.citation_path] = ordinal
+        section = "/".join(row.citation_path.split("/")[:4])
+        ordinal = row.ordinal
+        if row.citation_path == section:
+            _require(ordinal is not None, f"a section without a number: {section}")
+            sections[section] = ordinal or 0
+        else:
+            place[section] += 1
+            _require(place[section] < 1000, f"more than 999 parts: {section}")
+            ordinal = sections[section] * 1000 + place[section]
         body = row.body and table_lines(row.body)
         done.append(replace(row, metadata=metadata, ordinal=ordinal, body=body))
     return done

@@ -53,7 +53,7 @@ VERSION = f"{RUN}-title-26"
 
 
 class Start(NamedTuple):
-    """The day from which the whole section stands in this wording, and what says so."""
+    """The day from which the section stands in this wording, and what says so."""
 
     day: str
     law: str
@@ -76,12 +76,15 @@ STARTS = {
         ".",
     ),
 }
-#: A later act corrected one misspelled word. The House's note gives no day for it.
+#: A later act corrected one misspelled word. The House's notes give no earlier day for it, so the
+#: rows with this word have the day of that act.
 CORRECTED = "us/statute/26/642/c/1"
+CORRECTED_ON = "2018-03-23"
 CORRECTION_WORDS = "Subsec. (c)(1). Pub. L. 115–141 substituted “other than” for “other then”."
 CORRECTION = (
-    " Pub. L. 115–141, § 401(a)(137), Mar. 23, 2018, corrected a misspelled word in subsection (c)(1): "
-    "“other than” for “other then”."
+    "Pub. L. 115–141, div. U, § 401(a)(137), Mar. 23, 2018, corrected a misspelled word in subsection "
+    "(c)(1): “other than” for “other then”. The House's notes give no earlier day for it. Every other word "
+    "is older. "
 )
 
 
@@ -133,9 +136,9 @@ def _dated[Row: (ProvisionRecord, SourceInventoryItem)](rows: tuple[Row, ...]) -
         start = STARTS[row.citation_path.split("/")[3]]
         metadata: dict[str, Any] = dict(row.metadata or {})
         corrected = f"{CORRECTED}/".startswith(f"{row.citation_path}/")
-        metadata["effective_date"] = start.day
+        metadata["effective_date"] = CORRECTED_ON if corrected else start.day
         metadata["effective_basis"] = (
-            f"{start.law}: “{start.words}”{start.more}{CORRECTION if corrected else ''}"
+            f"{CORRECTION if corrected else ''}{start.law}: “{start.words}”{start.more}"
         )
         _require("[" not in (getattr(row, "body", None) or ""), f"a note: {row.citation_path}")
         done.append(replace(row, metadata=metadata))
