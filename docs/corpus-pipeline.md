@@ -841,8 +841,9 @@ never a source: a page that the reader can't bring into the listed order can't b
 If the error shows only another form of what the page prints, such as two paragraphs in one
 line, look at the page again and correct the list. If it shows other words, another amount or
 another order, take the page out of `table_rows`. The headings of two tables beside each
-other in one line are another order: each belongs above its own table. A mistake in reading a line only stops the
-page. If the reader makes the same mistake, it stays.
+other in one line are another order: each belongs above its own table. If a line differs
+from the list, the whole run stops before any row is written. If the reader and the person
+who made the list make the same mistake, it stays.
 
 ### Amended rule text in PDFs
 
