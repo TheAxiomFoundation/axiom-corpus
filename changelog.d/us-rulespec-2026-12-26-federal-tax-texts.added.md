@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-26-federal-tax-texts`: the scopes of `us-rulespec-2026-12-26-fourteen-states`, with seven sections of the tax code, the federal minimum wage and section 70116 of Public Law 119-21 stored part by part, and three IRS documents with amounts for 2027.
