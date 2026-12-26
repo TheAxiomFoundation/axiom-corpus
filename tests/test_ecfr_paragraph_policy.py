@@ -8,8 +8,6 @@ import shutil
 from pathlib import Path
 
 import pytest
-from axiom_corpus.corpus.models import ProvisionRecord
-from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 from axiom_corpus.corpus.ecfr_paragraphs import (
     REASON_NESTING,
@@ -25,6 +23,8 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     section_paragraph_records,
     section_paragraph_units,
 )
+from axiom_corpus.corpus.models import ProvisionRecord
+from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = REPO_ROOT / "sources/ecfr-paragraph-ids/title-7-part-273.json"

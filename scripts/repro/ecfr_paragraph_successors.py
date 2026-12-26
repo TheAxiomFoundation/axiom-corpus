@@ -42,6 +42,12 @@ from typing import Any
 
 from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.ecfr_paragraphs import (
+    UNIT_RULES_VERSION,
+    ParagraphPolicy,
+    load_paragraph_id_evidence,
+    materialize_paragraph_records,
+)
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import fetch_locked_file
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -52,13 +58,6 @@ from scripts.repro.ecfr_section_text_successors import (
     ensure_predecessor_scope,
     rewrite,
     rows,
-)
-
-from axiom_corpus.corpus.ecfr_paragraphs import (
-    UNIT_RULES_VERSION,
-    ParagraphPolicy,
-    load_paragraph_id_evidence,
-    materialize_paragraph_records,
 )
 
 REVISION = "r2026-12-02-ecfr-paragraphs"
