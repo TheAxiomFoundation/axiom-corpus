@@ -770,6 +770,81 @@ locked scope's own bytes, by re-extraction with the committed manifest or, for
 recovery-batch scopes, by rewriting only the leaked URL. It then checks that the
 successor differs only in those URLs, their media types and the version.
 
+### Tables in PDFs (`table_rows`, and lists of pages)
+
+The default text of a PDF page comes in the order in which the file draws it. So it
+can put an amount away from its label: all labels of a table first and then all
+amounts, two tables beside each other run together, or a table after the text that is
+printed below it. Three opt-in `extraction` keys of an official-document manifest set
+the order. Without them extraction is unchanged.
+
+- `sort_text` writes the page printed line by printed line, across all columns. It
+  keeps a table without ruled lines together, and it mixes columns of running text.
+- `sort_blocks` orders the page's text blocks from top to bottom (see the next
+  section).
+- `table_rows` names pages whose tables are written row by row, and `table_row_text`
+  lists every line of each of these pages. **A named page is stored as listed, or not at
+  all.** `sort_text` or `sort_blocks` on the same page orders the text around its tables.
+
+Use `table_rows` for a document that gives one row per page, the default, and
+`ruled_table_rows` (see "Tables and paragraphs in PDF sections" above) for one that
+`labeled_sections` cuts into sections; each key is refused where the other belongs.
+
+`sort_text` and `sort_blocks` take `true` for every page or a list of pages;
+`table_rows` takes only a list. The pages count from 1, as the PDF counts them:
+
+```yaml
+extraction:
+  sort_text: [220]
+  table_rows: [128]
+  table_row_text:
+    128:
+      - "Standard allowances"
+      - "Allowance Amount"
+      - "Heating $930"
+      - "Telephone $50"
+      - "Page 128"
+```
+
+By default the rows of the document (`page-1`, `page-2`) count only the pages that have
+text. After a page without text their numbers are lower than the PDF's. With
+`page_citation_prefix` they carry the PDF's own page number.
+
+A page can't be read with both `sort_text` and `sort_blocks`. Lists and
+`table_rows` work only with the default per-page segmentation, and `table_rows`
+doesn't work with `ocr`, `force_ocr`, `text_replacements` or on a page that
+`amendment_markup` marks. A value that isn't such a list, a page named twice, a page
+that the PDF doesn't have and a list on a document that isn't a PDF stop the extraction
+before the first page is read.
+
+**The lines.** For each page in `table_rows` a person reads the picture of the page, not the
+reader's output, and lists every line in reading order: headings, repeated headings, rows,
+running text, footnotes and the page number. A line that the page prints twice is listed
+twice. Put each line in quotation marks, in this form:
+
+- A row is its cells from left to right with a space between them, and the printed lines of
+  one cell are joined with a space: `Heating $930`. If a cell holds several amounts under
+  one another, each beside its own label, each printed line of the row is a line.
+- Only where an empty cell stands before a filled one, ` | ` parts all cells of the line:
+  `2 | $612 |  | $3,607`, with two spaces between the bars, or `| SNAP | TDAP`. A box with
+  words in only one of its cells has no bars.
+- Text without a table or a blank line of the file in between is one line, headings
+  and paragraphs together. In a border with a table inside, each printed line can be a line
+  of its own.
+
+The stored text has to have these lines, in this order, nothing more and nothing less. (The
+blank lines between its paragraphs aren't listed.) Otherwise extraction stops before it
+writes any inventory, provision or coverage file, and names the page and the first line that
+differs, with what the reader writes there and what was listed. The list is a check and
+never a source: a page that the reader can't bring into the listed order can't be named.
+
+If the error shows only another form of what the page prints, such as two paragraphs in one
+line, look at the page again and correct the list. If it shows other words, another amount or
+another order, take the page out of `table_rows`. The headings of two tables beside each
+other in one line are another order: each belongs above its own table. If a line differs
+from the list, the whole run stops before any row is written. If the reader and the person
+who made the list make the same mistake, it stays.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
@@ -808,8 +883,9 @@ such PDFs. Without them extraction is unchanged.
     stretch reads as part of that insertion, keeps its delimiters and draws a
     warning. Extraction fails if a listed phrase never occurs as an underlined
     stretch in the marked pages.
-- `sort_blocks: true` orders a page's text blocks top to bottom, so a boxed note
-  drawn last in the content stream is read where it is printed. This is
+- `sort_blocks: true` (or a list of pages, see the section above) orders a page's
+  text blocks top to bottom, so a boxed note drawn last in the content stream is read
+  where it is printed. This is
   PyMuPDF's block sort, not the order `sort_text: true` gives. Each page is
   checked to hold the same characters as the default text.
 - `ignore_actual_text: true` extracts the glyphs drawn inside marked content
@@ -819,7 +895,8 @@ such PDFs. Without them extraction is unchanged.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements` and
-`sort_text`. They read the page's character layer, PyMuPDF's `rawdict`: the
+`sort_text` (a `sort_text` list may name other pages than these two keys). They read
+the page's character layer, PyMuPDF's `rawdict`: the
 characters with their positions. `rawdict` leaves out some glyphs that
 PyMuPDF's plain-text printer prints: a line whose box has no area, and the last
 span of a line (a run in its own font, size or colour) when that span's box has
