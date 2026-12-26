@@ -1,0 +1,451 @@
+# Israel tax-benefit scope with start dates: the four instruments of
+# manifests/il-taxben-contributions-openlaw.yaml, from the same captured files (same
+# names, same sha256), plus two things on some rows.
+#
+# 1. Start dates. The consolidations print no day from which a section applies, only the
+#    date of the consolidation (expression_date). A rule needs the day. Each entry under
+#    section_start_dates and schedule_start_dates gives the first day from which the
+#    WHOLE wording of the row applies: the latest start among the amendments that made
+#    it. Parts of a row can be older. The basis says which act fixes the day, on which
+#    page, and whether the day is printed or inferred.
+#    Two kinds of row need care. Some print permanent words beside temporary ones that
+#    stand in their place (section 39ב of the Ordinance; sections 340 and 340א and
+#    schedule J of the National Insurance Law): the start is that of the temporary words,
+#    and the permanent ones do not apply until those end. And in sections 1 and 348 of the
+#    National Insurance Law the page adds the last day of the temporary words on
+#    national-civic service, 31 August 2026. An act of 31 March 2026 set that day. It is
+#    the page's note and is not counted.
+# 2. Wrong lines. The page prints some lines that differ from the act. The rows keep
+#    them as printed, and source_defects and schedule_defects flag those we found.
+#
+# How the dates were made, 25 December 2026: AI agents read the acts on the page images
+# of Sefer HaChukim, and other AI agents, each checking a different agent's work, read
+# them again and looked for a later start. They found one date wrong, section 33א of the
+# Ordinance, and it was changed. The days for section 36 of the Ordinance and section 348
+# of the National Insurance Law were chosen after that. Two more agents then checked every
+# entry below against the page images. A row without a date here has not been read for one.
+# Not every older amendment of sections 40, 66, 120א and 120ב of the Ordinance, sections
+# 1 and 68 of the National Insurance Law and section 14 of the Health Insurance Law was
+# opened. The text layer of these PDFs drops digits, so quotes and numbers were taken
+# from the images. Run note: docs/ingest-runs/2026-12-25-il-taxben-start-dates.md.
+#
+# "SH" is Sefer HaChukim (ספר החוקים), the gazette of laws.
+#
+# Source rule and tier: see manifests/il-taxben-pilot-openlaw.yaml and
+# manifests/il-taxben-contributions-openlaw.yaml. The per-instrument notes below are
+# copied from the latter.
+documents:
+  - source_id: income-tax-ordinance
+    jurisdiction: il
+    document_class: statute
+    instrument_slug: income-tax-ordinance
+    israel_law_id: "2000944"
+    title: "פקודת מס הכנסה [נוסח חדש]"
+    title_en: "Income Tax Ordinance [New Version]"
+    source_url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    source_file: ito-wikisource.html
+    sha256: "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228"
+    source_as_of: "2026-09-06"
+    expression_date: "2026-06-08"
+    expression_date_basis: "Knesset OData KNS_IsraelLaw.LatestPublicationDate for IsraelLawID 2000944, retrieved 2026-09-06"
+    # The Knesset database's "לחוק המלא" link was followed to this Wikisource page.
+    source_tier: consolidation-knesset-linked
+    language: he
+    expected_section_count: 577
+    expected_schedule_item_count: 16
+    expected_schedule_count: 4
+    expected_part_count: 16
+    expected_chapter_count: 41
+    expected_sign_count: 31
+    section_start_dates:
+      - section: "33א"
+        effective_date: "2009-01-01"
+        basis: >-
+          Inferred, and on the safe side. The words date from 1 January 1997 (SH 1607, 7 January
+          1997, sections 8(1) and 36, pp. 20 and 44). For tax years 2005 to 2008 a temporary rule
+          left out the link to the index (SH 1920, 18 January 2004, section 68, p. 109). It could
+          end earlier, once the index had risen by 5%. The printed text allows no end later than
+          31 December 2008. Official reports give 178 a month for 2007 and 189 for 2008, which
+          points to an end after 2007. The amount of 504 dates from 1 April 1987.
+      - section: "34"
+        effective_date: "1975-04-01"
+        basis: >-
+          SH 774, 20 July 1975 (amendment 22), section 21, p. 175, replaced the whole section.
+          Section 84, p. 190, prints tax year 1975 and no day. The day is inferred: a tax year
+          then began on 1 April (Ordinance, New Version of 1961, section 1, p. 120). SH 1197, 16
+          October 1986, section 1, p. 2, moved that to 1 January, first for tax year 1987.
+      - section: "36"
+        effective_date: "1978-04-01"
+        basis: >-
+          SH 867, 12 August 1977 (amendment 28), p. 318. Section 1 added the section and section
+          3(א) starts it on 1 October 1977 (printed), with only half of the credit for tax year
+          1977. The full quarter point counts from tax year 1978. That day, 1 April 1978, is
+          inferred.
+      - section: "36א"
+        effective_date: "1996-01-01"
+        basis: >-
+          Printed. SH 1554, 8 January 1996, section 8(5), p. 25, added the section, and section
+          9(א), p. 26, starts it on 1 January 1996.
+      - section: "39ב"
+        effective_date: "2026-01-01"
+        basis: >-
+          Printed. SH 3461, 23 November 2025 (amendment 283), sections 1, 2 and 4(א), p. 26. The
+          paragraphs marked as temporary apply from 1 January 2026 to 31 December 2027 in place of
+          the permanent paragraphs (1) and (2) of subsection (א). The permanent ones are first
+          read from 1 January 2028 (inferred). The page prints both sets.
+      - section: "40"
+        effective_date: "2024-01-01"
+        basis: >-
+          Printed. SH 3184, 20 March 2024 (amendment 271), section 1(1), p. 630, and section 3, p.
+          634. SH 3048, 7 June 2023 (amendment 267), section 2(1), p. 400, and section 3(א), p.
+          401, starts on the same day. Other parts are older.
+      - section: "40ב"
+        effective_date: "1993-01-01"
+        basis: >-
+          SH 1394, 7 April 1992 (amendment 89), section 9, p. 178. Section 24, p. 181, prints tax
+          year 1993 and no day. The day is inferred from the start of the tax year.
+      - section: "66"
+        effective_date: "2024-01-01"
+        basis: >-
+          Printed. SH 3184, 20 March 2024 (amendment 271), section 1(2), p. 630, and section 3, p.
+          634. SH 3048, 7 June 2023 (amendment 267), pp. 400-401, starts on the same day. Other
+          parts are older.
+      - section: "120א"
+        effective_date: "2017-01-01"
+        basis: >-
+          Printed. SH 2592, 29 December 2016, section 20(4), p. 226, and section 164, p. 318. No
+          act was found that removes two amounts that SH 2057, section 5(6), p. 309, had added to
+          the definition of the social allowances. The page does not have them.
+      - section: "120ב"
+        effective_date: "2025-01-01"
+        basis: >-
+          Printed. SH 3342, 26 December 2024, section 1(1), p. 150, added subsection (ה), and
+          section 3(א), p. 152, starts it on 1 January 2025.
+      - section: "121"
+        effective_date: "2026-01-01"
+        basis: >-
+          Printed. SH 3511, 31 March 2026, sections 5 and 6, p. 416, for income produced or
+          accrued from that day. The limits 84,120 and 120,720 and the rates of 10%, 14%, 20% and
+          47% are older. The 2025 text is in the scope 2026-12-24-il-ito-section-121-2025.
+      - section: "121ב"
+        effective_date: "2025-01-01"
+        basis: >-
+          Printed. SH 3342, 26 December 2024, section 1(2), p. 150, and section 3, p. 152. The 3%
+          rate and the amount of 640,000 date from 1 January 2017 (SH 2592, section 87(5), p. 273,
+          and sections 89 and 164).
+    source_defects:
+      - section: "121ב"
+        printed: "המדד שפורסם ביום המדד שפורסם ביום"
+        note: >-
+          SH 3342, 26 December 2024, section 1(2), p. 150, prints these words once. The page
+          repeats them. No figure changes.
+    # The full-page render hits MediaWiki's 2 MiB post-expand include budget
+    # exactly (Post-expand include size: 2097152/2097152) and silently stops
+    # expanding templates, emitting 240
+    # "WARNING: template omitted, post-expand include size too large" markers.
+    # Sections 235-247 and the four תוספות are missing from it, and §235 is left
+    # half-rendered. The adapter cuts the primary at the start of §235 and takes
+    # the rest from the supplement, which is the SAME revision's wikitext tail
+    # re-rendered on its own so it stays under the budget.
+    render_truncated_after_section: "234"
+    supplement_files:
+      - source_file: ito-wikisource-tail-235-247.html
+        sha256: "6cc14dd6bdd6caf14d1f0d63a6f9f74bc83706aefae46b000933d82d84abb9e8"
+        note: >-
+          Sections 235-247 and תוספות ראשונה / ראשונה א׳ / ראשונה א׳1 / שניה,
+          rendered from revision 3079834's own wikitext via the MediaWiki
+          action=parse API. Reproduction recipe and provenance:
+          ops/il-lane/sources/ito-wikisource-tail-235-247.html.provenance.json
+    # The bilingual glossary the project appends is its own editorial material,
+    # not part of the Ordinance.
+    excluded_headings:
+      - "תוכן עניינים"
+      - "מונחים המשמשים בפקודת מס הכנסה"
+
+  - source_id: national-insurance-law-1995
+    jurisdiction: il
+    document_class: statute
+    instrument_slug: national-insurance-law-1995
+    israel_law_id: "2000198"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995"
+    title_en: "National Insurance Law [Consolidated Version], 5755-1995"
+    source_url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    source_file: nii-law-wikisource.html
+    sha256: "7dbaaa757912c71b361381640d2578bf2c6ab52f2002817b85d677c2267f0715"
+    source_as_of: "2026-09-06"
+    expression_date: "2026-06-15"
+    expression_date_basis: "Knesset OData KNS_IsraelLaw.LatestPublicationDate for IsraelLawID 2000198, retrieved 2026-09-06"
+    # The same "לחוק המלא" check has NOT been completed for this act, so it claims
+    # only the weaker tier until it has been.
+    source_tier: consolidation-wikisource
+    language: he
+    expected_section_count: 561
+    expected_schedule_item_count: 30
+    expected_schedule_count: 26
+    expected_part_count: 0
+    expected_chapter_count: 22
+    expected_sign_count: 88
+    section_start_dates:
+      - section: "1"
+        effective_date: "2025-01-01"
+        basis: >-
+          Printed. SH 3347, 14 January 2025 (amendment 252), section 1, p. 176, and section 6, p.
+          177, stopped the update of the child amounts on 1 January 2025. This is the start of the
+          law's own words. The last day that the page gives for the temporary definition of a
+          person in national-civic service, 31 August 2026, is later: it was 30 June 2025 on 1
+          January 2025, and SH 3516, 31 March 2026, p. 470, set the present one. The child amounts
+          of 150, 188 and 140 date from 1 May 2015 (SH 2511, section 28(1), p. 244, and section
+          29(א), p. 247).
+      - section: "2"
+        effective_date: "2000-01-01"
+        basis: >-
+          Inferred. The operative words date from 1 October 1995 (SH 1522, pp. 212-213, and
+          section 402, p. 297). SH 1704, 15 February 1999, section 23, pp. 100-101, added
+          paragraph (3) of subsection (ב) for 1999 only, and the page shows it as expired. For
+          contributions in 2025, SH 3178, section 2, p. 610, overrides this section.
+      - section: "65"
+        effective_date: "2009-08-01"
+        basis: >-
+          Printed. SH 2203, 23 July 2009, section 139(3), p. 246, and section 141(ב), p. 257, for
+          allowance paid for 1 August 2009 on and for people who left Israel on or after that day.
+      - section: "66"
+        effective_date: "2014-01-01"
+        basis: >-
+          Printed. SH 2405, 5 August 2013, section 56(2), p. 173, added the exclusion of a parent
+          with income liable to the additional tax, and section 58(ב), p. 174, starts it on 1
+          January 2014.
+      - section: "67"
+        effective_date: "1995-10-01"
+        basis: >-
+          Printed. SH 1522, 15 May 1995, the consolidated law, section 67, p. 225, and section
+          402, p. 297. The page lists no amendment, and none was found.
+      - section: "68"
+        effective_date: "2015-05-01"
+        basis: >-
+          Printed. SH 2511, 30 November 2015, section 28(2), p. 244, and section 29(א), p. 247.
+          The act was published later than the day it starts.
+      - section: "334"
+        effective_date: "2026-01-01"
+        basis: >-
+          Printed. SH 3384, 27 March 2025, sections 19(2) and 21, p. 396, added the reduced
+          collection bracket. In 2025 sections 341 and 342 and schedule J used 60% of the average
+          wage instead.
+      - section: "335"
+        effective_date: "2019-09-15"
+        basis: >-
+          SH 2708, 15 March 2018, section 369(12), p. 414, and section 373(א), p. 417, which
+          starts the act 18 months from its publication. The day is computed. The change is a
+          name.
+      - section: "337"
+        effective_date: "2019-09-15"
+        basis: >-
+          SH 2708, 15 March 2018, section 369(13), p. 414, and section 373(א), p. 417, which
+          starts the act 18 months from its publication. The day is computed. The change is a
+          name. The rates are in schedule J.
+      - section: "340"
+        effective_date: "2025-01-01"
+        basis: >-
+          Printed. SH 3347, 14 January 2025, section 4, p. 176, and section 6, p. 177. The rates
+          of 0.53% and 0.13% are temporary, to 31 December 2026 (section 7(א)(1)). The permanent
+          ones do not apply in 2025 or 2026.
+      - section: "340א"
+        effective_date: "2025-01-01"
+        basis: >-
+          Printed. SH 3347, 14 January 2025, section 5, pp. 176-177, and section 6, p. 177. The
+          rates of 7.85%, 1.8% and 3.6% are temporary, to 31 December 2026 (section 7(א)(2)). The
+          permanent ones do not apply in 2025 or 2026.
+      - section: "341"
+        effective_date: "2026-01-01"
+        basis: >-
+          Printed. SH 3384, 27 March 2025, sections 19(3) and 21, p. 396. In 2025 the section said
+          60% of the average wage in place of the reduced collection bracket.
+      - section: "342"
+        effective_date: "2026-01-01"
+        basis: >-
+          Printed. SH 3384, 27 March 2025, sections 19(4) and 21, p. 396. In 2025 the section said
+          60% of the average wage in place of the reduced collection bracket.
+      - section: "348"
+        effective_date: "2018-09-01"
+        basis: >-
+          SH 2632, 5 April 2017, section 95(7), p. 667, and section 107(א), p. 669. The act starts
+          on 1 April 2018 and applies to volunteers serving from 1 September 2018 (printed). The
+          later day is used here, so that every part of the law's own wording applies. The last
+          day that the page gives for the temporary words, 31 August 2026, comes from SH 3516, 31
+          March 2026, p. 470.
+    schedule_start_dates:
+      - row: "schedule-j/sign-1"
+        effective_date: "2026-01-01"
+        basis: >-
+          Printed. SH 3384, 27 March 2025, sections 19(6), 20(1) and 21, p. 396. The page prints
+          two tables. The one for 2025 and 2026 applies to 31 December 2026 (SH 3347, section
+          7(א), p. 177), and the permanent lower-band columns do not apply in those two years. The
+          2025 text differs in two ways: 0.17 in place of 0.16 for maternity, item 2, up to the
+          bracket, and 60% of the average wage in place of the reduced collection bracket. The
+          work-injury rates of 2.06 and 0.47, and the totals of 14.60 and 3.95, are for 2024 to
+          2027 (SH 3045, section 24, p. 169).
+      - row: "schedule-k/sign-1"
+        effective_date: "2012-01-01"
+        basis: >-
+          Printed. SH 2324, 6 December 2011, section 4, p. 47, and section 9(א) and (ד), p. 49,
+          cancelled the last temporary factor. The words were first complete on 1 January 2006.
+          Temporary factors stood in place of 5 from 1 August 2009 to 31 December 2011.
+    source_defects:
+      - section: "342"
+        printed: "(3) חובת מעביד לנכות דמי ביטוח בשיעור החל, לפי טור ה׳ בלוח י׳,"
+        note: >-
+          SH 2023, 10 August 2005, section 66(3), p. 809, changed column ה׳ to column ד׳, the
+          column of deductions from the wage. No later act listed for the section changes it back.
+      - section: "342"
+        printed: "(4) אישור המוסד בדבר ניכוי דמי ביטוח בשיעורים הנקובים בטור ה׳ בלוח י׳,"
+        note: >-
+          SH 2023, 10 August 2005, section 66(3), p. 809, changed column ה׳ to column ד׳, the
+          column of deductions from the wage. No later act listed for the section changes it back.
+      - section: "340א"
+        printed: "מהשכר שילם"
+        note: >-
+          SH 3347, 14 January 2025, section 5, p. 176, prints מהשכר ששילם. No figure changes.
+      - section: "1"
+        printed: "ב־1 בינואר של השנה שבה הקצבה עודכנה"
+        note: >-
+          In rule (4) for updating the basic amount, on the disability pension, the acts say השנה
+          הקודמת שבה הקצבה עודכנה: the previous year in which it was updated (SH 2691, 15 February
+          2018, p. 164, and SH 2932, 15 November 2021, section 18(1), p. 69). The page leaves out
+          the word for previous.
+    schedule_defects:
+      - row: "schedule-j/sign-1"
+        printed: "למבוטח שאינו עובד ואינו עובד עצמאי | על חלק השכר העולה על 60% מהשכר הממוצע"
+        note: >-
+          In the table for 2025 and 2026. SH 3384, 27 March 2025, section 19(6), p. 396, put the
+          reduced collection bracket in place of 60% of the average wage everywhere in the
+          schedule from 1 January 2026. The heading of this column, in this line and the one above
+          it, still has the old words.
+      - row: "schedule-j/sign-1"
+        printed: "6. | אבטלה | 0.33 | – | – | 0.06 | – | – | 0.21 | 0.02 | 0.06\n7. | זכויות עובדים בהליכי חדלות פירעון | 0.04 | – | – | 0.01 | – | – | – | – | 0.02"
+        note: >-
+          The act prints 0.37 for unemployment and 0.06 for insolvency above the bracket for an
+          employee (SH 2382, 13 August 2012, p. 756), and the act's column adds up to its total,
+          14.50. The page's rows add up to 14.39. Its 0.33 and 0.04 match the table that applied
+          in 2014 (SH 2429, p. 266).
+      - row: "schedule-j/sign-1"
+        printed: "9. | סיעוד | 0.28 | 0.21 | 0.14 | 0.08 | 0.08 | 0.14 | 0.14 | 0.03 | 0.02"
+        note: >-
+          The act prints 0.33 above the bracket for an employee (SH 2382, 13 August 2012, p. 756),
+          and the act's column adds up to its total, 14.50. The page's rows add up to 14.39. Its
+          0.28 matches the table that applied in 2014 (SH 2429, p. 266).
+      - row: "schedule-j/sign-1"
+        printed: "10. | אזרחים ותיקים ושאירים | 5.89 | 5.95 | 3.65 | 2.22 | 2.06 | 3.60 | 1.52 | 0.57 | 0.25"
+        note: >-
+          The act prints 3.85 for the deduction from the wage above the bracket (SH 2023, 10
+          August 2005, p. 813), and the act's column adds up to its total, 7.00. The page prints
+          1.52, and its rows add up to 4.67.
+      - row: "schedule-j/sign-1"
+        printed: "1. | אימהות | 1.40 | 0.94 | – | 0.16 | 0.24 | – | 0.87 | 0.04 | 0.09"
+        note: >-
+          The act prints 0.15 up to the bracket for an employee (SH 2023, 10 August 2005, p. 813),
+          and the act's column adds up to its total, 3.85. The page's rows add up to 4.16. Its
+          0.16 matches the table that applied from August 2009 to March 2011 (SH 2203, p. 259).
+      - row: "schedule-j/sign-1"
+        printed: "3. | ילדים | 2.08 | 2.74 | 1.67 | 1.47 | 0.59 | 1.10 | – | – | 0.08"
+        note: >-
+          The act prints 1.32 up to the bracket for an employee (SH 2023, 10 August 2005, p. 813),
+          and the act's column adds up to its total, 3.85. The page's rows add up to 4.16. Its
+          1.47 matches the table that applied from August 2009 to March 2011 (SH 2203, p. 259).
+      - row: "schedule-j/sign-1"
+        printed: "6. | אבטלה | 0.33 | – | – | 0.04 | – | – | 0.21 | 0.01 | 0.06\n7. | זכויות עובדים בהליכי חדלות פירעון | 0.04 | – | – | 0.01 | – | – | – | – | 0.02"
+        note: >-
+          The act prints 0.37 for unemployment and 0.06 for insolvency above the bracket for an
+          employee (SH 2382, 13 August 2012, p. 756), and the act's column adds up to its total,
+          14.50. The page's rows add up to 14.39. Its 0.33 and 0.04 match the table that applied
+          in 2014 (SH 2429, p. 266).
+      - row: "schedule-j/sign-1"
+        printed: "9. | סיעוד | 0.28 | 0.21 | 0.14 | 0.05 | 0.05 | 0.09 | 0.14 | 0.01 | 0.02"
+        note: >-
+          The act prints 0.33 above the bracket for an employee (SH 2382, 13 August 2012, p. 756),
+          and the act's column adds up to its total, 14.50. The page's rows add up to 14.39. Its
+          0.28 matches the table that applied in 2014 (SH 2429, p. 266).
+      - row: "schedule-j/sign-1"
+        printed: "10. | אזרחים ותיקים ושאירים | 5.89 | 5.95 | 3.65 | 1.67 | 1.32 | 2.40 | 1.52 | 0.22 | 0.25"
+        note: >-
+          The act prints 1.52 up to the bracket for an employee (SH 2023, 10 August 2005, p. 813),
+          and the act's column adds up to its total, 3.85. The page's rows add up to 4.16. Its
+          1.67 matches the table that applied from August 2009 to March 2011 (SH 2203, p. 259).
+          The act prints 3.85 for the deduction from the wage above the bracket (SH 2023, 10
+          August 2005, p. 813), and the act's column adds up to its total, 7.00. The page prints
+          1.52, and its rows add up to 4.67.
+    # OpenLaw renders §283 twice: the operative text and a version conditioned on
+    # publication of the 2026 budget law.  Declared so an *undeclared* duplicate
+    # anchor stays a hard error.
+    alternate_version_sections:
+      - "283"
+
+  # The amending act as OpenLaw keeps it: every amending section reads "הנוסח
+  # שולב ב…" because its text lives in the consolidated instruments, while the
+  # commencement and application sections stand on their own.  §6 is the
+  # commencement of amendment 288 to the Ordinance (פרק ג׳, ריווח מדרגות מס
+  # הכנסה) — 1 January 2026 for income produced or accrued from that day — and is
+  # the corpus provision a §121 encoding can cite for its version date.
+  - source_id: economic-efficiency-law-2026
+    jurisdiction: il
+    document_class: statute
+    instrument_slug: economic-efficiency-law-2026
+    israel_law_id: "2242332"
+    title: "חוק ההתייעלות הכלכלית (תיקוני חקיקה להשגת יעדי התקציב לשנת התקציב 2026), התשפ״ו–2026"
+    title_en: "Economic Efficiency Law (Legislative Amendments for Achieving the Budget Targets for the 2026 Budget Year), 5786-2026"
+    source_url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%9C%D7%95%D7%AA_%D7%94%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%AA_%28%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99_%D7%97%D7%A7%D7%99%D7%A7%D7%94_%D7%9C%D7%94%D7%A9%D7%92%D7%AA_%D7%99%D7%A2%D7%93%D7%99_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_%D7%9C%D7%A9%D7%A0%D7%AA_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_2026%29"
+    source_file: economic-efficiency-law-2026-wikisource.html
+    sha256: "c4632b9f2d50e63cdd4bd0ab517ec5aa1a0f1488448e6151d0eb6a7aedbb6c4c"
+    source_as_of: "2026-09-06"
+    # The act's own publication: ספר החוקים 3511, י״ג בניסן התשפ״ו (31.3.2026),
+    # captured as ops/il-lane/sources/amend-2026-economic-efficiency-law-sefer-hachukim-3511.pdf
+    # (sha256 4196057aa7d796bf64935647f4f3e3d02511fa00eaa215dc5ad914601b4e6583).  The
+    # Knesset OData registry refused this session's queries (HTTP 474), so
+    # LatestPublicationDate was not read for this act.
+    expression_date: "2026-03-31"
+    expression_date_basis: "ספר החוקים 3511 (31.3.2026), the act's publication, from the captured gazette PDF sha256 4196057aa7d796bf64935647f4f3e3d02511fa00eaa215dc5ad914601b4e6583; Knesset OData not consulted (HTTP 474 on 2026-09-06)"
+    source_tier: consolidation-wikisource
+    language: he
+    expected_section_count: 12
+    expected_schedule_item_count: 0
+    expected_schedule_count: 0
+    expected_part_count: 0
+    expected_chapter_count: 6
+    expected_sign_count: 2
+
+  # The health half of the employee's payroll deduction.  §14(ב)(1) sets the
+  # full rate (5.17%) and §14(ו1) the reduced rate (3.23%) on the part of income
+  # not exceeding the reduced amount fixed under National Insurance Law §341.
+  - source_id: national-health-insurance-law-1994
+    jurisdiction: il
+    document_class: statute
+    instrument_slug: national-health-insurance-law-1994
+    israel_law_id: "2000111"
+    title: "חוק ביטוח בריאות ממלכתי, התשנ״ד–1994"
+    title_en: "National Health Insurance Law, 5754-1994"
+    source_url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99"
+    source_file: health-insurance-law-wikisource.html
+    sha256: "61c3879b1f1e3cd048bc28b1e62ff9beed79f16b7158ec49d663a39f00f93570"
+    source_as_of: "2026-09-06"
+    expression_date: "2026-05-24"
+    expression_date_basis: "Knesset OData KNS_IsraelLaw.LatestPublicationDate for IsraelLawID 2000111, retrieved 2026-09-06 (query: substringof('ביטוח בריאות ממלכתי',Name)); recorded in ops/il-lane/sources/health-insurance-law-wikisource.html.provenance.json"
+    # The Knesset database's "לחוק המלא" link has not been followed for this act,
+    # so it claims the lower tier, like the National Insurance Law.
+    source_tier: consolidation-wikisource
+    language: he
+    # 103 sections: every סעיף_ anchor the page renders, §1 included (it follows
+    # the table of contents directly, with no chapter heading before it).
+    expected_section_count: 103
+    # תוספת שניה is divided into parts whose items restart at 1, so its items
+    # hang under their part: schedule-2/sign-1/item-1 … schedule-2/sign-2/item-N.
+    expected_schedule_item_count: 68
+    expected_schedule_count: 8
+    expected_part_count: 0
+    expected_chapter_count: 15
+    expected_sign_count: 3
+    section_start_dates:
+      - section: "14"
+        effective_date: "2026-05-24"
+        basis: >-
+          Printed. SH 3530, 24 May 2026, section 12 and section 14(א)(1), p. 604, changed a
+          cross-reference in subsection (ז). The rates are older: 5.17% applies from February 2025
+          and 5.16% applied for January 2025, and 3.23% applies from January 2025 (SH 3348, 14
+          January 2025, p. 180).
