@@ -1,0 +1,36 @@
+# North Carolina's income limits for MAGI Medicaid and Medicaid expansion from April 1, 2026 (MA-3321).
+# Run note: docs/ingest-runs/2026-12-26-nc-medicaid-magi-income-limits.md.
+version: 2026-12-26-medicaid-magi-income-limits
+documents:
+- source_id: us-nc-medicaid-ma-3321
+  jurisdiction: us-nc
+  document_class: manual
+  title: 'North Carolina Family and Children''s Medicaid Manual: MA-3321 MAGI Medicaid & Medicaid Expansion Income Limits'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/MA-3321-MAGI-Income-2.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-income-limits/official-documents/us-nc-medicaid-ma-3321.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-04-01'
+  citation_path: us-nc/manual/dhb/medicaid/ma-3321
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: '^(?P<label>MA-3321), (?P<heading>MAGI MEDICAID & MEDICAID EXPANSION INCOME LIMITS)$'
+    section_citation_suffix_replacements:
+      MA-3321: income-limits
+    ruled_table_rows: [1]
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services, Division of Health Benefits (NC Medicaid)
+    document_subtype: eligibility_manual_section_pdf
+    program: MEDICAID
+    manual: Family and Children's Medicaid Manual
+    manual_index_url: https://policies.ncdhhs.gov/divisional-a-m/health-benefits-nc-medicaid/family-and-childrens-medicaid/fcm-policies-manuals/
+    document_page_url: https://policies.ncdhhs.gov/document/ma-3321-magi-medicaid-limits/
+    source_discovery_group: us-nc/manual/medicaid
+    manual_part: fcm
+    effective_start: '2026-04-01'
+    effective_date_note: 'The page prints "Effective: APRIL 1, 2026" at its head and "REVISED 4/1/2026" at its foot.'
+    table_note: 'Monthly amounts in dollars. Each line has a label, the family sizes 1 to 10 and, under "Add''l", the amount for each further person. A band has its lower and its upper end in one cell. The last cell of the line "5% Disregard" is printed as 22.92, although the line rises by 23.66 or 23.67 for each further person.'
+    source_last_modified: '2026-02-05'
+    source_sha256: f160d14ce07a9a8d8db956caa3a13f8f696c39aed892d57b4136edb20b62d10b
+    run_note: docs/ingest-runs/2026-12-26-nc-medicaid-magi-income-limits.md
