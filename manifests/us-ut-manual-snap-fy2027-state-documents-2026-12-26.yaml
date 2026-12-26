@@ -1,0 +1,114 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# Three pages of the Eligibility Policy Manual. Table 14 is new; 442-6 and 615-2 stand beside the held copies of May 27, 2026.
+# Table 2 of October 2026 stands in the scope 2026-12-25-snap-fy2027-state-documents.
+documents:
+- source_id: ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10
+  jurisdiction: us-ut
+  document_class: manual
+  citation_path: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10
+  title: Table 14 - SNAP Standard Deduction, Shelter, and Minimum issuance Tables (October 2026 edition)
+  source_url: https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_14_-_SNAP_Standard_Deduction,_Shelter,_and_Minimum_issuance_Tables.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10.html
+  extraction:
+    html_drop_selectors: &chrome
+    - .topic-header
+    - .topic-header-shadow
+    # Each row of a table is a paragraph of its own, as in Table 2.
+    html_text_selector: h2, h3, tr
+    html_join_inline_text: true
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: Utah Department of Workforce Services
+      document_subtype: integrated_eligibility_manual_topic
+      manual: Child Care, Financial and SNAP Eligibility Policy Manual
+      programs:
+      - Child Care
+      - Financial assistance
+      - SNAP
+      includes_snap_policy: true
+      source_discovery_group: us-ut/manual/manuals
+      discovered_via: manual-review:state-snap-manual-agent-queue
+      manual_landing_page: https://jobs.utah.gov/infosource/eligibilitymanual/eligibility_manual.htm
+      fiscal_year: '2027'
+      variant: edition-2026-10
+    canonical_citation_path: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter
+    discovery_parent_title: Tables
+    edition: 'Table Effective: October 1, 2026'
+    effective_start: '2026-10-01'
+    source_last_modified: '2026-11-30'
+    source_sha256: 65927be82bfe7a399122b32b9cd46c83cbf1d2c4a460f02adfd033dc9a254578
+    caveat: 'As printed, slips too. In the second table five column heads stand over one line of five numbers, in the same order: Minimum Shelter Deduction 769; Standard Utility Allowance (SUA) 532; Non-Heathing/ Cooling Utility Allowance (WOHA) 446; Telephone Only Allowance (TOA) 61; Homeless Standard Shelter 205.66. The head of 769 says "Minimum", but it is the most that a household without an elderly or disabled member can deduct: section 442-6 says "up to the amount listed in the following table", section 615-2 "whichever is less", and the federal memo for fiscal year 2027 gives $769 as the maximum. "Non-Heathing" stands for Non-Heating. Beside the minimum allotment of 25 the page names no household size. The page prints amounts without dollar signs'
+- source_id: ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10
+  jurisdiction: us-ut
+  document_class: manual
+  citation_path: us-ut/manual/dws/eligibility-manual/400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10
+  title: 442-6 Shelter Cost Deduction - SNAP (October 2026 edition)
+  source_url: https://jobs.utah.gov/infosource/eligibilitymanual/400_Income_Standards/442-6_Shelter_Cost_Deduction_-_SNAP.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  # Not printed: the page says July 1, 2026. See expression_date_note; the signer decides.
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10.html
+  extraction:
+    # One row for each printed heading, named by it: the order has changed since the held edition, where the rows have numbers.
+    segmentation: labeled_sections
+    html_drop_selectors: *chrome
+    html_join_inline_text: true
+    section_heading_pattern: '^(?P<heading>(?P<label>Application|Review|Changes|Amount of Shelter Cost Deduction|Allowable Shelter Expenses|Homeless Standard Deduction))$'
+    section_label_replacements:
+      Application: application
+      Review: review
+      Changes: changes
+      Amount of Shelter Cost Deduction: amount-of-shelter-cost-deduction
+      Allowable Shelter Expenses: allowable-shelter-expenses
+      Homeless Standard Deduction: homeless-standard-deduction
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-ut/manual/dws/eligibility-manual/400-income-standards-442-6-shelter-cost-deduction-snap-htm
+    discovery_parent_title: 442 Income Disregards - SNAP
+    discovery_toc_key: toc57
+    discovery_ordinal: 335
+    edition: 'Policy Effective: July 1, 2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'October 1, 2026 is NOT printed on the page, whose heading says "Policy Effective: July 1, 2026". It follows from the State''s own store of old texts: the link "Most Recent Obsolete Policy" at the head of this page leads to a file whose name ends the text before this one on September 30, 2026 ("442-6_(7_1_26_to_9_30_26)"), and that file, looked at on December 26, 2026, is headed "Policy Effective: July 1, 2026 to September 30, 2026". Between the two texts only the cap of the deduction changed, from "$744" to "the amount listed in the following table" with the link to Table 14 ("Table Effective: October 1, 2026"), and one word ("to be approved"). The server last changed this page on September 30, 2026'
+    source_last_modified: '2026-09-30'
+    source_sha256: caf6f519fda96a83ea8ec27996ced84a24f8b7cd40a88c69cabf13e9178c01f6
+    caveat: 'As printed, old amounts too. The utility allowances in the row allowable-shelter-expenses, $514 (SUA), $420 (WOHA) and $57 (TOA), are NOT in force from October 1, 2026: Table 14 and the State''s notice "Changes to SNAP Benefits Starting Oct. 1, 2026" give 532, 446 and 61. By the same notice the amounts before that day were $514, $431 and $59, so the last two were out of date already. Take no utility allowance from this page'
+    list_numbers_note: 'most numbers of the list are drawn by the browser and stand in no row; the letters a. and b. of item 2, ii. to v. of 3a, b., c. and d. of 3, ii. and iii. of 3d, and the letters of items 4 and 7 are typed and do. In the order of the text the row allowable-shelter-expenses has: 1 "Rent or mortgage charges" with 1a "Do not count damage", 1b "Allow condominium/home owner fees", 1c "Payments on a second mortgage", 1d "Pet fees", 1e "If a mandatory fee includes"; 2 "Property taxes" with 2b i "Allow the bill in the month" and 2b ii "Average the bill"; 3 "Utility costs." with 3a "Standard Utility Allowance (SUA):", 3a i "The household must have a heating or cooling expense" and, under it, A "If there is a qualified elderly or disabled person"; 3c i "Internet charges"; 3d "More considerations" with its first item "If a household lives in private rental housing", which the browser numbers ii like the next one; 4 "Allow shelter costs for a home"; 5 "Allow rent/mortgage/taxes/insurance costs"; 6 "Allow charges to repair"; 7 "Expenses Shared by Two or More Households:". So "#3, d, ii" in item 1b is "Condominium/homeowner fees containing specific amounts for utilities."'
+    left_out: 'the title, the box "See Most Recent Obsolete Policy", the line "Policy Effective: July 1, 2026" (above, as edition) and an empty heading between "Changes" and "Amount of Shelter Cost Deduction"'
+- source_id: ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10
+  jurisdiction: us-ut
+  document_class: manual
+  citation_path: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10
+  title: 615-2 Income Tests - SNAP (October 2026 edition)
+  source_url: https://jobs.utah.gov/infosource/eligibilitymanual/600_Issuances_and_Payments/615-2_Income_Tests_SNAP.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10.html
+  extraction:
+    # The whole page is one row, because the second test needs the first part, which says who is exempt. Its two inner headings are lines of the row.
+    segmentation: labeled_sections
+    html_drop_selectors: *chrome
+    html_join_inline_text: true
+    section_heading_pattern: '^(?P<heading>(?P<label>Policy Effective): October 1, 2026)$'
+    section_label_replacements:
+      Policy Effective: income-tests
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-615-2-income-tests-snap-htm
+    discovery_parent_title: 615 Eligibility Tests and Issuance Determination - SNAP
+    discovery_toc_key: toc68
+    discovery_ordinal: 414
+    edition: 'Policy Effective: October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Policy Effective: October 1, 2025'
+    source_last_modified: '2026-09-30'
+    source_sha256: 98f5b0f521d578412575f84ce5949ce6962fee065f017d06d2e8fa0b66b4100e
+    caveat: 'As printed: "costor" stands for "cost or". The list of deductions in the second test leaves out the homeless standard deduction, which the manual has in section 442-7'
+    list_numbers_note: 'the numbers of the lists are drawn by the browser and stand in no row. First test: 1 "If the gross income is less than or equal", 2 "If the gross income is more than". Second test: 1 "The appropriate deductions below" with 1a "Earned income deduction", 1b "Standard deduction", 1c "Allowable medical expenses", 1d "Allowable Dependent care expenses.", 1e "Child support"; 2 "The remainder after deductions"; 3 "One-half of the net income" with 3a "For households that qualify as elderly or disabled" and 3b "For all other households"; 4 "If the AMNI is less than or equal"'
+    left_out: 'the title and the box "See Most Recent Obsolete Policy"'

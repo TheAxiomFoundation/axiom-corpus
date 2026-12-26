@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-26-fourteen-states`: the scopes of `us-rulespec-2026-12-26-january-2027`, sixteen more with State documents of fourteen States, and the September 2026 edition of Nebraska's SNAP rules in the place of July's.

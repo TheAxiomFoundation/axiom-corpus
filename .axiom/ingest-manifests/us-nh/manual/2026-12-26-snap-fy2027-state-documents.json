@@ -1,0 +1,101 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nh/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "d9963a49b25e193ceac7af4c0d525d4c09ef0d43319aabbf894ed4b288b949a8"
+    },
+    {
+      "path": "data/corpus/inventory/us-nh/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "51db14a766f1c6d88aa83859414650d8b12ed268895f0e64130197796645639f"
+    },
+    {
+      "path": "data/corpus/provisions/us-nh/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "71d0b7391864fa94227a00d84ee05ac5c6fabf662f71f5be76b5af9a1691341f"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-231-01-categorical-eligibility-criteria-fsm--edition-2026-09.html",
+      "sha256": "bd0ed605c0ca26864d3d6644cf164ad988cf10039e9adf08065e3e891a70c2e6"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-231-05-expanded-categorical-eligibility-criteria-fsm--edition-2026-09.html",
+      "sha256": "608a43700f0900a0fd3599b86b7424f06d429658ac47a876adcf9ca830198855"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-231-categorically-eligible-households-fsm--edition-2026-09.html",
+      "sha256": "adff38ca71ab13d2faad8a9b5c2e6379b76fe72d1c659d55be7062163f8efa3b"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-603-09-medical-deduction-fsm--edition-2026-09.html",
+      "sha256": "977ea7e34c39f2ca80d79fcca5783b4e0a5f7e066faceb39061e495507a13f08"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-603-09-shelter-deduction-fsm--edition-2026-09.html",
+      "sha256": "42e4c36dc23b23e4771a3bd423779afc8395dbcdc33c269c8aea8165baca36f8"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-603-09-utility-standards-fsm--edition-2026-09.html",
+      "sha256": "7e3e8484e3fc2f5e07f5b3b0c6d9c5c33922aefe0d1cefe3581a84e36e7cda39"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-611-01-computing-income-eligibility-fsm--edition-2026-09.html",
+      "sha256": "3fee73888fdf65930acb7c3fe138f187dcbacda7b75592e4261dad78d346d898"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-231-01-categorical-eligibility-criteria-fsm--edition-2026-09.json",
+      "sha256": "8c61ee82e6c3bd3db7ea8ecf77a1ed3d13fd2bc26083903619e3fa2d1c9091b4"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-231-05-expanded-categorical-eligibility-criteria-fsm--edition-2026-09.json",
+      "sha256": "72522f4766404b9a8297fe549710a86c6a3e02ec2631be3dd73f0dac83fe20ab"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-231-categorically-eligible-households-fsm--edition-2026-09.json",
+      "sha256": "767c2af1c4ea8bc0735c9908c4bc7e349d2de82712a685665f44ecfc0d5e4652"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-603-09-medical-deduction-fsm--edition-2026-09.json",
+      "sha256": "7ed27274b7b903db331b473024c9f53b751d37e79f30da8c2d6e0847ce4c2a8d"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-603-09-shelter-deduction-fsm--edition-2026-09.json",
+      "sha256": "af274b19dfe4183a619e62dcfb6bab5283bea67d50919239c2c6f64ff6cca68f"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-603-09-utility-standards-fsm--edition-2026-09.json",
+      "sha256": "ce1cc2bf8cb6321759eb568162fb69a0f7a691427ad176edf732b58587069c59"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-nh-dhhs-fsm-611-01-computing-income-eligibility-fsm--edition-2026-09.json",
+      "sha256": "faad2254a72b2a1d1f0fd92ab41712854d4c12c47bb6e5d5aa6a870990de9f3a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-nh-manual-snap-fy2027-state-documents-2026-12-26.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-nh.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 41,
+    "missing_count": 0,
+    "provision_count": 41,
+    "source_count": 41
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:33:16.259131+00:00",
+  "jurisdiction": "us-nh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wn9KPfYCuv9Y4iSwJofwtyMfY2BPFEdG0oqgTvfGdoMZzIHoANBpsEtRVf6xqBumXu0zT1v8PzcjmX29WFRMDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

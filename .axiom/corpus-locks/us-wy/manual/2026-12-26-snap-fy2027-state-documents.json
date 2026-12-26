@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "608472b43d120c27efbc789312638d69c682171b6891845899837128e8921b1e", "size": 339},
+    {"path": "data/corpus/inventory/us-wy/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "6dd622ccc48d5773e3e33b716231c7f3cd3f2401d7344b8ad81027eff7fc9caa", "size": 112569},
+    {"path": "data/corpus/provisions/us-wy/manual/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "c821702c12368ecff5826fbc0d177b4aa673fb64ad44f9b31ae5848e0b447033", "size": 154263},
+    {"path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations.html", "sha256": "108393c7b7535e9ee556142f0d5704a1af9fc799a3a0e1ffcf69e7ecfe6093aa", "size": 85243},
+    {"path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap.html", "sha256": "61f5dfe6b186a4f4364d332dffd8aca56fba1641b5781aa5e5f983c227540804", "size": 232464},
+    {"path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10.html", "sha256": "18c384d6f22d86749f456a601b744e2e981389f92759eb85d16624a4379f163b", "size": 93257},
+    {"path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/provenance/wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations.json", "sha256": "8bee527a65ac501bdd742a98fe5cc2ed748879729d088378e15ea5e4d5d95400", "size": 857},
+    {"path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/provenance/wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap.json", "sha256": "71cca6811f82e7ffbc6cc4aab7aafb0c2ac5a9499b00e0c9e09b0785b1a28857", "size": 851},
+    {"path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/provenance/wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10.json", "sha256": "7749372a43ebdd2b2710994f3d21a703f3981374ee9ad8d0703e2b9c72bae730", "size": 663}
+  ]
+}

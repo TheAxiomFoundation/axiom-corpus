@@ -1,0 +1,118 @@
+{
+  "scope": "us-il/manual/2026-12-26-snap-first-program-pages",
+  "manifest": "manifests/us-il-manual-snap-first-program-pages.yaml",
+  "rows": 44,
+  "provisions_sha256": "d13840b177d35ac41e20b22c8da667da4e9811096d220f55c083d58f771fa569",
+  "inventory_sha256": "c03783676763c77b09786eec021dd42a0023c32fe0fbe99a8cb379a0f6d0ce3b",
+  "coverage_sha256": "bbf6c73c319c41ad2b4745b5498ad5dbf2c83af4c415085963139a8e6b7ba670",
+  "expect": {
+    "il-dhs-csmm-16119--edition-2026-10": {
+      "block-1": [
+        "Maximum Gross Income Standard (165%) Nonqualifying Member Households Maximum Gross Income Standard (200%) Qualifying Member Households 1 Person $2,195 $2,660 2 Persons $2,976 $3,607",
+        "8 Persons $7,662 $9,287 9 Persons $8,443 $10,234 10 Persons $9,224 $11,180",
+        "Each Additional Member +$781 +$947",
+        "If households that include a Qualifying Member (see PM 05-06-01) exceed the gross income standard, perform a net income test."
+      ]
+    },
+    "il-dhs-csmm-16140--edition-2026-10": {
+      "block-1": [
+        "The standard deduction is determined by the number of active people in the SNAP household",
+        "1-3 Persons $213 4 Persons $225 5 Persons $264 6+ Persons $304"
+      ]
+    },
+    "il-dhs-csmm-16170--edition-2026-10": {
+      "block-1": [
+        "Do not allow a standard if a SNAP household utility expenses are paid by vendor payment."
+      ],
+      "block-2": [
+        "Air Conditioning/Heating Standard ( $565) if the household: contains a Qualifying Member(s), see PM 05-06-02, who is receiving",
+        "(LIHEAP) of $21 or more during the month of application or in any of the last 12 months; or is billed for heat",
+        "Limited Utility Standard ( $472) if: billed for at least 2 of the following utilities:",
+        "Single Utility Standard ( $80) if: billed for 1 of the following utilities: Note: Does not include telephone.",
+        "Allow the Telephone Standard ($69) if: the household's only utility expense"
+      ],
+      "block-3": [
+        "Allow the Air Conditioning/Heating Standard of $565"
+      ],
+      "block-4": [
+        "use the Limited Utility Standard of $472."
+      ],
+      "block-5": [
+        "Allow the Single Utility Standard of $80 when the SNAP household is only billed for one utility."
+      ],
+      "block-6": [
+        "The Telephone Standard is $69 per month."
+      ],
+      "block-7": [
+        "Give each household the full Air Conditioning/Heating Standard."
+      ]
+    },
+    "il-dhs-csmm-16142--edition-2026-07": {
+      "block-2": [
+        "(age 60 or older or disabled) and verify that they have more than $35 per month in allowable medical expenses, see PM 13-01-05-a.",
+        "for residents of Group Homes, including CILAs is $485 a month.",
+        "for all other eligible Food Assistance households is $185."
+      ],
+      "block-4": [
+        "Verify what portion of the customer's income is retained by the group home and used for housing costs."
+      ],
+      "block-7": [
+        "IES will drop the cents from the sum of the allowable medical expenses, then subtract $35 from that figure,",
+        "Standard Medical Deduction of $450 is being allowed.",
+        "keeps $102.80 per month for his PNA",
+        "actual Medical Deduction being allowed is $495"
+      ]
+    },
+    "il-dhs-csmm-180098--edition-2026-10": {
+      "block-1": [
+        "10/01/2026"
+      ],
+      "block-2": [
+        "These changes are effective with October 2026 issuances."
+      ],
+      "block-6": [
+        "1 Person $2,195 $2,660 $1,330",
+        "10 Persons $9,224 $11,180 $5,592 Each Add'l Person +$781 +$947 +$474"
+      ],
+      "block-8": [
+        "has increased to $769."
+      ],
+      "block-9": [
+        "has increased to $206."
+      ],
+      "block-10": [
+        "At least 1 Qualifying Member $4,750 $4,750 No Qualifying Member(s) $3,000 $4,750"
+      ],
+      "block-11": [
+        "10 Persons $2,291 11-17 Persons +$225 Each Additional Person 18+ Persons $3,887"
+      ],
+      "block-12": [
+        "1-2 Persons $25"
+      ]
+    },
+    "il-dhs-csmm-21738--edition-2026-10": {
+      "block-2": [
+        "Effective 10/01/2026 through 09/30/2027",
+        "1 $306 $2,195 $2,660 $1,330 2 $562 $2,976 $3,607 $1,804",
+        "Each add'l +$225 +$781 +$947 +$474"
+      ],
+      "block-3": [
+        "$213 - 1-3 people (10/26)",
+        "$304 - 6 or more people (10/26)"
+      ],
+      "block-4": [
+        "Maximum Shelter Deduction $769 (10/26)",
+        "$190 (10/24) $206 (10/26)",
+        "$485 (07/11)",
+        "$185 (12/21)"
+      ],
+      "block-5": [
+        "A/C Heat $565 Limited Utility $472 Single Utility $80 Telephone $69"
+      ],
+      "block-6": [
+        "$4,750 if at least 1 household member is a Qualifying Member; or",
+        "$3,000 for all other SNAP households"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/guidance/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "c0d4e1c7f7f392e614d6152387081c4790d086cee01e24e7a32d28f44fb46ae8"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/guidance/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "8a2650047e4703c6834fa7218ceb6c98cef8475a54147cf0dfdb7996ec811550"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/guidance/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "fcfccc9175a19c3c6b82346436df7967902d87be91ef4a352a6da9e7d6b2e4bb"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ne-dhhs-snap-monthly-deductions-fy2027.pdf",
+      "sha256": "765c692fc5c79b6fed81f9fbe99f16e247d9a75c309f2bd92f8177df51dfcfbb"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ne-dhhs-snap-program-standards-fy2027.pdf",
+      "sha256": "79280838711b489cc180d93517be97128cbbee697021f97f5cefca9916cb91a2"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-26-snap-fy2027-state-documents/provenance/us-ne-dhhs-snap-monthly-deductions-fy2027.json",
+      "sha256": "f258448b8e5c1b549fb3306ed50957d0f5aba2d730e115db039b37d847ece03f"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-26-snap-fy2027-state-documents/provenance/us-ne-dhhs-snap-program-standards-fy2027.json",
+      "sha256": "127dbbad68c41f3292f93629ac29d54dede3df0189b124002bc94fcbd69284a4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-ne-guidance-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-ne.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-26T19:32:02.291465+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "F1GXlXJkfuqEi8kO7pIYTHGUGMJwjoDSaT1B0jOrK3tmrI8GmWeq1J+gd4Mql2SdtUPY7jMt9DtHV29+tc8WCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

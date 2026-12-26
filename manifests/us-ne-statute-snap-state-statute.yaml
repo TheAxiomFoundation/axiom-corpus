@@ -1,0 +1,32 @@
+version: 2026-12-26-snap-state-statute
+documents:
+- source_id: us-ne-statute-68-1017-02
+  jurisdiction: us-ne
+  document_class: statute
+  title: Nebraska Revised Statutes section 68-1017.02
+  source_url: https://nebraskalegislature.gov/laws/statutes.php?statute=68-1017.02
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-26'
+  citation_path: us-ne/statute/68/68-1017.02
+  local_path: ../data/corpus/sources/us-ne/statute/2026-12-26-snap-state-statute/official-documents/us-ne-statute-68-1017-02.html
+  extraction:
+    # The whole section in one row, under its printed heading: the text and the source lines after it. The page's two
+    # other headings, the section number and the word "Source", would cut the row, so they are left out.
+    html_content_selector: div.statute
+    html_drop_selectors:
+    - h2
+  metadata:
+    primary_source: true
+    source_authority: Nebraska Legislature
+    official_publisher: Nebraska Legislature
+    document_subtype: statute_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-ne/statute/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: as amended by Laws 2025, LB192, § 1
+    expression_date_basis: source date (no printed or HTTP date)
+    expression_date_note: The page prints no day from which the section applies, so the day is that of the capture and there is no effective_start. The last source line is "Laws 2025, LB192, § 1."
+    source_sha256: 24d5cf4fa20ea7d873d8dba6a360bf093ca3978f358cf413c0adef080400d85a
+    caveat: The row ends with the page's nine source lines ("Laws 2003, LB 667, § 22;" to "Laws 2025, LB192, § 1."). They aren't part of the section. The page's word "Source" over them and the number "68-1017.02." over the text are left out.

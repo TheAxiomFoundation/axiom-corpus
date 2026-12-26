@@ -1,0 +1,43 @@
+# Medicare Part B premiums for 2027 by income, with the tables that the printed notice shows as pictures.
+# Run note: docs/ingest-runs/2026-12-26-medicare-part-b-premiums-2027.md.
+version: 2026-12-26-medicare-part-b-premiums-2027
+documents:
+- source_id: us-cms-cy2027-part-b-premiums-by-income
+  jurisdiction: us
+  document_class: guidance
+  title: Medicare Part B Monthly Actuarial Rates, Monthly Premium Rates and Annual Deductible for 2027 (FR document 2026-23601, section II.A)
+  source_url: https://public-inspection.federalregister.gov/2026-23601.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-medicare-part-b-premiums-2027/official-documents/us-cms-cy2027-part-b-premiums-by-income.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/cms/part-b-premiums/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 10
+      end_page: 12
+      start_at_pattern: ^A\. Notice of Medicare Part B Monthly Actuarial Rates
+      stop_at_pattern: ^B\. Statement of Actuarial Assumptions
+    drop_line_patterns:
+    - ^\d{1,2}$
+    section_heading_pattern: ^(?P<label>A)\. (?P<heading>Notice of Medicare Part B Monthly Actuarial Rates, Monthly Premium Rates, and Annual)$
+    heading_continuation_pattern: ^(?P<heading>Deductible)$
+    section_citation_suffix_replacements:
+      A: monthly-premiums
+    paragraph_start_pattern: ^(?:The Part B standard monthly premium rate|The following are the 2027 Part B monthly premium rates|For beneficiaries with immunosuppressive drug only|In addition, the monthly premium rates|The monthly premium rates to be paid|The Part B annual deductible|Full Part B Coverage$|Part B Immunosuppressive Drug Coverage Only$|Less than or equal to \$112,000$|Greater than \$112,000 and|Greater than \$141,000 and|Greater than \$177,000 and|Greater than \$212,000 and|Greater than or equal to \$500,000$|Greater than or equal to \$388,000$)
+    join_line_end_hyphens: true
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services via Office of the Federal Register (public inspection copy)
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 74570
+    federal_register_document_number: 2026-23601
+    federal_register_publication_date: '2026-11-19'
+    federal_register_pdf_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23601.pdf
+    effective_date: '2027-01-01'
+    effective_date_note: 'The notice: the rates take effect January 1, 2027.'
+    program: MEDICARE
+    calendar_year: '2027'
+    source_discovery_group: us/guidance/cms
+    source_note: The printed notice shows its four premium tables as pictures, so its text has no premium by income. The copy that the Office of the Federal Register filed for public inspection has them as text. The whole printed notice is us/guidance/cms/part-b-premium-deductible/2027/federal-register.

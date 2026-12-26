@@ -1,0 +1,31 @@
+{
+  "manifest": "manifests/us-ne-statute-snap-state-statute.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-state-statute",
+    "--manifest",
+    "manifests/us-ne-statute-snap-state-statute.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-ne.md",
+  "documents": {
+    "us-ne-statute-68-1017-02": "us-ne/statute/68/68-1017.02"
+  },
+  "scope": "us-ne/statute/2026-12-26-snap-state-statute",
+  "rows": 2,
+  "provisions_sha256": "988c80cbcb105599333dd68ec4ee915108ccb6879bc0f9a6915b858e46970afb",
+  "inventory_sha256": "4650ee3019009a3eb2ea87295fa685501341260cc4443fd57d943ac79e839cc9",
+  "coverage_sha256": "100886bd27a3219ca4678e39759012a89b4e1936875c84648d6692b5204a6570",
+  "expect": {
+    "us-ne-statute-68-1017-02": {
+      "block-1": [
+        "(1)(a) The Department of Health and Human Services shall apply for and utilize to the maximum extent possible",
+        "shall increase the gross income eligibility limit to one hundred sixty-five percent",
+        "but shall not increase the net income eligibility limit.",
+        "shall not exceed twenty-five thousand dollars",
+        "as such section existed on January 1, 2025. Laws 2003, LB 667, § 22;",
+        "Laws 2025, LB192, § 1."
+      ]
+    }
+  }
+}

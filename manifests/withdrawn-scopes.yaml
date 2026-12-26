@@ -87,6 +87,8 @@ selector_digests:
   us-rulespec-2026-12-25-state-snap-pages: 0aef8e7ac2360d468f987f5735d44a98b180823bb821423bf8d5231262dfd88f
   us-rulespec-2026-12-25-student-loans: a6cf4246cd1e68353edaa8e72bcbf077f38e891f3f49fb0681ffdac46483a168
   us-rulespec-2026-12-25-table-numbers: 767351deccf2503ca72bf74ff43677dad4e6e7b5519182120f0070e0fd5ac749
+  us-rulespec-2026-12-26-fourteen-states: bbe2637a023530458c6049b8f678f1f7e1dbbf87ba0b90f26734643988625f72
+  us-rulespec-2026-12-26-january-2027: a24fb94cd6238225a01e7a74f32dd84b87a6746e7a4b48ea9b4a664454350d37
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -685,6 +687,17 @@ scopes:
           docs/ingest-runs/2026-12-25-state-snap-pages-release.md: this successor of
           us-rulespec-2026-12-25-state-medicaid-chip adds scopes only and keeps this one for
           the same reason.
+      - selector: us-rulespec-2026-12-26-january-2027
+        reason: >-
+          January 2027 pin release recorded in
+          docs/ingest-runs/2026-12-26-january-2027-release.md: this successor of
+          us-rulespec-2026-12-25-state-snap-pages adds scopes only and keeps this one for the same
+          reason.
+      - selector: us-rulespec-2026-12-26-fourteen-states
+        reason: >-
+          Pin release with the documents of fourteen States, recorded in
+          docs/ingest-runs/2026-12-26-fourteen-states-release.md: this successor of
+          us-rulespec-2026-12-26-january-2027 doesn't touch this scope and keeps it for the same reason.
   - scope: us-mi/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -941,6 +954,17 @@ scopes:
           docs/ingest-runs/2026-12-25-state-snap-pages-release.md: this successor of
           us-rulespec-2026-12-25-state-medicaid-chip adds scopes only and keeps this one for
           the same reason.
+      - selector: us-rulespec-2026-12-26-january-2027
+        reason: >-
+          January 2027 pin release recorded in
+          docs/ingest-runs/2026-12-26-january-2027-release.md: this successor of
+          us-rulespec-2026-12-25-state-snap-pages adds scopes only and keeps this one for the same
+          reason.
+      - selector: us-rulespec-2026-12-26-fourteen-states
+        reason: >-
+          Pin release with the documents of fourteen States, recorded in
+          docs/ingest-runs/2026-12-26-fourteen-states-release.md: this successor of
+          us-rulespec-2026-12-26-january-2027 doesn't touch this scope and keeps it for the same reason.
   - scope: us-mn/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -1199,6 +1223,17 @@ scopes:
           docs/ingest-runs/2026-12-25-state-snap-pages-release.md: this successor of
           us-rulespec-2026-12-25-state-medicaid-chip adds scopes only and keeps this one for
           the same reason.
+      - selector: us-rulespec-2026-12-26-january-2027
+        reason: >-
+          January 2027 pin release recorded in
+          docs/ingest-runs/2026-12-26-january-2027-release.md: this successor of
+          us-rulespec-2026-12-25-state-snap-pages adds scopes only and keeps this one for the same
+          reason.
+      - selector: us-rulespec-2026-12-26-fourteen-states
+        reason: >-
+          Pin release with the documents of fourteen States, recorded in
+          docs/ingest-runs/2026-12-26-fourteen-states-release.md: this successor of
+          us-rulespec-2026-12-26-january-2027 doesn't touch this scope and keeps it for the same reason.
   - scope: us-ny/statute/2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"

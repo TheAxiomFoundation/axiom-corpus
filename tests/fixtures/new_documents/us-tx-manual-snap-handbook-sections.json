@@ -1,0 +1,271 @@
+{
+  "manifest": "manifests/us-tx-manual-snap-handbook-sections.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-handbook-sections",
+    "--manifest",
+    "manifests/us-tx-manual-snap-handbook-sections.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-handbook-sections-us-tx.md",
+  "documents": {
+    "tx-hhs-texas-works-a-1421--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1421",
+    "tx-hhs-texas-works-a-1421-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1421-1",
+    "tx-hhs-texas-works-a-1421-2--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1421-2",
+    "tx-hhs-texas-works-a-1422--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1422",
+    "tx-hhs-texas-works-a-1423--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1423",
+    "tx-hhs-texas-works-a-1424--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1424",
+    "tx-hhs-texas-works-a-1424-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1424-1",
+    "tx-hhs-texas-works-a-1425--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425",
+    "tx-hhs-texas-works-a-1425-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-1",
+    "tx-hhs-texas-works-a-1425-2--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-2",
+    "tx-hhs-texas-works-a-1425-3--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3",
+    "tx-hhs-texas-works-a-1425-3-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3-1",
+    "tx-hhs-texas-works-a-1425-3-2--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3-2",
+    "tx-hhs-texas-works-a-1425-3-3--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3-3",
+    "tx-hhs-texas-works-a-1426--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1426",
+    "tx-hhs-texas-works-a-1427--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1427",
+    "tx-hhs-texas-works-a-1428--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428",
+    "tx-hhs-texas-works-a-1428-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-1",
+    "tx-hhs-texas-works-a-1428-2--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-2",
+    "tx-hhs-texas-works-a-1428-2-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-2-1",
+    "tx-hhs-texas-works-a-1428-3--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-3",
+    "tx-hhs-texas-works-a-1428-4--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-4",
+    "tx-hhs-texas-works-a-1428-5--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-5",
+    "tx-hhs-texas-works-a-1429--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429",
+    "tx-hhs-texas-works-a-1429-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-1",
+    "tx-hhs-texas-works-a-1429-2--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-2",
+    "tx-hhs-texas-works-a-1429-3--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3",
+    "tx-hhs-texas-works-a-1429-3-1--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3-1",
+    "tx-hhs-texas-works-a-1429-3-2--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3-2",
+    "tx-hhs-texas-works-a-1429-3-3--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3-3",
+    "tx-hhs-texas-works-a-1429-4--sections-2026-11": "us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-4",
+    "tx-hhs-texas-works-a-1210--sections-2024-04": "us-tx/manual/hhs/texas-works-handbook/a-1210-general-policy--sections-2024-04"
+  },
+  "scope": "us-tx/manual/2026-12-26-snap-handbook-sections",
+  "rows": 64,
+  "provisions_sha256": "ea209046bee1930ee95b7e1f74e00e3a9a5b791aa231086acef79da513745b22",
+  "inventory_sha256": "cbee0690616fe77f3c55760dd85327ff9337ca006763b4db77be549d59dc6712",
+  "coverage_sha256": "378d236efc808eb4f185cc6f980634a5ec4d4f6b650ac75d13f7ecb3fbf929ce",
+  "expect": {
+    "tx-hhs-texas-works-a-1421--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "Advisors should deduct child support payments (current or arrears) that a household member is legally obligated to pay",
+        "makes to a child support agency."
+      ]
+    },
+    "tx-hhs-texas-works-a-1421-1--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "ordered by a court or administrative authority",
+        "Payments for alimony or spousal support are not deductible."
+      ]
+    },
+    "tx-hhs-texas-works-a-1421-2--sections-2026-11": {
+      "text": [
+        "Revision 24-2; Effective April 1, 2024",
+        "intentional program violation, employment sanction, felony drug convictions or being a fugitive, deduct the entire amount of eligible child support paid.",
+        "on behalf of a disqualified member."
+      ]
+    },
+    "tx-hhs-texas-works-a-1422--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "Up to $75 of child support received before the certification date may be deducted."
+      ]
+    },
+    "tx-hhs-texas-works-a-1423--sections-2026-11": {
+      "text": [
+        "Revision 23-1; Effective Jan. 1, 2023",
+        "$200 a month for each child under 2; $175 a month for each child 2 or older; and $175 a month for each adult with disabilities.",
+        "A deduction is allowed for the actual cost of unreimbursed payments when the person incurs an expense for:"
+      ]
+    },
+    "tx-hhs-texas-works-a-1424--sections-2026-11": {
+      "text": [
+        "Revision 21-2; Effective April 1, 2021",
+        "On or before Dec. 31, 2018, alimony paid by members of the MAGI household can be deducted."
+      ]
+    },
+    "tx-hhs-texas-works-a-1424-1--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "child under age 19, a child.",
+        "family size of one ($313)",
+        "family size of two ($498)"
+      ]
+    },
+    "tx-hhs-texas-works-a-1425--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "standard work-related expense (up to $120);",
+        "A 20 percent deduction of all gross earned income is allowed."
+      ]
+    },
+    "tx-hhs-texas-works-a-1425-1--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "up to $120 a month",
+        "Allow a 20 percent deduction of all gross earned income."
+      ]
+    },
+    "tx-hhs-texas-works-a-1425-2--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "the standard work-related deduction ($120) and a disregard of 1/3 of the remaining income."
+      ]
+    },
+    "tx-hhs-texas-works-a-1425-3--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "90 percent of the remaining earnings (up to a cap of $1,400) is subtracted.",
+        "for four months in a 12-month period."
+      ]
+    },
+    "tx-hhs-texas-works-a-1425-3-1--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "TIERS requires answers for both questions."
+      ]
+    },
+    "tx-hhs-texas-works-a-1425-3-2--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "The new employment must begin after the 90 percent ineligibility period ends."
+      ]
+    },
+    "tx-hhs-texas-works-a-1425-3-3--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "TIERS automatically removes the deduction"
+      ]
+    },
+    "tx-hhs-texas-works-a-1426--sections-2026-11": {
+      "text": [
+        "Revision 20-2; Effective April 1, 2020"
+      ]
+    },
+    "tx-hhs-texas-works-a-1427--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "The homeless shelter standard shown in C-121.1, Deduction Amounts, is budgeted for any month the household:",
+        "are not entitled to any other shelter deductions or utility standards."
+      ]
+    },
+    "tx-hhs-texas-works-a-1428--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "medical expenses exceed $35 a month."
+      ]
+    },
+    "tx-hhs-texas-works-a-1428-1--sections-2026-11": {
+      "text": [
+        "Revision 26-4; Effective Oct. 1, 2026",
+        "the person may use 72.5 cents per mile instead of keeping track of actual expenses.",
+        "St. John's wort; and garlic."
+      ]
+    },
+    "tx-hhs-texas-works-a-1428-2--sections-2026-11": {
+      "text": [
+        "Revision 26-5; Effective Nov. 1, 2026",
+        "Do not allow a deduction if the household does not provide verification of medical expenses.",
+        "Budget the SME, if the household has medical expenses over $35 and less than or equal to $170 a month.",
+        "there is over a $25 change in monthly expense",
+        "$170 ÷ 4 = $42.50 $42.50 x 3 = $127.50",
+        "subtracts $35 from the total deduction"
+      ]
+    },
+    "tx-hhs-texas-works-a-1428-2-1--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "The household may opt for the SME."
+      ]
+    },
+    "tx-hhs-texas-works-a-1428-3--sections-2026-11": {
+      "text": [
+        "Revision 21-4; Effective October 1, 2021",
+        "exceeds $35 and is less than or equal to $170 a month, the SME is budgeted for each month of the certification period.",
+        "recurs less often than monthly and the amount averaged for each month is less than or equal to $35, actual amount of verified actual medical expense in the month billed, or use the SME in the month billed if the medical expense is greater than $35 and less than or equal to $170.",
+        "occurs one time and the amount averaged over the certification period is greater than $170 a month, averaged amount of the actual medical expenses for each month."
+      ]
+    },
+    "tx-hhs-texas-works-a-1428-4--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "source other than a household member or the authorized representative, act on the change if it is considered to be verified"
+      ]
+    },
+    "tx-hhs-texas-works-a-1428-5--sections-2026-11": {
+      "text": [
+        "Revision 15-4; Effective October 1, 2015",
+        "Households may switch between actual expenses and the SME at redetermination."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429--sections-2026-11": {
+      "text": [
+        "Revision 24-4; Effective Oct. 1, 2024",
+        "exceed 50 percent of the income remaining after other deductions.",
+        "must not be prorated.",
+        "only receives a medical deduction for a former household member."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-1--sections-2026-11": {
+      "text": [
+        "Revision 24-1; Effective Oct. 1, 2024",
+        "Shelter costs do not include one-time deposits."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-2--sections-2026-11": {
+      "text": [
+        "Revision 24-4; Effective Oct. 1, 2024",
+        "home is not leased or rented."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-3--sections-2026-11": {
+      "text": [
+        "Revision 24-4; Effective Oct. 1, 2024",
+        "when the household reports a change in utility costs."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-3-1--sections-2026-11": {
+      "text": [
+        "Revision 26-4; Effective Oct. 1, 2026",
+        "during the next 12 months; or",
+        "of more than $20 annually in the previous 12 months or in the current month and the household has an elderly or disabled member.",
+        "whether they live together or not."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-3-2--sections-2026-11": {
+      "text": [
+        "Revision 24-4; Effective Oct. 1, 2024",
+        "The BUA is budgeted, for households that incur utility costs other than a phone but do not have heating or cooling costs separate from their rent or mortgage payments."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-3-3--sections-2026-11": {
+      "text": [
+        "Revision 26-4; Effective Oct. 1, 2026",
+        "uses a cooking stove for heating. BUA.",
+        "lives in public housing and is billed only for excess heating or cooling costs, SUA.",
+        "the person is only responsible for the water bill, BUA.",
+        "non-heating or non-cooling costs, BUA."
+      ]
+    },
+    "tx-hhs-texas-works-a-1429-4--sections-2026-11": {
+      "text": [
+        "Revision 25-4; Effective Oct. 1, 2025",
+        "does not claim the BUA, SUA or the homeless shelter standard."
+      ]
+    },
+    "tx-hhs-texas-works-a-1210--sections-2024-04": {
+      "a-1210": [
+        "Revision 24-2; Effective April 1, 2024",
+        "the household’s countable liquid resources plus excess vehicle value must be $5,000 or less.",
+        "The excess over $22,500 FMV is counted toward the combined resource limit.",
+        "Up to $8,700 FMV for all other countable vehicles is exempt.",
+        "for six months from the date the funds are combined.",
+        "at the time of the newborn’s birth."
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-in/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "c1c6f13ed5c6cc99b969fd70fa90366d1d34fad0b0f88146937c3cc0bb01b56c"
+    },
+    {
+      "path": "data/corpus/inventory/us-in/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "9bcdd649947191f7cac8afb1445a1eb050c4cddbd7b887b784d82fef2e9963f5"
+    },
+    {
+      "path": "data/corpus/provisions/us-in/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "49284082171a1aba7370c358bb4d492f5362a4bd489ab474673adf7104f72442"
+    },
+    {
+      "path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.pdf",
+      "sha256": "f6d45f71c86bf7436488ae3db572c8c06bb7e407203e6d23625dbff8d43c3737"
+    },
+    {
+      "path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.pdf",
+      "sha256": "bd0388fae47b5acaf03df89010d04865b5ddb73be39cf7d1a30d223a4b0dddb5"
+    },
+    {
+      "path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.json",
+      "sha256": "f661d3497e3e587268aa68a886ffe4b3fca37a4bd913d740389392d62a3c22f7"
+    },
+    {
+      "path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.json",
+      "sha256": "e7bee59696be8c2883cec54252120966e6cd72fb996d1662b39d65584293d5b6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-in-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-in.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 123,
+    "missing_count": 0,
+    "provision_count": 123,
+    "source_count": 123
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:31:47.644649+00:00",
+  "jurisdiction": "us-in",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "064FBy+WXG1EqNVFZcq5J14rKlZmZZVbsqW+NqCJ/o2wZnbBymshwdzIB+pkrBkn1DsU38tp5FPfQBCF0nBMBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

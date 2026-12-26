@@ -1,0 +1,23 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-first-program-pages",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/manual/2026-12-26-snap-first-program-pages.json", "sha256": "bbf6c73c319c41ad2b4745b5498ad5dbf2c83af4c415085963139a8e6b7ba670", "size": 336},
+    {"path": "data/corpus/inventory/us-il/manual/2026-12-26-snap-first-program-pages.json", "sha256": "c03783676763c77b09786eec021dd42a0023c32fe0fbe99a8cb379a0f6d0ce3b", "size": 152520},
+    {"path": "data/corpus/provisions/us-il/manual/2026-12-26-snap-first-program-pages.jsonl", "sha256": "d13840b177d35ac41e20b22c8da667da4e9811096d220f55c083d58f771fa569", "size": 182834},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16119--edition-2026-10.html", "sha256": "edf927f94374396c0630a7cf4b6a909595a52922a028413d5c59225fbb32f8d4", "size": 10703},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16140--edition-2026-10.html", "sha256": "95ec39dd7dd70c23e3e27ddcac83dc283149e99357b9385a7869d8f5f3c95dbb", "size": 9290},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16142--edition-2026-07.html", "sha256": "a29e6de5182f55620d7a8e002e488217cf2c3d84b857e3d0a7de2f458bc38ed5", "size": 19331},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16170--edition-2026-10.html", "sha256": "ac841ce115634f4ecb7744c90e46be991f05ea49ac3c0a87082eaafad59191f2", "size": 20313},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-180098--edition-2026-10.html", "sha256": "ea3c2ecd8aff2a930a742a7b76aca42a315f041ff7f6ff181d1cf3f89255a1ac", "size": 20765},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-21738--edition-2026-10.html", "sha256": "cdb54b682b446ed3662bdd8d0d27e0a8252c7250f0f1b5a3889093dce7d32a3e", "size": 16496},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/provenance/il-dhs-csmm-16119--edition-2026-10.json", "sha256": "b6cd0562283aa1a02bce1dd0016fe803bb24c1776524bd3131904d62cdece89f", "size": 460},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/provenance/il-dhs-csmm-16140--edition-2026-10.json", "sha256": "3443890458d889c3f5837446fe6cfb4c6751eff6d361c8f5a172f001cb94794a", "size": 459},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/provenance/il-dhs-csmm-16142--edition-2026-07.json", "sha256": "f3a17e8355bfced5a0ce1396db2fe06afd607bfd01b63d2381b43dfb05e71ae0", "size": 460},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/provenance/il-dhs-csmm-16170--edition-2026-10.json", "sha256": "415e1a3364e83e9085194bd4dc464c17498ccd180fe64ecc966e0e642be226cc", "size": 460},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/provenance/il-dhs-csmm-180098--edition-2026-10.json", "sha256": "de4f710fdac300f90452c1764952abb1161a7d6c1abc60b1975ab8696a588fea", "size": 463},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/provenance/il-dhs-csmm-21738--edition-2026-10.json", "sha256": "36a6b2419dea3f69de11975fdb4de3880dc0dca59b0acd20c85227c2462eacbd", "size": 460}
+  ]
+}

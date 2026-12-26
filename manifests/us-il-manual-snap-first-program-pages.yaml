@@ -1,0 +1,279 @@
+# Six pages of the Illinois manual that a first SNAP program for October 2026 needs, beside the five of
+# manifests/us-il-manual-snap-fy2027-state-documents.yaml. One row for each printed heading. 180098 and 21738 are evidence, no text for rules.
+version: 2026-12-26-snap-first-program-pages
+documents:
+- source_id: il-dhs-csmm-16119--edition-2026-10
+  jurisdiction: us-il
+  document_class: manual
+  title: 'WAG 13-01-01-a: Gross Monthly Income (October 2026 edition)'
+  source_url: https://www.dhs.state.il.us/page.aspx?item=16119
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-il/manual/dhs/csmm/16119--edition-2026-10
+  extraction:
+    html_content_selector: '#Main2'
+    html_drop_selectors:
+    - '#BreadcrumbDiv'
+    - '#LinksSideBarDiv'
+    - '#PrinterFriendlyLink'
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16119--edition-2026-10.html
+  metadata:
+    primary_source: true
+    document_subtype: policy_manual_topic
+    manual: Illinois DHS Cash, SNAP, and Medical Manual
+    programs:
+    - Cash assistance
+    - SNAP
+    - Medical assistance
+    includes_snap_policy: true
+    source_discovery_group: us-il/manual/csmm
+    policy_manual_toc_url: https://www.dhs.state.il.us/page.aspx?item=13473
+    workers_action_guide_toc_url: https://www.dhs.state.il.us/page.aspx?Item=13474
+    illinois_dhs_item_id: '16119'
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    discovery_parent_title: 'WAG 13: SNAP Eligibility and Benefit Amount'
+    discovery_selector: '#TableOfContents a'
+    discovery_ordinal: 3372
+    source_authority: Illinois Department of Human Services
+    edition: '10/01/2026 MR #26.26'
+    supersedes_edition: '09/26/2025 MR #25.33'
+    effective_start: '2026-10-01'
+    expression_date_note: 'The page''s own description field prints 10/01/2026 MR #26.26 (<meta name="description">), and so does the State''s contents page (https://www.dhs.state.il.us/page.aspx?item=16112, looked at on December 26, 2026) beside the title. The visible text of the page prints no start day, so the rows don''t hold one. Manual Release #26.26 (180098, in this scope) lists this page among its revisions and says that the changes ''are effective with October 2026 issuances''.'
+    source_sha256: edf927f94374396c0630a7cf4b6a909595a52922a028413d5c59225fbb32f8d4
+    variant: edition-2026-10
+    canonical_citation_path: us-il/manual/dhs/csmm/16119
+    caveat: 'Each table is one line of text: the column heads, then the cells of each line of the table from left to right. No data cell is empty, so the place ties an amount to its column. Order here: household size, the standard at 165 percent (households without a Qualifying Member), the standard at 200 percent (households with one). The last line, ''Each Additional Member'', has the same order. The page doesn''t say what the two percentages are of; 180098 and 21738 in this scope print ''FPL'' beside the same amounts. USDA''s memo has the 165 percent amounts, but no 200 percent table.'
+- source_id: il-dhs-csmm-16140--edition-2026-10
+  jurisdiction: us-il
+  document_class: manual
+  title: 'WAG 13-01-04: Standard Deduction (October 2026 edition)'
+  source_url: https://www.dhs.state.il.us/page.aspx?item=16140
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-il/manual/dhs/csmm/16140--edition-2026-10
+  extraction:
+    html_content_selector: '#Main2'
+    html_drop_selectors:
+    - '#BreadcrumbDiv'
+    - '#LinksSideBarDiv'
+    - '#PrinterFriendlyLink'
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16140--edition-2026-10.html
+  metadata:
+    primary_source: true
+    document_subtype: policy_manual_topic
+    manual: Illinois DHS Cash, SNAP, and Medical Manual
+    programs:
+    - Cash assistance
+    - SNAP
+    - Medical assistance
+    includes_snap_policy: true
+    source_discovery_group: us-il/manual/csmm
+    policy_manual_toc_url: https://www.dhs.state.il.us/page.aspx?item=13473
+    workers_action_guide_toc_url: https://www.dhs.state.il.us/page.aspx?Item=13474
+    illinois_dhs_item_id: '16140'
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    discovery_parent_title: 'WAG 13: SNAP Eligibility and Benefit Amount'
+    discovery_selector: '#TableOfContents a'
+    discovery_ordinal: 3380
+    source_authority: Illinois Department of Human Services
+    edition: '10/01/2026 MR #26.26'
+    supersedes_edition: '09/26/2025 MR #25.33'
+    effective_start: '2026-10-01'
+    expression_date_note: 'The page''s own description field prints 10/01/2026 MR #26.26 (<meta name="description">), and so does the State''s contents page (https://www.dhs.state.il.us/page.aspx?item=16112, looked at on December 26, 2026) beside the title. The visible text of the page prints no start day, so the rows don''t hold one. Manual Release #26.26 (180098, in this scope) lists this page among its revisions and says that the changes ''are effective with October 2026 issuances''.'
+    source_sha256: 95ec39dd7dd70c23e3e27ddcac83dc283149e99357b9385a7869d8f5f3c95dbb
+    variant: edition-2026-10
+    canonical_citation_path: us-il/manual/dhs/csmm/16140
+    caveat: 'Each table is one line of text: the column heads, then the cells of each line of the table from left to right. No data cell is empty, so the place ties an amount to its column. The amounts are $4 lower than USDA''s for October 2026 ($217, $229, $268, $308) at every size, and this page doesn''t say so. The State''s page WAG 25-06-05-d (item 21871) says that its list of the same amounts already reflects a deduction of $4.00 for the Standard Medical Deduction Demonstration Project. So nothing more comes off these amounts.'
+- source_id: il-dhs-csmm-16170--edition-2026-10
+  jurisdiction: us-il
+  document_class: manual
+  title: 'WAG 13-01-08-b: The Utility Allowance (October 2026 edition)'
+  source_url: https://www.dhs.state.il.us/page.aspx?item=16170
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-il/manual/dhs/csmm/16170--edition-2026-10
+  extraction:
+    html_content_selector: '#Main2'
+    html_drop_selectors:
+    - '#BreadcrumbDiv'
+    - '#LinksSideBarDiv'
+    - '#PrinterFriendlyLink'
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16170--edition-2026-10.html
+  metadata:
+    primary_source: true
+    document_subtype: policy_manual_topic
+    manual: Illinois DHS Cash, SNAP, and Medical Manual
+    programs:
+    - Cash assistance
+    - SNAP
+    - Medical assistance
+    includes_snap_policy: true
+    source_discovery_group: us-il/manual/csmm
+    policy_manual_toc_url: https://www.dhs.state.il.us/page.aspx?item=13473
+    workers_action_guide_toc_url: https://www.dhs.state.il.us/page.aspx?Item=13474
+    illinois_dhs_item_id: '16170'
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    discovery_parent_title: 'WAG 13: SNAP Eligibility and Benefit Amount'
+    discovery_selector: '#TableOfContents a'
+    discovery_ordinal: 3392
+    source_authority: Illinois Department of Human Services
+    edition: '10/01/2026 MR #26.26'
+    supersedes_edition: '09/26/2025 MR #25.33'
+    effective_start: '2026-10-01'
+    expression_date_note: 'The page''s own description field prints 10/01/2026 MR #26.26 (<meta name="description">), and so does the State''s contents page (https://www.dhs.state.il.us/page.aspx?item=16112, looked at on December 26, 2026) beside the title. The visible text of the page prints no start day, so the rows don''t hold one. Manual Release #26.26 (180098, in this scope) lists this page among its revisions and says that the changes ''are effective with October 2026 issuances''. Block-1 also prints an older day, ''Effective 09/26/2025'', for the LIHEAP rule of active cases only.'
+    source_sha256: ac841ce115634f4ecb7744c90e46be991f05ea49ac3c0a87082eaafad59191f2
+    variant: edition-2026-10
+    canonical_citation_path: us-il/manual/dhs/csmm/16170
+    caveat: 'Stored as printed. Block-1 has a slip: ''if a SNAP household utility expenses are paid by vendor payment''. In block-2 each step is one paragraph: the page sets its conditions as a list below it, with ''or'' printed only between the two conditions of Step 1, and the row has them one after the other without a mark between them. In Step 3 ''Note: Does not include telephone.'' stands inside the first list entry, before the list of utilities. The space in ''( $565)'', ''( $472)'' and ''( $80)'' is where the page has a small picture that marks revised text. For the Qualifying Member this page points to PM 05-06-02; 16119 and 16142 point to PM 05-06-01.'
+- source_id: il-dhs-csmm-16142--edition-2026-07
+  jurisdiction: us-il
+  document_class: manual
+  title: 'WAG 13-01-05: Standard Medical Deductions (July 2026 edition)'
+  source_url: https://www.dhs.state.il.us/page.aspx?item=16142
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-07-06'
+  citation_path: us-il/manual/dhs/csmm/16142--edition-2026-07
+  extraction:
+    html_content_selector: '#Main2'
+    html_drop_selectors:
+    - '#BreadcrumbDiv'
+    - '#LinksSideBarDiv'
+    - '#PrinterFriendlyLink'
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-16142--edition-2026-07.html
+  metadata:
+    primary_source: true
+    document_subtype: policy_manual_topic
+    manual: Illinois DHS Cash, SNAP, and Medical Manual
+    programs:
+    - Cash assistance
+    - SNAP
+    - Medical assistance
+    includes_snap_policy: true
+    source_discovery_group: us-il/manual/csmm
+    policy_manual_toc_url: https://www.dhs.state.il.us/page.aspx?item=13473
+    workers_action_guide_toc_url: https://www.dhs.state.il.us/page.aspx?Item=13474
+    illinois_dhs_item_id: '16142'
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    discovery_parent_title: 'WAG 13: SNAP Eligibility and Benefit Amount'
+    discovery_selector: '#TableOfContents a'
+    discovery_ordinal: 3381
+    source_authority: Illinois Department of Human Services
+    edition: '07/06/2026 MR #26.16'
+    supersedes_edition: '04/30/2025 MR #25.19'
+    effective_start: '2026-07-06'
+    expression_date_note: 'The page''s own description field prints 07/06/2026 MR #26.16 (<meta name="description">), and so does the State''s contents page (https://www.dhs.state.il.us/page.aspx?item=16112, looked at on December 26, 2026) beside the title. The visible text of the page prints no start day, so the rows don''t hold one. So July 6, 2026 is the day of this edition, not the first day of its amounts: blocks 2 and 3 have the words of the copy held since May 27, 2026, and 21738 in this scope prints ''$485 (07/11)'' and ''$185 (12/21)''. Manual Release #26.16 (https://www.dhs.state.il.us/page.aspx?item=178283, looked at on December 26, 2026) is dated 07/06/2026; the only effective day in it is 01/01/2026, for the personal needs allowance of $102.80 that Examples 4 and 5 of block-7 use.'
+    source_sha256: a29e6de5182f55620d7a8e002e488217cf2c3d84b857e3d0a7de2f458bc38ed5
+    variant: edition-2026-07
+    canonical_citation_path: us-il/manual/dhs/csmm/16142
+    caveat: 'Stored as printed. Block-5: the page numbers the first two steps for CILA residents 1 and 2; the numbers are drawn by the browser and don''t stand in the row. Blocks 6 and 7 print ''select Yes on the, Does the client want to opt for Medical Standard? drop down'' with that comma. Block-7: the $450 of Example 4 is the standard of $485 less $35, as the paragraph before the note explains; the CILA expense of $280.20 in Example 5 fits a telephone standard of $67, the amount before October 2026 ($1000 - $300 - $67 - $250 - $102.80). Small pictures that mark revised text leave no word. Beside the text the page has a list ''Links'' with six other pages (WAG 13-01-05-a to 13-01-05-f); it isn''t in the rows, as in the held copy.'
+- source_id: il-dhs-csmm-180098--edition-2026-10
+  jurisdiction: us-il
+  document_class: manual
+  title: 'MR #26.26 October 2026 SNAP Adjustments due to COLA (October 2026 edition)'
+  source_url: https://www.dhs.state.il.us/page.aspx?item=180098
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-il/manual/dhs/csmm/180098--edition-2026-10
+  extraction:
+    html_content_selector: '#Main2'
+    html_drop_selectors:
+    - '#BreadcrumbDiv'
+    - '#LinksSideBarDiv'
+    - '#PrinterFriendlyLink'
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-180098--edition-2026-10.html
+  metadata:
+    primary_source: true
+    document_subtype: manual_release
+    manual: Illinois DHS Cash, SNAP, and Medical Manual
+    programs:
+    - SNAP
+    includes_snap_policy: true
+    source_discovery_group: us-il/manual/csmm
+    policy_manual_toc_url: https://www.dhs.state.il.us/page.aspx?item=13473
+    workers_action_guide_toc_url: https://www.dhs.state.il.us/page.aspx?Item=13474
+    illinois_dhs_item_id: '180098'
+    document_number: 'MR #26.26'
+    release_date: '2026-10-01'
+    manual_releases_index_url: https://www.dhs.state.il.us/page.aspx?item=12448
+    manual_revisions:
+    - PM 13-01-08
+    - PM 13-01-08-b
+    - PM 23-02-02
+    - WAG 04-05-02
+    - WAG 13-01-01
+    - WAG 13-01-01-a
+    - WAG 13-01-01-b
+    - WAG 13-01-04
+    - WAG 13-01-08
+    - WAG 13-01-08-b
+    - WAG 25-03-02 (1) SNAP
+    - WAG 25-03-02
+    - WAG 25-03-09
+    - WAG 25-06-05-a (1)
+    - WAG 25-06-05-b(1)
+    - WAG 25-06-05-b(2)
+    - WAG 25-06-05-c
+    - WAG 25-06-05-d
+    discovered_via: listed on the IDHS Manual Releases index (item 12448)
+    discovery_parent_title: Manual Releases
+    source_authority: Illinois Department of Human Services
+    edition: 'MR #26.26, 10/01/2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed on the page: ''10/01/2026'' under the title (block-1, and the page''s own description field), and ''These changes are effective with October 2026 issuances'' (blocks 2 and 4).'
+    source_sha256: ea3c2ecd8aff2a930a742a7b76aca42a315f041ff7f6ff181d1cf3f89255a1ac
+    variant: edition-2026-10
+    canonical_citation_path: us-il/manual/dhs/csmm/180098
+    caveat: 'Evidence, no text for a rule: this is the notice of the State''s changes for October 2026. Each table is one line of text: the column heads, then the cells of each line of the table from left to right. No data cell is empty, so the place ties an amount to its column. In block-6 the order is household size, gross income at 165 percent, at 200 percent, net income. In block-10 it is type of household, asset limit, limit for lottery or gambling winnings. In block-11 ''11-17 Persons +$225 Each Additional Person'' is one line of the table. Against USDA''s memo for October 2026: the homeless shelter standard is $206 here and $205.66 there, and the standard deductions are $4 lower than USDA''s. The heading with the State''s logo has no text and no row. No copy of this release stands at the plain path us-il/manual/dhs/csmm/180098: the path has the mark of the month as the other pages of this scope do.'
+- source_id: il-dhs-csmm-21738--edition-2026-10
+  jurisdiction: us-il
+  document_class: manual
+  title: WAG 25-03-02 (1) SNAP (October 2026 edition)
+  source_url: https://www.dhs.state.il.us/page.aspx?item=21738
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-il/manual/dhs/csmm/21738--edition-2026-10
+  extraction:
+    html_content_selector: '#Main2'
+    html_drop_selectors:
+    - '#BreadcrumbDiv'
+    - '#LinksSideBarDiv'
+    - '#PrinterFriendlyLink'
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-il/manual/2026-12-26-snap-first-program-pages/official-documents/il-dhs-csmm-21738--edition-2026-10.html
+  metadata:
+    primary_source: true
+    document_subtype: policy_manual_topic
+    manual: Illinois DHS Cash, SNAP, and Medical Manual
+    programs:
+    - Cash assistance
+    - SNAP
+    - Medical assistance
+    includes_snap_policy: true
+    source_discovery_group: us-il/manual/csmm
+    policy_manual_toc_url: https://www.dhs.state.il.us/page.aspx?item=13473
+    workers_action_guide_toc_url: https://www.dhs.state.il.us/page.aspx?Item=13474
+    illinois_dhs_item_id: '21738'
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    discovery_parent_title: 'WAG 25: Manual Attachments'
+    discovery_selector: '#TableOfContents a'
+    discovery_ordinal: 4492
+    source_authority: Illinois Department of Human Services
+    edition: '10/01/2026 MR #26.26'
+    supersedes_edition: '09/26/2025 MR #25.33'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed on the page: ''Effective 10/01/2026 through 09/30/2027'' over the maximum allotments and ''Effective 10/01/2026'' over the three income standards (block-2), ''(10/26)'' beside the standard deductions, the shelter deduction and the newest homeless shelter standard (blocks 3 and 4), ''SNAP Utility Standards (10/2026)'' (block-5). Block-6 prints no day. The page''s own description field prints 10/01/2026 MR #26.26, and so does the State''s contents page (https://www.dhs.state.il.us/page.aspx?item=12661, looked at on December 26, 2026) beside the title. Block-4 also prints older amounts with their own months: the homeless shelter standard from 09/19 to 10/24, and the standard medical deductions of $485 (07/11) and $185 (12/21).'
+    source_sha256: cdb54b682b446ed3662bdd8d0d27e0a8252c7250f0f1b5a3889093dce7d32a3e
+    variant: edition-2026-10
+    canonical_citation_path: us-il/manual/dhs/csmm/21738
+    caveat: 'Evidence beside 16119, 16140, 16142 and 16170, which hold the same amounts for the rules. Each table is one line of text: the column heads, then the cells of each line of the table from left to right. No data cell is empty, so the place ties an amount to its column. In block-2 the order is household size, maximum allotment, gross income at 165 percent, at 200 percent, net income. Its last line, "Each add''l +$225", names no upper end; USDA''s memo and 180098 stop at 17 persons and print $3,887 for 18 or more. Block-4 leaves last year''s homeless shelter standard ($199, from 10/25) out of its list; the newest, $206, is $205.66 in USDA''s memo. The standard deductions are $4 lower than USDA''s. Block-1 is the page''s own list of contents; ''[revised text]'' in it is printed there. ''Back To Top'' and ''Back to Top'' are links of the page.'

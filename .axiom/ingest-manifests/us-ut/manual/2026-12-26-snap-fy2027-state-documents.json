@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "aecb210abf5d0f490237aff8c5954ba26b8f9cc814f5f1946021c75fac333e0e"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "a749e522824b46ffee26d3da7bc6ec652b1d74f44f4659957a7ec7abd2c358c1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "f2f18199f0d5690245aa0138e5157e694c6da1a7a7fc0fa5dacfa14d03f42e63"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10.html",
+      "sha256": "caf6f519fda96a83ea8ec27996ced84a24f8b7cd40a88c69cabf13e9178c01f6"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10.html",
+      "sha256": "98f5b0f521d578412575f84ce5949ce6962fee065f017d06d2e8fa0b66b4100e"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10.html",
+      "sha256": "65927be82bfe7a399122b32b9cd46c83cbf1d2c4a460f02adfd033dc9a254578"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10.json",
+      "sha256": "4ff4b4380e88911dfb6d4010f374e1406f04be246188363e71506f29ed3278bb"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10.json",
+      "sha256": "d88bdf081e565c33c498785b262a8c93128b9b860084f388fbc5a404aeb9b24c"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10.json",
+      "sha256": "dade5bb2e4e9b5eb4457665f903f770d2c0f01ccdcb3831e23916b438e8b2eab"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-ut-manual-snap-fy2027-state-documents-2026-12-26.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-ut.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 11,
+    "missing_count": 0,
+    "provision_count": 11,
+    "source_count": 11
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:32:34.314142+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ppNtH8B1GZFvkUEkdKP6b0QnB/4DZbGz17jC7C4e8gJU1PVM91+r4RM2EC2Rze8Ury0bEbjiDPHl4/NB4ZgYDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

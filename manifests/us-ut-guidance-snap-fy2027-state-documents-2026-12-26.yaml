@@ -1,0 +1,34 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: ut-dws-snap-benefit-changes-notice-2026-10
+  jurisdiction: us-ut
+  document_class: guidance
+  citation_path: us-ut/guidance/dws/snap/benefit-changes-notice/2026-10
+  title: Changes to SNAP Benefits Starting Oct. 1, 2026 (Utah DWS public notice)
+  source_url: https://jobs.utah.gov/mycase/documents/40657043/0/SnapPublicNotice/e49778d6-c06b-4b67-bb40-b27b233abb1b
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ut/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-snap-benefit-changes-notice-2026-10.pdf
+  extraction:
+    # One page, one row, in the printed order. The file also holds words that the page doesn't show, between the visible ones; the reader leaves them out.
+    segmentation: single_block
+    sort_text: true
+    # The logo of the letterhead: "Department of", of which the file gives "Department o", and "Workforce Services".
+    drop_lines:
+    - Department o
+    - Workforce Services
+  metadata:
+    primary_source: true
+    source_authority: Utah Department of Workforce Services
+    document_subtype: public_notice
+    program: SNAP
+    source_discovery_group: us-ut/guidance
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Starting Oct. 1, 2026
+    effective_start: '2026-10-01'
+    fiscal_year: '2027'
+    source_last_modified: '2026-09-22'
+    source_sha256: 11953f6981333670dd1a2ddadb09e4e683ee7ffc3b9bc216e751f7c24def3a7c
+    caveat: 'As printed: the address "qualifyl" is cut short; its link leads to …/foodstamps/qualify.html. The notice gives no maximum shelter deduction, no minimum allotment and no income limit'
+    left_out: 'the logo of the letterhead ("Department of Workforce Services") and words that the file holds but the page doesn''t show ("Department of", "Workforce Services", "Eligibility Division", "Utah Department of Workforce Services", some of them several times)'

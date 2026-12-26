@@ -1,0 +1,82 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-ne-dhhs-snap-monthly-deductions-fy2027
+  jurisdiction: us-ne
+  document_class: guidance
+  title: SNAP Monthly Deductions, Effective October 1, 2026 (Nebraska DHHS guidance document)
+  source_url: https://dhhs.ne.gov/Guidance%20Docs/SNAP%20Monthly%20Deductions.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-ne/guidance/dhhs/snap-monthly-deductions/fy2027
+  local_path: ../data/corpus/sources/us-ne/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ne-dhhs-snap-monthly-deductions-fy2027.pdf
+  extraction:
+    # Sorted, each amount stands on one line with the day beside it. The file itself gives column after column.
+    sort_text: true
+    text_replacements:
+      # Sorting puts the label of the first column behind the sizes. This is the head of the table on page 2, as printed.
+      '1      2      3      4      5    6 or more   Effective Date     Household Size': Household Size 1 2 3 4 5 6 or more Effective Date
+      # The days of the tables: "10-01-26" is stored as "10/01/26". Every printed day is the first of a month, so this one
+      # line reaches all 103 days, and the page prints "-01-" nowhere else. Read with hyphens, a day looks like three numbers.
+      -01-: /01/
+  metadata:
+    primary_source: true
+    source_authority: Nebraska Department of Health and Human Services
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-ne/guidance
+    index_url: https://dhhs.ne.gov/Pages/Guidance-Documents.aspx
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: guidance_document
+    extraction_granularity: pdf_page
+    edition: '"Monthly Deductions Effective October 1, 2026"; page 2 also prints 10/1/2026'
+    effective_start: '2026-10-01'
+    expression_date_note: Page 2 prints "Monthly Deductions Effective October 1, 2026". Pages 3, 4 and 5 print a day beside each amount, and the last line of each yearly table has October 1, 2026. The older lines of the tables count from their own days. On page 5 four items have only an older day, namely the earned income deduction (May 1, 1986), dependent care (October 1, 2008), medical (January 1, 1990) and the allotment reduction (July 1, 2003). Page 1 prints no day.
+    source_last_modified: '2026-09-30'
+    source_sha256: 765c692fc5c79b6fed81f9fbe99f16e247d9a75c309f2bd92f8177df51dfcfbb
+    fiscal_year: '2027'
+    caveat: 'The days in the tables are printed with hyphens ("10-01-26") and stored with slashes ("10/01/26"); nothing else is changed. Three of the four tables of utility allowances have no line for some years: the standard allowance none for October 2019, the one utility allowance none for October 2012, 2013 and 2020, the telephone allowance none for October 2010, 2011, 2014, 2016, 2019 and 2020. The page doesn''t say whether the amount before went on.'
+- source_id: us-ne-dhhs-snap-program-standards-fy2027
+  jurisdiction: us-ne
+  document_class: guidance
+  title: SNAP Program Standards, Effective October 1, 2026 (Nebraska DHHS guidance document)
+  source_url: https://dhhs.ne.gov/Guidance%20Docs/SNAP%20Program%20Standards.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  citation_path: us-ne/guidance/dhhs/snap-program-standards/fy2027
+  local_path: ../data/corpus/sources/us-ne/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ne-dhhs-snap-program-standards-fy2027.pdf
+  extraction:
+    # Sorted, each household size stands on one line with its four amounts.
+    sort_text: true
+    text_replacements:
+      # The column heads are up to four lines high, and sorting cuts them across. These four lines are put back as the five
+      # heads that the page prints, from left to right. The words are the same, each as often.
+      'Maximum Net      Maximum Gross     Maximum Gross': Household Size
+      'Income Standard     Income Standard     Income Standard   Household Size                                                     Maximum Allotment': Maximum Net Income Standard 100% of Federal Poverty Level
+      '100% of Federal     130% of Federal     165% of Federal': Maximum Gross Income Standard 130% of Federal Poverty Level Maximum Gross Income Standard 165% of Federal Poverty Level
+      'Poverty Level        Poverty Level        Poverty Level': Maximum Allotment
+      # The last line of the table: its label and its last cell are two lines high.
+      'Each Additional                                                                                   (9-17) + $225                         + $474             + $616             + $781      Member                                                                                  (18+) $3,887': Each Additional Member + $474 + $616 + $781 (9-17) + $225 (18+) $3,887
+  metadata:
+    primary_source: true
+    source_authority: Nebraska Department of Health and Human Services
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-ne/guidance
+    index_url: https://dhhs.ne.gov/Pages/Guidance-Documents.aspx
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: guidance_document
+    extraction_granularity: pdf_page
+    edition: '"Program Standards Effective October 1, 2026"'
+    effective_start: '2026-10-01'
+    expression_date_note: Page 2 prints "Program Standards Effective October 1, 2026", and "effective 10/01/2026" beside the maximum allotment for 18 or more people and the minimum allotment. Page 1 prints no day.
+    supersedes_edition: '"Program Standards Effective October 1, 2025", held at us-ne/guidance/dhhs/snap-program-standards/fy2026'
+    source_last_modified: '2026-10-07'
+    source_sha256: 79280838711b489cc180d93517be97128cbbee697021f97f5cefca9916cb91a2
+    fiscal_year: '2027'
+    caveat: 'In each line of the table: household size, 100 percent net limit, 130 percent and 165 percent gross limit, maximum allotment. This edition doesn''t say for whom the 165 percent column is; the edition of October 2025 had "Maximum Gross Monthly Income for an Elderly, Disabled, Separate Household and ERP Households" over it.'

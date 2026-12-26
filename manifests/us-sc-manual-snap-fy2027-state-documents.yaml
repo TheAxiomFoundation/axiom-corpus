@@ -1,0 +1,115 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: sc-dss-snap-policy-manual-vol-73--edition-2026-10
+  jurisdiction: us-sc
+  document_class: manual
+  citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10
+  title: South Carolina Supplemental Nutrition Assistance Program Policy Manual Volume 73 (October 2026 edition)
+  source_url: https://dss.sc.gov/about/data-and-resources/manuals/
+  download_url: https://dss.sc.gov/media/llodk0kb/snap-manual-volume-73.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents/official-documents/sc-dss-snap-policy-manual-vol-73--edition-2026-10.pdf
+  extraction:
+    sort_text:
+    - 220
+    - 233
+    sort_blocks:
+    - 128
+    - 180
+    - 182
+    table_rows:
+    - 128
+    - 180
+    - 182
+    table_row_text:
+      128:
+      - S N A P M A N U A L
+      - '| Gross Monthly Income | Net Monthly Income'
+      - Household
+      - '| Eligibility Standards | Eligibility Standards'
+      - size
+      - '| (130 percent of poverty level) | (100 percent of poverty level)'
+      - 1 $1729 $1330
+      - 2 $2345 $1804
+      - 3 $2960 $2277
+      - 4 $3575 $2750
+      - 5 $4191 $3224
+      - 6 $4806 $3697
+      - 7 $5421 $4170
+      - 8 $6037 $4644
+      - Each
+      - additional $616 $474
+      - member
+      - 1 1 . 2 D E F I N I T I O N O F I N C O M E Household income will mean all income from whatever source excluding only items specified in Section 11.6 Income Exclusions. The income of all household members is counted unless specifically disregarded or excluded.
+      - '1 1 . 3 E A R N E D I N C O M E Earned income is all money earned by a household member(s) through receipt of wages, salary, tips or commissions as an employee. Income earned directly from one''s own business, trade or profession rather than specified as salary or wages from an employer is considered self- employment income. For treatment of self-employment income, see Section 11.4 Self- employment Income. Earned income is allowed a 20% deduction as listed in Section 12.3 Earned Income Deduction. Earned income will include:'
+      - 'Earned Income Description NOTE/Exception:'
+      - '(A) Advances Advanced wages made in exchange for services or labor to be performed. Count if an advance on wages. Exception: Exclude if an advance on travel (in addition to wages).'
+      - '(B) Agriculture payments (Agricultural Stabilization and Conservation Service [ASCS] or Commodity Credit Corporation [CCC]) includes acreage reduction and conservation payments. Payments made by the Department of Agriculture, Farm Service Agency to US agricultural producers participating in Farm Bill programs including commodity, price support, disaster assistance and conservation. Exception: ASCS payments made as a result of a Presidentially declared disaster or emergency are excluded from income and resources.'
+      - '128'
+      180:
+      - S N A P M A N U A L
+      - In calculating net monthly income, the Agency will not round at any step of the SNAP calculation. (2) Eligibility
+      - (A) Households which contain an elderly or disabled member as defined in Section 14.10 Definition of Elderly or Disabled, will have their net income, as calculated in Section 13.6 Calculating Net Income and Benefit Levels (1) Net monthly income (except for households considered destitute in accordance with Section 13.7 Destitute Households), compared to the monthly income eligibility standards below for the appropriate household size to determine eligibility for the month. (B) In addition to meeting the net income eligibility standards, households which do not contain an elderly or disabled member will have their gross income, as calculated in accordance with paragraph Section 13.6 Calculating Net Income and Benefit Levels (1) Net monthly income (A), compared to the gross monthly income standards defined below for the appropriate household size to determine eligibility for the month.
+      - '| Gross Monthly Income | Net Monthly Income'
+      - Household size Eligibility Standards Eligibility Standards
+      - '| (130 percent of poverty level) | (100 percent of poverty level)'
+      - 1 $1729 $1330
+      - 2 $2345 $1804
+      - 3 $2960 $2277
+      - 4 $3575 $2750
+      - 5 $4191 $3224
+      - 6 $4806 $3697
+      - 7 $5421 $4170
+      - 8 $6037 $4644
+      - Each additional
+      - '| $616 | $474'
+      - member
+      - (C) For households considered destitute in accordance with Section 13.7 Destitute Households, the Agency will determine a household's eligibility by computing its gross and net income according to Section 13.6 Calculating Net income and Benefit Levels (1) Net monthly income, and comparing, as appropriate, the gross and/or net income to the corresponding income eligibility standard in accordance with 13.6 Calculating Net income and Benefit Levels (2) Eligibility.
+      - (D) If a household contains a member who is fifty-nine years old on the date of application, but who will become sixty before the end of the month of application, the Agency will determine the household's eligibility in accordance with Section 13.6 Calculating Net Income and Benefit Levels (2) Eligibility (A).
+      - '180'
+      182:
+      - S N A P M A N U A L
+      - Household size Gross Monthly Income Eligibility Standards (130 percent of poverty level) Net Monthly Income Eligibility Standards (100 percent of poverty level) Maximum allotment amounts
+      - 1 $1729 $1330 $306
+      - 2 $2345 $1804 $562
+      - 3 $2960 $2277 $808
+      - 4 $3575 $2750 $1023
+      - 5 $4191 $3224 $1217
+      - 6 $4806 $3697 $1463
+      - 7 $5421 $4170 $1616
+      - 8 $6037 $4644 $1841
+      - Each additional member $616 $474 $225
+      - 1 3 . 7 D E S T I T U T E H O U S E H O L D S Migrant or seasonal farmworker households may have little or no income at the time of application and may be in need of immediate food assistance, even though they receive income at some other time during the month of application. The following procedures will be used to determine when migrant or seasonal farmworker households in these circumstances may be considered destitute and, therefore, entitled to expedited service and special income calculation procedures. Households other than migrant or seasonal farmworker households will not be classified as destitute. Migrant or seasonal farmworker households whose only income for the month of application was received prior to the date of application, and was from a terminated source, will be considered destitute households and will be provided expedited service. (A) If income is received on a monthly or more frequent basis, it will be considered as coming from a terminated source if it will
+        not be received again from the same source during the balance of the month of application or during the following month. (B) If income is normally received less often than monthly, the non-receipt of income from the same source in the balance of the month of application or in the following month is inappropriate to determine whether or not the income is terminated. For example, if income is received on a quarterly basis (e.g., on January 1, April 1, July 1, and October 1), and the household applies in mid-January, the income should not be considered as coming from a terminated source merely because no further payments will be received in the balance of January or in February. The test for whether or not this household's income is terminated is whether the income is
+      - '182'
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Social Services
+    document_subtype: policy_manual
+    program: SNAP
+    manual_volume: '73'
+    manual_release_date: 2026-10
+    extraction_granularity: pdf_page
+    source_discovery_group: us-sc/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Volume 73, October 2026
+    effective_start: '2026-10-01'
+    supersedes_edition: Volume 69, January 2026 (the held edition; volumes 70 to 72 aren't held)
+    expression_date_note: 'October 1, 2026 is the day of this edition and of its new amounts. Page 1 prints ''Vol 73 OCTOBER 2026'', without a day. No page of rules prints that day for its own words. The change log does, on pages 444 and 445, section by section (see start_day_printed_in). It gives the month only for the minimum benefit of $25 (13.6 (3), page 181), the periods of 24 and 36 months in 15.3 and 17.2 (pages 206 and 219), section 19.2 (page 236) and the resource limit of $4750 (Appendix 2, page 447); USDA''s memo of August 21, 2026 gives October 1, 2026 for $25 and $4,750. Pages with the words of Volume 69 applied before, and a few items print an older day of their own (pages 130, 141, 144, 150, 152, 168 and 447). Some words are older than October 1 but newer than Volume 69, and the log gives their month only: Volume 70, June 2026, for pages 66, 92 (the note on fleeing felons), 147, 148, 164, 212, 236 (age 65), 256 and 257 (the affidavit of loss) and 339 (age 6-11); Volume 71,
+      September 2026, for page 92 (ineligible students), 109, 110 (the exception from the ABAWD work requirement for a household with a member under age 14), 199 and 339 (clinicals); Volume 72, September 2026, for page 206 (incomplete information). No day is printed for the end of the South Carolina Combined Application Project (page 446)'
+    start_day_printed_in:
+      page-444, the change log, 'effective October 1, 2026': 2.2 (2) on pages 23 and 24, 11.1 (2) on 128, 12.1 on 158
+      page-445, the same: 12.2 on page 158, 13.6 (1) on 179, 13.6 (2) on 180, 13.6 (4) on 182, 14.11 (1) on 202, the limit for winnings in 15.3, 15.4 and 15.5 (2) on 207 to 209
+    start_day_not_printed: 'on every page but 444 and 445, the change log, which print it, and those for which the log gives it (start_day_printed_in): there October 1, 2026 is the day of the edition, which page 1 names as ''Vol 73 OCTOBER 2026'''
+    page_numbers_note: 'The page numbers moved. Against this edition''s number, the same text has in Volume 69: the same number for pages 1 to 14 and 214 to 235, a number one higher for 15 to 213, six higher for 236 to 238, four or five higher for 239 to 443, one higher for 447 to 458. Pages 444 to 446 are new, and pages 237 to 241 of Volume 69 are gone'
+    reading_order_note: On page 128, 180, 182 and 233 a table, on page 220 a box is drawn after the page's text; these five pages are stored in printed order. The box with the chapter number ('Chapter 12') at the top of the first page of each chapter stands at the end of its row
+    caveat: 'Page 23 prints $4539 as the 165 percent limit for four people; USDA''s memo has $4,538. That table runs over the page end: sizes 1 to 5 stand on page 23, sizes 6 to 8 and each additional member on page 24, without the head of the column and right after the page number (24). Page 158 prints ''$$205.66 ,''. The first dollar sign and the space before the comma are struck through there; page 179 has $205.66. On page 141 the words ''Deferred payment loans for education'' in (H) are struck through. The row can''t show that, but it has the words beside them, ''This is no longer considered income''. Page 236 prints ''All household members are adults and.'' Page 206 calls DSS Form 3807A[A] the form for the recertification at 24 months, page 219 calls it the Interim Contact Form. Page 446 gives 19.1 to 19.5 as the sections on EDSAP; page 238 has a section 19.6. Page 339 prints ''6-11because''. Pages 289, 333 and 339 print no page number. Other slips are kept as printed, for example ''RECERTIFCATION''
+      on page 219.'
+    page_count: 458
+    source_last_modified: '2026-09-30'
+    source_sha256: d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-sc/manual/dss/snap-policy-manual

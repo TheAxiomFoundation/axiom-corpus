@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ut",
+  "document_class": "guidance",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ut/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "c01577da7197a8efc19c50765bb2f6b5b0e1459b7a41ed99550d7db777456c02", "size": 338},
+    {"path": "data/corpus/inventory/us-ut/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "e2a7edd05061cb41183c66d7b38d7c3a5beb6c29433ae7a2d6a1c6b3498977ad", "size": 3822},
+    {"path": "data/corpus/provisions/us-ut/guidance/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "469a8bd8d7b48f3c4931659d35259a52255f76b1b2cc1993122c011cccc9d11a", "size": 6265},
+    {"path": "data/corpus/sources/us-ut/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-snap-benefit-changes-notice-2026-10.pdf", "sha256": "11953f6981333670dd1a2ddadb09e4e683ee7ffc3b9bc216e751f7c24def3a7c", "size": 158505},
+    {"path": "data/corpus/sources/us-ut/guidance/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-snap-benefit-changes-notice-2026-10.json", "sha256": "778d77aaa710d942981692d444c61752f1e98e63a4fb9d1ee8025cab4b903295", "size": 622}
+  ]
+}

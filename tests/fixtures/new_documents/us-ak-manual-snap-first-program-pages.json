@@ -1,0 +1,136 @@
+{
+  "manifest": "manifests/us-ak-manual-snap-first-program-pages.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-first-program-pages",
+    "--manifest",
+    "manifests/us-ak-manual-snap-first-program-pages.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-first-program-pages-us-ak.md",
+  "documents": {
+    "ak-dpa-snap-605-605-6--edition-2026-10": "us-ak/manual/dpa/snap/605-605-6--edition-2026-10",
+    "ak-dpa-snap-602-602-2--edition-2026-10": "us-ak/manual/dpa/snap/602-602-2--edition-2026-10",
+    "ak-dpa-snap-transmittals-previous-transmittals-2026-03-09-26": "us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-03-09-26",
+    "ak-dpa-snap-addenda-addendum-4--sections-2026-10": "us-ak/manual/dpa/snap/addenda-addendum-4--sections-2026-10",
+    "ak-dpa-snap-602-604-2-e--sections-2026-10": "us-ak/manual/dpa/snap/602-604-2-e--sections-2026-10"
+  },
+  "scope": "us-ak/manual/2026-12-26-snap-first-program-pages",
+  "rows": 32,
+  "provisions_sha256": "6914f19b6754549f42b3a55f61b26c5daffbc5ce63de1a7cc9f6bfcde8c1121d",
+  "inventory_sha256": "23fa702f5b43330e6e5b107632167b39134c92cbc3f13600aba6d3781531f1b1",
+  "coverage_sha256": "44f604a1ea2fed6fbb8dd0a837edce29e7276a6b57ea57ae33c1a1f359065af9",
+  "expect": {
+    "ak-dpa-snap-605-605-6--edition-2026-10": {
+      "605-6": [
+        "There are two different types of categorical eligibility, traditional categorical eligibility (CE), and broad based categorical eligibility (BBCE)."
+      ],
+      "605-6-1": [
+        "bypass the income and resource tests and are deemed financially eligible.",
+        "Categorical eligibility is limited to twelve months following the month the TANF case closed."
+      ],
+      "605-6-2": [
+        "Pass a gross income test of 200% of the federal poverty level but are not required to pass a net income test.",
+        "When a household with an elderly or disabled individual does not pass the 200% gross income test, eligibility is determined under regular program rules without a gross income test and with a resource limit of $4,750."
+      ],
+      "605-6-a": [
+        "The PI is disqualified for failure to comply with the work requirements outlined in MS 602-1(F)(1).",
+        "Convicted of buying or selling benefits of $500 or more.",
+        "Convicted on or after 08/22/1996"
+      ],
+      "605-6-b": [
+        "ALL eligibility factors must be verified for BBCE households per verification policy."
+      ],
+      "605-6-c": [
+        "the caseworker must determine SNAP eligibility within 30 days."
+      ],
+      "605-6-d": [
+        "Issue no benefits to CE/BBCE households with three or more persons when benefit levels calculate to less than $1."
+      ],
+      "605-6-e": [
+        "equal to or greater than the amount listed in MS 602-2(2)",
+        "When a BBCE household reports their income exceeds 200% FPL for their household size."
+      ],
+      "605-6-f": [
+        "Their gross monthly income is $1550 and their countable resources are $3200."
+      ]
+    },
+    "ak-dpa-snap-602-602-2--edition-2026-10": {
+      "block-1": [
+        "Maximum allowable values of nonexempt resources are:",
+        "$3,000 per household; or",
+        "$4,750 for Special Category"
+      ]
+    },
+    "ak-dpa-snap-transmittals-previous-transmittals-2026-03-09-26": {
+      "block-1": [
+        "TRANSMITTAL NUMBER: 2026-03",
+        "DATE: September 1, 2026",
+        "This update includes yearly changes to the income and utility standards that take effect October 1, 2026.",
+        "MS 605-6 CATEGORICAL ELIGIBILITY Revised note with the updated resource limit of $4,750 for households with elderly or disabled individuals which fail the 200% gross income test due to the FFY 2027 COLA."
+      ]
+    },
+    "ak-dpa-snap-addenda-addendum-4--sections-2026-10": {
+      "addendum-4": [
+        "EFFECTIVE OCTOBER 1, 2026 through SEPTEMBER 30, 2027"
+      ],
+      "resource-limits": [
+        "$4,750 per household with at least one member disabled or age 60 years or older."
+      ],
+      "income-limits-and-standard-deductions": [
+        "HOUSEHOLD SIZE GROSS LIMIT (130% FPL) NET LIMIT (100% FPL) 165% POVERTY BBCE (200% FPL) STANDARD DEDUCTION 1 $2,162 $1,663 $2,744 $3,326 $371 2 $2,931 $2,255 $3,720 $4,510 $371",
+        "8 $7,546 $5,805 $9,577 $11,610 $385 Additional Member + $770 + $592 + $977 + $1,184 + $385"
+      ],
+      "other-deductions": [
+        "20% of Gross Income No Limit $1,229 Amount in excess of $35"
+      ],
+      "maximum-and-minimum-allotments": [
+        "1 $392 $31 $499 $40 $608 $49 2 $718 $31 $916 $40 $1,115 $49 3 $1,032 N/A $1,316 N/A $1,602 N/A",
+        "Additional Member $287 N/A $366 N/A $446 N/A"
+      ],
+      "income-deduction-history": [
+        "$371 < 6 $385 = or > 6",
+        "EXCESS SHELTER $954 $996 $1,073 $1,137 $1,189 $1,229"
+      ],
+      "regional-utility-standards": [
+        "UTILITY REGION SUD ELECTRICITY PHONE SEWER WATER Central (CE) $647 $138 $27 $63 $61 Northern (NO) $854 $176 $36 $47 $46 Northwest (NW) $1,146 $164 $38 $50 $65",
+        "South Central (SC) $612 $113 $28 $67 $44 Southeast (SE) $535 $74 $37 $84 $51 Southwest (SW) $1,101 $175 $37 $56 $115",
+        "the Copper River Census Area, the Kenai Peninsula Census Area"
+      ],
+      "note": [
+        "Refer to Addendum 8 for listing of communities by Census Area."
+      ]
+    },
+    "ak-dpa-snap-602-604-2-e--sections-2026-10": {
+      "602-4-e": [
+        "Households are allowed a shelter deduction from their countable income when the total shelter costs are more than 50% of their net income."
+      ],
+      "602-4-e-1": [
+        "Telephone service: allow one phone utility standard per household."
+      ],
+      "602-4-e-2": [
+        "in the amount of $21 or more in the month of application or the preceding 12 months",
+        "households may be entitled to one or all of the non-heating utility standards.",
+        "only the basic service fee for one telephone is allowed."
+      ],
+      "602-4-e-3": [
+        "The household is allowed the full heating or non-heating utility standard when:"
+      ],
+      "602-4-e-4": [
+        "A countable vendor payment."
+      ],
+      "602-4-e-5": [
+        "The household is allowed the heating utility standard or non-heating utility standard for only one residence."
+      ],
+      "602-4-e-6": [
+        "Households in which all members are homeless may be allowed a standard deduction of $206.",
+        "code the expense on the DEMH as HS $206."
+      ],
+      "602-4-e-7": [
+        "within 30 days of the application filing date.",
+        "have changed by more than $25.",
+        "Property Taxes Current property tax bill, or contact with tax office"
+      ]
+    }
+  }
+}

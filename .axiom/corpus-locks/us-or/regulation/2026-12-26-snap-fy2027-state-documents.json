@@ -1,0 +1,32 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "regulation",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/regulation/2026-12-26-snap-fy2027-state-documents.json", "sha256": "993638cc9540b6b8119b8da10cd22822dcd303353c404fa0056b1718751ef53a", "size": 343},
+    {"path": "data/corpus/inventory/us-or/regulation/2026-12-26-snap-fy2027-state-documents.json", "sha256": "276fc7dbe0c86f581736d51bd92e71810a44e1ac9b574168150e92a19eff9bff", "size": 80627},
+    {"path": "data/corpus/provisions/us-or/regulation/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "ef47b899ef67b4dd70be8c8321a2881ead96c3602a5eacf6ad0ad615f83570b7", "size": 111258},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-135-0505--edition-2025-04.pdf", "sha256": "cbdcf70d46a09a8523fd90c3f9642dc762325c6610a2c70a8d23e96bedcd02ed", "size": 117701},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-140-0266--edition-2023-10.pdf", "sha256": "f303b479c5c2f09289e546e098e70da02d2cdb4b972d1cccd6c686351a270575", "size": 99366},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-155-0180--edition-2026-10.pdf", "sha256": "8b4d2c7ea1ad0286a67d624ab8e720d1505b504668d4eb72ddf53d69cdd5d2bd", "size": 96490},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-155-0190--edition-2026-10.pdf", "sha256": "2aba7201b326a6469511fa12ee0520e3dd84822c85ac53610d0d18dfffa9e312", "size": 82110},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0015--edition-2026-10.pdf", "sha256": "f1dbd96c531c8c894dee3dd16647138eccb3470777d1c0c4f59c7b7cb013f657", "size": 135646},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0060--edition-2023-07.pdf", "sha256": "1db9fa53477082d8d6d495439203bda13e7fd20dbb50c7f8556fca9a786d599f", "size": 79665},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0400--edition-2019-01.pdf", "sha256": "11bc3a8390a92caa35f5a58222598e810b47614874ccd939e350bb6a532e47f1", "size": 122434},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0420--edition-2026-10.pdf", "sha256": "0fad1022fb44f4afe539031c04a83f3e29f51c8c0bcbd2d0fc1a6d44b7f598eb", "size": 150262},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0430--edition-2026-10.pdf", "sha256": "b49dd4ca7d7e6569139085161bdf0fbe53e71e22a1009693817a1268ad74f30d", "size": 143897},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-165-0060--edition-2026-10.pdf", "sha256": "9ede8061d2ab0c802f9475e7ef29bd49058977939adc072a9612ec3503f8b71c", "size": 108487},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/or-odhs-order-ssp-38-2026.pdf", "sha256": "b97353bb94825b130436813b06c86315a1bfbb1b693d834d75af521e63a5738b", "size": 536208},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-135-0505--edition-2025-04.json", "sha256": "913ce236b0d4080044204af23a83cdf1eb9b9739846ccc4262bffa6b351b2d2d", "size": 520},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-140-0266--edition-2023-10.json", "sha256": "b2580b6c3722d71b4b2f9396fe32c5e4244d31e047fba3357304117e3425c802", "size": 519},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-155-0180--edition-2026-10.json", "sha256": "92168e66c64d825e3166b7a25c1b248346772a51d2a1b9beafd1b671f6f91284", "size": 657},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-155-0190--edition-2026-10.json", "sha256": "78998abdc6dab64e2ebe22c6323ad0b49817e226f127034551f79e7d0a7fffdb", "size": 657},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-160-0015--edition-2026-10.json", "sha256": "fd432ee180b00029312447d9a36b60d155cc4125f7bced5b354a28fb4d089b58", "size": 520},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-160-0060--edition-2023-07.json", "sha256": "8bc16aa66a7cf065e84e912d3eb9de26bce313b0c825ffa61595cd328602406f", "size": 519},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-160-0400--edition-2019-01.json", "sha256": "0df8fca644cfe0279f13bc192dac00f1ff0287182bd4ffc09ff11e936e480f76", "size": 520},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-160-0420--edition-2026-10.json", "sha256": "fa12bd89cfcac7de14092e113b2957704b1d08c1ac21dc81ac32be4f96c6de74", "size": 520},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-160-0430--edition-2026-10.json", "sha256": "2abfa63c97554c0060fb71d10fa6b714b70e23da32cea0f32fd4e60b24e0488a", "size": 520},
+    {"path": "data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/provenance/us-or-oar-461-165-0060--edition-2026-10.json", "sha256": "124d042bcfcfbb0f9dccba3c530fc46532189eac31c1d1f72352ceefe80a9b3b", "size": 520}
+  ]
+}

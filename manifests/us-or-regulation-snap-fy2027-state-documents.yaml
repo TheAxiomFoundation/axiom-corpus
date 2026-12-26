@@ -1,0 +1,510 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-or-oar-461-160-0420--edition-2026-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0420--edition-2026-10
+  title: OAR 461-160-0420 Shelter Cost; SNAP (October 2026 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-160-0420.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0420--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Shelter Cost; SNAP)$
+    section_citation_suffix_replacements:
+      Shelter Cost; SNAP: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 5
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-160-0420$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    contains_snap_policy: true
+    rule_number: 461-160-0420
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: temporary
+    edition: Temporary Effective 10-1-26 through 3-28-27
+    effective_start: '2026-10-01'
+    printed_effective_end: '2027-03-28'
+    expression_date_note: 'The day stands at the head of the page: ''Temporary Effective 10-1-26 through 3-28-27''. It isn''t in the text of the row'
+    statutory_authority: ORS 409.050, 411.060, 411.070, 411.816
+    statutes_implemented: ORS 409.010, 409.050, 411.060, 411.070, 411.816, 411.825, 411.837, 7 CFR 273.5
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: 0fad1022fb44f4afe539031c04a83f3e29f51c8c0bcbd2d0fc1a6d44b7f598eb
+    fiscal_year: '2027'
+    caveat: 'Another text of this rule is in force from November 21, 2026: the temporary order SSP 43-2026 (https://www.oregon.gov/odhs/rules-policy/ssprules/ssp-43-2026.pdf), ''EFFECTIVE DATE: 11/21/2026 THROUGH 03/28/2027'', counts only verified housing and utility costs. So this text didn''t stay in force until the last day that it prints, March 28, 2027: that day stands in printed_effective_end, and no effective_end is given. The agency''s page still showed this text on December 26, 2026'
+    variant: edition-2026-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0420
+- source_id: us-or-oar-461-160-0430--edition-2026-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0430--edition-2026-10
+  title: OAR 461-160-0430 Income Deductions; SNAP (October 2026 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-160-0430.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0430--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Income Deductions; SNAP)$
+    section_citation_suffix_replacements:
+      Income Deductions; SNAP: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 3
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-160-0430$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    contains_snap_policy: true
+    rule_number: 461-160-0430
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: temporary
+    edition: Temporary Effective 10-01-26 through 3-28-27
+    effective_start: '2026-10-01'
+    printed_effective_end: '2027-03-28'
+    effective_end: '2027-03-28'
+    expression_date_note: 'The day stands at the head of the page: ''Temporary Effective 10-01-26 through 3-28-27''. It isn''t in the text of the row'
+    statutory_authority: ORS 409.050, 411.060, 411.070, 411.816
+    statutes_implemented: ORS 409.010, 409.050, 411.060, 411.070, 411.816, 411.825, 411.837, 7 CFR 273.5, 7 CFR 273.9, 7 CFR 273.10, 7 CFR 273.11
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: b49dd4ca7d7e6569139085161bdf0fbe53e71e22a1009693817a1268ad74f30d
+    fiscal_year: '2027'
+    caveat: (1)(a)(B) points to OAR 461-140-0265, an expired temporary rule; the rule on court ordered child support is 461-140-0266. In (1)(d) the page gives no result for an amount of exactly $0. In (1)(e)(A) the page says 'subsections (B) and (C) of this section', although (B) and (C) stand under (e)
+    variant: edition-2026-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0430
+- source_id: us-or-oar-461-165-0060--edition-2026-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-165/rule-461-165-0060--edition-2026-10
+  title: OAR 461-165-0060 Minimum Benefit Amount; REF, SNAP, TANF (October 2026 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-165-0060.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-165-0060--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Minimum Benefit Amount; REF, SNAP, TANF)$
+    section_citation_suffix_replacements:
+      Minimum Benefit Amount; REF, SNAP, TANF: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 2
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-165-0060$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    programs:
+    - SNAP
+    - REF
+    - TANF
+    contains_snap_policy: true
+    rule_number: 461-165-0060
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: temporary
+    edition: Temporary Effective 10-01-26 through 3-28-27
+    effective_start: '2026-10-01'
+    printed_effective_end: '2027-03-28'
+    effective_end: '2027-03-28'
+    expression_date_note: 'The day stands at the head of the page: ''Temporary Effective 10-01-26 through 3-28-27''. It isn''t in the text of the row'
+    statutory_authority: ORS 411.060, 411.816, 412.049
+    statutes_implemented: ORS 411.060, 411.816, 412.049
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: 9ede8061d2ab0c802f9475e7ef29bd49058977939adc072a9612ec3503f8b71c
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-165/rule-461-165-0060
+- source_id: us-or-oar-461-160-0015--edition-2026-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0015--edition-2026-10
+  title: OAR 461-160-0015 Resource Limits (October 2026 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-160-0015.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0015--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Resource Limits)$
+    section_citation_suffix_replacements:
+      Resource Limits: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 2
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-160-0015$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    programs:
+    - SNAP
+    - EA
+    - OSIP
+    - OSIPM
+    - QMB
+    - REF
+    - REFM
+    - TANF
+    contains_snap_policy: true
+    rule_number: 461-160-0015
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: temporary
+    edition: Temporary Effective 10-01-26 through 3-28-27
+    effective_start: '2026-10-01'
+    printed_effective_end: '2027-03-28'
+    effective_end: '2027-03-28'
+    expression_date_note: 'The day stands at the head of the page: ''Temporary Effective 10-01-26 through 3-28-27''. It isn''t in the text of the row'
+    statutory_authority: ORS 409.050, 411.060, 411.070, 411.083, 411.404, 411.706, 411.816, 412.049, 413.085, 414.685
+    statutes_implemented: ORS 409.010, 411.060, 411.070, 411.083, 411.404, 411.704, 411.706, 411.816, 411.837, 412.049, 413.085, 414.685, 414.839, HB 5202 Oregon 2022 Sess.
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: f1dbd96c531c8c894dee3dd16647138eccb3470777d1c0c4f59c7b7cb013f657
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0015
+- source_id: us-or-oar-461-135-0505--edition-2025-04
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-135/rule-461-135-0505--edition-2025-04
+  title: OAR 461-135-0505 Categorical Eligibility for SNAP (April 2025 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-135-0505.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2025-04-08'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-135-0505--edition-2025-04.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Categorical Eligibility for SNAP)$
+    section_citation_suffix_replacements:
+      Categorical Eligibility for SNAP: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 5
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-135-0505$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    contains_snap_policy: true
+    rule_number: 461-135-0505
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: permanent
+    edition: Effective 4-08-25 – Minor Correction
+    effective_start: '2025-04-08'
+    expression_date_note: 'The day stands at the head of the page: ''Effective 4-08-25 – Minor Correction''. It isn''t in the text of the row'
+    statutory_authority: ORS 411.816
+    statutes_implemented: ORS 411.816, 7 CFR 273.11
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: cbdcf70d46a09a8523fd90c3f9642dc762325c6610a2c70a8d23e96bedcd02ed
+    caveat: (1)(a) says 'under section (c) of this section' where it means subsection (c)
+    variant: edition-2025-04
+    canonical_citation_path: us-or/regulation/chapter-461/division-135/rule-461-135-0505
+- source_id: us-or-oar-461-160-0400--edition-2019-01
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0400--edition-2019-01
+  title: OAR 461-160-0400 Use of Income to Determine Eligibility and Benefits; SNAP (January 2019 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-160-0400.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2019-01-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0400--edition-2019-01.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Use of Income to Determine Eligibility and Benefits; SNAP)$
+    section_citation_suffix_replacements:
+      Use of Income to Determine Eligibility and Benefits; SNAP: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-160-0400$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    contains_snap_policy: true
+    rule_number: 461-160-0400
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: permanent
+    edition: Effective 1-01-19
+    effective_start: '2019-01-01'
+    expression_date_note: 'The day stands at the head of the page: ''Effective 1-01-19''. It isn''t in the text of the row'
+    statutory_authority: ORS 409.050, 411.816
+    statutes_implemented: ORS 409.010, 411.816, 7 CFR 273.1, 7 CFR 273.10
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: 11bc3a8390a92caa35f5a58222598e810b47614874ccd939e350bb6a532e47f1
+    variant: edition-2019-01
+    canonical_citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0400
+- source_id: us-or-oar-461-160-0060--edition-2023-07
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0060--edition-2023-07
+  title: OAR 461-160-0060 Use of Rounding in Calculating Benefit Amount (July 2023 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-160-0060.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2023-07-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-160-0060--edition-2023-07.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Use of Rounding in Calculating Benefit Amount)$
+    section_citation_suffix_replacements:
+      Use of Rounding in Calculating Benefit Amount: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-160-0060$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    programs:
+    - SNAP
+    - REF
+    - TANF
+    - GA
+    - OSIP
+    - OSIPM
+    - QMB
+    contains_snap_policy: true
+    rule_number: 461-160-0060
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: permanent
+    edition: Effective 7-01-23
+    effective_start: '2023-07-01'
+    expression_date_note: 'The day stands at the head of the page: ''Effective 7-01-23''. It isn''t in the text of the row'
+    statutory_authority: ORS 411.060, 411.404, 411.816, 412.014, 412.049
+    statutes_implemented: 411.060, 411.404, 411.816, 412.014, 412.049
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: 1db9fa53477082d8d6d495439203bda13e7fd20dbb50c7f8556fca9a786d599f
+    variant: edition-2023-07
+    canonical_citation_path: us-or/regulation/chapter-461/division-160/rule-461-160-0060
+- source_id: us-or-oar-461-140-0266--edition-2023-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-140/rule-461-140-0266--edition-2023-10
+  title: OAR 461-140-0266 Court Ordered Child Support Exclusion; SNAP (October 2023 edition)
+  source_url: https://ch461rules.odhs.oregon.gov/rules/461-140-0266.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2023-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-140-0266--edition-2023-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Court Ordered Child Support Exclusion; SNAP)$
+    section_citation_suffix_replacements:
+      Court Ordered Child Support Exclusion; SNAP: text
+    label_only_requires_heading: false
+    label_only_heading_continuation: false
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^\((?:\d|[a-z]|[A-Z]|ii|iii|II)\)
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      stop_at_pattern: '^Statutory/Other Authority:'
+    drop_line_patterns:
+    - ^461-140-0266$
+    - ^Page \d+$
+    - ^(Temporary\s+)?Effective\s+\d{1,2}-\d{1,2}-\d\d\b.*$
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    contains_snap_policy: true
+    rule_number: 461-140-0266
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: permanent
+    edition: Effective 10-01-23
+    effective_start: '2023-10-01'
+    expression_date_note: 'The day stands at the head of the page: ''Effective 10-01-23''. It isn''t in the text of the row'
+    statutory_authority: ORS 409.050, 411.060, 411.070, 411.816
+    statutes_implemented: ORS 409.010, 409.050, 411.060, 411.070, 411.816, 411.825, 411.837, 7 CFR 273.9, 7 CFR 273.10, 7 CFR 273.11
+    source_note: 'The agency''s own copy. The page says: ''This website displays unofficial administrative rules''; the official text is the Secretary of State''s'
+    source_sha256: f303b479c5c2f09289e546e098e70da02d2cdb4b972d1cccd6c686351a270575
+    caveat: The text itself begins 'Effective January 19, 2023, in the SNAP program:'. The head of the page gives October 1, 2023 as the day of this edition, and the row takes that day
+    variant: edition-2023-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-140/rule-461-140-0266
+- source_id: us-or-oar-461-155-0180--edition-2026-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-155/rule-461-155-0180--edition-2026-10
+  title: OAR 461-155-0180 Income Standards; Not OSIPM or Medicare Savings Programs (October 2026 edition)
+  source_url: https://www.oregon.gov/odhs/rules-policy/ssprules/ssp-38-2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-155-0180--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Table \d+)$
+    section_citation_suffix_replacements:
+      Table 1: table-1
+      Table 2: table-2
+      Table 3: table-3
+      Table 4: table-4
+      Table 5: table-5
+      Table 6: table-6
+      Table 7: table-7
+      Table 8: table-8
+    ruled_table_rows:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    programs:
+    - SNAP
+    - DSNAP
+    contains_snap_policy: true
+    rule_number: 461-155-0180
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: temporary
+    edition: 'SSP 38-2026, EFFECTIVE DATE: 10/01/2026 THROUGH 03/28/2027'
+    effective_start: '2026-10-01'
+    printed_effective_end: '2027-03-28'
+    expression_date_note: 'The tables print no day. It is the one of the order that they are attached to, SSP 38-2026, page 1: ''EFFECTIVE DATE: 10/01/2026 THROUGH 03/28/2027''. The order is stored beside the tables, provenance/or-odhs-order-ssp-38-2026.pdf'
+    order_number: SSP 38-2026
+    order_filed: 10/01/2026 10:20 AM
+    attachment_name: 461-155-0180.pdf
+    source_container_sha256: b97353bb94825b130436813b06c86315a1bfbb1b693d834d75af521e63a5738b
+    source_note: 'The order at source_url is a PDF that holds this file as an attachment. The order: ''Attachments referenced are attached to this document. You may view the attachment 461-155-0180.pdf from the Attachments panel.'''
+    source_sha256: 8b4d2c7ea1ad0286a67d624ab8e720d1505b504668d4eb72ddf53d69cdd5d2bd
+    fiscal_year: '2027'
+    caveat: 'The amounts of tables 4 to 7 (185, 200, 250 and 350 percent) are not new on October 1, 2026: the edition before, in force from March 1, 2026 (SSP 17-2026), has the same ones, and the rule text in the order says of them ''updated every March''. So they may change in March 2027, before the last day of the order. Table 8 (disaster SNAP) still has the amounts of October 2025; the temporary order SSP 41-2026 replaced the rule from November 12, 2026 and changed only this table. In tables 1 and 2 the lines for 9 and 10 people ($5,117 and $5,590; $6,652 and $7,267) are 1 or 2 dollars lower than the line for 8 people plus the amount of the line ''+1'' for each further person, which is how the federal memo of August 21, 2026 counts. The order''s last day stands in printed_effective_end; no effective_end is given, because of SSP 41-2026. The rows hold the tables alone, and these don''t print that the amounts are monthly. The rule''s own words stand in the order, pages 2 to 4: ''A monthly income standard set at 200 percent of the 2026 federal poverty level, and updated every March, is set at the following amounts: [see attached Table 5]'', and so for each table, in sections (2) to (9)'
+    variant: edition-2026-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-155/rule-461-155-0180
+- source_id: us-or-oar-461-155-0190--edition-2026-10
+  jurisdiction: us-or
+  document_class: regulation
+  citation_path: us-or/regulation/chapter-461/division-155/rule-461-155-0190--edition-2026-10
+  title: OAR 461-155-0190 Income and Payment Standards; SNAP and DSNAP (October 2026 edition)
+  source_url: https://www.oregon.gov/odhs/rules-policy/ssprules/ssp-38-2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-or/regulation/2026-12-26-snap-fy2027-state-documents/official-documents/us-or-oar-461-155-0190--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>Table \d+)$
+    section_citation_suffix_replacements:
+      Table 1: table-1
+      Table 2: table-2
+    ruled_table_rows:
+    - 1
+    - 2
+  metadata:
+    primary_source: true
+    source_authority: Oregon Department of Human Services
+    document_subtype: administrative_rule
+    program: SNAP
+    programs:
+    - SNAP
+    - DSNAP
+    contains_snap_policy: true
+    rule_number: 461-155-0190
+    source_discovery_group: us-or/regulation/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    rule_status: temporary
+    edition: 'SSP 38-2026, EFFECTIVE DATE: 10/01/2026 THROUGH 03/28/2027'
+    effective_start: '2026-10-01'
+    printed_effective_end: '2027-03-28'
+    expression_date_note: 'The tables print no day. It is the one of the order that they are attached to, SSP 38-2026, page 1: ''EFFECTIVE DATE: 10/01/2026 THROUGH 03/28/2027''. The order is stored beside the tables, provenance/or-odhs-order-ssp-38-2026.pdf'
+    order_number: SSP 38-2026
+    order_filed: 10/01/2026 10:20 AM
+    attachment_name: 461-155-0190.pdf
+    source_container_sha256: b97353bb94825b130436813b06c86315a1bfbb1b693d834d75af521e63a5738b
+    source_note: 'The order at source_url is a PDF that holds this file as an attachment. The order: ''Attachments referenced are attached to this document. You may view the attachment 461-155-0190.pdf from the Attachments panel.'''
+    source_sha256: 2aba7201b326a6469511fa12ee0520e3dd84822c85ac53610d0d18dfffa9e312
+    fiscal_year: '2027'
+    caveat: 'Table 2 (disaster SNAP) was replaced from November 12, 2026 by the temporary order SSP 41-2026; table 1 stayed the same. The order''s last day stands in printed_effective_end; no effective_end is given for this reason. The rows hold the tables alone. The income limits of the rule are words, on page 5 of the order: section (1) sets the monthly SNAP Countable Income Limit at 130 percent and the Adjusted Income Limit at 100 percent of the federal poverty level under OAR 461-155-0180 (tables 2 and 1 there), for the number of individuals in the need group'
+    variant: edition-2026-10
+    canonical_citation_path: us-or/regulation/chapter-461/division-155/rule-461-155-0190
