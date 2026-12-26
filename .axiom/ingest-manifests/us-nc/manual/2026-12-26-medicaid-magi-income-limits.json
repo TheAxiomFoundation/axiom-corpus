@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/manual/2026-12-26-medicaid-magi-income-limits.json",
+      "sha256": "ea88f487d3f41f262587567b0f5e57337a114b0645037d43fb1d73d2c479cd08"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/manual/2026-12-26-medicaid-magi-income-limits.json",
+      "sha256": "c303ff1aa6a5b64e092dad275c0a56e0f3aff4ec8969edcde41b28977167ed60"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/manual/2026-12-26-medicaid-magi-income-limits.jsonl",
+      "sha256": "87dec8d172d6f527f05c2761bf1589818f63e90fa5a53021601daea7d8bd172c"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-income-limits/official-documents/us-nc-medicaid-ma-3321.pdf",
+      "sha256": "f160d14ce07a9a8d8db956caa3a13f8f696c39aed892d57b4136edb20b62d10b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6276b0a5b99ca6aca9cdd582d9fbbf14e7038ac1",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-medicaid-magi-income-limits --manifest manifests/us-nc-medicaid-magi-income-limits.yaml (run note: docs/ingest-runs/2026-12-26-nc-medicaid-magi-income-limits.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T16:58:32.331577+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nhlZK11Z6CqhogUsNRJ7KohgwLYb0Z0itHfaN1S7S6dUlNppWz2wQGiv6YkCfBcmpcVw13lbtlkzcEbr+LCyAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-medicaid-magi-income-limits"
+}
