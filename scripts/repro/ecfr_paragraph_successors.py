@@ -36,17 +36,12 @@ import os
 import shutil
 from collections import Counter
 from copy import deepcopy
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
 from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
-from axiom_corpus.corpus.ecfr_paragraphs import (
-    UNIT_RULES_VERSION,
-    ParagraphPolicy,
-    load_paragraph_id_evidence,
-    materialize_paragraph_records,
-)
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import fetch_locked_file
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -57,6 +52,13 @@ from scripts.repro.ecfr_section_text_successors import (
     ensure_predecessor_scope,
     rewrite,
     rows,
+)
+
+from axiom_corpus.corpus.ecfr_paragraphs import (
+    UNIT_RULES_VERSION,
+    ParagraphPolicy,
+    load_paragraph_id_evidence,
+    materialize_paragraph_records,
 )
 
 REVISION = "r2026-12-02-ecfr-paragraphs"
@@ -79,13 +81,24 @@ _TITLE_26_PART_1 = (
 # pins the stored 273.4 body and has no replacement yet; its source
 # attestation carries to a successor file only when no row is added, dropped
 # or changed below the section it cites, so 273.4 gets no rows here.
-_WITHOUT_ROWS = {"snap-273-2-8-text": frozenset({"us/regulation/7/273/4"})}
+_WITHOUT_ROWS = {
+    "snap-273-2-8-text": frozenset({"us/regulation/7/273/4"}),
+    "snap-273-8-e-h": frozenset({"us/regulation/7/273/4"}),
+}
 SCOPES: dict[str, dict[str, Any]] = {
     "snap-273": {"old": _SNAP_273, "new": f"{_SNAP_273}-{REVISION}"},
     "recovery": {"old": _RECOVERY, "new": f"{_RECOVERY}-{REVISION}"},
     "snap-273-text": {"old": _SNAP_273_TEXT, "new": f"{_SNAP_273_TEXT}-{REVISION}"},
     "recovery-text": {"old": _RECOVERY_TEXT, "new": f"{_RECOVERY_TEXT}-{REVISION}"},
     "snap-273-2-8-text": {"old": _SNAP_273_TEXT_2_8, "new": f"{_SNAP_273_TEXT_2_8}-{REVISION}"},
+    # The same scope again with rows below 273.8(e), where eCFR prints
+    # (e)(2)(iv) twice, and 273.8(h), which holds a table. It takes the place of
+    # the snap-273-2-8-text successor and keeps every row of it.
+    "snap-273-8-e-h": {
+        "old": _SNAP_273_TEXT_2_8,
+        "new": f"{_SNAP_273_TEXT_2_8}-r2026-12-26-ecfr-paragraphs",
+        "policy": {"checked_tables": True, "merge_repeated_ids": True},
+    },
     "title-26-part-1": {
         "old": _TITLE_26_PART_1,
         "new": f"{_TITLE_26_PART_1}-r2026-12-22-ecfr-paragraphs",
@@ -218,6 +231,7 @@ def build(
         raise ValueError(f"unknown paragraph successor key: {key}")
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
     version_ids = bool(SCOPES[key].get("version_ids"))
+    policy = replace(policy, **SCOPES[key].get("policy", {}))
     targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
@@ -374,10 +388,7 @@ def build(
             "retrieved": list(evidence.retrieved_dates),
             "sections": len(evidence.sections),
         },
-        "policy": {
-            "min_section_chars": policy.min_section_chars,
-            "max_depth": policy.max_depth,
-        },
+        "policy": asdict(policy),
         "predecessor_rows": len(original),
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),
