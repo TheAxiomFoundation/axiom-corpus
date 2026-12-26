@@ -1,0 +1,18 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-26-ssa-determinations-2027",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-26-ssa-determinations-2027.json", "sha256": "f5423aec40e2936402ec807fb0a8b5c2cabb988e2e84cd4c6ccd7b6fa7c5b8a4", "size": 334},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-26-ssa-determinations-2027.json", "sha256": "37a8a1c875ecf1da0221d05b0d9b2b634af8b398187ef3590b1fb33917ff928e", "size": 53254},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-26-ssa-determinations-2027.jsonl", "sha256": "6f04a62184ceccf01884dca113098f97bd3be886f96802972df5d2581477a792", "size": 94698},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-contribution-and-benefit-base.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-direct-payment-assessment.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-national-average-wage-index.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-program-amounts.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-retirement-earnings-test.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-wage-indexed-amounts.pdf", "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c", "size": 237918}
+  ]
+}

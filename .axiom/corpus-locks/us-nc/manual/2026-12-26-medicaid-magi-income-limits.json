@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "manual",
+  "version": "2026-12-26-medicaid-magi-income-limits",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/manual/2026-12-26-medicaid-magi-income-limits.json", "sha256": "ea88f487d3f41f262587567b0f5e57337a114b0645037d43fb1d73d2c479cd08", "size": 336},
+    {"path": "data/corpus/inventory/us-nc/manual/2026-12-26-medicaid-magi-income-limits.json", "sha256": "c303ff1aa6a5b64e092dad275c0a56e0f3aff4ec8969edcde41b28977167ed60", "size": 4479},
+    {"path": "data/corpus/provisions/us-nc/manual/2026-12-26-medicaid-magi-income-limits.jsonl", "sha256": "87dec8d172d6f527f05c2761bf1589818f63e90fa5a53021601daea7d8bd172c", "size": 6452},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-income-limits/official-documents/us-nc-medicaid-ma-3321.pdf", "sha256": "f160d14ce07a9a8d8db956caa3a13f8f696c39aed892d57b4136edb20b62d10b", "size": 93166}
+  ]
+}

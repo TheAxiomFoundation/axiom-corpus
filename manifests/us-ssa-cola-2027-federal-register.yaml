@@ -1,0 +1,28 @@
+version: 2026-12-08-ssa-cola-2027
+documents:
+- source_id: ssa-cola-2027-federal-register-notice
+  jurisdiction: us
+  document_class: guidance
+  title: Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+  source_format: html
+  source_as_of: '2026-12-08'
+  expression_date: '2026-12-01'
+  citation_path: us/guidance/ssa/cola/2027/federal-register
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_pdf_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+    effective_date: '2026-12-01'
+    determination: cost_of_living_adjustment
+    discovered_via: 'source-watch series check (axiom-corpus #1030), December 8, 2026'
+    determination_year: '2027'
+    cola_percent: '3.6'
+    cola_effective: December 2026 benefits, payable January 2027; SSI payments for January 2027
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa/cola
+    supersedes: ssa-cola-2026-federal-register-notice

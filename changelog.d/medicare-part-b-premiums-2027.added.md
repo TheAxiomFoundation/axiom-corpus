@@ -1,0 +1,1 @@
+Add `us/guidance/2026-12-26-medicare-part-b-premiums-2027`: the Medicare Part B premiums for 2027 by income. The printed notice (91 FR 74570) shows these tables as pictures; the copy that the Office of the Federal Register filed for public inspection has them as text.

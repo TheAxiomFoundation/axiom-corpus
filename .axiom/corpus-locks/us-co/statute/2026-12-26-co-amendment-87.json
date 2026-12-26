@@ -1,0 +1,19 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "statute",
+  "version": "2026-12-26-co-amendment-87",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/statute/2026-12-26-co-amendment-87.json", "sha256": "7bc83ba88bdd3f24dac22234a1e715bdb1cd46c6df4c8c5b73be09e91119e503", "size": 328},
+    {"path": "data/corpus/inventory/us-co/statute/2026-12-26-co-amendment-87.json", "sha256": "7bb003a56c35edd2b7dfb9113cd25efffb009db02c5b4f12cbb711c9e85f6776", "size": 63411},
+    {"path": "data/corpus/provisions/us-co/statute/2026-12-26-co-amendment-87.jsonl", "sha256": "2473c2f3fe384c2d46353dd2a5ee8102d5500e1f85cd0c8d722585942552e781", "size": 87272},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-2.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-3-flat-rate.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-3-income-modifications.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-3.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-4-flat-rate.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-4.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-5.pdf", "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802", "size": 246911}
+  ]
+}
