@@ -48,6 +48,10 @@ supplied, and they must still equal, field by field, the rows that the section
 body and that evidence give. Every such row must lie below the section its
 ``assertion_frontier`` names (:func:`materialize_paragraph_records`).
 
+Two exceptions exist, a table and an id that eCFR prints twice. Only a build
+key of ``scripts/repro/ecfr_paragraph_successors.py`` has them, for one recorded
+page. No public function here takes one.
+
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
 """
@@ -780,6 +784,8 @@ class SectionAlignment:
     blocks: tuple[BlockSpan, ...]
     refused: tuple[tuple[str, str], ...]
     top_level: tuple[str, ...]
+    #: Ids that eCFR prints more than once inside the admitted paragraphs.
+    repeated: tuple[str, ...] = ()
 
 
 @dataclass
@@ -795,18 +801,59 @@ def _parent_id(paragraph_id: str) -> str:
     return paragraph_id.rsplit("/", 1)[0] if "/" in paragraph_id else ""
 
 
+#: What to do when an exception meets a page or a result it wasn't made for.
+LOOK_AGAIN = "look at the page and at the table again, then renew the two hashes"
+
+
+@dataclass(frozen=True)
+class _PageException:
+    """Exceptions from the plain rules for one section's page, as it was recorded.
+
+    ``evidence_sha256`` is the :meth:`SectionParagraphIds.content_sha256` of the
+    page that somebody looked at. Any other page is refused. Only the build that
+    reads the recorded page itself may pass one on. Its key also names the
+    SHA-256 of the finished rows.
+    """
+
+    section: str
+    evidence_sha256: str
+    #: A table that doesn't refuse its paragraph: the id of the paragraph that
+    #: holds it, its rows and its columns, one or more of each.
+    table: tuple[str, int, int] | None = None
+    #: An id below a top-level paragraph that eCFR prints twice names no single
+    #: text. It gets no row; its text belongs to the paragraph above it.
+    merge_repeated_ids: bool = False
+
+    def __post_init__(self) -> None:
+        if self.table is not None and min(self.table[1:]) < 1:
+            raise ValueError("a named table has at least one row and one column")
+
+
 def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
 
     See the module docstring for the rule. Every admitted block's start, own
     text and end come from the publisher's runs, located by digest.
     """
+    return _align_section(body, evidence, None)
+
+
+def _align_section(
+    body: str, evidence: SectionParagraphIds, exception: _PageException | None
+) -> SectionAlignment:
+    """The rule of :func:`align_section`, with the exception made for this page, if any."""
+    merge_repeated_ids = exception is not None and exception.merge_repeated_ids
     note = section_note_start(body)
     region = body if note is None else body[:note]
     normal, offsets = normalized_with_offsets(region)
 
     def matches(at: int, run: TextRun) -> bool:
         return at + run.chars <= len(normal) and run_digest(normal[at : at + run.chars]) == run.digest
+
+    def gap(k: int) -> str:
+        """What the comparison leaves out of ``region`` before normalized index ``k``."""
+        left = offsets[k - 1] + 1 if k > 0 else 0
+        return region[left : offsets[k] if k < len(normal) else len(region)]
 
     def faithful_edge(k: int) -> bool:
         """Whether a block boundary at normalized index ``k`` is one place in ``region``.
@@ -819,9 +866,39 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         """
         if 0 < k < len(normal) and offsets[k - 1] == offsets[k]:
             return False
-        left = offsets[k - 1] + 1 if k > 0 else 0
-        right = offsets[k] if k < len(normal) else len(region)
-        return not any(_normal_chars(char, keep_pipes=True) for char in region[left:right])
+        return not normalize_text(gap(k), keep_pipes=True)
+
+    def grid(owner: str) -> tuple[int, int]:
+        """Rows and columns of the table that the exception names in ``owner``."""
+        table = exception.table if exception else None
+        return table[1:] if table and table[0] == owner else (0, 0)
+
+    def faithful_table(begin: int, run: TextRun) -> bool:
+        """The run ends with a plain table, written in the body as the adapter writes one.
+
+        ``" | "`` stands between two cells of a row, one line feed between two
+        rows, an empty line before and after the table, and nothing but spaces
+        inside a cell. The run has no other ``|``.
+        """
+        columns = grid(run.owner)[1]
+        marks: dict[int, str] = {}
+        at = run.table_cells[0][0]
+        for index, (start, end, table, row) in enumerate(run.table_cells):
+            if (start, table, row) != (at, 0, index // columns):
+                return False
+            marks[start] = " | " if index % columns else "\n" if index else "\n\n"
+            at = end
+        after, table_start = begin + run.chars, min(marks)
+        return (
+            run.pipes_digest is None
+            and at == run.chars
+            and (after == len(normal) or gap(after) == "\n\n")
+            and not any(normalize_text(gap(begin + k), keep_pipes=True) for k in range(table_start))
+            and all(
+                gap(begin + k) == marks[k] if k in marks else not gap(begin + k).strip(" ")
+                for k in range(table_start, run.chars)
+            )
+        )
 
     def faithful_pipes(begin: int, stop: int, run: TextRun) -> bool:
         """Every ``|`` inside a run is the page's own.
@@ -854,11 +931,18 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         counts[paragraph_id] = counts.get(paragraph_id, 0) + 1
     for paragraph_id, parent in zip(evidence.paragraph_ids, evidence.block_parents, strict=True):
         top = paragraph_id.split("/")[0]
-        if counts[paragraph_id] > 1:
+        if counts[paragraph_id] > 1 and not (merge_repeated_ids and "/" in paragraph_id):
             refused.setdefault(top, REASON_PUBLISHED_TWICE)
         elif parent != _parent_id(paragraph_id):
             refused.setdefault(top, REASON_NESTING)
     top_level = tuple(dict.fromkeys(pid.split("/")[0] for pid in evidence.paragraph_ids))
+    # The paragraph whose row holds each block's own text: the block itself, or
+    # the nearest paragraph above an id that eCFR prints twice.
+    holder: dict[str, str] = {}
+    for paragraph_id in sorted(counts, key=lambda pid: pid.count("/")):
+        parent = _parent_id(paragraph_id)
+        merged = counts[paragraph_id] > 1 or holder.get(parent, parent) != parent
+        holder[paragraph_id] = holder.get(parent, parent) if merged else paragraph_id
 
     groups: list[_Group] = []
     for index, run in enumerate(evidence.text_runs):
@@ -876,13 +960,23 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         if group.key and group.key in seen_keys:
             refused.setdefault(group.key, REASON_SPLIT_BLOCK)
         seen_keys.add(group.key)
-        if group.key and any(run.table_cells for _, run in group.runs):
-            refused.setdefault(group.key, REASON_TABLE)
+        for run in (run for _, run in group.runs if group.key and run.table_cells):
+            # A named table lies whole in one run of its paragraph, so no cell
+            # holds a heading or a paragraph block.
+            rows, columns = grid(run.owner)
+            if run.heading or len(run.table_cells) != rows * columns:
+                refused.setdefault(group.key, REASON_TABLE)
     # Any table element in a top-level paragraph's block refuses it, whatever
-    # text the table holds (an empty table, a table of "|" only).
-    for owner, _, _ in evidence.tables:
+    # text the table holds (an empty table, a table of "|" only). Only a table
+    # that the exception names passes, if each of its rows has as many cells
+    # with text as the grid has columns.
+    for owner, _, table_rows in evidence.tables:
         if owner:
-            refused.setdefault(owner.split("/")[0], REASON_TABLE)
+            rows, columns = grid(owner)
+            if not rows or [
+                [stop > start for start, stop in row] for row in table_rows
+            ] != [[True] * columns] * rows:
+                refused.setdefault(owner.split("/")[0], REASON_TABLE)
 
     previous_end: int | None = 0
     for group in groups:
@@ -913,9 +1007,12 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
                     group.reason = REASON_TEXT_DIFFERS
                     break
                 matched_runs.append((run_index, run))
+                named_table = bool(run.table_cells) and grid(run.owner) != (0, 0)
+                if named_table and not faithful_table(cursor, run):
+                    refused.setdefault(group.key, REASON_TABLE)
                 if (
                     run.chars == 0  # a run of "|" only: no place in the body to map
-                    or not faithful_pipes(cursor, cursor + run.chars, run)
+                    or not (named_table or faithful_pipes(cursor, cursor + run.chars, run))
                     or not faithful_edge(cursor)
                 ):
                     group.reason = REASON_UNFAITHFUL_EDGE
@@ -957,7 +1054,7 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         if paragraph_id not in seen_keys:
             refused.setdefault(paragraph_id, REASON_EMPTY_BLOCK)
 
-    flush = set(evidence.flush_paragraph_ids)
+    flush = {holder[pid] for pid in evidence.flush_paragraph_ids if pid in holder}
     blocks: list[BlockSpan] = []
     for group in groups:
         if not group.key or group.key in refused:
@@ -970,7 +1067,9 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             cursor += run.chars
         spans: list[BlockSpan] = []
         for paragraph_id in dict.fromkeys(
-            pid for pid in evidence.paragraph_ids if pid.split("/")[0] == group.key
+            pid
+            for pid in evidence.paragraph_ids
+            if pid.split("/")[0] == group.key and holder[pid] == pid
         ):
             inside = [
                 index
@@ -988,7 +1087,7 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             own = tuple(
                 (offsets[begin], offsets[stop - 1] + 1)
                 for begin, stop, run in positions
-                if run.owner == paragraph_id
+                if holder.get(run.owner) == paragraph_id
             )
             spans.append(
                 BlockSpan(
@@ -1009,6 +1108,9 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             for key in sorted(refused, key=lambda key: (order.get(key, len(order)), key))
         ),
         top_level=top_level,
+        repeated=tuple(
+            pid for pid, count in counts.items() if count > 1 and pid.split("/")[0] not in refused
+        ),
     )
 
 
@@ -1072,8 +1174,26 @@ def section_paragraph_units(
     policy: ParagraphPolicy = ParagraphPolicy(),
 ) -> tuple[list[BlockSpan], SectionOutcome]:
     """Admitted paragraph blocks of one eCFR section, and the section's outcome."""
+    return _section_units(section, evidence, policy, None)
+
+
+def _section_units(
+    section: ProvisionRecord,
+    evidence: SectionParagraphIds | None,
+    policy: ParagraphPolicy,
+    exception: _PageException | None,
+) -> tuple[list[BlockSpan], SectionOutcome]:
     body = section.body or ""
     path = section.citation_path
+    if exception is not None and exception.section != path:
+        exception = None
+    if exception is not None and (
+        evidence is None
+        or evidence.citation_path != path
+        or evidence.source_as_of != section.source_as_of
+        or evidence.content_sha256() != exception.evidence_sha256
+    ):
+        raise ValueError(f"{path}: this isn't the page its exception was made for; {LOOK_AGAIN}")
     if not body.strip():
         return [], SectionOutcome(path, len(body), STATUS_EMPTY_BODY)
     if len(body) < policy.min_section_chars:
@@ -1087,7 +1207,7 @@ def section_paragraph_units(
             STATUS_EVIDENCE_OTHER_DATE,
             detail=f"blocks are for {evidence.source_as_of}, the row is {section.source_as_of}",
         )
-    alignment = align_section(body, evidence)
+    alignment = _align_section(body, evidence, exception)
     units = [
         block
         for block in alignment.blocks
@@ -1107,6 +1227,11 @@ def section_paragraph_units(
         published=len(evidence.paragraph_ids),
         units=len(units),
         refused=alignment.refused,
+        detail=(
+            "printed more than once, so no row at or below: " + ", ".join(alignment.repeated)
+            if alignment.repeated
+            else None
+        ),
     )
 
 
@@ -1237,7 +1362,16 @@ def section_paragraph_records(
     evidence: SectionParagraphIds | None,
     policy: ParagraphPolicy = ParagraphPolicy(),
 ) -> tuple[list[ProvisionRecord], SectionOutcome]:
-    units, outcome = section_paragraph_units(section, evidence, policy)
+    return _section_records(section, evidence, policy, None)
+
+
+def _section_records(
+    section: ProvisionRecord,
+    evidence: SectionParagraphIds | None,
+    policy: ParagraphPolicy,
+    exception: _PageException | None,
+) -> tuple[list[ProvisionRecord], SectionOutcome]:
+    units, outcome = _section_units(section, evidence, policy, exception)
     if not units:
         return [], outcome
     assert evidence is not None
@@ -1266,6 +1400,7 @@ def _check_existing_paragraph_rows(
     rows: Sequence[ProvisionRecord],
     evidence: SectionParagraphIds | None,
     policy: ParagraphPolicy,
+    exception: _PageException | None = None,
 ) -> None:
     """Refuse a scope whose earlier paragraph rows no longer match their inputs.
 
@@ -1298,7 +1433,7 @@ def _check_existing_paragraph_rows(
             f"{section.citation_path}: eCFR's blocks differ from the evidence its paragraph "
             "rows were made from; a path-mapping event is required"
         )
-    expected, _ = section_paragraph_records(section, evidence, policy)
+    expected, _ = _section_records(section, evidence, policy, exception)
     want = {row.citation_path: _comparable_row(row) for row in expected}
     have = {row.citation_path: _comparable_row(row) for row in rows}
     if want != have:
@@ -1324,6 +1459,15 @@ def materialize_paragraph_records(
     Every emitted path is checked not to collide with an existing row, and
     every emitted row's parent is the section or another emitted row.
     """
+    return _materialize(records, evidence, policy, None)
+
+
+def _materialize(
+    records: Iterable[ProvisionRecord],
+    evidence: ParagraphIdEvidence,
+    policy: ParagraphPolicy,
+    exception: _PageException | None,
+) -> MaterializedParagraphs:
     rows = list(records)
     existing = {record.citation_path for record in rows}
     if len(existing) != len(rows):
@@ -1362,7 +1506,7 @@ def materialize_paragraph_records(
                         f"{section.citation_path}: paragraph rows mixed with other rows below it"
                     )
                 _check_existing_paragraph_rows(
-                    section, ours, evidence.sections.get(section.citation_path), policy
+                    section, ours, evidence.sections.get(section.citation_path), policy, exception
                 )
             result.outcomes.append(
                 SectionOutcome(
@@ -1371,8 +1515,8 @@ def materialize_paragraph_records(
             )
             continue
         _row_id_version(section)  # refuses an unknown id, with or without evidence
-        emitted, outcome = section_paragraph_records(
-            section, evidence.sections.get(section.citation_path), policy
+        emitted, outcome = _section_records(
+            section, evidence.sections.get(section.citation_path), policy, exception
         )
         result.outcomes.append(outcome)
         if not emitted:
