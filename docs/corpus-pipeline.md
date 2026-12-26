@@ -826,10 +826,11 @@ twice. Put each line in quotation marks, in this form:
   one cell are joined with a space: `Heating $930`. If a cell holds several amounts under
   one another, each beside its own label, each printed line of the row is a line.
 - Only where an empty cell stands before a filled one, ` | ` parts all cells of the line:
-  `2 | $612 |  | $3,607`, with two spaces between the bars, or `| SNAP | TDAP`.
+  `2 | $612 |  | $3,607`, with two spaces between the bars, or `| SNAP | TDAP`. A box with
+  words in only one of its cells has no bars.
 - Text without a table or a blank line of the file in between is one line, headings
-  and paragraphs together. In a border that the reader takes for a table, each printed line
-  is a line of its own.
+  and paragraphs together. In a border with a table inside, each printed line can be a line
+  of its own.
 
 The stored text has to have these lines, in this order, nothing more and nothing less. (The
 blank lines between its paragraphs aren't listed.) Otherwise extraction stops before it
