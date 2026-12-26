@@ -396,7 +396,7 @@ def _element_text_with_breaks(
         for index, child in enumerate(children):
             name = _local_name(child.tag)
             if pictures and child in pictures:
-                parts.append(pictures[child])
+                parts.append(f"[{pictures[child]}]")
             elif _is_footnote_reference(children, index) or child is label:
                 parts.append(f"[{_element_text(child)}]")
             elif name == "BR" and parts and parts[-1].endswith("-"):
@@ -420,21 +420,51 @@ def _table_text(
     keep_empty_cells: bool = False,
     pictures: Mapping[ET.Element, str] | None = None,
 ) -> str:
-    """One line per row. ``keep_empty_cells`` leaves an empty cell its place in the line."""
+    """One line per row. With ``keep_empty_cells`` each value stands in its column.
+
+    An empty field is then a cell without text, a further column of the cell before it, or a
+    place that a cell of an earlier row covers. A line ends with the last cell of its own row.
+    """
     rows: list[str] = []
+    parents = {child: parent for parent in elem.iter() for child in parent}
+    # By the parent of the rows: the columns that a cell covers further down, for how many rows.
+    covered: dict[ET.Element | None, dict[int, int]] = {}
     for row in elem.iter():
-        if _local_name(row.tag) != "TR":
+        tag, parent = _local_name(row.tag), parents.get(row)
+        if tag in {"THEAD", "TBODY", "TFOOT"}:
+            # As in HTML, no cell covers rows beyond the start or the end of a group.
+            covered.pop(parent, None)
+        if tag != "TR":
             continue
-        cells = [
-            text
-            for cell in row
-            if _local_name(cell.tag) in {"TH", "TD"}
-            for text in [_element_text_with_breaks(cell, pictures=pictures)]
-            if text or keep_empty_cells
-        ]
-        if any(cells):
-            rows.append(" | ".join(cells))
+        fields: list[str] = []
+        column = 0
+        above = covered.get(parent, {})
+        below = {place: left - 1 for place, left in above.items()}
+        for cell in row:
+            if _local_name(cell.tag) not in {"TH", "TD"}:
+                continue
+            text = _element_text_with_breaks(cell, pictures=pictures)
+            if keep_empty_cells:
+                while column in above:
+                    column += 1
+                fields += [""] * (column - len(fields))
+                left = _cell_span(cell, "rowspan", 65534) - 1
+                places = range(column, column + _cell_span(cell, "colspan", 1000))
+                below |= {place: max(left, below.get(place, 0)) for place in places}
+                column = places.stop
+            if text or keep_empty_cells:
+                fields.append(text)
+        covered[parent] = {place: left for place, left in below.items() if left}
+        if any(fields):
+            rows.append(" | ".join(fields))
     return "\n".join(rows)
+
+
+def _cell_span(cell: ET.Element, name: str, most: int) -> int:
+    """How many places the cell takes, read as in HTML: a ``rowspan`` of 0 takes every row."""
+    digits = re.match(r"\s*\+?(\d+)", cell.get(name, ""), re.ASCII)
+    span = min(int(digits[1]), most) if digits else 1
+    return span or (most if name == "rowspan" else 1)
 
 
 def _table_caption_text(
@@ -2339,8 +2369,8 @@ def _section_body(
     non-formula images, which the run saves. A section drops them without a word,
     unless ``mark_section_images`` is set: its marker then gives the picture's public
     address, because the run doesn't save it. A picture with a verified transcription is
-    saved, and the transcription takes the marker's place. Verified text stays inline in paragraphs
-    and cells. Other pictures keep their markers after the block.
+    saved, and the transcription takes the marker's place. In a paragraph or cell it stands
+    inline, in brackets. Other pictures keep their markers after the block.
     """
     blocks: list[tuple[str, str]] = []
     transcriptions = graphic_transcriptions or {}
@@ -2379,7 +2409,7 @@ def _section_body(
             if text:
                 blocks.append((text, kind))
 
-        def text_block(child: ET.Element, text: str) -> None:
+        def text_block(child: ET.Element, text: str, caption: str = "") -> None:
             add(text)
             if formulas is not None:
                 # Flattening consumes the text, but MATH still owns every
@@ -2391,11 +2421,11 @@ def _section_body(
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
             elif mark_section_images:
-                markers = (
-                    picture_marker(img) for img in _non_math_images(child) if img not in pictures
-                )
+                images = _non_math_images(child)
+                markers = (pictures.get(image) or picture_marker(image) for image in images)
                 for text_marker in dict.fromkeys(markers):
-                    add(text_marker)
+                    if _clean_text(f"[{text_marker}]") not in f"{caption} {text}":
+                        add(text_marker)
 
         def render(child: ET.Element, tag: str) -> None:
             if tag in _SECTION_SKIPPED_TAGS:
@@ -2407,7 +2437,7 @@ def _section_body(
                 if caption:
                     add(f"[Table caption: {caption}]")
                 table = _table_text(child, keep_empty_cells=keep_empty_cells, pictures=pictures)
-                text_block(child, table)
+                text_block(child, table, caption)
             elif tag == "MATH":
                 if formulas is not None:
                     visit(child, kind, label, formulas=formulas)
@@ -3194,8 +3224,8 @@ def iter_ecfr_title_provisions(
     ``mark_section_images`` leaves a marker with the public address where a section
     prints a picture (see ``_section_body``). Without it the picture is gone.
 
-    ``keep_empty_cells`` leaves an empty table cell its place, so that the cells after it
-    stay in their columns. Without it they move to the left.
+    ``keep_empty_cells`` prints each table value in its column (see ``_table_text``). Without
+    it the values after an empty cell move to the left.
     """
     root = ET.fromstring(xml_content)
     target_by_part = {target.part: target for target in targets}
@@ -3578,6 +3608,7 @@ def extract_ecfr(
     rendering_options = {
         "mark_section_images": mark_section_images,
         "keep_empty_cells": keep_empty_cells,
+        "table_layout": 2,  # Before 2, a cell that spans columns or rows took one place.
         "include_appendices": include_appendices,
         "graphic_transcriptions": bool(graphic_transcriptions),
         "as_of": as_of,
