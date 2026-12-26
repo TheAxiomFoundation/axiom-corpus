@@ -231,15 +231,19 @@ every size and depth. A row is cheap and the encoder picks its targets, so a
 size floor would only make the set of citable paragraphs depend on an
 arbitrary number.
 
-Two exceptions admit paragraphs that rule 2 refuses. A key of
-`scripts/repro/ecfr_paragraph_successors.py` holds them in a `PageException`,
-for one recorded page and one result:
+Two exceptions admit paragraphs that rule 2 refuses. Each entry of
+`PAGE_EXCEPTIONS` in `src/axiom_corpus/corpus/ecfr_paragraphs.py` holds them for
+one recorded page, and a key of `scripts/repro/ecfr_paragraph_successors.py`
+names the entry (`page_exception`) and one result (`provisions_sha256`):
 
-- `evidence_sha256` is the hash of the section's stored evidence, and the key's
+- `evidence_sha256` is the hash of the section's stored evidence, and
   `provisions_sha256` that of the finished rows' file. Another page or another
   result stops the build before it writes anything: "look at the page and at the
-  table again, then renew the two hashes". A caller can't pass an exception in,
-  and the run report prints the policy that ran.
+  table again, then renew the two hashes". A key with only one of
+  `page_exception` and `provisions_sha256` stops before the first fetch.
+- A policy can name an entry of the list, but no caller can bring an exception
+  of its own. The build takes the name from its key only. The run report prints
+  the exception that ran.
 - `table` names one table: the id of the paragraph that holds it, its rows and
   its columns. Every other table refuses its paragraph. The stored body has to
   write the table's cells in one plain form: ` | ` between two cells of a row,
@@ -250,9 +254,12 @@ for one recorded page and one result:
   above. The run report names the repeated id in the section's `detail`. A
   top-level id printed twice stays refused.
 
-The evidence doesn't record `rowspan` or `colspan`, so neither the code nor the
-hash shows every merged cell. A person or a reader reads the grid on eCFR's
-page when the key is made or renewed.
+The evidence doesn't record `rowspan` or `colspan`, so a merged cell may change
+neither hash. A person or a reader reads the grid on eCFR's page when an entry is
+made or a hash is renewed.
+
+`--report` has to name a new file outside the corpus and its locks. Any other
+path is refused before the first fetch.
 
 Both serve 7 CFR 273.8 (key `snap-273-8-e-h`). There eCFR prints the id
 `(e)(2)(iv)` twice, for "Any other retirement plan or arrangement" and "Any

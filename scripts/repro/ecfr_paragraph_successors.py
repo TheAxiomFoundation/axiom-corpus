@@ -24,7 +24,9 @@ code here writes one). A key listed in ``_WITHOUT_ROWS`` adds no rows below
 the sections it names; the report lists them in ``sections_without_rows`` and
 marks their outcomes ``rows_suppressed``. The evidence file is copied into
 the successor's sources, so the signed scope carries the blocks it was
-confirmed against. The script neither signs nor locks nor uploads its output.
+confirmed against. A key with a ``page_exception`` also names the hash of its
+finished rows. ``--report`` has to name a new file outside the corpus. The script
+neither signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations
@@ -44,8 +46,8 @@ from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr_paragraphs import (
     LOOK_AGAIN,
+    PAGE_EXCEPTIONS,
     UNIT_RULES_VERSION,
-    PageException,
     ParagraphPolicy,
     load_paragraph_id_evidence,
     materialize_paragraph_records,
@@ -98,14 +100,11 @@ SCOPES: dict[str, dict[str, Any]] = {
     "snap-273-8-e-h": {
         "old": _SNAP_273_TEXT_2_8,
         "new": f"{_SNAP_273_TEXT_2_8}-r2026-12-26-ecfr-paragraphs",
-        # For this recorded page and these finished rows only. The table in
-        # (h)(4) was read on eCFR's page: six rows, two columns, no cell merged.
-        "page_exception": PageException(
-            section="us/regulation/7/273/8",
-            evidence_sha256="f7c6b9068d78ed384c3d2a5a89b4c961c46e52436345c9dd6166f051eed7ac8a",
-            table=("h/4", 6, 2),
-            merge_repeated_ids=True,
-        ),
+        # An entry of PAGE_EXCEPTIONS, for one recorded page, and the hash of the
+        # finished rows' file. They stand together. Before either hash is renewed,
+        # a person or a reader reads the grid of the table in (h)(4) on eCFR's page:
+        # a merged cell (rowspan, colspan) may change neither.
+        "page_exception": "7-cfr-273.8",
         "provisions_sha256": "903a618f1edd1a4084e9908d8ad3bbe649a33c6c060385d15d009bc8a6ba05ac",
     },
     "title-26-part-1": {
@@ -221,6 +220,37 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
         _require(not inside, f"{flag} names an output of the successor this run writes: {path}")
 
 
+def key_exception(key: str) -> tuple[str | None, str | None]:
+    """The page exception that ``key`` names and the hash of its finished rows: both or neither."""
+    name, finished = (SCOPES[key].get(field) for field in ("page_exception", "provisions_sha256"))
+    _require(
+        (name is None) == (finished is None) and (name is None or name in PAGE_EXCEPTIONS),
+        f"{key}: page_exception and provisions_sha256 stand together; {LOOK_AGAIN}",
+    )
+    return name, finished
+
+
+def check_report(report: Path | None, base: Path, lock_dir: Path, evidence: Path) -> None:
+    """Refuse a report path that touches a file of the corpus or the evidence.
+
+    The report has to be a new file. It may not lie inside the corpus's
+    provisions, inventory, coverage, sources or locks as the filesystem stores
+    them (``_stored_within``), nor be the evidence file or a place above any of
+    these. So it overwrites neither what this run reads nor what it writes.
+    """
+    if report is None:
+        return
+    trees = [base / name for name in ("provisions", "inventory", "coverage", "sources")]
+    touches = any(
+        _stored_within(report, place) or _stored_within(place, report)
+        for place in (*trees, lock_dir, evidence)
+    )
+    _require(
+        not touches and not os.path.lexists(report),
+        f"--report has to name a new file outside the corpus: {report}",
+    )
+
+
 def fetch_input(path: Path) -> None:
     """Fetch exactly the file ``path`` if a lock names it; a directory fetches nothing."""
     fetch_locked_file(path.absolute())
@@ -239,11 +269,14 @@ def build(
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
     _require(
-        policy.page_exception is None, "an exception for a page comes from the key, not the caller"
+        policy.page_exception is None,
+        f"an exception for a page comes from the key, not the caller; {LOOK_AGAIN}",
     )
+    exception, finished = key_exception(key)
+    policy = replace(policy, page_exception=exception)
+    check_report(report_path, base, lock_dir, evidence_path)
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
     version_ids = bool(SCOPES[key].get("version_ids"))
-    policy = replace(policy, page_exception=SCOPES[key].get("page_exception"))
     targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
@@ -361,9 +394,9 @@ def build(
     provisions = "".join(
         json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in updated
     )
-    if policy.page_exception is not None:
+    if finished is not None:
         _require(
-            hashlib.sha256(provisions.encode()).hexdigest() == SCOPES[key]["provisions_sha256"],
+            hashlib.sha256(provisions.encode()).hexdigest() == finished,
             f"{key}: the finished rows aren't the ones its exception was made for; {LOOK_AGAIN}",
         )
 
@@ -406,7 +439,12 @@ def build(
             "retrieved": list(evidence.retrieved_dates),
             "sections": len(evidence.sections),
         },
-        "policy": asdict(policy),
+        "policy": {
+            **asdict(policy),
+            "page_exception": (
+                {"name": exception, **asdict(PAGE_EXCEPTIONS[exception])} if exception else None
+            ),
+        },
         "predecessor_rows": len(original),
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),
@@ -427,9 +465,8 @@ def build(
     }
     if report_path is not None:
         report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-        )
+        with report_path.open("x", encoding="utf-8") as file:
+            file.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
     return report
 
 
@@ -445,6 +482,8 @@ def main() -> None:
     args = parser.parse_args()
     # Every refusal of the arguments comes before the first fetch.
     policy = ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth)
+    key_exception(args.key)
+    check_report(args.report, args.base, args.lock_dir, args.evidence)
     check_before_fetch(args.base, SCOPES[args.key]["new"], {"--evidence": args.evidence})
     ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
     # The evidence may itself be a locked file (another successor keeps its

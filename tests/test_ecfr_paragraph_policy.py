@@ -4,13 +4,19 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import shutil
+import sys
+from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
 from axiom_corpus.corpus.ecfr_paragraphs import (
     LOOK_AGAIN,
+    PAGE_EXCEPTIONS,
     REASON_NESTING,
     REASON_PUBLISHED_TWICE,
     REASON_TABLE,
@@ -21,11 +27,14 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     ParagraphPolicy,
     SectionOutcome,
     SectionParagraphIds,
+    TextRun,
+    _section_units,
     load_paragraph_id_evidence,
     materialize_paragraph_records,
+    normalize_text,
+    run_digest,
     section_evidence,
     section_paragraph_records,
-    section_paragraph_units,
 )
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -34,6 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = REPO_ROOT / "sources/ecfr-paragraph-ids/title-7-part-273.json"
 BASE = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text"
 STORED = f"{BASE}-r2026-12-02-ecfr-paragraphs"
+KEY = "snap-273-8-e-h"
 SECTION = "us/regulation/1/1/1"
 ROWS = [["ab", "c"], ["d", "e"]]
 TEXT = "ab | c\nd | e"
@@ -66,11 +76,11 @@ def _units(
         source_as_of="2026-01-01",
         kind="section",
     )
-    policy = ParagraphPolicy()
+    exception = None
     if table or twice:
         seen = _evidence(made_for or page).content_sha256()
-        policy = ParagraphPolicy(page_exception=PageException(SECTION, seen, table, twice))
-    units, outcome = section_paragraph_units(section, _evidence(page), policy)
+        exception = PageException(SECTION, seen, table, twice)
+    units, outcome = _section_units(section, _evidence(page), ParagraphPolicy(), exception)
     return {unit.paragraph_id: unit for unit in units}, outcome
 
 
@@ -210,10 +220,16 @@ def test_a_table_that_no_exception_names_is_refused_as_before() -> None:
     page = _page(_markup(ROWS))
     assert _units(body, page, table=("a", 2, 2))[1].refused == ()
     refused = (["b"], (("a", REASON_TABLE),))
-    others: list[Table | None] = [None, ("b", 2, 2), ("a", 4, 1), ("a", 0, 2)]
+    others: list[Table | None] = [None, ("b", 2, 2), ("a", 4, 1)]
     for table, twice in itertools.product(others, [False, True]):
         units, outcome = _units(body, page, table=table, twice=twice)
         assert (list(units), outcome.refused) == refused
+
+
+@pytest.mark.parametrize("grid", [(2, 0), (0, 2), (0, 0), (-1, 2), (2, -1)])
+def test_a_named_table_has_a_row_and_a_column(grid: tuple[int, int]) -> None:
+    with pytest.raises(ValueError, match="at least one row and one column"):
+        PageException(SECTION, "0" * 64, ("a", *grid))
 
 
 @pytest.mark.parametrize(("table", "twice"), [(None, False), (("a", 1, 2), False), (None, True)])
@@ -345,9 +361,88 @@ def stored() -> dict[str, ProvisionRecord]:
 
 
 def _key_policy() -> ParagraphPolicy:
-    from scripts.repro.ecfr_paragraph_successors import SCOPES
+    from scripts.repro.ecfr_paragraph_successors import key_exception
 
-    return ParagraphPolicy(page_exception=SCOPES["snap-273-8-e-h"]["page_exception"])
+    return ParagraphPolicy(page_exception=key_exception(KEY)[0])
+
+
+def test_a_caller_names_an_exception_of_the_list_and_brings_none() -> None:
+    mine = PageException(SECTION, "0" * 64, ("a", 2, 2), True)
+    listed = PAGE_EXCEPTIONS["7-cfr-273.8"]
+    for value in (mine, listed, "7-cfr-273.18", "", ["7-cfr-273.8"]):
+        with pytest.raises(ValueError, match=f"no entry of PAGE_EXCEPTIONS: .*{LOOK_AGAIN}"):
+            ParagraphPolicy(page_exception=cast(Any, value))
+    with pytest.raises(TypeError):
+        cast(Any, PAGE_EXCEPTIONS)["mine"] = mine
+
+
+def test_the_listed_exception_refuses_every_other_page(
+    evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
+) -> None:
+    path = "us/regulation/7/273/8"
+    seen = evidence.sections[path]
+    others = [
+        None,
+        replace(seen, source_as_of="2026-04-28"),
+        replace(seen, structure_sha256="0" * 64),
+        evidence.sections["us/regulation/7/273/2"],
+    ]
+    for other in others:
+        with pytest.raises(ValueError, match=f"{path}: this isn't the page .*{LOOK_AGAIN}"):
+            section_paragraph_records(stored[path], other, _key_policy())
+    later = replace(stored[path], source_as_of="2026-04-30")
+    with pytest.raises(ValueError, match=f"{path}: this isn't the page .*{LOOK_AGAIN}"):
+        section_paragraph_records(later, seen, _key_policy())
+    # Another section keeps the plain rules, with its own evidence or without.
+    two = stored["us/regulation/7/273/2"]
+    for own in (evidence.sections[two.citation_path], None):
+        assert section_paragraph_records(two, own, _key_policy()) == section_paragraph_records(
+            two, own
+        )
+
+
+def _other_text(rows: Sequence[ProvisionRecord], body: str, seen: SectionParagraphIds) -> list[str]:
+    """Rows that aren't their slice of the section, or whose own text isn't the publisher's."""
+    named = {row.citation_path.split("/", 5)[5]: row for row in rows}
+    runs: dict[str, list[TextRun]] = {}
+    for run in seen.text_runs:
+        owner = run.owner
+        while owner and owner not in named:
+            owner = owner.rpartition("/")[0]
+        runs.setdefault(owner, []).append(run)
+    other = []
+    for name, row in named.items():
+        spans = row.metadata or {}
+        own = normalize_text("".join(body[start:end] for start, end in spans["own_char_spans"]))
+        at, same = 0, row.body == body[spans["char_start"] : spans["char_end"]]
+        for run in runs[name]:
+            same = same and run_digest(own[at : at + run.chars]) == run.digest
+            at += run.chars
+        if not same or at != len(own):
+            other.append(name)
+    return other
+
+
+def test_each_row_holds_the_text_that_ecfr_prints_under_its_id(
+    evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
+) -> None:
+    path = "us/regulation/7/273/8"
+    body, seen = stored[path].body or "", evidence.sections[path]
+    rows, _ = section_paragraph_records(stored[path], seen, _key_policy())
+    names = [row.citation_path.removeprefix(path + "/") for row in rows]
+    # One row for each id, in the page's order; none for the id printed twice.
+    assert names == [name for name in dict.fromkeys(seen.paragraph_ids) if name != "e/2/iv"]
+    assert _other_text(rows, body, seen) == []
+    # The check sees two paragraphs that change places and one that ends early.
+    four, five = (rows[names.index(name)] for name in ("e/4", "e/5"))
+    spans = ("char_start", "char_end", "own_char_spans")
+    mixed = list(rows)
+    for here, there in ((four, five), (five, four)):
+        moved = {**(here.metadata or {}), **{key: (there.metadata or {})[key] for key in spans}}
+        mixed[rows.index(here)] = replace(here, body=there.body, metadata=moved)
+    assert _other_text(mixed, body, seen) == ["e/4", "e/5"]
+    mixed = [replace(row, body=(row.body or "")[:-1]) if row is four else row for row in rows]
+    assert _other_text(mixed, body, seen) == ["e/4"]
 
 
 def test_the_new_rows_hold_every_character_of_e_and_h(
@@ -375,9 +470,86 @@ def test_the_new_rows_hold_every_character_of_e_and_h(
 def test_an_exception_comes_only_from_the_key(tmp_path: Path) -> None:
     from scripts.repro.ecfr_paragraph_successors import build
 
-    for key in ("snap-273-2-8-text", "snap-273-8-e-h"):
-        with pytest.raises(ValueError, match="comes from the key, not the caller"):
+    for key in ("snap-273-2-8-text", KEY):
+        with pytest.raises(ValueError, match=f"from the key, not the caller; {LOOK_AGAIN}"):
             build(key, EVIDENCE, base=tmp_path, policy=_key_policy())
+
+
+def _refused_before_anything_else(
+    monkeypatch: pytest.MonkeyPatch, base: Path, match: str, report: Path | None = None
+) -> None:
+    """The command stops before its first fetch, the build before it reads a file."""
+    from scripts.repro import ecfr_paragraph_successors as script
+
+    def stop(*args: object, **_: object) -> None:
+        pytest.fail(f"went on: {args}")
+
+    argv = ["x", "--key", KEY, "--evidence", str(EVIDENCE), "--base", str(base)]
+    with monkeypatch.context() as patch:
+        for name in ("ensure_predecessor_scope", "fetch_locked_file", "_locked_files"):
+            patch.setattr(script, name, stop)
+        patch.setattr(sys, "argv", argv + (["--report", str(report)] if report else []))
+        with pytest.raises(ValueError, match=match):
+            script.main()
+        with pytest.raises(ValueError, match=match):
+            script.build(KEY, EVIDENCE, base=base, report_path=report)
+
+
+def test_a_key_names_the_page_and_the_finished_rows_or_neither(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts.repro.ecfr_paragraph_successors import SCOPES, key_exception
+
+    assert all(key_exception(key) == (None, None) for key in SCOPES if key != KEY)
+    for change in (
+        {"page_exception": None},
+        {"provisions_sha256": None},
+        {"page_exception": "7-cfr-273.18"},
+    ):
+        with monkeypatch.context() as patch:
+            patch.setitem(SCOPES, KEY, SCOPES[KEY] | change)
+            _refused_before_anything_else(
+                monkeypatch, tmp_path, f"{KEY}: page_exception and .* together; {LOOK_AGAIN}"
+            )
+    assert not list(tmp_path.iterdir())
+
+
+def test_a_report_touches_no_file_of_the_corpus(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts.repro.ecfr_paragraph_successors import SCOPES, check_report, successor_targets
+
+    base, old = tmp_path / "data/corpus", SCOPES[KEY]["old"]
+    stored_rows = base / f"provisions/us/regulation/{old}.jsonl"
+    stored_rows.parent.mkdir(parents=True)
+    stored_rows.write_text("rows")
+    (tmp_path / "linked").symlink_to(base, target_is_directory=True)
+    (tmp_path / "dangling").symlink_to(base / "sources/new.json")
+    os.link(stored_rows, tmp_path / "same-file.json")
+    (tmp_path / "earlier.json").write_text("{}")
+    targets = successor_targets(base, SCOPES[KEY]["new"])
+    refused = [
+        *targets.values(),
+        targets["sources"] / "ecfr-paragraph-ids/report.json",
+        tmp_path / "linked" / targets["inventory"].relative_to(base),
+        stored_rows,
+        base / "coverage",
+        base,
+        EVIDENCE,
+        REPO_ROOT / ".axiom/corpus-locks/us/regulation/report.json",
+        *(tmp_path / name for name in ("dangling", "same-file.json", "earlier.json")),
+    ]
+    monkeypatch.chdir(REPO_ROOT)
+    for report in refused:
+        _refused_before_anything_else(monkeypatch, base, "--report has to name a new file", report)
+    assert stored_rows.read_text() == "rows"
+    # A place that would come to hold the corpus, or the evidence that a fetch would place.
+    locks, new = tmp_path / "locks", tmp_path / "new"
+    for report, corpus, ids in ((new, new / "corpus", EVIDENCE), (new, base, new)):
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            check_report(report, corpus, locks, ids)
+    for report_path in (None, new, tmp_path / "reports/one.json", base / "report.json"):
+        check_report(report_path, base, locks, EVIDENCE)
 
 
 def test_273_8_keeps_its_stored_rows_and_gains_e_and_h(
@@ -432,19 +604,21 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
         target = tmp_path / Path(entry["path"]).relative_to("data/corpus")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO_ROOT / entry["path"], target)
-    new = SCOPES["snap-273-8-e-h"]["new"]
+    new = SCOPES[KEY]["new"]
     # Another result than the checked one stops the build before it writes anything.
     before = sorted(tmp_path.rglob("*"))
     with pytest.raises(ValueError, match=f"the finished rows aren't the ones .* {LOOK_AGAIN}"):
         build(
-            "snap-273-8-e-h",
+            KEY,
             EVIDENCE,
             base=tmp_path,
             lock_dir=lock_dir,
             policy=ParagraphPolicy(max_depth=1),
         )
     assert sorted(tmp_path.rglob("*")) == before
-    report = build("snap-273-8-e-h", EVIDENCE, base=tmp_path, lock_dir=lock_dir)
+    report_path = tmp_path / "reports/one.json"
+    report = build(KEY, EVIDENCE, base=tmp_path, lock_dir=lock_dir, report_path=report_path)
+    assert json.loads(report_path.read_text("utf-8")) == json.loads(json.dumps(report))
     with (tmp_path / f"provisions/us/regulation/{new}.jsonl").open(encoding="utf-8") as lines:
         made = {row["citation_path"]: row for row in map(json.loads, lines)}
     assert report["sections_without_rows"] == ["us/regulation/7/273/4"]
@@ -452,6 +626,7 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
         "min_section_chars": 0,
         "max_depth": None,
         "page_exception": {
+            "name": "7-cfr-273.8",
             "section": "us/regulation/7/273/8",
             "evidence_sha256": evidence.sections["us/regulation/7/273/8"].content_sha256(),
             "table": ("h/4", 6, 2),

@@ -48,8 +48,9 @@ supplied, and they must still equal, field by field, the rows that the section
 body and that evidence give. Every such row must lie below the section its
 ``assertion_frontier`` names (:func:`materialize_paragraph_records`).
 
-Two exceptions exist, a table and an id that eCFR prints twice. A
-:class:`PageException` holds them for one recorded page and no other.
+Two exceptions exist, a table and an id that eCFR prints twice. An entry of
+:data:`PAGE_EXCEPTIONS` holds them for one recorded page and no other. A
+caller can name an entry but not bring one.
 
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
@@ -65,6 +66,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from axiom_corpus.corpus.anchors import (
@@ -809,39 +811,57 @@ class PageException:
     """Exceptions from the plain rules for one section's page, as it was recorded.
 
     ``evidence_sha256`` is the :meth:`SectionParagraphIds.content_sha256` of the
-    page that somebody looked at. Any other page is refused. A build also names
-    the SHA-256 of the finished rows.
+    page that somebody looked at. Any other page is refused. The build key that
+    names the exception also names the SHA-256 of the finished rows.
     """
 
     section: str
     evidence_sha256: str
     #: A table that doesn't refuse its paragraph: the id of the paragraph that
-    #: holds it, its rows and its columns. The evidence doesn't record
-    #: ``rowspan`` or ``colspan``, so a merged cell may go unseen here: a person
-    #: or a reader reads the grid on the page when the hashes are made or renewed.
+    #: holds it, its rows and its columns, one or more of each.
     table: tuple[str, int, int] | None = None
     #: An id below a top-level paragraph that eCFR prints twice names no single
     #: text. It gets no row; its text belongs to the paragraph above it.
     merge_repeated_ids: bool = False
 
+    def __post_init__(self) -> None:
+        if self.table is not None and min(self.table[1:]) < 1:
+            raise ValueError("a named table has at least one row and one column")
 
-def align_section(
-    body: str,
-    evidence: SectionParagraphIds,
-    exception: PageException | None = None,
-) -> SectionAlignment:
+
+#: Every exception there is. A policy names one of them (``page_exception``).
+#:
+#: Before an entry is made, or its hash is renewed, a person or a reader reads the
+#: table's grid on eCFR's page. The evidence doesn't record ``rowspan`` or
+#: ``colspan``, so a merged cell may change neither this hash nor that of the
+#: finished rows.
+PAGE_EXCEPTIONS: Mapping[str, PageException] = MappingProxyType(
+    {
+        # The table in (h)(4) was read on eCFR's page: six rows, two columns, no
+        # cell merged. (e)(2)(iv) is printed twice.
+        "7-cfr-273.8": PageException(
+            section="us/regulation/7/273/8",
+            evidence_sha256="f7c6b9068d78ed384c3d2a5a89b4c961c46e52436345c9dd6166f051eed7ac8a",
+            table=("h/4", 6, 2),
+            merge_repeated_ids=True,
+        ),
+    }
+)
+
+
+def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
 
     See the module docstring for the rule. Every admitted block's start, own
     text and end come from the publisher's runs, located by digest.
     """
-    if exception is not None and (exception.section, exception.evidence_sha256) != (
-        evidence.citation_path,
-        evidence.content_sha256(),
-    ):
-        raise ValueError(
-            f"{evidence.citation_path}: this isn't the page its exception was made for; {LOOK_AGAIN}"
-        )
+    return _align_section(body, evidence, None)
+
+
+def _align_section(
+    body: str, evidence: SectionParagraphIds, exception: PageException | None
+) -> SectionAlignment:
+    """The rule of :func:`align_section`, with the exception made for this page, if any."""
     merge_repeated_ids = exception is not None and exception.merge_repeated_ids
     note = section_note_start(body)
     region = body if note is None else body[:note]
@@ -1131,13 +1151,19 @@ class ParagraphPolicy:
 
     min_section_chars: int = 0
     max_depth: int | None = None
-    page_exception: PageException | None = None
+    #: The name of an entry of :data:`PAGE_EXCEPTIONS`.
+    page_exception: str | None = None
 
     def __post_init__(self) -> None:
         if self.min_section_chars < 0:
             raise ValueError("min_section_chars must be >= 0")
         if self.max_depth is not None and self.max_depth < 0:
             raise ValueError("max_depth must be >= 0 or None")
+        if self.page_exception is not None and self.page_exception not in tuple(PAGE_EXCEPTIONS):
+            raise ValueError(
+                f"page_exception names no entry of PAGE_EXCEPTIONS: {self.page_exception}; "
+                f"{LOOK_AGAIN}"
+            )
 
 
 @dataclass(frozen=True)
@@ -1175,8 +1201,27 @@ def section_paragraph_units(
     policy: ParagraphPolicy = ParagraphPolicy(),
 ) -> tuple[list[BlockSpan], SectionOutcome]:
     """Admitted paragraph blocks of one eCFR section, and the section's outcome."""
+    name = policy.page_exception
+    return _section_units(section, evidence, policy, PAGE_EXCEPTIONS[name] if name else None)
+
+
+def _section_units(
+    section: ProvisionRecord,
+    evidence: SectionParagraphIds | None,
+    policy: ParagraphPolicy,
+    exception: PageException | None,
+) -> tuple[list[BlockSpan], SectionOutcome]:
     body = section.body or ""
     path = section.citation_path
+    if exception is not None and exception.section != path:
+        exception = None
+    if exception is not None and (
+        evidence is None
+        or evidence.citation_path != path
+        or evidence.source_as_of != section.source_as_of
+        or evidence.content_sha256() != exception.evidence_sha256
+    ):
+        raise ValueError(f"{path}: this isn't the page its exception was made for; {LOOK_AGAIN}")
     if not body.strip():
         return [], SectionOutcome(path, len(body), STATUS_EMPTY_BODY)
     if len(body) < policy.min_section_chars:
@@ -1190,10 +1235,7 @@ def section_paragraph_units(
             STATUS_EVIDENCE_OTHER_DATE,
             detail=f"blocks are for {evidence.source_as_of}, the row is {section.source_as_of}",
         )
-    exception = policy.page_exception
-    alignment = align_section(
-        body, evidence, exception if exception and exception.section == path else None
-    )
+    alignment = _align_section(body, evidence, exception)
     units = [
         block
         for block in alignment.blocks
