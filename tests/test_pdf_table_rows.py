@@ -1544,6 +1544,15 @@ def test_a_number_drawn_between_two_tables_has_to_be_listed_if_one_moves() -> No
     assert body == "Limits at 130%\n\nSize Amount\n1 $306\n2 $562\n\n3 $808"
 
 
+def test_moved_words_without_a_number_need_not_be_listed() -> None:
+    content = _pdf((72, 300, "Paid each month."), _Table((72, 160, 260), 100, SIZES))
+    listed = {1: ["1 $306", "2 $562"]}
+
+    (body,) = _bodies(content, table_rows=[1], table_row_text=listed)
+
+    assert body == "Size Amount\n1 $306\n2 $562\n\nPaid each month."
+
+
 def test_with_sort_text_a_number_counts_as_moved_against_the_printed_order() -> None:
     # The file draws the note first. sort_text alone puts it below the table too.
     below = _pdf((72, 300, "Revised 2026"), _Table((72, 160, 260), 100, SIZES))
