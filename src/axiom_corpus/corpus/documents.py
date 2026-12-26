@@ -22,7 +22,7 @@ from datetime import date
 from difflib import get_close_matches
 from functools import cache
 from io import BytesIO, StringIO
-from itertools import groupby
+from itertools import groupby, zip_longest
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
@@ -252,9 +252,11 @@ class _ManifestLoader(yaml.SafeLoader):
 
     def compose_mapping_node(self, anchor: Any) -> yaml.MappingNode:
         node = super().compose_mapping_node(anchor)
-        seen: set[tuple[str, str]] = set()
+        seen: set[Any] = set()
         for key_node, _ in node.value:
-            key = (key_node.tag, str(key_node.value))
+            key: Any = (key_node.tag, str(key_node.value))
+            if key_node.tag.endswith((":int", ":float", ":bool")):
+                key = cast(Any, self).construct_object(key_node)  # 1 and 01 are one key
             if key in seen:
                 raise ValueError(
                     f"two values for {key_node.value!r} in one mapping, the second on line "
@@ -1574,12 +1576,8 @@ def _extract_pdf_blocks(
             markup_metadata: dict[str, Any] | None = None
             page_markup = markup if markup is not None and markup.covers(index) else None
             if page_extraction.get("table_rows"):
-                text = _pdf_page_table_text(
-                    page,
-                    extraction=page_extraction,
-                    page_number=index,
-                    listed=listed_rows[index],
-                )
+                text = _pdf_page_table_text(page, extraction=page_extraction, page_number=index)
+                _pdf_check_listed_text(text, listed_rows[index], page_number=index)
             elif page_markup is not None or page_extraction.get("sort_blocks"):
                 text, markup_metadata = _pdf_page_layered_text(
                     page,
@@ -1653,10 +1651,8 @@ def _pdf_listed_rows(
     extraction: dict[str, Any], table_pages: tuple[int, ...]
 ) -> dict[int, tuple[str, ...]]:
     """Return the lines that ``table_row_text`` lists for each page of ``table_rows``."""
-    if "table_row_text" not in extraction and not table_pages:
-        return {}
     value = extraction.get("table_row_text", {})
-    if not isinstance(value, Mapping):
+    if not isinstance(value, Mapping) or ("table_row_text" in extraction and not value):
         raise ValueError(
             "table_row_text must be a mapping from each page of table_rows to its lines, "
             f"not {value!r}"
@@ -1668,11 +1664,10 @@ def _pdf_listed_rows(
             not isinstance(lines, list | tuple)
             or not lines
             or any(not isinstance(line, str) or not line.strip() for line in lines)
-            or len(set(lines)) != len(lines)
         ):
             raise ValueError(
-                f"PDF page {page}: table_row_text must list the lines of the page as text, "
-                f"each once and none empty, not {lines!r}"
+                f"PDF page {page}: table_row_text must list every line of the page as text, "
+                f"none empty, not {lines!r}"
             )
     for page in table_pages:
         if page not in value:
@@ -2324,8 +2319,6 @@ _PDF_PRINTED_LINE_TOLERANCE = 3.0
 # word too: "$930 per month", "30 days". "1. Rent" is a numbered label.
 _PDF_CELL_WORD = re.compile(r"(?<![^\W\d_])(?!(?:yes|none)\b)[^\W\d_]{3}", re.IGNORECASE)
 _PDF_CELL_AMOUNT = re.compile(r"[$£€]\s?[\d.]|\d\s?%|^\d[\d,.–-]*(?<!\.)\s")
-_PDF_CELL_FIGURE = re.compile(r"[\d$%]")
-_PDF_CELL_SUM = re.compile(r"[$£€]\s?[\d.,]+")
 
 
 class _PdfWords(NamedTuple):
@@ -2349,73 +2342,38 @@ class _PdfTable:
 
     ``cells`` holds the words of each cell by row and cell number, ``drawn_before`` the
     first words outside every table that the PDF draws after this table begins, and
-    ``lines`` the finished lines, with any table inside this one between them. ``turned``
-    is above zero if most of its lines aren't horizontal.
+    ``lines`` the finished lines, with any table inside this one between them.
     """
 
     box: _PdfRect
     rows: list[list[_PdfRect]]
     cells: dict[tuple[int, int], list[_PdfWords]]
     drawn_before: _PdfWords | None = None
-    turned: int = 0
     lines: list[_PdfWords | _PdfTable] = field(default_factory=list)
 
     def texts(self) -> list[str]:
         return [text for line in self.lines for text in line.texts()]
 
 
-def _pdf_page_table_text(
-    page: Any, *, extraction: dict[str, Any], page_number: int, listed: tuple[str, ...]
-) -> str:
-    """Return the page's text with its tables written row by row, as ``listed``.
-
-    A person read the ``listed`` lines on the printed page. The page is refused if one of
-    them isn't exactly one line of the text, if they stand in another order, or if a line
-    that isn't listed holds a digit, a dollar or a percent sign that ``table_rows`` wrote
-    into a row or moved.
-    """
-    paragraphs = _pdf_page_table_paragraphs(page, extraction=extraction, page_number=page_number)
-    lines = [line for paragraph in paragraphs for line, _doubtful in paragraph]
-    last = -1
-    for number, line in enumerate(listed, start=1):
-        what = f"PDF page {page_number}: line {number} of table_row_text, {line!r},"
-        if (count := lines.count(line)) != 1:
-            (nearest,) = get_close_matches(line, lines, n=1, cutoff=0.0)
+def _pdf_check_listed_text(text: str, listed: tuple[str, ...], *, page_number: int) -> None:
+    """Refuse the page unless its lines are the ``listed`` ones, which a person read on it."""
+    lines = [line for line in text.split("\n") if line]
+    for number, (line, wanted) in enumerate(zip_longest(lines, listed), start=1):
+        if line != wanted:
             raise ValueError(
-                f"{what} stands {count} times among the lines that table_rows writes, not once; "
-                f"the nearest of them is {nearest!r}"
+                f"PDF page {page_number}: line {number} differs: table_rows writes "
+                f"{'nothing more' if line is None else repr(line)}, table_row_text lists "
+                f"{'nothing more' if wanted is None else repr(wanted)}"
             )
-        place = lines.index(line)
-        if place < last:
-            raise ValueError(
-                f"{what} stands in another order: table_rows writes {lines[place]!r} "
-                f"before {lines[last]!r}"
-            )
-        last = place
-    for paragraph in paragraphs:
-        for line, doubtful in paragraph:
-            if doubtful and line not in listed:
-                raise ValueError(
-                    f"PDF page {page_number}: table_rows writes or moves the amounts or numbers "
-                    f"of the line {line!r}, but table_row_text does not list it"
-                )
-    return "\n\n".join("\n".join(line for line, _ in paragraph) for paragraph in paragraphs)
 
 
-def _pdf_page_table_paragraphs(
-    page: Any, *, extraction: dict[str, Any], page_number: int
-) -> list[list[tuple[str, bool]]]:
-    """Return the lines of the page by paragraph, with its tables written row by row.
-
-    The second value of a line says whether ``table_rows`` wrote a digit, a dollar or a
-    percent sign of it into a row, or moved one past other words of the page.
+def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: int) -> str:
+    """Return the page's normalized text with its tables written row by row.
 
     The text outside the tables keeps the order that ``sort_text`` or ``sort_blocks``
     gives it, else the PDF's own. Each table is a paragraph of its own with one line for
     each row, or for each printed line of a row (``_pdf_table_row_lines``).
     """
-    if page.rotation:
-        raise ValueError(f"PDF page {page_number}: table_rows cannot read a turned page")
     # Sorting can join words that overlap, so the page is compared unsorted.
     page_words = _normalize_text(
         _pdf_page_text(page, extraction={**extraction, "sort_text": False})
@@ -2427,16 +2385,14 @@ def _pdf_page_table_paragraphs(
         page_number=page_number,
     )
     tables, grids = _pdf_page_tables(page, page_number=page_number)
-    tables.extend(_pdf_shaded_tables(blocks, tables, grids, page_number=page_number))
+    tables.extend(_pdf_shaded_tables(blocks, tables, grids))
     # From top to bottom: a table comes before any inside it.
     tables.sort(key=lambda table: (table.box[1], table.box[0]))
     outside: list[_PdfWords] = []
     waiting: list[_PdfTable] = []
-    before_rows: list[str] = []  # the words in their order without table_rows
     for block in blocks:
         for line in block["lines"]:
             for owner, words in _pdf_line_words_by_cell(line, tables):
-                before_rows.extend(words.text.split())
                 if owner is None:
                     outside.append(words)
                     for table in waiting:
@@ -2447,15 +2403,7 @@ def _pdf_page_table_paragraphs(
                 if not table.cells:
                     waiting.append(table)
                 table.cells.setdefault((row, cell), []).append(words)
-                across, along = line.get("dir", (1.0, 0.0))
-                table.turned += 1 if abs(along) > across else -1
     filled = [table for table in tables if table.cells]
-    # A page border or a box around text is a grid for the finder too. In a table two cells
-    # of a row have words.
-    if all(len(table.cells) == len({row for row, _cell in table.cells}) for table in filled):
-        raise ValueError(f"PDF page {page_number}: table_rows names it, but it has no table")
-    if any(table.turned > 0 for table in filled):
-        raise ValueError(f"PDF page {page_number}: table_rows cannot read a turned table")
     sort_text = bool(extraction.get("sort_text"))
     lines: list[_PdfWords | _PdfTable] = [
         *(_pdf_printed_lines([words for words in outside if words.text]) if sort_text else outside)
@@ -2465,7 +2413,7 @@ def _pdf_page_table_paragraphs(
         table.lines.extend(
             line
             for row in range(len(table.rows))
-            for line in _pdf_table_row_lines(table, row, tables=filled, page_number=page_number)
+            for line in _pdf_table_row_lines(table, row, tables=filled)
         )
         bars += sum(line.bars for line in table.lines if isinstance(line, _PdfWords))
         drawn = next(
@@ -2473,25 +2421,15 @@ def _pdf_page_table_paragraphs(
         )
         _pdf_place_table(table, lines, drawn=None if sort_text else drawn)
 
-    if sort_text:
-        before_rows = _normalize_text(_pdf_page_text(page, extraction=extraction)).split()
-
-    moved = _pdf_moved_figures(lines, before_rows)
-
-    paragraphs: list[list[tuple[str, bool]]] = []
-    for (is_table, has_text), group in groupby(
-        lines, key=lambda item: (isinstance(item, _PdfTable), any(item.texts()))
-    ):
-        items = list(group)
+    paragraphs: list[str] = []
+    for is_table, items in groupby(lines, key=lambda item: isinstance(item, _PdfTable)):
         if is_table:
-            paragraphs.extend(
-                [(text, bool(_PDF_CELL_FIGURE.search(text))) for text in item.texts()]
-                for item in items
+            paragraphs.extend("\n".join(item.texts()) for item in items)
+        else:
+            paragraphs.append(
+                _normalize_text("\n".join(text for item in items for text in item.texts()))
             )
-        elif has_text:
-            texts = [text for item in items for text in item.texts()]
-            paragraphs.append([(" ".join(texts), any(id(item) in moved for item in items))])
-    text = " ".join(line for paragraph in paragraphs for line, _doubtful in paragraph)
+    text = "\n\n".join(paragraph for paragraph in paragraphs if paragraph)
     before, after = Counter([*page_words.split(), *["|"] * bars]), Counter(text.split())
     if before != after:
         raise ValueError(
@@ -2502,37 +2440,7 @@ def _pdf_page_table_paragraphs(
                 if words
             )
         )
-    return paragraphs
-
-
-def _pdf_moved_figures(lines: list[_PdfWords | _PdfTable], before_rows: list[str]) -> set[int]:
-    """Return the ``id`` of each line with a figure that ``table_rows`` moved.
-
-    A figure is at its place if the same words stand before it as in ``before_rows``, the
-    page's words in their order without ``table_rows``, whatever the order among them.
-    """
-
-    def written(items: list[_PdfWords | _PdfTable]) -> Iterator[_PdfWords]:
-        for item in items:
-            if isinstance(item, _PdfTable):
-                yield from written(item.lines)
-            else:
-                yield item
-
-    moved: set[int] = set()
-    surplus: Counter[str] = Counter()
-    expected = iter(before_rows)
-    for line in written(lines):
-        words = line.text.split()
-        for _bar in range(line.bars):
-            words.remove("|")
-        for word in words:
-            before = next(expected, "")
-            if _PDF_CELL_FIGURE.search(word) and (word != before or any(surplus.values())):
-                moved.add(id(line))
-            surplus[word] += 1
-            surplus[before] -= 1
-    return moved
+    return text
 
 
 def _pdf_page_tables(page: Any, *, page_number: int) -> tuple[list[_PdfTable], list[_PdfTable]]:
@@ -2574,88 +2482,25 @@ def _pdf_box_holds(outer: _PdfRect, inner: _PdfRect) -> bool:
     return outer[0] <= x <= outer[2] and outer[1] <= y <= outer[3]
 
 
-def _pdf_side_by_side(one: _PdfRect, other: _PdfRect) -> bool:
-    """Whether neither of the boxes reaches to the left and right of the other's middle."""
-    return not any(
-        left[0] <= (right[0] + right[2]) / 2 <= left[2]
-        for left, right in ((one, other), (other, one))
-    )
-
-
 def _pdf_shaded_tables(
-    blocks: list[dict[str, Any]],
-    ruled: list[_PdfTable],
-    grids: list[_PdfTable],
-    *,
-    page_number: int,
+    blocks: list[dict[str, Any]], ruled: list[_PdfTable], grids: list[_PdfTable]
 ) -> list[_PdfTable]:
     """Return the shaded tables that stand inside one cell of a ruled table.
 
     Most grids only cut the cells of a ruled table along its shaded lines of text. A grid
-    is a table if it sets words of one ruled cell in several columns on several rows. The
-    page is refused if its rows can't be told: if such a grid isn't clear inside the cell
-    (its boxes can join the rules of the cell), if other words of the cell stand beside
-    it, if it goes on outside the ruled table with a row of its own, or if an amount
-    stands alone in its row while the cell has words in other columns too. An amount with a
-    word counts only if such words stand on its left or right, not above and below it.
+    is a table if it sets words of one ruled cell in several columns on several rows.
     """
     inside: list[_PdfTable] = []
-    clear = True
     for grid in grids:
-        places: dict[tuple[int, int, int] | None, dict[int, dict[int, list[_PdfWords]]]] = {}
+        columns: dict[tuple[int, int, int, int], set[int]] = {}
         for owner, words in _pdf_words_by_cell(blocks, [grid]):
-            if owner is not None:
-                cell = _pdf_cell_at(words.box, ruled)
-                place = (ruled.index(cell[0]), cell[1], cell[2]) if cell else None
-                row = places.setdefault(place, {}).setdefault(owner[1], {})
-                row.setdefault(owner[2], []).append(words)
-        for place, rows in places.items():
-            filled = sum(len(row) > 1 for row in rows.values())
-            cells = [
-                (len(row) == 1, number, _pdf_join_words(cell_words))
-                for row in rows.values()
-                for number, cell_words in row.items()
-            ]
-            alone = [
-                (number, amount)
-                for single, number, amount in cells
-                if single and _pdf_is_amount(amount.text)
-            ]
-            if place is None:
-                clear = clear and not filled and not alone
-            elif filled > 1:
-                inside.append(grid)
-                clear = clear and any(
-                    fitz.Rect(cell).contains(fitz.Rect(grid.box))
-                    for table in ruled
-                    for cells in table.rows
-                    for cell in cells
-                )
-            else:
-                # A line of running text can hold an amount too, "exceed $30 in a quarter". Its
-                # other lines stand above and below it, also those in another column.
-                clear = clear and not any(
-                    other != number
-                    and (
-                        _PDF_CELL_WORD.search(amount.text) is None
-                        or _pdf_side_by_side(words.box, amount.box)
-                    )
-                    for number, amount in alone
-                    for _single, other, words in cells
-                )
-    beside = (
-        words.text
-        and grid.box[1] <= (words.box[1] + words.box[3]) / 2 <= grid.box[3]
-        and _pdf_cell_at(words.box, ruled) == _pdf_cell_at(grid.box, ruled)
-        for owner, words in _pdf_words_by_cell(blocks, inside)
-        if owner is None
-        for grid in inside
-    )
-    if not clear or any(beside):
-        raise ValueError(
-            f"PDF page {page_number}: table_rows cannot tell which table shaded boxes and "
-            "ruled lines make up together"
-        )
+            cell = _pdf_cell_at(words.box, ruled)
+            if owner is not None and cell is not None:
+                row = (ruled.index(cell[0]), cell[1], cell[2], owner[1])
+                columns.setdefault(row, set()).add(owner[2])
+        filled = Counter(row[:3] for row, numbers in columns.items() if len(numbers) > 1)
+        if any(rows > 1 for rows in filled.values()):
+            inside.append(grid)
     return inside
 
 
@@ -2784,37 +2629,19 @@ def _pdf_is_list(cell: list[_PdfWords]) -> bool:
     return sum(_PDF_CELL_WORD.search(line.text) is None for line in cell) * 2 > len(cell)
 
 
-def _pdf_align_lists(
-    cells: list[list[_PdfWords]], *, page_number: int
-) -> tuple[list[list[_PdfWords]], bool]:
+def _pdf_align_lists(cells: list[list[_PdfWords]]) -> tuple[list[list[_PdfWords]], bool]:
     """Put each amount of a row on the line of its label, if the row holds several of them.
 
     The labels are the lines of the cells with several lines that are no list themselves
     or, where there is none, of the first cell with several lines. The second value says
     whether amounts stand beside several labels, so that the row has to be written printed
     line by printed line. If they all stand on one line, that is the middle of a wrapped
-    label. The page is refused if an amount doesn't clearly belong to one line of the
-    labels, or if a cell beside the labels isn't clearly a list and holds amounts.
+    label. The cells stay whole too if an amount doesn't clearly belong to one line of the
+    labels.
     """
     several = [number for number, cell in enumerate(cells) if len(cell) > 1]
     lists = [number for number in several if _pdf_is_list(cells[number])]
     labels = [number for number in several if number not in lists] or several[:1]
-    if len(several) > 1:
-        for number in several:
-            # Headings have percentages and abbreviations too: "138% / FPL", "(S.O.N.)".
-            doubtful = [
-                text
-                for text in _pdf_amounts(cells[number])
-                if "%" not in text and (text.isalpha() or any(char.isdigit() for char in text))
-            ]
-            if number not in lists and (
-                len(doubtful) > 1 or any(map(_PDF_CELL_SUM.fullmatch, doubtful))
-            ):
-                raise ValueError(
-                    f"PDF page {page_number}: table_rows cannot tell whether the lines "
-                    f"{[line.text for line in cells[number]]} are amounts beside other lines "
-                    "of the table or running text"
-                )
     if not labels:
         return cells, False
     amounts = [
@@ -2835,10 +2662,7 @@ def _pdf_align_lists(
     for number in amounts:
         found = _pdf_beside_labels(cells[number], baselines)
         if found is None:
-            raise ValueError(
-                f"PDF page {page_number}: table_rows cannot tell which line of the table each "
-                f"of the amounts {[line.text for line in cells[number]]} stands beside"
-            )
+            return cells, False
         aligned[number] = found
     return aligned, True
 
@@ -2864,14 +2688,13 @@ def _pdf_beside_labels(amounts: list[_PdfWords], labels: list[float]) -> list[_P
 
 
 def _pdf_table_row_lines(
-    table: _PdfTable, row: int, *, tables: list[_PdfTable], page_number: int
+    table: _PdfTable, row: int, *, tables: list[_PdfTable]
 ) -> list[_PdfWords]:
     """Write one row of a table: its cells one after the other, from left to right.
 
     A cell can hold a list: several amounts or marks under one another, each beside its
     own line of another cell. Then the row is written printed line by printed line. One
-    amount alone is no list, since it can stand at the middle of a wrapped label. A list
-    in a cell that reaches over several rows is refused.
+    amount alone is no list, since it can stand at the middle of a wrapped label.
 
     A cell can also hold one of the ``tables``, as the border around a page does. Its own
     printed lines stay apart, so that the table finds its place among them.
@@ -2880,7 +2703,6 @@ def _pdf_table_row_lines(
         _pdf_printed_lines(table.cells.get((row, cell), [])) for cell in range(len(table.rows[row]))
     ]
     around: list[_PdfWords] = []
-    below = table.rows[row + 1] if row + 1 < len(table.rows) else []
     for number, box in enumerate(table.rows[row]):
         if len(cells[number]) > 1 and any(
             other.box[3] - other.box[1] < table.box[3] - table.box[1]
@@ -2889,15 +2711,10 @@ def _pdf_table_row_lines(
         ):
             around.extend(cells[number])
             cells[number] = []
-        elif box in below and len(cells[number]) > 1 and _pdf_is_list(cells[number]):
-            raise ValueError(
-                f"PDF page {page_number}: table_rows cannot tell which row of the table each "
-                f"of the amounts {[line.text for line in cells[number]]} stands in"
-            )
     if len(table.cells) == 1:
         # A frame around text: there is no row in which an empty cell has a place to keep.
         cells = [cell for cell in cells if cell]
-    cells, listed = _pdf_align_lists(cells, page_number=page_number)
+    cells, listed = _pdf_align_lists(cells)
     lines = [line for cell in cells for line in cell]
     if listed:
         return [

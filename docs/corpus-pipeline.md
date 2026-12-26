@@ -783,9 +783,8 @@ the order. Without them extraction is unchanged.
 - `sort_blocks` orders the page's text blocks from top to bottom (see the next
   section).
 - `table_rows` names pages whose tables are written row by row, and `table_row_text`
-  lists the lines that a person read on each of these pages. **A named page is written as
-  listed, or not at all.** The rest of the page keeps the PDF's own order, or the order of
-  `sort_text` or `sort_blocks` if the page has one of these too.
+  lists every line of each of these pages. **A named page is stored as listed, or not at
+  all.** `sort_text` or `sort_blocks` on the same page orders the text around its tables.
 
 Use `table_rows` for a document that gives one row per page, the default, and
 `ruled_table_rows` (see "Tables and paragraphs in PDF sections" above) for one that
@@ -800,9 +799,11 @@ extraction:
   table_rows: [128]
   table_row_text:
     128:
+      - "Standard allowances"
       - "Allowance Amount"
       - "Heating $930"
       - "Telephone $50"
+      - "Page 128"
 ```
 
 By default the rows of the document (`page-1`, `page-2`) count only the pages that have
@@ -816,48 +817,31 @@ doesn't work with `ocr`, `force_ocr`, `text_replacements` or on a page that
 that the PDF doesn't have and a list on a document that isn't a PDF stop the extraction
 before the first page is read.
 
-**The lines.** A person compares the lines with the page as printed, not with the reader's
-output. List every heading and every row, from top to bottom; of tables beside each other,
-the left one first, or the upper one if they start at clearly different heights. Write a line exactly as the reader does:
+**The lines.** For each page in `table_rows` a person reads the picture of the page, not the
+reader's output, and lists every line in reading order: headings, repeated headings, rows,
+running text, footnotes and the page number. A line that the page prints twice is listed
+twice. Put each line in quotation marks, in this form:
 
-- The cells of a row follow each other from left to right with one space between them,
-  and the printed lines of one cell are joined with a space: `Heating $930`.
-- Only where an empty cell stands before a filled one, ` | ` parts all cells of the line,
-  so that the place of the empty cell stays. For the columns Size, Gross, Net and Limit, a
-  row without a net amount is `2 | $612 |  | $3,607`, with two spaces between the bars. A line
-  whose first cell is empty starts with a bar: `| SNAP | TDAP`.
-- If a cell holds several amounts under one another, each beside its own label, each
-  printed line of the row is a line: `Heating $930`, then `Telephone $50`.
-- All text between two tables, or before the first or after the last, is one line, headings
-  and paragraphs together, in the order of the rest of the page. Only a blank line that the
-  file itself holds, or a table, starts a new one.
-- The reader can take a border around the page or a box around a title for a table too. Then
-  each printed line in the border is a line of its own, and so is the text of the box. If
-  such a line has a figure, list it as well.
+- A row is its cells from left to right with a space between them, and the printed lines of
+  one cell are joined with a space: `Heating $930`. If a cell holds several amounts under
+  one another, each beside its own label, each printed line of the row is a line.
+- Only where an empty cell stands before a filled one, ` | ` parts all cells of the line:
+  `2 | $612 |  | $3,607`, with two spaces between the bars, or `| SNAP | TDAP`.
+- Text without a table or a blank line of the file in between is one line, headings
+  and paragraphs together. In a border that the reader takes for a table, each printed line
+  is a line of its own.
 
-Put each line in quotation marks. Extraction stops with an error, before it writes any
-inventory, provision or coverage file, if
+The stored text has to have these lines, in this order, nothing more and nothing less. (The
+blank lines between its paragraphs aren't listed.) Otherwise extraction stops before it
+writes any inventory, provision or coverage file, and names the page and the first line that
+differs, with what the reader writes there and what was listed. The list is a check and
+never a source: a page that the reader can't bring into the listed order can't be named.
 
-- a page of `table_rows` has no lines in `table_row_text`, a page there isn't in
-  `table_rows`, a list or a line is empty, or a line is listed twice;
-- a listed line isn't a whole line of the page's text exactly once, or the lines stand in
-  another order;
-- a digit, a dollar sign or a percent sign that `table_rows` wrote into a row, or moved past
-  other words, stands in none of the listed lines. So a page number or a note that the
-  file draws before a table and the page prints below it has to be listed too, with its
-  whole paragraph.
-
-The error names the page, the first line that differs and the reader's own line that comes
-nearest. If that line says something else than the printed page, the reader can't write the
-page: take it out of `table_rows`. Don't copy the reader's line into the list. A heading or
-a row of words alone that you leave out isn't checked, so leave none out. The
-one exception is a line of words that stands on the page twice, such as the same column
-heads over two tables: it can't be listed. A page that has the same row with an amount twice
-can't be written this way.
-
-The reader also refuses a page by itself, for example if it finds no table on it, if the page
-is turned, or if it can't tell which label an amount belongs to. Such an error says why. If a
-table stands in the wrong place, name the page in `sort_blocks` as well.
+If the error shows only another form of what the page prints, such as two paragraphs in one
+line, look at the page again and correct the list. If it shows other words, another amount or
+another order, take the page out of `table_rows`. The headings of two tables beside each
+other in one line are another order: each belongs above its own table. A mistake in reading a line only stops the
+page. If the reader makes the same mistake, it stays.
 
 ### Amended rule text in PDFs
 
