@@ -818,7 +818,7 @@ before the first page is read.
 
 **The lines.** A person compares the lines with the page as printed, not with the reader's
 output. List every heading and every row, from top to bottom; of tables beside each other,
-the left one first. Write a line exactly as the reader does:
+the left one first, or the upper one if they start at clearly different heights. Write a line exactly as the reader does:
 
 - The cells of a row follow each other from left to right with one space between them,
   and the printed lines of one cell are joined with a space: `Heating $930`.
@@ -831,6 +831,9 @@ the left one first. Write a line exactly as the reader does:
 - All text between two tables, or before the first or after the last, is one line, headings
   and paragraphs together, in the order of the rest of the page. Only a blank line that the
   file itself holds, or a table, starts a new one.
+- The reader can take a border around the page or a box around a title for a table too. Then
+  each printed line in the border is a line of its own, and so is the text of the box. If
+  such a line has a figure, list it as well.
 
 Put each line in quotation marks. Extraction stops with an error, before it writes any
 inventory, provision or coverage file, if
