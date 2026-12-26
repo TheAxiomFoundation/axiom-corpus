@@ -48,9 +48,9 @@ supplied, and they must still equal, field by field, the rows that the section
 body and that evidence give. Every such row must lie below the section its
 ``assertion_frontier`` names (:func:`materialize_paragraph_records`).
 
-Two exceptions exist, a table and an id that eCFR prints twice. An entry of
-:data:`PAGE_EXCEPTIONS` holds them for one recorded page and no other. A
-caller can name an entry but not bring one.
+Two exceptions exist, a table and an id that eCFR prints twice. Only a build
+key of ``scripts/repro/ecfr_paragraph_successors.py`` has them, for one recorded
+page. No public function here takes one.
 
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
@@ -66,7 +66,6 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
-from types import MappingProxyType
 from typing import Any
 
 from axiom_corpus.corpus.anchors import (
@@ -807,12 +806,13 @@ LOOK_AGAIN = "look at the page and at the table again, then renew the two hashes
 
 
 @dataclass(frozen=True)
-class PageException:
+class _PageException:
     """Exceptions from the plain rules for one section's page, as it was recorded.
 
     ``evidence_sha256`` is the :meth:`SectionParagraphIds.content_sha256` of the
-    page that somebody looked at. Any other page is refused. The build key that
-    names the exception also names the SHA-256 of the finished rows.
+    page that somebody looked at. Any other page is refused. Only the build that
+    reads the recorded page itself may pass one on. Its key also names the
+    SHA-256 of the finished rows.
     """
 
     section: str
@@ -829,26 +829,6 @@ class PageException:
             raise ValueError("a named table has at least one row and one column")
 
 
-#: Every exception there is. A policy names one of them (``page_exception``).
-#:
-#: Before an entry is made, or its hash is renewed, a person or a reader reads the
-#: table's grid on eCFR's page. The evidence doesn't record ``rowspan`` or
-#: ``colspan``, so a merged cell may change neither this hash nor that of the
-#: finished rows.
-PAGE_EXCEPTIONS: Mapping[str, PageException] = MappingProxyType(
-    {
-        # The table in (h)(4) was read on eCFR's page: six rows, two columns, no
-        # cell merged. (e)(2)(iv) is printed twice.
-        "7-cfr-273.8": PageException(
-            section="us/regulation/7/273/8",
-            evidence_sha256="f7c6b9068d78ed384c3d2a5a89b4c961c46e52436345c9dd6166f051eed7ac8a",
-            table=("h/4", 6, 2),
-            merge_repeated_ids=True,
-        ),
-    }
-)
-
-
 def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
 
@@ -859,7 +839,7 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
 
 
 def _align_section(
-    body: str, evidence: SectionParagraphIds, exception: PageException | None
+    body: str, evidence: SectionParagraphIds, exception: _PageException | None
 ) -> SectionAlignment:
     """The rule of :func:`align_section`, with the exception made for this page, if any."""
     merge_repeated_ids = exception is not None and exception.merge_repeated_ids
@@ -1151,19 +1131,12 @@ class ParagraphPolicy:
 
     min_section_chars: int = 0
     max_depth: int | None = None
-    #: The name of an entry of :data:`PAGE_EXCEPTIONS`.
-    page_exception: str | None = None
 
     def __post_init__(self) -> None:
         if self.min_section_chars < 0:
             raise ValueError("min_section_chars must be >= 0")
         if self.max_depth is not None and self.max_depth < 0:
             raise ValueError("max_depth must be >= 0 or None")
-        if self.page_exception is not None and self.page_exception not in tuple(PAGE_EXCEPTIONS):
-            raise ValueError(
-                f"page_exception names no entry of PAGE_EXCEPTIONS: {self.page_exception}; "
-                f"{LOOK_AGAIN}"
-            )
 
 
 @dataclass(frozen=True)
@@ -1201,15 +1174,14 @@ def section_paragraph_units(
     policy: ParagraphPolicy = ParagraphPolicy(),
 ) -> tuple[list[BlockSpan], SectionOutcome]:
     """Admitted paragraph blocks of one eCFR section, and the section's outcome."""
-    name = policy.page_exception
-    return _section_units(section, evidence, policy, PAGE_EXCEPTIONS[name] if name else None)
+    return _section_units(section, evidence, policy, None)
 
 
 def _section_units(
     section: ProvisionRecord,
     evidence: SectionParagraphIds | None,
     policy: ParagraphPolicy,
-    exception: PageException | None,
+    exception: _PageException | None,
 ) -> tuple[list[BlockSpan], SectionOutcome]:
     body = section.body or ""
     path = section.citation_path
@@ -1390,7 +1362,16 @@ def section_paragraph_records(
     evidence: SectionParagraphIds | None,
     policy: ParagraphPolicy = ParagraphPolicy(),
 ) -> tuple[list[ProvisionRecord], SectionOutcome]:
-    units, outcome = section_paragraph_units(section, evidence, policy)
+    return _section_records(section, evidence, policy, None)
+
+
+def _section_records(
+    section: ProvisionRecord,
+    evidence: SectionParagraphIds | None,
+    policy: ParagraphPolicy,
+    exception: _PageException | None,
+) -> tuple[list[ProvisionRecord], SectionOutcome]:
+    units, outcome = _section_units(section, evidence, policy, exception)
     if not units:
         return [], outcome
     assert evidence is not None
@@ -1419,6 +1400,7 @@ def _check_existing_paragraph_rows(
     rows: Sequence[ProvisionRecord],
     evidence: SectionParagraphIds | None,
     policy: ParagraphPolicy,
+    exception: _PageException | None = None,
 ) -> None:
     """Refuse a scope whose earlier paragraph rows no longer match their inputs.
 
@@ -1451,7 +1433,7 @@ def _check_existing_paragraph_rows(
             f"{section.citation_path}: eCFR's blocks differ from the evidence its paragraph "
             "rows were made from; a path-mapping event is required"
         )
-    expected, _ = section_paragraph_records(section, evidence, policy)
+    expected, _ = _section_records(section, evidence, policy, exception)
     want = {row.citation_path: _comparable_row(row) for row in expected}
     have = {row.citation_path: _comparable_row(row) for row in rows}
     if want != have:
@@ -1477,6 +1459,15 @@ def materialize_paragraph_records(
     Every emitted path is checked not to collide with an existing row, and
     every emitted row's parent is the section or another emitted row.
     """
+    return _materialize(records, evidence, policy, None)
+
+
+def _materialize(
+    records: Iterable[ProvisionRecord],
+    evidence: ParagraphIdEvidence,
+    policy: ParagraphPolicy,
+    exception: _PageException | None,
+) -> MaterializedParagraphs:
     rows = list(records)
     existing = {record.citation_path for record in rows}
     if len(existing) != len(rows):
@@ -1515,7 +1506,7 @@ def materialize_paragraph_records(
                         f"{section.citation_path}: paragraph rows mixed with other rows below it"
                     )
                 _check_existing_paragraph_rows(
-                    section, ours, evidence.sections.get(section.citation_path), policy
+                    section, ours, evidence.sections.get(section.citation_path), policy, exception
                 )
             result.outcomes.append(
                 SectionOutcome(
@@ -1524,8 +1515,8 @@ def materialize_paragraph_records(
             )
             continue
         _row_id_version(section)  # refuses an unknown id, with or without evidence
-        emitted, outcome = section_paragraph_records(
-            section, evidence.sections.get(section.citation_path), policy
+        emitted, outcome = _section_records(
+            section, evidence.sections.get(section.citation_path), policy, exception
         )
         result.outcomes.append(outcome)
         if not emitted:

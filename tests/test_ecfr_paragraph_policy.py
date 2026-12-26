@@ -8,33 +8,37 @@ import os
 import shutil
 import sys
 from collections.abc import Sequence
-from dataclasses import replace
+from dataclasses import fields, replace
+from inspect import signature
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
 from axiom_corpus.corpus.ecfr_paragraphs import (
     LOOK_AGAIN,
-    PAGE_EXCEPTIONS,
     REASON_NESTING,
     REASON_PUBLISHED_TWICE,
     REASON_TABLE,
     STATUS_ALL_CONFIRMED,
     BlockSpan,
-    PageException,
     ParagraphIdEvidence,
     ParagraphPolicy,
     SectionOutcome,
     SectionParagraphIds,
     TextRun,
+    _materialize,
+    _PageException,
+    _section_records,
     _section_units,
+    align_section,
     load_paragraph_id_evidence,
     materialize_paragraph_records,
     normalize_text,
     run_digest,
     section_evidence,
     section_paragraph_records,
+    section_paragraph_units,
 )
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -79,7 +83,7 @@ def _units(
     exception = None
     if table or twice:
         seen = _evidence(made_for or page).content_sha256()
-        exception = PageException(SECTION, seen, table, twice)
+        exception = _PageException(SECTION, seen, table, twice)
     units, outcome = _section_units(section, _evidence(page), ParagraphPolicy(), exception)
     return {unit.paragraph_id: unit for unit in units}, outcome
 
@@ -229,7 +233,7 @@ def test_a_table_that_no_exception_names_is_refused_as_before() -> None:
 @pytest.mark.parametrize("grid", [(2, 0), (0, 2), (0, 0), (-1, 2), (2, -1)])
 def test_a_named_table_has_a_row_and_a_column(grid: tuple[int, int]) -> None:
     with pytest.raises(ValueError, match="at least one row and one column"):
-        PageException(SECTION, "0" * 64, ("a", *grid))
+        _PageException(SECTION, "0" * 64, ("a", *grid))
 
 
 @pytest.mark.parametrize(("table", "twice"), [(None, False), (("a", 1, 2), False), (None, True)])
@@ -360,23 +364,85 @@ def stored() -> dict[str, ProvisionRecord]:
     return {record.citation_path: record for record in records}
 
 
-def _key_policy() -> ParagraphPolicy:
+def _key_exception() -> _PageException:
     from scripts.repro.ecfr_paragraph_successors import key_exception
 
-    return ParagraphPolicy(page_exception=key_exception(KEY)[0])
+    exception = key_exception(KEY)[0]
+    assert exception is not None
+    return exception
 
 
-def test_a_caller_names_an_exception_of_the_list_and_brings_none() -> None:
-    mine = PageException(SECTION, "0" * 64, ("a", 2, 2), True)
-    listed = PAGE_EXCEPTIONS["7-cfr-273.8"]
-    for value in (mine, listed, "7-cfr-273.18", "", ["7-cfr-273.8"]):
-        with pytest.raises(ValueError, match=f"no entry of PAGE_EXCEPTIONS: .*{LOOK_AGAIN}"):
-            ParagraphPolicy(page_exception=cast(Any, value))
-    with pytest.raises(TypeError):
-        cast(Any, PAGE_EXCEPTIONS)["mine"] = mine
+def _key_rows(
+    section: ProvisionRecord, seen: SectionParagraphIds | None
+) -> tuple[list[ProvisionRecord], SectionOutcome]:
+    return _section_records(section, seen, ParagraphPolicy(), _key_exception())
 
 
-def test_the_listed_exception_refuses_every_other_page(
+class _SaysReviewed(SectionParagraphIds):
+    """Evidence of another page that gives itself out for the reviewed one."""
+
+    def content_sha256(self) -> str:
+        return _key_exception().evidence_sha256
+
+
+def _changed_pages(seen: SectionParagraphIds) -> dict[str, dict[str, Any]]:
+    """Fields of three other pages of 273.8, each with what the exception was made for."""
+    (owner, position, rows), *more = seen.tables
+    assert (owner, len(rows), more) == ("h/4", 6, [])
+    twice = seen.paragraph_ids.index("c/2") + 1
+    ids, parents = list(seen.paragraph_ids), list(seen.block_parents)
+    ids.insert(twice, "c/2")
+    parents.insert(twice, "c")
+    first = next(n for n, run in enumerate(seen.text_runs) if run.owner == "e/2/iv")
+    heading = TextRun.from_text("e/2/iv", "Exceptions", heading=True)
+    return {
+        "another table of six rows and two columns": {
+            "tables": ((owner, position, (rows[1], rows[0], *rows[2:])),)
+        },
+        "another id twice": {"paragraph_ids": tuple(ids), "block_parents": tuple(parents)},
+        "a heading in the id printed twice": {
+            "text_runs": (*seen.text_runs[:first], heading, *seen.text_runs[first:])
+        },
+    }
+
+
+def test_no_public_function_admits_what_an_exception_is_for(
+    evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
+) -> None:
+    path = "us/regulation/7/273/8"
+    section, seen = stored[path], evidence.sections[path]
+    same = {field.name: getattr(seen, field.name) for field in fields(seen)}
+    pages = {"the page as recorded": {}, **_changed_pages(seen)}
+    for name, change in pages.items():
+        page = _SaysReviewed(**(same | change))
+        assert page.content_sha256() == _key_exception().evidence_sha256
+        units, outcome = section_paragraph_units(section, page)
+        rows, of_rows = section_paragraph_records(section, page)
+        whole = materialize_paragraph_records([section], ParagraphIdEvidence({path: page}))
+        assert (
+            dict(outcome.refused).items()
+            >= {"e": REASON_PUBLISHED_TWICE, "h": REASON_TABLE}.items()
+        ), name
+        assert outcome == of_rows == whole.outcomes[0]
+        assert rows == whole.records == whole.by_section[path]
+        made = [row.citation_path.removeprefix(path + "/") for row in rows]
+        assert made == [unit.paragraph_id for unit in units], name
+        assert made and not {"e", "h"} & {part.split("/")[0] for part in made}, name
+        blocks = align_section(section.body or "", page).blocks
+        assert [block.paragraph_id for block in blocks] == made
+    # A policy has no field for an exception, and these functions have no other parameter.
+    assert [field.name for field in fields(ParagraphPolicy)] == ["min_section_chars", "max_depth"]
+    for function in (section_paragraph_units, section_paragraph_records):
+        assert list(signature(function).parameters) == ["section", "evidence", "policy"]
+    assert list(signature(materialize_paragraph_records).parameters) == [
+        "records",
+        "evidence",
+        "policy",
+    ]
+    assert list(signature(align_section).parameters) == ["body", "evidence"]
+
+
+def test_the_exception_of_the_key_refuses_every_other_page(
     evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
 ) -> None:
     path = "us/regulation/7/273/8"
@@ -389,20 +455,19 @@ def test_the_listed_exception_refuses_every_other_page(
     ]
     for other in others:
         with pytest.raises(ValueError, match=f"{path}: this isn't the page .*{LOOK_AGAIN}"):
-            section_paragraph_records(stored[path], other, _key_policy())
+            _key_rows(stored[path], other)
     later = replace(stored[path], source_as_of="2026-04-30")
     with pytest.raises(ValueError, match=f"{path}: this isn't the page .*{LOOK_AGAIN}"):
-        section_paragraph_records(later, seen, _key_policy())
+        _key_rows(later, seen)
     # Another section keeps the plain rules, with its own evidence or without.
     two = stored["us/regulation/7/273/2"]
     for own in (evidence.sections[two.citation_path], None):
-        assert section_paragraph_records(two, own, _key_policy()) == section_paragraph_records(
-            two, own
-        )
+        assert _key_rows(two, own) == section_paragraph_records(two, own)
 
 
 def _other_text(rows: Sequence[ProvisionRecord], body: str, seen: SectionParagraphIds) -> list[str]:
-    """Rows that aren't their slice of the section, or whose own text isn't the publisher's."""
+    """Rows that aren't their slice of the section, whose own text isn't the publisher's, or that
+    don't begin with their first text and end with their last, their parts' text included."""
     named = {row.citation_path.split("/", 5)[5]: row for row in rows}
     runs: dict[str, list[TextRun]] = {}
     for run in seen.text_runs:
@@ -415,6 +480,16 @@ def _other_text(rows: Sequence[ProvisionRecord], body: str, seen: SectionParagra
         spans = row.metadata or {}
         own = normalize_text("".join(body[start:end] for start, end in spans["own_char_spans"]))
         at, same = 0, row.body == body[spans["char_start"] : spans["char_end"]]
+        family = [
+            (key, part.metadata or {})
+            for key, part in named.items()
+            if f"{key}/".startswith(f"{name}/")
+        ]
+        held = [span for _, part in family for span in part["own_char_spans"]]
+        same = same and [spans["char_start"], spans["char_end"]] == [
+            min(start for start, _ in held),
+            max(end for _, end in held),
+        ]
         for run in runs[name]:
             same = same and run_digest(own[at : at + run.chars]) == run.digest
             at += run.chars
@@ -428,7 +503,7 @@ def test_each_row_holds_the_text_that_ecfr_prints_under_its_id(
 ) -> None:
     path = "us/regulation/7/273/8"
     body, seen = stored[path].body or "", evidence.sections[path]
-    rows, _ = section_paragraph_records(stored[path], seen, _key_policy())
+    rows, _ = _key_rows(stored[path], seen)
     names = [row.citation_path.removeprefix(path + "/") for row in rows]
     # One row for each id, in the page's order; none for the id printed twice.
     assert names == [name for name in dict.fromkeys(seen.paragraph_ids) if name != "e/2/iv"]
@@ -443,6 +518,11 @@ def test_each_row_holds_the_text_that_ecfr_prints_under_its_id(
     assert _other_text(mixed, body, seen) == ["e/4", "e/5"]
     mixed = [replace(row, body=(row.body or "")[:-1]) if row is four else row for row in rows]
     assert _other_text(mixed, body, seen) == ["e/4"]
+    # And a subsection that ends with its paragraph (4), while the rows below it stay.
+    whole, end = rows[names.index("e")], (four.metadata or {})["char_end"]
+    begin = (whole.metadata or {})["char_start"]
+    cut = replace(whole, body=body[begin:end], metadata={**(whole.metadata or {}), "char_end": end})
+    assert _other_text([cut if row is whole else row for row in rows], body, seen) == ["e"]
 
 
 def test_the_new_rows_hold_every_character_of_e_and_h(
@@ -450,7 +530,7 @@ def test_the_new_rows_hold_every_character_of_e_and_h(
 ) -> None:
     path = "us/regulation/7/273/8"
     body = stored[path].body or ""
-    rows, _ = section_paragraph_records(stored[path], evidence.sections[path], _key_policy())
+    rows, _ = _key_rows(stored[path], evidence.sections[path])
     spans: dict[str, list[tuple[int, int]]] = {}
     for row in rows:
         own = (row.metadata or {})["own_char_spans"]
@@ -465,14 +545,6 @@ def test_the_new_rows_hold_every_character_of_e_and_h(
         assert edges == sorted(edges)
         between = [body[a:b] for a, b in zip(edges[::2], edges[1::2], strict=True)]
         assert "".join(between).strip() == ""
-
-
-def test_an_exception_comes_only_from_the_key(tmp_path: Path) -> None:
-    from scripts.repro.ecfr_paragraph_successors import build
-
-    for key in ("snap-273-2-8-text", KEY):
-        with pytest.raises(ValueError, match=f"from the key, not the caller; {LOOK_AGAIN}"):
-            build(key, EVIDENCE, base=tmp_path, policy=_key_policy())
 
 
 def _refused_before_anything_else(
@@ -501,11 +573,7 @@ def test_a_key_names_the_page_and_the_finished_rows_or_neither(
     from scripts.repro.ecfr_paragraph_successors import SCOPES, key_exception
 
     assert all(key_exception(key) == (None, None) for key in SCOPES if key != KEY)
-    for change in (
-        {"page_exception": None},
-        {"provisions_sha256": None},
-        {"page_exception": "7-cfr-273.18"},
-    ):
+    for change in ({"page_exception": None}, {"provisions_sha256": None}):
         with monkeypatch.context() as patch:
             patch.setitem(SCOPES, KEY, SCOPES[KEY] | change)
             _refused_before_anything_else(
@@ -514,7 +582,7 @@ def test_a_key_names_the_page_and_the_finished_rows_or_neither(
     assert not list(tmp_path.iterdir())
 
 
-def test_a_report_touches_no_file_of_the_corpus(
+def test_a_report_touches_no_file_that_the_build_reads_or_writes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from scripts.repro.ecfr_paragraph_successors import SCOPES, check_report, successor_targets
@@ -527,6 +595,7 @@ def test_a_report_touches_no_file_of_the_corpus(
     (tmp_path / "dangling").symlink_to(base / "sources/new.json")
     os.link(stored_rows, tmp_path / "same-file.json")
     (tmp_path / "earlier.json").write_text("{}")
+    (tmp_path / "to-a-file").symlink_to(tmp_path / "earlier.json")
     targets = successor_targets(base, SCOPES[KEY]["new"])
     refused = [
         *targets.values(),
@@ -538,6 +607,8 @@ def test_a_report_touches_no_file_of_the_corpus(
         EVIDENCE,
         REPO_ROOT / ".axiom/corpus-locks/us/regulation/report.json",
         *(tmp_path / name for name in ("dangling", "same-file.json", "earlier.json")),
+        # No folder can be made below a file.
+        *(tmp_path / name for name in ("earlier.json/run.json", "to-a-file/reports/run.json")),
     ]
     monkeypatch.chdir(REPO_ROOT)
     for report in refused:
@@ -556,7 +627,7 @@ def test_273_8_keeps_its_stored_rows_and_gains_e_and_h(
     evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
 ) -> None:
     path = "us/regulation/7/273/8"
-    rows, outcome = section_paragraph_records(stored[path], evidence.sections[path], _key_policy())
+    rows, outcome = _key_rows(stored[path], evidence.sections[path])
     made = {row.citation_path: row for row in rows}
     before = {key: row for key, row in stored.items() if key.startswith(path + "/")}
     # An ordinal counts the section's rows from 0, so rows after new ones move.
@@ -616,6 +687,16 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
             policy=ParagraphPolicy(max_depth=1),
         )
     assert sorted(tmp_path.rglob("*")) == before
+    # So does another page: the build reads the recorded page itself and hashes what it reads.
+    path = "us/regulation/7/273/8"
+    seen = evidence.sections[path]
+    for change in _changed_pages(seen).values():
+        other = ParagraphIdEvidence({**evidence.sections, path: replace(seen, **change)})
+        (tmp_path / "other.json").write_text(json.dumps(other.to_mapping()), encoding="utf-8")
+        with pytest.raises(ValueError, match=f"{path}: this isn't the page .*{LOOK_AGAIN}"):
+            build(KEY, tmp_path / "other.json", base=tmp_path, lock_dir=lock_dir)
+        (tmp_path / "other.json").unlink()
+    assert sorted(tmp_path.rglob("*")) == before
     report_path = tmp_path / "reports/one.json"
     report = build(KEY, EVIDENCE, base=tmp_path, lock_dir=lock_dir, report_path=report_path)
     assert json.loads(report_path.read_text("utf-8")) == json.loads(json.dumps(report))
@@ -626,9 +707,8 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
         "min_section_chars": 0,
         "max_depth": None,
         "page_exception": {
-            "name": "7-cfr-273.8",
             "section": "us/regulation/7/273/8",
-            "evidence_sha256": evidence.sections["us/regulation/7/273/8"].content_sha256(),
+            "evidence_sha256": seen.content_sha256(),
             "table": ("h/4", 6, 2),
             "merge_repeated_ids": True,
         },
@@ -639,7 +719,7 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
     records = [ProvisionRecord.from_mapping(row) for row in made.values()]
     # The stored rows pass the check that a later run makes. The build alone leaves 273.4
     # without rows, so such a run proposes the three that its text confirms, as before.
-    proposed = materialize_paragraph_records(records, evidence, _key_policy()).records
+    proposed = _materialize(records, evidence, ParagraphPolicy(), _key_exception()).records
     assert [row.citation_path.removeprefix("us/regulation/7/273/4/") for row in proposed] == [
         "b",
         "b/1",
