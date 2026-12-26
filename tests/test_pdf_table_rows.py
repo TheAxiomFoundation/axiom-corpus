@@ -1627,6 +1627,63 @@ LINES = """    extraction:
 """
 
 
+def _changed_limits() -> bytes:
+    rows = [("Size", "Amount"), ("1", "$360"), ("2", "$562")]
+    return _pdf(_Table((72, 160, 260), 100, rows))
+
+
+def test_first_refusal_keeps_the_download(tmp_path: Path) -> None:
+    content = _changed_limits()
+    with pytest.raises(ValueError, match="page 1: line 2 differs"):
+        _extracted(tmp_path, LINES, content)
+
+    (saved,) = (tmp_path / "corpus").rglob("*.*")
+    assert saved.name == "limits.pdf"
+    assert saved.read_bytes() == content
+
+
+@pytest.mark.parametrize("second_document", [False, True])
+def test_refusal_preserves_accepted_files(tmp_path: Path, second_document: bool) -> None:
+    _extracted(tmp_path, LINES)
+    base = tmp_path / "corpus"
+    accepted = {path: path.read_bytes() for path in base.rglob("*.*")}
+    assert len(accepted) == 4
+
+    options = LINES
+    message = "page 1: line 2 differs"
+    if second_document:
+        blank = tmp_path / "blank.pdf"
+        blank.write_bytes(_pdf())
+        options = LINES.replace("306", "360") + f"""  - source_id: blank
+    jurisdiction: us
+    document_class: guidance
+    title: Blank
+    source_url: https://example.gov/blank.pdf
+    local_path: {blank}
+    citation_path: us/guidance/blank
+"""
+        message = "1 of 2 official documents refused"
+
+    with pytest.raises(ValueError, match=message):
+        _extracted(tmp_path, options, _changed_limits())
+    assert {path: path.read_bytes() for path in accepted} == accepted
+
+
+def test_accepted_rerun_replaces_the_source_and_rows(tmp_path: Path) -> None:
+    before = _extracted(tmp_path, LINES)
+    (coverage,) = (tmp_path / "corpus" / "coverage").rglob("*.json")
+    old_coverage = coverage.stat()
+    content = _changed_limits()
+    after = _extracted(tmp_path, LINES.replace("306", "360"), content)
+
+    assert after["sources"] == content != before["sources"]
+    assert sha256(content).hexdigest().encode() in after["inventory"]
+    assert rb"Size Amount\n1 $360\n2 $562" in after["provisions"]
+    # Coverage counts paths, so its contents stay the same on replacement.
+    assert coverage.stat().st_ino != old_coverage.st_ino
+    assert after["coverage"] == before["coverage"]
+
+
 def test_a_manifest_without_table_rows_writes_the_bytes_that_main_wrote(tmp_path: Path) -> None:
     # The SHA-256 of the three files that main wrote for this saved PDF before table_rows.
     (path,) = FIXTURES.rglob("iowa-422.10B.pdf")

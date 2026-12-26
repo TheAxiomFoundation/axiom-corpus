@@ -41,7 +41,7 @@ from openpyxl.styles.numbers import is_timedelta_format
 from openpyxl.utils.datetime import CALENDAR_MAC_1904, WINDOWS_EPOCH, from_excel
 from urllib3.exceptions import InsecureRequestWarning
 
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.citation_segment import citation_segment
 from axiom_corpus.corpus.content_quality import (
     PageNavigation,
@@ -405,6 +405,7 @@ def extract_official_documents(
     )
 
     source_paths: list[Path] = []
+    replacements: list[tuple[Path, bytes]] = []
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
@@ -420,7 +421,12 @@ def extract_official_documents(
             f"official-documents/{safe_segment(source.source_id)}{_extension(source_format)}"
         )
         artifact_path = store.source_path(jurisdiction, document_class, run_id, relative_source)
-        source_sha = store.write_bytes(artifact_path, content)
+        # Keep first downloads for retries, but preserve the source behind accepted rows.
+        if artifact_path.exists() and artifact_path.read_bytes() != content:
+            replacements.append((artifact_path, content))
+            source_sha = sha256_bytes(content)
+        else:
+            source_sha = store.write_bytes(artifact_path, content)
         source_paths.append(artifact_path)
         source_key = f"sources/{jurisdiction}/{document_class}/{run_id}/{relative_source}"
         source_as_of_text = source.source_as_of or default_source_as_of
@@ -477,6 +483,8 @@ def extract_official_documents(
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
     provisions_path = store.provisions_path(jurisdiction, document_class, run_id)
     coverage_path = store.coverage_path(jurisdiction, document_class, run_id)
+    for path, replacement in replacements:
+        store.write_bytes(path, replacement)
     store.write_inventory(inventory_path, inventory)
     store.write_provisions(provisions_path, records)
     coverage = compare_provision_coverage(
