@@ -782,8 +782,9 @@ the order. Without them extraction is unchanged.
   keeps a table without ruled lines together, and it mixes columns of running text.
 - `sort_blocks` orders the page's text blocks from top to bottom (see the next
   section).
-- `table_rows` finds the tables of a page and writes each of them row by row, at its
-  own place. The rest of the page keeps the PDF's own order, or the order of
+- `table_rows` names pages whose tables are written row by row, and `table_row_text`
+  lists the lines that a person read on each of these pages. **A named page is written as
+  listed, or not at all.** The rest of the page keeps the PDF's own order, or the order of
   `sort_text` or `sort_blocks` if the page has one of these too.
 
 Use `table_rows` for a document that gives one row per page, the default, and
@@ -796,7 +797,12 @@ Use `table_rows` for a document that gives one row per page, the default, and
 ```yaml
 extraction:
   sort_text: [220]
-  table_rows: [128, 180, 182, 233]
+  table_rows: [128]
+  table_row_text:
+    128:
+      - "Allowance Amount"
+      - "Heating $930"
+      - "Telephone $50"
 ```
 
 By default the rows of the document (`page-1`, `page-2`) count only the pages that have
@@ -810,92 +816,41 @@ doesn't work with `ocr`, `force_ocr`, `text_replacements` or on a page that
 that the PDF doesn't have and a list on a document that isn't a PDF stop the extraction
 before the first page is read.
 
-A table is a paragraph of its own in the row, with one line for each table row:
+**The lines.** A person compares the lines with the page as printed, not with the reader's
+output. List every heading and every row, from top to bottom; of tables beside each other,
+the left one first. Write a line exactly as the reader does:
 
-- The cells of a row follow each other from left to right. The printed lines of one
-  cell are joined, so a wrapped label or heading stays whole.
-- Where an empty cell stands before a filled one, bars part the cells of the line, so
-  that the place of the empty cell stays: `2 | $612 |  | $3,607`. A line without such a
-  gap has no bars. A place is also empty if the words of its cell stand on other lines:
-  those of a cell that reaches over several rows stand in the first of them, and a cell
-  can hold a table of its own.
-- A cell can hold a list: several amounts or marks under one another, each beside its
-  own line of another cell. Then the row is written printed line by printed line:
-  `HSUA (Heating Standard Utility Allowance) $930`. An amount or mark is a printed
-  line without a word of three letters, such as `$306`, `9-17` or `N`, the words `Yes` and
-  `None`, a line with a sum of money or a percentage, such as `$50 per month`, or one that
-  starts with a number, such as `30 days`. A list is a cell in which most lines are of
-  this kind. Amounts with words don't count if a line of the cell starts with a small
-  letter, because running text looks like that. An amount with a word that is the only
-  line of its cell counts if a cell with several labels stands on its left.
-- The amounts of such a row can stand a little lower or higher than their labels. Each
-  belongs to the nearest line of the labels, up to half the height of the amount away.
-  This holds for a column with a single amount too, if amounts stand on several lines.
-- Tables beside each other are written one after the other, the left one first. A
-  table that the finder shows inside a cell of another table is written whole, among the
-  rows of the outer one. If that cell has several printed lines of its own, as the border
-  around a page has, each of them is a line of the row.
-- A table that the file draws after the text below it moves to its printed place. If
-  it still stands in the wrong place, name the page in `sort_blocks` as well.
-- A grid whose words all stand in one cell, such as a title with an empty box beside it,
-  is a paragraph without bars.
+- The cells of a row follow each other from left to right with one space between them,
+  and the printed lines of one cell are joined with a space: `Heating $930`.
+- Only where an empty cell stands before a filled one, ` | ` parts all cells of the line,
+  so that the place of the empty cell stays. For the columns Size, Gross, Net and Limit, a
+  row without a net amount is `2 | $612 |  | $3,607`, with two spaces between the bars. A line
+  whose first cell is empty starts with a bar: `| SNAP | TDAP`.
+- If a cell holds several amounts under one another, each beside its own label, each
+  printed line of the row is a line: `Heating $930`, then `Telephone $50`.
+- Text outside the tables is one line for each paragraph.
 
-PyMuPDF's `find_tables` finds the tables by the lines and shaded boxes that the page
-draws. A PDF can also mark its tables for screen readers (`/Table`, `/TR`, `/TD`), but
-this extraction doesn't use such marks. The finder gives first the tables with ruled
-lines, then those that only shaded boxes show, where no ruled table stands or inside one
-cell of a ruled table. In a table of the second kind each shaded box is a row, so a
-wrapped label can take several lines. Extraction stops with an error that names the page:
+Put each line in quotation marks. Extraction stops with an error, before it writes any
+inventory, provision or coverage file, if
 
-- if the finder gives no grid with words in two cells of one row: a page without lines
-  and shading has no grid, and in a border around a page or a box around text the words
-  don't stand side by side;
-- if the page or most text of a table is turned;
-- if an amount beside several labels has no label within half its height, stands about as
-  near to a second one, or shares its label with another amount of its cell;
-- if a cell of several lines holds two or more amounts, or a line with a sum of money
-  alone, but isn't a list, and another cell of the row has several lines too: `$930 per
-  month` and `up to $50`, for example, can be two amounts or running text;
-- if a cell that reaches over several rows holds a list;
-- if a table that only shading shows leaves or fills a ruled cell, if other words of the
-  cell stand beside it, or if an amount stands alone in its shaded row while the cell has
-  words in other columns (an amount with a word, such as `30 days`, only if some of those
-  words stand on its left or right, because running text has such amounts too);
-- if shaded rows with an amount or with words in several columns go on outside a ruled
-  table;
-- if the words of the finished text, without the bars, aren't exactly the words of the
-  page's default text.
+- a page of `table_rows` has no lines in `table_row_text`, a page there isn't in
+  `table_rows`, or a list or a line is empty or a line is listed twice;
+- a listed line isn't a whole line of the page's text exactly once, or the lines stand in
+  another order;
+- a digit, a dollar sign or a percent sign that `table_rows` wrote into a row, or moved past
+  other words, stands in none of the listed lines. So a page number or a note that the
+  file draws before a table and the page prints below it has to be listed too, with its
+  whole paragraph.
 
-Some things still come out wrong without an error:
+The error names the page, the first line that differs and the reader's own line that comes
+nearest. If that line says something else than the printed page, the reader can't write the
+page: take it out of `table_rows`. Don't copy the reader's line into the list. A heading or
+a row of words alone that you leave out isn't checked, so leave none out. A page that has
+the same row with an amount twice can't be written this way.
 
-- If the finder misses one table of a page and gives another, the first stays in the order
-  of the default text. It can also take other ruled lines for a table, such as a page
-  border with words in two cells of one of its rows.
-- If a real table stands inside the border around a page, words in the rim of the border,
-  such as the page number, can stand behind a bar for each empty cell before them.
-- A head or foot of the page that the file draws before or after everything else counts as
-  text around the table. If it has more lines than the text between the two, the table
-  can stand on the wrong side of that text, such as above its own instructions. Name the
-  page in `sort_blocks` as well.
-- A list of words alone, such as `Exempt` and `Counted` beside two labels, is written
-  after all the labels. So is a list in which no more than half of the lines are amounts,
-  if these are percentages or if only one line is an amount, with a word.
-- One amount beside a cell of several lines is written after all of them, because they
-  can be one wrapped label. If they are two labels, the line doesn't tell to which of
-  them the amount belongs. The same holds for several amounts on one printed line.
-- A cell that reaches over several columns has one place. So an amount after it stands
-  one or more places too early in its line.
-- A column without shading of a table that only shading shows stands outside that table,
-  after or before it.
-- On a chart of boxes the finder can take the frames around the boxes for the cells of
-  one table. Then a heading and a note of the box beside it can share a line, as on
-  Connecticut's chart of program standards: `AABD / MAABD / LTSS No asset test if ...`,
-  where the note belongs to another program.
-
-The check on the words doesn't show whether they stand in the right order. **Look at
-each page that you name as a picture, and compare every amount and its label with the
-row.** A new PyMuPDF version can find tables differently, so do this again after an
-update.
+The reader also refuses a page by itself, for example if it finds no table on it, if the page
+is turned, or if it can't tell which label an amount belongs to. Such an error says why. If a
+table stands in the wrong place, name the page in `sort_blocks` as well.
 
 ### Amended rule text in PDFs
 

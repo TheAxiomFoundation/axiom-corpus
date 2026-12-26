@@ -1576,7 +1576,18 @@ def test_with_sort_text_a_number_counts_as_moved_against_the_printed_order() -> 
         (["1 $306"], "table_row_text must be a mapping"),
         *(
             ({1: lines, 2: ["1 $306"]}, "PDF page 1: table_row_text must list the lines")
-            for lines in ([], None, "", "1 $306", [""], ["1 $306", " "], [306], [None], [["1"]])
+            for lines in (
+                [],
+                None,
+                "",
+                "135",
+                {"1 $306": 1},
+                [""],
+                ["1 $306", " "],
+                [306],
+                [None],
+                [["1"]],
+            )
         ),
         ({1: ["1 $306", "1 $306"], 2: ["1 $306"]}, "PDF page 1: .* each once"),
     ],
