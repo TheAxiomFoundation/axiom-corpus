@@ -17,6 +17,7 @@ import pymupdf  # type: ignore[import-untyped]
 import pytest
 
 from axiom_corpus.corpus import documents as documents_module
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 
 LEADING = 14
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -90,8 +91,32 @@ def _pdf(*parts: Any) -> bytes:
 
 
 def _bodies(content: bytes, **extraction: Any) -> list[str]:
+    """The pages of a PDF. The tests of a refusal by shape need no lines that fit."""
+    pages = extraction.get("table_rows")
+    if isinstance(pages, list) and all(type(page) is int for page in pages):
+        extraction.setdefault("table_row_text", {page: ["Any line"] for page in pages})
     blocks = documents_module._extract_pdf_blocks(content, extraction=extraction)
     return [block.body for block in blocks]
+
+
+def _written(content: bytes, **extraction: Any) -> dict[int, list[str]]:
+    """The lines that the reader itself writes for each page of ``table_rows``.
+
+    A person lists what the printed page shows. The tests of the shapes compare the whole
+    text with what the page shows, so there the reader's own lines can stand in the list.
+    """
+    lines = {}
+    with fitz.open(stream=content, filetype="pdf") as document:
+        for number in extraction["table_rows"]:
+            config = {
+                key: number in value if isinstance(value, list) else value
+                for key, value in extraction.items()
+            }
+            paragraphs = documents_module._pdf_page_table_paragraphs(
+                document[number - 1], extraction=config, page_number=number
+            )
+            lines[number] = [line for paragraph in paragraphs for line, _ in paragraph]
+    return lines
 
 
 def _table_body(content: bytes, **extraction: Any) -> str:
@@ -100,7 +125,8 @@ def _table_body(content: bytes, **extraction: Any) -> str:
     The bars that keep the place of an empty cell are no words of the page.
     """
     (default,) = _bodies(content)
-    (body,) = _bodies(content, table_rows=[1], **extraction)
+    extraction["table_rows"] = [1]
+    (body,) = _bodies(content, **extraction, table_row_text=_written(content, **extraction))
     assert sorted(word for word in body.split() if word != "|") == sorted(default.split())
     return body
 
@@ -301,6 +327,18 @@ def test_the_cells_of_a_row(rows: list[tuple[str, ...]], expected: str) -> None:
     assert _table_body(_pdf(_Table(xs, 100, rows))) == expected
 
 
+@pytest.mark.parametrize(("further", "clear"), [(2.875, False), (3.0, True), (3.125, True)])
+def test_a_label_three_points_further_away_is_clearly_not_the_nearest(
+    further: float, clear: bool
+) -> None:
+    # The amount stands four points from its label, half the height of its text.
+    amount = documents_module._PdfWords("$930", (0.0, 96.0, 20.0, 104.0), 100.0)
+
+    found = documents_module._pdf_beside_labels([amount], [96.0, 104.0 + further])
+
+    assert found == ([amount._replace(baseline=96.0)] if clear else None)
+
+
 @pytest.mark.parametrize(
     "amount", ["30 days", "$50 a month", "Over $35", "20% of pay", "$.50 a day", "($50 a month)"]
 )
@@ -360,7 +398,8 @@ def test_a_cell_over_two_columns_is_one_cell() -> None:
 
 def test_a_bar_that_the_page_prints_is_a_word_like_any_other() -> None:
     content = _pdf((72, 72, "SNAP | TANF"), _Table((72, 160, 260, 360), 100, [("2", "", "$9")]))
-    (body,) = _bodies(content, table_rows=[1])
+    lines = {1: ["SNAP | TANF", "2 |  | $9"]}
+    (body,) = _bodies(content, table_rows=[1], table_row_text=lines)
 
     assert body == "SNAP | TANF\n\n2 |  | $9"
 
@@ -1019,14 +1058,31 @@ def _three_pages() -> bytes:
 def test_a_list_changes_only_the_pages_it_names(key: str) -> None:
     content = _three_pages()
     default = _bodies(content)
-    chosen = _bodies(content, **{key: [1, 2, 3]})
+    listed = {
+        # The file draws the text first, so its page number moves below the table.
+        number: [
+            "Size Amount",
+            "1 $306",
+            "2 $562",
+            f"Text of page {number} below. A second column.",
+        ]
+        for number in (1, 2, 3)
+    }
+
+    def read(*pages: int) -> list[str]:
+        if key != "table_rows":
+            return _bodies(content, **{key: list(pages)})
+        lines = {page: listed[page] for page in pages}
+        return _bodies(content, table_rows=list(pages), table_row_text=lines)
+
+    chosen = read(1, 2, 3)
     if key != "table_rows":
         assert chosen == _bodies(content, **{key: True})
-        assert _bodies(content, **{key: False}) == _bodies(content, **{key: None}) == default
+        assert _bodies(content, **{key: False}) == default
 
     assert all(one != other for one, other in zip(default, chosen, strict=True))
-    assert _bodies(content, **{key: [2]}) == [default[0], chosen[1], default[2]]
-    assert _bodies(content, **{key: [3, 1]}) == [chosen[0], default[1], chosen[2]]
+    assert read(2) == [default[0], chosen[1], default[2]]
+    assert read(3, 1) == [chosen[0], default[1], chosen[2]]
 
 
 def test_the_two_sorting_options_can_name_different_pages() -> None:
@@ -1047,7 +1103,12 @@ def test_marked_pages_can_follow_pages_with_tables() -> None:
             (box,) = page.search_for(word)
             y = box.y0 + height * box.height
             page.draw_line((box.x0, y), (box.x1, y), width=0.6)
-    options = {"sort_text": [1], "table_rows": [1], "amendment_markup": {"start_page": 2}}
+    options = {
+        "sort_text": [1],
+        "table_rows": [1],
+        "table_row_text": {1: ["Size Amount", "1 $306", "2 $562"]},
+        "amendment_markup": {"start_page": 2},
+    }
     first, second, third = documents_module._extract_pdf_blocks(
         document.tobytes(), extraction=options
     )
@@ -1069,14 +1130,15 @@ def no_page_is_read(monkeypatch: pytest.MonkeyPatch) -> None:
     def read(*_args: Any, **_kwargs: Any) -> str:
         raise AssertionError("a page was read before the options were checked")
 
-    for name in ("_pdf_page_text", "_pdf_page_layered_text", "_pdf_page_table_text"):
+    # Both are on main too, and table_rows reads the page with the first one.
+    for name in ("_pdf_page_text", "_pdf_page_layered_text"):
         monkeypatch.setattr(documents_module, name, read)
 
 
 @pytest.mark.usefixtures("no_page_is_read")
 @pytest.mark.parametrize("key", ["sort_text", "sort_blocks", "table_rows"])
 @pytest.mark.parametrize(
-    "value", [[], [0], [-1], [True], ["2"], [2.0], [2, 2], [[2]], "2", 2, {2: 3}]
+    "value", [None, [], [0], [-1], [True], ["2"], [2.0], [2, 2], [[2]], "2", 2, 0, "", {2: 3}]
 )
 def test_other_values_are_refused(key: str, value: Any) -> None:
     with pytest.raises(ValueError, match=f"{key} must be .*list of page numbers"):
@@ -1106,6 +1168,10 @@ def test_other_values_are_refused(key: str, value: Any) -> None:
         (
             {"sort_text": [3], "amendment_markup": {"start_page": 2}},
             "page 3 .*amendment_markup and sort_text",
+        ),
+        (
+            {"table_rows": [2], "force_ocr": True},
+            r"with table_rows \(pages 2\) do not support force_ocr",
         ),
         ({"table_rows": [2], "ocr": True}, r"with table_rows \(pages 2\) do not support ocr"),
         (
@@ -1137,8 +1203,9 @@ def test_a_named_page_without_a_table_is_refused() -> None:
     _Table((72, 160, 260), 100, [("", ""), ("", "")]).rules(empty)
 
     for number in (2, 3):
+        lines = {1: ["Size Amount", "1 $306", "2 $562"], number: ["Any line"]}
         with pytest.raises(ValueError, match=f"page {number}: table_rows .*no table"):
-            _bodies(document.tobytes(), table_rows=[1, number])
+            _bodies(document.tobytes(), table_rows=[1, number], table_row_text=lines)
 
 
 def test_a_failed_table_search_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1223,7 +1290,7 @@ def test_the_table_finder_prints_nothing(
     # commands write their report.
     monkeypatch.setattr(pymupdf, "_recommend_layout", True)
 
-    _bodies(_three_pages(), table_rows=[1])
+    _written(_three_pages(), table_rows=[1])
 
     assert capsys.readouterr().out == ""
 
@@ -1238,8 +1305,7 @@ def test_saved_pdfs_read_as_before(path: Path) -> None:
         pages = [documents_module._normalize_text(page.get_text()) for page in document]
 
     assert _bodies(content) == [page for page in pages if page]
-    none = {"sort_text": None, "sort_blocks": False}
-    assert _bodies(content, **none) == _bodies(content)
+    assert _bodies(content, sort_text=False, sort_blocks=False) == _bodies(content)
 
 
 def test_blank_lines_outside_a_table_still_part_the_paragraphs() -> None:
@@ -1252,3 +1318,330 @@ def test_blank_lines_outside_a_table_still_part_the_paragraphs() -> None:
     assert _table_body(content) == (
         "First paragraph.\n\nSecond paragraph.\n\nSize Amount\n1 $306\n2 $562"
     )
+
+
+# 6. The lines that a person read on the page --------------------------------------
+
+
+def _side_by_side_under_headings() -> bytes:
+    return _pdf(
+        (72, 88, "Gross income limits"),
+        _Table((72, 160, 260), 100, [("Size", "Monthly"), ("2", "$2,345")]),
+        (320, 88, "Net income limits"),
+        _Table((320, 400, 500), 100, [("Size", "Monthly"), ("2", "$1,804")]),
+    )
+
+
+def _merged_label_cell() -> bytes:
+    """Two amounts in rows of their own, beside one cell with both labels."""
+    document = fitz.open()
+    page = document.new_page()
+    table = _Table(
+        (72, 190, 300), 100, [("Utility", "Allowance"), ("Heating", "$930"), ("Telephone", "$50")]
+    )
+    table.rules(page, tall=(1, 0))
+    for index in range(3):
+        table.row(page, index)
+    return document.tobytes()
+
+
+def _drawn_line_by_line(xs: tuple[float, ...], *lines: tuple[str, ...], head: Any = None) -> bytes:
+    """A table row whose cells the file draws printed line by printed line."""
+    document = fitz.open()
+    page = document.new_page()
+    cells = tuple("\n".join(cell) for cell in zip(*lines, strict=True))
+    table = _Table(xs, 100, [head, cells] if head else [cells])
+    table.rules(page)
+    if head:
+        table.row(page, 0)
+    for index, line in enumerate(lines):
+        for x, words in zip(xs, line, strict=False):
+            _text(page, x + 5, table.ys[-2] + 12 + index * LEADING, words)
+    return document.tobytes()
+
+
+@pytest.mark.parametrize(
+    ("content", "default", "listed", "message"),
+    [
+        pytest.param(
+            _side_by_side_under_headings(),
+            "Gross income limits Size Monthly 2 $2,345 Net income limits Size Monthly 2 $1,804",
+            ["Gross income limits", "2 $2,345", "Net income limits", "2 $1,804"],
+            "line 1 .*'Gross income limits', stands 0 times .*nearest of them is "
+            "'Gross income limits Net income limits'",
+            id="headings of tables beside each other",
+        ),
+        pytest.param(
+            _merged_label_cell(),
+            "Utility Allowance Heating $930 Telephone $50",
+            ["Utility Allowance", "Heating $930", "Telephone $50"],
+            r"line 2 .*'Heating \$930', stands 0 times .*nearest of them is "
+            r"'Heating Telephone \$930'",
+            id="a cell with the labels of two rows",
+        ),
+        pytest.param(
+            _drawn_line_by_line(
+                (72, 240, 420),
+                ("Do not count the first", "Count $1 for every"),
+                ("$50 in child support.", "$2 in earned income."),
+                head=("Child support", "Wages"),
+            ),
+            None,
+            [
+                "Child support Wages",
+                "Do not count the first $50 in child support. "
+                "Count $1 for every $2 in earned income.",
+            ],
+            "line 2 .*'Do not count the first .50 in child support. .*stands 0 times",
+            id="instructions in two columns",
+        ),
+        pytest.param(
+            _drawn_line_by_line(
+                (72, 190, 300), ("Medical", "Over $35"), ("Child care", "Actual cost")
+            ),
+            "Medical Over $35 Child care Actual cost",
+            ["Medical Over $35", "Child care Actual cost"],
+            r"line 1 .*'Medical Over \$35', stands 0 times .*nearest of them is "
+            r"'Medical Child care Over \$35 Actual cost'",
+            id="pairs with one amount",
+        ),
+        pytest.param(
+            _drawn_line_by_line(
+                (72, 190, 300), ("Principal residence", "Excluded"), ("Second home", "Counted")
+            ),
+            "Principal residence Excluded Second home Counted",
+            ["Principal residence Excluded", "Second home Counted"],
+            "line 1 .*'Principal residence Excluded', stands 0 times .*nearest of them is "
+            "'Principal residence Second home Excluded Counted'",
+            id="pairs of words",
+        ),
+    ],
+)
+def test_a_page_that_the_reader_writes_wrongly_is_refused(
+    content: bytes, default: str | None, listed: list[str], message: str
+) -> None:
+    if default is not None:
+        assert _bodies(content) == [default]
+    with pytest.raises(ValueError, match=f"PDF page 1: {message}"):
+        _bodies(content, table_rows=[1], table_row_text={1: listed})
+
+
+def _listed_page() -> bytes:
+    """A title, a table with an empty cell, and a note that the file draws before it."""
+    rows = [("Size", "Gross", "Net"), ("1", "$1,729", "$1,330"), ("2", "", "20%")]
+    return _pdf(
+        (72, 72, "Limits for 2027"),
+        (72, 300, "See section 5."),
+        _Table((72, 160, 260, 360), 100, rows),
+    )
+
+
+LISTED = ["Size Gross Net", "1 $1,729 $1,330", "2 |  | 20%", "See section 5."]
+
+
+@pytest.mark.parametrize(
+    "listed", [LISTED, ["Limits for 2027", *LISTED], LISTED[1:]], ids=["rows", "title", "no head"]
+)
+def test_a_page_is_written_as_listed(listed: list[str]) -> None:
+    (body,) = _bodies(_listed_page(), table_rows=[1], table_row_text={1: listed})
+
+    assert body == (
+        "Limits for 2027\n\nSize Gross Net\n1 $1,729 $1,330\n2 |  | 20%\n\nSee section 5."
+    )
+
+
+@pytest.mark.parametrize(
+    ("listed", "message"),
+    [
+        pytest.param(
+            [LISTED[0], "1 $1,792 $1,330", *LISTED[2:]],
+            r"line 2 .*'1 \$1,792 \$1,330', stands 0 times .*nearest of them is "
+            r"'1 \$1,729 \$1,330'",
+            id="another amount",
+        ),
+        pytest.param(
+            [LISTED[0], "$1,729 $1,330", *LISTED[2:]],
+            r"line 2 .*stands 0 times .*nearest of them is '1 \$1,729 \$1,330'",
+            id="a part of a line",
+        ),
+        pytest.param(
+            [*LISTED[:2], "2 20%", LISTED[3]],
+            r"line 3 .*'2 20%', stands 0 times .*nearest of them is '2 \|  \| 20%'",
+            id="a row without its empty cell",
+        ),
+        pytest.param(
+            [LISTED[0], LISTED[2], LISTED[1], LISTED[3]],
+            r"line 3 .*'1 \$1,729 \$1,330', stands in another order: table_rows writes "
+            r"'1 \$1,729 \$1,330' before '2 \|  \| 20%'",
+            id="another order",
+        ),
+        pytest.param(
+            [LISTED[0], *LISTED[2:]],
+            r"of the line '1 \$1,729 \$1,330', but table_row_text does not list it",
+            id="an overlooked row",
+        ),
+        pytest.param(
+            [LISTED[0], LISTED[1], LISTED[3]],
+            r"of the line '2 \|  \| 20%', but table_row_text does not list it",
+            id="an overlooked last row",
+        ),
+        pytest.param(
+            LISTED[:3],
+            r"of the line 'See section 5.', but table_row_text does not list it",
+            id="an overlooked number that the table moved past",
+        ),
+    ],
+)
+def test_a_page_that_differs_from_its_lines_is_refused(listed: list[str], message: str) -> None:
+    with pytest.raises(ValueError, match=f"PDF page 1: .*{message}"):
+        _bodies(_listed_page(), table_rows=[1], table_row_text={1: listed})
+
+
+@pytest.mark.parametrize("sign", ["$", "%", "5", "\u0665"])
+def test_a_dollar_or_percent_sign_or_a_digit_alone_has_to_be_listed(sign: str) -> None:
+    rows = [("Size", "Amount"), ("Rent", "$9")]
+    paragraphs = [[("Size Amount", False), (f"Rent {sign}", True)]]
+    assert documents_module._PDF_CELL_FIGURE.search(sign)
+    content = _pdf(_Table((72, 160, 260), 100, rows))
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(
+            documents_module, "_pdf_page_table_paragraphs", lambda *_args, **_options: paragraphs
+        )
+        with pytest.raises(ValueError, match="page 1: .* but table_row_text does not list it"):
+            _bodies(content, table_rows=[1], table_row_text={1: ["Size Amount"]})
+
+
+def test_a_line_that_stands_twice_on_the_page_is_refused() -> None:
+    content = _pdf(
+        _Table((72, 160, 260), 100, [("Size", "Amount"), ("1", "$306")]),
+        (72, 200, "The same again:"),
+        _Table((72, 160, 260), 220, [("Size", "Amount"), ("1", "$306")]),
+    )
+
+    with pytest.raises(ValueError, match=r"page 1: line 1 .*'1 \$306', stands 2 times"):
+        _bodies(content, table_rows=[1], table_row_text={1: ["1 $306"]})
+
+
+def test_a_line_outside_the_table_counts_too() -> None:
+    content = _pdf((72, 72, "1 $306"), _Table((72, 160, 260), 100, SIZES))
+
+    with pytest.raises(ValueError, match=r"page 1: line 1 .*'1 \$306', stands 2 times"):
+        _bodies(content, table_rows=[1], table_row_text={1: ["1 $306", "2 $562"]})
+
+
+def test_a_number_drawn_between_two_tables_has_to_be_listed_if_one_moves() -> None:
+    # Without table_rows the 130% follows the first table; the reader writes it before both.
+    content = _pdf(
+        _Table((72, 160, 260), 100, SIZES),
+        (72, 72, "Limits at 130%"),
+        _Table((320, 400, 500), 100, [("3", "$808")]),
+    )
+    rows = ["1 $306", "2 $562", "3 $808"]
+
+    with pytest.raises(ValueError, match="line 'Limits at 130%', but table_row_text does not"):
+        _bodies(content, table_rows=[1], table_row_text={1: rows})
+    (body,) = _bodies(content, table_rows=[1], table_row_text={1: ["Limits at 130%", *rows]})
+    assert body == "Limits at 130%\n\nSize Amount\n1 $306\n2 $562\n\n3 $808"
+
+
+def test_with_sort_text_a_number_counts_as_moved_against_the_printed_order() -> None:
+    # The file draws the note first. sort_text alone puts it below the table too.
+    below = _pdf((72, 300, "Revised 2026"), _Table((72, 160, 260), 100, SIZES))
+    listed = {1: ["1 $306", "2 $562"]}
+    with pytest.raises(ValueError, match="line 'Revised 2026', but table_row_text does not"):
+        _bodies(below, table_rows=[1], table_row_text=listed)
+    (body,) = _bodies(below, sort_text=[1], table_rows=[1], table_row_text=listed)
+    assert body.endswith("\n\nRevised 2026")
+
+    # A number beside the first row stands before the second row for sort_text alone.
+    beside = _pdf(_Table((72, 160, 260), 100, SIZES), (300, 112, "Note 7"))
+    with pytest.raises(ValueError, match="line 'Note 7', but table_row_text does not"):
+        _bodies(beside, sort_text=[1], table_rows=[1], table_row_text=listed)
+
+
+@pytest.mark.usefixtures("no_page_is_read")
+@pytest.mark.parametrize(
+    ("listed", "message"),
+    [
+        ({1: ["1 $306"]}, "PDF page 2: table_rows names it, but table_row_text has no lines"),
+        ({}, "PDF page 1: table_rows names it, but table_row_text has no lines"),
+        (
+            {1: ["1 $306"], 2: ["1 $306"], 3: ["1 $306"]},
+            "table_row_text names page 3, which table_rows does not name",
+        ),
+        ({"1": ["1 $306"], 2: ["1 $306"]}, "table_row_text names page '1', which"),
+        ({True: ["1 $306"], 2: ["1 $306"]}, "table_row_text names page True, which"),
+        ({1.0: ["1 $306"], 2: ["1 $306"]}, "table_row_text names page 1.0, which"),
+        (None, "table_row_text must be a mapping .*, not None"),
+        (["1 $306"], "table_row_text must be a mapping"),
+        *(
+            ({1: lines, 2: ["1 $306"]}, "PDF page 1: table_row_text must list the lines")
+            for lines in ([], None, "", "1 $306", [""], ["1 $306", " "], [306], [None], [["1"]])
+        ),
+        ({1: ["1 $306", "1 $306"], 2: ["1 $306"]}, "PDF page 1: .* each once"),
+    ],
+)
+def test_lines_that_do_not_fit_the_pages_are_refused(listed: Any, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        _bodies(_three_pages(), table_rows=[1, 2], table_row_text=listed)
+
+
+def test_table_rows_without_lines_is_refused() -> None:
+    with pytest.raises(ValueError, match="page 2: table_rows names it, but table_row_text"):
+        documents_module._extract_pdf_blocks(_three_pages(), extraction={"table_rows": [2]})
+
+
+@pytest.mark.parametrize("extraction", [{}, {"segmentation": "single_block"}, {"sort_text": [1]}])
+@pytest.mark.parametrize("listed", [{1: ["1 $306"]}, None])
+def test_lines_without_table_rows_are_refused(extraction: dict[str, Any], listed: Any) -> None:
+    with pytest.raises(ValueError, match="table_row_text (names page 1|must be a mapping)"):
+        _bodies(_three_pages(), **extraction, table_row_text=listed)
+    with pytest.raises(ValueError, match="table_row_text (names page 1|must be a mapping)"):
+        documents_module._extract_blocks(
+            b"<html><body><p>Size 1 $306</p></body></html>",
+            "html",
+            source_url="https://example.gov/limits",
+            title=None,
+            extraction={"table_row_text": listed},
+        )
+
+
+@pytest.mark.parametrize(
+    ("amount", "written"), [("$306", True), ("$360", False)], ids=["as printed", "misread"]
+)
+def test_a_manifest_writes_rows_as_listed_or_none(
+    tmp_path: Path, amount: str, written: bool
+) -> None:
+    (tmp_path / "limits.pdf").write_bytes(_pdf(_Table((72, 160, 260), 100, SIZES)))
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(
+        f"""documents:
+  - source_id: limits
+    jurisdiction: us
+    document_class: guidance
+    title: Limits
+    source_url: https://example.gov/limits.pdf
+    local_path: {tmp_path / "limits.pdf"}
+    citation_path: us/guidance/limits
+    extraction:
+      table_rows: [1]
+      table_row_text:
+        1:
+          - "Size Amount"
+          - "1 {amount}"
+          - "2 $562"
+"""
+    )
+
+    def extract() -> None:
+        documents_module.extract_official_documents(
+            CorpusArtifactStore(tmp_path / "corpus"), manifest_path=manifest, version="2026-12-25"
+        )
+
+    if written:
+        extract()
+    else:
+        with pytest.raises(ValueError, match=r"page 1: line 2 .*nearest of them is '1 \$306'"):
+            extract()
+    kinds = {path.name for path in (tmp_path / "corpus").iterdir()}
+    assert kinds == ({"sources", "inventory", "provisions", "coverage"} if written else {"sources"})
