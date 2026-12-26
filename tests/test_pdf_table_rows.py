@@ -1164,10 +1164,22 @@ def no_page_is_read(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(documents_module, name, read)
 
 
+@pytest.mark.parametrize("key", ["sort_text", "sort_blocks"])
+def test_null_sort_option_is_unset(key: str) -> None:
+    content = _three_pages()
+    assert _bodies(content, **{key: None}) == _bodies(content)
+
+
+@pytest.mark.usefixtures("no_page_is_read")
+def test_null_table_rows_is_refused() -> None:
+    with pytest.raises(ValueError, match="table_rows must be .*list of page numbers"):
+        _bodies(_three_pages(), table_rows=None)
+
+
 @pytest.mark.usefixtures("no_page_is_read")
 @pytest.mark.parametrize("key", ["sort_text", "sort_blocks", "table_rows"])
 @pytest.mark.parametrize(
-    "value", [None, [], [0], [-1], [True], ["2"], [2.0], [2, 2], [[2]], "2", 2, 0, "", {2: 3}]
+    "value", [[], [0], [-1], [True], ["2"], [2.0], [2, 2], [[2]], "2", 2, 0, "", {2: 3}]
 )
 def test_other_values_are_refused(key: str, value: Any) -> None:
     with pytest.raises(ValueError, match=f"{key} must be .*list of page numbers"):

@@ -1638,7 +1638,9 @@ def _pdf_page_lists(extraction: dict[str, Any]) -> dict[str, tuple[int, ...]]:
     lists: dict[str, tuple[int, ...]] = {}
     for key in _PDF_PAGE_LIST_KEYS:
         value = extraction.get(key)
-        if key not in extraction or (key != "table_rows" and isinstance(value, bool)):
+        if key not in extraction or (
+            key != "table_rows" and (value is None or isinstance(value, bool))
+        ):
             continue
         pages = tuple(value) if isinstance(value, list | tuple) else ()
         if (
