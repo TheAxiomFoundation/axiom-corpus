@@ -345,12 +345,12 @@ parser never decides a boundary, and a section with no evidence gets no
 paragraph rows. The details are in
 [`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md).
 
-A build can ask for two exceptions, and has to name them in its key. A table
-that the key names, with its rows and columns as read on eCFR's page, doesn't
-refuse its paragraph if the stored body writes the same cells in one plain
-form. An id below a top-level paragraph that eCFR prints twice doesn't refuse
-the paragraph either: the id gets no row, and its text belongs to the paragraph
-above it. "Policy knobs" in
+Two exceptions exist, each for one recorded page that a build key names by hash,
+together with the hash of the finished rows. A table that was read on eCFR's
+page doesn't refuse its paragraph if the stored body writes the same cells in
+one plain form. An id below a top-level paragraph that eCFR prints twice doesn't
+refuse the paragraph either: the id gets no row, and its text belongs to the
+paragraph above it. "Policy knobs" in
 [`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md) has both rules.
 
 **Section rows do not change.** Each eCFR section row stays as it is, with

@@ -36,14 +36,16 @@ import os
 import shutil
 from collections import Counter
 from copy import deepcopy
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
 from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr_paragraphs import (
+    LOOK_AGAIN,
     UNIT_RULES_VERSION,
+    PageException,
     ParagraphPolicy,
     load_paragraph_id_evidence,
     materialize_paragraph_records,
@@ -96,12 +98,15 @@ SCOPES: dict[str, dict[str, Any]] = {
     "snap-273-8-e-h": {
         "old": _SNAP_273_TEXT_2_8,
         "new": f"{_SNAP_273_TEXT_2_8}-r2026-12-26-ecfr-paragraphs",
-        # The table in (h)(4) has six rows and two columns on eCFR's page, no
-        # cell merged.
-        "policy": {
-            "checked_tables": (("us/regulation/7/273/8/h/4", 6, 2),),
-            "merge_repeated_ids": True,
-        },
+        # For this recorded page and these finished rows only. The table in
+        # (h)(4) was read on eCFR's page: six rows, two columns, no cell merged.
+        "page_exception": PageException(
+            section="us/regulation/7/273/8",
+            evidence_sha256="f7c6b9068d78ed384c3d2a5a89b4c961c46e52436345c9dd6166f051eed7ac8a",
+            table=("h/4", 6, 2),
+            merge_repeated_ids=True,
+        ),
+        "provisions_sha256": "903a618f1edd1a4084e9908d8ad3bbe649a33c6c060385d15d009bc8a6ba05ac",
     },
     "title-26-part-1": {
         "old": _TITLE_26_PART_1,
@@ -233,9 +238,12 @@ def build(
     """Write one successor scope and return its JSON-compatible report."""
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
+    _require(
+        policy.page_exception is None, "an exception for a page comes from the key, not the caller"
+    )
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
     version_ids = bool(SCOPES[key].get("version_ids"))
-    policy = replace(policy, **SCOPES[key].get("policy", {}))
+    policy = replace(policy, page_exception=SCOPES[key].get("page_exception"))
     targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
@@ -350,6 +358,15 @@ def build(
     )
     _require(coverage.complete, f"successor coverage incomplete: {coverage.to_mapping()}")
 
+    provisions = "".join(
+        json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in updated
+    )
+    if policy.page_exception is not None:
+        _require(
+            hashlib.sha256(provisions.encode()).hexdigest() == SCOPES[key]["provisions_sha256"],
+            f"{key}: the finished rows aren't the ones its exception was made for; {LOOK_AGAIN}",
+        )
+
     source_prefix = f"sources/us/regulation/{old}/"
     for relative in locked_files:
         if relative.startswith(source_prefix):
@@ -367,10 +384,7 @@ def build(
 
     for category in ("provisions", "inventory", "coverage"):
         targets[category].parent.mkdir(parents=True, exist_ok=True)
-    targets["provisions"].write_text(
-        "".join(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in updated),
-        encoding="utf-8",
-    )
+    targets["provisions"].write_text(provisions, encoding="utf-8")
     new_inventory = rewrite(deepcopy(inventory), old, new)
     new_inventory["items"] = new_items
     targets["inventory"].write_text(
@@ -392,11 +406,7 @@ def build(
             "retrieved": list(evidence.retrieved_dates),
             "sections": len(evidence.sections),
         },
-        "policy": {
-            "min_section_chars": policy.min_section_chars,
-            "max_depth": policy.max_depth,
-            **SCOPES[key].get("policy", {}),
-        },
+        "policy": asdict(policy),
         "predecessor_rows": len(original),
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),

@@ -231,27 +231,28 @@ every size and depth. A row is cheap and the encoder picks its targets, so a
 size floor would only make the set of citable paragraphs depend on an
 arbitrary number.
 
-Two exceptions admit paragraphs that rule 2 refuses. A scope built without them
-comes out the same. A key of `scripts/repro/ecfr_paragraph_successors.py` names
-the ones it uses, and a later run over its rows has to use them too.
+Two exceptions admit paragraphs that rule 2 refuses. A key of
+`scripts/repro/ecfr_paragraph_successors.py` holds them in a `PageException`,
+for one recorded page and one result:
 
-- `checked_tables` names single tables: the citation path of the paragraph that
-  holds the table, its rows and its columns. Every other table refuses its
-  paragraph. The named table passes in one plain form:
-  - every place of the grid has its own cell with text, no cell holds a heading
-    or a paragraph block, and the table ends its paragraph's text;
-  - the stored body has ` | ` between two cells of a row, one line feed between
-    two rows, an empty line before and after the table, and nothing but spaces
-    inside a cell.
-
-  The evidence doesn't record `rowspan` or `colspan`. So whoever adds a table to
-  a key reads its rows and columns on eCFR's page: with a merged cell, a place
-  of the grid has no cell of its own, and the table is refused.
+- `evidence_sha256` is the hash of the section's stored evidence, and the key's
+  `provisions_sha256` that of the finished rows' file. Another page or another
+  result stops the build before it writes anything: "look at the page and at the
+  table again, then renew the two hashes". A caller can't pass an exception in,
+  and the run report prints the policy that ran.
+- `table` names one table: the id of the paragraph that holds it, its rows and
+  its columns. Every other table refuses its paragraph. The stored body has to
+  write the table's cells in one plain form: ` | ` between two cells of a row,
+  one line feed between two rows, an empty line before and after the table.
 - `merge_repeated_ids`: an id below a top-level paragraph that eCFR prints
   twice names no single text. It gets no row, and neither do the paragraphs
   below it. Their text belongs to the own spans of the nearest paragraph
   above. The run report names the repeated id in the section's `detail`. A
   top-level id printed twice stays refused.
+
+The evidence doesn't record `rowspan` or `colspan`, so neither the code nor the
+hash shows every merged cell. A person or a reader reads the grid on eCFR's
+page when the key is made or renewed.
 
 Both serve 7 CFR 273.8 (key `snap-273-8-e-h`). There eCFR prints the id
 `(e)(2)(iv)` twice, for "Any other retirement plan or arrangement" and "Any

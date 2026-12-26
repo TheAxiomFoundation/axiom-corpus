@@ -1,4 +1,4 @@
-"""The two exceptions that admit eCFR paragraphs with a named table or a repeated id."""
+"""The exceptions for one recorded eCFR page: a named table and an id printed twice."""
 
 from __future__ import annotations
 
@@ -10,14 +10,17 @@ from pathlib import Path
 import pytest
 
 from axiom_corpus.corpus.ecfr_paragraphs import (
+    LOOK_AGAIN,
     REASON_NESTING,
     REASON_PUBLISHED_TWICE,
     REASON_TABLE,
     STATUS_ALL_CONFIRMED,
     BlockSpan,
+    PageException,
     ParagraphIdEvidence,
     ParagraphPolicy,
     SectionOutcome,
+    SectionParagraphIds,
     load_paragraph_id_evidence,
     materialize_paragraph_records,
     section_evidence,
@@ -32,18 +35,27 @@ EVIDENCE = REPO_ROOT / "sources/ecfr-paragraph-ids/title-7-part-273.json"
 BASE = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text"
 STORED = f"{BASE}-r2026-12-02-ecfr-paragraphs"
 SECTION = "us/regulation/1/1/1"
-TWICE = ParagraphPolicy(merge_repeated_ids=True)
 ROWS = [["ab", "c"], ["d", "e"]]
 TEXT = "ab | c\nd | e"
 
 
-def _named(rows: int, columns: int, *, paragraph: str = "a") -> ParagraphPolicy:
-    return ParagraphPolicy(checked_tables=((f"{SECTION}/{paragraph}", rows, columns),))
+Table = tuple[str, int, int]
+
+
+def _evidence(page: str) -> SectionParagraphIds:
+    page = f'<div class="section" id="1.1">{page}</div>'
+    return section_evidence(SECTION, "2026-01-01", "url", "2026-01-02", page, "1.1")
 
 
 def _units(
-    body: str, page: str, policy: ParagraphPolicy
+    body: str,
+    page: str,
+    *,
+    table: Table | None = None,
+    twice: bool = False,
+    made_for: str | None = None,
 ) -> tuple[dict[str, BlockSpan], SectionOutcome]:
+    """The page's units, with an exception made for this page or for ``made_for``."""
     section = ProvisionRecord(
         id=deterministic_provision_id(SECTION),
         jurisdiction="us",
@@ -54,9 +66,11 @@ def _units(
         source_as_of="2026-01-01",
         kind="section",
     )
-    page = f'<div class="section" id="1.1">{page}</div>'
-    evidence = section_evidence(SECTION, "2026-01-01", "url", "2026-01-02", page, "1.1")
-    units, outcome = section_paragraph_units(section, evidence, policy)
+    policy = ParagraphPolicy()
+    if table or twice:
+        seen = _evidence(made_for or page).content_sha256()
+        policy = ParagraphPolicy(page_exception=PageException(SECTION, seen, table, twice))
+    units, outcome = section_paragraph_units(section, _evidence(page), policy)
     return {unit.paragraph_id: unit for unit in units}, outcome
 
 
@@ -93,7 +107,7 @@ def test_a_named_table_is_admitted_only_with_its_grid_and_the_pages_cells() -> N
         columns = max(map(len, rows))
         text = "\n".join(" | ".join(row) for row in _table(stored, "abcd"))
         body = f"(a) Sums:\n\n{text}\n\n(b) Next."
-        units, outcome = _units(body, _page(_markup(rows)), _named(len(rows), columns))
+        units, outcome = _units(body, _page(_markup(rows)), table=("a", len(rows), columns))
         plain = printed == stored and all(len(row) == columns for row in rows)
         assert outcome.refused == (() if plain else (("a", REASON_TABLE),))
         assert [body[u.char_start : u.char_end] for u in units.values()] == (
@@ -119,7 +133,7 @@ def test_a_named_table_is_admitted_only_with_its_grid_and_the_pages_cells() -> N
 )
 def test_a_body_that_writes_the_named_table_in_another_form_is_refused(stored: str) -> None:
     body = f"(a) Sums:{stored}\n\n(b) Next."
-    units, outcome = _units(body, _page(_markup(ROWS)), _named(2, 2))
+    units, outcome = _units(body, _page(_markup(ROWS)), table=("a", 2, 2))
     assert (list(units), outcome.refused) == (["b"], (("a", REASON_TABLE),))
 
 
@@ -127,7 +141,7 @@ def test_a_body_that_writes_the_named_table_in_another_form_is_refused(stored: s
     "body", [f"(a) Su|ms:\n\n{TEXT}\n\n(b) Next.", f"(a) Sums:\n\n{TEXT} (b) Next."]
 )
 def test_a_bar_before_the_table_and_text_on_its_last_line_are_refused(body: str) -> None:
-    units, outcome = _units(body, _page(_markup(ROWS)), _named(2, 2))
+    units, outcome = _units(body, _page(_markup(ROWS)), table=("a", 2, 2))
     assert (list(units), outcome.refused) == (["b"], (("a", REASON_TABLE),))
 
 
@@ -187,28 +201,31 @@ def test_a_table_of_another_form_is_refused_though_named(
     stored: str, table: str, grid: tuple[int, int]
 ) -> None:
     body = f"(a) Sums:\n\n{stored}\n\n(b) Next."
-    units, outcome = _units(body, _page(table), _named(*grid))
+    units, outcome = _units(body, _page(table), table=("a", *grid))
     assert (list(units), outcome.refused) == (["b"], (("a", REASON_TABLE),))
 
 
-def test_a_table_that_no_policy_names_is_refused_as_before() -> None:
+def test_a_table_that_no_exception_names_is_refused_as_before() -> None:
     body = f"(a) Sums:\n\n{TEXT}\n\n(b) Next."
-    assert _units(body, _page(_markup(ROWS)), _named(2, 2))[1].refused == ()
-    for policy in (ParagraphPolicy(), TWICE, _named(2, 2, paragraph="b"), _named(4, 1)):
-        units, outcome = _units(body, _page(_markup(ROWS)), policy)
-        assert (list(units), outcome.refused) == (["b"], (("a", REASON_TABLE),))
-    with pytest.raises(ValueError, match="at least one row"):
-        _named(0, 2)
+    page = _page(_markup(ROWS))
+    assert _units(body, page, table=("a", 2, 2))[1].refused == ()
+    refused = (["b"], (("a", REASON_TABLE),))
+    others: list[Table | None] = [None, ("b", 2, 2), ("a", 4, 1), ("a", 0, 2)]
+    for table, twice in itertools.product(others, [False, True]):
+        units, outcome = _units(body, page, table=table, twice=twice)
+        assert (list(units), outcome.refused) == refused
 
 
-@pytest.mark.parametrize("policy", [ParagraphPolicy(), _named(1, 2), TWICE])
-def test_a_table_of_the_section_itself_refuses_no_paragraph(policy: ParagraphPolicy) -> None:
+@pytest.mark.parametrize(("table", "twice"), [(None, False), (("a", 1, 2), False), (None, True)])
+def test_a_table_of_the_section_itself_refuses_no_paragraph(
+    table: Table | None, twice: bool
+) -> None:
     page = (
         '<div id="p-1.1(a)"><p>(a) One.</p></div>'
         f"{_markup([['1', '2']])}"
         '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
     )
-    units, outcome = _units("(a) One.\n\n1 2\n\n(b) Next.", page, policy)
+    units, outcome = _units("(a) One.\n\n1 2\n\n(b) Next.", page, table=table, twice=twice)
     assert (list(units), outcome.refused) == (["a", "b"], ())
     assert outcome.status == STATUS_ALL_CONFIRMED
 
@@ -231,7 +248,7 @@ REPEATED_BODY = (
 
 
 def test_a_repeated_id_gets_no_row_and_its_text_belongs_to_the_paragraph_above() -> None:
-    units, outcome = _units(REPEATED_BODY, REPEATED, TWICE)
+    units, outcome = _units(REPEATED_BODY, REPEATED, twice=True)
     assert outcome.refused == ()
     # (a)(1)(i) is printed once: it has no row either, but isn't named as repeated.
     assert outcome.detail == "printed more than once, so no row at or below: a/1"
@@ -241,9 +258,7 @@ def test_a_repeated_id_gets_no_row_and_its_text_belongs_to_the_paragraph_above()
     own = [REPEATED_BODY[start:end] for start, end in a.own_char_spans]
     assert own == ["(a) Lead.", "(1) One.", "(i) Below one.", "(1) One again.", "Close."]
     assert not a.contains_flush_paragraph
-    assert _units(REPEATED_BODY, REPEATED, ParagraphPolicy())[1].refused == (
-        ("a", REASON_PUBLISHED_TWICE),
-    )
+    assert _units(REPEATED_BODY, REPEATED)[1].refused == (("a", REASON_PUBLISHED_TWICE),)
 
 
 def test_a_flush_paragraph_below_a_repeated_id_marks_the_paragraph_that_holds_it() -> None:
@@ -256,7 +271,7 @@ def test_a_flush_paragraph_below_a_repeated_id_marks_the_paragraph_that_holds_it
         + _block("(a)(2)", "(2) Two again."),
     )
     body = "(a) Lead.\n\n(1) One.\n\n(2) Two.\n\n(i) Below.\n\nLimit.\n\n(2) Two again."
-    units, _ = _units(body, page, TWICE)
+    units, _ = _units(body, page, twice=True)
     assert {key: unit.contains_flush_paragraph for key, unit in units.items()} == {
         "a": True,
         "a/1": False,
@@ -265,11 +280,53 @@ def test_a_flush_paragraph_below_a_repeated_id_marks_the_paragraph_that_holds_it
 
 def test_a_top_level_id_printed_twice_and_a_wrong_nesting_stay_refused() -> None:
     page = _block("(a)", "(a) One.") + _block("(a)", "(a) Two.") + _block("(b)", "(b) End.")
-    units, outcome = _units("(a) One.\n\n(a) Two.\n\n(b) End.", page, TWICE)
+    units, outcome = _units("(a) One.\n\n(a) Two.\n\n(b) End.", page, twice=True)
     assert (list(units), outcome.refused) == (["b"], (("a", REASON_PUBLISHED_TWICE),))
     page = _block("(a)", "(a) Lead.", _block("(a)(1)(i)", "(i) X.") + _block("(a)(1)(i)", "(i) Y."))
-    units, outcome = _units("(a) Lead.\n\n(i) X.\n\n(i) Y.", page, TWICE)
+    units, outcome = _units("(a) Lead.\n\n(i) X.\n\n(i) Y.", page, twice=True)
     assert (list(units), outcome.refused) == ([], (("a", REASON_NESTING),))
+
+
+ONE = _block("(a)(1)", "(1) Benefit.")
+
+
+@pytest.mark.parametrize(
+    ("page", "body", "other", "other_body", "table", "twice"),
+    [
+        (
+            _block("(a)", "(a) One.") + f'<div id="p-1.1(b)">{_markup([["(b) x", "y"]])}</div>',
+            "(a) One.\n\n(b) x | y",
+            _block("(a)", "(a) One.")
+            + f'<div id="p-1.1(b)">{_markup([["<h4>Exceptions</h4>(b) x", "y"]])}</div>',
+            "(a) One.\n\nExceptions\n\n(b) x | y",
+            ("b", 1, 2),
+            False,
+        ),
+        (
+            _block("(a)", "(a) Lead.", _block("(a)(1)", "(1) Old.") + ONE),
+            "(a) Lead.\n\n(1) Old.\n\n(1) Benefit.",
+            _block("(a)", "(a) Lead.", '<div id="p-1.1(a)(1)"><h4>Exceptions</h4></div>' + ONE),
+            "(a) Lead.\n\nExceptions\n\n(1) Benefit.",
+            None,
+            True,
+        ),
+        (
+            _page(_markup(ROWS)),
+            f"(a) Sums:\n\n{TEXT}\n\n(b) Next.",
+            _page(_markup(ROWS), ONE + _markup(ROWS)),
+            f"(a) Sums:\n\n{TEXT}\n\n(1) Benefit.\n\n{TEXT}\n\n(b) Next.",
+            ("a", 2, 2),
+            False,
+        ),
+    ],
+    ids=["heading in the first cell", "passage before a repeated id", "two tables, one owner"],
+)
+def test_an_exception_serves_only_the_page_it_was_made_for(
+    page: str, body: str, other: str, other_body: str, table: Table | None, twice: bool
+) -> None:
+    assert _units(body, page, table=table, twice=twice)[1].status == STATUS_ALL_CONFIRMED
+    with pytest.raises(ValueError, match=f"{SECTION}: this isn't the page .* {LOOK_AGAIN}"):
+        _units(other_body, other, table=table, twice=twice, made_for=page)
 
 
 @pytest.fixture(scope="module")
@@ -290,7 +347,37 @@ def stored() -> dict[str, ProvisionRecord]:
 def _key_policy() -> ParagraphPolicy:
     from scripts.repro.ecfr_paragraph_successors import SCOPES
 
-    return ParagraphPolicy(**SCOPES["snap-273-8-e-h"]["policy"])
+    return ParagraphPolicy(page_exception=SCOPES["snap-273-8-e-h"]["page_exception"])
+
+
+def test_the_new_rows_hold_every_character_of_e_and_h(
+    evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
+) -> None:
+    path = "us/regulation/7/273/8"
+    body = stored[path].body or ""
+    rows, _ = section_paragraph_records(stored[path], evidence.sections[path], _key_policy())
+    spans: dict[str, list[tuple[int, int]]] = {}
+    for row in rows:
+        own = (row.metadata or {})["own_char_spans"]
+        assert own, row.citation_path
+        spans.setdefault(row.citation_path.split("/")[5], []).extend(map(tuple, own))
+    # (d) and (f) are stored on both sides of (e), (g) and (i) on both sides of (h).
+    for letter, before, after in (("e", "d", "f"), ("h", "g", "i")):
+        start = (stored[f"{path}/{before}"].metadata or {})["char_end"]
+        end = (stored[f"{path}/{after}"].metadata or {})["char_start"]
+        edges = [start, *itertools.chain(*sorted(spans[letter])), end]
+        # In order, without an overlap, and only white space between two spans.
+        assert edges == sorted(edges)
+        between = [body[a:b] for a, b in zip(edges[::2], edges[1::2], strict=True)]
+        assert "".join(between).strip() == ""
+
+
+def test_an_exception_comes_only_from_the_key(tmp_path: Path) -> None:
+    from scripts.repro.ecfr_paragraph_successors import build
+
+    for key in ("snap-273-2-8-text", "snap-273-8-e-h"):
+        with pytest.raises(ValueError, match="comes from the key, not the caller"):
+            build(key, EVIDENCE, base=tmp_path, policy=_key_policy())
 
 
 def test_273_8_keeps_its_stored_rows_and_gains_e_and_h(
@@ -345,16 +432,31 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
         target = tmp_path / Path(entry["path"]).relative_to("data/corpus")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO_ROOT / entry["path"], target)
-    report = build("snap-273-8-e-h", EVIDENCE, base=tmp_path, lock_dir=lock_dir)
     new = SCOPES["snap-273-8-e-h"]["new"]
+    # Another result than the checked one stops the build before it writes anything.
+    before = sorted(tmp_path.rglob("*"))
+    with pytest.raises(ValueError, match=f"the finished rows aren't the ones .* {LOOK_AGAIN}"):
+        build(
+            "snap-273-8-e-h",
+            EVIDENCE,
+            base=tmp_path,
+            lock_dir=lock_dir,
+            policy=ParagraphPolicy(max_depth=1),
+        )
+    assert sorted(tmp_path.rglob("*")) == before
+    report = build("snap-273-8-e-h", EVIDENCE, base=tmp_path, lock_dir=lock_dir)
     with (tmp_path / f"provisions/us/regulation/{new}.jsonl").open(encoding="utf-8") as lines:
         made = {row["citation_path"]: row for row in map(json.loads, lines)}
     assert report["sections_without_rows"] == ["us/regulation/7/273/4"]
     assert report["policy"] == {
         "min_section_chars": 0,
         "max_depth": None,
-        "checked_tables": (("us/regulation/7/273/8/h/4", 6, 2),),
-        "merge_repeated_ids": True,
+        "page_exception": {
+            "section": "us/regulation/7/273/8",
+            "evidence_sha256": evidence.sections["us/regulation/7/273/8"].content_sha256(),
+            "table": ("h/4", 6, 2),
+            "merge_repeated_ids": True,
+        },
     }
     assert len(made) == len(stored) + 65
     for path, row in stored.items():

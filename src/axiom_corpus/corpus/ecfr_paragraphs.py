@@ -48,8 +48,8 @@ supplied, and they must still equal, field by field, the rows that the section
 body and that evidence give. Every such row must lie below the section its
 ``assertion_frontier`` names (:func:`materialize_paragraph_records`).
 
-Two exceptions can be asked for, both in :class:`ParagraphPolicy`: a table that
-a build names, and an id below a top-level paragraph that eCFR prints twice.
+Two exceptions exist, a table and an id that eCFR prints twice. A
+:class:`PageException` holds them for one recorded page and no other.
 
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
@@ -800,19 +800,49 @@ def _parent_id(paragraph_id: str) -> str:
     return paragraph_id.rsplit("/", 1)[0] if "/" in paragraph_id else ""
 
 
+#: What to do when an exception meets a page or a result it wasn't made for.
+LOOK_AGAIN = "look at the page and at the table again, then renew the two hashes"
+
+
+@dataclass(frozen=True)
+class PageException:
+    """Exceptions from the plain rules for one section's page, as it was recorded.
+
+    ``evidence_sha256`` is the :meth:`SectionParagraphIds.content_sha256` of the
+    page that somebody looked at. Any other page is refused. A build also names
+    the SHA-256 of the finished rows.
+    """
+
+    section: str
+    evidence_sha256: str
+    #: A table that doesn't refuse its paragraph: the id of the paragraph that
+    #: holds it, its rows and its columns. The evidence doesn't record
+    #: ``rowspan`` or ``colspan``, so a merged cell may go unseen here: a person
+    #: or a reader reads the grid on the page when the hashes are made or renewed.
+    table: tuple[str, int, int] | None = None
+    #: An id below a top-level paragraph that eCFR prints twice names no single
+    #: text. It gets no row; its text belongs to the paragraph above it.
+    merge_repeated_ids: bool = False
+
+
 def align_section(
     body: str,
     evidence: SectionParagraphIds,
-    *,
-    checked_tables: Sequence[tuple[str, int, int]] = (),
-    merge_repeated_ids: bool = False,
+    exception: PageException | None = None,
 ) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
 
     See the module docstring for the rule. Every admitted block's start, own
     text and end come from the publisher's runs, located by digest.
-    :class:`ParagraphPolicy` explains the two options.
     """
+    if exception is not None and (exception.section, exception.evidence_sha256) != (
+        evidence.citation_path,
+        evidence.content_sha256(),
+    ):
+        raise ValueError(
+            f"{evidence.citation_path}: this isn't the page its exception was made for; {LOOK_AGAIN}"
+        )
+    merge_repeated_ids = exception is not None and exception.merge_repeated_ids
     note = section_note_start(body)
     region = body if note is None else body[:note]
     normal, offsets = normalized_with_offsets(region)
@@ -838,11 +868,10 @@ def align_section(
             return False
         return not normalize_text(gap(k), keep_pipes=True)
 
-    grids = {path: (rows, columns) for path, rows, columns in checked_tables}
-
     def grid(owner: str) -> tuple[int, int]:
-        """Rows and columns of the table that the policy names in ``owner``."""
-        return grids.get(f"{evidence.citation_path}/{owner}", (0, 0))
+        """Rows and columns of the table that the exception names in ``owner``."""
+        table = exception.table if exception else None
+        return table[1:] if table and table[0] == owner else (0, 0)
 
     def faithful_table(begin: int, run: TextRun) -> bool:
         """The run ends with a plain table, written in the body as the adapter writes one.
@@ -939,8 +968,8 @@ def align_section(
                 refused.setdefault(group.key, REASON_TABLE)
     # Any table element in a top-level paragraph's block refuses it, whatever
     # text the table holds (an empty table, a table of "|" only). Only a table
-    # that the policy names passes, if every place of its grid has its own cell
-    # with text: a merged, empty or self-closing cell leaves a place without one.
+    # that the exception names passes, if each of its rows has as many cells
+    # with text as the grid has columns.
     for owner, _, table_rows in evidence.tables:
         if owner:
             rows, columns = grid(owner)
@@ -1098,29 +1127,17 @@ class ParagraphPolicy:
     encoder picks its own targets, so a size floor would only make the set of
     citable paragraphs depend on an arbitrary number and change when a section
     grows.
-
-    The last two admit paragraphs that eCFR prints in a form the plain rules
-    refuse. They are off, so a scope built without them comes out the same.
     """
 
     min_section_chars: int = 0
     max_depth: int | None = None
-    #: The tables to check instead of refusing their paragraph, each as the
-    #: citation path of the paragraph that holds it, its rows and its columns.
-    #: The evidence doesn't record ``rowspan`` or ``colspan``, so the grid is
-    #: read on the page; a cell for every place of it means none is merged.
-    checked_tables: tuple[tuple[str, int, int], ...] = ()
-    #: An id below a top-level paragraph that eCFR prints twice names no single
-    #: text. It gets no row; its text belongs to the paragraph above it.
-    merge_repeated_ids: bool = False
+    page_exception: PageException | None = None
 
     def __post_init__(self) -> None:
         if self.min_section_chars < 0:
             raise ValueError("min_section_chars must be >= 0")
         if self.max_depth is not None and self.max_depth < 0:
             raise ValueError("max_depth must be >= 0 or None")
-        if any(rows < 1 or columns < 1 for _, rows, columns in self.checked_tables):
-            raise ValueError("a checked table has at least one row and one column")
 
 
 @dataclass(frozen=True)
@@ -1173,11 +1190,9 @@ def section_paragraph_units(
             STATUS_EVIDENCE_OTHER_DATE,
             detail=f"blocks are for {evidence.source_as_of}, the row is {section.source_as_of}",
         )
+    exception = policy.page_exception
     alignment = align_section(
-        body,
-        evidence,
-        checked_tables=policy.checked_tables,
-        merge_repeated_ids=policy.merge_repeated_ids,
+        body, evidence, exception if exception and exception.section == path else None
     )
     units = [
         block
