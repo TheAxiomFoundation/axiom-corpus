@@ -13,6 +13,12 @@ document_paths:
   "https://headstart.gov/policy/45-cfr-chap-xiii/1302-12-determining-verifying-documenting-eligibility": "us/regulation/45/1302/12"
   "https://uscode.house.gov/us/usc/t42/s1437a/": "us/statute/42/1437a"
   "https://uscode.house.gov/us/usc/t42/s18795a/": "us/statute/42/18795a"
+  # School meals (2026-12-21): the US Code sections the reference model links on
+  # uscode.house.gov, held by the household-API US Code scopes.
+  "https://uscode.house.gov/us/usc/t42/s1758/": "us/statute/42/1758"
+  "https://uscode.house.gov/us/usc/119-124/t42/s1758/": "us/statute/42/1758"
+  "https://uscode.house.gov/us/usc/t42/s1773/": "us/statute/42/1773"
+  "https://uscode.house.gov/us/usc/t47/s1752/": "us/statute/47/1752"
   "https://www.govinfo.gov/content/pkg/CFR-2023-title24-vol1/pdf/CFR-2023-title24-vol1-sec5-609.pdf": "us/regulation/24/5/609"
   "https://www.federalregister.gov/documents/2024/08/21/2024-18279/supporting-the-head-start-workforce-and-consistent-quality-programming": "us/rulemaking/federal-register/2024-08-21/2024-18279"
   "https://code.dccouncil.gov/us/dc/council/code/sections/4-261.04": "us-dc/statute/4/4-261.04"
