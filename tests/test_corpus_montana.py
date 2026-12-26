@@ -734,3 +734,105 @@ def test_extract_montana_code_cli(tmp_path, capsys):
     assert payload["adapter"] == "montana-code"
     assert payload["coverage_complete"] is True
     assert Path(payload["provisions_path"]).exists()
+
+
+TWO_VERSION_PAGE = """<html><body>
+<h1 class="section-section-title">Rate Of Tax</h1>
+<div class="section-content"><p><span class="catchline"><span class="citation">15-30-2103</span>.
+<span class="effective-clause">(Temporary)</span> Rate of tax.</span> (1) The rate is 5%.
+<span class="effective-clause">(Terminates December 31, 2026.)</span></p></div>
+<div class="section-content"><p><span class="catchline"><span class="citation">15-30-2103</span>.
+<span class="effective-clause">({note})</span> Rate of tax.</span> (1) The rate is 6%.</p></div>
+<div class="history-content">History: En. Sec. 1.</div></body></html>"""
+
+
+def _versions(html: str, *, fallback: str = "15-30-2103"):
+    return montana_adapter.parse_montana_section_versions_html(
+        html, fallback_source_id=fallback, parent_source_id="15-30-21", ordinal=7
+    )
+
+
+@pytest.mark.parametrize(
+    ("note", "variant"),
+    [
+        ("Effective January 1, 2027", "effective-2027-01-01"),
+        ("Effective on occurrence of contingency", "effective-on-occurrence-of-contingency"),
+        ("Effective July 1, 2026 -- temporary", "effective-2026-07-01"),
+    ],
+)
+def test_montana_section_keeps_each_printed_version(note, variant):
+    plain, later = _versions(TWO_VERSION_PAGE.replace("{note}", note))
+    assert plain.citation_path == "us-mt/statute/15-30-2103"
+    assert "5%" in plain.body and "6%" not in plain.body
+    assert "variant" not in montana_adapter._metadata(plain)
+    assert later.citation_path == f"us-mt/statute/15-30-2103--{variant}"
+    assert "6%" in later.body and "5%" not in later.body
+    assert later.ordinal == plain.ordinal == 7
+    metadata = montana_adapter._metadata(later)
+    assert metadata["canonical_citation_path"] == plain.citation_path
+    assert metadata["variant"] == variant
+    assert metadata["effective_note"] == note
+    assert metadata["status"] == "future_or_conditional"
+
+
+def test_montana_section_refuses_a_second_version_it_cannot_name():
+    with pytest.raises(ValueError, match="no effective clause"):
+        _versions(TWO_VERSION_PAGE.replace("{note}", "Temporary"))
+    second = TWO_VERSION_PAGE.replace("{note}", "Effective July 1, 2026")
+    head, tail = second.rsplit("15-30-2103", 1)
+    with pytest.raises(ValueError, match="second section: 15-30-2104"):
+        _versions(f"{head}15-30-2104{tail}")
+    start = second.rindex("<div class=\"section-content")
+    box = second[start : second.index("<div class=\"history")]
+    with pytest.raises(ValueError, match="share a path"):
+        _versions(second.replace(box, box + box))
+
+
+def test_montana_section_keeps_table_rows_in_place():
+    (section,) = _versions(
+        """<div class="section-content"><p><span class="citation">39-51-1218</span>. Rates:</p>
+        <div class="table-container"><table>
+        <tr><td></td><td>Sched. I</td><td>Sched. II</td></tr>
+        <tr><td> </td><td></td><td></td></tr>
+        <tr><td>1</td><td><p>0.00%</p></td><td>the product of .006</td></tr></table></div>
+        <p>(2) After.</p></div>""",
+        fallback="39-51-1218",
+    )
+    assert section.body == (
+        "39-51-1218. Rates:\n| Sched. I | Sched. II\n1 | 0.00% | the product of .006\n(2) After."
+    )
+
+
+def test_montana_extract_keeps_the_first_version_when_a_later_one_has_no_name(
+    tmp_path, capsys
+):
+    source_dir = tmp_path / "source"
+    _write_montana_fixture_tree(source_dir)
+    page = next(
+        path
+        for path in sorted(source_dir.rglob("section_*/*.html"))
+        if "15-30-2101" in path.read_text(encoding="utf-8")
+    )
+    text = page.read_text(encoding="utf-8")
+    start = text.index('<div class="section-content">')
+    box = text[start : text.index("</div>", start) + len("</div>")]
+    page.write_text(text.replace(box, box + box), encoding="utf-8")
+
+    report = extract_montana_code(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-05",
+        source_dir=source_dir,
+        only_title="15",
+    )
+    assert any("no effective clause" in error for error in report.errors)
+    paths = [record.citation_path for record in load_provisions(report.provisions_path)]
+    assert paths.count("us-mt/statute/15-30-2101") == 1
+
+    # Coverage is complete without the lost version, so the command must read the errors.
+    command = ["extract-montana-code", "--base", str(tmp_path / "cli"), "--version", "2026-05-05"]
+    command += ["--source-dir", str(source_dir), "--only-title", "15"]
+    assert main(command) == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["coverage_complete"] is True
+    assert payload["error_count"] == len(report.errors)
+    assert main([*command, "--allow-incomplete"]) == 0
