@@ -1,0 +1,239 @@
+# The IRS's amounts for 2027 that aren't in Rev. Proc. 2026-35: retirement plans, IRAs and the saver's credit
+# (Notice 2026-66), the premium tax credit's percentages (Rev. Proc. 2026-26) and health savings accounts
+# (Rev. Proc. 2026-24). Run note: docs/ingest-runs/2026-12-26-irs-2027-amounts.md.
+# The two revenue procedures are also in 2026-09-10-tax-irs-guidance, one row for each page. Both have the same
+# roots, so a release holds one or the other.
+version: 2026-12-26-irs-2027-amounts
+documents:
+- source_id: irs-notice-2026-66
+  jurisdiction: us
+  document_class: guidance
+  title: Notice 2026-66, 2027 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living
+  source_url: https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-notice-2026-66.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/irs/notice-2026-66
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 5
+      start_at_pattern: ^Section 415 of the Internal Revenue Code
+      stop_at_pattern: ^1 Pursuant to section 45E\(f\)
+    - start_page: 6
+      end_page: 6
+    page_header_patterns:
+    - \d
+    section_heading_pattern: ^(?P<body>(?P<label>Section 415 of the Internal Revenue Code|The Code provides that various other amounts|The limitation under section 402\(g\)\(1\)|The limitation on deferrals under section 457\(e\)\(15\)|The limitation under section 414\(v\)\(2\)\(B\)\(i\)|The limitation under section 408\(p\)\(2\)\(E\)\(i\)\(III\)|The limitation under section 414\(v\)\(2\)\(B\)\(ii\)|The limitation under section 401\(k\)\(16\)\(D\)\(i\)\(II\) and 403\(b\)\(16\)\(D\)\(i\)\(II\)|The threshold used in the definition of “highly compensated employee”|The threshold under section 416\(i\)\(1\)\(A\)\(i\)|The annual compensation limitation under sections 401\(a\)\(17\)|The limitation under section 402A\(e\)\(3\)\(A\)\(i\)|The compensation threshold under section 408\(k\)\(2\)\(C\)|The amount under section 409\(o\)\(1\)\(C\)\(ii\)|The limitation on the aggregate amount of length of service awards|The limitation under section 664\(g\)\(7\)|The compensation amount under § 1.61-21\(f\)\(5\)\(i\)|The limitation on premiums paid for a qualifying longevity annuity contract|Section 432\(e\)\(9\)\(H\)\(v\)\(III\)\(bb\) of the Code|The Code also provides that several retirement-related amounts|The deductible amount under section 219\(b\)\(5\)\(A\)|The applicable amount under section 219\(g\)\(3\)\(B\)\(i\)|In light of the changes to the applicable amounts|The adjusted gross income limitation under section 408A\(c\)\(3\)\(B\)\(ii\)\(I\)|In light of the changes to the adjusted gross income limitations|The aggregate amount of qualified charitable distributions|The annual compensation limitation under section 45E\(f\)\(2\)\(C\)|The limitation under section 72\(t\)\(2\)\(K\)\(ii\)\(I\)|The limitation under section 401\(a\)\(39\)\(B\)\(i\)\(III\)|The limitation under section 408\(p\)\(2\)\(A\)\(iv\)|The Code also provides that several amounts with respect to the Saver’s Credit).*)$
+    section_label_pattern: ^(?P<label>Cost-of-Living Adjusted Limitations for 2027|Drafting Information)$
+    section_citation_suffix_replacements:
+      Section 415 of the Internal Revenue Code: introduction
+      Cost-of-Living Adjusted Limitations for 2027: cost-of-living-adjusted-limitations-for-2027
+      The Code provides that various other amounts: various-other-amounts
+      The limitation under section 402(g)(1): elective-deferrals
+      The limitation on deferrals under section 457(e)(15): section-457-deferrals
+      The limitation under section 414(v)(2)(B)(i): catch-up-contributions
+      The limitation under section 408(p)(2)(E)(i)(III): simple-plan-deferrals
+      The limitation under section 414(v)(2)(B)(ii): simple-plan-catch-up-contributions
+      The limitation under section 401(k)(16)(D)(i)(II) and 403(b)(16)(D)(i)(II): starter-plan-deferrals
+      The threshold used in the definition of “highly compensated employee”: highly-compensated-employee-threshold
+      The threshold under section 416(i)(1)(A)(i): key-employee-threshold
+      The annual compensation limitation under sections 401(a)(17): annual-compensation-limits
+      The limitation under section 402A(e)(3)(A)(i): pension-linked-emergency-savings-accounts
+      The compensation threshold under section 408(k)(2)(C): simplified-employee-pension-compensation-threshold
+      The amount under section 409(o)(1)(C)(ii): employee-stock-ownership-plan-distribution-amounts
+      The limitation on the aggregate amount of length of service awards: length-of-service-awards
+      The limitation under section 664(g)(7): qualified-gratuitous-transfers
+      The compensation amount under § 1.61-21(f)(5)(i): control-employee-compensation-amounts
+      The limitation on premiums paid for a qualifying longevity annuity contract: qualifying-longevity-annuity-contract-premiums
+      Section 432(e)(9)(H)(v)(III)(bb) of the Code: section-432-threshold
+      The Code also provides that several retirement-related amounts: retirement-related-amounts
+      The deductible amount under section 219(b)(5)(A): ira-deductible-amounts
+      The applicable amount under section 219(g)(3)(B)(i): ira-deduction-applicable-amounts
+      In light of the changes to the applicable amounts: ira-deduction-phase-out-ranges
+      The adjusted gross income limitation under section 408A(c)(3)(B)(ii)(I): roth-ira-income-limits
+      In light of the changes to the adjusted gross income limitations: roth-ira-phase-out-ranges
+      The aggregate amount of qualified charitable distributions: qualified-charitable-distributions
+      The annual compensation limitation under section 45E(f)(2)(C): small-employer-startup-credit-compensation-limit
+      The limitation under section 72(t)(2)(K)(ii)(I): domestic-abuse-distributions
+      The limitation under section 401(a)(39)(B)(i)(III): long-term-care-distributions
+      The limitation under section 408(p)(2)(A)(iv): simple-plan-additional-nonelective-contributions
+      The Code also provides that several amounts with respect to the Saver’s Credit: savers-credit
+      Drafting Information: drafting-information
+    paragraph_start_pattern: ^(?:For a participant who separated|The (?!limitation under section 408\(p\)\(2\)\(E\)\(i\)\(I\) )(?:limitation|threshold|annual compensation limitation|compensation (?:threshold|amount)|amount|deductible amount|applicable amount|adjusted gross income limitation|aggregate amount) (?:under|for defined|on (?:deferrals|the aggregate|premiums)|used|of qualified)|In light of the changes)
+    text_replacements:
+      contributions remains $110,000.1: contributions remains $110,000.¹
+      'the amounts for 20272 are as follows:': 'the amounts for 2027² are as follows:'
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    document_subtype: notice
+    document_number: Notice 2026-66
+    publication_date: '2026-11-12'
+    effective_date: '2027-01-01'
+    effective_date_note: The notice prints "Effective January 1, 2027" at the head of its limitations (page 1) and "the amounts for 2027 are as follows" before each list.
+    tax_year: '2027'
+    source_discovery_group: us/guidance/irs
+    source_note: The notice has no section numbers and two headings. It's cut at these headings, at the sentences that open its lists, and in the lists of various-other-amounts and retirement-related-amounts at each paragraph. The rows of these two names hold only the opening sentences, with the year of the amounts. The two footnotes on page 5 are us/guidance/irs/notice-2026-66/footnotes.
+- source_id: irs-notice-2026-66-footnotes
+  jurisdiction: us
+  document_class: guidance
+  title: Notice 2026-66, footnotes
+  source_url: https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-notice-2026-66.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/irs/notice-2026-66/footnotes
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 5
+      end_page: 5
+      start_at_pattern: ^1 Pursuant to section 45E\(f\)
+    page_header_patterns:
+    - \d
+    section_heading_pattern: ^(?P<label>[12]) (?P<body>(?:Pursuant|Effective) .*)$
+    section_citation_suffix_replacements:
+      '1': footnote-1
+      '2': footnote-2
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    document_subtype: notice
+    document_number: Notice 2026-66
+    publication_date: '2026-11-12'
+    effective_date: '2027-01-01'
+    effective_date_note: Footnote 2 prints "Effective for taxable years beginning after December 31, 2026". Footnote 1 explains the amount for 2027.
+    tax_year: '2027'
+    source_discovery_group: us/guidance/irs
+    source_note: Footnote 1 belongs to the limitation in small-employer-startup-credit-compensation-limit, footnote 2 to "the amounts for 2027" in savers-credit.
+- source_id: irs-rev-proc-2026-26
+  jurisdiction: us
+  document_class: guidance
+  title: Rev. Proc. 2026-26, Applicable Percentage Table and Required Contribution Percentage under section 36B for 2027
+  source_url: https://www.irs.gov/pub/irs-drop/rp-26-26.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-rev-proc-2026-26.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/irs/rev-proc-2026-26
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      start_at_pattern: ^SECTION 1\. PURPOSE$
+      stop_at_pattern: ^1 Unless otherwise specified
+    - start_page: 2
+      end_page: 2
+      stop_at_pattern: ^2 The rate of premium growth
+    - start_page: 3
+      end_page: 4
+    page_header_patterns:
+    - \d
+    join_line_end_hyphens: true
+    section_heading_pattern: '^(?P<label>SECTION \d\.|\.\d{2}) (?P<heading>[A-Z ]+|.+?\.)(?: (?P<body>For .*))?$'
+    paragraph_start_pattern: ^(?:For plan years beginning in calendar year 2027, the Applicable|Household income percentage|Less than \d|At least \d)
+    text_replacements:
+      Revenue Code (Code)1 for: Revenue Code (Code)¹ for
+      premium growth and income growth.2  See: premium growth and income growth.²  See
+    section_citation_suffix_replacements:
+      SECTION 1.: section-1
+      SECTION 2.: section-2
+      SECTION 3.: section-3
+      SECTION 4.: section-4
+      SECTION 5.: section-5
+      SECTION 6.: section-6
+      '.01': section-3.01
+      '.02': section-3.02
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    document_subtype: revenue_procedure
+    document_number: Rev. Proc. 2026-26
+    publication_date: '2026-07-21'
+    effective_date: '2027-01-01'
+    effective_date_note: Section 5 prints "effective for taxable years and plan years beginning in calendar year 2027"; section 3.01 is for taxable years and section 3.02 for plan years beginning in 2027.
+    tax_year: '2027'
+    source_discovery_group: us/guidance/irs
+    source_note: 'One row for each numbered section. The table in section 3.01 has no ruled lines in the PDF; each printed row is a paragraph: income band, initial percentage, final percentage. The two footnotes are us/guidance/irs/rev-proc-2026-26/footnotes.'
+- source_id: irs-rev-proc-2026-26-footnotes
+  jurisdiction: us
+  document_class: guidance
+  title: Rev. Proc. 2026-26, footnotes
+  source_url: https://www.irs.gov/pub/irs-drop/rp-26-26.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-rev-proc-2026-26.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/irs/rev-proc-2026-26/footnotes
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      start_at_pattern: ^1 Unless otherwise specified
+    - start_page: 2
+      end_page: 2
+      start_at_pattern: ^2 The rate of premium growth
+    page_header_patterns:
+    - \d
+    section_heading_pattern: ^(?P<label>[12]) (?P<body>(?:Unless|The) .*)$
+    section_citation_suffix_replacements:
+      '1': footnote-1
+      '2': footnote-2
+    join_line_end_hyphens: true
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    document_subtype: revenue_procedure
+    document_number: Rev. Proc. 2026-26
+    publication_date: '2026-07-21'
+    effective_date: '2027-01-01'
+    effective_date_note: 'The footnotes have the day of the document: section 5 prints "effective for taxable years and plan years beginning in calendar year 2027".'
+    tax_year: '2027'
+    source_discovery_group: us/guidance/irs
+    source_note: Both footnotes belong to section 1.
+- source_id: irs-rev-proc-2026-24
+  jurisdiction: us
+  document_class: guidance
+  title: Rev. Proc. 2026-24, 2027 inflation adjusted amounts for Health Savings Accounts
+  source_url: https://www.irs.gov/pub/irs-drop/rp-26-24.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-rev-proc-2026-24.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/irs/rev-proc-2026-24
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 3
+      start_at_pattern: ^SECTION 1\. PURPOSE$
+    page_header_patterns:
+    - \d
+    join_line_end_hyphens: true
+    section_heading_pattern: ^(?P<label>SECTION \d\.|\.\d{2}) (?!Section 71308)(?P<heading>.+)$
+    paragraph_start_pattern: '^\(\d\) '
+    section_citation_suffix_replacements:
+      SECTION 1.: section-1
+      SECTION 2.: section-2
+      SECTION 3.: section-3
+      SECTION 4.: section-4
+      SECTION 5.: section-5
+      '.01': section-3.01
+      '.02': section-3.02
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    document_subtype: revenue_procedure
+    document_number: Rev. Proc. 2026-24
+    publication_date: '2026-05-29'
+    effective_date: '2027-01-01'
+    effective_date_note: Section 4 prints "effective for HSAs for calendar year 2027, for DPCSAs for months beginning in calendar year 2027, and for excepted benefit HRAs for plan years beginning in 2027".
+    tax_year: '2027'
+    source_discovery_group: us/guidance/irs
+    source_note: One row for each numbered section. The .01 of section 2 stays in the text of its section, and (1) to (3) of section 3.01 are paragraphs.

@@ -1,0 +1,1 @@
+Add `us/guidance/2026-12-26-irs-2027-amounts`: the IRS's 2027 limits for retirement plans, IRAs and the saver's credit (Notice 2026-66), the applicable percentage table and required contribution percentage of the premium tax credit (Rev. Proc. 2026-26) and the amounts for health savings accounts (Rev. Proc. 2026-24).
