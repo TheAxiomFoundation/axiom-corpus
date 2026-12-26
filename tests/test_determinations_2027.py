@@ -19,8 +19,8 @@ CO = "us-co/statute/initiated-measures/2026/amendment-87"
 SCOPES = {
     "us/guidance/2026-12-26-ssa-determinations-2027": (
         "us-ssa-determinations-2027-federal-register-parts",
-        23,
-        "08d1aeb9c88bbae651b99194cd6bb0067e40e2dd9f79312cea85374949252cdf",
+        27,
+        "b0f5d55656860b7bf40047714bd8ad68ef44c43464f04e13676b6cb9b833280e",
     ),
     "us/guidance/2026-12-26-medicare-part-b-premiums-2027": (
         "us-cms-part-b-premiums-2027",
@@ -29,15 +29,20 @@ SCOPES = {
     ),
     "us-co/statute/2026-12-26-co-amendment-87": (
         "us-co-initiated-measure-amendment-87-2026",
-        16,
-        "8288580196f6fac28be98c0f43557745ff7a371b0e2c5e2ce02f2ac33d7ecabc",
+        20,
+        "0a3d72fee2a37075077cde7def7058fe736ce0f880fc25ec2a7bb745c691f3f7",
     ),
 }
-# Row: its first day, and words that it holds.
+CAPTURE = "2026-12-26"  # the day of the capture: this row states no start
+# Row: its expression date, and words that it holds.
 EXPECT = {
     f"{SSA}/cost-of-living-increase/2027/cost-of-living-increase": (
         "2026-12-01",
         "a cost-of-living benefit increase of 3.6 percent is effective for benefits under title II",
+    ),
+    f"{SSA}/cost-of-living-increase/2027/title-ii-benefit-amounts": (
+        "2026-12-01",
+        "The table is available at www.ssa.gov/oact/ProgData/tableForm.html or by writing to:",
     ),
     f"{SSA}/direct-payment-assessment/2027/assessment": (
         "2026-12-01",
@@ -47,11 +52,20 @@ EXPECT = {
         "2027-01-01",
         "gives the respective monthly amounts for 2027—$1,029, $1,544, and $516.",
     ),
-    f"{SSA}/wage-indexed-amounts/2027/contribution-and-benefit-base": (
-        "2027-01-01",
-        "the OASDI contribution and benefit base is $192,300 for 2027.",
+    f"{SSA}/national-average-wage-index/2025/index": (
+        CAPTURE,
+        "produces the 2025 index, $72,800.33.",
     ),
-    f"{SSA}/wage-indexed-amounts/2027/retirement-earnings-test": (
+    f"{SSA}/contribution-and-benefit-base/2027/base": (
+        "2027-01-01",
+        "$192,300 for remuneration paid in 2027 and self-employment income earned in tax years "
+        "beginning in 2027.",
+    ),
+    f"{SSA}/retirement-earnings-test/2027/tax-years": (
+        "2027-01-01",
+        "retirement earnings test for tax years ending in calendar year 2027 will be $2,130",
+    ),
+    f"{SSA}/retirement-earnings-test/2027/exempt-amounts": (
         "2027-01-01",
         "The higher annual exempt amount is $67,920 under the retirement earnings test.",
     ),
@@ -72,18 +86,31 @@ EXPECT = {
         "Greater than $141,000 and less than or equal to $177,000 "
         "Greater than $282,000 and less than or equal to $354,000 $209.40 $418.80",
     ),
-    f"{CO}/page-5": ("2027-01-01", "in subsection (1), (1.5), [-or-] (1.7), OR (1.8) of this"),
+    f"{CO}-section-2/8-a": (CAPTURE, "taxable net income to be taxed with no added surcharge."),
+    f"{CO}-section-3-flat-rate/1.7-c": (
+        CAPTURE,
+        "on or after January 1, 2022, BUT BEFORE JANUARY 1, 2027, a tax of four and forty",
+    ),
+    f"{CO}-section-3/1.8-a": (
+        "2027-01-01",
+        # The page ends after "ONE HUNDRED"; the running page number is no word of the law.
+        "EQUAL TO ONE HUNDRED THOUSAND DOLLARS, AND (C) FOUR AND FORTY ONE-HUNDREDTHS PERCENT",
+    ),
     f"{CO}-section-3/2": (
         "2027-01-01",
         "in subsection (1), (1.5), (1.7), OR (1.8) of this section",
     ),
-    f"{CO}-section-3/1.7-c": (
-        "2027-01-01",
-        "January 1, 2022, BUT BEFORE JANUARY 1, 2027, a tax of",
+    f"{CO}-section-4-flat-rate/1-d-i-k": (
+        CAPTURE,
+        "commencing on or after January 1, 2022, BUT BEFORE JANUARY 1, 2027, four and forty",
     ),
-    f"{CO}-section-3/1.8-a": (
+    f"{CO}-section-4/1-d-i-l": (
         "2027-01-01",
-        "(F) EIGHT AND FORTY ONE-HUNDREDTHS PERCENT ON THE AMOUNT GREATER THAN ONE MILLION",
+        "THOUSAND DOLLARS BUT LESS THAN OR EQUAL TO SEVEN HUNDRED FIFTY THOUSAND DOLLARS, THE TAX",
+    ),
+    f"{CO}-section-5/1": (
+        CAPTURE,
+        "SECTION 39-22-301(1)(d)(I)(L) IN EXCESS OF THE REVENUE",
     ),
 }
 
@@ -122,3 +149,22 @@ def test_a_reading_of_the_locked_source_gives_the_locked_rows(scope: str, tmp_pa
 
 def test_the_rows_hold_their_day_and_their_amounts() -> None:
     assert missing([row for scope in SCOPES for row in rows_of(scope)]) == []
+
+
+def test_no_row_gives_a_start_that_its_text_does_not() -> None:
+    rows = [row for scope in SCOPES for row in rows_of(scope)]
+    commencing = {row["citation_path"] for row in rows if "commencement_date" in row["metadata"]}
+    assert commencing == {
+        f"{CO}-section-3",
+        f"{CO}-section-3/1.8-a",
+        f"{CO}-section-3/1.8-b",
+        f"{CO}-section-3/2",
+        f"{CO}-section-4",
+        f"{CO}-section-4/1-d-i-l",
+    }
+    undated = [row for row in rows if row["expression_date"] == CAPTURE]
+    assert len(undated) == 16
+    for row in undated:
+        assert row["source_as_of"] == CAPTURE
+        assert "effective_date" not in row["metadata"]
+        assert "not a start" in row["metadata"]["expression_date_note"]

@@ -19,4 +19,8 @@ with the income first and then the adjustment and the total premium.
 Comparison: the limits and amounts of all four tables agree with the pictures on pages 74573 and 74574 of the
 printed notice, read by OCR.
 
+The notice has small arithmetic differences of its own outside the premium tables, for example $415.86 + $7.13 -
+$4.28 = $418.71 where it prints $418.70, and in Table 5 for 2026 $196,097 - $38,896 = $157,201 million where it
+prints $156,202 million. The row keeps the amounts as the notice announces them.
+
 Rebuild: `extract-official-documents` with the manifest above.
