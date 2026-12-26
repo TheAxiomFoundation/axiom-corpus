@@ -1,0 +1,189 @@
+version: 2026-12-26-snap-first-program-pages
+# Pages of Alaska's SNAP manual that a first program needs. 605-6, 602-2 and transmittal 2026-03 are downloads of December 26, 2026. Addendum 4 and
+# 602-4 E are the files that the scopes 2026-12-25-snap-fy2027-state-documents and 2026-12-25-dpa-snap-manual-issue-2026-04 hold already, cut by their
+# printed headings: no new request. The rows of those scopes, one for each page, stay as they are.
+documents:
+- source_id: ak-dpa-snap-605-605-6--edition-2026-10
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/605-605-6--edition-2026-10
+  title: 'Alaska SNAP Manual: 605-6 Categorical Eligibility (October 2026 edition)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/605/605-6.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-605-605-6--edition-2026-10.html
+  extraction:
+    segmentation: labeled_sections
+    html_join_inline_text: true
+    html_drop_selectors: &drop
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    section_heading_pattern: '^(?P<heading>(?P<label>605-6 [A-F]\.|605-6 CATEGORICAL|1\. TRADITIONAL|2\. BROAD).*)$'
+    section_label_replacements:
+      605-6 CATEGORICAL: 605-6
+      1. TRADITIONAL: 605-6-1
+      2. BROAD: 605-6-2
+      605-6 A.: 605-6-a
+      605-6 B.: 605-6-b
+      605-6 C.: 605-6-c
+      605-6 D.: 605-6-d
+      605-6 E.: 605-6-e
+      605-6 F.: 605-6-f
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: Alaska Department of Health Division of Public Assistance
+      document_subtype: policy_manual_topic
+      program: SNAP
+      federal_program: SNAP
+      manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+      manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+      manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+      source_discovery_group: us-ak/manual/snap
+      discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 605 Cases Requiring Specialized Procedures
+    toc_order: 97
+    edition: 2026-03 (09/26)
+    effective_start: '2026-10-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-03 (09/26)". From the transmittal of that issue, dated September 1, 2026: "yearly changes to the income and utility standards that take effect October 1, 2026", and for this section "the updated resource limit of $4,750 ... due to the FFY 2027 COLA". That amount is the only word that differs from the edition held before (it had $4,500); it stands in 605-6-2. All other words are older than this day'
+    supersedes_edition: 2025-04 (12/25)
+    source_last_modified: '2026-12-01'
+    source_sha256: eb41ff3810700f57d9f78b4454b52b815a213cda1fc0fd93dc1dfa43cf5ee1e8
+    variant: edition-2026-10
+    canonical_citation_path: us-ak/manual/dpa/snap/605-605-6
+    caveat: 'As printed, slips too: "CE Describes" (605-6), "must be verified by the SNAP." (605-6 and B; no word says who at SNAP), "CE aND BBCE" (heading of A), "ATAP aND SNAP" (heading of C), and in F "The two person SNAP household of two", "from the SSI and wages", "12- month", "the households income". A blank can stand between an abbreviation and the mark after it ("SSI .", "TANF ,"); the page has none. The page doesn''t spell out "PI". The three examples of F stand in one paragraph'
+    list_numbers_note: 'the browser draws the numbers of the lists, so they stand in no row. 605-6-1: a to e, the five cases after "Categorical eligibility includes:". A 1: a institution, b entire household disqualified, c "The PI is disqualified ...", d "A member is disqualified for any of the following reasons:", and under d i to vii, from "Intentional program violation." to "Convicted on or after 02/07/2014 ...". A 2: a to e. C: 1 to 4, and under 4 a to d. D: 1 to 4. E: 1 to 5. F: 1 to 3. So "605-6(A)(1)(c)" is the line on the PI. The two conditions of 605-6-2 have dots'
+    popup_text_note: 'words that open on a click aren''t in the rows: ATAP, Alaska Temporary Assistance Program; BBCE, Broad Based Categorical Eligibility; CE, Categorical Eligibility; FPL, Federal Poverty Level; MS, Manual Section; SNAP, Supplemental Nutrition Assistance Program; SPECAT, Special Category Household/Individual; SSI, Supplemental Security Income; TANF, Temporary Assistance for Needy Families'
+- source_id: ak-dpa-snap-602-602-2--edition-2026-10
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-2--edition-2026-10
+  title: 'Alaska SNAP Manual: 602-2 Resources (October 2026 edition)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-2.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-602-602-2--edition-2026-10.html
+  extraction:
+    html_join_inline_text: true
+    html_drop_selectors: *drop
+  metadata:
+    <<: *manual
+    toc_parent: 602 Eligibility Factors
+    toc_order: 38
+    edition: 2026-03 (09/26)
+    effective_start: '2026-10-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-03 (09/26)". From the transmittal of that issue, dated September 1, 2026: "yearly changes to the income and utility standards that take effect October 1, 2026", and for this section "Revised resource limit for SPECAT households to $4,750 due to the FFY 2027 SNAP COLA". That amount is the only word that differs from the edition held before (it had $4,500)'
+    supersedes_edition: 2024-02 (09/24)
+    source_last_modified: '2026-12-01'
+    source_sha256: 59afb523a7d69099fbb0bed445479f8918759474956e276243d791d18d16f032
+    variant: edition-2026-10
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-2
+    caveat: 'a blank stands in "(SPECAT )"; the page has none. SPECAT is Special Category Household/Individual, which the page says only in a text that opens on a click'
+    list_numbers_note: 'the browser draws the numbers of the list, so they stand in no row: 1 "$3,000 per household; or", 2 "$4,750 for Special Category ...". So "MS 602-2(2)" in section 605-6 E is the $4,750'
+- source_id: ak-dpa-snap-transmittals-previous-transmittals-2026-03-09-26
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-03-09-26
+  title: 'Alaska SNAP Manual: 2026-03 (09/26)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/transmittals/previous_transmittals/2026-03_(09_26).htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-09-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-transmittals-previous-transmittals-2026-03-09-26.html
+  extraction:
+    html_join_inline_text: true
+    html_drop_selectors: *drop
+  metadata:
+    <<: *manual
+    toc_parent: Transmittals
+    discovered_via: link at the foot of http://dpaweb.hss.state.ak.us/manuals/fs/605/605-6.htm
+    edition: Transmittal number 2026-03, September 1, 2026
+    effective_start: '2026-09-01'
+    source_last_modified: '2026-12-01'
+    source_sha256: 3db7a607ad500dc7546eb229481add80b2a401d1501b8ef9415dfd2ec7866dfc
+    caveat: 'September 1, 2026 is the date of the transmittal ("DATE: September 1, 2026"). The yearly changes to the income and utility standards that it lists "take effect October 1, 2026". A blank can stand between an abbreviation and the marks around it ("( FNS )", "COLA ."); the page has none'
+    popup_text_note: 'words that open on a click aren''t in the row: COLA, Cost of Living Allowance; ESAP, Elderly Simplified Application Project Demonstration; FFY, Federal Fiscal Year; FNA, Food and Nutrition Administration; FNS, Food and Nutrition Service; NDNH, National Directory of New Hires; SNAP, Supplemental Nutrition Assistance Program; SPECAT, Special Category Household/Individual; SSA, Social Security Administration'
+- source_id: ak-dpa-snap-addenda-addendum-4--sections-2026-10
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/addenda-addendum-4--sections-2026-10
+  title: 'Alaska SNAP Manual: Addendum 4 - Program Standards and Maximum Allotments (October 2026 edition, by heading)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/addenda/addendum_4.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-addenda-addendum-4--sections-2026-10.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors: *drop
+    section_heading_pattern: '^(?:(?P<heading>(?P<a>ADDENDUM 4|RESOURCE LIMITS|INCOME LIMITS|OTHER DEDUCTIONS|MAXIMUM and MINIMUM|INCOME DEDUCTION HISTORY|REGIONAL HEATING).*)|(?P<b>Note:)\s*(?P<body>Refer.*))$'
+    section_label_template: '{a}{b}'
+    section_label_replacements:
+      ADDENDUM 4: addendum-4
+      RESOURCE LIMITS: resource-limits
+      INCOME LIMITS: income-limits-and-standard-deductions
+      OTHER DEDUCTIONS: other-deductions
+      MAXIMUM and MINIMUM: maximum-and-minimum-allotments
+      INCOME DEDUCTION HISTORY: income-deduction-history
+      REGIONAL HEATING: regional-utility-standards
+      'Note:': note
+  metadata:
+    <<: *manual
+    toc_parent: Addenda
+    toc_order: 115
+    edition: 2026-04 (10/26), EFFECTIVE OCTOBER 1, 2026 through SEPTEMBER 30, 2027
+    effective_start: '2026-10-01'
+    effective_end: '2027-09-30'
+    expression_date_note: 'printed in the head of the page, row addendum-4: "EFFECTIVE OCTOBER 1, 2026 through SEPTEMBER 30, 2027"; again in the heading of the allotments. The other rows print no day of their own'
+    supersedes_edition: 2025-02 (09/25), EFFECTIVE OCTOBER 1, 2025 through SEPTEMBER 30, 2026
+    source_last_modified: '2026-12-01'
+    source_sha256: a7cd6987b35696a8d53d89f7361fbcf1c41801d788871794cef03dbe12cb97f7
+    source_held_in: us-ak/manual/2026-12-25-snap-fy2027-state-documents
+    variant: sections-2026-10
+    canonical_citation_path: us-ak/manual/dpa/snap/addenda-addendum-4
+    caveat: 'As printed. Each line of a table is a line of the row: first the household size, the region or the kind of deduction, then its amounts in the order of the heads. In the line "Additional Member" of the income limits, "+ $385" is the standard deduction for a household of six or more persons, as in the lines for 6, 7 and 8 persons and in the history ("$385 = or > 6"); it is not an amount to add for each further person, as the four limits before it are. "SUD" is the Standard Utility Deduction; the page says so only in a text that opens on a click. "the Prince of Wales Census Areas" is printed so. The page prints neither the highest allotment for 18 or more persons nor the homeless amount'
+- source_id: ak-dpa-snap-602-604-2-e--sections-2026-10
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-604-2-e--sections-2026-10
+  title: 'Alaska SNAP Manual: E. Shelter Deduction (October 2026 edition, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/604-2_e.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-602-604-2-e--sections-2026-10.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors: *drop
+    section_heading_pattern: '^(?P<heading>(?P<label>602-4 E\.|1\. Shelter Costs|2\. Calculating|3\. Shared Shelter|4\. Shelter Costs Paid|5\. Shelter Costs Allowed|6\. Homeless|7\. Verification).*)$'
+    section_label_replacements:
+      602-4 E.: 602-4-e
+      1. Shelter Costs: 602-4-e-1
+      2. Calculating: 602-4-e-2
+      3. Shared Shelter: 602-4-e-3
+      4. Shelter Costs Paid: 602-4-e-4
+      5. Shelter Costs Allowed: 602-4-e-5
+      6. Homeless: 602-4-e-6
+      7. Verification: 602-4-e-7
+  metadata:
+    <<: *manual
+    toc_parent: 602-4 Deductions
+    toc_order: 55
+    edition: 2026-04 (10/26)
+    effective_start: '2026-10-01'
+    expression_date_note: 'the page prints only its issue, "2026-04 (10/26)". The day is the date of that issue''s transmittal, "DATE: October 1, 2026". The $206 of part 6 came with issue 2026-03, whose transmittal says: "yearly changes to the income and utility standards that take effect October 1, 2026"'
+    supersedes_edition: 2025-03 (11/25)
+    source_last_modified: '2026-12-01'
+    source_sha256: 23284b576227afda444528a858ac38cb7e35abbaf29b39f3fff8ba78eee98be9
+    source_held_in: us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04
+    variant: sections-2026-10
+    canonical_citation_path: us-ak/manual/dpa/snap/602-604-2-e
+    caveat: 'As printed. The address says 604-2_e, the page 602-4 E. The page writes its own references in several ways ("MS 602-4E(5)", "MS 602-4 (E)(2)(a)", "MS 602-4(E)(2)(a)"). The $206 in part 6 is the State''s whole-dollar amount; USDA''s memo for October 2026 has $205.66. A blank stands in "(SPECAT )"; the page has none. The table at the end of part 7 has a line for each kind of cost, then what proves it. Texts that open on a click aren''t in the rows: SUD is the Standard Utility Deduction, ECOS the Energy Community Online System, EIS the Eligibility Information System, DEMH the Dependent/Medical/Household Expenses Screen, SPECAT Special Category Household/Individual'

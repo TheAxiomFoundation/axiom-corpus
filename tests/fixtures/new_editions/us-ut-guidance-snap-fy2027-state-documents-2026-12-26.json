@@ -1,0 +1,18 @@
+{
+  "scope": "us-ut/guidance/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ut-guidance-snap-fy2027-state-documents-2026-12-26.yaml",
+  "rows": 2,
+  "provisions_sha256": "469a8bd8d7b48f3c4931659d35259a52255f76b1b2cc1993122c011cccc9d11a",
+  "inventory_sha256": "e2a7edd05061cb41183c66d7b38d7c3a5beb6c29433ae7a2d6a1c6b3498977ad",
+  "coverage_sha256": "c01577da7197a8efc19c50765bb2f6b5b0e1459b7a41ed99550d7db777456c02",
+  "expect": {
+    "ut-dws-snap-benefit-changes-notice-2026-10": {
+      "document-1": [
+        "Changes to SNAP Benefits Starting Oct. 1, 2026 Effective October 1, 2026, SNAP federal guidelines for income, deductions and benefit amounts are changing.",
+        "• Household size of six or more will increase from $299 to $308.",
+        "• The Standard Utility Allowance is increasing from $514 to $532. • The Without Heating Allowance is increasing from $431 to $446. • The Telephone Only Allowance is increasing from $59 to $61. • The Homeless Allowance is increasing from $198.99 to $205.66.",
+        "Spanish Relay Utah: 1-888-346-3162."
+      ]
+    }
+  }
+}

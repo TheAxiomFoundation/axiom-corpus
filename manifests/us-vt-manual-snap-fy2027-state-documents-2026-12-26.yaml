@@ -1,0 +1,132 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# Two pages of the 3SquaresVT manual, 1700 Deductions and 2500 Benefits, beside the held copies of July 2026. The amounts of October 2026
+# stand in 3100 Tables (scope 2026-12-25-snap-fy2027-state-documents).
+documents:
+- source_id: vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10
+  jurisdiction: us-vt
+  document_class: manual
+  citation_path: us-vt/manual/dcf/3squaresvt/1700-deductions--edition-2025-10
+  title: 'Vermont 3SquaresVT Manual: 1700 Deductions (October 2025 edition)'
+  source_url: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/assets/BRM/1600_Deductions.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2025-10-01'
+  local_path: ../data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.html
+  extraction:
+    # One row for each number of the third level, with its fourth level inside; 1700.4, 1700.7 and 1700.8 have no third level.
+    segmentation: labeled_sections
+    html_content_selector: '#rh-topic'
+    html_join_inline_text: true
+    html_drop_selectors:
+    # The boxes that open on a click. Their amounts start on October 1, 2026, a year after the day that the page prints.
+    - .droptext
+    - .expandtext
+    # A clicked word stands twice in the file, for the closed and for the open box. The page shows one.
+    - '[data-close-text]'
+    # Headings with nothing but numbered sections below them: 1700.1, 1700.2, 1700.3, 1700.5, 1700.6.
+    - h2:has([id="EligHHDed"], [id="LegObligated"], [id="Dependent_Care"], [id="Medical"], [id="Shelter"])
+    section_heading_pattern: '^(?P<heading>(?P<label>1700\.\d(?:\.\d)?) \S.*)$'
+    section_label_replacements:
+      1700.1.1: 1700-1-1
+      1700.2.1: 1700-2-1
+      1700.2.2: 1700-2-2
+      1700.2.3: 1700-2-3
+      1700.2.4: 1700-2-4
+      1700.3.1: 1700-3-1
+      1700.3.2: 1700-3-2
+      1700.3.3: 1700-3-3
+      1700.3.4: 1700-3-4
+      1700.3.5: 1700-3-5
+      '1700.4': 1700-4
+      1700.5.1: 1700-5-1
+      1700.5.2: 1700-5-2
+      1700.5.3: 1700-5-3
+      1700.5.4: 1700-5-4
+      1700.5.5: 1700-5-5
+      1700.6.1: 1700-6-1
+      1700.6.2: 1700-6-2
+      1700.6.3: 1700-6-3
+      1700.6.4: 1700-6-4
+      1700.6.5: 1700-6-5
+      1700.6.6: 1700-6-6
+      1700.6.7: 1700-6-7
+      1700.6.8: 1700-6-8
+      '1700.7': 1700-7
+      '1700.8': 1700-8
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: Vermont Department for Children and Families
+      document_subtype: benefits_rules_manual_section
+      program: 3SquaresVT
+      federal_program: SNAP
+      manual_landing_page: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/index.htm
+      source_discovery_group: us-vt/manual/snap
+      discovered_via: manual-review:state-snap-manual-agent-queue
+    canonical_citation_path: us-vt/manual/dcf/3squaresvt/1700-deductions
+    variant: edition-2025-10
+    document_number: Release 25-4
+    edition: 'Release # 25-4, Date: 10/01/2025'
+    source_sha256: 1afa0b0345be01045af0093e45cf8b66d051a1144dcf5f745bb9b56db63de7dd
+    effective_start: '2025-10-01'
+    expression_date_note: 'printed once for the whole page, in its last section, 1700.8 Last Update: "Release # 25-4 Date: 10/01/2025". The file itself was last changed on October 30, 2026. Beside the copy of July 21, 2026 only amounts in the boxes that open on a click are new; these are left out here'
+    left_out: 'the boxes that open on a click. They hold: the definition of "Disabled" (1700.3.4) and, inside it, of "disability considered permanent by SSA"; the list of licensed health professionals (1700.5.2, at the first "Examples"); "Ensure, juices, nutritional supplements, etc." (1700.5.3, "Examples"); the tables of utility allowances (1700.6.7, at "SUA") and of the standard deduction (1700.7) with the amounts from October 1, 2026, which stand in 3100-tables--edition-2026-10. The saved file fills such a box once: where the same box comes again (1700.5.1, the later "Examples" of 1700.5.2, "BUA" and "telephone allowance" in 1700.6.7) it is empty, and "Disabled" in 1700.5.5 has none. Also the short explanations of single words, such as Senior, Homeless, Legally Obligated and Qualified Health Professional, and the headings 1700.1, 1700.2, 1700.3, 1700.5 and 1700.6, which have only numbered sections below them'
+    caveat: 'the numbers and letters of the lists are drawn by the browser and stand in no row, and items of a list run on in one paragraph; so in 1700.5.3 "Examples" belongs to the special diets before it, not to the "Utility costs" after it, which are an item of their own. After a word that opens a box the row has a space before the next stop or bracket that the page does not print ("Examples ;"). As printed: ".585 cents per mile" (1700.3.2, 1700.5.2) for 58.5 cents; "greater that $191" (1700.5.4); "Individuals who report they are will lose" and "in person or other the phone" (1700.6.6); "shelter, utility, or basic shelter cost" (1700.6.3) where the same section says "basic living cost" before; in 1700.6.8.3 the rules on a change in expense stand on the wrong levels of the list (1700.3.5.3 has them right); 1700.8 names 7 CFR 273.9(d)(2) and (d)(5) twice'
+- source_id: vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11
+  jurisdiction: us-vt
+  document_class: manual
+  citation_path: us-vt/manual/dcf/3squaresvt/2500-benefits--edition-2025-11
+  title: 'Vermont 3SquaresVT Manual: 2500 Benefits (November 2025 edition)'
+  source_url: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/assets/BRM/2400_Benefits.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2025-11-01'
+  local_path: ../data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.html
+  extraction:
+    # Cut and cleared as 1700. Headings with only numbered sections below them: 2500.5, 2500.7, 2500.9, 2500.11.
+    segmentation: labeled_sections
+    html_content_selector: '#rh-topic'
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .droptext
+    - .expandtext
+    - '[data-close-text]'
+    - h2:has([id="ProRated_Benefit"], [id="Net_Income"], [id="EBT"], [id="3SVT_Benefits"])
+    section_heading_pattern: '^(?P<heading>(?P<label>2500\.\d{1,2}(?:\.\d)?) \S.*)$'
+    section_label_replacements:
+      '2500.1': 2500-1
+      '2500.2': 2500-2
+      '2500.3': 2500-3
+      '2500.4': 2500-4
+      2500.5.1: 2500-5-1
+      2500.5.2: 2500-5-2
+      2500.5.3: 2500-5-3
+      2500.5.4: 2500-5-4
+      2500.5.5: 2500-5-5
+      '2500.6': 2500-6
+      2500.7.1: 2500-7-1
+      2500.7.2: 2500-7-2
+      '2500.8': 2500-8
+      2500.9.1: 2500-9-1
+      2500.9.2: 2500-9-2
+      2500.9.3: 2500-9-3
+      '2500.10': 2500-10
+      2500.11.1: 2500-11-1
+      2500.11.2: 2500-11-2
+      2500.11.3: 2500-11-3
+      2500.11.4: 2500-11-4
+      '2500.12': 2500-12
+      '2500.13': 2500-13
+      '2500.14': 2500-14
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-vt/manual/dcf/3squaresvt/2500-benefits
+    variant: edition-2025-11
+    document_number: Release 25-5
+    edition: 'Release # 25-5, Effective Date: 11/01/2025'
+    source_sha256: f08744ef8a189534f739c915292288f4a60e59fa7a79ec0b7b87ea25efd1ea06
+    effective_start: '2025-11-01'
+    expression_date_note: 'printed once for the whole page, in its last section, 2500.14 Last Update: "Release # 25-5 Effective Date: 11/01/2025". The file itself was last changed on October 30, 2026. Beside the copy of July 21, 2026 only amounts in the boxes that open on a click are new; these are left out here'
+    list_numbers_note: 'the text of 2500.7.1 points to its own steps, but their numbers are drawn by the browser and stand in no row. In the order of the text: step 1 "Total gross monthly earned income."; 2 "Add total gross monthly unearned income."; 3 "Subtract farm self-employment losses"; 4 "If the result of step 3 is over the gross income limit", with two exceptions; 5 "Subtract 20%"; 6 "Subtract standard deduction"; 7 "Subtract the allowed net medical deduction"; 8 "Subtract the allowed dependent care deduction."; 9 "Subtract the allowed child support payment."; 10 "Determine BSD:", with 10i "Total allowed shelter expenses" and 10ii "Compare the net shelter amount"; 11 "Screen for the Homeless Shelter Deduction"; 12 "If the household is not homeless"; 13 "Subtract the appropriate shelter deduction amount"; 14 "If the total is over the net income limit"'
+    left_out: 'the boxes that open on a click. They hold: the definition of "disabled" (2500.7.1) and, inside it, of "disability considered permanent by SSA"; the tables of the minimum benefit (2500.6), the income limits and maximum benefit (2500.7.1, at "gross income limit") and the standard deduction (2500.7.1) with the amounts from October 1, 2026, which stand in 3100-tables--edition-2026-10. The saved file fills such a box once: the later boxes at "income limit" (2500.7.1) and "maximum benefit" (2500.7.2), for the same table, are empty. Also the short explanations of single words, such as Senior, Homeless and Household Misfortune, and the headings 2500.5, 2500.7, 2500.9 and 2500.11, which have only numbered sections below them'
+    caveat: 'items of a list run on in one paragraph, without their numbers. After a word that opens a box the row has a space before the stop that the page does not print ("minimum benefit ." in 2500.6, "maximum benefit ." in 2500.7.2). As printed: "$100 X 30% = $30.30, rounded to $31" (2500.7.2), where 30% of $100 is $30; $101 would give $30.30'

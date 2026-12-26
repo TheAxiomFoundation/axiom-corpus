@@ -1,0 +1,103 @@
+# One PDF of three pages, three documents: each page is a chart of its own with its own title.
+# single_block with a page filter keeps the printed lines, so every label, size, amount and day has a line of its own,
+# in the order in which the file draws the cells: line of the table by line, from left to right. No sort_text: on page 1 the
+# two halves of the table share their lines, and on page 3 the premiums stand beside the resource limits; sorting mixes them.
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: ar-dhs-snap-basis-of-issuance-fy2027-exhibit-a
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-basis-of-issuance/fy2027/exhibit-a
+  title: 'Arkansas SNAP Basis of Issuance, October 2026 – September 2027. Exhibit A: Non-Categorically Eligible'
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/FFY2027-NBI-Chart-October-2026-September-2027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ar-dhs-snap-basis-of-issuance-fy2027-exhibit-a.pdf
+  extraction:
+    segmentation: single_block
+    start_page: 1
+    end_page: 1
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: basis_of_issuance_charts
+    program: SNAP
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-policy-index:arkansas-dhs-dco-policies
+    closure_elements:
+    - snap_s20
+    edition: October 2026 – September 2027
+    supersedes_edition: October 2025 – September 2026 (us-ar/manual/dhs/snap-basis-of-issuance-ffy2026/page-1)
+    effective_start: '2026-10-01'
+    expression_date_note: 'The page prints months and no day: "October 2026 – September 2027". The first day of the first month stands for it. The federal memo of August 21, 2026 (us/guidance/usda/fns/snap-fy2027-cola/page-3 and page-4, "OCTOBER 1, 2026, TO SEPTEMBER 30, 2027") gives that day for the net limits up to 18 people, the 130 percent limits and the allotments, and page 3 of the same file prints "10/01/2026" beside its new amounts.'
+    source_last_modified: '2026-09-30'
+    source_sha256: 80f0cb6ad33b2c41d7a5c29648b65af39d244013920f8c13cc1c0ab41ee0cc2e
+    fiscal_year: '2027'
+    caveat: 'Stored as printed. (1) The column "165% Income****" is last year''s: all 30 amounts are those of the chart for October 2025 to September 2026 (one person 2152). The federal memo gives $2,195 for one person from October 1, 2026, up to $7,662 for eight, and $781 for each further person. (2) "Maximum Net Income" for 19 to 30 people is 4 dollars lower than the memo''s steps of $474 give (19 people: 9854, not 9858), in both halves. All other amounts agree with the memo. (3) "****" and the single "*" have no note on the page. Reading order: each number has a line of its own. In the half "Regular Households" the order is household size, pretest income, maximum net income, maximum benefits, minimum benefits. In the half "Aged / Disabled Households" the 165 percent amount stands before the household size. "No Published Minimum" is one cell for sizes 3 to 30 and follows size 3. The title "Exhibit A: Non-Categorically Eligible", printed over the table, comes last. The page prints neither dollar signs in the table nor the word monthly, and doesn''t say that the pretest limit is 130 percent of the poverty level.'
+- source_id: ar-dhs-snap-basis-of-issuance-fy2027-exhibit-b
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-basis-of-issuance/fy2027/exhibit-b
+  title: 'Arkansas SNAP Basis of Issuance, October 2026 – September 2027. Exhibit B: Categorically Eligible'
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/FFY2027-NBI-Chart-October-2026-September-2027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ar-dhs-snap-basis-of-issuance-fy2027-exhibit-b.pdf
+  extraction:
+    segmentation: single_block
+    start_page: 2
+    end_page: 2
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: basis_of_issuance_charts
+    program: SNAP
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-policy-index:arkansas-dhs-dco-policies
+    closure_elements:
+    - snap_s20
+    edition: October 2026 – September 2027
+    supersedes_edition: October 2025 – September 2026 (us-ar/manual/dhs/snap-basis-of-issuance-ffy2026/page-2)
+    effective_start: '2026-10-01'
+    expression_date_note: 'The page prints months and no day: "October 2026 – September 2027". The first day of the first month stands for it. The federal memo of August 21, 2026 (us/guidance/usda/fns/snap-fy2027-cola/page-4 and page-5, "OCTOBER 1, 2026, TO SEPTEMBER 30, 2027") gives that day for the same allotments and for the minimum of $25, and page 3 of the same file prints "10/01/2026" beside its new amounts.'
+    source_last_modified: '2026-09-30'
+    source_sha256: 80f0cb6ad33b2c41d7a5c29648b65af39d244013920f8c13cc1c0ab41ee0cc2e
+    fiscal_year: '2027'
+    caveat: 'Stored as printed. The column "Minimum Benefits" gives 1 for 3 to 30 people, but the text beside it says that a benefit of $1.00 is rounded to $2.00 before issuance, so such a household gets at least $2.00. Reading order: each number has a line of its own, in the order household size, maximum benefits, minimum benefits. The title "Exhibit B: Categorically Eligible", printed over the table, comes last. The page prints neither dollar signs in the table nor the word monthly. The resource limits, which last year''s Exhibit B printed, stand in Appendix D only.'
+- source_id: ar-dhs-snap-basis-of-issuance-fy2027-appendix-d
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-basis-of-issuance/fy2027/appendix-d
+  title: 'Arkansas SNAP Basis of Issuance, October 2026 – September 2027. Appendix D: Current Standards'
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/FFY2027-NBI-Chart-October-2026-September-2027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ar-dhs-snap-basis-of-issuance-fy2027-appendix-d.pdf
+  extraction:
+    segmentation: single_block
+    start_page: 3
+    end_page: 3
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: basis_of_issuance_charts
+    program: SNAP
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-policy-index:arkansas-dhs-dco-policies
+    closure_elements:
+    - snap_s04
+    - snap_s05
+    - snap_s06
+    - snap_s10
+    - snap_s20
+    edition: October 2026 – September 2027
+    supersedes_edition: October 2025 – September 2026 (us-ar/manual/dhs/snap-basis-of-issuance-ffy2026/page-3)
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed: the column "Effective Date" gives 10/01/2026 beside every amount that is new. Three groups have an older day there: earned income 05/01/1986, the standard medical deduction 10/01/2024, the two SSI payments 01/01/2026. The resource limits and the Medicare premiums have no day of their own; for them it is the first day of the chart, "October 2026 – September 2027". The federal memo of August 21, 2026 (us/guidance/usda/fns/snap-fy2027-cola/page-7) gives October 1, 2026 for the limits of $4,750 and $3,000.'
+    source_last_modified: '2026-09-30'
+    source_sha256: 80f0cb6ad33b2c41d7a5c29648b65af39d244013920f8c13cc1c0ab41ee0cc2e
+    fiscal_year: '2027'
+    caveat: 'Stored as printed. (1) "All households $5,500) for 12 months" has a stray bracket. (2) The Medicare premiums, $185 (Part B) and $46.50 (Part D), are the same as on last year''s chart, so they are probably out of date; don''t take them from here. (3) The "*" before "The asset limit" has no mark that it answers to. The standard deductions, 769, 205.66, 4,750 and 3,000 agree with the federal memo; the utility allowances, the medical deduction and the limit of $5,500 are the State''s own. Reading order: each label stands before its amount, and the amount before its day, a line each. The title "Appendix D: Current Standards" and the heading "Current SSI Maximum Payments", printed over their tables, come last; the headings of the resource limits follow the limits.'

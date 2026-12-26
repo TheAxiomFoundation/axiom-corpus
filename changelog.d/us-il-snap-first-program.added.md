@@ -1,0 +1,1 @@
+Add six pages of the Illinois manual for SNAP beside the held ones: gross income limits, standard deduction, utility allowance and program standards from October 1, 2026, the State's notice of these changes (MR #26.26), and the standard medical deductions as revised on July 6, 2026.

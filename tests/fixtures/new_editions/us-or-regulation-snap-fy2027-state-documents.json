@@ -1,0 +1,107 @@
+{
+  "scope": "us-or/regulation/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-or-regulation-snap-fy2027-state-documents.yaml",
+  "rows": 28,
+  "provisions_sha256": "ef47b899ef67b4dd70be8c8321a2881ead96c3602a5eacf6ad0ad615f83570b7",
+  "inventory_sha256": "276fc7dbe0c86f581736d51bd92e71810a44e1ac9b574168150e92a19eff9bff",
+  "coverage_sha256": "993638cc9540b6b8119b8da10cd22822dcd303353c404fa0056b1718751ef53a",
+  "expect": {
+    "us-or-oar-461-160-0420--edition-2026-10": {
+      "text": [
+        "the monthly cost is the weekly cost multiplied by 4.3 or the biweekly cost multiplied by 2.15.",
+        "(d) A full utility allowance (FUA) of $533 is given if the filing group:",
+        "must be greater than $20 annually; and",
+        "(e) A limited utility allowance (LUA) of $418 is given",
+        "(f) An individual utility allowance (IUA) of $67 is given",
+        "(g) A telephone utility allowance (TUA) of $84 is given",
+        "for the time period October 1, 2025, through March 18, 2026."
+      ]
+    },
+    "us-or-oar-461-160-0430--edition-2026-10": {
+      "text": [
+        "(A) $ 217 per month for a benefit group (see OAR 461-110-0750) of one, two, or three individuals. (B) $ 229 per month for a benefit group of four individuals. (C) $ 268 per month for a benefit group of five individuals. (D) $ 308 per month for a benefit group of six or more individuals.",
+        "and subtracting $35.",
+        "(B) For an amount greater than $0 but less than $170.01, a deduction of $170 is allowed.",
+        "The limit is $769 per month.",
+        "(C) The Homeless Shelter Deduction is $205.66 for a filing group experiencing homelessness"
+      ]
+    },
+    "us-or-oar-461-165-0060--edition-2026-10": {
+      "text": [
+        "if the allotment is less than $10.",
+        "receives a minimum monthly allotment of $25 for an ongoing month (see OAR 461-001-0000) and a proration of $25 when OAR 461-160-0070 applies.",
+        "a group whose calculated benefit is $1, $3, or $5 receives instead an allotment of $2, $4, or $6 respectively."
+      ]
+    },
+    "us-or-oar-461-160-0015--edition-2026-10": {
+      "text": [
+        "(5) In the Refugee Assistance (REF), Refugee Assistance Medical (REFM), and Temporary Assistance for Needy Families (TANF) programs, the resource limit is $10,000.",
+        "(a) $4,750 for a financial group (see OAR 461-110-0530) with at least one member who is elderly",
+        "(b) $3,000 for all other financial groups."
+      ]
+    },
+    "us-or-oar-461-135-0505--edition-2025-04": {
+      "text": [
+        "(ii) The countable income (see OAR 461-140-0010) is less than 200 percent of the federal poverty level (see OAR 461-155-0180).",
+        "(II) TANF-related programs: Pre-TANF, TA-DVS, TANF-JOBS Plus,",
+        "limit set at 130 percent of the federal poverty level under OAR 461-155-0180,",
+        "(C) Adjusted income limit."
+      ]
+    },
+    "us-or-oar-461-160-0400--edition-2019-01": {
+      "text": [
+        "(1) Step one: The countable income of the financial group is compared to the need group's countable income limit in OAR 461-155-0190. If the income equals or exceeds the limit,",
+        "adjusted income is multiplied by 30 percent, and the product is rounded to the next higher dollar.",
+        "The remainder is the benefit amount."
+      ]
+    },
+    "us-or-oar-461-160-0060--edition-2023-07": {
+      "text": [
+        "a figure ending with less than 50 cents is rounded to the next lower dollar and a figure ending with 50 cents or more is rounded to the next higher dollar.",
+        "(b) After multiplying the adjusted income by 30 percent, any amount from 1 to 99 cents is rounded up to the next higher dollar.",
+        "(2) In the GA, OSIP, OSIPM, and QMB programs, rounding is not used."
+      ]
+    },
+    "us-or-oar-461-140-0266--edition-2023-10": {
+      "text": [
+        "Effective January 19, 2023, in the SNAP program:",
+        "(a) The child support payments are court ordered.",
+        "(3) This income exclusion is not subject to the provisions of OAR 461-140-0070."
+      ]
+    },
+    "us-or-oar-461-155-0180--edition-2026-10": {
+      "table-1": [
+        "100% of Federal Poverty Guidelines Size of Group Standard 1 $1,330 2 $1,804 3 $2,277 4 $2,750 5 $3,224 6 $3,697 7 $4,170 8 $4,644 9 $5,117 10 $5,590 +1 +$474"
+      ],
+      "table-2": [
+        "130% of Federal Poverty Guidelines Size of Group Standard 1 $1,729 2 $2,345 3 $2,960 4 $3,575 5 $4,191 6 $4,806 7 $5,421 8 $6,037 9 $6,652 10 $7,267 +1 +$616"
+      ],
+      "table-3": [
+        "165% of Federal Poverty Guidelines Size of Group Standard 1 $2,195 2 $2,976 3 $3,757 4 $4,538 5 $5,319 6 $6,100 7 $6,881 8 $7,662 +1 +$781"
+      ],
+      "table-4": [
+        "185% of Federal Poverty Guidelines Size of Group Standard 1 $2,461 2 $3,337 3 $4,212 4 $5,088 5 $5,964 6 $6,839 7 $7,715 8 $8,591 9 $9,466 10 $10,342 +1 +$876"
+      ],
+      "table-5": [
+        "200% of Federal Poverty Guidelines Size of Group Standard 1 $2,660 2 $3,607 3 $4,554 4 $5,500 5 $6,447 6 $7,394 7 $8,340 8 $9,287 +1 +$947"
+      ],
+      "table-6": [
+        "250% of Federal Poverty Guidelines Size of Group Standard 1 $3,325 2 $4,509 3 $5,692 4 $6,875 5 $8,059 6 $9,242 7 $10,425 8 $11,609 +1 +$1,184"
+      ],
+      "table-7": [
+        "350% of Federal Poverty Guidelines Size of Group Standard 1 $4,655 2 $6,312 3 $7,969 4 $9,625 5 $11,282 6 $12,939 7 $14,595 8 $16,252 9 $17,909 10 $19,565 +1 +$1,657"
+      ],
+      "table-8": [
+        "Disaster Supplemental Nutrition Assistance Program income standard Size of Group Standard 1 $2,258 2 $2,716 3 $3,174 4 $3,647 5 $4,143 6 $4,639 7 $5,098 8 $5,556 +1 +$459"
+      ]
+    },
+    "us-or-oar-461-155-0190--edition-2026-10": {
+      "table-1": [
+        "Supplemental Nutrition Assistance Program payment standard (Thrifty Food Plan) No. in Benefit Group Monthly Amount 1 $ 306 2 562 3 808 4 1,023 5 1,217 6 1,463 7 1,616 8 1,841 9-17 +225 per additional individual 18 and greater 3,887"
+      ],
+      "table-2": [
+        "Disaster Supplemental Nutrition Assistance Program payment standard No. in Benefit Group Monthly Amount 1 $ 306 2 562 3 808 4 1,023 5 1,217 6 1,463 7 1,616 8 1,841 9-17 +225 per additional individual 18 and greater 3,887"
+      ]
+    }
+  }
+}
