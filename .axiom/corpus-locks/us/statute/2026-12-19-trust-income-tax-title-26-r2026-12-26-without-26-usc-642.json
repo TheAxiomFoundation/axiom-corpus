@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642.json", "sha256": "e57e65f172f42d7111658f3ddc9323de750eca401aa076f9ea994aae935c2d5d", "size": 369},
+    {"path": "data/corpus/inventory/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642.json", "sha256": "5048264115b12858a51c91c437f6b937a0e8b9811e7c8f0d4f0378bdc6d70a72", "size": 128760},
+    {"path": "data/corpus/provisions/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642.jsonl", "sha256": "f2482f67eb281d1b2e9b31f11becbb8515e4840dcc03fcf8b984f2e4a7dc413e", "size": 245222},
+    {"path": "data/corpus/sources/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642/olrc/xml_usc26@119-162not155.zip", "sha256": "5e82ba623490f938d52fd4e189f73c8550e3555e3f8456e6a28c26c829d2a708", "size": 8302604}
+  ]
+}

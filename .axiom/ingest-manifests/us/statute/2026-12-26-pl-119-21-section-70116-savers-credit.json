@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-26-pl-119-21-section-70116-savers-credit.json",
+      "sha256": "646a17a199857e36a6db9c5c5dad15e449396da6e3a445972a190b7326da3816"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-26-pl-119-21-section-70116-savers-credit.json",
+      "sha256": "d0c281e33a6f5d12d49931ec7a9160a8982dfdff515d777ece5c903474e20210"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-26-pl-119-21-section-70116-savers-credit.jsonl",
+      "sha256": "1298891d5723a738179193e8ed3988612b1de76a80553134ed36d82a5fd1df1b"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-26-pl-119-21-section-70116-savers-credit/uslm/PLAW-119publ21.xml",
+      "sha256": "762ae9af06640f023ddb9eb6f474ff7cfa275691de338d4fd985cfb04a7b6dea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c010bfa6c8cb8841e67065bdb4a52fb64b62c8b8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_statute_pl_119_21_section_70116 (run note: docs/ingest-runs/2026-12-26-pl-119-21-section-70116.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-26T21:31:44.449738+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lvmu5InIUhbUFr0EtVDNmTrykF+ySqjCJaLJQl1aYEhfxKadAl7+C1CjkQ+m0tffXjsaqbWjFNnnFLWMFGWeDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-pl-119-21-section-70116-savers-credit"
+}

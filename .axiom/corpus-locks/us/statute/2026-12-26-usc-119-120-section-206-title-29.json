@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-26-usc-119-120-section-206-title-29",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-26-usc-119-120-section-206-title-29.json", "sha256": "5cc7c3672752bc5d7074c1c5c65e3b69e03a6ab3bc991ecc056ef89b84d6155b", "size": 342},
+    {"path": "data/corpus/inventory/us/statute/2026-12-26-usc-119-120-section-206-title-29.json", "sha256": "7582e71c98da33d2b0dbde788bd144ea654a138829b79383d8e03d07458d7807", "size": 47627},
+    {"path": "data/corpus/provisions/us/statute/2026-12-26-usc-119-120-section-206-title-29.jsonl", "sha256": "3646efb7b27a3c17179dbf5b8722743f393e3ce0d491446fd2262ba87c3bba9a", "size": 85425},
+    {"path": "data/corpus/sources/us/statute/2026-12-26-usc-119-120-section-206-title-29/olrc/xml_usc29@119-120.zip", "sha256": "e29580cd7af2e775a3d15ad5004540af7b155f97a5a66fcb94a76175afd13908", "size": 1832188}
+  ]
+}
