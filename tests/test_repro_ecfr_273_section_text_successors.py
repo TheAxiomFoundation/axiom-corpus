@@ -357,3 +357,37 @@ def test_snap_successor_2_8_keeps_the_stored_273_4(tmp_path: Path) -> None:
     assert other
     with pytest.raises(ValueError, match="changed since the paragraph row was made"):
         _check_existing_paragraph_rows(section, other, None, ParagraphPolicy())
+
+
+@pytest.mark.parametrize(
+    ("key", "text"),
+    [
+        ("42-435", {"42/435/3": "1902(a)(12) Determination of blindness."}),
+        (
+            "recovery-extract",
+            {
+                "42/457/608": "SAi = Pi × ATA",
+                "42/457/618": "L10% = (a1 + u2 + u3)/9;",
+                "42/457/628": "Part 16—Procedures of the Departmental Appeals Board.",
+                "7/247/8": "YES [ ]",
+            },
+        ),
+    ],
+)
+def test_extract_successors_add_only_the_lines_of_the_extract(
+    tmp_path: Path, key: str, text: dict[str, str]
+) -> None:
+    from scripts.repro.ecfr_273_section_text_successors import SCOPES, build
+
+    old, new = SCOPES[key]["old"], SCOPES[key]["new"]
+    base = tmp_path / "corpus"
+    _copy_locked(old, base)
+    build(key, base=base, lock_dir=LOCKS)
+
+    changed = {f"us/regulation/{section}" for section in text}
+    after = _check_successor(base, old, new, changed)
+    before = _rows(base / f"provisions/us/regulation/{old}.jsonl")
+    for section, line in text.items():
+        citation = f"us/regulation/{section}"
+        assert line in after[citation]["body"].split("\n\n")
+        assert line not in before[citation]["body"].split("\n\n")
