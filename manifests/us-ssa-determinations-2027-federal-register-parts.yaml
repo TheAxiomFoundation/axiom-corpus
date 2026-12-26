@@ -1,4 +1,4 @@
-# Social Security determinations for 2027, one row for each, from the official PDF of the notice.
+# Social Security determinations for 2027, one row for each (two for the earnings test), from the official PDF of the notice.
 # Run note: docs/ingest-runs/2026-12-26-ssa-determinations-2027.md.
 version: 2026-12-26-ssa-determinations-2027
 documents:
@@ -321,7 +321,7 @@ documents:
     determination_year: '2027'
     source_status: published_federal_register_notice
     source_discovery_group: us/guidance/ssa
-    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.
+    source_note: 'Two rows for this one determination: tax-years is its item in the summary on the first page of the notice, and exempt-amounts is its own section. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.'
 - source_id: ssa-determinations-2027-wage-indexed-amounts
   jurisdiction: us
   document_class: guidance

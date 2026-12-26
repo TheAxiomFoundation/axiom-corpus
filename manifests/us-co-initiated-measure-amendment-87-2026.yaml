@@ -39,7 +39,8 @@ documents:
     adoption_source_url: https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf
     adoption_source_sha256: c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549
     ballot_number_source_url: https://www.coloradosos.gov/pubs/elections/Initiatives/ballot/contacts/2026.html
-    parts_note: 'Sections 2 to 5 stand beside this row: amendment-87-section-2, amendment-87-section-3 with amendment-87-section-3-flat-rate, amendment-87-section-4 with amendment-87-section-4-flat-rate, and amendment-87-section-5.'
+    enacting_clause: 'Be it Enacted by the People of the State of Colorado:'
+    parts_note: 'Sections 2 to 5 stand beside this row: amendment-87-section-2, amendment-87-section-3 with amendment-87-section-3-flat-rate and amendment-87-section-3-income-modifications, amendment-87-section-4 with amendment-87-section-4-flat-rate, and amendment-87-section-5.'
     source_sha256: d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802
     run_note: docs/ingest-runs/2026-12-26-co-amendment-87.md
 - source_id: us-co-2026-amendment-87-section-2
@@ -131,7 +132,7 @@ documents:
 - source_id: us-co-2026-amendment-87-section-3
   jurisdiction: us-co
   document_class: statute
-  title: 'Colorado Amendment 87 of 2026 (Initiative 2025-2026 #195), section 3: C.R.S. 39-22-104(1.8) and (2), graduated income tax on individuals, estates, and trusts'
+  title: 'Colorado Amendment 87 of 2026 (Initiative 2025-2026 #195), section 3: C.R.S. 39-22-104(1.8), graduated income tax on individuals, estates, and trusts'
   source_url: https://www.sos.state.co.us/pubs/elections/Initiatives/titleBoard/filings/2025-2026/195Final.pdf
   source_format: pdf
   local_path: ../data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf
@@ -144,26 +145,23 @@ documents:
     - start_page: 3
       end_page: 5
       start_at_pattern: ^\(1\.8\)\(a\) EXCEPT AS OTHERWISE PROVIDED
-      stop_at_pattern: ^SECTION 4\.
+      stop_at_pattern: ^\(2\) Prior to the application
     drop_line_patterns:
     - ^\d$
-    section_heading_pattern: ^(?P<label>\(1\.8\)\(a\)|\(b\)(?= FOR PURPOSES)|\(2\)(?= Prior to)) (?P<body>.+)$
+    section_heading_pattern: ^(?P<label>\(1\.8\)\(a\)|\(b\)(?= FOR PURPOSES)) (?P<body>.+)$
     heading_continuation_pattern: ^(?P<heading>(?!))$
     section_citation_suffix_replacements:
       (1.8)(a): 1.8-a
       (b): 1.8-b
-      (2): '2'
     paragraph_start_pattern: '^\((?:I|II|III|IV|V|VI)\) FOR '
     join_line_end_hyphens: true
-    text_replacements:
-      (1.5), or (1.7),: (1.5), (1.7),
   metadata:
     primary_source: true
     source_authority: Colorado Secretary of State
     document_subtype: initiated_measure
     initiative_number: '2025-2026 #195'
     ballot_number: Amendment 87
-    expression_date_note: The new rates count for taxable years commencing on or after January 1, 2027, as (1.8)(a) says. Subsections (1.8)(b) and (2) print no date; they go with those rates. The measure prints no effective date of its own. Article V, section 1(4)(a) of the constitution puts an approved measure in force from the Governor's declaration of the vote, not later than thirty days after the vote has been canvassed. The Secretary of State certified the votes on November 27, 2026.
+    expression_date_note: The new rates count for taxable years commencing on or after January 1, 2027, as (1.8)(a) says. Subsection (1.8)(b) prints no date; it goes with those rates. The measure prints no effective date of its own. Article V, section 1(4)(a) of the constitution puts an approved measure in force from the Governor's declaration of the vote, not later than thirty days after the vote has been canvassed. The Secretary of State certified the votes on November 27, 2026.
     adoption: 'Adopted at the general election of November 3, 2026: Yes 1,372,882 (51.72 %), No 1,281,592 (48.28 %).'
     adoption_source: Statewide abstract of votes cast, certified by the Secretary of State on November 27, 2026, file pages 1 and 47
     adoption_source_url: https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf
@@ -173,10 +171,54 @@ documents:
     printed_section_heading: 39-22-104. Income tax imposed on individuals, estates, and trusts - report - tax preference performance statement - legislative declaration - definitions - repeal.
     amendment_targets:
     - us-co/statute/39/39-22-104/1.8
-    - us-co/statute/39/39-22-104/2
     commencement_date: '2027-01-01'
     commencement_citation_path: us-co/statute/initiated-measures/2026/amendment-87-section-3/1.8-a
-    text_note: The page prints new words in capitals, without an underline, and draws a line through struck words. The one struck word, "or" before "(1.7)" in subsection (2), is left out.
+    text_note: The page prints new words in capitals, without an underline, and draws a line through struck words. In (1.8) it strikes no words.
+    source_sha256: d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802
+    run_note: docs/ingest-runs/2026-12-26-co-amendment-87.md
+- source_id: us-co-2026-amendment-87-section-3-income-modifications
+  jurisdiction: us-co
+  document_class: statute
+  title: 'Colorado Amendment 87 of 2026 (Initiative 2025-2026 #195), section 3: C.R.S. 39-22-104(2), changes in federal taxable income before a rate applies'
+  source_url: https://www.sos.state.co.us/pubs/elections/Initiatives/titleBoard/filings/2025-2026/195Final.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-26'
+  citation_path: us-co/statute/initiated-measures/2026/amendment-87-section-3-income-modifications
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 5
+      end_page: 5
+      start_at_pattern: ^\(2\) Prior to the application
+      stop_at_pattern: ^SECTION 4\.
+    drop_line_patterns:
+    - ^\d$
+    section_heading_pattern: ^(?P<label>\(2\)) (?P<body>Prior to .+)$
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    section_citation_suffix_replacements:
+      (2): '2'
+    join_line_end_hyphens: true
+    text_replacements:
+      (1.5), or (1.7),: (1.5), (1.7),
+  metadata:
+    primary_source: true
+    source_authority: Colorado Secretary of State
+    document_subtype: initiated_measure
+    initiative_number: '2025-2026 #195'
+    ballot_number: Amendment 87
+    expression_date_note: The measure prints no day for subsection (2). It is no new rule. The measure extends a rule that exists already to the new rates of (1.8), which count for taxable years commencing on or after January 1, 2027. For the older rates of (1), (1.5) and (1.7) the codified wording counts, which is subsection (2) in us-co/statute/39/39-22-104. The expression date is the day of the capture, not a start. The measure prints no effective date of its own. Article V, section 1(4)(a) of the constitution puts an approved measure in force from the Governor's declaration of the vote, not later than thirty days after the vote has been canvassed. The Secretary of State certified the votes on November 27, 2026.
+    adoption: 'Adopted at the general election of November 3, 2026: Yes 1,372,882 (51.72 %), No 1,281,592 (48.28 %).'
+    adoption_source: Statewide abstract of votes cast, certified by the Secretary of State on November 27, 2026, file pages 1 and 47
+    adoption_source_url: https://www.coloradosos.gov/pubs/elections/Results/2026/2026GeneralStateAbstractofResultsCast.pdf
+    adoption_source_sha256: c06d706ca799776278401abaefd15d20512bd8fa2f869ed5c005538801bc4549
+    ballot_number_source_url: https://www.coloradosos.gov/pubs/elections/Initiatives/ballot/contacts/2026.html
+    amends: 'SECTION 3. In Colorado Revised Statutes, 39-22-104, amend (1.7)(c) and (2); and add (1.8) as follows:'
+    printed_section_heading: 39-22-104. Income tax imposed on individuals, estates, and trusts - report - tax preference performance statement - legislative declaration - definitions - repeal.
+    amendment_targets:
+    - us-co/statute/39/39-22-104/2
+    text_note: The page prints new words in capitals, without an underline, and draws a line through struck words. The one struck word of (2), "or" before "(1.7)", is left out.
     source_sha256: d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802
     run_note: docs/ingest-runs/2026-12-26-co-amendment-87.md
 - source_id: us-co-2026-amendment-87-section-4-flat-rate

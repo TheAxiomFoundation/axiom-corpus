@@ -20,7 +20,7 @@ SCOPES = {
     "us/guidance/2026-12-26-ssa-determinations-2027": (
         "us-ssa-determinations-2027-federal-register-parts",
         27,
-        "b0f5d55656860b7bf40047714bd8ad68ef44c43464f04e13676b6cb9b833280e",
+        "80c6bce85169284af578d74fde9829a31a73cb26fa3a3d6dd1ca5904fa563bd7",
     ),
     "us/guidance/2026-12-26-medicare-part-b-premiums-2027": (
         "us-cms-part-b-premiums-2027",
@@ -29,8 +29,8 @@ SCOPES = {
     ),
     "us-co/statute/2026-12-26-co-amendment-87": (
         "us-co-initiated-measure-amendment-87-2026",
-        20,
-        "0a3d72fee2a37075077cde7def7058fe736ce0f880fc25ec2a7bb745c691f3f7",
+        21,
+        "2473c2f3fe384c2d46353dd2a5ee8102d5500e1f85cd0c8d722585942552e781",
     ),
 }
 CAPTURE = "2026-12-26"  # the day of the capture: this row states no start
@@ -96,8 +96,8 @@ EXPECT = {
         # The page ends after "ONE HUNDRED"; the running page number is no word of the law.
         "EQUAL TO ONE HUNDRED THOUSAND DOLLARS, AND (C) FOUR AND FORTY ONE-HUNDREDTHS PERCENT",
     ),
-    f"{CO}-section-3/2": (
-        "2027-01-01",
+    f"{CO}-section-3-income-modifications/2": (
+        CAPTURE,
         "in subsection (1), (1.5), (1.7), OR (1.8) of this section",
     ),
     f"{CO}-section-4-flat-rate/1-d-i-k": (
@@ -158,13 +158,22 @@ def test_no_row_gives_a_start_that_its_text_does_not() -> None:
         f"{CO}-section-3",
         f"{CO}-section-3/1.8-a",
         f"{CO}-section-3/1.8-b",
-        f"{CO}-section-3/2",
         f"{CO}-section-4",
         f"{CO}-section-4/1-d-i-l",
     }
     undated = [row for row in rows if row["expression_date"] == CAPTURE]
-    assert len(undated) == 16
+    assert len(undated) == 18
     for row in undated:
         assert row["source_as_of"] == CAPTURE
         assert "effective_date" not in row["metadata"]
         assert "not a start" in row["metadata"]["expression_date_note"]
+
+
+def test_words_that_stand_in_no_text_are_in_the_notes() -> None:
+    notes = {row["citation_path"]: row["metadata"] for scope in SCOPES for row in rows_of(scope)}
+    clause = "Be it Enacted by the People of the State of Colorado:"
+    assert notes[CO]["enacting_clause"] == clause
+    earnings = {path for path in notes if path.startswith(f"{SSA}/retirement-earnings-test/2027")}
+    assert len(earnings) == 3
+    for path in earnings:
+        assert notes[path]["source_note"].startswith("Two rows for this one determination:")

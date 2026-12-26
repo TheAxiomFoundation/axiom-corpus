@@ -31,8 +31,9 @@ prints each heading on lines of its own.
 - **The national average wage index** is that of calendar year 2025, and the notice gives no day for it. Its row
   has no `effective_date`, and its `expression_date` is the day of the capture.
 - **Retirement earnings test.** The amounts are for tax years ending in calendar year 2027. Only the first page
-  of the notice says so, so its sentence is the row `tax-years` beside the computation. January 1, 2027 is the
-  first day of that calendar year. The contribution and benefit base is for tax years beginning in 2027.
+  of the notice says so, so its sentence is the row `tax-years` beside the computation. This determination
+  therefore has two rows, and their `source_note` says which is which. January 1, 2027 is the first day of that
+  calendar year. The contribution and benefit base is for tax years beginning in 2027.
 - **The first document** has December 1, 2026, the day of the title II increase. Two of its rows also name the
   SSI rates, which count for January 2027, and other amounts for 2027. The `effective_date_note` says which is
   which.

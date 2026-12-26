@@ -1,6 +1,6 @@
 # 2026-12-26: Colorado Amendment 87 of 2026, graduated income tax
 
-Scope: `us-co/statute/2026-12-26-co-amendment-87`, 20 rows, 13 of them with text. Manifest:
+Scope: `us-co/statute/2026-12-26-co-amendment-87`, 21 rows, 13 of them with text. Manifest:
 `manifests/us-co-initiated-measure-amendment-87-2026.yaml`.
 
 Source: final text of Initiative 2025-2026 #195, Colorado Secretary of State,
@@ -35,7 +35,8 @@ found on a site that could be read, so no row names its day.
 | `.../amendment-87` | `section-1-1`, `section-1-2` | nothing: legislative declaration | none |
 | `.../amendment-87-section-2` | `8-a` | constitution, article X, section 20(8)(a) | none |
 | `.../amendment-87-section-3-flat-rate` | `1.7-c` | C.R.S. 39-22-104(1.7)(c) | none: from 2022, before 2027 |
-| `.../amendment-87-section-3` | `1.8-a`, `1.8-b`, `2` | C.R.S. 39-22-104(1.8) and (2) | January 1, 2027 |
+| `.../amendment-87-section-3` | `1.8-a`, `1.8-b` | C.R.S. 39-22-104(1.8) | January 1, 2027 |
+| `.../amendment-87-section-3-income-modifications` | `2` | C.R.S. 39-22-104(2) | none: the measure prints no day |
 | `.../amendment-87-section-4-flat-rate` | `1-d-i-k` | C.R.S. 39-22-301(1)(d)(I)(K) | none: from 2022, before 2027 |
 | `.../amendment-87-section-4` | `1-d-i-l` | C.R.S. 39-22-301(1)(d)(I)(L) | January 1, 2027 |
 | `.../amendment-87-section-5` | `1`, `2`, `3-a`, `3-b` | C.R.S. 24-77-103.3, new | none: fiscal years from January 1, 2026 |
@@ -47,6 +48,11 @@ session laws yet.
   start, and there is no `commencement_date`. The `expression_date_note` gives the years of the text.
 - **The flat rate stands apart.** The measure adds "BUT BEFORE JANUARY 1, 2027" to the old rate of 4.40 percent.
   With the `commencement_date` of the new rates, the old rate would seem to begin on the day on which it ends.
+- **So does subsection (2).** It says that federal taxable income is modified before a rate applies. The rule
+  exists already for the rates of (1), (1.5) and (1.7), and the old rate names it. The measure adds the new rates
+  of (1.8) to it and prints no day. With the `commencement_date` of the new rates, the whole rule would seem to
+  begin in 2027. For the older rates the codified wording counts: subsection (2) in
+  `us-co/statute/39/39-22-104`, which holds the whole section of the 2025 edition.
 - **Section 5** counts for state fiscal years commencing on or after January 1, 2026, and compares with the rate
   that existed as of December 31, 2026.
 - **No rows by page.** Reading by page can mark struck words, but it cannot leave out the running page number,
@@ -56,8 +62,9 @@ session laws yet.
   in 39-22-104(2). The `text_note` of the rows quotes them.
 - **New words** are in capitals, as printed. The page does not underline them.
 - **In no row's text:** the stamp of receipt, the title line, the enacting clause and the heading of section 1.
-  The instruction of each other section is in `amends`, word for word, and the heading of the changed C.R.S.
-  section in `printed_section_heading`.
+  The enacting clause is "Be it Enacted by the People of the State of Colorado:". It is in `enacting_clause` of
+  the document `.../amendment-87`, word for word. The instruction of each other section is in `amends`, word for
+  word, and the heading of the changed C.R.S. section in `printed_section_heading`.
 - `amendment_targets` names the changed parts and not the whole section, because the measure says nothing about
   the other parts. Section 2 names none, because the constitution is stored by page.
 
