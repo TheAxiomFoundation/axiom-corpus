@@ -1,0 +1,25 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-la",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-la/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "ade181a13adbfab3bb6ff8c48a6327ec8672728bc344e8e37810102463a2396f", "size": 339},
+    {"path": "data/corpus/inventory/us-la/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "f8ed30a5808671458661e2c204c37b8abef0b700b0bf24107f3d87a97393819a", "size": 310661},
+    {"path": "data/corpus/provisions/us-la/manual/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "02652ce59501d420db9870a62ff191f02386a85d0e542ec7372d603f00afb084", "size": 489347},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-1020-snap-whose-resources-are-considered-398825--edition-2026-10.pdf", "sha256": "c54c8da29d5b4ab076aae6bd254700c0d38b30f7eb2171f9302e7083047a1f23", "size": 117511},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-1030-snap-resource-limits-398860--edition-2026-10.pdf", "sha256": "c74d873a855f384fe10fd936ea78938f4825a6f55ff28d484150030e6c5407a8", "size": 81499},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-1060-snap-verification-of-resources-398817--edition-2026-10.pdf", "sha256": "6de7a46958158b9b2537fe517249b3b893790f8ca4e5b74999d63878d9154b0f", "size": 63069},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-640-snap-income-limits-399187--edition-2026-10.pdf", "sha256": "6d9b605901325e8f8624a1f5f6731ae870faa2775173b6dcc3aa94cd0529c59d", "size": 133676},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-650-snap-deductions-398997--edition-2026-10.pdf", "sha256": "e7f710b630f8a43c502277b04ca932cf7e76f0458a906f699db4cbad81745075", "size": 249410},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-c-0920-snap-benefit-amount-398707--edition-2026-10.pdf", "sha256": "02647c69534420ae7c5af54c90181c64a41d7e54b05631ddb815d383dc240036", "size": 64166},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-j-0311-snap-basis-of-issuance-1-10-399081--edition-2026-10.pdf", "sha256": "8a97ec6768df1992da8992a5655f71f0d71071e050a4081ca0e333a749723f2d", "size": 546683},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-b-1020-snap-whose-resources-are-considered-398825--edition-2026-10.json", "sha256": "775e2a9f0550ede288050666c5664aafc68961e210fd6183eb107b8b7fa293d8", "size": 456},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-b-1030-snap-resource-limits-398860--edition-2026-10.json", "sha256": "97413d6c072b0866fdc4aa0e4219764f0dd71db85c76a3f73576714a73d2c145", "size": 440},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-b-1060-snap-verification-of-resources-398817--edition-2026-10.json", "sha256": "674ff34226071af623fdf59466e21651c0dadfad83103b57dc73b5a665b21383", "size": 450},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-b-640-snap-income-limits-399187--edition-2026-10.json", "sha256": "ef2874ed628e79feb75f5a15a23696c85878c695793885f7969c802f50ba9252", "size": 438},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-b-650-snap-deductions-398997--edition-2026-10.json", "sha256": "606bcee70b55a83baa8bd6d43a1f6cf7f4a67d27b9f9fc9f30e5af38e4e7b04a", "size": 435},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-c-0920-snap-benefit-amount-398707--edition-2026-10.json", "sha256": "c604893999bff971e6abf2d68a23ae24608df9e0f8344ea7592795e73b06e8b2", "size": 439},
+    {"path": "data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-la-dcfs-j-0311-snap-basis-of-issuance-1-10-399081--edition-2026-10.json", "sha256": "f8293f6b9ae9188efcc646ace9cc6c5d642ed990e245976cfb2fb4ef3ff6d98d", "size": 448}
+  ]
+}

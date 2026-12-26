@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/statute/2026-12-26-snap-state-statute.json",
+      "sha256": "100886bd27a3219ca4678e39759012a89b4e1936875c84648d6692b5204a6570"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/statute/2026-12-26-snap-state-statute.json",
+      "sha256": "4650ee3019009a3eb2ea87295fa685501341260cc4443fd57d943ac79e839cc9"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/statute/2026-12-26-snap-state-statute.jsonl",
+      "sha256": "988c80cbcb105599333dd68ec4ee915108ccb6879bc0f9a6915b858e46970afb"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/statute/2026-12-26-snap-state-statute/official-documents/us-ne-statute-68-1017-02.html",
+      "sha256": "24d5cf4fa20ea7d873d8dba6a360bf093ca3978f358cf413c0adef080400d85a"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/statute/2026-12-26-snap-state-statute/provenance/us-ne-statute-68-1017-02.json",
+      "sha256": "9115424967f392b33167cc7949bbf485d4a17865532c757551827f25414f66c6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-state-statute --manifest manifests/us-ne-statute-snap-state-statute.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-ne.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-26T19:32:11.261102+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fNe5vY4qPJIbwi61yaZGC5NgNvpe+RAeHNjKiBiQJoj+GWct850W794sTSxmy2UnB2B0//wQcSfnR98RfT8TAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-state-statute"
+}

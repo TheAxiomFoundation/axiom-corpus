@@ -1,0 +1,301 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/manual/2026-12-26-snap-handbook-sections.json",
+      "sha256": "378d236efc808eb4f185cc6f980634a5ec4d4f6b650ac75d13f7ecb3fbf929ce"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/manual/2026-12-26-snap-handbook-sections.json",
+      "sha256": "cbee0690616fe77f3c55760dd85327ff9337ca006763b4db77be549d59dc6712"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/manual/2026-12-26-snap-handbook-sections.jsonl",
+      "sha256": "ea209046bee1930ee95b7e1f74e00e3a9a5b791aa231086acef79da513745b22"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1210--sections-2024-04.html",
+      "sha256": "8a7051d97c805ec64bbbcb4899cf139648c60f247766d59640326c5a132e1665"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1421--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1421-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1421-2--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1422--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1423--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1424--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1424-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-2--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3-2--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3-3--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1426--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1427--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-2--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-2-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-3--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-4--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-5--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-2--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3-1--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3-2--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3-3--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-4--sections-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1210--sections-2024-04.json",
+      "sha256": "35780a63492558334e69cf3b610cb4702381d710b987ff07d17a0847831c2068"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1421--sections-2026-11.json",
+      "sha256": "1cdddc57d28dd4008e92276399178774e9018403180a6a8b30fecb5714ce4d24"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1421-1--sections-2026-11.json",
+      "sha256": "1df8a4bafc453a78d2597b164fce3dcfd78de6cfb8755d7957287593ad589406"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1421-2--sections-2026-11.json",
+      "sha256": "6da8898d67bad39845657639cd8e0d988f414d294a80505a5c57f26f3af6c5ad"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1422--sections-2026-11.json",
+      "sha256": "e52a08b51b4fec86c952f2b2b6a051d28006cdc213d3b99856215eaf6f243f0a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1423--sections-2026-11.json",
+      "sha256": "b906135926485fad23c896c3cbc90f2a478be0295ccf44e0f04af7d33cc1921c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1424--sections-2026-11.json",
+      "sha256": "44bb47f2f30e1523c6d195b25a18799676131c59990beb9ccd299dccbd766eaa"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1424-1--sections-2026-11.json",
+      "sha256": "8b039efa19645d27e05287835eb3d0a30bb2465289a9be89e9fd3413d791e716"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425--sections-2026-11.json",
+      "sha256": "01a58fb3e7aaf7d15798f2ff96da0631bae388f9a3abcd9b7e286da9a67fc195"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425-1--sections-2026-11.json",
+      "sha256": "f92b0c06262b37a9cbce5a100f3731551fec293b24b0c140fa13a27c080ca14a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425-2--sections-2026-11.json",
+      "sha256": "5459698f001913cbb621056525ced901c60aed1bfed0c90cccfa248f37fd8afa"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425-3--sections-2026-11.json",
+      "sha256": "f459ebd1c9d8ad1ad83b83b9d8ba3075352eaa3f1828569b8be5d10d42a13892"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425-3-1--sections-2026-11.json",
+      "sha256": "dba22aab6f6a25314bbce7e2711b67778a69bf4954c02f27d42f945e333ce963"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425-3-2--sections-2026-11.json",
+      "sha256": "e76a48f1892517eabf55e97411da034b246fcbd0478b1c4b4faa62eeba3d3060"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1425-3-3--sections-2026-11.json",
+      "sha256": "6ff599405aefdb34fef6090ba216f8a132cbcd3c22031ec1a0e0859e2441e59e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1426--sections-2026-11.json",
+      "sha256": "9253d6dcc14b62ac8fe25af9b9ba509def842bb1c95476fe3411c62f50392dde"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1427--sections-2026-11.json",
+      "sha256": "28e02001e8c361098623a242aab09e1e645ef95833e02b73e5f33e3f459fdd8f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428--sections-2026-11.json",
+      "sha256": "2207db83d3378ba8dc53ac9958e69320676e3f89c2825a10cc184791d054f7a0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428-1--sections-2026-11.json",
+      "sha256": "e0bcec2cef648434cf9bcced2e0df90512e6c61e27cfa8a161ddf2c7dbb22a48"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428-2--sections-2026-11.json",
+      "sha256": "47d0e92ba79eae52b4b2d7e558f4e59a476106b5614805ce32c0350de3cc025d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428-2-1--sections-2026-11.json",
+      "sha256": "c524339b4766cc56278f0840b23b33ea3ad210d942ef4b9368af96e4b861169c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428-3--sections-2026-11.json",
+      "sha256": "b195c2514fcb74fc6924c98f9373c3a8c5dfa0f02f5db2f26882b55a33eeba5a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428-4--sections-2026-11.json",
+      "sha256": "4357089d054d231df89f8ac977ed19a1e2b391e9b29595cbbbbe524e1590110a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1428-5--sections-2026-11.json",
+      "sha256": "a7323a9d94b28fb08c91660bf1dc43cb5c95ffbf4c1869c4ce990a083ad9fe18"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429--sections-2026-11.json",
+      "sha256": "5079285610a1a9c9216ee8006f6da04dd5ebc0b808226233437f3bd3b05e6c5a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-1--sections-2026-11.json",
+      "sha256": "531469e07e22fc8f7e95b9aec87987792d0a105ca1f12ecd4fa56572c25db57f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-2--sections-2026-11.json",
+      "sha256": "765d08d11c2d07aaf80871400c8c361ccc6f5d566133ecc115784d182c870f1c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-3--sections-2026-11.json",
+      "sha256": "c2a639460ca3f98534863efc2a53ac5cb6d797180d4eb2a2fd564044108da675"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-3-1--sections-2026-11.json",
+      "sha256": "dc85248cf8fff3683d5ffae0a5bbbd404720a7b95ac647f7d05850d5d6b02a18"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-3-2--sections-2026-11.json",
+      "sha256": "9a5899c524ec3b1b6af67b0e04934e7e3e33afa9612dd673e58186f2d9ae6374"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-3-3--sections-2026-11.json",
+      "sha256": "3d8095ad8605e94f44c71e5e8428c66a6d3fc958ba5318ee945c3fea8898978b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/provenance/tx-hhs-texas-works-a-1429-4--sections-2026-11.json",
+      "sha256": "b4867f3eeddf80858bd511299e4d6f14b826b51b21f80cc7982f5d2f3c941033"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-handbook-sections --manifest manifests/us-tx-manual-snap-handbook-sections.yaml (run note: docs/ingest-runs/2026-12-26-snap-handbook-sections-us-tx.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 64,
+    "missing_count": 0,
+    "provision_count": 64,
+    "source_count": 64
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:32:17.550519+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "whF27HCnv9oJA1amz9QUAcOPrRrTdf087DCUkUAXfNuR+DNBrRVPT63BWkjgBGkpEjbDWGAejAJUaZjYEjorBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-handbook-sections"
+}

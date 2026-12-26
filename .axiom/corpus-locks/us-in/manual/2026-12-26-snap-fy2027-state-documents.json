@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-in",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-in/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "c1c6f13ed5c6cc99b969fd70fa90366d1d34fad0b0f88146937c3cc0bb01b56c", "size": 342},
+    {"path": "data/corpus/inventory/us-in/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "9bcdd649947191f7cac8afb1445a1eb050c4cddbd7b887b784d82fef2e9963f5", "size": 605277},
+    {"path": "data/corpus/provisions/us-in/manual/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "49284082171a1aba7370c358bb4d492f5362a4bd489ab474673adf7104f72442", "size": 752835},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.pdf", "sha256": "f6d45f71c86bf7436488ae3db572c8c06bb7e407203e6d23625dbff8d43c3737", "size": 718657},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.pdf", "sha256": "bd0388fae47b5acaf03df89010d04865b5ddb73be39cf7d1a30d223a4b0dddb5", "size": 1972837},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.json", "sha256": "f661d3497e3e587268aa68a886ffe4b3fca37a4bd913d740389392d62a3c22f7", "size": 433},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.json", "sha256": "e7bee59696be8c2883cec54252120966e6cd72fb996d1662b39d65584293d5b6", "size": 434}
+  ]
+}
