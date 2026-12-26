@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-08-medicare-annual-notices-2027",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-08-medicare-annual-notices-2027.json", "sha256": "04b930b3d781a7e61262a58824c8c77a2dc945f5bdb1cd693944e63f56f4c62f", "size": 336},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-08-medicare-annual-notices-2027.json", "sha256": "d4ea53ad90b1b79ad98198259cb3a4fba8e0066645598fc426c53c5f903949e8", "size": 10434},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-08-medicare-annual-notices-2027.jsonl", "sha256": "19315eb7fe1923e5b0bac505a53da1ab48e25aedc9534a1817b740a0c4a734ab", "size": 106772},
+    {"path": "data/corpus/sources/us/guidance/2026-12-08-medicare-annual-notices-2027/official-documents/us-cms-cy2027-part-a-deductible-coinsurance-notice.html", "sha256": "e21af0bcdc9c555ea0a185bf5373f2865b7797bd8fe9cc0d46ab9b56d804b8c2", "size": 25711},
+    {"path": "data/corpus/sources/us/guidance/2026-12-08-medicare-annual-notices-2027/official-documents/us-cms-cy2027-part-a-premiums-notice.html", "sha256": "ed68e76b6b785860bc75f3158b4149f349a2e07f7559621a4124a8192260ed8f", "size": 21248},
+    {"path": "data/corpus/sources/us/guidance/2026-12-08-medicare-annual-notices-2027/official-documents/us-cms-cy2027-part-b-premium-deductible-notice.html", "sha256": "e28836b953e16f0f98f9a29dec6e17ac434f4cd43426987c6b993dc51c28e263", "size": 48471}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "policy",
+  "version": "2026-12-08-tanf-state-plan-fy2027-2029",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029.json", "sha256": "f1f89ec61e9085d73d559044e174e4225cf513e6c8f4caabf717808ee36a48b6", "size": 339},
+    {"path": "data/corpus/inventory/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029.json", "sha256": "e7987e6d3b641ada517cf0a7352ae1d3aaffd2094964c89f3cd55e16716f0578", "size": 100601},
+    {"path": "data/corpus/provisions/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029.jsonl", "sha256": "06d9bb099f12491ced4953fad9b7225db13acf3a77fff8398b9d5031926158da", "size": 235152},
+    {"path": "data/corpus/sources/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029/official-documents/us-ct-tanf-state-plan-fy2027-2029.pdf", "sha256": "7532804d2d6e9e22cefa1bdba9866a99d79535eab87a462a81e2e668da8aabd9", "size": 900269}
+  ]
+}
