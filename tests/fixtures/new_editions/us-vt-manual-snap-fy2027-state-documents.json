@@ -1,0 +1,115 @@
+{
+  "scope": "us-vt/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-vt-manual-snap-fy2027-state-documents.yaml",
+  "rows": 31,
+  "provisions_sha256": "d88706fe1ed93bb71cb551e537e2e6d0895bf220478429fdcedbde85ca4941a0",
+  "inventory_sha256": "221371627c18afebedb23c8a2747495bf9d321272d6095d31c0a2682249384c7",
+  "coverage_sha256": "93600a3c67bd375259dcbbc9f8387eaa0f41b00e1f75f5f1e0885726c6ad836c",
+  "expect": {
+    "vt-dcf-3squaresvt-032-3100-tables--edition-2026-10": {
+      "block-4": [
+        "1980 $290 $1060 1981 $310 $1240",
+        "2022 $1510 $6040 2023 $1640 $6560",
+        "2024 $1730 $6920 2025 $1810 $7240",
+        "2026 $1890 $7560"
+      ],
+      "block-7": [
+        "Homeless Shelter Deduction $205.66"
+      ],
+      "block-8": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-9": [
+        "1 $2,461 $2,195 $1,729 $1,330 $306",
+        "2 $3,337 $2,976 $2,345 $1,804 $562",
+        "3 $4,212 $3,757 $2,960 $2,277 $808",
+        "4 $5,088 $4,538 $3,575 $2,750 $1,023",
+        "5 $5,964 $5,319 $4,191 $3,224 $1,217",
+        "6 $6,839 $6,100 $4,806 $3,697 $1,463",
+        "7 $7,715 $6,881 $5,421 $4,170 $1,616",
+        "8 $8,591 $7,662 $6,037 $4,644 $1,841",
+        "9 $9,468 $8,443 $6,653 $5,118 $2,066",
+        "10 $10,345 $9,224 $7,269 $5,592 $2,291",
+        "Each Additional Member +$876 +$781 +$616 +$474 +$225"
+      ],
+      "block-10": [
+        "Release # 26-3 Effective Date: 10/1/2026"
+      ],
+      "block-11": [
+        "1 or 2 $25"
+      ],
+      "block-12": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-13": [
+        "1 $574 $472",
+        "2 $1,054 $867",
+        "3 $1,516 $1,247",
+        "4 $1,919 $1,578",
+        "5 $2,283 $1,877",
+        "6+ $2,744 $2,256"
+      ],
+      "block-14": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-15": [
+        "Senior/Disabled Households with Gross Income Over 185% $4,750",
+        "if the Only Senior/Disabled Member is Disqualified $3,000",
+        "All Other Households N/A"
+      ],
+      "block-16": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-17": [
+        "1 Room Only $268 $492 $708 $896 $1,066 $1,281",
+        "2 2/3 Board $204 $375 $539 $682 $811 $975",
+        "3 Board Only $306 $562 $808 $1,023 $1,217 $1,463",
+        "4 Room and 2/3 Board $472 $867 $1,247 $1,578 $1,877 $2,256",
+        "5 Room and Board $574 $1,054 $1,516 $1,919 $2,283 $2,744"
+      ],
+      "block-18": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-19": [
+        "Breakfast $1.74 Lunch only $3.31 Dinner Only $3.31 Snack $0.98"
+      ],
+      "block-20": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-21": [
+        "Senior/Disabled Households No Maximum All Other Households $769"
+      ],
+      "block-22": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-23": [
+        "1 $217 2 $217 3 $217 4 $229 5 $268 6 $308 Over 6 $308"
+      ],
+      "block-24": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ],
+      "block-27": [
+        "SUA (with heat) $1,135 BUA (without heat) $322 Telephone $38"
+      ],
+      "block-28": [
+        "Release # 26-3 Effective Date: 10/01/2026"
+      ]
+    },
+    "vt-dcf-3squaresvt-032-3100-tables--edition-2017-12": {
+      "chart": [
+        "Earned Income Deduction 20%"
+      ],
+      "last-update": [
+        "Release # 17-1 Effective Date: 12/1/2017"
+      ]
+    },
+    "vt-dcf-3squaresvt-032-3100-tables--edition-2022-10": {
+      "chart": [
+        "Standard Medical Expense $156.00"
+      ],
+      "last-update": [
+        "Release # 22-3 Effective Date: 10/01/2022"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Add Colorado's SNAP rule 10 CCR 2506-1 as effective October 9, 2026, with the income limits, allotments, deductions and utility allowances from October 1, 2026, by section beside the edition of December 30, 2025.

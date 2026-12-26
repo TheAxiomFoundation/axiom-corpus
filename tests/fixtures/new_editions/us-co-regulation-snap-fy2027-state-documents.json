@@ -1,0 +1,49 @@
+{
+  "scope": "us-co/regulation/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-co-regulation-snap-fy2027-state-documents.yaml",
+  "rows": 292,
+  "provisions_sha256": "1b3f8f8816d95ab17b2cbb1d5bbe3336d40296ac0f0da4bf9f3f7accb50c995a",
+  "inventory_sha256": "3b36b25328dd98bae6e30090680f327f3d54474e883ca5038743ee5cb5acd1df",
+  "coverage_sha256": "ad43e622c04ec6c22d7fd0abab2b4a05daf277ea2e25c2bce92512841a47a0d9",
+  "expect": {
+    "us-co-10-ccr-2506-1--edition-2026-10": {
+      "4.000.1": [
+        "“FNA” means the Food and Nutrition Administration"
+      ],
+      "4.207.3": [
+        "Household Size Maximum Monthly Allotment Effective October 1, 2026 1 $306 2 $562 3 $808 4 $1,023 5 $1,217 6 $1,463 7 $1,616 8 $1,841 9-17 $225 per additional person 18+ $3,887",
+        "Household Size Minimum Monthly Allotment Effective October 1, 2026 1-2 $25"
+      ],
+      "4.401.1": [
+        "Effective October 1, 2026, the gross income levels for one hundred thirty percent (130%), two hundred percent (200%), and one hundred sixty-five percent (165%)",
+        "1 $1,729 $2,660 $2,195 2 $2,345 $3,608 $2,976 3 $2,960 $4,554 $3,757 4 $3,575 $5,500 $4,538 5 $4,191 $6,448 $5,319 6 $4,806 $7,394 $6,100 7 $5,421 $8,340 $6,881 8 $6,037 $9,288 $7,662 Each additional person +$616 +$948 +$781"
+      ],
+      "4.401.2": [
+        "Effective October 1, 2026, the net income level of one hundred percent (100%)",
+        "1 $1,330 2 $1,804 3 $2,277 4 $2,750 5 $3,224 6 $3,697 7 $4,170 8 $4,644 Each additional person +$474"
+      ],
+      "4.407.1": [
+        "Standard Deduction Amount Household Size 1-3 4 5 6+ Effective October 1, 2026 $217 $229 $268 $308"
+      ],
+      "4.407.3": [
+        "Shelter Deduction Cap Effective October 1, 2026 $769",
+        "Homeless Shelter Deduction Effective October 1, 2026 $205.66"
+      ],
+      "4.407.31": [
+        "HCUA Standard Effective October 1, 2026 $616",
+        "BUA Standard Effective October 1, 2026 $390",
+        "OUA Standard Effective October 1, 2026 $73",
+        "Telephone Standard Effective October 1, 2026 $100"
+      ],
+      "4.408": [
+        "Effective October 1, 2024, the resource limit for households that include a member who is aged sixty (60) and older and/or a person with a disability is four thousand and five hundred dollars ($4,500)."
+      ],
+      "4.901.2": [
+        "A. The Colorado Department of Human Services (CDHS) may authorize pilot projects to deviate from specific SNAP regulatory provisions."
+      ],
+      "editors-notes": [
+        "4.407.31 A.4, 4.407.31 B.3, 4.407.31 C.3, 4.407.31 D.2 emer. rules eff. 10/01/2026. Rule 4.901.2 emer. rule eff. 10/09/2026."
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "us-ut/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ut-manual-snap-fy2027-state-documents.yaml",
+  "rows": 2,
+  "provisions_sha256": "8fae14b6ec84b3d34cdb2823dbb3d895932c6bb5cf2ae1cb36439d4892179f8a",
+  "inventory_sha256": "ce858e153fd176c69ea7368d6ccdee0da95d6aa718f40fa5fcd66d2fb9d5e1f5",
+  "coverage_sha256": "b6308305b24289b700666b2e6c0e405a727a023fc9cefe8702e86ccaa33e6610",
+  "expect": {
+    "ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m--edition-2026-10": {
+      "block-2": [
+        "Household Size Maximum Gross Monthly Income Elderly/Disabled 165% of Poverty (Used only to determine household composition – See Section 230-1 and 254) Gross Monthly Income Limits 130% of Poverty Net Monthly Income Limit 100% of Poverty Maximum Monthly Allotment",
+        "1 2195 1729 1330 306 2 2976 2345 1804 562",
+        "8 7662 6037 4644 1841 9 8443 6653 5117 2066 10 9224 7268 5591 2291",
+        "15 13129 10345 7957 3416 16 13190 10960 8431 3641 17 14691 11575 8904 3866",
+        "20 17034 13421 10324 3887",
+        "For each additional member add: 781 616 474 The allotment is capped at 3887 for all households 18 and larger."
+      ]
+    }
+  }
+}

@@ -1,0 +1,264 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: ca-cdss-acin-2026-i-40-26
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cdss/acin-2026-i-40-26
+  title: CDSS All County Information Notice No. I-40-26
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-40_26.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/ca-cdss-acin-2026-i-40-26.pdf
+  extraction:
+    # A row for each printed heading. The headings stand in the heading field, so the text of a row holds the amounts
+    # alone. attachment-i and cf-11 have rows below them, so they hold a heading and no text: a row with text counts as
+    # the whole of what stands below it. The tables on PDF pages 3 and 7 keep a line for each printed row.
+    segmentation: labeled_sections
+    ruled_table_rows: [3, 7]
+    # The date above both titles and the running head of the pages. The date is put back below, in the two headings.
+    page_header_patterns:
+    - September 10, 2026|All County Information Notice No\. I-40-26
+    # Printed three times on Attachment I, as the first line of three headings. A section label has to differ from the
+    # next one, so the second line is the label and section_label_replacements puts the first line back before it.
+    # The bullet signs that stand on lines of their own are those of the notice CF 11.
+    drop_lines:
+    - Gross Monthly Income Eligibility
+    - •
+    section_heading_pattern: '^(?:(?P<label>CALIFORNIA DEPARTMENT OF SOCIAL SERVICES|ALL COUNTY INFORMATION NOTICE NO\. I-40-26|FFY
+      2027 (?:Maximum Allotments|Minimum Allotment for Households of One and Two Members|Maximum Shelter Deduction|Homeless
+      Shelter Deduction|Standard Deduction|Standard Utility Allowance \(SUA\)|Limited Utility Allowance \(LUA\)|Telephone
+      Utility Allowance \(TUA\)|Maximum Resource Limits|Income Eligibility Standards|COLA Notice)|Tables of Benefit Issuance|COPIES
+      AND TRANSLATIONS|Attachment I|Net Monthly Income Eligibility Standards|Standards for Households Where|Maximum CalFresh
+      Allotments|Standards for Semi-Annual Reporting|Standards for Modified Categorical|Deduction|State of California – Health
+      and Human Services Agency|The max allotments and IRTs are:|Standard Deductions for FFY 2027:|CF 11 \(9/26\)|Resource
+      Limits:)|(?P<body>(?P<opening>This notice informs County Welfare Departments|To increase awareness of program reporting
+      requirements|In accordance with MPP Section 63-504\.39|If you have any questions|The Standard Utility Allowance \(SUA\)(?=
+      of$)|If the SUA or the LUA was used|If you think we made a mistake|The maximum excess shelter deduction|Effective
+      October 1, 2026, State and Federal laws).*))$'
+    section_label_template: '{label}{opening}'
+    heading_continuation_pattern: ^(?P<heading>EXECUTIVE SUMMARY|ALL COUNTY INFORMATION NOTICE NO\. I-40-26|CALFRESH PROGRAM|OCTOBER
+      1, 2026 – SEPTEMBER 30, 2027|California Monthly Income Eligibility Standards|Allotments and Deductions|\(100% of Poverty
+      Level\)|Elderly/Disabled Are a Separate|Household \(165% of Poverty Level\)|\(SAR\) \(130% of Poverty Level\)|Eligibility
+      \(MCE\)/Broad-Based|Categorical Eligibility \(BBCE\) \(200% of|Poverty Level\)|California Department of Social Services|NOTICE
+      TO ALL CALFRESH RECIPIENTS|IMPORTANT — PLEASE READ|Page 1 of 1)$
+    section_label_replacements:
+      CALIFORNIA DEPARTMENT OF SOCIAL SERVICES: September 10, 2026 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+      ALL COUNTY INFORMATION NOTICE NO. I-40-26: September 10, 2026 ALL COUNTY INFORMATION NOTICE NO. I-40-26
+      Standards for Households Where: Gross Monthly Income Eligibility Standards for Households Where
+      Standards for Semi-Annual Reporting: Gross Monthly Income Eligibility Standards for Semi-Annual Reporting
+      Standards for Modified Categorical: Gross Monthly Income Eligibility Standards for Modified Categorical
+      # The file holds the table of resource limits after the foot line. Its printed heading is put before that line.
+      CF 11 (9/26): 'Resource Limits: CF 11 (9/26)'
+    section_citation_suffix_replacements:
+      September 10, 2026 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES: executive-summary
+      September 10, 2026 ALL COUNTY INFORMATION NOTICE NO. I-40-26: subject-and-reference
+      This notice informs County Welfare Departments: introduction
+      FFY 2027 Maximum Allotments: maximum-allotments
+      FFY 2027 Minimum Allotment for Households of One and Two Members: minimum-allotment
+      FFY 2027 Maximum Shelter Deduction: maximum-shelter-deduction
+      FFY 2027 Homeless Shelter Deduction: homeless-shelter-deduction
+      FFY 2027 Standard Deduction: standard-deduction
+      FFY 2027 Standard Utility Allowance (SUA): standard-utility-allowance
+      FFY 2027 Limited Utility Allowance (LUA): limited-utility-allowance
+      FFY 2027 Telephone Utility Allowance (TUA): telephone-utility-allowance
+      FFY 2027 Maximum Resource Limits: maximum-resource-limits
+      FFY 2027 Income Eligibility Standards: income-eligibility-standards
+      Tables of Benefit Issuance: tables-of-benefit-issuance
+      FFY 2027 COLA Notice: cola-notice
+      To increase awareness of program reporting requirements: income-reporting-threshold
+      In accordance with MPP Section 63-504.39: notice-to-households
+      COPIES AND TRANSLATIONS: copies-and-translations
+      If you have any questions: questions-and-signature
+      Attachment I: attachment-i
+      Net Monthly Income Eligibility Standards: attachment-i/net-income-100-percent
+      Gross Monthly Income Eligibility Standards for Households Where: attachment-i/gross-income-separate-household-165-percent
+      Maximum CalFresh Allotments: attachment-i/maximum-calfresh-allotments
+      Gross Monthly Income Eligibility Standards for Semi-Annual Reporting: attachment-i/gross-income-semi-annual-reporting-130-percent
+      Gross Monthly Income Eligibility Standards for Modified Categorical: attachment-i/gross-income-modified-categorical-eligibility-200-percent
+      Deduction: attachment-i/deduction
+      State of California – Health and Human Services Agency: cf-11
+      Effective October 1, 2026, State and Federal laws: cf-11/introduction
+      'The max allotments and IRTs are:': cf-11/maximum-allotments-and-income-reporting-thresholds
+      The Standard Utility Allowance (SUA): cf-11/utility-allowances
+      If the SUA or the LUA was used: cf-11/changes-in-benefits
+      'Standard Deductions for FFY 2027:': cf-11/standard-deductions
+      If you think we made a mistake: cf-11/state-hearing
+      'Resource Limits: CF 11 (9/26)': cf-11/resource-limit-amounts
+      The maximum excess shelter deduction: cf-11/shelter-deductions
+      'Resource Limits:': cf-11/resource-limits
+    # Bullets, the lines of the letter's head, and the rows of the tables in CF 11, which have merged cells.
+    paragraph_start_pattern: '^(?:• |(?:TO|SUBJECT|REFERENCE):$|Sincerely,$|Original Document Signed By$|Attachments$|Per
+      MPP Section 21-115, the County|Additionally, the CWDs|This ACL and other CDSS|Maximum CalFresh Allotments: These|Income
+      Reporting Threshold \(IRT\): You|Max$|IRT$|The (?:Limited|Telephone) Utility Allowance|The homeless shelter allowance|The
+      amount of the change|HOUSEHOLD SIZE$|(?:1 to 3|4|5|6 or more) persons$|or you may call toll free|\$3,000$)'
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    document_subtype: all_county_information_notice
+    document_number: ACIN I-40-26
+    program: CalFresh
+    federal_program: SNAP
+    topic: ffy_2027_cola
+    contains_snap_policy: true
+    source_discovery_group: us-ca/guidance/snap
+    discovered_via: manual-review:snap-fy2027-state-letters
+    edition: September 10, 2026; amounts for October 1, 2026, through September 30, 2027
+    publication_date: '2026-09-10'
+    effective_start: '2026-10-01'
+    expression_date_basis: 'printed effective date: subject line on PDF page 2 ("EFFECTIVE OCTOBER 1, 2026"), title of Attachment
+      I ("OCTOBER 1, 2026 – SEPTEMBER 30, 2027")'
+    fiscal_year: '2027'
+    previous_notice: us-ca/guidance/cdss/acin-2025-i-46-25
+    source_sha256: cdf2286ce735f2364afc7238424640829dac4cda286b8858e6aeaafe501ee21c
+    pdf_modified: '2026-09-15'
+    caveat: 'the introduction prints "Federal Fiscal Year (FFY) 2026" for the period of October 1, 2026, through September
+      30, 2027; it stays as printed. In the maximum allotments and in CF 11 the household sizes stand on the first line and
+      the amounts under them in the same order'
+- source_id: ca-cdss-acl-2026-26-04
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cdss/acl-2026-26-04
+  title: CDSS All County Letter No. 26-04
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-10-01'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/ca-cdss-acl-2026-26-04.pdf
+  extraction:
+    # The State's letter, PDF pages 1 to 5. The federal approval letter attached to it is the next document.
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 5
+    # The date above both titles, put back below in the two headings, and the running head of the pages.
+    page_header_patterns:
+    - January 15, 2026|All County Letter No\. 26-04
+    - Page (?:Two|Three|Four)
+    section_heading_pattern: '^(?:(?P<label>CALIFORNIA DEPARTMENT OF SOCIAL SERVICES|ALL COUNTY LETTER NO\. 26-04|BACKGROUND|SMD
+      DEMONSTRATION PROJECT EXTENSION DETAILS|STANDARD MEDICAL DEDUCTION AMOUNT|SMD Eligibility Reference Table:|STANDARD
+      UTILITY ALLOWANCE OFFSET|QUALITY CONTROL \(QC\) IMPACT|REPORTING REQUIREMENTS)|(?P<body>(?P<opening>The purpose of this
+      All County Letter \(ACL\)|Failure to verify medical expenses|Eligible households must be informed|If you have any questions).*))$'
+    section_label_template: '{label}{opening}'
+    heading_continuation_pattern: ^(?P<heading>EXECUTIVE SUMMARY|ALL COUNTY LETTER NO\. 26-04)$
+    section_label_replacements:
+      CALIFORNIA DEPARTMENT OF SOCIAL SERVICES: January 15, 2026 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+      ALL COUNTY LETTER NO. 26-04: January 15, 2026 ALL COUNTY LETTER NO. 26-04
+    section_citation_suffix_replacements:
+      January 15, 2026 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES: executive-summary
+      January 15, 2026 ALL COUNTY LETTER NO. 26-04: subject-and-reference
+      The purpose of this All County Letter (ACL): introduction
+      BACKGROUND: background
+      SMD DEMONSTRATION PROJECT EXTENSION DETAILS: extension-details
+      STANDARD MEDICAL DEDUCTION AMOUNT: standard-medical-deduction-amount
+      'SMD Eligibility Reference Table:': smd-eligibility-reference-table
+      Failure to verify medical expenses: verification
+      Eligible households must be informed: information-for-households
+      STANDARD UTILITY ALLOWANCE OFFSET: standard-utility-allowance-offset
+      QUALITY CONTROL (QC) IMPACT: quality-control-impact
+      REPORTING REQUIREMENTS: reporting-requirements
+      If you have any questions: questions-and-signature
+    # The lines of the letter's head, the paragraphs, and the rows of the three tables.
+    paragraph_start_pattern: '^(?:(?:TO|SUBJECT|REFERENCE):$|Unless noted in this letter|Verified Medical Expenses$|\$35\.00
+      a month and under$|\$35\.01 to \$185\.00 a month$|\$185\.01 a month and over$|QC procedures must be modified|In making
+      the determination|Annual Report Schedule$|Cost Neutrality Report Schedule$|Reporting Period$|October 1, 202[4-8], to
+      September 30, 202[6-9]$|Please refer to the Project approval letter|Sincerely,$|Original Document Signed By$|Attachment$)'
+    join_line_end_hyphens: true
+  metadata: &letter
+    primary_source: true
+    source_authority: California Department of Social Services
+    document_subtype: all_county_letter
+    document_number: ACL 26-04
+    program: CalFresh
+    federal_program: SNAP
+    topic: standard_medical_deduction
+    contains_snap_policy: true
+    source_discovery_group: us-ca/guidance/snap
+    discovered_via: manual-review:snap-fy2027-state-letters
+    edition: January 15, 2026; project period October 1, 2025, through September 30, 2029
+    publication_date: '2026-01-15'
+    effective_start: '2025-10-01'
+    expression_date_basis: 'printed start of the project period: "for the period beginning October 1, 2025, and ending September
+      30, 2029" (PDF page 3). The approval letter in the same file says "effective October 1, 2025, through September 30,
+      2029" (PDF page 6)'
+    previous_letter: us-ca/guidance/cdss/acl-2024-24-59
+    source_sha256: 981b7bd8ee6a8a1fa501081d4e33b56953bd75d60b964124ee7f6d81664d759d
+    pdf_modified: '2026-01-16'
+    caveat: 'the deduction of $150 for expenses from $35.01 to $185.00 is not new on October 1, 2025. The background says that
+      ACL No. 24-59 brought the $150 with effect from October 1, 2024'
+- source_id: ca-cdss-acl-2026-26-04-approval-letter
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cdss/acl-2026-26-04-approval-letter
+  title: 'Attachment to CDSS All County Letter No. 26-04: approval letter and waivers of the Food and Nutrition Service, November
+    14, 2025, California Standard Medical Deduction Project'
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2026/26-04.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-10-01'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/ca-cdss-acl-2026-26-04-approval-letter.pdf
+  extraction:
+    # The federal letter attached to the State's letter, PDF pages 6 to 17. approved-waivers has rows below it, so it
+    # holds a heading and no text.
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 6
+      end_page: 17
+    # Two lines carry a second reading for screen readers with lost spaces and a remark that isn't printed. These put
+    # the printed words back: the note under the reporting schedule (PDF page 12) and the foot of the last page.
+    text_replacements:
+      '* If theState extends': '*If the State extends'
+      (Footer appears at the bottom of each page of the attachment) Foodand Nutrition: Food and Nutrition
+    # Head and foot of every page. "APPROVED WAIVERS" is printed twice, above the title and above the statutory waivers;
+    # section_label_replacements puts it back into both headings.
+    drop_lines:
+    - 'Docusign Envelope ID: 500E26FC-EE05-4DC4-AEE6-AD4899551C99'
+    - Food and Nutrition Service, Braddock Metro Center, 1320 Braddock Place, Alexandria, VA 22314
+    - USDA is an Equal Opportunity Provider, Employer, and Lender
+    - APPROVED WAIVERS
+    drop_line_patterns:
+    - ^Page \d+ of 12$
+    section_heading_pattern: '^(?:(?P<label>November 14, 2025|CALIFORNIA STANDARD MEDICAL DEDUCTION PROJECT|Statutory Waivers|Regulatory
+      Waivers|GENERAL|EVALUATIONS|QUALITY CONTROL \(QC\)|REQUEST FOR EXTENSION)|(?P<body>(?P<opening>This letter is in response|FNS
+      approves this request|FNS and the State have agreed|FNS analyzed the most recent|Please note the following important
+      changes|The Standard Medical Deduction demonstration project).*))$'
+    section_label_template: '{label}{opening}'
+    heading_continuation_pattern: ^(?P<heading>\(CA SMD\))$
+    section_label_replacements:
+      CALIFORNIA STANDARD MEDICAL DEDUCTION PROJECT: APPROVED WAIVERS CALIFORNIA STANDARD MEDICAL DEDUCTION PROJECT
+      Statutory Waivers: APPROVED WAIVERS Statutory Waivers
+    section_citation_suffix_replacements:
+      November 14, 2025: addressee
+      This letter is in response: approval
+      FNS approves this request: reasons
+      FNS and the State have agreed: standard-medical-expense-and-deduction
+      FNS analyzed the most recent: utility-allowance-offset
+      Please note the following important changes: reporting-changes-and-signature
+      APPROVED WAIVERS CALIFORNIA STANDARD MEDICAL DEDUCTION PROJECT: approved-waivers
+      The Standard Medical Deduction demonstration project: approved-waivers/introduction
+      APPROVED WAIVERS Statutory Waivers: approved-waivers/statutory-waivers
+      Regulatory Waivers: approved-waivers/regulatory-waivers
+      GENERAL: general
+      EVALUATIONS: evaluations
+      QUALITY CONTROL (QC): quality-control
+      REQUEST FOR EXTENSION: request-for-extension
+    # Bullets, numbered items, paragraphs, the headings inside a section, and the rows of the reporting schedule.
+    paragraph_start_pattern: '^(?:• |[1-4]\. [A-Z]|[1-4]\.\d\. |Dear Branch Chief|The Project (?:makes the process|has successfully)|Please
+      review all templates|We are requesting|Sincerely,$|Sasha Gersten-Paal|The Food and Nutrition Service \(FNS\) is waiving|FNS
+      is waiving|7 CFR 273\.14\(b\)\(4\) requires|7 CFR 273\.2\(f\)\(8\)\(i\) requires|California Standard Medical Deduction
+      Reporting Schedule$|Report Type$|Sampling Plan$|Cost Neutrality Report$|Annual Report\*?$|Renewal Request$|\*If the
+      State extends|The State will provide FNS with|In addition to the Annual Report|As you enter data|For each of the 200
+      or more|The following data elements|Please note: When|Authority$|7 CFR 275\.11\(g\) governs|Case Classifications$|The
+      State must code|Modified review procedures$|The State must modify|To determine if the State)'
+    join_line_end_hyphens: true
+  metadata:
+    <<: *letter
+    source_authority: United States Department of Agriculture, Food and Nutrition Service
+    official_publisher: California Department of Social Services
+    document_subtype: federal_demonstration_project_approval
+    document_number: attachment to ACL 26-04
+    edition: November 14, 2025; approval effective October 1, 2025, through September 30, 2029
+    publication_date: '2025-11-14'
+    expression_date_basis: 'printed effective date: "effective October 1, 2025, through September 30, 2029" (PDF pages 6 and
+      10)'
+    caveat: the federal letter that approves the project; the reading leaves out the head and foot of its pages

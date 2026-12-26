@@ -1,0 +1,1 @@
+Add California's CalFresh amounts effective October 1, 2026 (CDSS All County Information Notice I-40-26, with its amount tables and the notice CF 11) and All County Letter 26-04 on the standard medical deduction through September 30, 2029, with the federal approval letter.

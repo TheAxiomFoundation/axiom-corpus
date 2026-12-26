@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tn",
+  "document_class": "guidance",
+  "version": "2026-12-25-snap-eligibility-page",
+  "files": [
+    {"path": "data/corpus/coverage/us-tn/guidance/2026-12-25-snap-eligibility-page.json", "sha256": "88217d5dce381295aef74b82bb7371181eec4c32ff9064def45a97f7a3179c3a", "size": 335},
+    {"path": "data/corpus/inventory/us-tn/guidance/2026-12-25-snap-eligibility-page.json", "sha256": "fe2169304078616c88b168f095a72f796a76a539c5512923b56af6b5367b6239", "size": 30762},
+    {"path": "data/corpus/provisions/us-tn/guidance/2026-12-25-snap-eligibility-page.jsonl", "sha256": "52f1b8a9e1413af3c7300a5d046185f7ecac9a9ac30f091a622d156e90b0e159", "size": 41616},
+    {"path": "data/corpus/sources/us-tn/guidance/2026-12-25-snap-eligibility-page/official-documents/us-tn-dhs-snap-eligibility-information.html", "sha256": "c839ccd49e283195ceeb10f9510213f6ca75ba0375d40541206ff435f90ffd3d", "size": 95974},
+    {"path": "data/corpus/sources/us-tn/guidance/2026-12-25-snap-eligibility-page/provenance/us-tn-dhs-snap-eligibility-information.json", "sha256": "197883946d5155ff818f761a8746a0b8c9b881bfe2b5ae89488ae62c18dfa5f2", "size": 1130}
+  ]
+}

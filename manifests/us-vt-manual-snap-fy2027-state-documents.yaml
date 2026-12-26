@@ -1,0 +1,107 @@
+version: 2026-12-25-snap-fy2027-state-documents
+# One page with thirteen tables. Under each stands the release that last changed it, with its effective day.
+# Eleven say release 26-3, October 1, 2026. Two are older, so they are documents of their own, each with its own day.
+documents:
+- source_id: vt-dcf-3squaresvt-032-3100-tables--edition-2026-10
+  jurisdiction: us-vt
+  document_class: manual
+  citation_path: us-vt/manual/dcf/3squaresvt/3100-tables--edition-2026-10
+  title: 'Vermont 3SquaresVT Manual: 3100 Tables (October 2026 edition)'
+  source_url: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/assets/BRM/3000_Tables.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-vt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-032-3100-tables--edition-2026-10.html
+  extraction:
+    html_content_selector: '#rh-topic'
+    # Each row of a table is a line of its own. The homeless table prints its label over its amount, so it is one line.
+    html_text_selector: 'h1, h2, h3, p, li, tr, [id="3100_3_1_homele"] + table'
+    html_join_inline_text: true
+    # Left out: the page's two opening lines, a guide to its icons that bears no day; and, though they aren't
+    # navigation, the earned income deduction (release 17-1) and the medical expense with its release line (22-3),
+    # which stand in the two documents below. This option leaves out whole blocks and keeps the numbers of the
+    # others, so block-27 is the utility table here as in the held edition.
+    html_navigation_heading_selectors:
+    - '[id="3100_tables"]'
+    - '[id="3100_2_1_earned"]'
+    - '[id="3100_12_1_stand"]'
+    - '[id="3100_12_2_last_"]'
+  metadata:
+    # What the three documents share. The fiscal year isn't among it: the two older tables don't start in 2027.
+    <<: &tables
+      primary_source: true
+      source_authority: Vermont Department for Children and Families
+      document_subtype: benefits_rules_manual_section
+      program: 3SquaresVT
+      federal_program: SNAP
+      manual_landing_page: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/index.htm
+      source_discovery_group: us-vt/manual/snap
+      discovered_via: manual-review:state-snap-manual-agent-queue
+      canonical_citation_path: us-vt/manual/dcf/3squaresvt/3100-tables
+      source_capture_note: the page as a browser held it after loading, saved on 2026-12-25; its first line, a comment with the address, was added when it was saved
+      source_sha256: b11f105db31b6d98cc57487fc05b978f960035991651fdfec753ace2fd667df9
+    variant: edition-2026-10
+    document_number: Release 26-3
+    edition: 'Release # 26-3, Effective Date: 10/01/2026'
+    fiscal_year: '2027'
+    effective_start: '2026-10-01'
+    expression_date_note: 'printed under each of these eleven tables, in the part "Last Update": "Release # 26-3 Effective Date: 10/01/2026" ("10/1/2026" under 3100.4)'
+    caveat: the page's tables 3100.2 (earned income deduction, release 17-1) and 3100.12 (standard medical expense, release 22-3) are older; they stand at 3100-tables--edition-2017-12 and 3100-tables--edition-2022-10
+- source_id: vt-dcf-3squaresvt-032-3100-tables--edition-2017-12
+  jurisdiction: us-vt
+  document_class: manual
+  citation_path: us-vt/manual/dcf/3squaresvt/3100-tables--edition-2017-12
+  title: 'Vermont 3SquaresVT Manual: 3100 Tables, 3100.2 Earned Income Deduction (December 2017 edition)'
+  source_url: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/assets/BRM/3000_Tables.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2017-12-01'
+  local_path: ../data/corpus/sources/us-vt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-032-3100-tables--edition-2017-12.html
+  extraction:
+    # Section 3100.2 alone. Its release line has no heading of its own and stands apart from the percentage here.
+    segmentation: labeled_sections
+    html_content_selector: '#rh-topic'
+    html_text_selector: h1, h2, h3, p, li, table
+    html_join_inline_text: true
+    section_heading_pattern: '^(?=(?P<label>3100\.2\.1|Release # 17-1$))(?=(?P<body>Release .*)?)(?P<heading>.*)'
+    stop_text_pattern: ^3100\.3 Homeless Shelter Deduction$
+    section_label_replacements:
+      3100.2.1: chart
+      'Release # 17-1': last-update
+  metadata:
+    <<: *tables
+    variant: edition-2017-12
+    document_number: Release 17-1
+    edition: 'Release # 17-1, Effective Date: 12/1/2017'
+    effective_start: '2017-12-01'
+    expression_date_note: 'printed under the table: "Release # 17-1 Effective Date: 12/1/2017"'
+    caveat: one of the thirteen tables of the page; the page of 2026-12-25 still gives it the release and the day of December 2017
+- source_id: vt-dcf-3squaresvt-032-3100-tables--edition-2022-10
+  jurisdiction: us-vt
+  document_class: manual
+  citation_path: us-vt/manual/dcf/3squaresvt/3100-tables--edition-2022-10
+  title: 'Vermont 3SquaresVT Manual: 3100 Tables, 3100.12 Standard Medical Expense (FMED) (October 2022 edition)'
+  source_url: https://www.ahsnet.ahs.state.vt.us/Public/3sVT/assets/BRM/3000_Tables.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2022-10-01'
+  local_path: ../data/corpus/sources/us-vt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-032-3100-tables--edition-2022-10.html
+  extraction:
+    # Section 3100.12 alone.
+    segmentation: labeled_sections
+    html_content_selector: '#rh-topic'
+    html_text_selector: h1, h2, h3, p, li, table
+    html_join_inline_text: true
+    section_heading_pattern: '^(?P<heading>(?P<label>3100\.12\.[12]) .*)$'
+    stop_text_pattern: ^3100\.13 Utility Allowances$
+    section_label_replacements:
+      3100.12.1: chart
+      3100.12.2: last-update
+  metadata:
+    <<: *tables
+    variant: edition-2022-10
+    document_number: Release 22-3
+    edition: 'Release # 22-3, Effective Date: 10/01/2022'
+    effective_start: '2022-10-01'
+    expression_date_note: 'printed under the table: "Release # 22-3 Effective Date: 10/01/2022"'
+    caveat: one of the thirteen tables of the page; the page of 2026-12-25 still gives it the release and the day of October 2022

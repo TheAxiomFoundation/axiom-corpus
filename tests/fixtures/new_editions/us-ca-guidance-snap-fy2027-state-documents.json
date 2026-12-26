@@ -1,0 +1,155 @@
+{
+  "scope": "us-ca/guidance/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ca-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 66,
+  "provisions_sha256": "3a0863dba2575ff6cfd70ff9be3a16b205ddc50e49d64d8a988991003131511f",
+  "inventory_sha256": "b8a43a9902cdd3b4533acd8bc1bb36663ab570a60248f9f5352a10da69c59d78",
+  "coverage_sha256": "dd1a53387f68dca34417b51d2e26d452c97da7faba0540ba38748b6850e81617",
+  "expect": {
+    "ca-cdss-acin-2026-i-40-26": {
+      "subject-and-reference": [
+        "SUBJECT: CALFRESH COST-OF-LIVING ADJUSTMENTS EFFECTIVE OCTOBER 1, 2026",
+        "SNAP INDIVIDUAL UTILITY ALLOWANCES DATED AUGUST 28, 2026, EFFECTIVE OCTOBER 1, 2026"
+      ],
+      "introduction": [
+        "Federal Fiscal Year (FFY) 2026 Cost-of-Living Adjustments (COLAs) for the period of October 1, 2026, through September 30, 2027"
+      ],
+      "maximum-allotments": [
+        "1 2 3 4 5 6 7 8 9-17 18+ $306 $562 $808 $1,023 $1,217 $1,463 $1,616 $1,841 $225 per additional member $3,887"
+      ],
+      "minimum-allotment": [
+        "The minimum benefit allotment amount increased from $24 to $25."
+      ],
+      "maximum-shelter-deduction": [
+        "increased from $744 to $769."
+      ],
+      "homeless-shelter-deduction": [
+        "The homeless shelter deduction increased from $198.99 to $205.66."
+      ],
+      "standard-deduction": [
+        "Household Size Standard Deduction 1 to 3 persons $217 4 persons $229 5 persons $268 6 or more persons $308"
+      ],
+      "standard-utility-allowance": [
+        "The SUA amount increased from $663 to $686 (Attachment I). A household that has heating and cooling costs separate from their rent or mortgage is eligible for the SUA."
+      ],
+      "limited-utility-allowance": [
+        "The LUA amount increased from $170 to $176 (Attachment I)."
+      ],
+      "telephone-utility-allowance": [
+        "The TUA amount increased from $20 to $21 (Attachment I)."
+      ],
+      "maximum-resource-limits": [
+        "The resource limit for households remains at $3,000.",
+        "is age 60 or older or is disabled increased to $4,750."
+      ],
+      "income-reporting-threshold": [
+        "The IRT is set at 130 percent of the federal poverty level (FPL) per household size."
+      ],
+      "attachment-i/net-income-100-percent": [
+        "Household Size Net Income 1 $1,330 2 $1,804 3 $2,277 4 $2,750 5 $3,224 6 $3,697 7 $4,170 8 $4,644 Each Additional Member +$474"
+      ],
+      "attachment-i/gross-income-separate-household-165-percent": [
+        "Household Size Gross Income 1 $2,195 2 $2,976 3 $3,757 4 $4,538 5 $5,319 6 $6,100 7 $6,881 8 $7,662 Each Additional Member +$781"
+      ],
+      "attachment-i/maximum-calfresh-allotments": [
+        "Household Size Allotment 1 $306 2 $562 3 $808 4 $1,023 5 $1,217 6 $1,463 7 $1,616 8 $1,841 9-17 $225 per additional member 18+ $3,887"
+      ],
+      "attachment-i/gross-income-semi-annual-reporting-130-percent": [
+        "Household Size Gross Income 1 $1,729 2 $2,345 3 $2,960 4 $3,575 5 $4,191 6 $4,806 7 $5,421 8 $6,037 Each Additional Member +$616"
+      ],
+      "attachment-i/gross-income-modified-categorical-eligibility-200-percent": [
+        "Household Size Gross Income 1 $2,660 2 $3,608 3 $4,554 4 $5,500 5 $6,448 6 $7,394 7 $8,340 8 $9,288 Each Additional Member +$948"
+      ],
+      "attachment-i/deduction": [
+        "Standard Deduction $217 (HH size 1-3) $229 (HH size 4) $268 (HH size 5) $308 (HH size 6+) Maximum Shelter Deduction $769 SUA $686 LUA $176 TUA $21 Homeless Household Shelter Allowance $205.66"
+      ],
+      "cf-11/introduction": [
+        "Effective October 1, 2026, State and Federal laws provide for the following:",
+        "The report must be made within 10 days after the change in income is known."
+      ],
+      "cf-11/maximum-allotments-and-income-reporting-thresholds": [
+        "Max $306 $562 $808 $1,023 $1,217 $1,463 $1,616 $1,841 $225 $3,887 IRT $1,729 $2,345 $2,960 $3,575 $4,191 $4,806 $5,421 $6,037 $616 $12,197"
+      ],
+      "cf-11/utility-allowances": [
+        "The Standard Utility Allowance (SUA) of $663.00 will increase to $686.00.",
+        "The Limited Utility Allowance (LUA) of $170 will increase to $176.00.",
+        "The Telephone Utility Allowance (TUA) of $20.00 will increase to $21.00."
+      ],
+      "cf-11/standard-deductions": [
+        "1 to 3 persons $217 4 persons $229 5 persons $268 6 or more persons $308"
+      ],
+      "cf-11/resource-limit-amounts": [
+        "HOUSEHOLD RESOURCE LIMIT ELDERLY/DISABLED HOUSEHOLD RESOURCE LIMIT $3,000 $4,750"
+      ],
+      "cf-11/shelter-deductions": [
+        "will increase from $744.00 to $769.00.",
+        "will increase from $198.99 to $205.66."
+      ]
+    },
+    "ca-cdss-acl-2026-26-04": {
+      "background": [
+        "CDSS established an SMD of $120.00",
+        "between $35.01 and $155.00 per month",
+        "An increased SMD of $150.00 was implemented via ACL No. 24-59 released on August 16, 2024 and effective October 1, 2024."
+      ],
+      "extension-details": [
+        "to continue operating the Project for the period beginning October 1, 2025, and ending September 30, 2029."
+      ],
+      "standard-medical-deduction-amount": [
+        "households who verify medical expenses within the range of $35.01 to $185.00 per month will receive a standard medical deduction of $150.",
+        "the previous range of $35.01 to $155.00, with an SMD of $120."
+      ],
+      "smd-eligibility-reference-table": [
+        "$35.00 a month and under Not eligible for medical deduction $35.01 to $185.00 a month Eligible for the SMD (i.e., $150.00) $185.01 a month and over Eligible to deduct actual expenses over $35.00 (i.e., $150.00+)"
+      ],
+      "verification": [
+        "(that can be averaged over 12 months) totaling $35.01 or more qualify"
+      ],
+      "standard-utility-allowance-offset": [
+        "The CDSS will continue to reduce the standard utility allowance (SUA) by $4 per month for all CalFresh households."
+      ],
+      "reporting-requirements": [
+        "Cost Neutrality Report Schedule Reporting Period Report Due Date October 1, 2024, to September 30, 2026 February 15, 2027 October 1, 2026, to September 30, 2028 February 15, 2029"
+      ]
+    },
+    "ca-cdss-acl-2026-26-04-approval-letter": {
+      "approval": [
+        "subject to the enclosed waivers effective October 1, 2025, through September 30, 2029."
+      ],
+      "standard-medical-expense-and-deduction": [
+        "to set a standard medical expense of $185 for elderly and/or disabled households.",
+        "will have the SMD of $150 (standard medical expense minus $35) applied at initial application or at recertification."
+      ],
+      "utility-allowance-offset": [
+        "(HCSUA) by $4 to offset the cost of this project."
+      ],
+      "approved-waivers/introduction": [
+        "in excess of $35 a month."
+      ],
+      "approved-waivers/statutory-waivers": [
+        "The Food and Nutrition Service (FNS) is waiving section 5(e)(5)(A) of the Act"
+      ],
+      "approved-waivers/regulatory-waivers": [
+        "which are changed by $25.01 or more.",
+        "that have changed by $25 or less"
+      ],
+      "general": [
+        "for a period of 4 years, effective October 1, 2025, through September 30, 2029.",
+        "The State will establish a standard medical expense of $185 a month",
+        "(HCSUA) by $4 to offset the increased cost"
+      ],
+      "evaluations": [
+        "Cost Neutrality Report with Annual Report October 1, 2025 – September 30, 2026 February 15, 2027",
+        "*If the State extends the Project",
+        "a random sample of 200 cases"
+      ],
+      "quality-control": [
+        "item #9 of the FNS-245, Supplemental Nutrition Assistance Program"
+      ],
+      "request-for-extension": [
+        "May 31, 2029 (4 months in advance of the end of the project period)",
+        "submit the last Annual Report by February 15, 2030."
+      ]
+    }
+  }
+}
