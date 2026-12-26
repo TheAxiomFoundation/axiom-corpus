@@ -1,0 +1,88 @@
+{
+  "manifest": "manifests/us-wy-manual-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-wy-manual-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-wy.md",
+  "documents": {
+    "wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10": "us-wy/manual/dfs/snap-power-policy-manual/table-i-snap-income-limits--edition-2026-10",
+    "wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap": "us-wy/manual/dfs/snap-power-policy-manual/907-allowable-expenses-deductions-for-snap",
+    "wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations": "us-wy/manual/dfs/snap-power-policy-manual/1100-snap-income-eligibility-tests-computations"
+  },
+  "scope": "us-wy/manual/2026-12-26-snap-fy2027-state-documents",
+  "rows": 30,
+  "provisions_sha256": "c821702c12368ecff5826fbc0d177b4aa673fb64ad44f9b31ae5848e0b447033",
+  "inventory_sha256": "6dd622ccc48d5773e3e33b716231c7f3cd3f2401d7344b8ad81027eff7fc9caa",
+  "coverage_sha256": "608472b43d120c27efbc789312638d69c682171b6891845899837128e8921b1e",
+  "expect": {
+    "wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10": {
+      "fy-2027": [
+        "October 1, 2026 – September 30, 2027 The maximum allowable gross and net income standards",
+        "1 $2195 $1729 $1330 $306 2 2976 2345 1804 562 3 3757 2960 2277 808 4 4538 3575 2750 1023 5 5319 4191 3224 1217",
+        "10 9224 7269 5592 2291 Each Additional Member +$781 +$616 +$474 +$225 up to 17 members (18+ members cap of $3887)",
+        "The standard deduction is $217 for AU sizes of 1-3, AU size of 4 is $229, AU size of 5 is $268, and AU size of 6 and above is $308.",
+        "The utilities only standard is $352. (two (2) utilities; not heating/cooling). Wyoming’s Standard Utility Allowance (SUA) is $528. The telephone only allowance is $59. The Homeless Shelter Deduction is $205.66.",
+        "Mileage reimbursement rate is $0.76 per mile. (implemented 9/15/2026)."
+      ]
+    },
+    "wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap": {
+      "907": [
+        "SNAP only - 7 CFR 273.9 | ARW, Chapter 1, Section 5"
+      ],
+      "a": [
+        "The standard SNAP deduction is based on Table I."
+      ],
+      "e": [
+        "a. Weekly - Multiply by 4.3; b. Bi-weekly - Multiply by 2.15; or c. Semi-monthly - Multiply by 2."
+      ],
+      "m": [
+        "Households that received a LIEAP payment that exceeds $20 in the current month or immediately preceding 12 months must contain an elderly or disabled member"
+      ],
+      "n": [
+        "Each Assistance Unit (AU) is allowed only one (1) of the following utility standard/deductions:",
+        "OR The AU that includes an elderly or disabled member has received a LIEAP payment that exceeds $20 in the current month or immediately preceding 12 months.",
+        "Utility Only Allowance (UOA) AT LEAST TWO (2) UTILITIES Includes electricity and fuel for purposes other than heating or cooling;",
+        "19. AU pays water and cell phone expenses and has no conventional telephone. UOA * 20. AU pays water expenses only.",
+        "automatically uses the correct standard. Medical Deductions: Click here for the Medical Handbook"
+      ],
+      "o": [
+        "Allow a medical deduction on current, not past due, medical expenses as follows:",
+        "that are in excess of $35 per month"
+      ],
+      "p": [
+        "Each eligible elderly and/or disabled individual with medical expenses greater than $175.00 has the option",
+        "$140.00 ($175.00 - $35.00 = $140.00)",
+        "Enter ME of $175 next to each eligible individual on DEMH"
+      ],
+      "s": [
+        "Allow the legally obligated (court ordered) child support actually paid by an assistance unit member"
+      ],
+      "question-1": [
+        "What does special training for service animals (i.e. dog, cat) mean?"
+      ]
+    },
+    "wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations": {
+      "1100": [
+        "SNAP - 7 CFR 273.9 and .10"
+      ],
+      "a": [
+        "Exempt the categorically eligible assistance unit from the gross and net income tests (see Section 502)."
+      ],
+      "b": [
+        "Table I: SNAP Income Limits FFY 2019 for the applicable assistance unit size."
+      ],
+      "c": [
+        "Divide the result by two (2), rounding up or down as appropriate.",
+        "multiplying the result from C(3) by 30%, rounding up.",
+        "will receive $16 when the result is $16 or less."
+      ],
+      "d": [
+        "Require the individual to meet the SNAP work requirements if the assistance unit chooses to receive SNAP only."
+      ]
+    }
+  }
+}

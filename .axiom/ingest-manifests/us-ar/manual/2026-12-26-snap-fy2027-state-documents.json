@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "ee2c68f5cea5704d31f6f1cc48b067f45b9f49dcf87f7d627e7b5de476dcc322"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "eeff13274de9fabf776b9bc1ae3e4b0bcc0a313004b321cfb1e2b157f338d1e6"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "718ccb4318f54deabd332f907601b8f95a730a309f8622955a635a40cc70b7cc"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ar-dhs-snap-basis-of-issuance-fy2027-appendix-d.pdf",
+      "sha256": "80f0cb6ad33b2c41d7a5c29648b65af39d244013920f8c13cc1c0ab41ee0cc2e"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ar-dhs-snap-basis-of-issuance-fy2027-exhibit-a.pdf",
+      "sha256": "80f0cb6ad33b2c41d7a5c29648b65af39d244013920f8c13cc1c0ab41ee0cc2e"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ar-dhs-snap-basis-of-issuance-fy2027-exhibit-b.pdf",
+      "sha256": "80f0cb6ad33b2c41d7a5c29648b65af39d244013920f8c13cc1c0ab41ee0cc2e"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/provenance/ar-dhs-snap-basis-of-issuance-fy2027-appendix-d.json",
+      "sha256": "2cc51a54846b30263fb249890e76f353e06161a1b33fc6bf34c9512c72cbd34f"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/provenance/ar-dhs-snap-basis-of-issuance-fy2027-exhibit-a.json",
+      "sha256": "24ea4af052b10f2d92e4b811962099d1e324b7ddde1440001d8ee128f921cdfa"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-26-snap-fy2027-state-documents/provenance/ar-dhs-snap-basis-of-issuance-fy2027-exhibit-b.json",
+      "sha256": "c4a56d59e958feb1da5dec84ac8798ce276c5d47dc8513006ed48e521ed57a0d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-ar-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-ar.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:31:27.957977+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "exUcGPfVhlT11EoO6wwkGB1I3LDJLzbrOU5lnph9Drdez172y0UJH+IjowBhYbcWWLKoRroFX2YEhVKXm2+dAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

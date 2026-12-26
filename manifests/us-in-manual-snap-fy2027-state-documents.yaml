@@ -1,0 +1,103 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10
+  jurisdiction: us-in
+  document_class: manual
+  citation_path: us-in/manual/dfr/snap-tanf-program-policy-manual-chapters/3000--edition-2026-10
+  title: 'Indiana SNAP/TANF Program Policy Manual, Chapter 3000: Eligibility Standards (October 2026 edition)'
+  source_url: https://www.in.gov/fssa/dfr/files/3000.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>\d{4}(?:\.\d{2}){2,4})\s+(?P<heading>(?!.*\.{5})[A-Z\d$].*)$
+    section_label_pattern: ^(?P<label>\d{4}(?:\.\d{2}){2,4})$
+    label_only_heading_pattern: ^(?!.*\.{5})[A-Z\d$].*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    ruled_table_rows:
+    - 3
+    - 6
+    paragraph_start_pattern: '^(?:•|o$|o\s|NOTE:|The resource limit is \$(?:3000|4750)|The standard amounts are|Effective \d|An ineligible alien/SSN|An AG will lose|Charts below list|Each Additional Member|(?:GROSS )?INCOME STANDARD$|MAXIMUM BENEFITS AG|Participating$|AG$|AG Size$|AG SIZE$|\d{1,2}$|MEMBER # |\(f\d\) \S)'
+  metadata:
+    primary_source: true
+    source_authority: Indiana Family and Social Services Administration, Division of Family Resources
+    document_subtype: agency_policy_manual_chapter
+    program: SNAP
+    programs:
+    - SNAP
+    - TANF
+    contains_snap_policy: true
+    source_discovery_group: us-in/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Chapter file that the State's server dates September 24, 2026, with the amounts of October 1, 2026
+    effective_start: '2026-10-01'
+    expression_date_note: 'October 1, 2026 is the day of the October amounts. Seven sections print it (see start_day_printed_in), for example ''AS OF 10/1/2026'' in 3020.00.00. 3010.05.05 prints no day, but the State''s list of changes (https://www.in.gov/fssa/dfr/files/SNAP-TANF-Transmittal2026.pdf, looked at on December 26, 2026) says of it ''Updated income standards effective 10/1/26''. Five sections print an older day for all they say (older_day_printed), and 3005.05.00 does so for its limit of $3000 (''effective 10/01/2024''). The other sections print no day: for them October 1, 2026 is the day of this edition and not a printed start, and all of them have the words of the copy of May 2026'
+    start_day_printed_in:
+      3005.05.00: $4750 ... effective 10/01/2026
+      3010.05.00: Following are the amounts effective 10/01/2026
+      3020.00.00: AS OF 10/1/2026
+      3025.10.00: Effective 10/01/2026, the following standard deduction figures apply
+      3025.15.00: $769 effective 10/01/2026
+      3025.15.05: Effective 10/1/2026
+      3050.05.00: maximum monthly SNAP benefits per AG effective 10/01/2026
+    older_day_printed:
+      3005.10.00: As of 7/1/2022
+      3010.15.00: effective 3/1/2026
+      3010.15.05: EFFECTIVE 3/1/2026 and, for the grants, EFFECTIVE 7/1/2025
+      3015.00.00: Effective 10/2008
+      3050.10.00: EFFECTIVE 7/1/2025
+    start_day_not_printed: 'in every section but the seven of start_day_printed_in, which print it, and 3010.05.05, for which the State''s list of changes gives it: there October 1, 2026 is the day of the edition, the one that the State''s file prints for its new amounts'
+    source_note: The same file is held by page, us-in/manual/dfr/snap-tanf-program-policy-manual-chapters/3000/page-1 to page-9 in the scope 2026-10-06-w6-tanf-ccdf-manual-in. These rows cut it by section, so that no section ends at the foot of a page
+    caveat: '3005.05.00 gives the higher resource limit to ''a member aged 65 or older''. Federal law says sixty (7 USC 2012(j)), and so do the federal memo of August 21, 2026 and sections 3440.45.00, 3445.25.00 and 3445.30.00 of chapter 3400; the copy of May 2026 had 60 here too. The list of changes names the change from 60 to 65 for 2205.05.05 and 2410.10.00 only. In 3020.00.00 the first amount of each line is the old one. Its head says ''FROM 5/1/2025 THROUGH 9/30/2026'', but the copy of May 2026 has the same amounts ''AS OF 10/1/2025'' and lower ones until 9/30/2025. The line of SUA 3 there can be read as if a telephone alone were enough; 3440.15.00 of chapter 3400 excludes that. 3010.05.05 names no month for its amounts. In 3010.15.05 the reader gives the two halves of the table''s head line by line; each half says: AG size, countable net income standard effective 3/1/2026, maximum grant amount effective 7/1/2025. That table has $5117 and $5590 for 9 and 10 people, 3010.05.00 has $5118 and $5592 for the same 100 percent of poverty. 3010.15.00 and 3010.15.05 speak of separate charts, but each prints one. The second table of 3050.10.00 is headed ''AG WITH RECIPIENT PARENT CHILDREN ONLY''. 3000.00.00 names a section 3006 that the chapter doesn''t have, and nothing in the text points to footnote f3. 3010.10.00 is reserved and has no text'
+    page_count: 9
+    source_sha256: f6d45f71c86bf7436488ae3db572c8c06bb7e407203e6d23625dbff8d43c3737
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-in/manual/dfr/snap-tanf-program-policy-manual-chapters/3000
+- source_id: us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10
+  jurisdiction: us-in
+  document_class: manual
+  citation_path: us-in/manual/dfr/snap-tanf-program-policy-manual-chapters/3400--edition-2026-10
+  title: 'Indiana SNAP/TANF Program Policy Manual, Chapter 3400: Budgeting and Benefit Calculation (October 2026 edition)'
+  source_url: https://www.in.gov/fssa/dfr/files/3400.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>\d{4}(?:\.\d{2}){2,4})\s+(?P<heading>(?!.*\.{5})[A-Z\d$].*)$
+    section_label_pattern: ^(?P<label>\d{4}(?:\.\d{2}){2,4})$
+    label_only_heading_pattern: ^(?!.*\.{5})[A-Z\d$].*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>INCOME LIMIT \(S\)|COOPERATION \(S\)|DISREGARD \(C\)|ASSISTANCE \(C\)|SPOUSE \(C\)|\(C\))$
+    paragraph_start_pattern: ^(?:•|o$|o\s|\d\.\s|EXAMPLE|NOTE:|Note:|Step [A-Z]|\(f\d+[a-zA-Z]?\) \S|Enter the amount of the income which|If the person has just begun|A single factor is not|For SNAP expenses which are not|For purposes of this provision, to|The following costs are allowed by|Dependent care expenses covered by payments|It is not necessary that the AG|In order to qualify for the SUA 2|A third option|The fourth SUA|There is never a prorating|Regarding cellular telephone service|At application, each AG must verify|Additionally, the shelter costs of|If the above stated criteria|The total amount of the medical expense|For elderly or disabled individuals who|Medical expenses and third party|Verification must show whether|If the person with the expense also|If a second billing for|If eligible, the individual’s spouse|218 divided by 31 \(|During the period an AG member is|Overpayment calculations involving|Qualifying individuals will have|For new applications, if the adjusted|The deeming calculations are discussed|When the above determination includes|When this disqualified person is a|When an individual is a sponsor|Countable educational income is prorated|Contractual income received other than|The Medicare Premium Part B|Expenses are only deductible if|An exception to this rule is|To figure the 2nd month|The monthly income considered available to|Sponsor \+ spouse’s total|Earned income deduction$|Countable earned income$|Total of countable earned and unearned|Gross income limit for sponsor’s|Total unearned deemed income from|All eligible one or two|If the calculation of benefits|Categorically eligible AGs not)
+    join_line_end_hyphens: true
+    text_replacements:
+      : o
+  metadata:
+    primary_source: true
+    source_authority: Indiana Family and Social Services Administration, Division of Family Resources
+    document_subtype: agency_policy_manual_chapter
+    program: SNAP
+    programs:
+    - SNAP
+    - TANF
+    contains_snap_policy: true
+    source_discovery_group: us-in/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Chapter file that the State's server dates November 20, 2026, with the minimum benefit of October 1, 2026
+    effective_start: '2026-10-01'
+    expression_date_note: 'Only 3445.40.00 prints a start day: ''the minimum benefit of $25 for ongoing months effective 10/01/2026''. For all other sections October 1, 2026 is the day of this edition and not a printed start. Their words were in force on that day: the State''s file of September 24, 2026, held by page in the scope 2026-10-06-w6-tanf-ccdf-manual-in, has them all but one, and 96 of the 99 sections have the words of the copy of May 2026. The one word is in 3445.60.00, ''Food and Nutrition Administration'', where the older file has ''Service''; the State''s list of changes (https://www.in.gov/fssa/dfr/files/SNAP-TANF-Transmittal2026.pdf, looked at on December 26, 2026) gives November/December 2026 for that change'
+    start_day_printed_in:
+      3445.40.00: at least the minimum benefit of $25 for ongoing months effective 10/01/2026
+    start_day_not_printed: 'in every section but 3445.40.00, which prints it: there October 1, 2026 is the day of the edition, the one that the State''s file prints for the new minimum benefit'
+    caveat: '3445.40.00 ends with categorically eligible groups over the net limit, ''which will be suspended''; 3445.15.00 suspends them only ''if not eligible for an allotment''. 3445.25.00 takes $35 off the medical expenses but has no step that takes the rest off the income; 3440.45.05 allows the amount over $35 in the budget. 3445.50.00 counts the whole income and expenses of an ineligible alien (added in April 2026, says the list of changes), but 3440.95.00 allows only a pro-rata share of the dependent care expenses that such a member pays. 3410.10.00 has a household report income that ''exceeds 130% of the gross income limit''; 130 percent of the poverty guidelines is itself that limit (3010.05.00 of chapter 3000). 3450.05.05 also gives a limit of 50 percent that starts after June 30, 2027. Cross-references that lead nowhere: ''items A and B of Section 3440.45.00'' in 3440.45.05 (that section has no letters), ''Section 3440.45.15'' in 3440.60.00, ''the programs designated above'' in 3435.00.00. Slips kept as printed: ''Number of days in may'' in 3445.40.05, ''not more that thirty-five (35%) percent'' in 3450.05.05, ''the total the total maximum benefit amount'' in 3450.40.10, ''the sponsor'' income'' in 3445.55.00, ''at least one-member'' in 3445.25.00, brackets that don''t close in 3400.00.00 (two), 3450.25.10 and footnote f8 of 3499.00.00, ''self- employment'', ''non- participating'', ''home- delivered'' with a space inside the line, and footnote f1 in 3499.00.00. The example in 3445.40.05 gives $84; $218 times 12 divided by 31 is $84.39. The heading of 3445.60.00 breaks after ''NON-'', so the row has ''NON- COOPERATION''. In 3450.40.05 the file has a sign of its own for three hollow list marks; it is stored as the letter o, as on the other pages. In the first example of 3430.00.00 two lists stand side by side; the row gives them line by line. 3450.05.00 is reserved and has no text'
+    page_count: 49
+    source_sha256: bd0388fae47b5acaf03df89010d04865b5ddb73be39cf7d1a30d223a4b0dddb5
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-in/manual/dfr/snap-tanf-program-policy-manual-chapters/3400

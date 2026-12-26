@@ -1,0 +1,19 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "manual",
+  "version": "2026-12-26-medicaid-magi-eligibility",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/manual/2026-12-26-medicaid-magi-eligibility.json", "sha256": "b157242b9697df7a25581512e63ce957739466c12e7b9f95ec9cc582e716cdc4", "size": 337},
+    {"path": "data/corpus/inventory/us-nc/manual/2026-12-26-medicaid-magi-eligibility.json", "sha256": "874eefa9359848d5e1a7fd6eafecf5021f56007fbb329957207aa136170eb010", "size": 95987},
+    {"path": "data/corpus/provisions/us-nc/manual/2026-12-26-medicaid-magi-eligibility.jsonl", "sha256": "d960b8d10847fc74933de17ce9d700c508af337fdde412fef4981d3ecb28a0fe", "size": 176016},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3235--edition-2018-12.pdf", "sha256": "c74ab7569aadf25105aab8afb862fffd03fe797b94c07ef2147c12d295208820", "size": 148541},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3236--edition-2023-12.pdf", "sha256": "1d3f44cd6676c385cd9223f81feff7bbaddf364ecfec5da63c6d2f6053d38513", "size": 220631},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3240--edition-2026-01.pdf", "sha256": "f34ce96a660b14471b54431bb140ab54b71d5426bcc58356802f1aca2ab482d6", "size": 195124},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3306--edition-2023-01.pdf", "sha256": "4c5650fa2696bf45de11888c94a0fea761e22e2954fa3ece51c17fdd1f5fe0dc", "size": 325906},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/provenance/us-nc-medicaid-ma-3235--edition-2018-12.json", "sha256": "9889a6a7f79a9175d9fdd75607c02678527e540beac079fe3177f20ad6cbae4c", "size": 576},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/provenance/us-nc-medicaid-ma-3236--edition-2023-12.json", "sha256": "e09b9395110a463c7ed3e89112529102c66f0908d18742836b63fef20876d232", "size": 889},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/provenance/us-nc-medicaid-ma-3240--edition-2026-01.json", "sha256": "6d9cfc627044a71931d1c54ab6b543871ec8bbe35200d0c1040dfdfff4011bab", "size": 534},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/provenance/us-nc-medicaid-ma-3306--edition-2023-01.json", "sha256": "f67a0d5de0353bee895bee55c358ec20b7d4909368e9c92b9be4d6eb557e7577", "size": 536}
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ak/manual/2026-12-26-snap-first-program-pages.json",
+      "sha256": "44f604a1ea2fed6fbb8dd0a837edce29e7276a6b57ea57ae33c1a1f359065af9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ak/manual/2026-12-26-snap-first-program-pages.json",
+      "sha256": "23fa702f5b43330e6e5b107632167b39134c92cbc3f13600aba6d3781531f1b1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ak/manual/2026-12-26-snap-first-program-pages.jsonl",
+      "sha256": "6914f19b6754549f42b3a55f61b26c5daffbc5ce63de1a7cc9f6bfcde8c1121d"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-602-602-2--edition-2026-10.html",
+      "sha256": "59afb523a7d69099fbb0bed445479f8918759474956e276243d791d18d16f032"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-602-604-2-e--sections-2026-10.html",
+      "sha256": "23284b576227afda444528a858ac38cb7e35abbaf29b39f3fff8ba78eee98be9"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-605-605-6--edition-2026-10.html",
+      "sha256": "eb41ff3810700f57d9f78b4454b52b815a213cda1fc0fd93dc1dfa43cf5ee1e8"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-addenda-addendum-4--sections-2026-10.html",
+      "sha256": "a7cd6987b35696a8d53d89f7361fbcf1c41801d788871794cef03dbe12cb97f7"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/official-documents/ak-dpa-snap-transmittals-previous-transmittals-2026-03-09-26.html",
+      "sha256": "3db7a607ad500dc7546eb229481add80b2a401d1501b8ef9415dfd2ec7866dfc"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/provenance/ak-dpa-snap-602-602-2--edition-2026-10.json",
+      "sha256": "5fcbe98621ccaacf0bb018e52f9c6c2f493100f1d6d04b639d1cc5e36b112356"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/provenance/ak-dpa-snap-602-604-2-e--sections-2026-10.json",
+      "sha256": "ae473beba1d43a6312ca40890beaa244cbf7d672b9ed8ae70e388ed80ffe6ba4"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/provenance/ak-dpa-snap-605-605-6--edition-2026-10.json",
+      "sha256": "37fabb8a685a70a0f808650df541fba3c2a8c8109d1d06bac4503b7011cee117"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/provenance/ak-dpa-snap-addenda-addendum-4--sections-2026-10.json",
+      "sha256": "c46d206d90b0cee7672f9d5928bf0a3aae6ef46167f21969d19b7adb200ba6d3"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-26-snap-first-program-pages/provenance/ak-dpa-snap-transmittals-previous-transmittals-2026-03-09-26.json",
+      "sha256": "a108e3956f96a84c58c80f7268a8861eb6b90060a38b3383a8bceac92ff560e7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-first-program-pages --manifest manifests/us-ak-manual-snap-first-program-pages.yaml (run note: docs/ingest-runs/2026-12-26-snap-first-program-pages-us-ak.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 32,
+    "missing_count": 0,
+    "provision_count": 32,
+    "source_count": 32
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:33:09.675398+00:00",
+  "jurisdiction": "us-ak",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "sCwRRt7o1xlFZLjoJRxZXvyVcdoicndHQvJ+OsKGUuN7nf6SqJHr1jp/4USj7cED6t/F2wu4hoLupA9EjtMMCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-first-program-pages"
+}

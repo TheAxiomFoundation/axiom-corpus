@@ -1,0 +1,100 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# Table I of October 2026 (downloaded December 26, 2026) and sections 907 and 1100, cut by their letters. The files of 907 and 1100 are the ones that
+# the scope 2026-09-11-wy-snap-manual-supersede holds: no new request. They print no start day; see expression_date_note. The rows of the
+# whole pages (900-extended-menu, 1100-extended-menu, table-i-snap-income-limits) stay as they are.
+documents:
+- source_id: wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/table-i-snap-income-limits--edition-2026-10
+  title: 'Wyoming SNAP and POWER Policy Manual: Table I: SNAP Income Limits (October 2026 edition)'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/table-i-snap-income-limits/
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: .entry-content
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    section_heading_pattern: '^(?=(?P<label>October 1, 20\d\d) [–-])(?=(?P<body>.*))(?P<heading>.*)$'
+    section_label_replacements:
+      October 1, 2026: fy-2027
+    stop_text_pattern: '^October 1, 2025 '
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: Wyoming Department of Family Services
+      program: SNAP
+      federal_program: SNAP
+      manual: SNAP and POWER Policy Manual
+      manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+      source_discovery_group: us-wy/manual/snap
+      discovered_via: manual-review:snap-completion-agent-queue
+    document_subtype: manual_table
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/table-i-snap-income-limits
+    edition: October 1, 2026 – September 30, 2027
+    effective_start: '2026-10-01'
+    effective_end: '2027-09-30'
+    source_last_modified: '2026-09-15'
+    source_sha256: 18c384d6f22d86749f456a601b744e2e981389f92759eb85d16624a4379f163b
+    caveat: 'As printed. Each line of the table is a line of the row, and its four amounts follow the size in the order of the heads: 165% of poverty (elderly/disabled), maximum gross at 130%, maximum net at 100%, Thrifty Food Plan maximum allotment. "up to 17 members (18+ members cap of $3887)" stands in the cell of the allotment only. The line "The standard medical deduction is $175 (for deductions in excess of $35)" names the expense that is entered, not the deduction: section 907 P.3 prints "$140.00 ($175.00 - $35.00 = $140.00)". The page gives the $25 minimum benefit for "categorically eligible" units only. "implemented 9/15/2026" is the day of the mileage rate, not of the table'
+    left_out: 'the links at the head of the page, the line "SNAP Income Allotments and Deductions" above the day, the table of October 1, 2025 to September 30, 2026 (held already) and the links to older tables'
+- source_id: wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/907-allowable-expenses-deductions-for-snap
+  title: 'Wyoming SNAP and POWER Policy Manual: 907 Allowable Expenses/Deductions for SNAP'
+  source_url: https://dfs.wyo.gov/accordions/snap-and-power-policy-manual-900-extended-menu/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: .content1570506730530
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    section_heading_pattern: '^(?=(?P<label>907(?= )|[A-S](?=\. )|Question 1(?=: )))(?=(?:907|[A-S]\.|Question 1:) (?P<body>.*))(?P<heading>[^:(]*)'
+    section_label_replacements: &letters {A: a, B: b, C: c, D: d, E: e, F: f, G: g, H: h, I: i, J: j, K: k, L: l, M: m, N: n, O: o, P: p, Q: q, R: r, S: s, Question 1: question-1}
+  metadata:
+    <<: *manual
+    document_subtype: manual_section
+    document_number: '907'
+    edition: no edition or day printed
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves the words: the whole of section 907 stands word for word in the page that the corpus read on that day. The State gives no day for the rule, which may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 61f5dfe6b186a4f4364d332dffd8aca56fba1641b5781aa5e5f983c227540804
+    later_edition_note: 'a later text of the page has other words in O and in P 1, 4 and 6: one standard medical deduction for the household. That text is not in this copy; the run note names its day'
+    caveat: 'As printed, slips too: "an deduction" (F), "the assistant unit" (H c), "pro- rated" (K, L), "which includes" for two units (N, example 8), "AUs main heating source" (N, examples 9 and 10), "child that go" (R 4), "eligible to used" (S 5). Four headings of the page stand at the end of the row before the paragraph they belong to: "Medical Deductions: Click here for the Medical Handbook" (end of n, belongs to O), "Standard Medical Deduction (SMD) and Actual Medical Deduction" (end of o, belongs to P), "Dependent Care Expense" (end of p, belongs to Q), "Child Support Payment Deduction" (end of r, belongs to S). Row n: each line of the utility chart is a line, its three columns in the order type of deduction, if AU pays for, special considerations; the first line of the chart has two conditions joined by OR. In the 27 examples the last two columns are the standard and the amount, "*" is explained in the last note, example 3 prints no amount mark, and example 20 prints a blank to fill in. The amounts of the standards stand in Table I'
+    list_numbers_note: 'in M the browser draws the numbers of the list, so they stand in no row: 1 "As it is known to the agency", a "A household that does not contain an elderly or disabled member", b "If the household does not include an elderly or disabled individual". All other letters and numbers are typed'
+    links_note: 'the words "Click here" are links: pass-through expenses, https://dfs.wyo.gov/about/policy-manuals/snap-power-policy-manual/purchasing-and-preparing-food-separately-and-pass-through-rent-mortgage-monies-7-21-14/; policy memo on telephones, https://drive.google.com/file/d/1AOpIvy3nSVZUF5sxYymaEMUp7Neg4q7-/view; Medical Handbook, https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/medical-handbook/; TPQY example, https://drive.google.com/file/d/1O-t5h0Uk5xwxoN4Z8woOoDhXiaIRLuDp/view'
+- source_id: wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/1100-snap-income-eligibility-tests-computations
+  title: 'Wyoming SNAP and POWER Policy Manual: 1100 SNAP Income Eligibility Tests/Computations'
+  source_url: https://dfs.wyo.gov/accordions/snap-and-power-policy-manual-1100-extended-menu/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: .content1570429171522
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    section_heading_pattern: '^(?=(?P<label>1100(?= )|[A-D](?=\. )))(?=(?:1100|[A-D]\.) (?P<body>.*))(?P<heading>[^:(]*)'
+    section_label_replacements: *letters
+  metadata:
+    <<: *manual
+    document_subtype: manual_section
+    document_number: '1100'
+    edition: no edition or day printed
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves the words: the whole of section 1100 stands word for word in the page that the corpus read on that day. The State gives no day for the rule, which may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 108393c7b7535e9ee556142f0d5704a1af9fc799a3a0e1ffcf69e7ecfe6093aa
+    caveat: 'As printed, old words and amounts too. B 4, C 2 h, C 4 and C 7 point to Table I by the name of an old fiscal year; Table I in force has other amounts. The $16 of C 9 is the minimum benefit of an earlier year; the edition of Table I in this scope prints $25. C 2 f says "rounding up or down as appropriate" and does not say what holds at exactly half a dollar'

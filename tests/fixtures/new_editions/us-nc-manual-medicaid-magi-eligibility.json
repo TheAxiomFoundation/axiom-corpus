@@ -1,0 +1,92 @@
+{
+  "scope": "us-nc/manual/2026-12-26-medicaid-magi-eligibility",
+  "manifest": "manifests/us-nc-manual-medicaid-magi-eligibility.yaml",
+  "rows": 28,
+  "provisions_sha256": "d960b8d10847fc74933de17ce9d700c508af337fdde412fef4981d3ecb28a0fe",
+  "inventory_sha256": "874eefa9359848d5e1a7fd6eafecf5021f56007fbb329957207aa136170eb010",
+  "coverage_sha256": "b157242b9697df7a25581512e63ce957739466c12e7b9f95ec9cc582e716cdc4",
+  "expect": {
+    "us-nc-medicaid-ma-3306--edition-2023-01": {
+      "i": [
+        "D. A 5% income disregard is applied when the applicant/beneficiary’s income exceeds the highest comprehensive full Medicaid program income limit or NCHC limit"
+      ],
+      "iii": [
+        "1) Tax filer – an individual who expects to file a tax return for the taxable year;",
+        "2) A child under the age of 19 is living with parents who do not expect to file a joint tax return. This may include a stepparent.",
+        "3. When determining the family size of a household containing at least one pregnant woman, each pregnant woman is counted as herself plus one.",
+        "Samantha x x x +1 4"
+      ],
+      "iv": [
+        "Alimony court judgement agreements dated on or after January 1, 2019",
+        "W-2G or earning statement."
+      ],
+      "v": [
+        "A. When using a tax household, do not count income of tax dependents unless they expect to file a tax return.",
+        "count income of child under 19 and of all siblings under age 19 for all of them."
+      ],
+      "vi": [
+        "VI. MAGI BUDGETING The budgeting process begins after the household composition has been determined",
+        "| Adult – age 19 or older |"
+      ],
+      "vii": [
+        "3. If the income is received annually or from self-employment, the base period is 12 months or the number of months in operation if less than 12 months."
+      ],
+      "viii": [
+        "Do not round.",
+        "a. If received weekly, multiply by 4.3 b. If received biweekly, multiply by 2.15 c. If received semi-monthly, multiply by 2 d. If received quarterly, divide by 3 e. If received monthly, use the monthly gross f. If received semi-annually, divide by 6 g. If received annually, divide by 12"
+      ],
+      "ix": [
+        "A 5% income disregard is applied only if an applicant/beneficiary’s income exceeds the highest comprehensive Medicaid program income limit for that individual.",
+        "D. The 5% income disregard is applied if income exceeds the NCHC limit."
+      ]
+    },
+    "us-nc-medicaid-ma-3240--edition-2026-01": {
+      "i": [
+        "MAFN will no longer be an option for pregnant women effective 4/1/2022."
+      ],
+      "ii": [
+        "a. Income must be equal to or below 196% of the Poverty Income Level for the household.",
+        "For budgeting purposes, if no number is indicated, assume that only one child is expected.",
+        "Refer to MA-3306, Modified Adjusted Gross Income (MAGI) policy.",
+        "always include the unborn(s) in their household when determining eligibility.",
+        "they are counted as one. Do not include the unborn(s)."
+      ],
+      "iv": [
+        "The pregnant woman is eligible for retroactive coverage for the 3 months prior to the month of application"
+      ],
+      "v": [
+        "2. The beneficiary moves out of state. See B.4 above."
+      ]
+    },
+    "us-nc-medicaid-ma-3235--edition-2018-12": {
+      "page-1": [
+        "CARETAKER RELATIVES/ KINSHIP REVISED 12/18/18 I. Parents/Caretaker Relatives, and the spouse of such parent or caretaker relative",
+        "A. A child is under age 18, and",
+        "B. When the child spends equal time with both parents; neither parent can receive Medicaid as a parent/caretaker relative",
+        "consider the parent receiving the child support to be the primary caretaker"
+      ],
+      "page-2": [
+        "Verification of kinship is needed only if questionable."
+      ],
+      "page-3": [
+        "Verification of living arrangement is needed only if questionable."
+      ]
+    },
+    "us-nc-medicaid-ma-3236--edition-2023-12": {
+      "i": [
+        "individuals aged 19 and under age 65 who have income at or below 133% of the Federal Poverty Level (FPL)."
+      ],
+      "iii": [
+        "1. The maximum household gross income must be at or below 133% of the Federal Poverty Level (FPL) for the MAGI household size.",
+        "1. Be age 19 or over and under age 65, 2. Not pregnant, 3. Not entitled to or enrolled in Medicare benefits under Part A and/or B,",
+        "5. If the a/b is a parent/caretaker of a child living in the home under age 21, the child must be currently enrolled in one of the following:"
+      ],
+      "iv": [
+        "3. MAGI Adult Group eligibility can begin no earlier than December 1, 2023."
+      ],
+      "vi": [
+        "Refer to IV above for recertification procedures."
+      ]
+    }
+  }
+}
