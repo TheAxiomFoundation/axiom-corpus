@@ -20,7 +20,7 @@ SCOPES = {
     "us/guidance/2026-12-26-ssa-determinations-2027": (
         "us-ssa-determinations-2027-federal-register-parts",
         27,
-        "80c6bce85169284af578d74fde9829a31a73cb26fa3a3d6dd1ca5904fa563bd7",
+        "6f04a62184ceccf01884dca113098f97bd3be886f96802972df5d2581477a792",
     ),
     "us/guidance/2026-12-26-medicare-part-b-premiums-2027": (
         "us-cms-part-b-premiums-2027",
@@ -177,3 +177,4 @@ def test_words_that_stand_in_no_text_are_in_the_notes() -> None:
     assert len(earnings) == 3
     for path in earnings:
         assert notes[path]["source_note"].startswith("Two rows for this one determination:")
+        assert "under SUPPLEMENTARY INFORMATION on page 1" in notes[path]["source_note"]

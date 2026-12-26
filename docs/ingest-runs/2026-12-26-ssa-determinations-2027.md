@@ -1,4 +1,4 @@
-# 2026-12-26: Social Security determinations for 2027, one row for each
+# 2026-12-26: Social Security determinations for 2027, cut by determination
 
 Scope: `us/guidance/2026-12-26-ssa-determinations-2027`, 27 rows, 20 of them with text. Manifest:
 `manifests/us-ssa-determinations-2027-federal-register-parts.yaml`.
@@ -33,12 +33,15 @@ prints each heading on lines of its own.
 - **Retirement earnings test.** The amounts are for tax years ending in calendar year 2027. Only the first page
   of the notice says so, so its sentence is the row `tax-years` beside the computation. This determination
   therefore has two rows, and their `source_note` says which is which. January 1, 2027 is the first day of that
-  calendar year. The contribution and benefit base is for tax years beginning in 2027.
+  calendar year. The contribution and benefit base is for remuneration paid in 2027 and self-employment income
+  earned in tax years beginning in 2027.
 - **The first document** has December 1, 2026, the day of the title II increase. Two of its rows also name the
   SSI rates, which count for January 2027, and other amounts for 2027. The `effective_date_note` says which is
   which.
-- The rest of the summary on the first page repeats amounts with different days. It is left out here and stands
-  in the row of the whole notice.
+- **Page 1** also gives amounts in short, with different days. The SUMMARY has the cost-of-living increase and the
+  wage index. Two numbered lists under SUPPLEMENTARY INFORMATION have the others: what the increase raises, and
+  what the wage index affects. Only item (2) of the second list is a row here (`tax-years`). The rest is left out
+  and stands in the row of the whole notice.
 - The sub-headings of the wage-indexed part repeat words of the main headings. So only bold lines open a row
   there. The PDF is stored once for each of the seven entries.
 - The page breaks one web address at a line end; the row has it in one piece (`ProgData/tableForm.html`).
