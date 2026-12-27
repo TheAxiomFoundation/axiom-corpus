@@ -59,8 +59,8 @@ All are described in `docs/corpus-pipeline.md`.
   Submission" and "Reinstating from the Date the Household Provides the Information". They are
   one unit; the second title stands in its text.
 - Sentences that run over a page end: with the notes after the other text of the page, a note or
-  a table cut 33 of them. Four are still cut: 4.6.1.F (page 621), 5.5.7.B.2 (756) and 5.5.35.C
-  (770) by a small table, and 18.2.1 (1422) by a note at the top of the next page.
+  a table cut 33 of them. Two are still cut, by a small table: 5.5.7.B.2 (page 756) and 5.5.35.C
+  (770).
 - No path opens twice.
 
 ## Sections whose text lacks something

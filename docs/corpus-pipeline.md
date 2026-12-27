@@ -819,18 +819,23 @@ extraction:
   by a person. The section carries `metadata.section_number_from_picture: true`. The list
   must be complete: extraction stops if a picture 5 to 30 points high on any page of the
   document belongs to no entry, or if an entry has no picture. Numbers must rise from entry
-  to entry, on a page too, and a title can't have the dots or the page number of a contents
-  list. What the code can't do: read the number (whoever writes the entries compares each one
-  with the printed page), see a heading in a picture higher than 30 points, or check a
-  document that doesn't have the key.
+  to entry (digits before letters, Z before AA), the headings of a page must stand in that
+  order, and a title can't have the dots or the gaps of a contents list. What the code can't
+  do: read the number or a pictured title (whoever writes the entries compares each one with
+  the printed page), see that a number is left out or comes before a number that the text
+  has, see a heading in a picture higher than 30 points, or check a document that doesn't
+  have the key.
 - `lines_under_printed_heading: true` is for a PDF that draws boxed notes after the rest of
   the page. Read in that order a note falls into the last section of its page. With the key
   each line goes under the heading that the page prints above it. Under one heading, a group
   of lines drawn late goes to the strip where the page prints it, if no other line stands
-  beside it. A note beside other text ("NOTE", "EXCEPTION", "EXAMPLE") goes between two
-  paragraphs, not into a list, and not into a sentence that runs on to the next page. All
-  other lines keep the order in which the page draws them, so the columns of a table don't
-  change. A small table without such a label can still cut a sentence at a page end. A
+  beside it. A note ("NOTE", "EXCEPTION", "EXAMPLE") with text beside it, or in the middle of
+  a sentence, goes between two paragraphs. It goes behind the paragraph beside its top, or
+  behind the list there, and before a paragraph that runs on to the next page. Between the
+  items of a list it goes only if the page has nothing else there. All other
+  lines keep the order in which the page draws them, so the columns of a table don't change.
+  A small table without such a label can still cut a sentence at a page end, and the order
+  of a note and the paragraph beside it is the reader's, not the page's. A
   bold line with another line beside it is the head of a table column, not a further line of
   the title above it. If a heading stands at the foot of a page and its text on the next,
   `metadata.heading_page` has the page of the heading, before `page_start`. The key takes

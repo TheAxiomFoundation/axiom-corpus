@@ -8,7 +8,11 @@ import pytest
 import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
-from axiom_corpus.corpus.documents import _extract_blocks, extract_official_documents
+from axiom_corpus.corpus.documents import (
+    _extract_blocks,
+    _pictured_section_numbers,
+    extract_official_documents,
+)
 
 SECTIONS = {
     "segmentation": "labeled_sections",
@@ -195,6 +199,44 @@ def test_a_note_on_a_page_without_a_heading() -> None:
     ]
 
 
+FLOW = [START[0], (80, "Step 1. Add it."), (200, "Step 2. Take it."), (300, "Step 3. Stop.")]
+
+
+def test_a_note_across_the_page_goes_behind_the_sentence_it_cuts() -> None:
+    lines = [START[0], (80, "Send a proper"), (140, "notice."), (170, "Then stop.")]
+    content = pdf([*lines, (110, "NOTE: Not now.")])
+    assert texts(content, lines_under_printed_heading=True) == [
+        ("1.1 SCOPE", "Send a proper notice. NOTE: Not now. Then stop.")
+    ]
+
+
+@pytest.mark.parametrize("second", ["NOTE: Not two.", "Not two."])
+def test_two_texts_drawn_one_after_the_other_go_to_two_places(second: str) -> None:
+    content = pdf([*FLOW, (110, "NOTE: Not one."), (240, second)])
+    assert texts(content, lines_under_printed_heading=True) == [
+        (
+            "1.1 SCOPE",
+            f"Step 1. Add it. NOTE: Not one. Step 2. Take it. {second} Step 3. Stop.",
+        )
+    ]
+
+
+def test_a_note_keeps_to_its_side_of_a_title_without_a_number() -> None:
+    lines = [START[0], (80, "Add rent."), (120, "\u27a2 Boarders"), (150, "Add board.")]
+    content = pdf([*lines, (82, "SHARED HOME EXCEPTION: None.", False, 300)])
+    (_heading, body), *_ = texts(content, lines_under_printed_heading=True)
+    assert body.startswith("Add rent. SHARED HOME EXCEPTION: None. ")
+    assert body.endswith("Boarders Add board.")
+
+
+def test_a_note_at_the_page_end_goes_before_the_words_that_open_a_list() -> None:
+    lines = [START[0], (80, "Add it."), (110, "He must be:"), (140, "a. Old, and"), (170, "b. A")]
+    content = pdf([*lines, (150, "NOTE: Not now.", False, 300)], [(60, "resident.")])
+    assert texts(content, lines_under_printed_heading=True) == [
+        ("1.1 SCOPE", "Add it. NOTE: Not now. He must be: a. Old, and b. A resident.")
+    ]
+
+
 def test_a_note_does_not_cut_a_list() -> None:
     items = [(80, "Count:"), (110, "a. One"), (130, "b. Two"), (160, "Then stop.")]
     content = pdf([START[0], *items, (82, "NOTE: Not now.", False, 300)])
@@ -310,7 +352,8 @@ def test_one_number_for_two_titles_is_refused() -> None:
         ([(1, "1.2.1", "A"), (1, "1.2", "B")], "'1.2' doesn't follow the number before it"),
         ([(1, "1.2.A", "A"), (1, "1.2.1", "B")], "'1.2.1' doesn't follow the number before it"),
         ([(2, "1.2", "A"), (1, "1.3", "B")], "in the order of the pages"),
-        ([(1, "1.2", "INCOME ........ 165")], "dots or page of a contents list"),
+        ([(1, "1.2", "INCOME .. iv")], "dots or gaps of a contents list"),
+        ([(1, "1.2.AA", "A"), (1, "1.2.Z", "B")], "'1.2.Z' doesn't follow the number before it"),
     ],
 )
 def test_a_list_out_of_order_or_with_a_contents_line_is_refused(
@@ -322,6 +365,20 @@ def test_a_list_out_of_order_or_with_a_contents_line_is_refused(
     ]
     with pytest.raises(ValueError, match=message):
         blocks(LONG, section_numbers_in_pictures=value)
+
+
+def test_numbers_can_rise_in_all_ways_that_a_manual_has() -> None:
+    numbers = ["1.2.1", "1.2.A", "1.2.Z", "1.2.AA", "A.1", "B.1"]
+    entries = [
+        {"page": 1, "number": number, "title": "RATES FOR 2026", "picture_rows": [100]}
+        for number in numbers
+    ]
+    assert [
+        entry.number
+        for entry in _pictured_section_numbers(
+            SECTIONS | {"section_numbers_in_pictures": entries}, supported=True
+        )
+    ] == numbers
 
 
 def test_headings_in_another_order_than_the_page_are_refused() -> None:

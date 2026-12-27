@@ -104,6 +104,13 @@ def test_the_parts_of_chapter_24_have_their_own_units(rows: dict[str, dict[str, 
         # The page prints a note beside the first sentence, and the second runs over the page.
         ("chapter-1/1.2.1.A", "at the scheduled time, he must be seen on that day"),
         ("chapter-4/4.4.2.B.6", "a lump sum or prorated over the certification period."),
+        # The page prints the note across the page in the middle of the sentence.
+        ("chapter-6/6.3.4", "from the SNAP assistance group after proper notice."),
+        # Two notes that the file draws one after the other belong to two steps.
+        ("chapter-4/4.14.4.D.5", "continue. Step 12: Subtract the maximum"),
+        # The note belongs to the title before.
+        ("chapter-4/4.4.4.D.2", "Deductions from Boarder Income When the household"),
+        ("chapter-26/26.6.4.B", "impairment. The client must be: o Disabled, but not blind"),
     ],
 )
 def test_a_note_does_not_cut_a_sentence(

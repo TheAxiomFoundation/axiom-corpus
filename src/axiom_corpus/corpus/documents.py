@@ -4136,9 +4136,12 @@ def _under_printed_headings(
     ]
 
 
-_NOTE_LABEL = re.compile(r"\W?(?:NOTE|EXCEPTION|EXAMPLE|Note|Exception|Example)\b")
-_LIST_MARK = re.compile(r"[•▪➢o](?:\s|$)|\(?\w{1,2}[.)]\s")
-_SENTENCE_END = re.compile(r"[.;!?][)”\"’]*\s*$")
+_NOTE_LABEL = re.compile(
+    r"\W?(?:[A-Z][A-Z-]+ ){0,3}(?:NOTE|EXCEPTION|EXAMPLE|Note|Exception|Example)\b"
+)
+_LIST_MARK = re.compile(r"[•o](?:\s|$)|\(?\w{1,2}[.)]\s")
+_SENTENCE_END = re.compile(r"[.:;!?][)”\"’]*$")
+_OPEN_END = re.compile(r"(?:,|\b(?:an?|the|of|to|and|or|for|in|on|with|by|from|that))$")
 
 
 def _with_notes_between_paragraphs(
@@ -4146,28 +4149,49 @@ def _with_notes_between_paragraphs(
 ) -> list[tuple[str, int, tuple[float, float] | None]]:
     """Put boxed notes, which the file draws late, between the paragraphs around them.
 
-    Left at the end, a note cuts a sentence that runs on to the next page. A group of lines
-    starts where the file goes back up the page. If no other line stands beside the group, it
-    goes to the strip where the page prints it. Else it can be a column of a table, which
-    stays where it is, or a note with text beside it. A group that comes after the lowest line
-    and starts with a note's label goes behind the paragraph beside its top, but not into a
-    list. If that paragraph runs on to the next page, the note goes before it. The lines of a
-    group keep their order.
+    Left at the end, a note cuts a sentence that runs on to the next page. A late group of
+    lines starts where the file goes back up the page, and again at a note's label, or where
+    the page prints other text in between. If no other line stands beside the group, it goes
+    to the strip where the page prints it, but not into a sentence. Else it can be a column
+    of a table, which stays where it is, or a note with text beside it. A group that comes
+    after the lowest line and starts with a note's label goes behind the paragraph beside its
+    top, but not into a list. If that paragraph runs on to the next page, the note goes
+    before it. The lines of a group keep their order.
     """
     boxes = [extent or (0.0, 0.0) for _line, _style, extent in lines]
+    texts = [line.strip() for line, _style, _extent in lines]
     if not boxes:
         return lines
     lowest = max(range(len(boxes)), key=lambda place: (boxes[place][1], -place))
 
-    def beside(one: list[int], other: list[int]) -> bool:
+    def beside(one: Iterable[int], other: Iterable[int]) -> bool:
         return any(_stand_beside(boxes[a], boxes[b]) for a in one for b in other)
+
+    def text_between(group: list[int], place: int) -> bool:
+        before = range(group[0])
+        return not beside((group[-1], place), before) and any(
+            boxes[other][0] >= boxes[group[-1]][1] - _LINE_SLACK
+            and boxes[other][1] <= boxes[place][0] + _LINE_SLACK
+            for other in before
+        )
+
+    def runs_on(before: int, after: int) -> bool:
+        """Whether a sentence goes from one line to the next one."""
+        if _SENTENCE_END.search(texts[before]) or _LIST_MARK.match(texts[after]):
+            return False
+        return bool(re.match(r"[a-z\d]", texts[after]) or _OPEN_END.search(texts[before]))
 
     groups: list[list[int]] = []
     for place in range(len(lines)):
-        if groups and boxes[place][0] >= boxes[place - 1][0] - _LINE_SLACK:
-            groups[-1].append(place)
-        else:
+        if (
+            not groups
+            or boxes[place][0] < boxes[place - 1][0] - _LINE_SLACK
+            or len(groups) > 1
+            and (_NOTE_LABEL.match(texts[place]) or text_between(groups[-1], place))
+        ):
             groups.append([place])
+        else:
+            groups[-1].append(place)
         while (
             len(groups) > 1
             and (groups[-1][0] <= lowest or groups[-2][0] > lowest)
@@ -4175,30 +4199,36 @@ def _with_notes_between_paragraphs(
         ):
             groups[-2:] = [groups[-2] + groups[-1]]
     order: list[int] = []
+    notes: set[int] = set()
     for group in groups:
         top = min(boxes[place][0] for place in group)
         bottom = max(boxes[place][1] for place in group)
         below = [n for n, place in enumerate(order) if boxes[place][0] >= bottom - _LINE_SLACK]
         above = [n for n, place in enumerate(order) if boxes[place][1] <= top + _LINE_SLACK]
         at = min(below, default=len(order))
-        if len(above) + len(below) != len(order) or max(above, default=-1) > at:
+        free = len(above) + len(below) == len(order) and max(above, default=-1) < at
+        if not free or (0 < at < len(order) and runs_on(order[at - 1], order[at])):
             at = len(order)
-            if group[0] > lowest and _NOTE_LABEL.match(lines[group[0]][0]):
+            if _NOTE_LABEL.match(texts[group[0]]) and (free or group[0] > lowest):
+                text = [place for place in order if place not in notes]
                 paragraphs = [
-                    n
-                    for n in range(1, len(order))
-                    for before, box in [(boxes[order[n - 1]], boxes[order[n]])]
-                    if box[0] - before[1] > (box[1] - box[0]) / 2
+                    after
+                    for before, after in zip(text, text[1:], strict=False)
+                    if boxes[after][0] - boxes[before][1] > (boxes[after][1] - boxes[after][0]) / 2
+                    and not runs_on(before, after)
                 ]
-                behind = [
-                    n
-                    for n in paragraphs
-                    if boxes[order[n]][0] >= top and not _LIST_MARK.match(lines[order[n]][0])
-                ]
+                starts = [place for place in paragraphs if not _LIST_MARK.match(texts[place])]
+                behind = [place for place in starts if boxes[place][0] >= top]
+                runs_over = ends_page and (
+                    texts[text[-1]].endswith(":") or not _SENTENCE_END.search(texts[text[-1]])
+                )
                 if behind:
-                    at = behind[0]
-                elif ends_page and paragraphs and not _SENTENCE_END.search(lines[order[-1]][0]):
-                    at = paragraphs[-1]
+                    at = order.index(behind[0])
+                elif runs_over and paragraphs:
+                    # Only a list can go behind the item beside the note.
+                    items = [place for place in paragraphs if boxes[place][0] >= top]
+                    at = order.index(starts[-1] if starts else (items or paragraphs[-1:])[0])
+                notes.update(group)
         order[at:at] = group
     return [lines[place] for place in order]
 
@@ -8902,26 +8932,20 @@ def _pictured_section_numbers(
         raise ValueError(f"{key} gives one number to two titles")
     if [entry.page for entry in entries] != sorted(entry.page for entry in entries):
         raise ValueError(f"{key} must name the headings in the order of the pages")
+    # Digits before letters, and Z before AA.
     ranks = [
         [
-            (part.isdigit(), int(part) if part.isdigit() else part)
+            (0, int(part), "") if part.isdigit() else (1, len(part), part)
             for part in entry.number.split(".")
         ]
         for entry in entries
     ]
     for before, after, entry in zip(ranks, ranks[1:], entries[1:], strict=False):
-        first = next(
-            (n for n, (a, b) in enumerate(zip(before, after, strict=False)) if a != b), None
-        )
-        if first is None:
-            rises = len(before) < len(after)
-        else:
-            rises = before[first][0] == after[first][0] and before[first][1] < after[first][1]  # type: ignore[operator]
-        if not rises:
+        if before >= after:
             raise ValueError(f"{key}: {entry.number!r} doesn't follow the number before it")
-    filled = [entry.title for entry in entries if re.search(r"\.{3}|\s\d+$|\s{2}", entry.title)]
+    filled = [entry.title for entry in entries if re.search(r"\.{2}|\s{2}", entry.title)]
     if filled:
-        raise ValueError(f"{key}: a title can't have the dots or page of a contents list: {filled}")
+        raise ValueError(f"{key}: a title can't have the dots or gaps of a contents list: {filled}")
     return entries
 
 
