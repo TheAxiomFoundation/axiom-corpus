@@ -224,6 +224,15 @@ scopes:
       - path: us-nm/regulation/nmac/8/139/650
         reason: repealed
         note: "Repealed NMAC part: the page holds a repeal notice and filing history and no operative provisions"
+  - scope: us-nm/regulation/2026-07-17-nm-snap-regulations-r2026-12-28-section-dates
+    run_note: docs/ingest-runs/2026-12-28-us-nm-nj-section-history-dates.md
+    nodes:
+      - path: us-nm/regulation/nmac/8/139/640
+        reason: repealed
+        note: "Repealed NMAC part: the page holds a repeal notice and filing history and no operative provisions"
+      - path: us-nm/regulation/nmac/8/139/650
+        reason: repealed
+        note: "Repealed NMAC part: the page holds a repeal notice and filing history and no operative provisions"
   - scope: us-ny/regulation/2026-07-17-ny-snap-regulations
     run_note: docs/ingest-runs/2026-10-13-hollow-document-root-audit.md
     nodes:

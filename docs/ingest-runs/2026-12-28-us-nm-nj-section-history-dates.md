@@ -57,6 +57,12 @@ still accepts that day on them. The rows without a text are 33 in New Mexico and
 - Seven of the nine landed New Jersey rows print a day, from 1983 to 2007. They get it when their modules are
   encoded again.
 
+## Empty parts
+
+New Mexico's parts 8.139.640 and 8.139.650 are repealed, and their pages hold a repeal notice without a rule. The
+predecessor lists them in `manifests/reviewed-empty-nodes.yaml`; this scope has the same two entries, because it has
+the same text.
+
 ## What a release has to do
 
 A release takes each scope in place of its predecessor, never both.
