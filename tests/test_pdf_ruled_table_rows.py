@@ -453,6 +453,112 @@ def test_a_table_goes_on_under_the_page_number_of_the_next_page() -> None:
     ]
 
 
+def two_pages() -> tuple[bytes, dict[str, Any]]:
+    """Two pages that draw their table last, and the keys that put both in their places."""
+    document = fitz.open()
+    drawn_last("1. One", SHORT, "First end.", document=document)
+    content = drawn_last("2. Two", OTHER, "Second end.", document=document)
+    entries = [
+        {"page": 1, "last_row": "B $2", "after": "1. One", "before": "First end."},
+        {"page": 2, "last_row": "D $4", "after": "2. Two", "before": "Second end."},
+    ]
+    return content, {"ruled_table_rows": [1, 2], "place_ruled_tables": entries}
+
+
+def test_each_named_page_gets_its_own_tables() -> None:
+    content, keys = two_pages()
+    assert bodies(content, ruled_table_rows=[1, 2]) == [
+        "First end.\n\nA $1\nB $2",
+        "Second end.\n\nC $3\nD $4",
+    ]
+    assert bodies(content, **keys) == [
+        "A $1\nB $2\n\nFirst end.",
+        "C $3\nD $4\n\nSecond end.",
+    ]
+    with pytest.raises(ValueError, match="a page of ruled_table_rows, .*'last_row': 'D .4'"):
+        bodies(content, **keys | {"ruled_table_rows": [1]})
+
+
+def test_a_table_that_changes_the_lines_after_it_stops_the_extraction() -> None:
+    document = fitz.open()
+    lines = ("1. Eligibility Notices", "Rates.", "1. Eligibility")
+    drawn_last(*lines, SHORT, document=document)
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "No", fontsize=9)
+    page.insert_text((LEFT, 80), "benefits may be paid.", fontsize=9)
+    content = bytes(document.tobytes())
+    assert bodies(content, ruled_table_rows=[1]) == [
+        "Rates.\n\nA $1\nB $2\n\nNo benefits may be paid."
+    ]
+    # Between these lines, "No" would be read as the rest of the repeated title.
+    with pytest.raises(ValueError, match=r"instead of \('No', 2\)$"):
+        bodies(content, **places((SHORT, "Rates.", "1. Eligibility")))
+
+
+def test_a_table_that_makes_a_page_number_a_section_stops_the_extraction() -> None:
+    document = fitz.open()
+    drawn_last("1", "One", "First:", SHORT, document=document)
+    drawn_last("Gazette", OTHER, "2", document=document)
+    content = drawn_last("Gazette", "3", "The end.", document=document)
+    keys = {
+        "section_heading_pattern": r"^(?P<label>\d+)(?P<heading>)$",
+        "page_header_patterns": ["Gazette", r"\d+"],
+        "ruled_table_rows": [1, 2],
+    }
+    assert blocks(content, **keys) == [("1", "One First:\n\nA $1\nB $2\nC $3\nD $4\n\nThe end.")]
+    # Below the table, the page number is no part of the running header any more.
+    named = [{"page": 2, "last_row": "D $4", "after": "Gazette", "before": "2"}]
+    with pytest.raises(ValueError, match=r"\('section 2', 2\) instead of"):
+        bodies(content, **keys, place_ruled_tables=named)
+
+
+def test_a_table_row_that_only_one_reading_has_stops_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. One", fontsize=9)
+    table(page, 80, SHORT)
+    page.insert_text((LEFT, 190), "Then:", fontsize=9)
+    page.insert_text((LEFT, 310), "The end.", fontsize=9)
+    table(page, 210, OTHER)
+    # Drawn last, the second table stands behind the mark that ends the text.
+    window = {"start_page": 1, "end_page": 1, "stop_at_pattern": "^The end"}
+    keys = places((SHORT, "1. One", "Then:"), (OTHER, "Then:", "The end."))
+    content = bytes(document.tobytes())
+    assert bodies(content, **keys)
+    with pytest.raises(ValueError, match=r"\('C \$3', 1\) instead of None$"):
+        bodies(content, **keys, page_windows=[window])
+
+
+def test_a_table_inside_a_cell_stops_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. One", fontsize=9)
+    page.insert_text((LEFT, 260), "The end.", fontsize=9)
+    for rect in [
+        (72, 80, 272, 160),
+        (272, 80, 372, 160),
+        (72, 160, 272, 200),
+        (272, 160, 372, 200),
+    ]:
+        page.draw_rect(fitz.Rect(rect), width=0.5)
+    for x, y, text in [
+        (90, 104, "Adult"),
+        (170, 104, "Full"),
+        (90, 134, "Child"),
+        (170, 134, "Half"),
+    ]:
+        page.draw_rect(fitz.Rect(x - 4, y - 14, x + 76, y + 16), width=0.5)
+        page.insert_text((x, y), text, fontsize=9)
+    page.insert_text((80, 180), "Other", fontsize=9)
+    page.insert_text((280, 180), "$12", fontsize=9)
+    content = bytes(document.tobytes())
+    assert bodies(content, ruled_table_rows=[1]) == ["The end.\n\nAdult Full Child Half\nOther $12"]
+    with pytest.raises(
+        ValueError, match="page 1: .*a row of its own in each table, but 1 of the 2"
+    ):
+        bodies(content, **places(([["Other", "$12"]], "1. One", "The end.")))
+
+
 @pytest.mark.parametrize(
     ("lines", "message"),
     [

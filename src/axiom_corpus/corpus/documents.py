@@ -3550,9 +3550,15 @@ def _extract_numbered_pdf_section_blocks(
 
 
 def _extract_labeled_pdf_section_blocks(
-    content: bytes, *, extraction: dict[str, Any]
+    content: bytes,
+    *,
+    extraction: dict[str, Any],
+    read: list[tuple[str, int]] | None = None,
 ) -> tuple[_DocumentBlock, ...]:
-    """Extract PDFs whose top-level sections begin with stable labels."""
+    """Extract PDFs whose top-level sections begin with stable labels.
+
+    ``read`` takes up the headings and the lines of the sections, each with its page.
+    """
     heading_pattern = extraction.get("section_heading_pattern")
     label_pattern = extraction.get("section_label_pattern")
     if heading_pattern is None and label_pattern is None:
@@ -3637,6 +3643,7 @@ def _extract_labeled_pdf_section_blocks(
     current_body_pages: list[int] = []
     current_start_page: int | None = None
     index = 0
+    read = [] if read is None else read
 
     def is_table_row(line_index: int) -> bool:
         """A row of a ruled table is text of its section, never a part of a heading."""
@@ -3705,6 +3712,8 @@ def _extract_labeled_pdf_section_blocks(
             return
         pages = current_body_pages or [current_start_page]
         body = section_text(current_body)
+        read.append((f"section {current_heading}", current_start_page))
+        read.extend(zip(current_body, current_body_pages, strict=True))
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -3944,7 +3953,35 @@ def _extract_labeled_pdf_section_blocks(
             "reserved_section_labels matched no section label: "
             + ", ".join(repr(label) for label in unmatched_reserved)
         )
+    if "place_ruled_tables" in extraction:
+        _check_that_only_tables_moved(content, extraction, read)
     return tuple(sections)
+
+
+def _check_that_only_tables_moved(
+    content: bytes, extraction: dict[str, Any], placed: list[tuple[str, int]]
+) -> None:
+    """Read the PDF again without ``place_ruled_tables`` and compare the two.
+
+    A table in its place can change what the reader makes of the lines around it, for
+    example what it takes for a running header or for the rest of a title. Only the table
+    rows may stand elsewhere: the sections, and the lines of text in them, are the same.
+    """
+    drawn: list[tuple[str, int]] = []
+    without = {key: value for key, value in extraction.items() if key != "place_ruled_tables"}
+    _extract_labeled_pdf_section_blocks(content, extraction=without, read=drawn)
+    text, text_drawn, rows, rows_drawn = (
+        [line for line in read if isinstance(line[0], _PdfTableRow) is is_row]
+        for is_row in (False, True)
+        for read in (placed, drawn)
+    )
+    pairs = [*zip_longest(text, text_drawn), *zip_longest(sorted(rows), sorted(rows_drawn))]
+    for with_places, without_places in pairs:
+        if with_places != without_places:
+            raise ValueError(
+                "place_ruled_tables changes more than the place of the tables. The first "
+                f"difference, with the page: {with_places!r} instead of {without_places!r}"
+            )
 
 
 def _extract_docx_blocks(
@@ -5110,7 +5147,8 @@ def _with_ruled_table_rows(
     fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
     rows: list[list[Any]] = []
     table_of_row: list[int] = []
-    for table_number, table in enumerate(page.find_tables(strategy="lines_strict").tables):
+    tables = page.find_tables(strategy="lines_strict").tables
+    for table_number, table in enumerate(tables):
         for row in table.rows:
             if any(cell is None for cell in row.cells):
                 raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
@@ -5189,6 +5227,11 @@ def _with_ruled_table_rows(
         )
     places = _ruled_table_places(extraction).get(number)
     if places and written:
+        if missing := set(range(len(tables))) - {table_of_row[row] for row in written}:
+            raise ValueError(
+                f"PDF page {number}: place_ruled_tables needs a row of its own in each table, "
+                f"but {len(missing)} of the {len(tables)} tables found have none"
+            )
         return _with_tables_in_place(
             result, [table_of_row[row] for row in written], places, page_number=number
         )
