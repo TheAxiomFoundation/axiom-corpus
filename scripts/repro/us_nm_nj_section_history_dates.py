@@ -17,12 +17,14 @@ because an encoder takes the field that held it as a start.
 
 A section gets no day, and its row stays as it is, where
 
-- it prints no history, or it is reserved or repealed;
+- it prints no history, or it is reserved;
 - its newest change is an emergency amendment (New Mexico, "A/E"), which ends by itself;
-- a change without a day follows the newest day (New Jersey, "Administrative change").
+- a change without a day follows the newest day (New Jersey, "Administrative change");
+- ``NO_DAY`` names it (New Mexico), with the reason. The build stops at any other
+  section of New Mexico without a clear note.
 
 The rows with a landed RuleSpec module stay as they are too, because new metadata would
-refuse the module's signature. No text, id or source file changes. The script neither
+refuse the module's signature, and so do the rows above them, which have no text. No text, id or source file changes. The script neither
 signs nor locks nor uploads its output. Run it from the repository root:
 
     uv run python -m scripts.repro.us_nm_nj_section_history_dates
@@ -50,9 +52,16 @@ LANDED = frozenset(
     f"{NJ}/10-87-{section}"
     for section in ("1.9", "1.16", "2.8", "2.15", "2.16", "3.5", "4.12", "8.3", "8.13")
 )
+OTHER_NUMBER = "its note has the number of the section before it"
+ENDED = "part 503 is a program that ended in May 2014"
+NO_DAY = {
+    "8.100.640.18": OTHER_NUMBER,
+    "8.139.410.14": OTHER_NUMBER,
+    **{f"8.139.503.{number}": ENDED for number in range(1, 14)},
+}
 
-_NM_DAY = r"\d{1,2}/ ?\d{1,2}/ ?\d{2,4}"
-_NM_NOTE = re.compile(r"\[ ?(?P<section>8\.\d+\.\d+\.\d+)(?: NMAC)? ?- ?(?P<events>[^\[\]]*)\]")
+_NM_DAY = r"\d{1,2} ?/ ?\d{1,2} ?/ ?\d{2,4}"
+_NM_NOTE = re.compile(r"\[ ?(?P<section>8\.\d+\.\d+\.\d+)(?: NMAC)? ?-? ?(?P<events>[^\[\]]*)\]")
 _NM_AFTER = re.compile(r"(?i)\s*(?:history of 8\.\d+\.\d+ NMAC\b.*)?")
 _NJ_DAY = r"[A-Z][a-z]+ \d{1,2}, \d{4}"
 _NJ_EFFECTIVE = re.compile(
@@ -71,7 +80,7 @@ class Day(NamedTuple):
 
 
 def _iso(printed: str) -> str:
-    plain = printed.replace(", ", ",").replace(" ", "") if "/" in printed else printed
+    plain = printed.replace(" ", "") if "/" in printed else printed
     for form in ("%m/%d/%Y", "%m/%d/%y", "%B %d, %Y"):
         try:
             return datetime.strptime(plain, form).date().isoformat()
@@ -82,18 +91,18 @@ def _iso(printed: str) -> str:
 
 def new_mexico_day(section: str, text: str) -> Day | None:
     """The newest day of the section's own note, which ends the text of the section."""
-    notes = [note for note in _NM_NOTE.finditer(text) if note["section"] == section]
-    if not notes:
+    if section in NO_DAY or re.fullmatch(r"(?i)\[ ?reserved ?\]", text):
         return None
+    notes = [note for note in _NM_NOTE.finditer(text) if note["section"] == section]
     _require(len(notes) == 1, f"{len(notes)} notes: {section}")
     (note,) = notes
     _require(_NM_AFTER.fullmatch(text, note.end()) is not None, f"text after the note: {section}")
     printed = re.findall(_NM_DAY, note["events"])
-    _require(note["events"].count("/") - note["events"].count("A/E") == 2 * len(printed), section)
+    slashes = note["events"].replace("A/E", "").count("/")
+    _require(slashes == 2 * len(printed), f"a day that can't be read: {section}")
     days = [_iso(day) for day in printed]
     _require(bool(days) and days == sorted(days), f"days out of order: {section}")
-    newest = re.split(r"[;:]", note["events"])[-1]
-    if "A/E" in newest and len(re.findall(_NM_DAY, newest.split("A/E")[-1])) == 1:
+    if re.search(rf"A/E,? ?{_NM_DAY}\s*\Z", note["events"]):
         return None
     return Day(days[-1], note[0])
 

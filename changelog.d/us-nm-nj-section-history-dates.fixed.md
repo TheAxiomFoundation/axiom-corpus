@@ -1,0 +1,1 @@
+Give 324 sections of New Mexico's SNAP rules and 129 sections of New Jersey's the effective day of their own printed history, as `expression_date` and `metadata.rule_effective_date`. The rows had the day up to which the compilation was updated, which starts no rule. No text or id changes.
