@@ -18,12 +18,12 @@ encoder that cites the manual has no section identifier.
   a lettered section (`A.`) and a numbered subsection (`3.`) open with the
   label at the left margin and the title indented beside it. Each Part's
   printed contents page limits the labels where it lists them.
-- `full-manual`: 677 page units become 742 units under the same document:
+- `full-manual`: 677 page units become 740 units under the same document:
 
 | `unit_kind` | Units | Paths (examples) |
 |---|---|---|
 | section | 439 (167 lettered, 272 numbered) | `part-vii/f`, `part-vii/f/3` |
-| item (`a.`, `b.`, … of a section over 3,000 characters) | 111, in 19 sections | `part-iv/c/6/a` |
+| item (`a.`, `b.`, … of a section over 3,000 characters) | 109, in 18 sections | `part-iv/c/6/a` |
 | container | 17 (a section with no text before its first subsection) | `part-ii/i` |
 | contents (the Part row: its printed contents pages) | 26 | `part-vii` |
 | appendix | 20 | `part-xx/appendix-ii` |
@@ -31,7 +31,7 @@ encoder that cites the manual has no section identifier.
 | form (Part XXIV) | 36 | `part-xxiv/form-032-03-1100-40` |
 | front_matter (pages before Part I) | 3 | `table-of-contents`, `definitions`, `abbreviations-acronyms` |
 
-- Scope total: 743 provisions (the document row and 742 units).
+- Scope total: 741 provisions (the document row and 740 units).
 - `unit_kind` is a fact about the manual, not a decision about encoding.
   Every unit, the 36 forms and the 90 table pages included, goes to the
   queue's unit classification like any unit: classification decides, with a
@@ -41,22 +41,38 @@ encoder that cites the manual has no section identifier.
 
 A first cut of this scope (version `2026-12-21-…`, on this branch only, never in a release)
 stopped at `1.`. With today's main merged in, the reader gave its 632 rows again, byte for
-byte. `split_sections_over: 3000` then gives the items of 19 long sections a unit each. No
+byte. `split_sections_over: 3000` then gives the items of 18 long sections a unit each. No
 other row changes in its text, and a section and its items together have the same words in
 the same order as before.
 
 57 sections have more than 3,000 characters:
 
-- 19 are cut at `a.`, `b.`, ….
+- 18 are cut at `a.`, `b.`, ….
 - 22 have no lettered list.
+- 1 has a list of examples, which would read like rules: II.G.4.
 - 10 have a list that isn't one plain list, because the letters start again or a number or
   other text follows: V.F, VI.C, VII.E.2, VIII.B.4, IX.C, IX.D, XV.B, XVI.B, XX.L, XXV.H.
 - 6 have a paragraph at the indent of the letters, which need not belong to the item before (in
   VII.F.1 it speaks of "items a-e"): II.G.2, VII.F.1, XIII.D.2, XXV.D.2, XXV.D.4, XXV.E.2.
 
-An item often depends on the words before `a.`, which stay in the section: XI.F.11.k reads
-`Earned income tax credits (P.L. 101-508).`, and only the section says that this income
-isn't counted. Read an item with its section.
+An item often depends on the words before `a.`. They stay in the section, and
+`metadata.section_lead_in` of the item repeats them. Read both. Examples: only the section
+says that XIII.B.4 is for medical expenses of $235 or more a month (its heading is a sentence
+that breaks off at "$35 a"), that X.A.5 is for elderly or disabled members, and that X.A.4
+leaves out vendor payments.
+
+An independent review read all pages of the cut sections: every item starts and ends where
+the page shows it. It named these places for a reader:
+
+- II.G.3.c ends with a paragraph on work registration that speaks of all categorically
+  eligible households. The page prints it at the indent of item c.
+- II.F.1.b points to "items 1-4 above", which stand in II.F.1.a, and X.A.5.b to the costs
+  "listed above", which stand in X.A.5.a.
+- X.A.5.a 4) breaks off in the PDF after "lump sum settlements for death", under
+  "Allowable expenses include". Compare it with 7 CFR 273.9(d)(3) before use.
+- 16 items and 5 of the shortened sections have fewer than 150 characters. Some items are
+  whole rules (VIII.A.1.a: the ages that are exempt), so size alone is no reason to leave
+  one out.
 
 ## Which edition
 
@@ -120,9 +136,9 @@ Floor 150 characters, manual limit 3,000 characters per unit:
 
 | Class | Sections | Items | Other units |
 |---|---|---|---|
-| unit (150 to 3,000) | 380 | 89 | 127 |
+| unit (150 to 3,000) | 379 | 87 | 127 |
 | too_small (under 150) | 20 | 16 | 2 (contents) |
-| needs_split (over 3,000) | 39 (longest 12,453, XX.E) | 6 (longest 5,651, XIV.A.3.d) | 46 (28 forms, 16 appendices, 2 front matter) |
+| needs_split (over 3,000) | 40 (longest 12,453, XX.E) | 6 (longest 5,651, XIV.A.3.d) | 46 (28 forms, 16 appendices, 2 front matter) |
 
 ## Former page paths
 

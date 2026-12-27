@@ -12,7 +12,7 @@
   "version": "2026-12-27-va-snap-manual-sections"
  },
  "legacy_page_count": 677,
- "canonical_unit_count": 725,
+ "canonical_unit_count": 723,
  "entries": [
   {
    "legacy": {
@@ -1584,8 +1584,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "section",
      "page_start": 53,
-     "page_end": 54,
-     "body_sha256": "75558c5ec42f1f84515dfaaf0dd7520d6a1c1d23d781de5abd373562ac5104e6"
+     "page_end": 55,
+     "body_sha256": "81e3d5f4319768d0641531d11dfc17878ec420dd89089f7ea4a027ae45532e6f"
     }
    ]
   },
@@ -1608,17 +1608,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "section",
      "page_start": 53,
-     "page_end": 54,
-     "body_sha256": "75558c5ec42f1f84515dfaaf0dd7520d6a1c1d23d781de5abd373562ac5104e6"
-    },
-    {
-     "citation_path": "us-va/manual/dss/snap/full-manual/part-ii/g/4/a",
-     "id": "0ef8f750-2f96-5501-a55d-aed778231668",
-     "version": "2026-12-27-va-snap-manual-sections",
-     "unit_kind": "item",
-     "page_start": 54,
-     "page_end": 54,
-     "body_sha256": "878e1c7dfb760fd4881144b724249e0702381ac539366546d31902b5684604d4"
+     "page_end": 55,
+     "body_sha256": "81e3d5f4319768d0641531d11dfc17878ec420dd89089f7ea4a027ae45532e6f"
     }
    ]
   },
@@ -1636,13 +1627,13 @@
    "mapping_basis": "same-pdf-page-to-volume-part-unit",
    "canonical": [
     {
-     "citation_path": "us-va/manual/dss/snap/full-manual/part-ii/g/4/b",
-     "id": "06b0b9fa-28dc-50ce-937f-b96f6645588b",
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-ii/g/4",
+     "id": "e8b0c919-7abc-5caa-b89e-371013e96c62",
      "version": "2026-12-27-va-snap-manual-sections",
-     "unit_kind": "item",
-     "page_start": 55,
+     "unit_kind": "section",
+     "page_start": 53,
      "page_end": 55,
-     "body_sha256": "a57e97aec9078ab44b452ba1e7ac29bfcc393be63d75e289a386c2b8cebf8159"
+     "body_sha256": "81e3d5f4319768d0641531d11dfc17878ec420dd89089f7ea4a027ae45532e6f"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-ii/g/5",

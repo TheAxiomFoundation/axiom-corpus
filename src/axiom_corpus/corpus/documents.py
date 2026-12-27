@@ -3493,6 +3493,8 @@ class _PartUnit:
     # The page and the left edge of each line, and the header date of each page.
     line_places: list[tuple[int, float | None]] = field(default_factory=list)
     page_dates: dict[int, str | None] = field(default_factory=dict)
+    # The text before the list that an item was cut from.
+    lead_in: str | None = None
 
     def add(self, text: str, page: int, left: float | None = None) -> None:
         self.lines.append(text)
@@ -3517,13 +3519,16 @@ def _lettered_items(unit: _PartUnit) -> list[int]:
 
     The section must be one plain list from its first ``a.`` to its end: at the indent of the
     letters and left of it stands nothing but the next letter. A line there, such as another
-    label or a paragraph on the whole list, would end up in the item before it.
+    label or a paragraph on the whole list, would end up in the item before it. A list
+    under the word "Example" isn't cut: its items would read like rules.
     """
     starts: list[int] = []
     edge = 0.0
     for index, (text, (_page, left)) in enumerate(zip(unit.lines, unit.line_places, strict=True)):
         if not starts:
             if text == "a." and left is not None:
+                if index and re.fullmatch(r"(?i)examples?:?", unit.lines[index - 1]):
+                    return []
                 starts, edge = [index], left
         elif left is None or left < edge + _LIST_INDENT_SLACK:
             letter = f"{chr(ord('a') + len(starts))}."
@@ -3543,10 +3548,15 @@ def _with_long_sections_split(units: list[_PartUnit], limit: int) -> list[_PartU
         starts = _lettered_items(unit)
         if not starts:
             continue
+        lead_in = _normalize_text("\n".join(unit.lines[: starts[0]])) or None
         for start, end in zip(starts, [*starts[1:], len(unit.lines)], strict=True):
             label = unit.lines[start].rstrip(".")
             item = _PartUnit(
-                f"{unit.path}/{label}", f"{unit.heading}: {label}.", "item", label=label
+                f"{unit.path}/{label}",
+                f"{unit.heading}: {label}.",
+                "item",
+                label=label,
+                lead_in=lead_in,
             )
             for text, (page, left) in zip(
                 unit.lines[start:end], unit.line_places[start:end], strict=True
@@ -3699,7 +3709,8 @@ def _extract_volume_part_pdf_section_blocks(
       end of a form's range closes it. ``part-<n>/form-<number>``, ``form``.
     - ``split_sections_over`` (a character count) gives the items ``a.``, ``b.``, ... of a
       longer section a unit each, ``part-<n>/<letter>/<number>/<item>``, ``item``. The text
-      before the first item stays in the section. A section that isn't one plain list stays
+      before the first item stays in the section, and ``section_lead_in`` of each item
+      repeats it. A section that isn't one plain list stays
       whole (``_lettered_items``).
 
     Lines dropped by ``drop_line_patterns`` (searched) are left out. Lines
@@ -4221,6 +4232,8 @@ def _extract_volume_part_pdf_section_blocks(
             metadata["page_end"] = max(unit.pages)
         if unit.dates:
             metadata["printed_dates"] = list(unit.dates)
+        if unit.lead_in:
+            metadata["section_lead_in"] = unit.lead_in
         body = _normalize_text("\n".join(unit.lines)) if unit.lines else None
         blocks.append(
             _DocumentBlock(

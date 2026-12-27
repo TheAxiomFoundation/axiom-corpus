@@ -424,6 +424,7 @@ def test_a_long_plain_list_gives_each_item_a_unit() -> None:
     heading, body, metadata = units["part-ii/a/1/b"]
     assert (heading, body) == ("1. Shelter Costs: b.", "b. Taxes, if: 1) they are due.")
     assert metadata["unit_kind"] == "item"
+    assert metadata["section_lead_in"] == "The household can deduct:"
     assert (metadata["page_start"], metadata["page_end"]) == (2, 2)
     assert metadata["printed_dates"] == ["1/25"]
 
@@ -442,6 +443,12 @@ def test_a_long_plain_list_gives_each_item_a_unit() -> None:
 )
 def test_a_long_section_that_is_not_one_plain_list_stays_whole(rest: list[Line]) -> None:
     units = _cut(_pdf([[*LONG_SECTION, *rest]]), split_sections_over=50)
+    assert not [path for path in units if path.startswith("part-ii/a/1/")]
+
+
+def test_a_list_of_examples_stays_whole() -> None:
+    lines = [*LONG_SECTION[:-3], (220.0, "Examples"), *LONG_SECTION[-3:], *_item("b.", "Taxes.")]
+    units = _cut(_pdf([lines]), split_sections_over=50)
     assert not [path for path in units if path.startswith("part-ii/a/1/")]
 
 

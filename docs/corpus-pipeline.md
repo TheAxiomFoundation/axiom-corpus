@@ -696,7 +696,7 @@ subsection (`part-vii`, `part-vii/f`, `part-vii/f/3`), one per Part appendix
 (`part-vii/appendix-ii`), and one per header title for the pages that print
 no Part (`table-of-contents`, `definitions`). `metadata.unit_kind` records what the unit is: `contents` (a
 Part row: the Part's printed contents pages), `section`, `container` (a
-section with no text of its own before its first subsection), `appendix`,
+section with no text of its own before its first subsection or item), `appendix`,
 `table`, `form`, `front_matter` or `item`. `section_label`, `page_start`,
 `page_end` and `printed_dates` (the header dates of the unit's pages) are
 also recorded. A section's text stops at its first subsection.
@@ -740,10 +740,14 @@ also recorded. A section's text stops at its first subsection.
   extraction.
 - `split_sections_over` (a character count, off by default) gives each item `a.`, `b.`, … of a
   longer section a unit of its own (`part-iv/c/6/a`, `unit_kind: item`). The text before the
-  first item stays in the section, and an item without that text can state half a rule. A
-  section stays whole unless it is one plain list from its first `a.` to its end: at the
-  indent of the letters and left of it nothing stands but the next letter. So a list whose
-  letters start again, or that has a closing paragraph for all items, isn't cut.
+  first item stays in the section, and `metadata.section_lead_in` of each item repeats it: it
+  can hold a condition or an exception for the item, so read both. A section stays whole
+  unless it is one plain list from its first `a.` to its end: at the indent of the letters
+  and left of it nothing stands but the next letter. So a list whose letters start again, or
+  that has a closing paragraph at that indent, isn't cut, nor is a list under the word
+  `Example`. What the code can't see: a closing paragraph, table or centered heading that
+  stands right of that indent goes into the item before it. Read the pages of each section
+  that the option cuts.
 - A path that would open two units stops the extraction.
 
 `scripts/build_va_snap_page_section_migration.py` maps the Virginia manual's
