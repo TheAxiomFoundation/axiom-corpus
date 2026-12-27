@@ -22,7 +22,7 @@ from datetime import date
 from difflib import get_close_matches
 from functools import cache
 from io import BytesIO, StringIO
-from itertools import groupby, pairwise, zip_longest
+from itertools import combinations, groupby, pairwise, zip_longest
 from json import dumps as json_dumps
 from json import loads as json_loads
 from operator import itemgetter
@@ -5110,9 +5110,9 @@ def _with_ruled_table_rows(
     fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
     rows: list[list[Any]] = []
     table_of_row: list[int] = []
-    grids: list[tuple[float, float]] = []
+    grids: list[Any] = []
     for table_number, table in enumerate(page.find_tables(strategy="lines_strict").tables):
-        grids.append((float(table.bbox[1]), float(table.bbox[3])))
+        grids.append(fitz.Rect(table.bbox))
         for row in table.rows:
             if any(cell is None for cell in row.cells):
                 raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
@@ -5140,7 +5140,7 @@ def _with_ruled_table_rows(
             None,
         )
 
-    placed: list[tuple[int | None, _PdfLine, dict[int, list[str]]]] = []
+    placed: list[tuple[int | None, _PdfLine, dict[int, list[str]], tuple[float, float]]] = []
     for line, words in zip(lines, printed, strict=True):
         cells: dict[int, list[str]] = {}
         owners: set[int | None] = set()
@@ -5154,16 +5154,19 @@ def _with_ruled_table_rows(
                 f"PDF page {number}: ruled_table_rows found a line that reaches over "
                 f"the edge of a table row: {line.text!r}"
             )
-        placed.append((owners.pop(), line, cells))
+        side = (min(word[0] for word in words), max(word[2] for word in words))
+        placed.append((owners.pop(), line, cells, side))
 
     result: list[_PdfLine] = []
-    owners_of_lines: list[int | None] = []
+    rows_of_lines: list[int | None] = []
+    sides: list[tuple[float, float]] = []
     written: set[int] = set()
     for row_number, group in groupby(placed, key=lambda item: item[0]):
         items = list(group)
         if row_number is None:
-            result.extend(line for _row, line, _cells in items)
-            owners_of_lines.extend(None for _item in items)
+            result.extend(line for _row, line, _cells, _side in items)
+            rows_of_lines.extend(None for _item in items)
+            sides.extend(side for _row, _line, _cells, side in items)
             continue
         if row_number in written:
             raise ValueError(
@@ -5174,7 +5177,7 @@ def _with_ruled_table_rows(
         texts: list[str] = []
         for column in range(len(rows[row_number])):
             cell_lines = [
-                " ".join(cells[column]) for _row, _line, cells in items if column in cells
+                " ".join(cells[column]) for _row, _line, cells, _side in items if column in cells
             ]
             if sum(_AMOUNT_LINE.fullmatch(text) is not None for text in cell_lines) > 1:
                 raise ValueError(
@@ -5184,9 +5187,10 @@ def _with_ruled_table_rows(
             texts.append(" ".join(cell_lines))
         while not texts[-1]:
             texts.pop()
-        extents = [line.extent for _row, line, _cells in items]
+        extents = [line.extent for _row, line, _cells, _side in items]
         known = [extent for extent in extents if extent is not None]
-        owners_of_lines.append(table_of_row[row_number])
+        rows_of_lines.append(row_number)
+        sides.append((grids[table_of_row[row_number]].x0, grids[table_of_row[row_number]].x1))
         result.append(
             _PdfLine(
                 _PdfTableRow((" | " if "" in texts else " ").join(texts)),
@@ -5199,7 +5203,9 @@ def _with_ruled_table_rows(
     if number in _placed_table_pages(extraction):
         return _with_ruled_tables_in_place(
             result,
-            owners_of_lines,
+            rows_of_lines,
+            sides,
+            table_of_row,
             grids,
             header=_page_header_patterns(extraction),
             number=number,
@@ -5209,8 +5215,10 @@ def _with_ruled_table_rows(
 
 def _with_ruled_tables_in_place(
     lines: Sequence[_PdfLine],
-    tables: Sequence[int | None],
-    grids: Sequence[tuple[float, float]],
+    rows: Sequence[int | None],
+    sides: Sequence[tuple[float, float]],
+    table_of_row: Sequence[int],
+    grids: Sequence[Any],
     *,
     header: tuple[re.Pattern[str], ...],
     number: int,
@@ -5218,53 +5226,61 @@ def _with_ruled_tables_in_place(
     """Put each table where it stands between the lines of text above and below it.
 
     For a page that draws its text first and its tables after it (``place_ruled_tables``).
-    ``tables`` has the table that each line is a row of, or None for text, and ``grids`` the
-    top and the bottom of each table's ruled lines. The heights give the order only on a
-    page of one column, so any other page stops the extraction: the text and the rows of a
-    table are drawn from top to bottom, no text stands beside a table and no table beside
-    another. A page whose tables are in place already stops it too, and so does one whose
-    running header (``page_header_patterns``) is another one after the move.
+    ``rows`` has the table row that each line is, or None for text, ``sides`` its left and
+    right edge, and ``grids`` the bounds of every table of the page, also of one that has no
+    line. The heights give the order only on a page of one column, so any other page stops
+    the extraction: the text and the rows of a table are drawn from top to bottom, and each
+    line of text and each other table stands above or below a table, not to its side. A page
+    whose tables are in place already stops it too, and so does one whose running header
+    (``page_header_patterns``) is another one after the move.
     """
 
-    def refuse(reason: str, *places: int) -> NoReturn:
-        seen = "".join(f": {lines[place].text!r}" for place in places)
-        raise ValueError(f"PDF page {number}: place_ruled_tables {reason}{seen}")
+    def refuse(reason: str, *seen: _PdfLine) -> NoReturn:
+        quoted = "".join(f": {line.text!r}" for line in seen)
+        raise ValueError(f"PDF page {number}: place_ruled_tables {reason}{quoted}")
 
     heights: list[tuple[float, float]] = []
-    for place, line in enumerate(lines):
+    for line in lines:
         if line.extent is None:
-            refuse("cannot place every line", place)
+            refuse("cannot place every line", line)
         heights.append(line.extent)
-    text = [place for place, table in enumerate(tables) if table is None]
-    parts: list[tuple[float, float, list[int]]] = []
-    for table in dict.fromkeys(table for table in tables if table is not None):
-        parts.append(
-            (*grids[table], [place for place, owner in enumerate(tables) if owner == table])
-        )
-    for places in (text, *(rows for _top, _bottom, rows in parts)):
+    text = [place for place, row in enumerate(rows) if row is None]
+    tables: dict[int, list[int]] = {}
+    for place, row in enumerate(rows):
+        if row is not None:
+            tables.setdefault(table_of_row[row], []).append(place)
+    for one, other in combinations(range(len(grids)), 2):
+        upper, lower = sorted((grids[one], grids[other]), key=lambda grid: grid.y0)
+        if lower.y0 < upper.y1 or lower.x0 >= upper.x1 or upper.x0 >= lower.x1:
+            seen = [lines[tables[table][0]] for table in (one, other) if table in tables]
+            refuse("found two tables that don't stand one above the other", *seen)
+    for above, below in pairwise(text):
+        if heights[below][0] < heights[above][0]:
+            refuse("found text that isn't drawn from top to bottom", lines[above], lines[below])
+    for places in tables.values():
         for above, below in pairwise(places):
-            if heights[below][0] < heights[above][0]:
-                refuse("found lines that aren't drawn from top to bottom", above, below)
-    for top, bottom, rows in parts:
+            if cast(int, rows[below]) < cast(int, rows[above]):
+                reason = "found table rows that aren't drawn from top to bottom"
+                refuse(reason, lines[above], lines[below])
+    for grid in grids:
         for place in text:
-            if heights[place][0] < bottom and heights[place][1] > top:
-                refuse("found text beside a table", place, rows[0])
-        for other_top, other_bottom, other_rows in parts:
-            if rows is not other_rows and top < other_bottom and other_top < bottom:
-                refuse("found two tables beside each other", rows[0], other_rows[0])
-    parts.extend((*heights[place], [place]) for place in text)
-    order = [
-        place for _top, _bottom, places in sorted(parts, key=itemgetter(0)) for place in places
-    ]
+            if heights[place][0] < grid.y1 and heights[place][1] > grid.y0:
+                refuse("found text beside a table", lines[place])
+            if sides[place][1] <= grid.x0 or sides[place][0] >= grid.x1:
+                refuse("found text to the left or right of a table", lines[place])
+    parts = [(grids[table].y0, places) for table, places in tables.items()]
+    parts.extend((heights[place][0], [place]) for place in text)
+    order = [place for _top, places in sorted(parts, key=itemgetter(0)) for place in places]
     if order == list(range(len(lines))):
-        refuse("changes nothing")
+        refuse("changes nothing", *(lines[places[0]] for places in list(tables.values())[:1]))
     placed = tuple(lines[place] for place in order)
     before, after = (
         page[: len(page) - len(_without_page_header(page, header))]
         for page in (tuple(lines), placed)
     )
-    if before != after:
-        refuse("changes the page's running header", text[0])
+    for old, new in zip_longest(before, after):
+        if old != new:
+            refuse("changes the page's running header", old or new)
     return placed
 
 

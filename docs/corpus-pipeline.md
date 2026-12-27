@@ -586,7 +586,9 @@ so again after an update of PyMuPDF, whose table finder gives the cells.
 
 - a line of the page has no height;
 - the text, or the rows of a table, aren't drawn from top to bottom;
-- a line of text stands beside a table, or a table beside another;
+- a line of text stands beside a table, or wholly to the left or right of its edges, as a
+  line of another column does;
+- two tables of the page stand beside each other, in different columns or one inside another;
 - another running header (`page_header_patterns`) would be recognized after the move;
 - the tables are in place without the key.
 
