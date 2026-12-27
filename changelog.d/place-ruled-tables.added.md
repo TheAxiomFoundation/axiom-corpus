@@ -1,1 +1,1 @@
-Add the PDF reader key `place_ruled_tables`: on the pages it names, a ruled table goes to its place in the text when the file draws the tables after it.
+Add the PDF reader key `place_ruled_tables`: for a page that draws its ruled tables after its text, the manifest names the two lines between which each table goes, and extraction stops if they do not stand so on the page.

@@ -22,12 +22,11 @@ from datetime import date
 from difflib import get_close_matches
 from functools import cache
 from io import BytesIO, StringIO
-from itertools import combinations, groupby, pairwise, zip_longest
+from itertools import groupby, zip_longest
 from json import dumps as json_dumps
 from json import loads as json_loads
-from operator import itemgetter
 from pathlib import Path
-from typing import Any, NamedTuple, NoReturn, Self, TextIO, cast
+from typing import Any, NamedTuple, Self, TextIO, cast
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
@@ -112,38 +111,9 @@ _TEXT_TAGS = _HEADING_TAGS | _PREFORMATTED_TAGS | {"p", "li", "table", "blockquo
 # Elements that run on in the line they stand in (``html_join_inline_text``). ``q`` is
 # not one of them: a browser prints quotation marks around it.
 _INLINE_TAGS = {
-    "a",
-    "abbr",
-    "acronym",
-    "b",
-    "bdi",
-    "bdo",
-    "big",
-    "cite",
-    "code",
-    "data",
-    "del",
-    "dfn",
-    "em",
-    "font",
-    "i",
-    "ins",
-    "kbd",
-    "mark",
-    "nobr",
-    "s",
-    "samp",
-    "small",
-    "span",
-    "strike",
-    "strong",
-    "sub",
-    "sup",
-    "time",
-    "tt",
-    "u",
-    "var",
-    "wbr",
+    "a", "abbr", "acronym", "b", "bdi", "bdo", "big", "cite", "code", "data", "del",
+    "dfn", "em", "font", "i", "ins", "kbd", "mark", "nobr", "s", "samp", "small",
+    "span", "strike", "strong", "sub", "sup", "time", "tt", "u", "var", "wbr",
 }
 _STRUCK_TAGS = {"del", "s", "strike"}
 # What a style's declarations are not divided at: a comment, a quoted text, brackets.
@@ -758,7 +728,7 @@ def _download_document_by_browser_render(
         try:
             final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
             break
-        except ImportError, OfficialDocumentRefusedError:
+        except (ImportError, OfficialDocumentRefusedError):
             raise
         except Exception:
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
@@ -1222,8 +1192,10 @@ def _pdf_is_access_denial(content: bytes) -> bool:
         with fitz.open(stream=content, filetype="pdf") as document:
             if document.page_count > 2:
                 return False
-            text = " ".join(" ".join(page.get_text().split()) for page in document).strip().lower()
-    except RuntimeError, ValueError:
+            text = " ".join(
+                " ".join(page.get_text().split()) for page in document
+            ).strip().lower()
+    except (RuntimeError, ValueError):
         return False
     return len(text) <= 500 and text.startswith("the request is blocked.")
 
@@ -1311,7 +1283,7 @@ def _sanitize_official_document_content(content: bytes, source_format: str) -> b
         return sanitized
     try:
         data = json_loads(sanitized.decode("utf-8-sig"))
-    except UnicodeDecodeError, ValueError:
+    except (UnicodeDecodeError, ValueError):
         return sanitized
     return (json_dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
@@ -1427,11 +1399,16 @@ def _extract_csv_blocks(
             delimiter = ","
 
     try:
-        rows = [tuple(row) for row in csv.reader(StringIO(text), delimiter=delimiter, strict=True)]
+        rows = [
+            tuple(row)
+            for row in csv.reader(StringIO(text), delimiter=delimiter, strict=True)
+        ]
     except csv.Error as exc:
         raise ValueError(f"invalid csv source: {exc}") from exc
     header_row_number = int(
-        config["csv_header_row"] if "csv_header_row" in config else config.get("header_row", 1)
+        config["csv_header_row"]
+        if "csv_header_row" in config
+        else config.get("header_row", 1)
     )
     start_row_configured = "csv_start_row" in config or "start_row" in config
     start_row_number = int(
@@ -1451,7 +1428,9 @@ def _extract_csv_blocks(
         raise ValueError("csv header cells must be non-empty")
     headers = _xlsx_headers(header_row)
     index = _xlsx_header_index(headers)
-    output_columns = _xlsx_configured_strings(config.get("csv_columns") or config.get("columns"))
+    output_columns = _xlsx_configured_strings(
+        config.get("csv_columns") or config.get("columns")
+    )
     filters = _xlsx_filters(config.get("csv_filters") or config.get("filters"))
     missing_columns = [column for column in output_columns if column not in index]
     if missing_columns:
@@ -1460,7 +1439,9 @@ def _extract_csv_blocks(
     if missing_filter_columns:
         raise ValueError(f"csv filter column not found: {', '.join(missing_filter_columns)}")
     row_columns = output_columns or headers
-    max_rows = config["csv_max_rows"] if "csv_max_rows" in config else config.get("max_rows")
+    max_rows = (
+        config["csv_max_rows"] if "csv_max_rows" in config else config.get("max_rows")
+    )
     row_limit = int(max_rows) if max_rows is not None else None
     if row_limit is not None and row_limit < 1:
         raise ValueError("csv max rows must be positive")
@@ -1477,7 +1458,9 @@ def _extract_csv_blocks(
             (
                 row_number,
                 tuple(
-                    _xlsx_cell_text(row[index[column]]) if index[column] < len(row) else ""
+                    _xlsx_cell_text(row[index[column]])
+                    if index[column] < len(row)
+                    else ""
                     for column in row_columns
                 ),
             )
@@ -2714,7 +2697,9 @@ def _pdf_beside_labels(amounts: list[_PdfWords], labels: list[float]) -> list[_P
     return aligned if len({line.baseline for line in aligned}) == len(aligned) else None
 
 
-def _pdf_table_row_lines(table: _PdfTable, row: int, *, tables: list[_PdfTable]) -> list[_PdfWords]:
+def _pdf_table_row_lines(
+    table: _PdfTable, row: int, *, tables: list[_PdfTable]
+) -> list[_PdfWords]:
     """Write one row of a table: its cells one after the other, from left to right.
 
     A cell can hold a list: several amounts or marks under one another, each beside its
@@ -3322,9 +3307,7 @@ def _extract_dated_pdf_section_blocks(
             continue
         candidates = []
         for candidate in range(date_index - 1, max(-1, date_index - 1 - max_lines), -1):
-            if starts and candidate <= (
-                starts[-1][1] if starts[-1][1] is not None else starts[-1][0]
-            ):
+            if starts and candidate <= (starts[-1][1] if starts[-1][1] is not None else starts[-1][0]):
                 break
             if label_of(candidate) is not None:
                 candidates.append(candidate)
@@ -3361,9 +3344,7 @@ def _extract_dated_pdf_section_blocks(
             previous_page = page
 
     if outline:
-        heading_lines = {
-            index for start in starts for index in range(start[0], (start[1] or start[0]) + 1)
-        }
+        heading_lines = {index for start in starts for index in range(start[0], (start[1] or start[0]) + 1)}
         anchored: set[str] = set()
         for index, (_line, page) in enumerate(lines):
             match = label_of(index)
@@ -3374,11 +3355,7 @@ def _extract_dated_pdf_section_blocks(
                 continue
             if not any(abs(page - listed) <= 1 for listed in outline[label]):
                 continue
-            if (
-                index + 1 >= len(lines)
-                or date_re.fullmatch(texts[index + 1])
-                or label_of(index + 1)
-            ):
+            if index + 1 >= len(lines) or date_re.fullmatch(texts[index + 1]) or label_of(index + 1):
                 continue
             anchored.add(label)
             starts.append((index, None))
@@ -3487,7 +3464,9 @@ def _extract_single_block_pdf(
     root provision.
     """
     page_texts: list[str] = []
-    if any(extraction.get(key) is not None for key in _SINGLE_BLOCK_PDF_FILTER_KEYS):
+    if any(
+        extraction.get(key) is not None for key in _SINGLE_BLOCK_PDF_FILTER_KEYS
+    ):
         current_page: int | None = None
         for line, page_index in _filtered_pdf_lines(content, extraction=extraction):
             if page_index != current_page:
@@ -3598,14 +3577,21 @@ def _extract_labeled_pdf_section_blocks(
     reserved_section_labels = extraction.get("reserved_section_labels", [])
     if (
         not isinstance(reserved_section_labels, list)
-        or any(not isinstance(label, str) or not label for label in reserved_section_labels)
+        or any(
+            not isinstance(label, str) or not label
+            for label in reserved_section_labels
+        )
         or len(set(reserved_section_labels)) != len(reserved_section_labels)
     ):
-        raise ValueError("reserved_section_labels must be a list of unique nonempty labels")
+        raise ValueError(
+            "reserved_section_labels must be a list of unique nonempty labels"
+        )
     reserved_labels = set(reserved_section_labels)
     matched_reserved_labels: set[str] = set()
     label_requires_heading = bool(extraction.get("label_only_requires_heading", False))
-    label_heading_continuation = bool(extraction.get("label_only_heading_continuation", True))
+    label_heading_continuation = bool(
+        extraction.get("label_only_heading_continuation", True)
+    )
     drop_repeated = bool(extraction.get("drop_repeated_section_headings", True))
     heading_requires_bold = bool(extraction.get("section_heading_requires_bold", False))
     allow_unstyled_repeated = bool(
@@ -3638,7 +3624,9 @@ def _extract_labeled_pdf_section_blocks(
         for line, _page in lines
         if not isinstance(line, _PdfTableRow)
     ):
-        raise ValueError(f"paragraph_start_pattern matched no line: {paragraph_start_re.pattern!r}")
+        raise ValueError(
+            f"paragraph_start_pattern matched no line: {paragraph_start_re.pattern!r}"
+        )
 
     sections: list[_DocumentBlock] = []
     matched_suffix_keys: set[str] = set()
@@ -3654,7 +3642,9 @@ def _extract_labeled_pdf_section_blocks(
         """A row of a ruled table is text of its section, never a part of a heading."""
         return isinstance(lines[line_index][0], _PdfTableRow)
 
-    def is_heading_continuation(candidate_index: int, *, heading_style: int) -> bool:
+    def is_heading_continuation(
+        candidate_index: int, *, heading_style: int
+    ) -> bool:
         if is_table_row(candidate_index):
             return False
         candidate = lines[candidate_index][0]
@@ -3850,7 +3840,9 @@ def _extract_labeled_pdf_section_blocks(
                         break
                     if subdivisions:
                         check_mpp_heading(*lines[index])
-                    remaining_heading = remaining_heading.removeprefix(continuation_line).strip()
+                    remaining_heading = remaining_heading.removeprefix(
+                        continuation_line
+                    ).strip()
                     index += 1
                 continue
             if not heading_text and label_heading_re is not None:
@@ -3900,7 +3892,9 @@ def _extract_labeled_pdf_section_blocks(
                     if subdivisions:
                         check_mpp_heading(continuation_heading, continuation_page)
                     heading_lines.append(continuation_heading)
-                    continuation_body = (continuation_match.groupdict().get("body") or "").strip()
+                    continuation_body = (
+                        continuation_match.groupdict().get("body") or ""
+                    ).strip()
                     index += 1
                     if continuation_body:
                         continuation_bodies.append((continuation_body, continuation_page))
@@ -4203,7 +4197,7 @@ def _xls_cell_value(
     epoch = CALENDAR_MAC_1904 if workbook.datemode else WINDOWS_EPOCH
     try:
         return from_excel(value, epoch, timedelta=is_timedelta_format(date_format))
-    except OverflowError, ValueError:
+    except (OverflowError, ValueError):
         return value
 
 
@@ -4569,7 +4563,9 @@ def _extract_styled_labeled_docx_section_blocks(
     """
     heading_pattern = extraction.get("section_heading_pattern")
     if heading_pattern is None:
-        raise ValueError("styled_labeled_sections DOCX extraction requires section_heading_pattern")
+        raise ValueError(
+            "styled_labeled_sections DOCX extraction requires section_heading_pattern"
+        )
     section_heading_re = re.compile(str(heading_pattern))
     label_template = extraction.get("section_label_template")
     label_replacements = _section_label_replacements(extraction)
@@ -4799,7 +4795,9 @@ def _filtered_pdf_lines(
 ) -> tuple[tuple[str, int], ...]:
     return tuple(
         (line, page)
-        for line, page, _style in _filtered_pdf_styled_lines(content, extraction=extraction)
+        for line, page, _style in _filtered_pdf_styled_lines(
+            content, extraction=extraction
+        )
     )
 
 
@@ -4910,7 +4908,9 @@ def _windowed_pdf_lines(
 ) -> tuple[tuple[str, int], ...]:
     return tuple(
         (line, page)
-        for line, page, _style in _windowed_pdf_styled_lines(content, extraction=extraction)
+        for line, page, _style in _windowed_pdf_styled_lines(
+            content, extraction=extraction
+        )
     )
 
 
@@ -5110,9 +5110,7 @@ def _with_ruled_table_rows(
     fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
     rows: list[list[Any]] = []
     table_of_row: list[int] = []
-    grids: list[Any] = []
     for table_number, table in enumerate(page.find_tables(strategy="lines_strict").tables):
-        grids.append(fitz.Rect(table.bbox))
         for row in table.rows:
             if any(cell is None for cell in row.cells):
                 raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
@@ -5120,9 +5118,7 @@ def _with_ruled_table_rows(
             rows.append(sorted((fitz.Rect(cell) for cell in row.cells), key=lambda cell: cell.x0))
 
     words_by_line: dict[tuple[int, int], list[Any]] = {}
-    for word in page.get_text(
-        "words", flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_WORDS)
-    ):
+    for word in page.get_text("words", flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_WORDS)):
         words_by_line.setdefault((word[5], word[6]), []).append(word)
     printed = list(words_by_line.values())
     if [" ".join(word[4] for word in words) for words in printed] != [line.text for line in lines]:
@@ -5140,7 +5136,7 @@ def _with_ruled_table_rows(
             None,
         )
 
-    placed: list[tuple[int | None, _PdfLine, dict[int, list[str]], tuple[float, float]]] = []
+    placed: list[tuple[int | None, _PdfLine, dict[int, list[str]]]] = []
     for line, words in zip(lines, printed, strict=True):
         cells: dict[int, list[str]] = {}
         owners: set[int | None] = set()
@@ -5154,31 +5150,24 @@ def _with_ruled_table_rows(
                 f"PDF page {number}: ruled_table_rows found a line that reaches over "
                 f"the edge of a table row: {line.text!r}"
             )
-        side = (min(word[0] for word in words), max(word[2] for word in words))
-        placed.append((owners.pop(), line, cells, side))
+        placed.append((owners.pop(), line, cells))
 
     result: list[_PdfLine] = []
-    rows_of_lines: list[int | None] = []
-    sides: list[tuple[float, float]] = []
-    written: set[int] = set()
+    written: list[int] = []
     for row_number, group in groupby(placed, key=lambda item: item[0]):
         items = list(group)
         if row_number is None:
-            result.extend(line for _row, line, _cells, _side in items)
-            rows_of_lines.extend(None for _item in items)
-            sides.extend(side for _row, _line, _cells, side in items)
+            result.extend(line for _row, line, _cells in items)
             continue
         if row_number in written:
             raise ValueError(
                 f"PDF page {number}: ruled_table_rows found a table row drawn in pieces: "
                 f"{items[0][1].text!r}"
             )
-        written.add(row_number)
+        written.append(row_number)
         texts: list[str] = []
         for column in range(len(rows[row_number])):
-            cell_lines = [
-                " ".join(cells[column]) for _row, _line, cells, _side in items if column in cells
-            ]
+            cell_lines = [" ".join(cells[column]) for _row, _line, cells in items if column in cells]
             if sum(_AMOUNT_LINE.fullmatch(text) is not None for text in cell_lines) > 1:
                 raise ValueError(
                     f"PDF page {number}: ruled_table_rows cannot read a cell that lists "
@@ -5187,10 +5176,8 @@ def _with_ruled_table_rows(
             texts.append(" ".join(cell_lines))
         while not texts[-1]:
             texts.pop()
-        extents = [line.extent for _row, line, _cells, _side in items]
+        extents = [line.extent for _row, line, _cells in items]
         known = [extent for extent in extents if extent is not None]
-        rows_of_lines.append(row_number)
-        sides.append((grids[table_of_row[row_number]].x0, grids[table_of_row[row_number]].x1))
         result.append(
             _PdfLine(
                 _PdfTableRow((" | " if "" in texts else " ").join(texts)),
@@ -5200,88 +5187,60 @@ def _with_ruled_table_rows(
                 else None,
             )
         )
-    if number in _placed_table_pages(extraction):
-        return _with_ruled_tables_in_place(
-            result,
-            rows_of_lines,
-            sides,
-            table_of_row,
-            grids,
-            header=_page_header_patterns(extraction),
-            number=number,
+    places = _ruled_table_places(extraction).get(number)
+    if places and written:
+        return _with_tables_in_place(
+            result, [table_of_row[row] for row in written], places, page_number=number
         )
     return tuple(result)
 
 
-def _with_ruled_tables_in_place(
-    lines: Sequence[_PdfLine],
-    rows: Sequence[int | None],
-    sides: Sequence[tuple[float, float]],
-    table_of_row: Sequence[int],
-    grids: Sequence[Any],
+def _with_tables_in_place(
+    lines: list[_PdfLine],
+    table_of_row: list[int],
+    places: list[tuple[str, str | None]],
     *,
-    header: tuple[re.Pattern[str], ...],
-    number: int,
+    page_number: int,
 ) -> tuple[_PdfLine, ...]:
-    """Put each table where it stands between the lines of text above and below it.
+    """Put each table between the two lines of text that the manifest names for it.
 
-    For a page that draws its text first and its tables after it (``place_ruled_tables``).
-    ``rows`` has the table row that each line is, or None for text, ``sides`` its left and
-    right edge, and ``grids`` the bounds of every table of the page, also of one that has no
-    line. The heights give the order only on a page of one column, so any other page stops
-    the extraction: the text and the rows of a table are drawn from top to bottom, and each
-    line of text and each other table stands above or below a table, not to its side. A page
-    whose tables are in place already stops it too, and so does one whose running header
-    (``page_header_patterns``) is another one after the move.
+    ``table_of_row`` has the table of each table row in ``lines``, and ``places`` the two
+    lines for each table, in the order in which the page draws the tables. None stands for
+    the end of the page. Nothing here judges whether a place is right: whoever writes the
+    manifest has read the page.
     """
-
-    def refuse(reason: str, *seen: _PdfLine) -> NoReturn:
-        quoted = "".join(f": {line.text!r}" for line in seen)
-        raise ValueError(f"PDF page {number}: place_ruled_tables {reason}{quoted}")
-
-    heights: list[tuple[float, float]] = []
-    for line in lines:
-        if line.extent is None:
-            refuse("cannot place every line", line)
-        heights.append(line.extent)
-    text = [place for place, row in enumerate(rows) if row is None]
-    tables: dict[int, list[int]] = {}
-    for place, row in enumerate(rows):
-        if row is not None:
-            tables.setdefault(table_of_row[row], []).append(place)
-    for one, other in combinations(range(len(grids)), 2):
-        upper, lower = sorted((grids[one], grids[other]), key=lambda grid: grid.y0)
-        if lower.y0 < upper.y1 or lower.x0 >= upper.x1 or upper.x0 >= lower.x1:
-            seen = [lines[tables[table][0]] for table in (one, other) if table in tables]
-            refuse("found two tables that don't stand one above the other", *seen)
-    for above, below in pairwise(text):
-        if heights[below][0] < heights[above][0]:
-            refuse("found text that isn't drawn from top to bottom", lines[above], lines[below])
-    for places in tables.values():
-        for above, below in pairwise(places):
-            if cast(int, rows[below]) < cast(int, rows[above]):
-                reason = "found table rows that aren't drawn from top to bottom"
-                refuse(reason, lines[above], lines[below])
-    for grid in grids:
-        for place in text:
-            if heights[place][0] < grid.y1 and heights[place][1] > grid.y0:
-                refuse("found text beside a table", lines[place])
-            if sides[place][1] <= grid.x0 or sides[place][0] >= grid.x1:
-                refuse("found text to the left or right of a table", lines[place])
-    parts = [(grids[table].y0, places) for table, places in tables.items()]
-    parts.extend((heights[place][0], [place]) for place in text)
-    order = [place for _top, places in sorted(parts, key=itemgetter(0)) for place in places]
-    if order == list(range(len(lines))):
-        refuse("changes nothing", *(lines[places[0]] for places in list(tables.values())[:1]))
-    placed = tuple(lines[place] for place in order)
-    before, after = (
-        page[: len(page) - len(_without_page_header(page, header))]
-        for page in (tuple(lines), placed)
-    )
-    for old, new in zip_longest(before, after):
-        if old != new:
-            refuse("changes the page's running header", old or new)
-    return placed
+    text = [line for line in lines if not isinstance(line.text, _PdfTableRow)]
+    rows = [line for line in lines if isinstance(line.text, _PdfTableRow)]
+    tables: dict[int, list[_PdfLine]] = {}
+    for table, row in zip(table_of_row, rows, strict=True):
+        tables.setdefault(table, []).append(row)
+    if len(places) != len(tables):
+        raise ValueError(
+            f"PDF page {page_number}: place_ruled_tables needs an entry for each table. "
+            f"Entries: {len(places)}. Tables: {len(tables)}, which begin with "
+            f"{[table[0].text for table in tables.values()]!r}"
+        )
+    printed: list[str | None] = [*(line.text for line in text), None]
+    tables_before: dict[int, list[_PdfLine]] = {}
+    for (after, before), table_rows in zip(places, tables.values(), strict=True):
+        for line in (after, before):
+            if printed.count(line) != 1:
+                raise ValueError(
+                    f"PDF page {page_number}: place_ruled_tables needs a line of text that "
+                    f"stands on the page once, not {printed.count(line)} times: {line!r}"
+                )
+        place = printed.index(before)
+        if printed.index(after) + 1 != place:
+            raise ValueError(
+                f"PDF page {page_number}: place_ruled_tables needs two lines that follow one "
+                f"another: {after!r}, {before!r}"
+            )
+        tables_before.setdefault(place, []).extend(table_rows)
+    result: list[_PdfLine] = []
+    for place in range(len(printed)):
+        result.extend(tables_before.get(place, []))
+        result.extend(text[place : place + 1])
+    return tuple(result)
 
 
 def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
@@ -6656,7 +6615,7 @@ def _pdf_width_ranges(text: str) -> list[tuple[int, int]] | None:
             if not 0 <= first <= last <= 0xFFFF:
                 return None
             ranges.append((first, last))
-    except IndexError, ValueError:
+    except (IndexError, ValueError):
         return None
     merged: list[tuple[int, int]] = []
     for first, last in sorted(ranges):
@@ -6738,7 +6697,8 @@ def _pdf_font_code_shifts(lines: list[_LayerChars], ocr_text: str) -> dict[str, 
                 glyphs.setdefault((font, shift), set()).update(
                     decoded_char
                     for char, char_font in chars
-                    if char_font is not None and (decoded_char := chr(ord(char) + shift)).isalnum()
+                    if char_font is not None
+                    and (decoded_char := chr(ord(char) + shift)).isalnum()
                 )
     shifts: dict[str, int] = {}
     for font, by_shift in evidence.items():
@@ -6823,7 +6783,9 @@ def _recognition_layer_failed(invisible_lines: list[str], ocr_text: str) -> bool
     return found * 3 < len(words)
 
 
-def _without_failed_recognition_lines(lines: list[tuple[str, bool]], ocr_text: str) -> list[str]:
+def _without_failed_recognition_lines(
+    lines: list[tuple[str, bool]], ocr_text: str
+) -> list[str]:
     """The text-layer lines worth merging into ``ocr_text``, from (text, painted) pairs.
 
     A line holding a control character (``_has_control_character``) is a garbled font's
@@ -6949,7 +6911,9 @@ class _TesseractRead:
     words: tuple[_TesseractWord, ...]
 
 
-def _tesseract_read(image_path: Path, language: str, page_segmentation_mode: Any) -> _TesseractRead:
+def _tesseract_read(
+    image_path: Path, language: str, page_segmentation_mode: Any
+) -> _TesseractRead:
     """The page's text, as ``_tesseract_text`` reads it, with word locations and confidence.
 
     One Tesseract run writes the ``txt`` and ``tsv`` outputs of a single recognition; the
@@ -6973,9 +6937,7 @@ def _tsv_words(tsv: str) -> tuple[_TesseractWord, ...]:
             x, y, width, height = map(int, cells[6:10])
             words.append(
                 _TesseractWord(
-                    cells[11],
-                    float(cells[10]),
-                    (page, block, paragraph, line),
+                    cells[11], float(cells[10]), (page, block, paragraph, line),
                     (x, y, x + width, y + height),
                 )
             )
@@ -7025,11 +6987,7 @@ def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int 
         if turn not in (0, 90, 180, 270):
             raise RuntimeError(f"PDF OCR orientation detection gave Rotate: {turn}")
         return turn
-    if (
-        result.returncode == 1
-        and not result.stdout
-        and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS
-    ):
+    if result.returncode == 1 and not result.stdout and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS:
         return None
     message = result.stderr.strip() or result.stdout.strip()
     raise RuntimeError(f"PDF OCR orientation detection failed: {message}")
@@ -7164,7 +7122,9 @@ def _turned_read_is_better(
     ):
         return False
 
-    mapped = [w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident]
+    mapped = [
+        w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
+    ]
     lines: dict[tuple[int, int, int, int], list[_TesseractWord]] = {}
     for word in rendered.words:
         lines.setdefault(word.line, []).append(word)
@@ -7631,7 +7591,9 @@ class _DeclaredNavigation:
     def _holds(self, node: Tag) -> bool:
         if _within(node, self._elements):
             return True
-        return all(_within(string, self._elements) for string in node.strings if string.strip())
+        return all(
+            _within(string, self._elements) for string in node.strings if string.strip()
+        )
 
 
 def _html_selectors(extraction: dict[str, Any] | None, key: str) -> tuple[str, ...]:
@@ -7757,7 +7719,9 @@ def _extract_json_html_blocks(
         html_text = base64.b64decode(html_text).decode("utf-8", errors="replace")
     if (extraction or {}).get("json_html_as_single_block"):
         soup = BeautifulSoup(html_text, "html.parser")
-        body = _normalize_text(_html_text(soup, join_inline=_html_joins_inline_text(extraction)))
+        body = _normalize_text(
+            _html_text(soup, join_inline=_html_joins_inline_text(extraction))
+        )
         if not body:
             return ()
         return (
@@ -7812,7 +7776,9 @@ def _extract_json_record_blocks(
     if label_field is not None and not isinstance(label_field, str):
         raise ValueError("json_record_label_field must be a string when configured")
     if (include_labels or include_label_prefixes) and not label_field:
-        raise ValueError("JSON record label filters require json_record_label_field")
+        raise ValueError(
+            "JSON record label filters require json_record_label_field"
+        )
     if citation_suffix_field is not None and not isinstance(citation_suffix_field, str):
         raise ValueError("json_record_citation_suffix_field must be a string when configured")
     if heading_field is not None and not isinstance(heading_field, str):
@@ -7874,14 +7840,18 @@ def _extract_json_record_blocks(
         prefix_matches = tuple(
             prefix for prefix in include_label_prefixes if label.startswith(prefix)
         )
-        if (include_label_set or include_label_prefixes) and not (exact_match or prefix_matches):
+        if (include_label_set or include_label_prefixes) and not (
+            exact_match or prefix_matches
+        ):
             continue
 
         citation_suffix_value = _json_record_value(row, citation_suffix_field)
         heading_value = _json_record_value(row, heading_field)
         kind_value = _json_record_value(row, kind_field)
         citation_suffix = (
-            str(citation_suffix_value).strip() if citation_suffix_value not in {None, ""} else label
+            str(citation_suffix_value).strip()
+            if citation_suffix_value not in {None, ""}
+            else label
         )
         if citation_suffix_slugify:
             citation_suffix = _json_record_citation_suffix_slug(citation_suffix)
@@ -7920,7 +7890,9 @@ def _extract_json_record_blocks(
 
     unmatched_labels = [label for label in include_labels if label not in matched_labels]
     unmatched_prefixes = [
-        prefix for prefix in include_label_prefixes if prefix not in matched_label_prefixes
+        prefix
+        for prefix in include_label_prefixes
+        if prefix not in matched_label_prefixes
     ]
     if unmatched_labels or unmatched_prefixes:
         missing = [
@@ -7928,7 +7900,8 @@ def _extract_json_record_blocks(
             *(f"prefix {prefix!r}" for prefix in unmatched_prefixes),
         ]
         raise ValueError(
-            "JSON record label filters did not match text-bearing records: " + ", ".join(missing)
+            "JSON record label filters did not match text-bearing records: "
+            + ", ".join(missing)
         )
     return tuple(blocks)
 
@@ -8169,7 +8142,9 @@ def _extract_anchor_range_html_block(
             break
         html_parts.append(str(node))
 
-    text = _html_fragment_text("".join(html_parts), join_inline=_html_joins_inline_text(extraction))
+    text = _html_fragment_text(
+        "".join(html_parts), join_inline=_html_joins_inline_text(extraction)
+    )
     if not text:
         return None
     label = extraction.get("section_label") or extraction.get("citation_suffix")
@@ -8330,7 +8305,8 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     """
     value = extraction.get("ruled_table_rows")
     if value is None:
-        _placed_table_pages(extraction)
+        if "place_ruled_tables" in extraction:
+            raise ValueError("place_ruled_tables needs ruled_table_rows")
         return frozenset()
     if not supported:
         raise ValueError("ruled_table_rows supports only PDF labeled_sections")
@@ -8355,25 +8331,32 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     ]
     if unsupported:
         raise ValueError(f"ruled_table_rows does not support {', '.join(unsupported)}")
-    _placed_table_pages(extraction)
     return frozenset(value)
 
 
-def _placed_table_pages(extraction: dict[str, Any]) -> frozenset[int]:
-    """The pages of ``ruled_table_rows`` whose tables ``place_ruled_tables`` puts in place."""
+def _ruled_table_places(extraction: dict[str, Any]) -> dict[int, list[tuple[str, str | None]]]:
+    """For each page of ``place_ruled_tables``, the lines after and before each table."""
     if "place_ruled_tables" not in extraction:
-        return frozenset()
-    value, pages = extraction["place_ruled_tables"], extraction.get("ruled_table_rows")
-    if (
-        not isinstance(value, list)
-        or not value
-        or any(type(page) is not int for page in value)
-        or len(set(value)) != len(value)
-        or not isinstance(pages, list)
-        or any(page not in pages for page in value)
-    ):
-        raise ValueError("place_ruled_tables must be a list of different pages of ruled_table_rows")
-    return frozenset(value)
+        return {}
+    value = extraction["place_ruled_tables"]
+    if not isinstance(value, list) or not value:
+        raise ValueError("place_ruled_tables must be a list with an entry for each table")
+    places: dict[int, list[tuple[str, str | None]]] = {}
+    for entry in value:
+        if (
+            not isinstance(entry, dict)
+            or entry.keys() != {"page", "after", "before"}
+            or type(entry["page"]) is not int
+            or entry["page"] not in extraction["ruled_table_rows"]
+            or not isinstance(entry["after"], str)
+            or not isinstance(entry["before"], str | None)
+        ):
+            raise ValueError(
+                "an entry of place_ruled_tables needs a page of ruled_table_rows, the line "
+                f"after which the table goes and the line before which it goes: {entry!r}"
+            )
+        places.setdefault(entry["page"], []).append((entry["after"], entry["before"]))
+    return places
 
 
 def _paragraph_start_pattern(
@@ -8405,7 +8388,12 @@ def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
         if not search:
             raise ValueError("text_replacements search strings must not be empty")
         replacement = str(value)
-        if "\n" in search or "\r" in search or "\n" in replacement or "\r" in replacement:
+        if (
+            "\n" in search
+            or "\r" in search
+            or "\n" in replacement
+            or "\r" in replacement
+        ):
             raise ValueError("text_replacements must contain single-line strings")
         replacements[search] = replacement
     return replacements
@@ -8640,7 +8628,9 @@ def _html_text_nodes(root: Tag, *, extraction: dict[str, Any] | None) -> tuple[T
     selected = [node for node in root.select(str(selector)) if isinstance(node, Tag)]
     selected_ids = {id(node) for node in selected}
     return tuple(
-        node for node in selected if not any(id(parent) in selected_ids for parent in node.parents)
+        node
+        for node in selected
+        if not any(id(parent) in selected_ids for parent in node.parents)
     )
 
 
@@ -8893,7 +8883,10 @@ def _html_root_text(root: Tag, *, join_inline: bool = False) -> str:
     preformatted = [
         node
         for node in root.find_all(_PREFORMATTED_TAGS)
-        if not any(parent.name in _PREFORMATTED_TAGS for parent in _parents_within(node, root))
+        if not any(
+            parent.name in _PREFORMATTED_TAGS
+            for parent in _parents_within(node, root)
+        )
     ]
     if not preformatted:
         return _normalize_text(_html_text(root, join_inline=join_inline))
@@ -9176,9 +9169,7 @@ def _block_citation_suffix(source: OfficialDocumentSource, citation_suffix: str)
     )
 
 
-def _block_segment_metadata(
-    source: OfficialDocumentSource, block: _DocumentBlock
-) -> dict[str, str]:
+def _block_segment_metadata(source: OfficialDocumentSource, block: _DocumentBlock) -> dict[str, str]:
     """Record the publisher identifier when the path segment had to be slugified."""
     citation_suffix = block.metadata.get("citation_suffix")
     if not isinstance(citation_suffix, str) or not citation_suffix:
