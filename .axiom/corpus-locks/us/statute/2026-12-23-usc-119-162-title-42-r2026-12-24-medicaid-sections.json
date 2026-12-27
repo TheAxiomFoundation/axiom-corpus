@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections.json", "sha256": "ee33aa88ddd18a22a93f90c2a45374d00ee516036cf0448b998dd79ea6ebd4a4", "size": 366},
+    {"path": "data/corpus/inventory/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections.json", "sha256": "b84e13cc830b34290f51bb78dbb8b9340edce51dde272ad5360904990a79af2c", "size": 1735111},
+    {"path": "data/corpus/provisions/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections.jsonl", "sha256": "460d71a435db22bd1d7ef3ad8ba1d47f06304f5e89c4e45539c23a441e190f1b", "size": 3826175},
+    {"path": "data/corpus/sources/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections/olrc/xml_usc42@119-162not155.zip", "sha256": "7862ad66f478bef0d588f6cb1d111c6f5aa4151b14b570c04b1aec20776b61a2", "size": 18165762}
+  ]
+}

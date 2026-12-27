@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections.json",
+      "sha256": "ee33aa88ddd18a22a93f90c2a45374d00ee516036cf0448b998dd79ea6ebd4a4"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections.json",
+      "sha256": "b84e13cc830b34290f51bb78dbb8b9340edce51dde272ad5360904990a79af2c"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections.jsonl",
+      "sha256": "460d71a435db22bd1d7ef3ad8ba1d47f06304f5e89c4e45539c23a441e190f1b"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections/olrc/xml_usc42@119-162not155.zip",
+      "sha256": "7862ad66f478bef0d588f6cb1d111c6f5aa4151b14b570c04b1aec20776b61a2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "56b8c63a4d71c7cb33ca66f68c4e32eaac190027",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_usc_119_162_medicaid_sections"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1378,
+    "missing_count": 0,
+    "provision_count": 1378,
+    "source_count": 1378
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T16:55:10.156726+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Htq9kvcdCOiprTXAbJYtFKip4DL4tCS2U4vKY8Etm5C88w0P/HxKlu84CIhUu44oMralfkISs5nYWNCZH9VXDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-usc-119-162-title-42-r2026-12-24-medicaid-sections"
+}
