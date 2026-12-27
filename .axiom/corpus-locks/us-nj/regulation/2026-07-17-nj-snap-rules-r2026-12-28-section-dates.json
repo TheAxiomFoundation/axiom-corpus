@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "regulation",
+  "version": "2026-07-17-nj-snap-rules-r2026-12-28-section-dates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates.json", "sha256": "095fc70c565f8be2dc0944d9bb2b35e360b6eef69df59292564a75907aa14bbb", "size": 358},
+    {"path": "data/corpus/inventory/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates.json", "sha256": "75fad6f1b534f1d7643a2600b55337bff24e37debfd26c35e885420b785306f7", "size": 638298},
+    {"path": "data/corpus/provisions/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates.jsonl", "sha256": "bce23b29a45fac9691ed6d6b99495a0b1102d53d666f5a47c46d9c1f2ee2117f", "size": 1511409},
+    {"path": "data/corpus/sources/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates/official-documents/nj-dhs-njac-10-87-snap-manual.pdf", "sha256": "34c913b5be2c7e64b8d7b3d9ac89563f7beba474be88a544609ba9fcd3ac2d64", "size": 1545730}
+  ]
+}
