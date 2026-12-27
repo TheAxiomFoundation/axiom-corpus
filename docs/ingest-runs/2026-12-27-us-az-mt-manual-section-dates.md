@@ -1,0 +1,58 @@
+# The printed dates of the Montana and Arizona SNAP manual sections
+
+Date: 2026-12-27.
+
+## Why
+
+Each section of these manuals prints its date once, at its end. Only the last row of the section held
+it. The other rows had a date in `expression_date` alone, without the printed words, and that date was
+not always the printed one:
+
+- Montana: 28 of the 80 dated sections had another day than the page. Section 201-1 had 2021-05-08; the
+  page says "Effective Date: June 1, 2025", and that it supersedes the text of 10/15/2021.
+- Arizona: two pages that print an effective date had their revision date.
+
+An encoder reads the start of a rule from a named date field, so these rows get one.
+
+## Source
+
+Nothing was downloaded. The dates come from the rows of the locked scopes. A test compares each Montana
+date with the last line of the stored PDF, and with the older dates that the page supersedes.
+
+## Scopes
+
+Made by `scripts/repro/us_az_mt_manual_section_dates.py`. Texts, ids by path and source files are those of the
+predecessors.
+
+| Scope | Rows | Dated rows | Effective | Revised only |
+| --- | ---: | ---: | ---: | ---: |
+| `us-mt/manual/2026-07-17-mt-snap-policy-manual-r2026-12-27-section-dates` | 435 | 415 | 354 | 61 |
+| `us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-27-section-dates` | 88 | 74 | 36 | 38 |
+
+A dated row has the printed day in `expression_date` and in one field: `metadata.manual_effective_date`
+(kind `section-effective`) where the line says "effective", else `metadata.manual_revision_date` (kind
+`section-revision`). `metadata.section_date_text` holds the printed line and
+`metadata.section_date_citation_path` the row that prints it. Where an Arizona line has both dates, the
+effective one is taken.
+
+Not dated:
+
+- Montana 1502-1 (effective February 25, 2026, revised July 1, 2026) and 1704-1 (two "Revised" lines). A
+  reader has to say which day holds.
+- The Montana table of contents ("Updated: 05.29.2026").
+- Seven Arizona pages that print no date.
+- Four Montana rows that are the source of a landed rulespec-us module: 201-6 page 3, 502-1 page 7, 602-3
+  page 6 and 1506-1 page 4. A new date on the row would refuse the module's signature. Their
+  `expression_date` already is the printed day.
+
+## Limits
+
+- The date is the start or the revision of the whole section. The manuals don't say which rules a change
+  touched.
+- `expression_date_kind` and the two `section_date` fields are new names. Nothing reads them yet.
+- PR #1116 also has a successor of the Arizona scope, with the two effective dates alone. This scope holds
+  them too, so that one has to leave #1116.
+
+## What a release has to do
+
+A release takes each scope in place of its predecessor, never both.

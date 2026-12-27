@@ -1,0 +1,1 @@
+Give 415 rows of Montana's SNAP manual and 74 rows of Arizona's SNAP manual pages the date that their section prints, as `expression_date` and as `metadata.manual_effective_date` or `metadata.manual_revision_date`. No text or id changes.

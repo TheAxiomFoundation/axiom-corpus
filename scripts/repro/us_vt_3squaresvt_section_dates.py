@@ -30,20 +30,14 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
-from collections import Counter
 from collections.abc import Iterable
-from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from axiom_corpus.corpus.corpus_locks import parse_lock
-from axiom_corpus.corpus.coverage import compare_provision_coverage
-from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_scopes
-from scripts.repro.ecfr_paragraph_successors import _move_identity
-from scripts.repro.ecfr_section_text_successors import _require, digest, rows
+from scripts.repro.ecfr_section_text_successors import _require
+from scripts.repro.printed_date_successor import date_fields, write_successor
 
 JURISDICTION, DOCUMENT_CLASS = "us-vt", "manual"
 SCOPE = f"{JURISDICTION}/{DOCUMENT_CLASS}"
@@ -83,122 +77,34 @@ def section_dates(chapter: Iterable[dict[str, Any]]) -> dict[str, dict[str, str]
             if not f"{other}.".startswith(f"{section}."):
                 continue
             _require(member not in dated, f"two dates for one row: {member}")
-            dated[member] = {
-                "manual_effective_date": day,
-                "expression_date_kind": "section-effective",
-                "section_date_text": lines[0][0],
-                "section_date_citation_path": path,
-            }
+            dated[member] = date_fields("manual_effective_date", day, lines[0][0], path)
     return dated
-
-
-def _moved(value: Any) -> Any:
-    """``value`` with the version and the paths of the scope's own files moved."""
-    if isinstance(value, dict):
-        return {key: _moved(child) for key, child in value.items()}
-    if isinstance(value, list):
-        return [_moved(child) for child in value]
-    if value == OLD:
-        return NEW
-    if isinstance(value, str):
-        return value.replace(f"sources/{SCOPE}/{OLD}/", f"sources/{SCOPE}/{NEW}/")
-    return value
-
-
-def _with_date(record: dict[str, Any], added: dict[str, str]) -> dict[str, Any]:
-    """A row or an inventory item with the date fields. Only a row has the top-level date."""
-    result = deepcopy(record)
-    metadata = result["metadata"]
-    _require(not added.keys() & metadata.keys(), f"dated already: {record['citation_path']}")
-    metadata.update(added)
-    if "expression_date" in result:
-        _require(result["expression_date"] == OLD_DATE, f"another date: {record['citation_path']}")
-        result["expression_date"] = added["manual_effective_date"]
-    return result
 
 
 def build(
     *, base: Path = Path("data/corpus"), lock_dir: Path = Path(".axiom/corpus-locks")
 ) -> dict[str, Any]:
     """Write the successor scope and return its JSON-compatible report."""
-    outputs = {
-        category: base / category / SCOPE / f"{NEW}{suffix}"
-        for category, suffix in (
-            ("provisions", ".jsonl"),
-            ("inventory", ".json"),
-            ("coverage", ".json"),
-        )
-    }
-    target = base / "sources" / SCOPE / NEW
-    _require(
-        not any(path.exists() for path in (target, *outputs.values())),
-        "successor output already exists",
-    )
-    lock_path = lock_dir / SCOPE / f"{OLD}.json"
-    lock = parse_lock(lock_path.read_bytes(), source=str(lock_path))
-    locked = {
-        Path(entry.path).relative_to("data/corpus").as_posix(): entry.sha256 for entry in lock.files
-    }
-    for relative, sha256 in locked.items():
-        _require(digest(base / relative) == sha256, f"locked file differs: {relative}")
+    without_date: list[str] = []
 
-    original = rows(base / f"provisions/{SCOPE}/{OLD}.jsonl")
-    inventory = json.loads((base / f"inventory/{SCOPE}/{OLD}.json").read_text(encoding="utf-8"))
-    paths = Counter(row["citation_path"] for row in original)
-    _require(
-        max(paths.values()) == 1
-        and paths == Counter(item["citation_path"] for item in inventory["items"]),
-        "predecessor rows and inventory differ",
-    )
-    dated = section_dates(row for row in original if row["citation_path"].startswith(f"{CHAPTER}/"))
-    _require(dated.keys() >= LANDED, f"no date for {sorted(LANDED - dated.keys())}")
-    added = {path: fields for path, fields in dated.items() if path not in LANDED}
+    def find_dates(original: list[dict[str, Any]]) -> dict[str, dict[str, str]]:
+        other = [row["citation_path"] for row in original if row["expression_date"] != OLD_DATE]
+        _require(not other, f"another date: {other}")
+        chapter = [row for row in original if row["citation_path"].startswith(f"{CHAPTER}/")]
+        dated = section_dates(chapter)
+        _require(dated.keys() >= LANDED, f"no date for {sorted(LANDED - dated.keys())}")
+        without_date.extend(sorted({row["citation_path"] for row in chapter} - dated.keys()))
+        return {path: fields for path, fields in dated.items() if path not in LANDED}
 
-    def successor(record: dict[str, Any]) -> dict[str, Any]:
-        fields = added.get(record["citation_path"])
-        moved: dict[str, Any] = _moved(_with_date(record, fields) if fields else record)
-        return moved
-
-    updated = [successor(row) for row in original]
-    for row in updated:
-        _move_identity(row, OLD, NEW)
-    items = [successor(item) for item in inventory["items"]]
-    coverage = compare_provision_coverage(
-        [SourceInventoryItem.from_mapping(item) for item in items],
-        [ProvisionRecord.from_mapping(row) for row in updated],
-        JURISDICTION,
-        DOCUMENT_CLASS,
-        NEW,
-    )
-    _require(coverage.complete, f"successor coverage incomplete: {coverage.to_mapping()}")
-
-    prefix = f"sources/{SCOPE}/{OLD}/"
-    for relative in locked:
-        if relative.startswith(prefix):
-            copy = target / relative.removeprefix(prefix)
-            copy.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(base / relative, copy)
-    for path in outputs.values():
-        path.parent.mkdir(parents=True, exist_ok=True)
-    outputs["provisions"].write_text(
-        "".join(json.dumps(row, sort_keys=True) + "\n" for row in updated), encoding="utf-8"
-    )
-    outputs["inventory"].write_text(
-        json.dumps({**_moved(inventory), "items": items}, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    outputs["coverage"].write_text(
-        json.dumps(coverage.to_mapping(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    dated = write_successor(
+        base=base, lock_dir=lock_dir, scope=SCOPE, old=OLD, new=NEW, find_dates=find_dates
     )
     return {
         "old": OLD,
         "new": NEW,
-        "rows": len(updated),
-        "dated": dict(sorted(Counter(f["manual_effective_date"] for f in added.values()).items())),
+        "dated": dated,
         "landed_unchanged": sorted(LANDED),
-        "without_date": sorted(
-            path for path in paths if path.startswith(f"{CHAPTER}/") and path not in dated
-        ),
+        "without_date": without_date,
     }
 
 
