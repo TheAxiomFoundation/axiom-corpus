@@ -83,7 +83,9 @@ def text_dates(
         captured = evidence.sections[section]
         if row.source_as_of != captured.source_as_of:
             raise TextHistoryError(f"{row.citation_path}: the evidence is for another date")
-        digest = digests.setdefault(section, unit_digests(captured)).get(unit)
+        if section not in digests:
+            digests[section] = unit_digests(captured)
+        digest = digests[section].get(unit)
         if digest is None or (
             unit == SECTION_UNIT and not section_body_matches(row.body or "", captured.text_runs)
         ):

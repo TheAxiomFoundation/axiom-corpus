@@ -41,9 +41,6 @@ from scripts.repro import ecfr_text_unchanged_since as build
 from tests.test_metadata_successor import _rows, _write_locked_scope
 from tests.test_metadata_successor import _write as write_successor
 
-# Some tests read the whole of part 273 twice, which takes longer than CI's 60 seconds.
-pytestmark = pytest.mark.timeout(300)
-
 ROOT = Path(__file__).resolve().parents[1]
 SECTION = "us/regulation/7/9/1"
 CHANGES = {"url": "https://example.test/versions", "retrieved": "2026-12-22", "sha256": "0" * 64}
