@@ -46,14 +46,16 @@ Not dated:
 - Blocks 14, 19, 39, 44, 54 and 68. Each is the source of a landed rulespec-us module, and a new
   date on the row would refuse the module's signature. They keep 2026-07-01.
 - Blocks 70 and 71 (2100.9.1 and 2100.9.2). The last section numbers its update row 2100.9.3.4, so
-  its date is taken for 2100.9.3 only.
-- Block 1, the heading of the chapter, and the rows of all other chapters.
+  its date is taken for 2100.9.3 only. It can also be the date of all of 2100.9, whose only update row it
+  is. The two rows keep 2026-07-01, and an encoder can still take that day as a start. It is not the start
+  of these rules, so hold them until a reader has settled their day.
+- Block 1, the document row of the chapter, and the rows of all other chapters. They keep 2026-07-01.
 
 ## Limits
 
 - The date is the start of the section's latest change. The manual doesn't say which rules the change
   touched, so a rule can be older than its section's date.
-- `expression_date_kind` and the two `section_date` fields are new names. Nothing reads them yet.
+- `expression_date_kind` and the two `section_date` fields are new names. No code reads them by name.
 - The texts are those of the capture of 2026-07-21. No later page was compared.
 
 ## What a release has to do
