@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "77c53316f701384c554f051c2e315891bccec5a3be3415b7cbf0ddcde2040602", "size": 339},
+    {"path": "data/corpus/inventory/us-vt/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "c1e0136e5b4e079ab2d512f906a18703b946ce8a95ca3caa96d9cc470aa54cab", "size": 209507},
+    {"path": "data/corpus/provisions/us-vt/manual/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "1d90e64e56867a2a2784b9caeac149bd4dc85816e74090534babb1112991e4cc", "size": 265715},
+    {"path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.html", "sha256": "1afa0b0345be01045af0093e45cf8b66d051a1144dcf5f745bb9b56db63de7dd", "size": 74735},
+    {"path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.html", "sha256": "f08744ef8a189534f739c915292288f4a60e59fa7a79ec0b7b87ea25efd1ea06", "size": 48160},
+    {"path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/provenance/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.json", "sha256": "4ae4f7085c5c1ba42c97287c618f291811a08a46267a330cd6df22ff7025c98c", "size": 575},
+    {"path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/provenance/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.json", "sha256": "e97a8dbb38b5121ca4d12799ccae1bcec73ffb5e02ee6560f3cd8277fb38f33e", "size": 569}
+  ]
+}

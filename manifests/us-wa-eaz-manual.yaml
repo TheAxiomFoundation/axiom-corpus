@@ -1598,6 +1598,7 @@ documents:
     - 'ul > li a[href*="#"]:-soup-contains("Clarifying Information", "Worker Responsibilities")'
     - 'ul > li:has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
     - 'ul > li :has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
+    no_text_reason: Index page; it holds only links to separate manual topics.
   metadata:
     primary_source: true
     source_authority: Washington State Department of Social and Health Services
@@ -1622,6 +1623,7 @@ documents:
     - 'ul > li a[href*="#"]:-soup-contains("Clarifying Information", "Worker Responsibilities")'
     - 'ul > li:has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
     - 'ul > li :has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
+    no_text_reason: Index page; it holds only links to separate manual topics.
   metadata:
     primary_source: true
     source_authority: Washington State Department of Social and Health Services
@@ -1790,6 +1792,7 @@ documents:
     - 'ul > li a[href*="#"]:-soup-contains("Clarifying Information", "Worker Responsibilities")'
     - 'ul > li:has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
     - 'ul > li :has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
+    no_text_reason: Index page; it holds only links to separate manual topics.
   metadata:
     primary_source: true
     source_authority: Washington State Department of Social and Health Services
@@ -1910,6 +1913,7 @@ documents:
     - 'ul > li a[href*="#"]:-soup-contains("Clarifying Information", "Worker Responsibilities")'
     - 'ul > li:has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
     - 'ul > li :has(> a[href*="#"]:-soup-contains("Clarifying Information")):has(> a[href*="#"]:-soup-contains("Worker Responsibilities"))'
+    no_text_reason: Index page; it holds only a revision date and two resource links.
   metadata:
     primary_source: true
     source_authority: Washington State Department of Social and Health Services

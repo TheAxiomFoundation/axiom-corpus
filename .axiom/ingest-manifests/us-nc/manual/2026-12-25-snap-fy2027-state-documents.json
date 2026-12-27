@@ -1,0 +1,101 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "47b5268f90d14d0dd8d3ca5ca0fd76b82adb0d044ffe6ec4eee02a221fe59cfd"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "854f2cb94648eb15881485f07640ed5bcc0fb25eab8bdf492cce3ede8622ed0b"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "acd63d761814c4296a49ae2d15ddeaa42da5f9772b37e9b884369ef290912b24"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-210--edition-2026-10.pdf",
+      "sha256": "c4f4853f49492148688de5402643e7e40eb9afe2820dc98a01acdf5fd3279b3b"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-220--edition-2026-10.pdf",
+      "sha256": "835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-240--edition-2026-11.pdf",
+      "sha256": "0ed68c4cc6106553b50b38b11bff9cfdce62f51a664f424dda2c7c21f56db6fe"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-260--edition-2026-11.pdf",
+      "sha256": "661aeaf098b2e7507c72b336debd213329db2e1661cda9e1213fb47280d2bd38"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-360--edition-2026-10.pdf",
+      "sha256": "e578737b4bbbe25fcfcfdb4cd30cdaa4bb293747aaf341b1a40f95603480dff6"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-500--edition-2026-10.pdf",
+      "sha256": "2e87123c7c7c2a93227515fee4a76f0e0c8d8191637415656b3cec30090c2a5b"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-600--edition-2026-11.pdf",
+      "sha256": "ecf0ca91ed8965c231361d588ab657e59b5a1b9333511195b1f4ab8366c89a45"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-210--edition-2026-10.json",
+      "sha256": "96543dfdd61e6d1cc8a266c141bc400fe46795ce6e7fa9cd36120a60b394470c"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-220--edition-2026-10.json",
+      "sha256": "1769f9a0fcecbd8e81153b4a04b7543065f952a75378bed6958649dcb9260251"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-240--edition-2026-11.json",
+      "sha256": "815d09fb960b6a50e2442736826c44e743539297a503150da4727abafe014eab"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-260--edition-2026-11.json",
+      "sha256": "600f7f8e1945e2a8a23c4619ca6870276e992604d6929d3af668a6c78567112a"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-360--edition-2026-10.json",
+      "sha256": "1b37844155594b7e796458a4c05a4a86a3b8012d66d5a45ed093ed113b9760a3"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-500--edition-2026-10.json",
+      "sha256": "846dd1b0119f8a3f353ebfc5ec70e55c3646c1dc2311a0ed827276c4b68f8237"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/provenance/nc-dhhs-fns-600--edition-2026-11.json",
+      "sha256": "ca37e0c68b604fc93ba4ae9caa679c098b63bb43e1a89beceb05069625a6d78d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-nc-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-nc.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 92,
+    "missing_count": 0,
+    "provision_count": 92,
+    "source_count": 92
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:22:03.807564+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kGUEjRUnzE07Owxug1L/z1fQkwCZNFvivm+4VqB3mFPMVffNqR0peonfU/M+jh8+demKMSPQmoH/tmSnSPXgAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

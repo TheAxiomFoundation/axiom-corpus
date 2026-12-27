@@ -101,5 +101,6 @@ def test_project_ref_guard_blocks_mismatch(monkeypatch) -> None:
             public_key="k",
             supabase_url="https://swocpijqqahhuwtuahwc.supabase.co",
             expected_project_ref="other-project",
+            expected_predecessors=[],
         )
     assert called is False

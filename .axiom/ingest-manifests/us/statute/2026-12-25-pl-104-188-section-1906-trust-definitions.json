@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions.json",
+      "sha256": "298cf3933f372ef069c579018ec9d9d8bd04ee981e23d23c6919b88327879e28"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions.json",
+      "sha256": "6c9685a003ff2d7b4a7b8172d376e6006fd53c2103dfe2140e5c312617d58c4d"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions.jsonl",
+      "sha256": "8bf1ce325568e35f3d54165078c15213160208b0907dc2a232c2e3d8aa767c9b"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions/govinfo/PLAW-104publ188.htm",
+      "sha256": "7243e95f2e782f0249b1f0d4c2d6638c4ce3d5120c4ef93db9678d74adab95db"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "36277a4b7c778c8e8b3c3e7e63a8c919ec05b549",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_statute_pl_104_188_section_1906 --source PLAW-104publ188.htm (run note: docs/ingest-runs/2026-12-25-pl-104-188-section-1906-trust-definitions.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T17:54:39.088514+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DzDZEAKhqf9er9s+pjnpY6yzQcweKbLXYciKpHoVYBBphdWTqZpmy47JvEZX4uqshX++5hLDcdFcOBRSDPvoBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-pl-104-188-section-1906-trust-definitions"
+}

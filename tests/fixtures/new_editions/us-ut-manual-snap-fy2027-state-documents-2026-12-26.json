@@ -1,0 +1,52 @@
+{
+  "scope": "us-ut/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ut-manual-snap-fy2027-state-documents-2026-12-26.yaml",
+  "rows": 11,
+  "provisions_sha256": "f2f18199f0d5690245aa0138e5157e694c6da1a7a7fc0fa5dacfa14d03f42e63",
+  "inventory_sha256": "a749e522824b46ffee26d3da7bc6ec652b1d74f44f4659957a7ec7abd2c358c1",
+  "coverage_sha256": "aecb210abf5d0f490237aff8c5954ba26b8f9cc814f5f1946021c75fac333e0e",
+  "expect": {
+    "ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10": {
+      "block-1": [
+        "Household Size Standard Deduction 1 - 3 217 4 229 5 268 6+ 308",
+        "Minimum Shelter Deduction Standard Utility Allowance (SUA) Non-Heathing/ Cooling Utility Allowance (WOHA) Telephone Only Allowance (TOA) Homeless Standard Shelter 769 532 446 61 205.66",
+        "Minimum Allotment 25"
+      ]
+    },
+    "ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10": {
+      "application": [
+        "Allow customers until the 30th day of the application for the verification to be provided.",
+        "treat it as a change report."
+      ],
+      "review": [
+        "At review, allow 10 days for the customer to return the expense verification."
+      ],
+      "changes": [
+        "any change in the amount requires new verification."
+      ],
+      "amount-of-shelter-cost-deduction": [
+        "All other households may deduct shelter costs that exceed half their net income up to the amount listed in the following table. Table 14 – SNAP Standard Deduction, Shelter, and Minimum Issuance Tables"
+      ],
+      "allowable-shelter-expenses": [
+        "see #3, d, ii below.",
+        "The amount of the SUA is $514 each month.",
+        "The amount of the WOHA is $420 each month.",
+        "the household is eligible for a $57 telephone deduction.",
+        "has received a State Home Energy Assistance Target (HEAT) payment in the current HEAT year, this is considered a full SUA.",
+        "A shelter deduction for each household is allowed based on the amount of rent each household is responsible for."
+      ],
+      "homeless-standard-deduction": [
+        "See policy 442-7."
+      ]
+    },
+    "ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10": {
+      "income-tests": [
+        "If a household member qualifies as ELDERLY OR DISABLED, the gross income test is not used.",
+        "First Test: Gross Income Test If the gross income is less than or equal to",
+        "Allowable medical expenses over $35 for qualified elderly or disabled individuals.",
+        "either the excess shelter costor the amount listed in Table 14, whichever is less, is subtracted.",
+        "If the AMNI is more than the limit, the household is not eligible."
+      ]
+    }
+  }
+}

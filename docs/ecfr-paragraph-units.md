@@ -85,7 +85,8 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    `renderer_page_has_an_invalid_paragraph_id`, `paragraph_holds_a_table`).
    A top-level paragraph whose block holds any `table` element is refused,
    whatever the table holds: the stored body's `|` cell separators are not
-   checked against the cells (fail closed).
+   checked against the cells (fail closed). "Policy knobs" below has the two
+   exceptions: a table that a key names, and an id printed twice.
    Every character the comparison leaves out, other than white space, must
    belong to exactly one own span, or the top-level paragraph is refused. A
    `|` is any character whose NFKC form holds one (U+FF5C, for example). A
@@ -230,6 +231,67 @@ every size and depth. A row is cheap and the encoder picks its targets, so a
 size floor would only make the set of citable paragraphs depend on an
 arbitrary number.
 
+Two exceptions admit paragraphs that rule 2 refuses. Only a key of
+`scripts/repro/ecfr_paragraph_successors.py` has them (`page_exception`), for one
+recorded page and one result (`provisions_sha256`):
+
+- `evidence_sha256` is the hash of the section's stored evidence, and
+  `provisions_sha256` that of the finished rows' file. Another page or another
+  result stops the build before it writes anything: "look at the page and at the
+  table again, then renew the two hashes". A key with only one of
+  `page_exception` and `provisions_sha256` stops before the first fetch.
+- The build reads the recorded page from its file and hashes what it reads. No
+  public function of `axiom_corpus.corpus.ecfr_paragraphs` takes an exception, so
+  each of them refuses these paragraphs, on this page too. The run report prints
+  the exception that ran.
+- `table` names one table: the id of the paragraph that holds it, its rows and
+  its columns. Every other table refuses its paragraph. The stored body has to
+  write the table's cells in one plain form: ` | ` between two cells of a row,
+  one line feed between two rows, an empty line before and after the table.
+- `merge_repeated_ids`: an id below a top-level paragraph that eCFR prints
+  twice names no single text. It gets no row, and neither do the paragraphs
+  below it. Their text belongs to the own spans of the nearest paragraph
+  above. The run report names the repeated id in the section's `detail`. A
+  top-level id printed twice stays refused.
+
+The evidence doesn't record `rowspan` or `colspan`, so a merged cell may change
+neither hash. A person or a reader reads the grid on eCFR's page when a key is
+made or a hash is renewed.
+
+`--report` has to name a new file. It can't lie in the corpus's `provisions`,
+`inventory`, `coverage` or `sources`, or among its locks, and what exists above it
+has to be a folder. Any other path is refused before the first fetch.
+
+A key can also name a file of start days (`start_days`), such as
+`sources/start-days/title-7-part-273.json`. Each entry has a row's path, its start
+day, what gives that day, and the SHA-256 of the row's text. The build writes the
+day as `effective_date` and what gives it as `effective_basis` into the metadata of
+the row and of its inventory item. It stops at a path without a row, at a row that
+the scope below has already, and at another text. No other row changes.
+
+In that file 27 rows have the first day of their present words: the day on which
+the rule that last changed them came into force. For the other twelve that day isn't
+known. They have January 1, 1997, the day of the earliest annual edition that was
+checked. It shows the same words, which may be older, and `effective_basis` begins
+with "At least since". Where a row prints a date itself, its `effective_basis` says
+that this is another day.
+
+eCFR prints no start days, so the check of rows that a scope already holds doesn't
+know them. A later build starts from the scope below, as this one does, and not from
+the finished scope.
+
+Both exceptions serve 7 CFR 273.8 (key `snap-273-8-e-h`). There eCFR prints the id
+`(e)(2)(iv)` twice, for "Any other retirement plan or arrangement" and "Any
+other retirement account", and (h)(4) holds a table of six rows and two columns.
+The key builds on the same section-text scope as `snap-273-2-8-text` and adds 65
+rows, for (e), (h) and the paragraphs below them. Every row of the
+`snap-273-2-8-text` successor keeps its path, id, text and spans.
+
+`ordinal` counts the paragraph rows of a section from 0, so rows that stand
+after new ones move: in 273.8 the 18 rows of (f) and (g) by 56, for (e), and the
+three rows of (i) by 65, for (e) and (h). A release selects this successor in
+place of the other one.
+
 ## Row shape
 
 Rows follow the recovery scope's paragraph rows: ids of the same form as the
@@ -314,6 +376,10 @@ uv run python -m scripts.repro.ecfr_paragraph_successors --key recovery-text \
 uv run python -m scripts.repro.ecfr_273_section_text_successors --key snap-273-2-8 \
   --xml <title-7-part-273 XML as of 2026-04-29>
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-2-8-text \
+  --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
+
+# The same, with rows for 273.8(e) and (h).
+uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-8-e-h \
   --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
 
 # 26 CFR 1.1411-3, on the 26 CFR part 1 scope of the rulespec-us pin line.

@@ -1,0 +1,42 @@
+{
+  "scope": "us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance",
+  "manifest": "manifests/us-mi-mdhhs-snap-income-limits-and-issuance.yaml",
+  "rows": 88,
+  "provisions_sha256": "217279aa14e8df9e058c2048523ba9f8c64b9367e1061b0a6209110554ed79ed",
+  "inventory_sha256": "405e9af2c6eaca80b3613e964bd144ff9cbcfe676ac874f05c31f9f76d075983",
+  "coverage_sha256": "165828be87ae0eb319b03d5169e0e407781001f63108979d6a2325bee5b7dd5c",
+  "expect": {
+    "mi-mdhhs-rft-250--edition-2026-10": {
+      "page-1": [
+        "RFB 2026-007",
+        "Effective October 1, 2026",
+        "1 $1,729 $1,330 $2,195 $2,660 $1,729",
+        "4 $3,575 $2,750 $4,538 $5,500 $3,575",
+        "Each additional member +616 +474 +781 +948 +616"
+      ]
+    },
+    "mi-mdhhs-rft-260--edition-2026-10": {
+      "page-1": [
+        "RFB 2026-007",
+        "Effective October 1, 2026 - September 30, 2027",
+        "306 562 808 1023 1217 1463 1616 1841"
+      ],
+      "page-13": [
+        "937 - 940 25 280 526 741 935 1181 1334 1559"
+      ],
+      "page-37": [
+        "2687 - 2690 25 1 216 410 656 809 1034",
+        "2691 - 2693 25 215 409 655 808 1033"
+      ],
+      "page-65": [
+        "4864 - 4686 57 210 435"
+      ],
+      "page-84": [
+        "6131 - 6133 1"
+      ],
+      "page-85": [
+        "For each person in excess of eight, add $225 to the benefit maximum for an eight-person group ($1841)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235",
+  "reader": "washington-rcw",
+  "rows": 38,
+  "roots": [
+    "us-wa/statute/28A"
+  ],
+  "provisions_sha256": "ef434a9149f5193caf9424b390de5f6bb0a82663f4d6c000dcd0d08144ba5da9",
+  "inventory_sha256": "68adb28a4a9cec475cb5896c702d05e4ceffa9611b2160491a437ac1052bc473",
+  "coverage_sha256": "69b6e1e2a3866d8b34eaeba902e9c7fbf2732d83e391914d46d15cc39d284d87",
+  "expect": {
+    "us-wa/statute/28A/28A.235/28A.235.135": [
+      "(ii) 30 percent or more of the enrolled students meet federal eligibility requirements for free or reduced-price lunches.",
+      "for schools in which 40 percent or more of the enrolled students meet federal eligibility requirements"
+    ],
+    "us-wa/statute/28A/28A.235/28A.235.160": [
+      "school districts with school lunch programs must eliminate lunch copays for students in prekindergarten through 12th grade who qualify for reduced-price lunches"
+    ],
+    "us-wa/statute/28A/28A.235/28A.235.300": [
+      "each public school that has an identified student percentage of at least 40 percent as determined annually by April 1st"
+    ]
+  }
+}

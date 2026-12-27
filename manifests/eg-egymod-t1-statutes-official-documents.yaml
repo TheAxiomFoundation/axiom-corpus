@@ -39,6 +39,7 @@
 documents:
   - source_id: eg-law-2005-91-issuance-articles
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2005-91/issuance-articles
     title: 'Mawad al-isdar (issuance articles 1-7 of Law 91/2005) (pages 2-8 of the official print)'
@@ -64,6 +65,7 @@ documents:
       language: ar
   - source_id: eg-law-2005-91-book-2-natural-persons-tax
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2005-91/book-2-natural-persons-tax
     title: 'Al-Kitab al-Thani: tax on natural persons income (salaries; commercial-industrial; professional; real estate) (pages 9-28 of the official print)'
@@ -89,6 +91,7 @@ documents:
       language: ar
   - source_id: eg-law-2005-91-book-3-juridical-persons-tax
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2005-91/book-3-juridical-persons-tax
     title: 'Al-Kitab al-Thalith: tax on juridical persons profits (pages 29-32 of the official print)'
@@ -114,6 +117,7 @@ documents:
       language: ar
   - source_id: eg-law-2005-91-book-4-5-withholding-advance
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2005-91/book-4-5-withholding-advance
     title: 'Al-Kitab al-Rabi and al-Khamis: withholding at source; advance payments and collection under account of the tax (pages 33-40 of the official print)'
@@ -139,6 +143,7 @@ documents:
       language: ar
   - source_id: eg-law-2005-91-book-6-obligations
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2005-91/book-6-obligations
     title: 'Al-Kitab al-Sadis: taxpayer and third-party obligations (pages 41-51 of the official print)'
@@ -164,6 +169,7 @@ documents:
       language: ar
   - source_id: eg-law-2005-91-book-7-8-procedures-penalties
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2005-91/book-7-8-procedures-penalties
     title: 'Al-Kitab al-Sabi and al-Thamin: assessment, appeals, procedures and penalties (pages 52-71 of the official print)'
@@ -189,6 +195,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-issuance-articles
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/issuance-articles
     title: 'Issuance articles of Law 148/2019 (pages 6-7 of the official print)'
@@ -214,6 +221,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-1-definitions-scope
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-1-definitions-scope
     title: 'Al-Bab al-Awwal: definitions and scope of coverage (pages 8-15 of the official print)'
@@ -239,6 +247,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-2-fund-finance
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-2-fund-finance
     title: 'Al-Bab al-Thani: fund administration and financing (contribution machinery) (pages 16-24 of the official print)'
@@ -264,6 +273,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-3-old-age-disability-death
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-3-old-age-disability-death
     title: 'Al-Bab al-Thalith: old-age, disability and death insurance (pensions core) (pages 25-44 of the official print)'
@@ -289,6 +299,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-4-work-injury
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-4-work-injury
     title: 'Al-Bab al-Rabi: work-injury insurance (pages 45-54 of the official print)'
@@ -314,6 +325,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-5-6-sickness-unemployment
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-5-6-sickness-unemployment
     title: 'Al-Bab al-Khamis and al-Sadis: sickness insurance; unemployment insurance (pages 55-64 of the official print)'
@@ -339,6 +351,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-7-8-care-end-of-service
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-7-8-care-end-of-service
     title: 'Al-Bab al-Sabi and al-Thamin: pensioner care; end-of-service bonus (pages 65-71 of the official print)'
@@ -364,6 +377,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-9-10-special-general
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-9-10-special-general
     title: 'Al-Bab al-Tasi and al-Ashir: special-regime beneficiaries; general provisions (subscriptions, exemptions, penalties) (pages 72-95 of the official print)'
@@ -389,6 +403,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-bab-11-12-transitional-final
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/bab-11-12-transitional-final
     title: 'Al-Bab al-Hadi Ashar and al-Thani Ashar: transitional and final provisions (pages 96-102 of the official print)'
@@ -414,6 +429,7 @@ documents:
       language: ar
   - source_id: eg-law-2019-148-annex-tables
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2019-148/annex-tables
     title: 'Al-Jadawil al-murafaqa: annexed schedules and calculation tables (pages 103-155 of the official print)'
@@ -439,6 +455,7 @@ documents:
       language: ar
   - source_id: eg-law-2016-67-issuance-articles
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2016-67/issuance-articles
     title: 'Issuance articles of Law 67/2016 (pages 7-9 of the official print)'
@@ -464,6 +481,7 @@ documents:
       language: ar
   - source_id: eg-law-2016-67-bab-1-2-scope-registration-rates
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2016-67/bab-1-2-scope-registration-rates
     title: 'Al-Bab al-Awwal and al-Thani: scope, the 14 percent general rate, registration, returns (pages 10-33 of the official print)'
@@ -489,6 +507,7 @@ documents:
       language: ar
   - source_id: eg-law-2016-67-bab-3-4-deduction-refund
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2016-67/bab-3-4-deduction-refund
     title: 'Al-Bab al-Thalith and al-Rabi: schedule tax; deduction and refund (pages 34-43 of the official print)'
@@ -514,6 +533,7 @@ documents:
       language: ar
   - source_id: eg-law-2016-67-appeals-penalties
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2016-67/appeals-penalties
     title: 'Appeals committees, evasion and penalties chapters (pages 44-59 of the official print)'
@@ -539,6 +559,7 @@ documents:
       language: ar
   - source_id: eg-law-2016-67-schedules-exemptions
     jurisdiction: eg
+    language: ar
     document_class: statute
     citation_path: eg/statute/law-2016-67/schedules-exemptions
     title: 'Comparative treatment tables and the exemptions schedule (pages 60-72 of the official print)'

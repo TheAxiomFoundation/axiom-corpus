@@ -11,8 +11,9 @@ The only production publication sequence is:
    and divergent content under an immutable key aborts before any write.
 4. Read exact per-scope database counts and rerun deep validation.
 5. Build, Ed25519-sign, upload, read back, and public-key-verify the release object.
-6. Invoke one database RPC that rechecks counts, moves the production pointer,
-   and refreshes derived current counts in a single transaction.
+
+Publication never moves serving; ``scripts/activate_release.py`` does, after the
+release gate.
 
 There is no mutable ``current`` selector, git-diff auto-publication, per-scope
 activation, missing-parent synthesis, best-effort count check, or refresh
@@ -52,7 +53,6 @@ from axiom_corpus.corpus.supabase import (
     DEFAULT_SERVICE_KEY_ENV,
     ReleasedScopeObject,
     StagedScopeEvidence,
-    activate_corpus_release,
     fetch_released_scope_objects,
     fetch_staged_release_scope_evidence,
     load_provisions_to_supabase,
@@ -82,6 +82,13 @@ from axiom_corpus.release.publication import (
 RELEASE_OBJECT_LEGACY_PUBLIC_KEYS_ENV = "AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS"
 
 
+_ACTIVATE_REFUSED = (
+    "publishing does not activate: publish first, then run scripts/check_release_gate.py "
+    "--mode activate --predecessors-output PATH and scripts/activate_release.py "
+    "--expected-predecessors PATH"
+)
+
+
 @dataclass(frozen=True)
 class PublicationReport:
     release: str
@@ -89,7 +96,7 @@ class PublicationReport:
     scope_count: int
     provision_rows: int
     r2_release_object_key: str
-    activation: Mapping[str, object] | None
+    activation: None  # publishing never activates; kept for existing readers
     release_object: Mapping[str, Any]
 
     def to_mapping(self) -> dict[str, Any]:
@@ -99,7 +106,7 @@ class PublicationReport:
             "scope_count": self.scope_count,
             "provision_rows": self.provision_rows,
             "r2_release_object_key": self.r2_release_object_key,
-            "activation": dict(self.activation) if self.activation is not None else None,
+            "activation": self.activation,
             "release_object": dict(self.release_object),
         }
 
@@ -161,17 +168,18 @@ def publish_named_release(
     """Execute the sole production publication boundary for one release.
 
     Publication stages content-addressed R2 artifacts and versioned Supabase
-    rows, then signs and uploads the release object. It does NOT move serving by
-    default: activation repoints the per-scope serving map and can displace
-    another jurisdiction's release, so it is an explicit, separate decision (set
-    ``activate=True`` here, or run ``scripts/activate_release.py`` — with
-    ``--dry-run`` to preview the takeover — after publishing).
+    rows, then signs and uploads the release object. It never moves serving:
+    activation repoints the per-scope serving map and can displace another
+    jurisdiction's release, so ``scripts/activate_release.py`` does it, after the
+    release gate has judged what the signed object displaces.
 
     ``r2_workers`` bounds the thread pool that stages and reads back R2
     objects; every object is still verified individually. ``progress_stream``
     receives one flushed, timestamped line at the start and end of every
     publication phase so a CI log shows where wall time goes.
     """
+    if activate:
+        raise ValueError(_ACTIVATE_REFUSED)
     if r2_workers < 1:
         raise ValueError("r2_workers must be positive")
     root = repo_root.resolve()
@@ -414,21 +422,13 @@ def publish_named_release(
         f"elapsed={time.monotonic() - publication_started:.1f}s",
     )
 
-    activation: Mapping[str, object] | None = None
-    if activate:
-        activation = activate_corpus_release(
-            signed,
-            access_token=access_token,
-            public_key=public_key,
-            supabase_url=supabase_url,
-        )
     return PublicationReport(
         release=release.name,
         content_sha256=str(signed["content_sha256"]),
         scope_count=len(release.scopes),
         provision_rows=staged_rows,
         r2_release_object_key=release_key,
-        activation=activation,
+        activation=None,
         release_object=signed,
     )
 
@@ -924,10 +924,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--activate",
         action="store_true",
         help=(
-            "Also move serving to this release after publishing. Off by default: "
-            "activation repoints the per-scope serving map and can displace another "
-            "jurisdiction's release, so it is a separate explicit step. Prefer "
-            "scripts/activate_release.py (with --dry-run to preview the takeover)."
+            "Refused before anything is published: the release gate can only judge "
+            "what a release displaces once its object is signed. Publish, then run "
+            "scripts/check_release_gate.py and scripts/activate_release.py."
         ),
     )
     parser.add_argument("--output", type=Path)
@@ -939,6 +938,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.r2_workers < 1:
         parser.error("--r2-workers must be at least 1")
+    if args.activate and not args.dry_run:
+        parser.error(_ACTIVATE_REFUSED)
     repo_root = args.repo_root.resolve()
     base = (repo_root / args.base).resolve() if not args.base.is_absolute() else args.base.resolve()
     selector = resolve_release_manifest_path(args.release)
@@ -975,7 +976,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             public_key=_required_env(RELEASE_OBJECT_PUBLIC_KEY_ENV),
             legacy_public_keys=_legacy_public_keys_from_env(),
             chunk_size=args.chunk_size,
-            activate=args.activate,
             r2_workers=args.r2_workers,
             progress_stream=sys.stderr,
         )

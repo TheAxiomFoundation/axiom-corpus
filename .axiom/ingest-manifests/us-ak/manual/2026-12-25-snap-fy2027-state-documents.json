@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ak/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "ae1081712b486d97347387b5533a1e454d05f7145a2025c4832d67d43f3db0fb"
+    },
+    {
+      "path": "data/corpus/inventory/us-ak/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "b43a83037337f3751607cc20ff2be97e1aff2739916c4f3826b3db2113c35574"
+    },
+    {
+      "path": "data/corpus/provisions/us-ak/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "53528987086031bf092433c9ba750efa7406f3dae8d26df02a8c20c646601d4e"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ak-dpa-snap-addenda-addendum-4--edition-2026-10.html",
+      "sha256": "a7cd6987b35696a8d53d89f7361fbcf1c41801d788871794cef03dbe12cb97f7"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-25-snap-fy2027-state-documents/provenance/ak-dpa-snap-addenda-addendum-4--edition-2026-10.json",
+      "sha256": "580c7b876ac6c0062771e69e6a3d171d59e51058669fa4c390a6de5351d78c23"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-ak-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-ak.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:20:58.870055+00:00",
+  "jurisdiction": "us-ak",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "B+pUPK3FnR8dlaWybYR7dXbEecUx+HNydL571ghcQwN3TQao403U6AVWvz17b+AD5XKP0BeyjLxJkP+WnZS6DQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

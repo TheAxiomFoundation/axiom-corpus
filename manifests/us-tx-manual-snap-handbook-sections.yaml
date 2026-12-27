@@ -1,0 +1,1380 @@
+# Two pages of the Texas Works Handbook, cut by their numbered sections. Each section prints its own revision and start day under its heading,
+# and the reader gives a day to a document, not to a row, so each section of A-1420 is a document of its own. The page is one file, read 31 times.
+# Left out of every section: the lists "Related Policy" (links to other sections).
+version: 2026-12-26-snap-handbook-sections
+documents:
+- source_id: tx-hhs-texas-works-a-1421--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1421
+  title: 'Texas Works Handbook: A-1421, Child Support Deductions'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1421--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1421) .+)$
+    stop_text_pattern: '^A\-1421\.1 '
+    section_label_replacements:
+      A-1421: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP; TANF
+    federal_program: SNAP; TANF
+    document_number: A-1421
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1421-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1421-1
+  title: 'Texas Works Handbook: A-1421.1, Allowable Child Support Deductions'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1421-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1421\.1) .+)$
+    stop_text_pattern: '^A\-1421\.2 '
+    section_label_replacements:
+      A-1421.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1421.1
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1421-2--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1421-2
+  title: 'Texas Works Handbook: A-1421.2, Budgeting Child Support Deductions'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2024-04-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1421-2--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1421\.2) .+)$
+    stop_text_pattern: '^A\-1422 '
+    section_label_replacements:
+      A-1421.2: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP; TANF
+    federal_program: SNAP; TANF
+    document_number: A-1421.2
+    edition: Revision 24-2; Effective April 1, 2024
+    effective_start: '2024-04-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 24-2; Effective April 1, 2024"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. Each line of the table is one line here: the case first, then what follows from it. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1422--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1422
+  title: 'Texas Works Handbook: A-1422, $75 Disregard Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1422--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1422) .+)$
+    stop_text_pattern: '^A\-1423 '
+    section_label_replacements:
+      A-1422: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1422
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The list "Related Policy" (links to other sections) is left out. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1423--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1423
+  title: 'Texas Works Handbook: A-1423, Dependent Care Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2023-01-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1423--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    - p:-soup-contains("TANF — Budgeting for a Household Member Disqualified for Noncompliance with SSN, TPR")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1423) .+)$
+    stop_text_pattern: '^A\-1424 '
+    section_label_replacements:
+      A-1423: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP; TANF
+    federal_program: SNAP; TANF
+    document_number: A-1423
+    edition: Revision 23-1; Effective Jan. 1, 2023
+    effective_start: '2023-01-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 23-1; Effective Jan. 1, 2023"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The list "Related Policy" (links to other sections) is left out. Here it has two paragraphs. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1424--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1424
+  title: 'Texas Works Handbook: A-1424, Diversions, Alimony, and Payments to Dependents Outside the Home'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2021-04-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1424--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1424) .+)$
+    stop_text_pattern: '^A\-1424\.1 '
+    section_label_replacements:
+      A-1424: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF; Medicaid
+    federal_program: TANF; Medicaid
+    document_number: A-1424
+    edition: Revision 21-2; Effective April 1, 2021
+    effective_start: '2021-04-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 21-2; Effective April 1, 2021"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: Items of a list inside a list stand in the line of the item above them. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1424-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1424-1
+  title: 'Texas Works Handbook: A-1424.1, Determining the Needs Figure'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1424-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1424\.1) .+)$
+    stop_text_pattern: '^A\-1425 '
+    section_label_replacements:
+      A-1424.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1424.1
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'Each line of the table is one line here: the case first, then what follows from it. The note with the star stands in the table''s last line, beside an empty first cell. $313 and $498 are TANF needs figures; C-111 (October 1, 2025) has the same two. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1425--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425
+  title: 'Texas Works Handbook: A-1425, Earned Income Deductions'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425) .+)$
+    stop_text_pattern: '^A\-1425\.1 '
+    section_label_replacements:
+      A-1425: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP; TANF
+    federal_program: SNAP; TANF
+    document_number: A-1425
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: Items of a list inside a list stand in the line of the item above them. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1425-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-1
+  title: 'Texas Works Handbook: A-1425.1, Work-Related Expense ($120 and 20%)'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425\.1) .+)$
+    stop_text_pattern: '^A\-1425\.2 '
+    section_label_replacements:
+      A-1425.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP; TANF
+    federal_program: SNAP; TANF
+    document_number: A-1425.1
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1425-2--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-2
+  title: 'Texas Works Handbook: A-1425.2, 1/3 Disregard for Applicants'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-2--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425\.2) .+)$
+    stop_text_pattern: '^A\-1425\.3 '
+    section_label_replacements:
+      A-1425.2: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1425.2
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1425-3--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3
+  title: 'Texas Works Handbook: A-1425.3, 90% Earned Income Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425\.3) .+)$
+    stop_text_pattern: '^A\-1425\.3\.1 '
+    section_label_replacements:
+      A-1425.3: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1425.3
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1425-3-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3-1
+  title: 'Texas Works Handbook: A-1425.3.1, Who Is Eligible for the 90% Earned Income Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425\.3\.1) .+)$
+    stop_text_pattern: '^A\-1425\.3\.2 '
+    section_label_replacements:
+      A-1425.3.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1425.3.1
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: Items of a list inside a list stand in the line of the item above them. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1425-3-2--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3-2
+  title: 'Texas Works Handbook: A-1425.3.2, Who Is Not Eligible for the 90% Earned Income Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3-2--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425\.3\.2) .+)$
+    stop_text_pattern: '^A\-1425\.3\.3 '
+    section_label_replacements:
+      A-1425.3.2: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1425.3.2
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'As printed: "TANF state time limits policies". A-1425.3.1 has "time limit policies". The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1425-3-3--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1425-3-3
+  title: 'Texas Works Handbook: A-1425.3.3, Removing the 90% Earned Income Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1425-3-3--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1425\.3\.3) .+)$
+    stop_text_pattern: '^A\-1426 '
+    section_label_replacements:
+      A-1425.3.3: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: TANF
+    federal_program: TANF
+    document_number: A-1425.3.3
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1426--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1426
+  title: 'Texas Works Handbook: A-1426, Reserved for Future Use'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2020-04-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1426--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1426) .+)$
+    stop_text_pattern: '^A\-1427 '
+    section_label_replacements:
+      A-1426: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: texas_works
+    document_number: A-1426
+    edition: Revision 20-2; Effective April 1, 2020
+    effective_start: '2020-04-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 20-2; Effective April 1, 2020"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The section is reserved: it has only its revision line. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1427--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1427
+  title: 'Texas Works Handbook: A-1427, Homeless Shelter Standard'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1427--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1427) .+)$
+    stop_text_pattern: '^A\-1428 '
+    section_label_replacements:
+      A-1427: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1427
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1428--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428
+  title: 'Texas Works Handbook: A-1428, Medical Deduction'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428) .+)$
+    stop_text_pattern: '^A\-1428\.1 '
+    section_label_replacements:
+      A-1428: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1428-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-1
+  title: 'Texas Works Handbook: A-1428.1, Allowable Medical Expenses'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428\.1) .+)$
+    stop_text_pattern: '^A\-1428\.2 '
+    section_label_replacements:
+      A-1428.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428.1
+    edition: Revision 26-4; Effective Oct. 1, 2026
+    effective_start: '2026-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 26-4; Effective Oct. 1, 2026"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. Items of a list inside a list stand in the line of the item above them. As printed: "necessary because of age or illness. include a deduction equal to". The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1428-2--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-2
+  title: 'Texas Works Handbook: A-1428.2, Budgeting Medical Deductions'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-2--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428\.2) .+)$
+    stop_text_pattern: '^A\-1428\.2\.1 '
+    section_label_replacements:
+      A-1428.2: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428.2
+    edition: Revision 26-5; Effective Nov. 1, 2026
+    effective_start: '2026-11-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 26-5; Effective Nov. 1, 2026"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'Items of a list inside a list stand in the line of the item above them. In force from November 1, 2026. The text of October 2026 (Revision 24-2; Effective April 1, 2024) is held at the page''s plain path, block-48. The sums of the two examples stand on lines of their own on the page and in one line here ("$170 ÷ 4 = $42.50 $42.50 x 3 = $127.50"). As printed: Example 1 says that the SME "is prorated among the eligible members", but its sum divides by all four members, as the rule above it does ("prorate the SME among all household members"). The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1428-2-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-2-1
+  title: 'Texas Works Handbook: A-1428.2.1, Determining Allowable Costs for Individuals with a Medicare Prescription Drug Plan Part D'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-2-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428\.2\.1) .+)$
+    stop_text_pattern: '^A\-1428\.3 '
+    section_label_replacements:
+      A-1428.2.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428.2.1
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1428-3--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-3
+  title: 'Texas Works Handbook: A-1428.3, Budgeting Options'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2021-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-3--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428\.3) .+)$
+    stop_text_pattern: '^A\-1428\.4 '
+    section_label_replacements:
+      A-1428.3: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428.3
+    edition: Revision 21-4; Effective October 1, 2021
+    effective_start: '2021-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 21-4; Effective October 1, 2021"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'Each line of the table is one line here: the case first, then what follows from it. As printed: "actual amount of verified actual medical expense". The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1428-4--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-4
+  title: 'Texas Works Handbook: A-1428.4, Change in Medical Expenses During Certification'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-4--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428\.4) .+)$
+    stop_text_pattern: '^A\-1428\.5 '
+    section_label_replacements:
+      A-1428.4: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428.4
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'Each line of the table is one line here: the case first, then what follows from it. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1428-5--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1428-5
+  title: 'Texas Works Handbook: A-1428.5, Switching Between Actual Medical Expenses and the Standard Medical Expense'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2015-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1428-5--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1428\.5) .+)$
+    stop_text_pattern: '^A\-1429 '
+    section_label_replacements:
+      A-1428.5: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1428.5
+    edition: Revision 15-4; Effective October 1, 2015
+    effective_start: '2015-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 15-4; Effective October 1, 2015"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1429--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429
+  title: 'Texas Works Handbook: A-1429, Shelter Costs'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2024-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429) .+)$
+    stop_text_pattern: '^A\-1429\.1 '
+    section_label_replacements:
+      A-1429: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429
+    edition: Revision 24-4; Effective Oct. 1, 2024
+    effective_start: '2024-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 24-4; Effective Oct. 1, 2024"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. Items of a list inside a list stand in the line of the item above them. As printed: "households with members who: ... only receives a medical deduction". The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1429-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-1
+  title: 'Texas Works Handbook: A-1429.1, Allowable Shelter Costs'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2024-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.1) .+)$
+    stop_text_pattern: '^A\-1429\.2 '
+    section_label_replacements:
+      A-1429.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.1
+    edition: Revision 24-1; Effective Oct. 1, 2024
+    effective_start: '2024-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 24-1; Effective Oct. 1, 2024"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. As printed: "Revision 24-1", while the other sections with the day October 1, 2024 say "Revision 24-4". The day is the printed one. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1429-2--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-2
+  title: 'Texas Works Handbook: A-1429.2, Shelter Deductions for an Unoccupied Home'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2024-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-2--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.2) .+)$
+    stop_text_pattern: '^A\-1429\.3 '
+    section_label_replacements:
+      A-1429.2: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.2
+    edition: Revision 24-4; Effective Oct. 1, 2024
+    effective_start: '2024-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 24-4; Effective Oct. 1, 2024"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1429-3--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3
+  title: 'Texas Works Handbook: A-1429.3, Utility Allowances'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2024-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.3) .+)$
+    stop_text_pattern: '^A\-1429\.3\.1 '
+    section_label_replacements:
+      A-1429.3: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.3
+    edition: Revision 24-4; Effective Oct. 1, 2024
+    effective_start: '2024-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 24-4; Effective Oct. 1, 2024"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: The list "Related Policy" (links to other sections) is left out. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.
+- source_id: tx-hhs-texas-works-a-1429-3-1--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3-1
+  title: 'Texas Works Handbook: A-1429.3.1, Standard Utility Allowance (SUA)'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3-1--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.3\.1) .+)$
+    stop_text_pattern: '^A\-1429\.3\.2 '
+    section_label_replacements:
+      A-1429.3.1: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.3.1
+    edition: Revision 26-4; Effective Oct. 1, 2026
+    effective_start: '2026-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 26-4; Effective Oct. 1, 2026"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. Items of a list inside a list stand in the line of the item above them. As printed: the first item after "households that have:" begins "or anticipate". The text before it (October 1, 2024) had "households that: have or anticipate". The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1429-3-2--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3-2
+  title: 'Texas Works Handbook: A-1429.3.2, Basic Utility Allowance (BUA)'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2024-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3-2--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.3\.2) .+)$
+    stop_text_pattern: '^A\-1429\.3\.3 '
+    section_label_replacements:
+      A-1429.3.2: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.3.2
+    edition: Revision 24-4; Effective Oct. 1, 2024
+    effective_start: '2024-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 24-4; Effective Oct. 1, 2024"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. As printed: "The BUA is budgeted, for households". The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1429-3-3--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-3-3
+  title: 'Texas Works Handbook: A-1429.3.3, Determining the Appropriate Utility Allowance'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-3-3--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.3\.3) .+)$
+    stop_text_pattern: '^A\-1429\.4 '
+    section_label_replacements:
+      A-1429.3.3: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.3.3
+    edition: Revision 26-4; Effective Oct. 1, 2026
+    effective_start: '2026-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 26-4; Effective Oct. 1, 2026"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'Each line of the table is one line here: the case first, then what follows from it. Items of a list inside a list stand in the line of the item above them. The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1429-4--sections-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--sections-2026-11/a-1429-4
+  title: 'Texas Works Handbook: A-1429.4, Telephone Standard'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2025-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1429-4--sections-2026-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?P<heading>(?P<label>A\-1429\.4) .+)$
+    section_label_replacements:
+      A-1429.4: text
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP
+    federal_program: SNAP
+    document_number: A-1429.4
+    edition: Revision 25-4; Effective Oct. 1, 2025
+    effective_start: '2025-10-01'
+    expression_date_note: 'printed under the heading of the section: "Revision 25-4; Effective Oct. 1, 2025"'
+    variant: sections-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    caveat: 'The list "Related Policy" (links to other sections) is left out. As printed: "households that have a phone cost. This includes a mobile phone, and does not claim the BUA, SUA or the homeless shelter standard." The page prints "Revision 12-3; Effective July 1, 2012" above its first section, A-1421; that is the day of the chapter A-1420 and stands in no row.'
+- source_id: tx-hhs-texas-works-a-1210--sections-2024-04
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1210-general-policy--sections-2024-04
+  title: 'Texas Works Handbook: A-1210, General Policy'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1210-general-policy
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2024-04-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-26-snap-handbook-sections/official-documents/tx-hhs-texas-works-a-1210--sections-2024-04.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: article.c-article div.c-field--name-body
+    html_text_selector: h2, h3, h4, p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .c-field__label
+    - :is(h2, h3, h4, p):-soup-contains("Related Policy") + p
+    - :is(h2, h3, h4, p):-soup-contains("Related Policy")
+    section_heading_pattern: ^(?=(?P<label>Revision 24-2);)(?=(?P<body>.+))(?P<heading>.+)$
+    stop_text_pattern: '^A.1211 '
+    section_label_replacements:
+      Revision 24-2: a-1210
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    program: SNAP; TANF; Medicaid
+    federal_program: SNAP; TANF; Medicaid
+    document_number: A-1210
+    edition: Revision 24-2; Effective April 1, 2024
+    effective_start: '2024-04-01'
+    expression_date_note: 'printed as the first line of the page: "Revision 24-2; Effective April 1, 2024"'
+    variant: sections-2024-04
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1210-general-policy
+    source_last_modified: '2026-12-26'
+    source_sha256: 8a7051d97c805ec64bbbcb4899cf139648c60f247766d59640326c5a132e1665
+    caveat: 'The part of the page before section A-1211. A-1211 and A-1212 have numbers and days of their own and are left out. The two lists "Related Policy" (links to other sections) are left out. The part prints no number over its text, so the row''s heading is its revision line. As printed: "Up to $22,500, of the FMV". After "The excess vehicle value can be:" stand the exempt parts of the values, not the excess.'

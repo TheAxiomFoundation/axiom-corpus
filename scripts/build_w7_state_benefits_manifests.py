@@ -528,7 +528,6 @@ doc(
     "https://iar.iga.in.gov/code/2026/455/1",
     "json",
     download_url="https://drxya2s1hkmtl.cloudfront.net/api/adminCodeArticle?doc_stage=public&edition_year=2026&title_num=455&article_num=1",
-    request={"browser_impersonation": True, "browser_impersonation_direct": True},
     extraction={
         "json_html_field": "iar_iac_article_doc.doc_html",
         "html_drop_selectors": ["ol.toc"],
@@ -633,7 +632,6 @@ doc(
 # us-mn (www.dhs.state.mn.us: Radware; chrome120 profile documented in the 2026-09-14 MSP and LIHEAP run notes;
 # extracted with scripts/extract_w7_state_benefits_mn.py, which paces requests and refuses a challenge page)
 MN_DHS = "Minnesota Department of Human Services"
-MN_REQUEST = {"browser_impersonation": True, "browser_impersonation_direct": True}
 MN_PAGE = {"html_content_selector": "#mainContent"}
 MN_ISSUE_NOTE = "ISSUE DATE: 03/2026 printed on the page (first of the month)"
 MN_RETAINED_NOTE = (
@@ -653,7 +651,6 @@ doc(
     program="TANF",
     authority=MN_DHS,
     subtype="policy_manual_section",
-    request=MN_REQUEST,
     extraction=MN_PAGE,
     expression_date="2026-03-01",
     expression_note=MN_ISSUE_NOTE,
@@ -677,7 +674,6 @@ for r, ddoc, sec, title in (
         program="TANF",
         authority=MN_DHS,
         subtype="policy_manual_section",
-        request=MN_REQUEST,
         extraction=MN_PAGE,
         expression_date="2026-03-01",
         expression_note=MN_ISSUE_NOTE,

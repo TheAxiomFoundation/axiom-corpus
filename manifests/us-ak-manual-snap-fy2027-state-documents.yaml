@@ -1,0 +1,40 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: ak-dpa-snap-addenda-addendum-4--edition-2026-10
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/addenda-addendum-4--edition-2026-10
+  title: 'Alaska SNAP Manual: Addendum 4 - Program Standards and Maximum Allotments (October 2026 edition)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/addenda/addendum_4.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  extraction:
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ak-dpa-snap-addenda-addendum-4--edition-2026-10.html
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    toc_parent: Addenda
+    toc_order: 115
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 2026-04 (10/26), EFFECTIVE OCTOBER 1, 2026 through SEPTEMBER 30, 2027
+    effective_start: '2026-10-01'
+    supersedes_edition: 2025-02 (09/25), EFFECTIVE OCTOBER 1, 2025 through SEPTEMBER 30, 2026
+    source_last_modified: '2026-12-01'
+    source_sha256: a7cd6987b35696a8d53d89f7361fbcf1c41801d788871794cef03dbe12cb97f7
+    effective_end: '2027-09-30'
+    variant: edition-2026-10
+    canonical_citation_path: us-ak/manual/dpa/snap/addenda-addendum-4
+    caveat: in the first table, "+ $385" in the line "Additional Member" is the standard deduction for a household of six or more persons, as in the lines for 6, 7 and 8 persons and in the history table ("$385 = or > 6"); it is not an amount to add for each further person, as the income limits in the same line are. "SUD" is the Standard Utility Deduction; the page says so only in a pop-up text, which the rows, like the held ones, do not hold

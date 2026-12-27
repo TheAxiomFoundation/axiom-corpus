@@ -1,0 +1,37 @@
+{
+  "scope": "us-tx/manual/2026-12-25-hhs-snap-allotment-charts",
+  "manifest": "manifests/us-tx-hhs-snap-allotment-charts.yaml",
+  "rows": 40,
+  "provisions_sha256": "9ded3d4c2b8aa4854d8d7032b7fa02569bec49448aa011583091936161f5b837",
+  "inventory_sha256": "4dd5bc49f4aa1d7e6c45a9480860f08126852eb0fe36a562fc6bf0fceb353a88",
+  "coverage_sha256": "642112e8e7a67082db7facd99a9febc5cd501599f917183787bc0dfc5402c4a0",
+  "expect": {
+    "tx-hhs-texas-works-c-1430-snap-allotment-charts--edition-2026-10": {
+      "block-1": [
+        "Revision 26-4; Effective Oct. 1, 2026",
+        "allotment for a one-or two-person household is $25"
+      ],
+      "block-3": [
+        "Revision 19-1; Effective January 1, 2019",
+        "Do not issue prorated benefit allotments of less than $10."
+      ]
+    },
+    "tx-hhs-texas-works-c-1431-snap-allotment-chart-fy2027": {
+      "page-1": [
+        "Income Limit 1330 1804 2277 2750 3224 3697 4170 4644 5118 5592",
+        "306 562 808 1023 1217 1463 1616 1841 2066 2291",
+        "Effective October 1, 2026"
+      ],
+      "page-7": [
+        "1431 - 1433 25 132 378 593 787 1033 1186 1411 1636 1861"
+      ],
+      "page-24": [
+        "4904 - 4906 144 369 594 819",
+        "C-1431 24"
+      ],
+      "page-36": [
+        "7631 - 7633 1"
+      ]
+    }
+  }
+}

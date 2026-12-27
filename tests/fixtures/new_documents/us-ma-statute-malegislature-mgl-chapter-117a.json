@@ -1,0 +1,100 @@
+{
+  "manifest": "manifests/us-ma-statute-malegislature-mgl-chapter-117a.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-malegislature-mgl-chapter-117a",
+    "--manifest",
+    "manifests/us-ma-statute-malegislature-mgl-chapter-117a.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-us-ma-malegislature-mgl-chapter-117a.md",
+  "documents": {
+    "us-ma-mgl-117a-1": "us-ma/statute/117a/1",
+    "us-ma-mgl-117a-2": "us-ma/statute/117a/2",
+    "us-ma-mgl-117a-3": "us-ma/statute/117a/3",
+    "us-ma-mgl-117a-4": "us-ma/statute/117a/4",
+    "us-ma-mgl-117a-5": "us-ma/statute/117a/5",
+    "us-ma-mgl-117a-6": "us-ma/statute/117a/6",
+    "us-ma-mgl-117a-7": "us-ma/statute/117a/7",
+    "us-ma-mgl-117a-8": "us-ma/statute/117a/8",
+    "us-ma-mgl-117a-9": "us-ma/statute/117a/9",
+    "us-ma-mgl-117a-10": "us-ma/statute/117a/10"
+  },
+  "scope": "us-ma/statute/2026-12-25-malegislature-mgl-chapter-117a",
+  "rows": 20,
+  "provisions_sha256": "0514ce9cb42c97b8d8f5a283cd250cc6e84020c73c0a2613129fad71fc23008a",
+  "inventory_sha256": "03ee194830df39992cd289de50f6820ace810ec1a9b4c2b0ed0242ad072a3ede",
+  "coverage_sha256": "efce0b6e5ccc0a7c658bcbdcf6ab22c63519a2829d50febfbf79e33d001535da",
+  "expect": {
+    "us-ma-mgl-117a-1": {
+      "block-1": [
+        "shall retain the first sixty dollars of monthly income for clothing, personal needs allowance, and leisure time activities",
+        "subject to appropriation",
+        "the difference between such income and sixty dollars"
+      ]
+    },
+    "us-ma-mgl-117a-2": {
+      "block-1": [
+        "not less frequently than once every three months",
+        "dependent children under age three years",
+        "only one parent shall be exempt"
+      ]
+    },
+    "us-ma-mgl-117a-3": {
+      "block-1": [
+        "if they have assets in excess of $2,000",
+        "persons over the age of forty-five with no recent work history",
+        "chapter one hundred and fifty-one A"
+      ]
+    },
+    "us-ma-mgl-117a-4": {
+      "block-1": [
+        "permanently residing in the United States under color of law",
+        "Section 4.",
+        "neither a citizen of the United States nor lawfully admitted"
+      ]
+    },
+    "us-ma-mgl-117a-5": {
+      "block-1": [
+        "a fine of not less than twenty-five or more than one hundred dollars",
+        "Section 5.",
+        "licensed as required by chapter one hundred and eleven"
+      ]
+    },
+    "us-ma-mgl-117a-6": {
+      "block-1": [
+        "within six years after the date",
+        "Section 6.",
+        "The executor or administrator"
+      ]
+    },
+    "us-ma-mgl-117a-7": {
+      "block-1": [
+        "eighteen years of age or over",
+        "Section 7.",
+        "in proportion to their ability"
+      ]
+    },
+    "us-ma-mgl-117a-8": {
+      "block-1": [
+        "shall forfeit fifty dollars",
+        "during the past five years",
+        "Section 8."
+      ]
+    },
+    "us-ma-mgl-117a-9": {
+      "block-1": [
+        "an amount not exceeding $1,100",
+        "does not exceed $3,500",
+        "Section 9."
+      ]
+    },
+    "us-ma-mgl-117a-10": {
+      "block-1": [
+        "Repealed, 2012, 139, Sec. 117",
+        "Section 10",
+        "2012"
+      ]
+    }
+  }
+}

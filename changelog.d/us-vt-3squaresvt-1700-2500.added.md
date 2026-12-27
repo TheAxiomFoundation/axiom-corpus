@@ -1,0 +1,1 @@
+Add sections 1700 (October 2025 release) and 2500 (November 2025 release) of Vermont's 3SquaresVT manual beside the held ones, cut by section and without the pop-up boxes that carry the yearly amounts.

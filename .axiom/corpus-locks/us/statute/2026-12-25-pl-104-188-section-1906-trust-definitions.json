@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-25-pl-104-188-section-1906-trust-definitions",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions.json", "sha256": "298cf3933f372ef069c579018ec9d9d8bd04ee981e23d23c6919b88327879e28", "size": 348},
+    {"path": "data/corpus/inventory/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions.json", "sha256": "6c9685a003ff2d7b4a7b8172d376e6006fd53c2103dfe2140e5c312617d58c4d", "size": 4346},
+    {"path": "data/corpus/provisions/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions.jsonl", "sha256": "8bf1ce325568e35f3d54165078c15213160208b0907dc2a232c2e3d8aa767c9b", "size": 5550},
+    {"path": "data/corpus/sources/us/statute/2026-12-25-pl-104-188-section-1906-trust-definitions/govinfo/PLAW-104publ188.htm", "sha256": "7243e95f2e782f0249b1f0d4c2d6638c4ce3d5120c4ef93db9678d74adab95db", "size": 637962}
+  ]
+}

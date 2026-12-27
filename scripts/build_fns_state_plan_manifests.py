@@ -62,9 +62,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urljoin
 
-import certifi
 import requests
 import yaml
+
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "manifests" / "fns-state-plan-agent-queue.yaml"
@@ -74,12 +75,7 @@ ET_VERSION = "2026-09-13-snap-et-state-plan"
 WIC_VERSION = "2026-09-13-wic-state-plan"
 FNA_INDEX = "https://www.fna.usda.gov/snap-et/stateplan"
 FNA = "https://www.fna.usda.gov"
-UA = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-    )
-}
+UA = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
 RUN_NOTE = "docs/ingest-runs/2026-09-13-fns-state-plans.md"
 
 STATES: dict[str, str] = {
@@ -187,31 +183,10 @@ class Fetched:
         return rec
 
 
-def fetch(url: str, *, impersonate: str | None = None, method: str = "GET") -> Fetched:
-    """Fetch a publisher URL with the plain client or, when the publisher needs it,
-    the curl_cffi browser fingerprint (TLS verified against certifi in both cases)."""
+def fetch(url: str, *, method: str = "GET") -> Fetched:
+    """Fetch a publisher URL under our own client's name."""
     started = time.time()
     try:
-        if impersonate:
-            from curl_cffi import requests as curl_requests
-
-            response = curl_requests.request(
-                method,
-                url,
-                impersonate=impersonate,
-                timeout=120,
-                allow_redirects=True,
-                verify=certifi.where(),
-            )
-            return Fetched(
-                url,
-                response.status_code,
-                response.content,
-                round(time.time() - started, 1),
-                f"curl_cffi:{impersonate}",
-                response.headers.get("content-type", ""),
-                content_length=int(response.headers.get("content-length") or 0) or None,
-            )
         response = requests.request(method, url, headers=UA, timeout=120, allow_redirects=True)
         return Fetched(
             url,
@@ -228,7 +203,7 @@ def fetch(url: str, *, impersonate: str | None = None, method: str = "GET") -> F
             None,
             b"",
             round(time.time() - started, 1),
-            f"curl_cffi:{impersonate}" if impersonate else "requests",
+            "requests",
             error=repr(exc)[:160],
         )
 
@@ -280,6 +255,8 @@ def scope(jurisdiction: str, version: str) -> dict[str, str]:
 def et_index() -> tuple[Fetched, dict[str, str]]:
     """The FNA index: state name -> state page URL (New Mexico -> its hca.nm.gov PDF)."""
     page = fetch(FNA_INDEX)
+    if page.status != 200:
+        raise SystemExit(f"FNA index {page.url}: expected HTTP 200, got {page.status or page.error}")
     listed: dict[str, str] = {}
     for href, label in links(page.text, FNA):
         if href.startswith(f"{FNA_INDEX}/") and label in STATES.values():
@@ -341,22 +318,26 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
 
     if jurisdiction == "us-tx":
         checks = [
-            fetch("https://www.twc.texas.gov/programs/snap", impersonate="safari17_0"),
+            fetch("https://www.twc.texas.gov/programs/snap"),
             fetch(
                 "https://www.hhs.texas.gov/reports/2024/02/snap-et-state-plan-ffy-2024",
-                impersonate="chrome120",
             ),
             fetch(
                 "https://www.hhs.texas.gov/search?keys=SNAP+E%26T+State+Plan",
-                impersonate="chrome120",
             ),
         ]
+        if refused := [c.status for c in checks if c.status in (403, 406)]:
+            row.update(
+                status="blocked_primary_source",
+                checks=[c.record() for c in checks],
+                notes=f"The publisher refused the request (HTTP {refused[0]}).",
+            )
+            return row
         row.update(
             status="not_published",
             checks=[c.record() for c in checks],
-            notes="Texas is not on the FNA index. The Texas Workforce Commission SNAP program page (twc.texas.gov/programs/snap; "
-            "the host answers an AWS WAF JavaScript challenge, HTTP 202 / 2,007 bytes, to the Chrome fingerprint and serves "
-            "the page to the Safari fingerprint) links the SNAP E&T Guide, the TPP guide, TAC Title 40 Chapter 813 and an HHSC "
+            notes="Texas is not on the FNA index. The Texas Workforce Commission SNAP program page "
+            "(twc.texas.gov/programs/snap) links the SNAP E&T Guide, the TPP guide, TAC Title 40 Chapter 813 and an HHSC "
             "report page 'SNAP E&T State Plan FFY 2024' that answers HTTP 404; it links no FFY 2025 or 2026 plan. The HHSC "
             "site search for 'SNAP E&T State Plan' returns no plan, the Reports and Presentations listing ignores its keyword "
             "filter, and the HHSC sitemap (2,012 URLs) carries no E&T plan. Not taken; the plan exists (every state files "
@@ -369,11 +350,9 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
         page = fetch(
             "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/"
             "supplemental-nutrition-assistance-snap/snap-employment-and-training/",
-            impersonate="safari17_0",
         )
         media = fetch(
             "https://humanservices.arkansas.gov/wp-json/wp/v2/media?search=State%20Plan&per_page=50",
-            impersonate="safari17_0",
         )
         chosen = None
         if media.status == 200:
@@ -391,7 +370,7 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
                 notes="DHS media library did not answer or no longer lists the FY26 plan.",
             )
             return row
-        pdf = fetch(chosen["source_url"], impersonate="safari17_0", method="HEAD")
+        pdf = fetch(chosen["source_url"], method="HEAD")
         documents.append(
             {
                 "source_id": "ar-snap-et-state-plan-ffy2026",
@@ -403,10 +382,6 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
                 "source_as_of": SOURCE_AS_OF,
                 "expression_date": "2025-10-01",
                 "citation_path": "us-ar/policy/snap-et-state-plan/ffy2026",
-                "request": {
-                    "browser_impersonation": "safari17_0",
-                    "browser_impersonation_direct": True,
-                },
                 "metadata": et_metadata(
                     "us-ar",
                     source_authority="Arkansas Department of Human Services, Division of County Operations",
@@ -416,9 +391,6 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
                     extra={
                         "publisher_index_url": media.url,
                         "media_library_uploaded": chosen.get("date", "")[:10],
-                        "tls_note": "humanservices.arkansas.gov (Cloudflare) answers 403 to the plain client and the Chrome "
-                        "fingerprint; the Safari 17 fingerprint is served. curl_cffi needs CURL_CA_BUNDLE or "
-                        "SSL_CERT_FILE pointed at certifi on this machine.",
                     },
                 ),
             }
@@ -438,7 +410,6 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
     elif jurisdiction == "us-nm":
         plans = fetch(
             "https://www.hca.nm.gov/income-support-division-plans-and-reports/",
-            impersonate="chrome120",
         )
         found = {label: href for href, label in links(plans.text, "https://www.hca.nm.gov")}
         final = found.get("FFY 2026 E&T Final State Plan")
@@ -588,10 +559,12 @@ def wic_document(
     extra: dict[str, Any] | None = None,
     request: dict[str, Any] | None = None,
     ocr: bool = False,
+    language: str | None = None,
 ) -> dict[str, Any]:
     doc: dict[str, Any] = {
         "source_id": source_id,
         "jurisdiction": jurisdiction,
+        **({"language": language} if language else {}),
         "document_class": "policy",
         "title": title,
         "source_url": url,
@@ -630,6 +603,7 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
     row: dict[str, Any] = {}
     checks: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
+    refused_parts: list[int] = []
 
     if jurisdiction == "us-mt":
         index = "https://dphhs.mt.gov/ecfsd/wic/wicstateplan"
@@ -672,6 +646,7 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
                     plan_period="2025-10-01 to 2026-09-30",
                     plan_status="current (published as the state's program policies)",
                     extra={"plan_component": rel},
+                    language="es" if stem == "WICAffidavitSpanish" else None,
                 )
             )
         row.update(
@@ -755,6 +730,9 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
         for section_url, section_label in section_pages:
             section_page = fetch(section_url)
             checks.append(section_page.record())
+            if section_page.status in (403, 406):
+                refused_parts.append(section_page.status)
+                continue
             roman = re.match(r"Section\s+([IVX]+)", section_label)
             section_slug = f"section-{roman.group(1).lower()}" if roman else slug(section_label)
             main = re.search(r"<main.*?</main>", section_page.text, re.S)
@@ -892,7 +870,7 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
         )
     elif jurisdiction == "us-ma":
         index = "https://www.mass.gov/info-details/massachusetts-wic-state-plan"
-        page = fetch(index, impersonate="safari17_0")
+        page = fetch(index)
         checks.append(page.record())
         for href, _label in links(page.text, "https://www.mass.gov"):
             if "massachusetts-wic-state-plan-2027/download" in href:
@@ -909,13 +887,6 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
                         fiscal_year="2027",
                         plan_period="2026-10-01 to 2027-09-30",
                         plan_status="current (FFY 2027 plan as posted)",
-                        request={
-                            "browser_impersonation": "safari17_0",
-                            "browser_impersonation_direct": True,
-                        },
-                        extra={
-                            "tls_note": "mass.gov answers HTTP 403 to non-browser clients; the Safari 17 fingerprint is served"
-                        },
                     )
                 )
                 break
@@ -924,12 +895,12 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
             index_document_count=len(documents),
             notes=(
                 "The mass.gov 'Massachusetts WIC State Plan' page links the 'Massachusetts WIC State Plan 2027' PDF (41 pages). "
-                "The WIC Program Manual it names is not published (wic-agent-queue). Taken with the Safari fingerprint."
+                "The WIC Program Manual it names is not published (wic-agent-queue)."
             ),
         )
     elif jurisdiction == "us-wi":
         index = "https://www.dhs.wisconsin.gov/wic/state-plan.htm"
-        page = fetch(index, impersonate="safari17_0")
+        page = fetch(index)
         checks.append(page.record())
         for stem, label in (
             (
@@ -939,10 +910,12 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
             ("caseload-management", "Caseload Management"),
         ):
             href = f"https://www.dhs.wisconsin.gov/wic/{stem}.pdf"
-            head = fetch(href, impersonate="safari17_0", method="HEAD")
+            head = fetch(href, method="HEAD")
             checks.append(head.record())
             if head.status != 200:
                 skipped.append({"url": href, "reason": f"HTTP {head.status}"})
+                if head.status in (403, 406):
+                    refused_parts.append(head.status)
                 continue
             documents.append(
                 wic_document(
@@ -957,13 +930,6 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
                     fiscal_year="2025",
                     plan_period="2024-10-01 to 2025-09-30",
                     plan_status="current (the two sections the publisher serves)",
-                    request={
-                        "browser_impersonation": "safari17_0",
-                        "browser_impersonation_direct": True,
-                    },
-                    extra={
-                        "tls_note": "dhs.wisconsin.gov answers HTTP 403 to the Chrome fingerprint; the Safari 17 fingerprint is served"
-                    },
                 )
             )
         row.update(
@@ -1009,7 +975,18 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
             ),
         )
 
+    if refused_parts:
+        # A plan without its refused part would read as the whole plan.
+        documents = []
     if not documents:
+        refused = refused_parts or [
+            check["status"] for check in checks if check.get("status") in (403, 406)
+        ]
+        row["notes"] = (
+            f"The publisher refused the request (HTTP {refused[0]})."
+            if refused
+            else "No plan document was available. See the recorded checks."
+        )
         row.update(status="blocked_primary_source", checks=checks, skipped=skipped)
         return row
     dump_manifest(manifest_path, WIC_VERSION, documents)

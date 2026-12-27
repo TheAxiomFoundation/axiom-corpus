@@ -1,0 +1,27 @@
+# Colorado SB 25B-003, session law. Run note: docs/ingest-runs/2026-12-25-co-school-meals.md.
+version: 2026-12-25-co-general-assembly-school-meals
+documents:
+- source_id: us-co-statute-session-laws-2025-sb25b-003
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Session Laws 2025, First Extraordinary Session, chapter 2, SB 25B-003
+  source_url: https://content.leg.colorado.gov/sites/default/files/documents/2025B/bills/sl/2025b_sl_002.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-co/statute/2026-12-25-co-general-assembly-school-meals/official-documents/us-co-statute-session-laws-2025-sb25b-003.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-08-26'
+  citation_path: us-co/statute/session-laws/2025/sb25b-003
+  extraction:
+    page_citation_prefix: page
+    amendment_markup: true
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    document_subtype: session_law
+    edition: Session Laws of Colorado 2025, First Extraordinary Session, chapter 2 (SENATE BILL 25B-003)
+    effective_start: '2025-08-26'
+    expression_date_note: 'Section 4 puts the act in force upon passage; the last page prints Approved: August 26, 2025. The changes to section 22-82.9-211 wait for the vote of November 2025 and the governor''s declaration; the code gives December 9, 2025.'
+    text_note: Struck words stand between [- and -]. New words are in capitals, as printed; three new references on page 5 of the session laws, (3)(a)(VI) to (3)(a)(VIII), are only in bold italics there.
+    source_last_modified: '2025-09-28'
+    source_sha256: 1577a5b3687b1bbdc6cc641701590feecfcc0d714638c31c098670ed9ede960a
+    run_note: docs/ingest-runs/2026-12-25-co-school-meals.md

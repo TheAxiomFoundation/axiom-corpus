@@ -1,0 +1,47 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m--edition-2026-10
+  jurisdiction: us-ut
+  document_class: manual
+  citation_path: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m--edition-2026-10
+  title: Table 2 - SNAP Monthly Income Limits and Maximum Assistance Amounts (October 2026 edition)
+  source_url: https://jobs.utah.gov/infosource/eligibilitymanual/Tables,_Appendicies,_and_Charts/Tables,_Appendicies,_and_Charts/Table_2_-_SNAP_Monthly_Income_Limits_and_Maximum_Assistance_Amounts.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ut/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m--edition-2026-10.html
+  extraction:
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    # The box above the table holds one link, "See Most Recent Obsolete Table". It is no row; the table keeps the number
+    # that it has in the held edition, block-2.
+    html_navigation_selectors: table:has(a[href*="Obsolete_Table_2"])
+    # Each row of the table is a paragraph of its own. The held edition has the whole table in one paragraph.
+    html_text_selector: h2, h3, tr
+    html_join_inline_text: true
+  metadata:
+    primary_source: true
+    source_authority: Utah Department of Workforce Services
+    document_subtype: integrated_eligibility_manual_topic
+    manual: Child Care, Financial and SNAP Eligibility Policy Manual
+    programs:
+    - Child Care
+    - Financial assistance
+    - SNAP
+    includes_snap_policy: true
+    source_discovery_group: us-ut/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    manual_landing_page: https://jobs.utah.gov/infosource/eligibilitymanual/eligibility_manual.htm
+    discovery_parent_title: Tables
+    discovery_toc_key: toc108
+    discovery_ordinal: 647
+    edition: 'Table Effective: October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Table Effective: October 1, 2025'
+    capture_method: browser save
+    source_sha256: a097e99d12d4c8830b969232d1e496a9b5938d7360a6534448651a07831a246f
+    fiscal_year: '2027'
+    caveat: 'The rows hold what the page prints, slips too. For 16 members the 165 percent limit is printed as 13190. The rows for 15 and 17 members (13129, 14691) and the amount for each additional member (781) give 13910, and so does the federal memo. For 10 to 20 members the 130 percent limits, and for 9 to 20 members the 100 percent limits, are 1 to 8 dollars lower than the limit for 8 members plus the 616 and 474 that the last line of the same table gives for each additional member; the federal memo has those same amounts. The allotments agree with the memo. In each line of the table: household size, 165 percent, 130 percent and 100 percent limit, allotment'
+    variant: edition-2026-10
+    canonical_citation_path: us-ut/manual/dws/eligibility-manual/tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m

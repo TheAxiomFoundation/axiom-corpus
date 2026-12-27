@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "rulemaking",
+  "version": "2026-12-25-ed-need-analysis",
+  "files": [
+    {"path": "data/corpus/coverage/us/rulemaking/2026-12-25-ed-need-analysis.json", "sha256": "06a060482dc9b9cf815cff58cfcdea613a4f03455f76557ab6ddd6f3ba834dc8", "size": 329},
+    {"path": "data/corpus/inventory/us/rulemaking/2026-12-25-ed-need-analysis.json", "sha256": "e16dc1fd0388cb0eda33aa4f9254daffb60b32918fdb6ae9594989e9a21bfc63", "size": 17343},
+    {"path": "data/corpus/provisions/us/rulemaking/2026-12-25-ed-need-analysis.jsonl", "sha256": "caa91459da57dad307174cfd7dd46d6ca3a57eb662f26494af43de2d6919cb30", "size": 76496},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/official-documents/fr-2025-10243.pdf", "sha256": "86ed5979eab60bc35bd065f7a318f9e159233cdf79d671b2898b3b6b5b6d1b39", "size": 218040},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/official-documents/fr-2026-10986.pdf", "sha256": "024cb93b8c5d5c33a2898f769a24b070ce04b3e158f1464f1b77b7c98c60bd25", "size": 238356},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/provenance/fr-2025-10243.json", "sha256": "c1cf4642dea8d6086a1d52cd2b45be90b90a2ffb4fad320c50035101f5e85f52", "size": 626},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/provenance/fr-2026-10986.json", "sha256": "ab45c1a15a49b2107211b515a38e575e9008e6af5b910000e88de2fd2ff147e3", "size": 626}
+  ]
+}

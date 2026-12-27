@@ -83,6 +83,7 @@ def test_local_path_extraction_records_official_urls_not_file_paths(tmp_path: Pa
 documents:
   - source_id: de-page
     jurisdiction: de
+    language: de
     document_class: guidance
     title: Page
     source_url: https://www.example.de/page
@@ -90,6 +91,7 @@ documents:
     local_path: {json.dumps(str(html_path))}
   - source_id: de-letter
     jurisdiction: de
+    language: de
     document_class: guidance
     title: Letter
     source_url: https://www.example.de/letter
@@ -97,6 +99,7 @@ documents:
     local_path: {json.dumps(str(pdf_path))}
   - source_id: de-drive
     jurisdiction: de
+    language: de
     document_class: guidance
     title: Drive copy
     source_url: https://drive.google.com/file/d/abc123/view
@@ -142,6 +145,7 @@ def test_relative_local_path_resolves_against_the_manifest(tmp_path, monkeypatch
 documents:
   - source_id: act
     jurisdiction: de
+    language: de
     document_class: statute
     title: Act
     source_url: https://www.example.de/act.pdf
@@ -173,6 +177,7 @@ def test_absolute_local_path_is_left_as_written(tmp_path: Path) -> None:
 documents:
   - source_id: act
     jurisdiction: de
+    language: de
     document_class: statute
     title: Act
     source_url: https://www.example.de/act.pdf
