@@ -620,15 +620,13 @@ The code checks that
   the rest of a title stops the extraction.
 
 Otherwise the extraction stops with an error that quotes the lines or rows, or says how many
-tables have no row. The code doesn't look at where a table is printed, so it can't judge
-whether its place is right. Two tables can even be exchanged without an error, if the page
-draws their last rows in the same order as before. So whoever writes the entries compares each
-table with the printed page. A table above the first line of its page can't be placed. All
-rows of a table go to its place together, in the order in which the page draws them, and so do
-two tables with the same two lines. `page_header_patterns` looks for the running header after
-the tables are in place.
+tables have no row. The code doesn't judge whether a table's place is right: whoever writes
+the entries compares each table with the printed page. A table above the first line of its
+page can't be placed. All rows of a table go to its place together, in the order in which the
+page draws them, and so do two tables with the same two lines. `page_header_patterns` looks
+for the running header after the tables are in place.
 
-Extraction doesn't stop in these cases, so look for them in the comparison:
+Look for these cases in the comparison:
 
 - A table without full ruled lines on a named page stays running text if the page also has a
   ruled one.
