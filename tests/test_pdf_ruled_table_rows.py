@@ -1,5 +1,6 @@
 """``ruled_table_rows``, ``place_ruled_tables`` and ``paragraph_start_pattern`` of PDF sections."""
 
+import re
 from typing import Any
 
 import fitz
@@ -368,12 +369,13 @@ def drawn_last(*items: str | list[list[str]], document: Any = None) -> bytes:
     return bytes(document.tobytes())
 
 
-def places(*lines: tuple[str, str | None], page: int = 1) -> dict[str, Any]:
-    """The two keys for one page, with the lines after and before each of its tables."""
+def places(*tables: tuple[list[list[str]], str, str | None]) -> dict[str, Any]:
+    """The two keys for page 1, with the rows of each table and the lines after and before it."""
     return {
-        "ruled_table_rows": [page],
+        "ruled_table_rows": [1],
         "place_ruled_tables": [
-            {"page": page, "after": after, "before": before} for after, before in lines
+            {"page": 1, "last_row": " ".join(rows[-1]), "after": after, "before": before}
+            for rows, after, before in tables
         ],
     }
 
@@ -388,7 +390,9 @@ def test_a_table_drawn_after_the_text_goes_between_its_two_lines() -> None:
         ("1 One", "First:"),
         ("2 Two", "Second: They apply.\n\nA $1\nB $2\nC $3\nD $4"),
     ]
-    assert blocks(content, **places(("First:", "2. Two"), ("Second:", "They apply."))) == [
+    assert blocks(
+        content, **places((SHORT, "First:", "2. Two"), (OTHER, "Second:", "They apply."))
+    ) == [
         ("1 One", "First:\n\nA $1\nB $2"),
         ("2 Two", "Second:\n\nC $3\nD $4\n\nThey apply."),
     ]
@@ -396,7 +400,7 @@ def test_a_table_drawn_after_the_text_goes_between_its_two_lines() -> None:
 
 def test_a_table_at_the_end_of_the_page_has_no_line_after_it() -> None:
     content = drawn_last("1. One", SHORT, "Second:", OTHER)
-    assert bodies(content, **places(("1. One", "Second:"), ("Second:", None))) == [
+    assert bodies(content, **places((SHORT, "1. One", "Second:"), (OTHER, "Second:", None))) == [
         "A $1\nB $2\n\nSecond:\n\nC $3\nD $4"
     ]
 
@@ -409,14 +413,17 @@ def test_the_entries_stand_in_the_order_in_which_the_page_draws_the_tables() -> 
     table(page, 210, OTHER)
     table(page, 80, SHORT)
     assert bodies(
-        bytes(document.tobytes()), **places(("Then:", "The end."), ("1. One", "Then:"))
+        bytes(document.tobytes()),
+        **places((OTHER, "Then:", "The end."), (SHORT, "1. One", "Then:")),
     ) == ["A $1\nB $2\n\nThen:\n\nC $3\nD $4\n\nThe end."]
 
 
 def test_two_tables_in_one_place_keep_their_order() -> None:
     content = drawn_last("1. One", SHORT, OTHER, "The end.")
-    place = ("1. One", "The end.")
-    assert bodies(content, **places(place, place)) == ["A $1\nB $2\nC $3\nD $4\n\nThe end."]
+    lines = ("1. One", "The end.")
+    assert bodies(content, **places((SHORT, *lines), (OTHER, *lines))) == [
+        "A $1\nB $2\nC $3\nD $4\n\nThe end."
+    ]
 
 
 def test_the_rows_of_a_table_go_to_its_place_together() -> None:
@@ -428,7 +435,9 @@ def test_the_rows_of_a_table_go_to_its_place_together() -> None:
     page.insert_text((LEFT + 4, 172), "C", fontsize=9)
     content = bytes(document.tobytes())
     assert bodies(content, ruled_table_rows=[1]) == ["A $1\nB $2\n\nThe end.\n\nC"]
-    assert bodies(content, **places(("1. One", "The end."))) == ["A $1\nB $2\nC\n\nThe end."]
+    assert bodies(content, **places(([["C"]], "1. One", "The end."))) == [
+        "A $1\nB $2\nC\n\nThe end."
+    ]
 
 
 def test_a_table_goes_on_under_the_page_number_of_the_next_page() -> None:
@@ -438,7 +447,7 @@ def test_a_table_goes_on_under_the_page_number_of_the_next_page() -> None:
     keys = {"ruled_table_rows": [1, 2], "page_header_patterns": [r"\d"]}
     assert bodies(content, **keys) == ["First:\n\nA $1\nB $2\n\nThe end.\n\nC $3\nD $4"]
     # The first page isn't named, so nothing changes there.
-    named = [{"page": 2, "after": "2", "before": "The end."}]
+    named = [{"page": 2, "last_row": "D $4", "after": "2", "before": "The end."}]
     assert bodies(content, **keys, place_ruled_tables=named) == [
         "First:\n\nA $1\nB $2\nC $3\nD $4\n\nThe end."
     ]
@@ -465,26 +474,59 @@ def test_two_lines_that_do_not_stand_so_on_the_page_stop_the_extraction(
     lines: tuple[str, str | None], message: str
 ) -> None:
     content = drawn_last("1. One", "Twice.", "First:", SHORT, "Second:", "Twice.")
-    assert bodies(content, **places(("First:", "Second:")))
+    assert bodies(content, **places((SHORT, "First:", "Second:")))
     with pytest.raises(ValueError, match=f"PDF page 1: place_ruled_tables needs .*{message}$"):
-        bodies(content, **places(lines))
+        bodies(content, **places((SHORT, *lines)))
 
 
-@pytest.mark.parametrize("count", [1, 3])
-def test_every_table_of_a_named_page_has_an_entry(count: int) -> None:
+@pytest.mark.parametrize(
+    "rows",
+    [
+        # A table without an entry, and an entry without a table.
+        ["B $2"],
+        ["D $4"],
+        ["B $2", "D $4", "D $4"],
+        # Two entries exchanged, one character that differs, and the first row.
+        ["D $4", "B $2"],
+        ["B $2", "D $4."],
+        ["b $2", "D $4"],
+        ["A $1", "D $4"],
+    ],
+)
+def test_each_table_of_a_named_page_has_its_entry(rows: list[str]) -> None:
     content = drawn_last("1. One", SHORT, "Then:", OTHER, "The end.")
-    match = rf"page 1: .*Entries: {count}\. Tables: 2, which begin with \['A \$1', 'C \$3'\]$"
-    with pytest.raises(ValueError, match=match):
-        bodies(content, **places(*[("1. One", "Then:")] * count))
+    lines = [("1. One", "Then:"), ("Then:", "The end."), ("Then:", "The end.")]
+    entries = [
+        {"page": 1, "last_row": row, "after": after, "before": before}
+        for row, (after, before) in zip(rows, lines, strict=False)
+    ]
+    match = f"page 1: .*names tables that end with {rows!r}, but .* end with ['B $2', 'D $4']"
+    with pytest.raises(ValueError, match=re.escape(match).replace(re.escape(".*"), ".*") + "$"):
+        bodies(content, ruled_table_rows=[1], place_ruled_tables=entries)
+
+
+def test_two_tables_that_end_alike_stop_the_extraction() -> None:
+    other = [["C", "$3"], SHORT[-1]]
+    content = drawn_last("1. One", SHORT, "Then:", other, "The end.")
+    entries = places((SHORT, "1. One", "Then:"), (other, "Then:", "The end."))
+    with pytest.raises(ValueError, match=r"page 1: .*with the same row: \['B \$2', 'B \$2'\]$"):
+        bodies(content, **entries)
+
+
+def test_two_tables_may_begin_alike() -> None:
+    other = [SHORT[0], ["D", "$4"]]
+    content = drawn_last("1. One", SHORT, "Then:", other, "The end.")
+    entries = places((SHORT, "1. One", "Then:"), (other, "Then:", "The end."))
+    assert bodies(content, **entries) == ["A $1\nB $2\n\nThen:\n\nA $1\nD $4\n\nThe end."]
 
 
 def test_a_named_page_without_a_table_keeps_the_message_of_ruled_table_rows() -> None:
     with pytest.raises(ValueError, match=r"names pages that gave no table row: \[1\]"):
-        bodies(pdf(["1. One", "No table."]), **places(("1. One", "No table.")))
+        bodies(pdf(["1. One", "No table."]), **places((SHORT, "1. One", "No table.")))
 
 
 @pytest.mark.parametrize(
-    "value", [None, True, [], {}, {"page": 1, "after": "1. One", "before": "The end."}, "1. One"]
+    "value", [None, True, [], {}, places((SHORT, "1. One", None))["place_ruled_tables"][0], "1"]
 )
 def test_place_ruled_tables_is_a_list_of_entries(value: object) -> None:
     content = drawn_last("1. One", SHORT, "The end.")
@@ -499,24 +541,28 @@ def test_place_ruled_tables_is_a_list_of_entries(value: object) -> None:
         {"page": True},
         {"page": "1"},
         {"page": None},
+        {"last_row": None},
+        {"last_row": 1},
         {"after": None},
         {"after": 1},
         {"before": 1},
         {"table": 1},
         {"page": ...},
+        {"last_row": ...},
         {"after": ...},
         {"before": ...},
     ],
 )
 def test_an_entry_has_a_page_with_tables_and_two_lines(change: dict[str, object]) -> None:
     content = drawn_last("1. One", SHORT, "The end.")
-    entry = {"page": 1, "after": "1. One", "before": "The end."} | change
+    (entry,) = places((SHORT, "1. One", "The end."))["place_ruled_tables"]
+    entry = entry | change
     entry = {key: value for key, value in entry.items() if value is not ...}
     with pytest.raises(ValueError, match="an entry of place_ruled_tables needs a page of"):
         bodies(content, ruled_table_rows=[1], place_ruled_tables=[entry])
 
 
-@pytest.mark.parametrize("entry", [None, [1, "1. One", "The end."], "1. One"])
+@pytest.mark.parametrize("entry", [None, [1, "B $2", "1. One", "The end."], "1. One"])
 def test_an_entry_is_a_mapping(entry: object) -> None:
     with pytest.raises(ValueError, match="an entry of place_ruled_tables needs a page of"):
         bodies(
@@ -526,7 +572,7 @@ def test_an_entry_is_a_mapping(entry: object) -> None:
         )
 
 
-@pytest.mark.parametrize("value", [None, places(("1. One", None))["place_ruled_tables"]])
+@pytest.mark.parametrize("value", [None, places((SHORT, "1. One", None))["place_ruled_tables"]])
 @pytest.mark.parametrize(("content", "kind"), [(pdf(["1. One"]), "pdf"), (b"<p>One</p>", "html")])
 def test_place_ruled_tables_needs_ruled_table_rows(
     value: object, content: bytes, kind: str
@@ -538,6 +584,6 @@ def test_place_ruled_tables_needs_ruled_table_rows(
 
 @pytest.mark.parametrize("pages", [True, 1, "1", [], [0]])
 def test_wrong_pages_of_ruled_table_rows_are_named_first(pages: object) -> None:
-    keys = places(("1. One", "The end.")) | {"ruled_table_rows": pages}
+    keys = places((SHORT, "1. One", "The end.")) | {"ruled_table_rows": pages}
     with pytest.raises(ValueError, match="ruled_table_rows must be a list of different page numb"):
         bodies(drawn_last("1. One", SHORT, "The end."), **keys)

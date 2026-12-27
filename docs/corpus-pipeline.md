@@ -558,8 +558,8 @@ keys keep more of the printed form. Without them extraction is unchanged.
   An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
 - `place_ruled_tables` is for pages of `ruled_table_rows` that draw their text first and
   their tables after it. Without it such tables stand behind the last line of the page, in
-  the wrong section. It has an entry for each table, with the two lines of the page between
-  which the table goes. Its form is described below.
+  the wrong section. It has an entry for each table, with the table's last row and the two
+  lines of the page between which the table goes. Its form is described below.
 - `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
   such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
 
@@ -588,30 +588,35 @@ so again after an update of PyMuPDF, whose table finder gives the cells.
   ruled_table_rows: [10, 11]
   place_ruled_tables:
     - page: 10
+      last_row: "Over $67,450 but not over $105,700 $7,740 plus 22% of the excess over $67,450"
       after: "TABLE 2 - Heads of Households"
       before: null
     - page: 11
+      last_row: "Over $640,600 $191,171 plus 37% of the excess over $640,600"
       after: "11"
       before: "TABLE 3 - Unmarried Individuals"
 ```
 
 Extract the pages with `ruled_table_rows` alone first. The entries of a page stand in the
-order in which its tables come out then. `after` and `before` are whole lines of text as the
-PDF draws them, a page number included, and `before: null` stands for the end of the page. A
-page without an entry stays as it is.
+order in which its tables come out then. `last_row` names the table: it is the whole last
+row, as it comes out. The first row wouldn't do, because it is often the same heading in every
+table. `after` and `before` are whole lines of text as the PDF draws them, a page number
+included, and `before: null` stands for the end of the page. A page without an entry stays as
+it is.
 
 The code checks that
 
-- every table of a page with an entry has one;
+- the last rows of the entries and of the page's tables are the same ones in the same order,
+  and no two of them are equal;
 - both lines stand on the page exactly once, as lines of text and not of a table;
 - no other line of text stands between them, or after the first one with `before: null`.
 
-Otherwise the extraction stops with an error that names the page and the line. The code
-doesn't look at where a table is printed, so it can't judge whether its place is right:
-whoever writes the entries has to read the page. A table above the first line of its page
-can't be placed. All rows of a table go to its place together, in the order in which the page
-draws them, and so do two tables with the same two lines. `page_header_patterns` looks for the
-running header after the tables are in place.
+Otherwise the extraction stops with an error that names the page and quotes the lines or
+rows. The code doesn't look at where a table is printed, so it can't judge whether its place
+is right: whoever writes the entries has to read the page. A table above the first line of its
+page can't be placed. All rows of a table go to its place together, in the order in which the
+page draws them, and so do two tables with the same two lines. `page_header_patterns` looks
+for the running header after the tables are in place.
 
 Extraction doesn't stop in these cases, so look for them in the comparison:
 

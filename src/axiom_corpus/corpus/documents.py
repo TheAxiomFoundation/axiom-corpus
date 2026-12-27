@@ -5198,31 +5198,37 @@ def _with_ruled_table_rows(
 def _with_tables_in_place(
     lines: list[_PdfLine],
     table_of_row: list[int],
-    places: list[tuple[str, str | None]],
+    places: list[tuple[str, str, str | None]],
     *,
     page_number: int,
 ) -> tuple[_PdfLine, ...]:
     """Put each table between the two lines of text that the manifest names for it.
 
-    ``table_of_row`` has the table of each table row in ``lines``, and ``places`` the two
-    lines for each table, in the order in which the page draws the tables. None stands for
-    the end of the page. Nothing here judges whether a place is right: whoever writes the
-    manifest has read the page.
+    ``table_of_row`` has the table of each table row in ``lines``. ``places`` has for each
+    table its last row, by which the manifest names it, and the two lines, in the order in
+    which the page draws the tables. None stands for the end of the page. Nothing here
+    judges whether a place is right: whoever writes the manifest has read the page.
     """
     text = [line for line in lines if not isinstance(line.text, _PdfTableRow)]
     rows = [line for line in lines if isinstance(line.text, _PdfTableRow)]
     tables: dict[int, list[_PdfLine]] = {}
     for table, row in zip(table_of_row, rows, strict=True):
         tables.setdefault(table, []).append(row)
-    if len(places) != len(tables):
+    named = [last_row for last_row, _after, _before in places]
+    last_rows = [table[-1].text for table in tables.values()]
+    if named != last_rows:
         raise ValueError(
-            f"PDF page {page_number}: place_ruled_tables needs an entry for each table. "
-            f"Entries: {len(places)}. Tables: {len(tables)}, which begin with "
-            f"{[table[0].text for table in tables.values()]!r}"
+            f"PDF page {page_number}: place_ruled_tables names tables that end with {named!r}, "
+            f"but the page has tables that end with {last_rows!r}"
+        )
+    if len(set(last_rows)) != len(last_rows):
+        raise ValueError(
+            f"PDF page {page_number}: place_ruled_tables cannot tell tables apart that end "
+            f"with the same row: {last_rows!r}"
         )
     printed: list[str | None] = [*(line.text for line in text), None]
     tables_before: dict[int, list[_PdfLine]] = {}
-    for (after, before), table_rows in zip(places, tables.values(), strict=True):
+    for (_last_row, after, before), table_rows in zip(places, tables.values(), strict=True):
         for line in (after, before):
             if printed.count(line) != 1:
                 raise ValueError(
@@ -8334,28 +8340,34 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     return frozenset(value)
 
 
-def _ruled_table_places(extraction: dict[str, Any]) -> dict[int, list[tuple[str, str | None]]]:
-    """For each page of ``place_ruled_tables``, the lines after and before each table."""
+def _ruled_table_places(
+    extraction: dict[str, Any],
+) -> dict[int, list[tuple[str, str, str | None]]]:
+    """For each page of ``place_ruled_tables``, each table's last row and its two lines."""
     if "place_ruled_tables" not in extraction:
         return {}
     value = extraction["place_ruled_tables"]
     if not isinstance(value, list) or not value:
         raise ValueError("place_ruled_tables must be a list with an entry for each table")
-    places: dict[int, list[tuple[str, str | None]]] = {}
+    places: dict[int, list[tuple[str, str, str | None]]] = {}
     for entry in value:
         if (
             not isinstance(entry, dict)
-            or entry.keys() != {"page", "after", "before"}
+            or entry.keys() != {"page", "last_row", "after", "before"}
             or type(entry["page"]) is not int
             or entry["page"] not in extraction["ruled_table_rows"]
+            or not isinstance(entry["last_row"], str)
             or not isinstance(entry["after"], str)
             or not isinstance(entry["before"], str | None)
         ):
             raise ValueError(
-                "an entry of place_ruled_tables needs a page of ruled_table_rows, the line "
-                f"after which the table goes and the line before which it goes: {entry!r}"
+                "an entry of place_ruled_tables needs a page of ruled_table_rows, the "
+                "last_row of the table, the line after which the table goes and the line "
+                f"before which it goes: {entry!r}"
             )
-        places.setdefault(entry["page"], []).append((entry["after"], entry["before"]))
+        places.setdefault(entry["page"], []).append(
+            (entry["last_row"], entry["after"], entry["before"])
+        )
     return places
 
 
