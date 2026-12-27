@@ -15,9 +15,10 @@ Script: `python -m scripts.repro.us_usc_7_snap_subparagraphs`
 ## Why
 
 `2026-07-22-rulespec-title-7-consolidated` stores no row below a paragraph. The encoder then cuts a unit out
-of the paragraph's text at run time. Of the 35 units here, it cuts two too long: (e)(6)(C)(i)
-comes with the text of (ii), and (k)(4)(A) with the text of (B). It refuses nine: (e)(6)(C)(ii), (k)(4)(B),
-(o)(6)(G) and the six deepest units. A row of its own ends that: the encoder takes the row before it cuts.
+of the paragraph's text at run time. Of the 35 units here, it refuses nine: (e)(6)(C)(ii), (k)(4)(B), (o)(6)(G)
+and the six deepest units. Encoders before axiom-encode #3399 (December 27, 2026) also cut two too long:
+(e)(6)(C)(i) came with the text of (ii), and (k)(4)(A) with the text of (B). A row of its own ends both: the
+encoder takes the row before it cuts.
 
 The six deepest rows have another reason. Below their clause and subparagraph, Public Law 119-21 changed only
 (e)(6)(C)(iv)(I) and (o)(4)(A)(ii). A record of a start day counts for the stored row that a request is read
@@ -59,13 +60,15 @@ none for the amendments of 2025.
 
 - **This scope doesn't say when the changes of Public Law 119-21 began.** They are in (e)(6)(C)(iv)(I), (e)(6)(E),
   (k)(4)(A) and (B), (o)(4)(A)(ii) and (C), and (o)(7). The act prints no effective date for them. Rows of the
-  act with a start day are separate work. They make the encoder offer the act as context for every provision
-  of the same title 7 file, and so 23 landed rules whose text didn't change would have to be made again.
-- Until then, nothing in the corpus stops a rule on (e)(6)(E), (k)(4)(A) or (B), (o)(4)(A)(ii) or (C), or (o)(7)(A),
-  (B), (C) or (E) from starting on the day on which the file was captured, June 26, 2026. That is later than the
-  change. The released paragraph rows behave in the same way. Hold these units by name.
+  act with a start day are separate work. They make the encoder offer the act as context for every title 7
+  provision of the consolidated scope, and so 23 landed rules whose text didn't change would have to be made again.
+- Until then, nothing in the corpus stops a rule on one of these units from starting on the day on which the file was
+  captured, June 26, 2026, which is later than the change: (e)(6)(E), (k)(4)(A) and (B), (o)(4)(A), its (ii), (o)(4)(C),
+  and (o)(7)(A), (B), (C) and (E). **Hold these units by name.** For (k)(4)(B) and (o)(4)(A)(ii) this is new, because
+  the encoder couldn't read them before. The others could take that day already.
 - (e)(6)(A), (C)(i) to (iii), (C)(iv)(II) and (III), (o)(4)(A)(i) and (B), and (o)(6)(B), (G) and (I) can start a rule
   on the capture day too. An earlier start needs a reviewed record.
 - (e)(6)(B), (e)(6)(C) and its (iv) and (iv)(I), (e)(6)(D), (o)(7)(D) and the rest of (o)(6) print years or days in
-  the text, and the encoder reads a date in (C)(iv)(IV) too, so the capture day is barred for them. A rule on
-  them needs a reviewed record of its start.
+  the text, and the encoder reads a date in (C)(iv)(IV) too, so the capture day is barred for them. The encoder
+  accepts a day that the text prints, also where it is no start: December 31, 2028 in (o)(7)(D) is the last day of
+  an exemption. A rule on these units needs a reviewed record of its start.
