@@ -1,0 +1,1 @@
+Give 67 rows of Vermont's 3SquaresVT chapter 2100 the effective date that their section prints in its "Last Update" row, as `expression_date` and `metadata.manual_effective_date`. The rows had the date of the manual's change list. No text or id changes.
