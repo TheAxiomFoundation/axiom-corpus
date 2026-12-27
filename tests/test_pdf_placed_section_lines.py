@@ -221,6 +221,17 @@ def test_two_texts_drawn_one_after_the_other_go_to_two_places(second: str) -> No
     ]
 
 
+def test_a_note_at_the_page_foot_does_not_cut_the_sentence_above_it() -> None:
+    lines = [START[0], (80, "Add it."), (110, "The worker must also ask the person for a written")]
+    content = pdf([*lines, (150, "NOTE: Not now.")], [(60, "statement.")])
+    assert texts(content, lines_under_printed_heading=True) == [
+        (
+            "1.1 SCOPE",
+            "Add it. NOTE: Not now. The worker must also ask the person for a written statement.",
+        )
+    ]
+
+
 def test_a_note_keeps_to_its_side_of_a_title_without_a_number() -> None:
     lines = [START[0], (80, "Add rent."), (120, "\u27a2 Boarders"), (150, "Add board.")]
     content = pdf([*lines, (82, "SHARED HOME EXCEPTION: None.", False, 300)])

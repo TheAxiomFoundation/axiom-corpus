@@ -4144,6 +4144,9 @@ _SENTENCE_END = re.compile(r"[.:;!?][)”\"’]*$")
 _OPEN_END = re.compile(r"(?:,|\b(?:an?|the|of|to|and|or|for|in|on|with|by|from|that))$")
 
 
+_OPEN_LINE = re.compile(r".{40,} [a-z]+,?$")
+
+
 def _with_notes_between_paragraphs(
     lines: list[tuple[str, int, tuple[float, float] | None]], *, ends_page: bool
 ) -> list[tuple[str, int, tuple[float, float] | None]]:
@@ -4181,6 +4184,15 @@ def _with_notes_between_paragraphs(
             return False
         return bool(re.match(r"[a-z\d]", texts[after]) or _OPEN_END.search(texts[before]))
 
+    def page_leaves_open(place: int) -> bool:
+        """Whether the last text above a note goes on on the next page, and isn't in a list."""
+        return (
+            ends_page
+            and bool(_OPEN_LINE.match(texts[place]))
+            and not _LIST_MARK.match(texts[place])
+            and not (place and re.fullmatch(r"[•▪➢o]", texts[place - 1]))
+        )
+
     groups: list[list[int]] = []
     for place in range(len(lines)):
         if (
@@ -4188,6 +4200,8 @@ def _with_notes_between_paragraphs(
             or boxes[place][0] < boxes[place - 1][0] - _LINE_SLACK
             or len(groups) > 1
             and (_NOTE_LABEL.match(texts[place]) or text_between(groups[-1], place))
+            or _NOTE_LABEL.match(texts[place])
+            and page_leaves_open(place - 1)
         ):
             groups.append([place])
         else:
@@ -4207,7 +4221,10 @@ def _with_notes_between_paragraphs(
         above = [n for n, place in enumerate(order) if boxes[place][1] <= top + _LINE_SLACK]
         at = min(below, default=len(order))
         free = len(above) + len(below) == len(order) and max(above, default=-1) < at
-        if not free or (0 < at < len(order) and runs_on(order[at - 1], order[at])):
+        cuts = 0 < at < len(order) and runs_on(order[at - 1], order[at])
+        if at == len(order) and order:
+            cuts = page_leaves_open(order[-1])
+        if not free or cuts:
             at = len(order)
             if _NOTE_LABEL.match(texts[group[0]]) and (free or group[0] > lowest):
                 text = [place for place in order if place not in notes]

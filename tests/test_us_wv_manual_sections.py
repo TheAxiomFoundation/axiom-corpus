@@ -106,6 +106,8 @@ def test_the_parts_of_chapter_24_have_their_own_units(rows: dict[str, dict[str, 
         ("chapter-4/4.4.2.B.6", "a lump sum or prorated over the certification period."),
         # The page prints the note across the page in the middle of the sentence.
         ("chapter-6/6.3.4", "from the SNAP assistance group after proper notice."),
+        # The note stands at the foot of the page, and the sentence goes on on the next one.
+        ("chapter-18/18.4.7", "with or without a physician’s statement as described"),
         # Two notes that the file draws one after the other belong to two steps.
         ("chapter-4/4.14.4.D.5", "continue. Step 12: Subtract the maximum"),
         # The note belongs to the title before.
