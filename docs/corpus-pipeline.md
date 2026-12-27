@@ -893,6 +893,34 @@ other in one line are another order: each belongs above its own table. If a line
 from the list, the whole run stops before any row is written. If the reader and the person
 who made the list make the same mistake, it stays.
 
+### Metadata-only successor scopes
+
+When only row metadata is wrong or missing, build the successor from the locked
+scope's own files with
+`axiom_corpus.corpus.metadata_successor.write_metadata_successor`. The caller
+passes one function that takes a citation path and its metadata and returns the
+new metadata. `scripts/repro/us_or_oar_461_rule_dates.py` is an example.
+
+- Bodies, citation paths and source bytes do not change, and each source file
+  keeps its path after the version, so `validate-release` reports no
+  `successor_source_path_moved` row.
+- Fields that name the version are mapped: `version`, `source_path`, ids that
+  hold the version, the inventory's own `version`, and metadata values that are
+  paths of the scope's own source files. `migration_provenance` keeps its paths.
+- The coverage report names the predecessor in `successor_of_version`. Rows get no
+  lineage key: the signed units of an encoded rule compare row metadata, so a new key
+  would refuse each of them. A key that the predecessor's row has stays as it is.
+  `lineage_in_rows=True` rebuilds scopes that were locked with the keys in each row.
+- The function runs for the provision row and for the inventory item. The build
+  fails if a key it changes ends with different values in the two. The report
+  counts items and rows that have no partner to compare with.
+- Nothing is written if a locked file differs from its lock, or if the new
+  version already holds or locks other content.
+
+The content-check baseline is keyed by scope and digest. If the predecessor has
+findings in `manifests/release-content-baseline.json`, the successor needs its
+own entry before a release can select it.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted

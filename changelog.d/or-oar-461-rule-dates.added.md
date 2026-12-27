@@ -1,0 +1,1 @@
+A successor of the Oregon Administrative Rules scope records the effective date of 539 rules of chapter 461 as `rule_effective_date`, read from the history that the Secretary of State prints below each rule. `write_metadata_successor` builds a scope that differs from a locked one in row metadata only.
