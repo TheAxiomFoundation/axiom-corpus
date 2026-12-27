@@ -856,6 +856,18 @@ documents:
     label_only_heading_pattern: ^\S.*$
     label_only_requires_heading: true
     heading_continuation_pattern: ^(?P<heading>PHISHING|REPLACEMENT DESK GUIDE)$
+    pages_not_read_whole:
+    - pages:
+      - 1145
+      sections:
+      - A.1
+      missing: A table with six columns. Some rows have numbered parts in each cell; the text runs the cells of a row together.
+    - pages:
+      - 1146
+      - 1147
+      sections:
+      - A.2
+      missing: A table with six columns. Some rows have numbered parts in each cell; the text runs the cells of a row together, and the page break cuts one row.
     section_citation_suffix_replacements:
       APPENDIX A: appendix-a
 - source_id: wv-bfa-income-maintenance-manual-chapter-13
@@ -1715,7 +1727,7 @@ documents:
       - 168
     - page: 1583
       number: 18.21.2
-      title: CORRECTIVE PAYMENT PROCEDURE .......................................................... 165   West Virginia Income Maintenance Manual Chapter
+      title: CORRECTIVE PAYMENT PROCEDURE
       picture_rows:
       - 362
     - page: 1584
@@ -2057,17 +2069,24 @@ documents:
     section_heading_requires_bold: true
     lines_under_printed_heading: true
     section_heading_pattern: '^(?P<label>24(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
-    section_label_pattern: ^(?P<label>24(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F])$
-    label_only_heading_pattern: ^\S.*$
-    label_only_requires_heading: true
-    heading_continuation_pattern: ^(?P<heading>Group|PROCESSING|for LTC programs \(IM-NL-LTC-2\)|Policy’s Issuance|FACILITY|AND THE MEDICAL NECESSITY FOR NURSING FACILITY|CARE|PROGRESS NOTES OR ORDERS|\(PNA\)|Disabled Waiver Program, Initiate Financial Eligibility \(DHS-2\.FRM\) YELLOW FORM|Disabled Waiver Program \(DHS-2\.FRM\) WHITE FORM|NURSING FACILITY SERVICES|SERVICES \(BoSS\)|Injury Waiver Program, Initiate Financial Eligibility \(DHS-2\.FRM\) YELLOW FORM|Injury Waiver Program \(DHS-2\.FRM\) WHITE FORM|EFFECTIVENESS|STATES’ IMPLEMENTATION DATES)$
+    section_label_pattern: ^(?P<label>24(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F]|NURSING FACILITY SERVICES|INTERMEDIATE CARE FACILITIES/INDIVIDUALS WITH|COMMON WAIVER INFORMATION FOR AGED AND DISABLED|AGED AND DISABLED WAIVER \(ADW\)|INTELLECTUAL AND DEVELOPMENTAL DISABILITIES \(I/DD\)|TRAUMATIC BRAIN INJURY \(TBI\) WAIVER|CHILDREN WITH DISABILTIES COMMUNITY SERVICE PROGRAM|CHILDREN WITH SERIOUS EMOTIONAL DISORDER \(CSED\) WAIVER)$
+    label_only_heading_pattern: ^(?!24\.\d|The Children with Serious)\S.*$
     section_citation_suffix_replacements:
+      NURSING FACILITY SERVICES: nursing-facility-services
+      INTERMEDIATE CARE FACILITIES/INDIVIDUALS WITH: intermediate-care-facilities
+      COMMON WAIVER INFORMATION FOR AGED AND DISABLED: common-waiver-information
+      AGED AND DISABLED WAIVER (ADW): aged-and-disabled-waiver
+      INTELLECTUAL AND DEVELOPMENTAL DISABILITIES (I/DD): intellectual-and-developmental-disabilities-waiver
+      TRAUMATIC BRAIN INJURY (TBI) WAIVER: traumatic-brain-injury-waiver
+      CHILDREN WITH DISABILTIES COMMUNITY SERVICE PROGRAM: children-with-disabilities-community-service-program
+      CHILDREN WITH SERIOUS EMOTIONAL DISORDER (CSED) WAIVER: children-with-serious-emotional-disorder-waiver
       APPENDIX A: appendix-a
       APPENDIX B: appendix-b
       APPENDIX C: appendix-c
       APPENDIX D: appendix-d
       APPENDIX E: appendix-e
       APPENDIX F: appendix-f
+    heading_continuation_pattern: ^(?P<heading>Group|PROCESSING|for LTC programs \(IM-NL-LTC-2\)|Policy’s Issuance|FACILITY|AND THE MEDICAL NECESSITY FOR NURSING FACILITY|CARE|PROGRESS NOTES OR ORDERS|\(PNA\)|DISABILITIES \(I/DD\) WAIVER, CHILDREN WITH SERIOUS|EMOTIONAL DISORDER \(CSED\) WAIVER, AND TRAUMATIC|BRAIN INJURY WAIVER \(TBI\)|Disabled Waiver Program, Initiate Financial Eligibility \(DHS-2\.FRM\) YELLOW FORM|Disabled Waiver Program \(DHS-2\.FRM\) WHITE FORM|SERVICES \(BoSS\)|Injury Waiver Program, Initiate Financial Eligibility \(DHS-2\.FRM\) YELLOW FORM|Injury Waiver Program \(DHS-2\.FRM\) WHITE FORM|EFFECTIVENESS|STATES’ IMPLEMENTATION DATES|NURSING FACILITY SERVICES)$
 - source_id: wv-bfa-income-maintenance-manual-chapter-25
   jurisdiction: us-wv
   document_class: manual

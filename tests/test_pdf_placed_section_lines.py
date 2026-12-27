@@ -156,6 +156,74 @@ def test_lines_under_one_heading_keep_their_order() -> None:
     assert texts(pdf(cells), lines_under_printed_heading=True) == [("1.1 SCOPE", "a b c")]
 
 
+def test_a_note_in_its_own_strip_goes_between_the_lines_around_it() -> None:
+    lines = [START[0], (80, "Count"), (92, "it."), (140, "Add it."), (110, "EXAMPLE: One.")]
+    assert texts(pdf(lines), lines_under_printed_heading=True) == [
+        ("1.1 SCOPE", "Count it. EXAMPLE: One. Add it.")
+    ]
+
+
+BESIDE = [
+    START[0],
+    (80, "Count"),
+    (92, "it."),
+    (120, "Add it."),
+    (150, "Take the"),
+    (162, "sum of"),
+]
+
+
+@pytest.mark.parametrize(
+    ("late", "body"),
+    [
+        # Beside the first paragraph: behind it. Beside the last, which runs on: before it.
+        ((85, "NOTE: Not now."), "Count it. NOTE: Not now. Add it. Take the sum of all."),
+        ((155, "NOTE: Not now."), "Count it. Add it. NOTE: Not now. Take the sum of all."),
+        # Without a note's label it can be a column of a table, so it stays.
+        ((85, "Not now."), "Count it. Add it. Take the sum of Not now. all."),
+    ],
+)
+def test_a_note_beside_a_paragraph_does_not_cut_it(late: tuple[int, str], body: str) -> None:
+    content = pdf([*BESIDE, (*late, False, 300)], [(60, "all.")])
+    assert texts(content, lines_under_printed_heading=True) == [("1.1 SCOPE", body)]
+
+
+def test_a_note_on_a_page_without_a_heading() -> None:
+    content = pdf([START[0]], [*BESIDE[1:], (155, "NOTE: Not now.", False, 300)], [(60, "all.")])
+    assert texts(content, lines_under_printed_heading=True) == [
+        ("1.1 SCOPE", "Count it. Add it. NOTE: Not now. Take the sum of all.")
+    ]
+
+
+def test_a_note_does_not_cut_a_list() -> None:
+    items = [(80, "Count:"), (110, "a. One"), (130, "b. Two"), (160, "Then stop.")]
+    content = pdf([START[0], *items, (82, "NOTE: Not now.", False, 300)])
+    assert texts(content, lines_under_printed_heading=True) == [
+        ("1.1 SCOPE", "Count: a. One b. Two NOTE: Not now. Then stop.")
+    ]
+
+
+def test_the_head_of_a_table_is_no_further_line_of_the_title() -> None:
+    page = [(60, "1.1 SCOPE", True), (80, "AND AIM", True), (110, "1.2 CHART", True)]
+    content = pdf([*page, (130, "AND AIM", True), (130, "OTHER", True, 200), (150, "a")])
+    keys = {"heading_continuation_pattern": r"^(?P<heading>AND AIM)$"}
+    assert texts(content, **keys)[1] == ("1.2 CHART AND AIM", "OTHER a")
+    assert texts(content, **keys, lines_under_printed_heading=True) == [
+        ("1.1 SCOPE AND AIM", ""),
+        ("1.2 CHART", "AND AIM OTHER a"),
+    ]
+
+
+def test_a_heading_at_the_page_foot_keeps_its_page() -> None:
+    content = pdf([*START, (700, "1.2 INCOME", True)], [(60, "Count it.")])
+    plain = blocks(content)[1].metadata
+    assert "heading_page" not in plain
+    found = blocks(content, lines_under_printed_heading=True)
+    assert "heading_page" not in found[0].metadata
+    assert found[1].metadata == plain | {"heading_page": 1}
+    assert plain["page_start"] == 2
+
+
 def test_a_pictured_heading_between_lines_out_of_order() -> None:
     entry = {"page": 1, "title": "INCOME", "number": "1.2", "picture_rows": [100]}
     content = pdf([START[0], *HEADING, START[1]])
@@ -190,10 +258,24 @@ def test_a_section_says_what_its_text_lacks() -> None:
     assert texts(LONG, pages_not_read_whole=[MARK]) == texts(LONG)
 
 
-@pytest.mark.parametrize("change", [{"sections": ["1.1"]}, {"pages": [5]}, {"sections": ["9.9"]}])
+@pytest.mark.parametrize("change", [{"sections": ["1.1"]}, {"sections": ["9.9"]}])
 def test_a_mark_must_lie_in_its_section(change: dict[str, Any]) -> None:
     with pytest.raises(ValueError, match="does not run over PDF pages"):
         blocks(LONG, pages_not_read_whole=[MARK | change])
+
+
+def test_a_mark_must_lie_in_the_document() -> None:
+    last = MARK | {"sections": ["1.3"]}
+    with pytest.raises(ValueError, match=r"pages that the document lacks: \[5\]"):
+        blocks(LONG, pages_not_read_whole=[last | {"pages": [4, 5]}])
+    windows = [{"start_page": 1, "end_page": 3}]
+    with pytest.raises(ValueError, match=r"pages that the document lacks: \[4\]"):
+        blocks(LONG, page_windows=windows, pages_not_read_whole=[last | {"pages": [4]}])
+
+
+def test_a_section_is_not_marked_twice_with_one_mark() -> None:
+    with pytest.raises(ValueError, match="marks section '1.2' twice"):
+        blocks(LONG, pages_not_read_whole=[MARK, MARK])
 
 
 @pytest.mark.parametrize(
@@ -219,6 +301,37 @@ def test_one_number_for_two_titles_is_refused() -> None:
     entries = [{"page": 1, "title": title, "number": "1.2"} for title in ("INCOME", "ASSETS")]
     with pytest.raises(ValueError, match="one number to two titles"):
         blocks(LONG, section_numbers_in_pictures=entries)
+
+
+@pytest.mark.parametrize(
+    ("entries", "message"),
+    [
+        ([(1, "1.3", "A"), (1, "1.2", "B")], "'1.2' doesn't follow the number before it"),
+        ([(1, "1.2.1", "A"), (1, "1.2", "B")], "'1.2' doesn't follow the number before it"),
+        ([(1, "1.2.A", "A"), (1, "1.2.1", "B")], "'1.2.1' doesn't follow the number before it"),
+        ([(2, "1.2", "A"), (1, "1.3", "B")], "in the order of the pages"),
+        ([(1, "1.2", "INCOME ........ 165")], "dots or page of a contents list"),
+    ],
+)
+def test_a_list_out_of_order_or_with_a_contents_line_is_refused(
+    entries: list[tuple[int, str, str]], message: str
+) -> None:
+    value = [
+        {"page": page, "number": number, "title": title, "picture_rows": [100]}
+        for page, number, title in entries
+    ]
+    with pytest.raises(ValueError, match=message):
+        blocks(LONG, section_numbers_in_pictures=value)
+
+
+def test_headings_in_another_order_than_the_page_are_refused() -> None:
+    page = [*START, *NUMBER, (200, None, 72, 9), (200, "ASSETS", True, 110)]
+    entries = [
+        {"page": 1, "title": "ASSETS", "number": "1.2"},
+        {"page": 1, "title": "INCOME", "number": "1.3"},
+    ]
+    with pytest.raises(ValueError, match="prints these headings in another order"):
+        blocks(pdf(page), section_numbers_in_pictures=entries)
 
 
 @pytest.mark.parametrize("key", ["section_numbers_in_pictures", "lines_under_printed_heading"])

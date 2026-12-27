@@ -3,9 +3,9 @@
 The 2026-07-21 scope cut the Income Maintenance Manual into one unit per PDF page
 (``.../income-maintenance-manual/page-N``). The 2026-12-27 scope cuts the same PDF
 (same sha256) into one unit per numbered section (``.../chapter-4/4.4.2``). Each page
-entry lists every unit that has text on that page, or whose ``pages_not_read_whole`` names
-the page, so a citation of a page resolves to the units that hold its text. A page that
-prints only the running header has no unit.
+entry lists every unit that has its heading or text on that page, or whose
+``pages_not_read_whole`` names the page, so a citation of a page resolves to the units that
+hold it. A page that prints only the running header has no unit.
 
 Usage: uv run python scripts/build_wv_manual_page_section_migration.py [--check]
 """
@@ -50,14 +50,17 @@ def _rows(version: str) -> list[tuple[int, str, dict]]:
         ]
 
 
-def _pages(row: dict, whole_lists: dict[str, set[int]]) -> set[int]:
+def _pages(row: dict, windows: dict[str, set[int]], whole_lists: set[str]) -> set[int]:
+    """The pages of a unit, less those that its document doesn't read (another chapter's)."""
     metadata = row["metadata"]
+    own = windows[row["source_id"]]
     if "page_start" not in metadata:
-        return whole_lists.get(row["source_id"], set())
-    pages = set(range(metadata["page_start"], metadata["page_end"] + 1))
+        return own if row["source_id"] in whole_lists else set()
+    first = metadata.get("heading_page", metadata["page_start"])
+    pages = set(range(first, metadata["page_end"] + 1))
     for mark in metadata.get("pages_not_read_whole", ()):
         pages |= set(mark["pages"])
-    return pages
+    return pages & own
 
 
 def build() -> dict:
@@ -67,17 +70,22 @@ def build() -> dict:
         for number, line, row in _rows(LEGACY_VERSION)
         if row["citation_path"].startswith(f"{DOCUMENT}/page-")
     ]
-    whole_lists = {
+    documents = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["documents"]
+    windows = {
         document["source_id"]: {
             page
             for window in document["extraction"]["page_windows"]
             for page in range(window["start_page"], window["end_page"] + 1)
         }
-        for document in yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["documents"]
+        for document in documents
+    }
+    whole_lists = {
+        document["source_id"]
+        for document in documents
         if document["extraction"]["segmentation"] == "single_block"
     }
     units = [
-        (row, _pages(row, whole_lists))
+        (row, _pages(row, windows, whole_lists))
         for _number, _line, row in _rows(CANONICAL_VERSION)
         if "page_start" in row["metadata"] or row.get("body")
     ]
@@ -107,7 +115,7 @@ def build() -> dict:
                         "version": CANONICAL_VERSION,
                         **{
                             key: unit["metadata"][key]
-                            for key in ("section_label", "page_start", "page_end")
+                            for key in ("section_label", "heading_page", "page_start", "page_end")
                             if key in unit["metadata"]
                         },
                         "body_sha256": _sha256(unit.get("body") or ""),

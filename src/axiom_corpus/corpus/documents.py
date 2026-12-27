@@ -3646,7 +3646,9 @@ def _extract_labeled_pdf_section_blocks(
         lines = _filtered_pdf_lines(content, extraction=extraction)
         line_styles = ()
     pictured_numbers = _pictured_section_numbers(extraction, supported=True)
-    if pictured_numbers or _lines_under_printed_heading(extraction, supported=True):
+    placed_lines = _lines_under_printed_heading(extraction, supported=True)
+    in_columns: frozenset[int] = frozenset()  # lines with another line beside them
+    if pictured_numbers or placed_lines:
 
         def opens_section(line: str, style: int) -> bool:
             return bool(
@@ -3661,7 +3663,7 @@ def _extract_labeled_pdf_section_blocks(
                 )
             )
 
-        lines, line_styles = _with_placed_section_lines(
+        lines, line_styles, in_columns = _with_placed_section_lines(
             content,
             lines,
             line_styles,
@@ -3774,6 +3776,8 @@ def _extract_labeled_pdf_section_blocks(
             "page_start": min(pages),
             "page_end": max(pages),
         }
+        if placed_lines and current_start_page != min(pages):
+            metadata["heading_page"] = current_start_page
         if current_label in reserved_labels:
             if (
                 current_citation_label != current_label
@@ -3946,7 +3950,7 @@ def _extract_labeled_pdf_section_blocks(
             if consumed_label_heading:
                 index += 1
             if heading_continuation_re is not None and not inline_body:
-                while index < len(lines) and not is_table_row(index):
+                while index < len(lines) and not is_table_row(index) and index not in in_columns:
                     continuation_line, continuation_page = lines[index]
                     continuation_match = heading_continuation_re.match(continuation_line)
                     if continuation_match is None:
@@ -4016,7 +4020,7 @@ def _extract_labeled_pdf_section_blocks(
             "section_numbers_in_pictures gave numbers that opened no section: "
             + ", ".join(f"{number!r} on PDF page {page}" for page, number in sorted(pictured_labels))
         )
-    _mark_pages_not_read_whole(sections, heading_pages, extraction)
+    _mark_pages_not_read_whole(content, sections, heading_pages, extraction)
     if "place_ruled_tables" in extraction:
         _check_that_only_tables_moved(content, extraction, read)
     return tuple(sections)
@@ -4030,8 +4034,11 @@ def _with_placed_section_lines(
     extraction: dict[str, Any],
     pictured: list[_PicturedNumber],
     opens_section: Callable[[str, int], bool],
-) -> tuple[tuple[tuple[str, int], ...], tuple[int, ...]]:
+) -> tuple[tuple[tuple[str, int], ...], tuple[int, ...], frozenset[int]]:
     """Give pictured section numbers, and lines under another heading, their printed place.
+
+    With ``lines_under_printed_heading`` also says which lines have another line beside them:
+    the head of a table column below a title is no further line of the title.
 
     Reads ``section_numbers_in_pictures`` and ``lines_under_printed_heading``. Both need the
     height of each line, so the filters that drop lines inside a page are refused.
@@ -4049,6 +4056,7 @@ def _with_placed_section_lines(
     header = _page_header_patterns(extraction)
     new: list[tuple[str, int]] = []
     new_styles: list[int] = []
+    in_columns: set[int] = set()
     with fitz.open(stream=content, filetype="pdf") as document:
         for number, kept in sorted(kept_by_page.items()):
             page = document[number - 1]
@@ -4068,9 +4076,25 @@ def _with_placed_section_lines(
                 )
             if move:
                 placed = _under_printed_headings(placed, opens_section, page_number=number)
+                boxes = [extent or (0.0, 0.0) for _line, _style, extent in placed]
+                in_columns.update(
+                    len(new) + place
+                    for place, box in enumerate(boxes)
+                    if any(
+                        _stand_beside(box, other) for at, other in enumerate(boxes) if at != place
+                    )
+                )
             new.extend((line, number) for line, _style, _extent in placed)
             new_styles.extend(style for _line, style, _extent in placed)
-    return tuple(new), tuple(new_styles) if styles else ()
+    return tuple(new), tuple(new_styles) if styles else (), frozenset(in_columns)
+
+
+_LINE_SLACK = 3.0  # points by which the boxes of two lines, one under the other, can overlap
+
+
+def _stand_beside(one: tuple[float, float], other: tuple[float, float]) -> bool:
+    """Whether two lines, given by top and bottom, share a part of their height."""
+    return one[0] < other[1] - _LINE_SLACK and other[0] < one[1] - _LINE_SLACK
 
 
 def _under_printed_headings(
@@ -4084,7 +4108,8 @@ def _under_printed_headings(
     A PDF can draw a boxed note after the rest of its page. Read in that order the note
     falls into the last section of the page. Headings run over the whole width of the page,
     so the height alone says between which two a line stands. The lines between two headings
-    keep the order in which the file draws them.
+    keep the order in which the file draws them, but for a boxed note
+    (:func:`_with_notes_between_paragraphs`).
     """
     tops: list[float] = []
     for line, style, extent in lines:
@@ -4092,7 +4117,7 @@ def _under_printed_headings(
             if extent is None:
                 raise ValueError(f"PDF page {page_number}: cannot tell the height of {line!r}")
             tops.append(extent[0])
-    if not tops:
+    if not tops and any(extent is None for _line, _style, extent in lines):
         return lines
     tops.sort()
     bands: list[int] = []
@@ -4100,8 +4125,81 @@ def _under_printed_headings(
         if extent is None:
             raise ValueError(f"PDF page {page_number}: cannot tell the height of {line!r}")
         # A heading and its number can differ by a point or two in height.
-        bands.append(sum(top <= extent[0] + 3 for top in tops))
-    order = sorted(range(len(lines)), key=lambda place: bands[place])
+        bands.append(sum(top <= extent[0] + _LINE_SLACK for top in tops))
+    return [
+        line
+        for band in range(len(tops) + 1)
+        for line in _with_notes_between_paragraphs(
+            [line for line, own in zip(lines, bands, strict=True) if own == band],
+            ends_page=not any(own > band for own in bands),
+        )
+    ]
+
+
+_NOTE_LABEL = re.compile(r"\W?(?:NOTE|EXCEPTION|EXAMPLE|Note|Exception|Example)\b")
+_LIST_MARK = re.compile(r"[•▪➢o](?:\s|$)|\(?\w{1,2}[.)]\s")
+_SENTENCE_END = re.compile(r"[.;!?][)”\"’]*\s*$")
+
+
+def _with_notes_between_paragraphs(
+    lines: list[tuple[str, int, tuple[float, float] | None]], *, ends_page: bool
+) -> list[tuple[str, int, tuple[float, float] | None]]:
+    """Put boxed notes, which the file draws late, between the paragraphs around them.
+
+    Left at the end, a note cuts a sentence that runs on to the next page. A group of lines
+    starts where the file goes back up the page. If no other line stands beside the group, it
+    goes to the strip where the page prints it. Else it can be a column of a table, which
+    stays where it is, or a note with text beside it. A group that comes after the lowest line
+    and starts with a note's label goes behind the paragraph beside its top, but not into a
+    list. If that paragraph runs on to the next page, the note goes before it. The lines of a
+    group keep their order.
+    """
+    boxes = [extent or (0.0, 0.0) for _line, _style, extent in lines]
+    if not boxes:
+        return lines
+    lowest = max(range(len(boxes)), key=lambda place: (boxes[place][1], -place))
+
+    def beside(one: list[int], other: list[int]) -> bool:
+        return any(_stand_beside(boxes[a], boxes[b]) for a in one for b in other)
+
+    groups: list[list[int]] = []
+    for place in range(len(lines)):
+        if groups and boxes[place][0] >= boxes[place - 1][0] - _LINE_SLACK:
+            groups[-1].append(place)
+        else:
+            groups.append([place])
+        while (
+            len(groups) > 1
+            and (groups[-1][0] <= lowest or groups[-2][0] > lowest)
+            and beside(groups[-2], groups[-1])
+        ):
+            groups[-2:] = [groups[-2] + groups[-1]]
+    order: list[int] = []
+    for group in groups:
+        top = min(boxes[place][0] for place in group)
+        bottom = max(boxes[place][1] for place in group)
+        below = [n for n, place in enumerate(order) if boxes[place][0] >= bottom - _LINE_SLACK]
+        above = [n for n, place in enumerate(order) if boxes[place][1] <= top + _LINE_SLACK]
+        at = min(below, default=len(order))
+        if len(above) + len(below) != len(order) or max(above, default=-1) > at:
+            at = len(order)
+            if group[0] > lowest and _NOTE_LABEL.match(lines[group[0]][0]):
+                paragraphs = [
+                    n
+                    for n in range(1, len(order))
+                    for before, box in [(boxes[order[n - 1]], boxes[order[n]])]
+                    if box[0] - before[1] > (box[1] - box[0]) / 2
+                ]
+                behind = [
+                    n
+                    for n in paragraphs
+                    if boxes[order[n]][0] >= top and not _LIST_MARK.match(lines[order[n]][0])
+                ]
+                if behind:
+                    at = behind[0]
+                elif ends_page and paragraphs and not _SENTENCE_END.search(lines[order[-1]][0]):
+                    at = paragraphs[-1]
+        order[at:at] = group
     return [lines[place] for place in order]
 
 
@@ -4159,6 +4257,14 @@ def _with_page_pictured_numbers(
             f"{where}: rows of pictures without text stand at {sorted(alone)}, "
             f"the list names {sorted(rows)}"
         )
+    heights = [
+        entry.picture_rows[0]
+        if entry.picture_rows
+        else min(box.y0 for text, box in printed if text == entry.title)
+        for entry in entries
+    ]
+    if heights != sorted(heights):
+        raise ValueError(f"{where}: the page prints these headings in another order")
     result = list(lines)
     for entry in entries:
         heading = f"{entry.number} {entry.title}"
@@ -4185,13 +4291,31 @@ def _with_page_pictured_numbers(
 
 
 def _mark_pages_not_read_whole(
+    content: bytes,
     sections: list[_DocumentBlock],
     heading_pages: list[tuple[int, int]],
     extraction: dict[str, Any],
 ) -> None:
     """Write on each section what the PDF prints on its pages and its text lacks."""
     marks: dict[int, list[dict[str, Any]]] = {}
-    for pages, labels, missing in _pages_not_read_whole(extraction, supported=True):
+    entries_given = _pages_not_read_whole(extraction, supported=True)
+    if not entries_given:
+        return
+    named = {page for pages, _labels, _missing in entries_given for page in pages}
+    if extraction.get("page_windows") is not None:
+        named -= {
+            page
+            for window in _parse_pdf_page_windows(extraction)
+            for page in range(window.start_page, window.end_page + 1)
+        }
+    else:
+        with fitz.open(stream=content, filetype="pdf") as document:
+            named = {page for page in named if page > document.page_count}
+    if named:
+        raise ValueError(
+            f"pages_not_read_whole names pages that the document lacks: {sorted(named)}"
+        )
+    for pages, labels, missing in entries_given:
         for label in labels:
             places = [
                 (place, first, following)
@@ -4207,7 +4331,10 @@ def _mark_pages_not_read_whole(
                     f"pages_not_read_whole: section {label!r} does not run over PDF pages "
                     f"{pages[0]}-{pages[-1]}"
                 )
-            marks.setdefault(places[0][0], []).append({"pages": pages, "missing": missing})
+            mark = {"pages": pages, "missing": missing}
+            if mark in marks.setdefault(places[0][0], []):
+                raise ValueError(f"pages_not_read_whole marks section {label!r} twice: {mark!r}")
+            marks[places[0][0]].append(mark)
     for place, entries in marks.items():
         section = sections[place]
         sections[place] = replace(
@@ -8773,9 +8900,28 @@ def _pictured_section_numbers(
         )
     if len({entry.number for entry in entries}) != len(entries):
         raise ValueError(f"{key} gives one number to two titles")
-    places = [(entry.page, entry.picture_rows) for entry in entries if entry.picture_rows]
-    if places != sorted(places):
-        raise ValueError(f"{key} must name headings in pictures in the order of the pages")
+    if [entry.page for entry in entries] != sorted(entry.page for entry in entries):
+        raise ValueError(f"{key} must name the headings in the order of the pages")
+    ranks = [
+        [
+            (part.isdigit(), int(part) if part.isdigit() else part)
+            for part in entry.number.split(".")
+        ]
+        for entry in entries
+    ]
+    for before, after, entry in zip(ranks, ranks[1:], entries[1:], strict=False):
+        first = next(
+            (n for n, (a, b) in enumerate(zip(before, after, strict=False)) if a != b), None
+        )
+        if first is None:
+            rises = len(before) < len(after)
+        else:
+            rises = before[first][0] == after[first][0] and before[first][1] < after[first][1]  # type: ignore[operator]
+        if not rises:
+            raise ValueError(f"{key}: {entry.number!r} doesn't follow the number before it")
+    filled = [entry.title for entry in entries if re.search(r"\.{3}|\s\d+$|\s{2}", entry.title)]
+    if filled:
+        raise ValueError(f"{key}: a title can't have the dots or page of a contents list: {filled}")
     return entries
 
 
