@@ -267,3 +267,41 @@ def test_the_writer_refuses_a_wrong_field_a_strange_row_and_an_old_output(
             new=ARIZONA.new,
             find_dates=lambda _: {},
         )
+
+
+def test_the_writer_refuses_a_dated_row_and_a_wrong_inventory(base: Path, tmp_path: Path) -> None:
+    """Changed predecessors with a lock that fits them, so that only the later checks can refuse."""
+    path = f"{AZ}/faa3/arizona-residency"
+    fields = date_fields("manual_effective_date", "2026-01-01", "Effective 1/1/2026", path)
+    provisions = f"provisions/{ARIZONA.scope}/{ARIZONA.old}.jsonl"
+    inventory = f"inventory/{ARIZONA.scope}/{ARIZONA.old}.json"
+
+    def refused(name: str, changed: str, text: str, message: str) -> None:
+        copy = tmp_path / name
+        shutil.copytree(base, copy, ignore=shutil.ignore_patterns("*section-dates*", "us-mt"))
+        (copy / changed).write_text(text)
+        lock = json.loads((LOCKS / ARIZONA.scope / f"{ARIZONA.old}.json").read_text())
+        (entry,) = (entry for entry in lock["files"] if entry["path"].endswith(changed))
+        entry["sha256"], entry["size"] = digest(copy / changed), (copy / changed).stat().st_size
+        lock_path = tmp_path / f"{name}-locks" / ARIZONA.scope / f"{ARIZONA.old}.json"
+        lock_path.parent.mkdir(parents=True)
+        lock_path.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n")
+        with pytest.raises(ValueError, match=message):
+            write_successor(
+                base=copy,
+                lock_dir=tmp_path / f"{name}-locks",
+                scope=ARIZONA.scope,
+                old=ARIZONA.old,
+                new="test",
+                find_dates=lambda _: {path: fields},
+            )
+
+    lines = (base / provisions).read_text().splitlines()
+    dated = [
+        json.dumps({**row, "metadata": {**row["metadata"], "manual_effective_date": "2025-01-01"}})
+        for row in map(json.loads, lines)
+    ]
+    refused("dated", provisions, "\n".join(dated) + "\n", "dated already")
+    items = json.loads((base / inventory).read_text())
+    items["items"].pop()
+    refused("inventory", inventory, json.dumps(items), "rows and inventory differ")

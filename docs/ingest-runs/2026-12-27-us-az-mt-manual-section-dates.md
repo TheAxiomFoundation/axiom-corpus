@@ -49,7 +49,7 @@ Not dated:
 
 - The date is the start or the revision of the whole section. The manuals don't say which rules a change
   touched.
-- `expression_date_kind` and the two `section_date` fields are new names. Nothing reads them yet.
+- `expression_date_kind` and the two `section_date` fields are new names. No code reads them by name.
 - PR #1116 also has a successor of the Arizona scope, with the two effective dates alone. This scope holds
   them too, so that one has to leave #1116.
 
