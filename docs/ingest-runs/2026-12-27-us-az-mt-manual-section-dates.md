@@ -40,15 +40,24 @@ Not dated:
 - Montana 1502-1 (effective February 25, 2026, revised July 1, 2026) and 1704-1 (two "Revised" lines). A
   reader has to say which day holds.
 - The Montana table of contents ("Updated: 05.29.2026").
-- Seven Arizona pages that print no date.
+- Seven Arizona pages without a "last revised" line. Five of them print an effective date per table, and most
+  more than one; `faa4/na-resources` names the period of a revision; only
+  `faa6/self-employment-expense-deduction-current` prints no date.
 - Four Montana rows that are the source of a landed rulespec-us module: 201-6 page 3, 502-1 page 7, 602-3
   page 6 and 1506-1 page 4. A new date on the row would refuse the module's signature. Their
   `expression_date` already is the printed day.
 
 ## Limits
 
-- The date is the start or the revision of the whole section. The manuals don't say which rules a change
-  touched.
+- The date is the start or the revision of the whole section. The manuals mostly don't say which rules a
+  change touched.
+- One dated row prints a later start of its own: Montana 801-1 page 3, "Prior to 11/01/2025 the age was 55,
+  effective 11/01/2025 the age is 65 and older". Its section is effective October 1, 2025, and section 800
+  gives 10/01/2025 for the same change. An encoder accepts October 1, so a reader has to settle the start of
+  that rule.
+- Montana's table of contents has an "issued/revised" date per section. For five sections it is later than
+  the page: 104-4, 601-1, 705-1, 905-1 and 1501-5. The rows have the date of the page, which is the text we
+  hold. The State may have a later edition of those sections.
 - `expression_date_kind` and the two `section_date` fields are new names. No code reads them by name.
 - PR #1116 also has a successor of the Arizona scope, with the two effective dates alone. This scope holds
   them too, so that one has to leave #1116.
