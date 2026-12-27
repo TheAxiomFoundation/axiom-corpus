@@ -1765,7 +1765,12 @@ def _management_api_post_json_with_curl_once(
     request reaches the Management API. Curl uses the same verified system CA
     path as the operator's successful shim while keeping transport errors,
     non-2xx responses, and malformed JSON fatal.
+
+    Curl reads the authorization header from a pipe of its own and the request
+    body from standard input.
     """
+    request_body = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    header_read, header_write = os.pipe()
     command = [
         "curl",
         "--fail-with-body",
@@ -1776,7 +1781,7 @@ def _management_api_post_json_with_curl_once(
         "--request",
         "POST",
         "--header",
-        f"Authorization: Bearer {access_token}",
+        f"@/dev/fd/{header_read}",
         "--header",
         "Accept: application/json",
         "--header",
@@ -1787,19 +1792,24 @@ def _management_api_post_json_with_curl_once(
         "@-",
         url,
     ]
-    request_body = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
     try:
+        # One line fits into the pipe, so the write ends before curl reads it.
+        with open(header_write, "wb") as header:
+            header.write(f"Authorization: Bearer {access_token}\n".encode())
         completed = subprocess.run(
             command,
             input=request_body,
             capture_output=True,
             check=False,
             timeout=timeout + 10,
+            pass_fds=(header_read,),
         )
     except FileNotFoundError as exc:
         raise RuntimeError("curl is required for Supabase Management API requests") from exc
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError(f"Supabase Management API request timed out after {timeout}s") from exc
+    finally:
+        os.close(header_read)
     if completed.returncode != 0:
         body = completed.stdout.decode("utf-8", errors="replace")[:1000]
         error = completed.stderr.decode("utf-8", errors="replace")[:1000]

@@ -158,6 +158,7 @@ def test_each_numbered_part_becomes_a_child_row(tmp_path: Path) -> None:
     rows = {row.citation_path: row for row in (root, section, *parts)}
     for number, part in zip(WORDS, parts, strict=True):
         assert part.citation_path == f"{SECTION}.{number}"
+        assert part.identifiers == {"corpus:subdivision_of": SECTION}
         assert part.body == " ".join(WORDS[below] for below in WORDS if below.startswith(number))
         above = f".{number[:-1]}" if number[:-1] else ""
         assert part.parent_citation_path == f"{SECTION}{above}"
@@ -253,3 +254,51 @@ def test_the_choice_is_refused_where_it_would_be_ignored() -> None:
     extraction = {**_document(NEW)["extraction"], "section_subdivisions": True}
     with pytest.raises(ValueError, match="must be 'cdss-mpp', not True"):
         _extract_pdf_blocks(CHAPTER_PDF, extraction=extraction)
+
+
+@pytest.mark.parametrize(
+    "pages, page, token",
+    [
+        ([["49-025 AGE", ".1 GENERAL", "A person must be 65."]], 1, ".1 GENERAL"),
+        ([["49-025 AGE", ".1 First."], ["49-025 AGE .2 SECOND", "Text."]], 2, ".2 SECOND"),
+        ([["49-025 AGE", ".1 First. .2 Second."]], 1, ".2 Second."),
+        ([["49-025 AGE", ".1 See section", ".2 Applies."]], 1, ".2 Applies."),
+        ([["49-025 AGE", ".1 See 49-020"], ["49-025 AGE", ".2 Applies."]], 2, ".2 Applies."),
+        ([["49-025 AGE", ".1 First.", "More. .2 Second."]], 1, "section line 2: 'More. .2"),
+        ([["49-025 AGE .1 GENERAL", "A person must be 65."]], 1, ".1 GENERAL"),
+    ],
+)
+def test_ambiguous_pdf_number(pages: list[list[str]], page: int, token: str) -> None:
+    pdf = _pdf([[(line, 72, 100 + 20 * i) for i, line in enumerate(lines)] for lines in pages])
+    config = {
+        "segmentation": "labeled_sections",
+        "section_heading_pattern": r"^(?P<label>49-\d{3}) (?P<heading>.+)$",
+        "heading_continuation_pattern": r"^(?P<heading>[A-Z0-9. ]*[A-Z])$",
+    }
+    assert _extract_pdf_blocks(pdf, extraction=config)
+    with pytest.raises(ValueError, match=rf"page {page}.*{re.escape(token)}"):
+        _extract_pdf_blocks(pdf, extraction={**config, "section_subdivisions": "cdss-mpp"})
+
+
+def test_a_number_in_the_heading_below_a_label_is_refused() -> None:
+    # The CAPI manifest finds a label on a line of its own and takes the heading from below it.
+    lines = ["49-025", "AGE", ".1 GENERAL", "A person must be 65."]
+    pdf = _pdf([[(line, 72, 100 + 20 * i) for i, line in enumerate(lines)]])
+    config = {
+        "segmentation": "labeled_sections",
+        "section_label_pattern": r"^(?P<label>49-[0-9]{3})$",
+    }
+    [section] = _extract_pdf_blocks(pdf, extraction=config)
+    assert section.heading == "49-025 AGE .1 GENERAL"
+    with pytest.raises(ValueError, match=r"page 1.*'\.1 GENERAL'"):
+        _extract_pdf_blocks(pdf, extraction={**config, "section_subdivisions": "cdss-mpp"})
+
+
+def test_a_number_alone_can_stand_above_its_first_part() -> None:
+    parts = split_mpp_subdivisions([".1", ".11 Child.", ".2 Second."], section="49-025")
+    assert [(p.number, p.start, p.end) for p in parts] == [("1", 0, 2), ("11", 1, 2), ("2", 2, 3)]
+
+
+def test_inline_reference_stays_in_the_part() -> None:
+    lines = [".1 See .2 for exceptions.", "See 49-020.32 and subsection", ".2 Applies."]
+    assert [p.number for p in split_mpp_subdivisions(lines, section="49-025")] == ["1", "2"]

@@ -1,0 +1,138 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-nh-dhhs-sr-26-26
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/sr/26-26
+  title: 'SR 26-26 Dated 10/26: October 2026 SNAP Mass Change, Annual Update of the Minimum and Maximum SNAP Allotments, Maximum Income Limits, Standard Utility Allowances, Resource Limit and Certain Income Deductions'
+  source_url: https://www.dhhs.nh.gov/sr_htm/html/sr_26-26_dated_10_26.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-nh-dhhs-sr-26-26.html
+  extraction:
+    # The page prints its headings as plain paragraphs. Each one below starts a row, so the amounts stand
+    # apart from the instructions to staff. Two rows start in the middle of a part, at a sentence that names
+    # last year's amount: the minimum allotment and the shelter, homeless and medical deductions. IMPLEMENTATION
+    # starts no row: the list of revised topics before it is only links, which alone would count as navigation.
+    segmentation: labeled_sections
+    # Each row of a table is a line of its own.
+    html_text_selector: p, tr
+    # The page splits words over several elements ("E" + "xception").
+    html_join_inline_text: true
+    html_drop_selectors: &chrome
+    - '#header'
+    - .no-print
+    - .navBtnCusStyle
+    section_heading_pattern: >-
+      ^(?=(?P<label>The minimum SNAP allotment|· the Excess Shelter Expense Deduction|(?:SR 26-26 Dated 10/26|SUMMARY|POLICY|Target and Non-Target
+      Population Resource Limit|Standard Utility Allowances|Income Deductions|Extended Food Stamp Benefits|Substantial Lottery or Gambling
+      Winnings|Required Reporting for Changes in Household Income|NEW HEIGHTS & NH EASY SYSTEMS PROCEDURES AND IMPLEMENTATION|POST MASS CHANGE
+      REPORTS|DESCRIPTION OF REVISIONS MADE TO FORMS|POLICY MANUAL REVISIONS|CLIENT NOTIFICATION|TRAINING|FORMS
+      INSTRUCTIONS|DISPOSITION|DISTRIBUTION|CERTIFICATE OF DESTRUCTION)$))(?=(?P<body>(?:The minimum SNAP allotment|· the Excess Shelter).*)?)(?:·
+      the )?(?P<heading>The minimum SNAP allotment for household sizes of 1-2|Excess Shelter Expense Deduction|.*)
+    section_label_replacements:
+      SR 26-26 Dated 10/26: release-head
+      SUMMARY: summary
+      POLICY: allotments-and-income-limits
+      The minimum SNAP allotment: minimum-allotment
+      Target and Non-Target Population Resource Limit: resource-limit
+      Standard Utility Allowances: standard-utility-allowances
+      Income Deductions: standard-deduction
+      · the Excess Shelter Expense Deduction: shelter-homeless-and-medical-deductions
+      Extended Food Stamp Benefits: extended-food-stamp-benefits
+      Substantial Lottery or Gambling Winnings: substantial-lottery-or-gambling-winnings
+      Required Reporting for Changes in Household Income: required-reporting-for-changes-in-household-income
+      NEW HEIGHTS & NH EASY SYSTEMS PROCEDURES AND IMPLEMENTATION: systems-procedures-and-implementation
+      POST MASS CHANGE REPORTS: post-mass-change-reports
+      DESCRIPTION OF REVISIONS MADE TO FORMS: description-of-revisions-made-to-forms
+      POLICY MANUAL REVISIONS: policy-manual-revisions-and-implementation
+      CLIENT NOTIFICATION: client-notification
+      TRAINING: training
+      FORMS INSTRUCTIONS: forms-instructions
+      DISPOSITION: disposition
+      DISTRIBUTION: distribution
+      CERTIFICATE OF DESTRUCTION: certificate-of-destruction
+  metadata:
+    primary_source: true
+    source_authority: New Hampshire Department of Health and Human Services, Bureau of Family Assistance
+    document_subtype: service_release
+    document_number: SR 26-26
+    edition: SR 26-26 Dated 10/26
+    program: SNAP
+    source_discovery_group: us-nh/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    index_url: https://www.dhhs.nh.gov/fsm_htm/newfsm.htm
+    fiscal_year: '2027'
+    effective_start: '2026-10-01'
+    expression_date_note: 'printed: "EFFECTIVE DATE: October 1, 2026" in the head and "Policy released in this SR is effective October 1, 2026." under IMPLEMENTATION'
+    signed_date: '2026-09-11'
+    caveat: 'the release names last year''s amount beside the new one: "increased from $744 to $769" and the like; the new one is the second. "Gross Income Limits 1" and "Net Income Limits 1" in the head of the first table carry the mark of the footnote below it'
+    source_capture_note: the page as a browser held it after loading, saved on 2026-12-25; its first line, a comment with the address, was added when it was saved
+    source_sha256: 4c0e050595c29450ed16d497ab9897e8c9c62a23bd6e0f3dbec9deaf6b472a1b
+- source_id: us-nh-dhhs-fsm-601-table-e-snap-maximum-monthly-income-limits-fsm--edition-2026-10
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/601-table-e-snap-maximum-monthly-income-limits-fsm--edition-2026-10
+  title: 'New Hampshire Food Stamp Manual: Table E: SNAP Maximum Monthly Income Limits (October 2026 edition)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/601_table_e_snap_maximum_monthly_income_limits_fsm.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-601-table-e-snap-maximum-monthly-income-limits-fsm--edition-2026-10.html
+  extraction:
+    # The title with the release line, the table and the references are rows of their own.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>Table E:|Size|References))(?=(?P<body>(?:Size|References).*)?)(?P<heading>References|.*)'
+    section_label_replacements:
+      'Table E:': release-line
+      Size: income-limits
+      References: references
+  metadata: &manual
+    primary_source: true
+    source_authority: New Hampshire Department of Health and Human Services, Bureau of Family Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual: New Hampshire Food Stamp Manual
+    manual_landing_page: https://www.dhhs.nh.gov/fsm_htm/newfsm.htm
+    source_discovery_group: us-nh/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    variant: edition-2026-10
+    canonical_citation_path: us-nh/manual/dhhs/fsm/601-table-e-snap-maximum-monthly-income-limits-fsm
+    document_number: SR 26-26
+    edition: SR 26-26 Dated 10/26
+    fiscal_year: '2027'
+    effective_start: '2026-10-01'
+    expression_date_note: 'the page prints only the month, "SR 26-26 Dated 10/26". The day is given by SR 26-26 (us-nh/manual/dhhs/sr/26-26), which lists this table among its revised topics and says "Policy released in this SR is effective October 1, 2026."'
+    source_capture_note: the page as a browser held it after loading, saved on 2026-12-25; its first line, a comment with the address, was added when it was saved
+    source_sha256: 52eae654f20be0688f6bad85914e58a511b7b7429eea026e1208894cc8be41dd
+- source_id: us-nh-dhhs-fsm-601-table-i-snap-deductions-fsm--edition-2026-10
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/601-table-i-snap-deductions-fsm--edition-2026-10
+  title: 'New Hampshire Food Stamp Manual: Table I: SNAP Deductions (October 2026 edition)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/601_table_i_snap_deductions_fsm.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-601-table-i-snap-deductions-fsm--edition-2026-10.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>Table I:|Type of Deduction|Utility Standard|Household Size|References))(?=(?P<body>(?:Type|Utility|Household|References).*)?)(?P<heading>References|.*)'
+    section_label_replacements:
+      'Table I:': release-line
+      Type of Deduction: deductions
+      Utility Standard: utility-standards
+      Household Size: standard-deduction
+      References: references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/601-table-i-snap-deductions-fsm
+    source_sha256: 62c5538537e8970f9a832da6cffa32718e176ae36fc9b93a3298082c47675684

@@ -1,0 +1,92 @@
+{
+  "scope": "us-in/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-in-manual-snap-fy2027-state-documents.yaml",
+  "rows": 123,
+  "provisions_sha256": "49284082171a1aba7370c358bb4d492f5362a4bd489ab474673adf7104f72442",
+  "inventory_sha256": "9bcdd649947191f7cac8afb1445a1eb050c4cddbd7b887b784d82fef2e9963f5",
+  "coverage_sha256": "c1c6f13ed5c6cc99b969fd70fa90366d1d34fad0b0f88146937c3cc0bb01b56c",
+  "expect": {
+    "us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10": {
+      "3005.05.00": [
+        "The resource limit is $3000 for all AGs that do not include an elderly or disabled member effective 10/01/2024.",
+        "The resource limit is $4750 for any AG which contains a member aged 65 or older or a member who is blind or disabled (according to the policy in Section 3210.10.25.05) effective 10/01/2026."
+      ],
+      "3005.10.00": [
+        "As of 7/1/2022: • The resource limit is $1000 for applicants. (f1) • For recipients, the resource limit is $10,000. (f2)"
+      ],
+      "3010.05.00": [
+        "Following are the amounts effective 10/01/2026.",
+        "AG Size Maximum Gross Monthly Income Maximum Net Monthly Income AG Size Maximum Gross Monthly Income Maximum Net Monthly Income 1 $1729 $1330 6 $4806 $3697 2 $2345 $1804 7 $5421 $4170 3 $2960 $2277 8 $6037 $4644 4 $3575 $2750 9 $6653 $5118 5 $4191 $3224 10 $7269 $5592 Each Additional Member Gross + $616 Each Additional Member Net + $474"
+      ],
+      "3010.05.05": [
+        "based on 165% of the Federal Poverty Guidelines,",
+        "AG Size Maximum Gross Monthly Income Maximum Net Monthly Income AG Size Maximum Gross Monthly Income Maximum Net Monthly Income 1 $2195 $1330 5 $5319 $3224 2 $2976 $1804 6 $6100 $3697 3 $3757 $2277 7 $6881 $4170 4 $4538 $2750 8 $7662 $4644 Each Additional Member Gross + $781 Each Additional Member Net + $474"
+      ],
+      "3010.15.00": [
+        "Cash Assistance Groups effective 3/1/2026:",
+        "1 $466 $248 6 $1294 $825 2 $632 $409 7 $1460 $929 3 $797 $513 8 $1626 $1033 4 $963 $617 9 $1791 $1137 5 $1129 $721 10 $1957 $1241"
+      ],
+      "3010.15.05": [
+        "1 $1330 $248 6 $3697 $825 2 $1804 $409 7 $4170 $929 3 $2277 $513 8 $4644 $1033 4 $2750 $617 9 $5117 $1137 5 $3224 $721 10 $5590 $1241"
+      ],
+      "3020.00.00": [
+        "There are four utility standards (SUAs) for SNAP recipients who incur utility costs:",
+        "but do have at least two of the following expenses:",
+        "STANDARD UTILITY ALLOWANCES FROM 5/1/2025 THROUGH 9/30/2026 AS OF 10/1/2026 HEATING AND COOLING (SUA 1) $486 $504 NON-HEATING AND COOLING (SUA 2) $283 $293 SINGLE UTILITY (SUA 3) $62 $65 TELEPHONE (SUA 4) $36 $38"
+      ],
+      "3025.10.00": [
+        "Effective 10/01/2026, the following standard deduction figures apply: 1 Member $217 2 Members $217 3 Members $217 4 Members $229 5 Members $268 6 Members or More $308"
+      ],
+      "3025.15.00": [
+        "may receive a shelter deduction up to a maximum of $769 effective 10/01/2026."
+      ],
+      "3025.15.05": [
+        "they are eligible for the homeless shelter deduction of $205.66. Effective 10/1/2026."
+      ],
+      "3050.05.00": [
+        "This chart lists the maximum monthly SNAP benefits per AG effective 10/01/2026: AG SIZE MAXIMUM BENEFIT AG SIZE MAXIMUM BENEFIT 1 $306 6 $1,463 2 $562 7 $1,616 3 $808 8 $1,841 4 $1023 9 $2066 5 $1,217 10 $2291 MEMBER # 11-17 EACH ADDITIONAL MEMBER + $225 MEMBER # 18 & OVER $3887 MAX"
+      ],
+      "3050.10.00": [
+        "Participating Members Maximum Benefit EFFECTIVE 7/1/2025 1 $248 6 $825 2 $409 7 $929 3 $513 8 $1033 4 $617 9 $1137 5 $721 10 $1241 MAXIMUM BENEFITS AG WITH RECIPIENT PARENT CHILDREN ONLY"
+      ]
+    },
+    "us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10": {
+      "3440.15.00": [
+        "The household must receive a payment greater than $20 annually from one of these sources in the current month or in the immediately preceding 12 months to automatically qualify for the SUA1.",
+        "In order to qualify for the SUA 2, the AG must be billed for at least two of the expenses included in the SUA 2.",
+        "the entire applicable standard is allowed in the budget.",
+        "SUA amounts are included in Section 3020.00.00"
+      ],
+      "3440.45.00": [
+        "Medical expenses more than $35 which are incurred by AG members who are elderly (60 or over), or disabled are allowed"
+      ],
+      "3445.20.05": [
+        "is multiplied by 20% and this figure is subtracted from the total gross income.",
+        "50% of the adjusted income"
+      ],
+      "3445.25.00": [
+        "if the AG has at least one-member aged 60 or over or who is disabled:",
+        "$35 is subtracted from the verified non-reimbursable medical expenses."
+      ],
+      "3445.35.00": [
+        "The amount is rounded down if the income figure ends in one cent through 49 cents and rounded up if the income figure ends in 50 cents through 99 cents."
+      ],
+      "3445.40.00": [
+        "would yield an allotment of less than $10 during an initial month,",
+        "All eligible one or two person AGs will receive at least the minimum benefit of $25 for ongoing months effective 10/01/2026.",
+        "except for categorically eligible assistance groups (which will be suspended)."
+      ],
+      "3445.40.05": [
+        "12÷31 (number of days in May) = .387",
+        "218 times .387 = $84"
+      ],
+      "3445.60.00": [
+        "the Food and Nutrition Administration has provided lists of SSI recipients"
+      ],
+      "3450.05.05": [
+        "not more that thirty-five (35%) percent of the federal income poverty level;",
+        "After June 30, 2027,"
+      ]
+    }
+  }
+}

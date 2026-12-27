@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/guidance/2026-12-25-dhs-snap-monthly-benefit.json",
+      "sha256": "f95f766cfadf2d537c8b0576b0ff99f62378d11ac48deae0f5e6b561180a5952"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/guidance/2026-12-25-dhs-snap-monthly-benefit.json",
+      "sha256": "21e4a9984fe55fb76054d7ce8db9114b1b11a558cf7710496cc17faaaa44b976"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/guidance/2026-12-25-dhs-snap-monthly-benefit.jsonl",
+      "sha256": "09da02a45851e7ef8ba1d2acd6b34fa3f5337d4f65600fee8a7704bf65b4f340"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-12-25-dhs-snap-monthly-benefit/official-documents/us-dc-dhs-snap-monthly-benefit-fy2027.html",
+      "sha256": "02afe18e9839ec4b9a06342df0fef0cc1cf43edce5cc6e2953b3f87c60642df4"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-12-25-dhs-snap-monthly-benefit/provenance/us-dc-dhs-snap-monthly-benefit-fy2027.json",
+      "sha256": "7ce19e69681f2e75a9c73a4821df282e44358a618a76d361da5ad74126b0cf26"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-dhs-snap-monthly-benefit --manifest manifests/us-dc-dhs-snap-monthly-benefit.yaml (run note: docs/ingest-runs/2026-12-25-dhs-snap-monthly-benefit-us-dc.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T12:22:58.215973+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vqCkbDCiTszlasPIsqbxVliEF2OTTJYguXU+zzRpy6FKnc9o5F6T5JzhB2O6VYE3eqv1QgOvcdhgntzxhyrqBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-dhs-snap-monthly-benefit"
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04",
+  "manifest": "manifests/us-ak-dpa-snap-manual-issue-2026-04.yaml",
+  "rows": 4,
+  "provisions_sha256": "a786bc3c6a892ec069fbe11099e330dd2227e37194b5f4db292e5e000a208860",
+  "inventory_sha256": "fab7ef78d793d6c2184782ea8c678d71dc4d7df9823b64a0b2466e2ce2c85a3a",
+  "coverage_sha256": "8320216734edf86a5fdd1a5f9799a50d49ff8fadd00d1238accee2aab6a464f6",
+  "expect": {
+    "ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26": {
+      "block-1": [
+        "TRANSMITTAL NUMBER: 2026-04",
+        "DATE: October 1, 2026",
+        "MS 602-4(E) SHELTER DEDUCTION",
+        "Updated FFY 2027 South Central SUD amount from $611 to $612"
+      ]
+    },
+    "ak-dpa-snap-602-604-2-e--edition-2026-10": {
+      "block-1": [
+        "602-4 E. SHELTER DEDUCTION",
+        "Home energy costs for heating and/or electricity that are paid by the Heating Assistance Program or by an energy assistance program administered by a Native organization are allowable deductions for households that include an aged or disabled individual.",
+        "may be allowed a standard deduction of $206.",
+        "in the amount of $21 or more in the month of application",
+        "or contact with the insurance company"
+      ]
+    }
+  }
+}

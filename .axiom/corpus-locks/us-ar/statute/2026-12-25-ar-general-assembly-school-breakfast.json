@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "statute",
+  "version": "2026-12-25-ar-general-assembly-school-breakfast",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast.json", "sha256": "2a67c76345c8bf0f2c2a37890cc2c84e64313ef38c0f22c5f35a0f1bb2e0ea34", "size": 346},
+    {"path": "data/corpus/inventory/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast.json", "sha256": "5da8ed8fbb77ecf95c85c6ba24158bf2f9a2c3aaf5bfb65bb4c376e5a9b6d1e0", "size": 10639},
+    {"path": "data/corpus/provisions/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast.jsonl", "sha256": "003d0d75fc996ff8584990b092111b58862b5ec2530749646106d840b3896d54", "size": 22655},
+    {"path": "data/corpus/sources/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast/official-documents/us-ar-statute-session-laws-2025r-act-123.pdf", "sha256": "426534a83c1856ebd499712673dd02e156461dd489923238da9402ea7f9e499d", "size": 210021},
+    {"path": "data/corpus/sources/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast/provenance/us-ar-statute-session-laws-2025r-act-123.json", "sha256": "99ecd1d303119cca731fb45330985982172926b9ca69b07b2fd92c9358eea24d", "size": 662}
+  ]
+}

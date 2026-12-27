@@ -1,0 +1,114 @@
+# Rev. Proc. 2026-35 (inflation-adjusted items for 2027), one row for each section. It
+# replaces the scope of manifests/us-irs-rev-proc-2026-35.yaml, which has one row for each
+# page: sentences and tables run over the page ends there, and tables have lost their lines.
+# See docs/ingest-runs/2026-12-25-irs-rev-proc-2026-35-sections.md.
+documents:
+  - source_id: irs-rev-proc-2026-35
+    jurisdiction: us
+    document_class: guidance
+    citation_path: us/guidance/irs/rev-proc-2026-35
+    title: Rev. Proc. 2026-35
+    source_url: https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+    download_url: https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+    source_format: pdf
+    source_as_of: "2026-11-05"
+    expression_date: "2027-01-01"
+    metadata:
+      primary_source: true
+      source_authority: Internal Revenue Service
+      document_subtype: revenue_procedure
+      document_number: Rev. Proc. 2026-35
+      tax_year: "2027"
+    extraction:
+      segmentation: labeled_sections
+      # Pages 1 to 4 hold the title and the table of contents.
+      page_windows:
+        - start_page: 4
+          end_page: 32
+          start_at_pattern: '^SECTION 1\. PURPOSE$'
+      # "SECTION 4. EFFECTIVE DATE" or ".05 Child Tax Credit. For taxable years ...". The
+      # .01 of section 2 and the .01 and .02 of section 4 stay in the text of their section.
+      section_heading_pattern: '^(?P<label>SECTION \d\.|\.\d{2}) (?!Section 70431 |General Rule\.|Calendar Year Rule\.)(?P<heading>.+?)(?:(?:(?<=\.)|(?<=\."))\s+(?P<body>(?:For|In)\b.*))?$'
+      # The second line of a title.
+      heading_continuation_pattern: '^(?!SECTION |\.\d{2} |\()(?P<heading>.+?\.)(?:\s+(?P<body>(?:For|In)\b.*))?$'
+      drop_repeated_section_headings: false
+      # "(2) Refundable portion. ...", ".02 Calendar Year Rule. ..." and "TABLE 1 - ...".
+      paragraph_start_pattern: '^(?:\(\d\) |\.\d{2} |TABLE \d - )'
+      # The pages with tables.
+      ruled_table_rows: [5, 6, 7, 10, 11, 12, 13, 17, 25, 26, 27, 28, 29, 30]
+      # The table of contents of the document (pages 1 to 4) lists these numbers. One that is
+      # missing in the text stops the extraction.
+      section_citation_suffix_replacements:
+        "SECTION 1.": section-1
+        "SECTION 2.": section-2
+        "SECTION 3.": section-3
+        ".01": section-3.01
+        ".02": section-3.02
+        ".03": section-3.03
+        ".04": section-3.04
+        ".05": section-3.05
+        ".06": section-3.06
+        ".07": section-3.07
+        ".08": section-3.08
+        ".09": section-3.09
+        ".10": section-3.10
+        ".11": section-3.11
+        ".12": section-3.12
+        ".13": section-3.13
+        ".14": section-3.14
+        ".15": section-3.15
+        ".16": section-3.16
+        ".17": section-3.17
+        ".18": section-3.18
+        ".19": section-3.19
+        ".20": section-3.20
+        ".21": section-3.21
+        ".22": section-3.22
+        ".23": section-3.23
+        ".24": section-3.24
+        ".25": section-3.25
+        ".26": section-3.26
+        ".27": section-3.27
+        ".28": section-3.28
+        ".29": section-3.29
+        ".30": section-3.30
+        ".31": section-3.31
+        ".32": section-3.32
+        ".33": section-3.33
+        ".34": section-3.34
+        ".35": section-3.35
+        ".36": section-3.36
+        ".37": section-3.37
+        ".38": section-3.38
+        ".39": section-3.39
+        ".40": section-3.40
+        ".41": section-3.41
+        ".42": section-3.42
+        ".43": section-3.43
+        ".44": section-3.44
+        ".45": section-3.45
+        ".46": section-3.46
+        ".47": section-3.47
+        ".48": section-3.48
+        ".49": section-3.49
+        ".50": section-3.50
+        ".51": section-3.51
+        ".52": section-3.52
+        ".53": section-3.53
+        ".54": section-3.54
+        ".55": section-3.55
+        ".56": section-3.56
+        ".57": section-3.57
+        ".58": section-3.58
+        ".59": section-3.59
+        ".60": section-3.60
+        ".61": section-3.61
+        ".62": section-3.62
+        ".63": section-3.63
+        ".64": section-3.64
+        ".65": section-3.65
+        ".66": section-3.66
+        ".67": section-3.67
+        ".68": section-3.68
+        "SECTION 4.": section-4
+        "SECTION 5.": section-5

@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-25-state-snap-amounts`: the 956 scopes of `us-rulespec-2026-12-25-benefit-documents` and five more, with SNAP amounts from October 1, 2026 of Massachusetts, Florida, New York and Wyoming.

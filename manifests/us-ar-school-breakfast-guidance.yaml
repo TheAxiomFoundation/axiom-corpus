@@ -1,0 +1,24 @@
+# Arkansas Department of Education memo on free school breakfast. Run note: docs/ingest-runs/2026-12-25-ar-school-breakfast.md.
+version: 2026-12-25-ar-ade-school-breakfast
+documents:
+- source_id: us-ar-guidance-ade-viewapprovedmemo-5752
+  jurisdiction: us-ar
+  document_class: guidance
+  title: 'Arkansas Department of Education: Commissioner''s Memo COM-25-080, Universal Free Breakfast in Arkansas Public Schools'
+  source_url: https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5752
+  source_format: html
+  local_path: ../data/corpus/sources/us-ar/guidance/2026-12-25-ar-ade-school-breakfast/official-documents/us-ar-guidance-ade-viewapprovedmemo-5752.html
+  source_as_of: '2026-12-25'
+  expression_date: '2025-06-16'
+  citation_path: us-ar/guidance/ade/viewapprovedmemo-5752
+  extraction:
+    html_content_selector: '#MemoDetails'
+    html_text_selector: '#MemoTitle, #MemoDetails h2, .tbl-row, #MemoText p'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Education
+    document_subtype: commissioners_memo
+    edition: COM-25-080, Memo Date 6/16/2025
+    expression_date_note: The date is the printed memo date. The memo applies from the 2025-2026 school year; it prints no day.
+    source_sha256: 1bbe35c912db0758f45432a0c5bf90e5d58662b9b9b8d6a98c25419a3a30d586
+    run_note: docs/ingest-runs/2026-12-25-ar-school-breakfast.md

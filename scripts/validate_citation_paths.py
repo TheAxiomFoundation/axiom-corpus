@@ -15,6 +15,7 @@ scans every record in ``data/corpus/provisions/**/*.jsonl``, and checks:
 5. The identity-drift set (paths whose stored ``id`` derives from neither the
    path-only nor the versioned uuid5 identity) does not grow beyond its
    baseline list in ``identity_drift_ratchet``.
+6. Edition and version slugs below a document use sibling paths (§4.0).
 
 Exit code 0 = clean; 1 = one or more checks failed; 2 = refused before the
 scan (locked provision files not fetched, or a visible link below the tree
@@ -111,6 +112,16 @@ def validate(provisions_dir: Path, schema: dict[str, Any]) -> dict[str, Any]:
     pattern = re.compile(schema["$defs"]["citation_path"]["pattern"])
     doc_classes = set(schema["$defs"]["document_class"]["enum"])
 
+    variants = schema["child_variants"]
+    exceptions = set(variants["exceptions"])
+    legacy = {
+        (version, path)
+        for group in variants["legacy_statutes"]
+        for version in group["versions"]
+        for path in group["paths"]
+    }
+    child_variants: set[str] = set()
+
     record_count = 0
     unique_paths: set[str] = set()
     json_errors: list[str] = []
@@ -131,6 +142,16 @@ def validate(provisions_dir: Path, schema: dict[str, Any]) -> dict[str, Any]:
         segs = p.split("/")
         if not pattern.match(p):
             pattern_failures.append(p)
+        # The first hierarchy segment can itself name a collection (e.g.
+        # us/statute/edition-1994). Check every child, even without a root row.
+        for i in range(3, len(segs)):
+            if segs[i].startswith(("edition-", "version-")):
+                root = "/".join(segs[: i + 1])
+                if root in exceptions or (rec.get("version"), root) in legacy:
+                    continue
+                sibling = "/".join(segs[:i]) + "--" + "/".join(segs[i:])
+                child_variants.add(f"{p} -> {sibling}")
+                break
         # jurisdiction / document_class consistency (only when field present)
         jur = rec.get("jurisdiction")
         if jur is not None and segs and segs[0] != jur:
@@ -169,6 +190,7 @@ def validate(provisions_dir: Path, schema: dict[str, Any]) -> dict[str, Any]:
     ok = (
         not json_errors
         and not pattern_failures
+        and not child_variants
         and not jurisdiction_mismatches
         and not docclass_mismatches
         and not unknown_docclass
@@ -183,6 +205,7 @@ def validate(provisions_dir: Path, schema: dict[str, Any]) -> dict[str, Any]:
         "unique_path_count": len(unique_paths),
         "json_errors": json_errors,
         "pattern_failures": sorted(set(pattern_failures)),
+        "child_variants": sorted(child_variants),
         "jurisdiction_mismatches": sorted(set(jurisdiction_mismatches)),
         "docclass_mismatches": sorted(set(docclass_mismatches)),
         "unknown_docclass": sorted(set(unknown_docclass)),
@@ -202,7 +225,9 @@ def update_baselines(schema_path: Path, result: dict[str, Any]) -> None:
         for k in schema["known_irregulars_ratchet"]["baselines"]
     }
     schema["identity_drift_ratchet"]["baseline_paths"] = result["identity_drift_live"]
-    schema_path.write_text(json.dumps(schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    schema_path.write_text(
+        json.dumps(schema, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 def print_report(result: dict[str, Any]) -> None:
@@ -228,6 +253,7 @@ def print_report(result: dict[str, Any]) -> None:
 
     section("INVALID JSON lines", result["json_errors"])
     section("PATTERN failures", result["pattern_failures"])
+    section("Edition/version children (path -> sibling)", result["child_variants"])
     section("jurisdiction field mismatches", result["jurisdiction_mismatches"])
     section("document_class field mismatches", result["docclass_mismatches"])
     section("unknown document_class", result["unknown_docclass"])
@@ -407,14 +433,26 @@ def fetch_commands(provisions_dir: Path) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--provisions", type=Path, default=DEFAULT_PROVISIONS,
-                    help="Root directory of provision JSONL files.")
-    ap.add_argument("--schema", type=Path, default=SCHEMA_PATH,
-                    help="Path to citation-path.v1.json.")
-    ap.add_argument("--json", action="store_true", help="Emit the result dict as JSON instead of a report.")
-    ap.add_argument("--update-baselines", action="store_true",
-                    help="Rewrite ratchet baselines and identity-drift list to current live values.")
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        "--provisions",
+        type=Path,
+        default=DEFAULT_PROVISIONS,
+        help="Root directory of provision JSONL files.",
+    )
+    ap.add_argument(
+        "--schema", type=Path, default=SCHEMA_PATH, help="Path to citation-path.v1.json."
+    )
+    ap.add_argument(
+        "--json", action="store_true", help="Emit the result dict as JSON instead of a report."
+    )
+    ap.add_argument(
+        "--update-baselines",
+        action="store_true",
+        help="Rewrite ratchet baselines and identity-drift list to current live values.",
+    )
     args = ap.parse_args(argv)
 
     dangling = dangling_links(args.provisions)

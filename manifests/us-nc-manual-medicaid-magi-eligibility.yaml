@@ -1,0 +1,217 @@
+version: 2026-12-26-medicaid-magi-eligibility
+documents:
+- source_id: us-nc-medicaid-ma-3306--edition-2023-01
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhb/medicaid/ma-3306--edition-2023-01
+  title: 'North Carolina Family and Children''s Medicaid Manual: MA-3306 MODIFIED ADJUSTED GROSS INCOME (MAGI) (edition of 2023-01-18)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/MA-3306-MAGI-1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2023-01-18'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3306--edition-2023-01.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>[IVX]+)\.$
+    label_only_heading_pattern: ^(?!MAGI BUDGETING)[A-Z5].*$
+    label_only_requires_heading: true
+    label_only_heading_continuation: false
+    page_header_patterns:
+    - ^\d{1,2}$
+    paragraph_start_pattern: ^(?:[A-Z]\.|1?\d\.|[a-z]\.|\d\)|\(\d\)|\([a-z]\)|Note:|Exception:|•)(?:\s|$)
+    section_citation_suffix_replacements:
+      I: i
+      II: ii
+      III: iii
+      IV: iv
+      V: v
+      VI: vi
+      VII: vii
+      VIII: viii
+      IX: ix
+    section_heading_pattern: ^(?P<label>I)\. (?P<heading>INTRODUCTION)$
+    drop_repeated_section_headings: false
+    ruled_table_rows:
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 28
+    - 29
+    - 30
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services, Division of Health Benefits (NC Medicaid)
+    document_subtype: eligibility_manual_section_pdf
+    program: MEDICAID
+    manual: Family and Children's Medicaid Manual
+    manual_index_url: https://policies.ncdhhs.gov/divisional-a-m/health-benefits-nc-medicaid/family-and-childrens-medicaid/fcm-policies-manuals/
+    source_discovery_group: us-nc/manual/medicaid
+    discovered_via: manual-review:medicaid-agent-queue
+    edition: '"REVISED 1/18/2023– CHANGE NO. 02-23"'
+    effective_start: '2023-01-18'
+    expression_date_note: The head of page 1 prints "REVISED 1/18/2023– CHANGE NO. 02-23". It is the only day of the edition on its 34 pages and the start day of
+      all nine rows. Change Notice 02-23, of the same day, says "These changes are effective upon receipt".
+    source_last_modified: '2026-10-08'
+    source_sha256: 4c5650fa2696bf45de11888c94a0fea761e22e2954fa3ece51c17fdd1f5fe0dc
+    variant: edition-2023-01
+    canonical_citation_path: us-nc/manual/dhb/medicaid/ma-3306
+    caveat: 'The head of page 1 (agency, manual, chapter title, revision line) and the page numbers stand in no row. The page numbers two sections "VI.": COUNTING
+      INCOME and, after it, MAGI BUDGETING. Both stand in row vi, the second under its printed line "VI. MAGI BUDGETING". Section III, chart in B (page 4): the words
+      go line by line, columns 1 to 6. The question on exceptions stands only in columns 2, 3, 5 and 6, and its answers "No No Yes Yes" are theirs. Its three outcomes
+      are for column 1, for columns 2 and 3, and for columns 4 to 6. Section III, example tables (pages 5 to 14): name and family size stay together, but a line of
+      x marks loses its columns. Every line marks all people of its table but these: Ned and Nancy (Ned, Nancy); Lily (Marcia, Lily); Rose and Alice (Rose, Alice);
+      Kitty (Alice, Kitty); Jan and Mike (Jan, Mike); Phil and Brett (Phil, Brett, Emma); Patsy and Greg (Patsy, Greg); Cindy (Cindy); Jason (none, "SSI recipient").
+      Sections IV and VI: each table line is one line, its cells from left to right; bars stand only where a cell is empty. So the two lines of rules in VI don''t
+      show where a column ends. "Tax Household": the cell of "Tax Filer(s)" ends "Only count income of tax dependents who expect to file a tax return.", and the cell
+      of "Tax Dependent" begins "Count income of tax filer(s)". "Non-filer rules": the cell of "Adult" is "Count income of applicant and spouse, if in home. Count
+      income of children in household under 19 only if expect to file return", and the cell of "Medicaid age child" begins "If parent(s) is not in the household".
+      Pages 15 and 27, the first of each chart in IV, couldn''t be read that way and go on as plain text. Words break inside narrow cells ("Compensati on", "Unearne
+      d"). Behind some hyphens the row has a space that the file has and the page hardly shows ("co- filer", "non- custodial"), so a quote needs it. Slips on the
+      page: III.A.3 prints "request verification is required"; IV prints "may be modify by the court", "coverts to resource" and "Cash support provide by a tax filer";
+      Emma''s example cites "IV.A.3.b.", which is III.A.1.c.2); III.A.2.b cites "b.1. above", which is 2.a; the self-employment entry letters its steps d to i; VII.B
+      sends the reader to MA-3321 for special base periods, and that chart has none; VII.C, on non-representative income, ends "should be used for representative
+      income received"; I.D, VII.B and IX.D still name NCHC, the children''s program that ended in 2023; State Directed Care payments stand in the chart of non-countable
+      income with the words "is countable earned income".'
+- source_id: us-nc-medicaid-ma-3240--edition-2026-01
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhb/medicaid/ma-3240--edition-2026-01
+  title: 'North Carolina Family and Children''s Medicaid Manual: MA-3240 PREGNANT WOMAN COVERAGE (edition of 2026-01-05)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/MA-3240-MPW-2.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-01-05'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3240--edition-2026-01.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>[IVX]+)\.$
+    label_only_heading_pattern: ^[A-Z1].*$
+    label_only_requires_heading: true
+    label_only_heading_continuation: false
+    page_header_patterns:
+    - ^\d{1,2}$
+    paragraph_start_pattern: ^(?:[A-Z]\.|1?\d\.|[a-z]\.|\d\)|\(\d\)|\([a-z]\)|Note:|Exception:|•)(?:\s|$)
+    section_citation_suffix_replacements:
+      I: i
+      II: ii
+      III: iii
+      IV: iv
+      V: v
+      VI: vi
+    join_line_end_hyphens: true
+    text_replacements:
+      Gross Income (MAGI): ''
+      Modified Adjusted: Modified Adjusted Gross Income (MAGI)
+      Gross Income (MAGI) Gross: Gross
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services, Division of Health Benefits (NC Medicaid)
+    document_subtype: eligibility_manual_section_pdf
+    program: MEDICAID
+    manual: Family and Children's Medicaid Manual
+    manual_index_url: https://policies.ncdhhs.gov/divisional-a-m/health-benefits-nc-medicaid/family-and-childrens-medicaid/fcm-policies-manuals/
+    source_discovery_group: us-nc/manual/medicaid
+    discovered_via: manual-review:medicaid-agent-queue
+    edition: '"REVISED 01/05/2026 – CHANGE NO. 01-26"'
+    effective_start: '2026-01-05'
+    expression_date_note: 'The head of page 1 prints "REVISED 01/05/2026 – CHANGE NO. 01-26". It is the start day of all six rows. Change Notice 01-26 says "effective
+      immediately upon receipt". April 1, 2022 isn''t the day of the edition: I.A.2 and V.D print it for single rules, II.C.3 and V.B in examples.'
+    source_last_modified: '2026-10-26'
+    source_sha256: f34ce96a660b14471b54431bb140ab54b71d5426bcc58356802f1aca2ab482d6
+    variant: edition-2026-01
+    canonical_citation_path: us-nc/manual/dhb/medicaid/ma-3240
+    caveat: 'The head of page 1 (agency, manual, chapter title, revision line) and the page numbers stand in no row. The words "Gross Income (MAGI)" at the top of
+      page 5 end the title "MA-3306, Modified Adjusted Gross Income (MAGI) policy" in II.B.1. The file gives them last on that page; they are put back where the page
+      prints them. Slip on the page: V.E.2 cites "B.4 above", which is D.4. II.A.7 prints "Verification..", "DHB-5097 /5097sp" and "12 calendars days".'
+- source_id: us-nc-medicaid-ma-3235--edition-2018-12
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhb/medicaid/ma-3235--edition-2018-12
+  title: 'North Carolina Family and Children''s Medicaid Manual: MA-3235 CARETAKER RELATIVES/ KINSHIP (edition of 2018-12-18)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/MA-3235-Caretake-Relatives-Kinship.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2018-12-18'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3235--edition-2018-12.pdf
+  extraction:
+    text_replacements:
+      ' – CHANGE NO. 12-18': ''
+      : ▪
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services, Division of Health Benefits (NC Medicaid)
+    document_subtype: eligibility_manual_section_pdf
+    program: MEDICAID
+    manual: Family and Children's Medicaid Manual
+    manual_index_url: https://policies.ncdhhs.gov/divisional-a-m/health-benefits-nc-medicaid/family-and-childrens-medicaid/fcm-policies-manuals/
+    source_discovery_group: us-nc/manual/medicaid
+    discovered_via: manual-review:medicaid-agent-queue
+    edition: '"REVISED 12/18/18 – CHANGE NO. 12-18"'
+    effective_start: '2018-12-18'
+    expression_date_note: The head of page 1 prints "REVISED 12/18/18". It is the only day in the document and the start day of all three rows. Change Notice 12-18
+      says "effective for any applications and/or recertifications initiated on/or in process January 1, 2019".
+    source_last_modified: '2026-10-22'
+    source_sha256: c74ab7569aadf25105aab8afb862fffd03fe797b94c07ef2147c12d295208820
+    variant: edition-2018-12
+    canonical_citation_path: us-nc/manual/dhb/medicaid/ma-3235
+    caveat: Page 1 prints "REVISED 12/18/18 – CHANGE NO. 12-18". The stamp " – CHANGE NO. 12-18" is left out of the row, because its digits read as an amount; it
+      stands here and in edition. The square list marks of pages 2 and 3 are stored as "▪", since the file gives them as a private sign. The pages print no page number.
+      Page 1 holds all of sections I to IV. Pages 2 and 3 are tables of proofs in two columns, read one column after the other. On page 2 the file gives the first
+      two heads in reverse order. On page 3 the last mark, "Basis of the individual's knowledge", belongs to the first column, to the list of what a statement must
+      include; the same list begins "That statements must include". A hyphen at the end of a printed line keeps a space behind it ("hospital- issued").
+- source_id: us-nc-medicaid-ma-3236--edition-2023-12
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhb/medicaid/ma-3236--edition-2023-12
+  title: 'North Carolina Family and Children''s Medicaid Manual: MA-3236 MAGI ADULT MEDICAID EXPANSION (edition of 2023-12-01)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/MA-3236-1.pdf
+  source_format: pdf
+  source_as_of: '2026-09-10'
+  expression_date: '2023-12-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility/official-documents/us-nc-medicaid-ma-3236--edition-2023-12.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>[IVX]+)\.$
+    label_only_heading_pattern: ^[A-Z1].*$
+    label_only_requires_heading: true
+    label_only_heading_continuation: false
+    page_header_patterns:
+    - '^DocuSign Envelope ID: [0-9A-F-]+$'
+    - ^\d$
+    paragraph_start_pattern: ^(?:[A-Z]\.|1?\d\.|[a-z]\.|\d\)|\(\d\)|\([a-z]\)|Note:|Exception:|•)(?:\s|$)
+    section_citation_suffix_replacements:
+      I: i
+      II: ii
+      III: iii
+      IV: iv
+      V: v
+      VI: vi
+    join_line_end_hyphens: true
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services, Division of Health Benefits (NC Medicaid)
+    document_subtype: eligibility_manual_section_pdf
+    program: MEDICAID
+    manual: Family and Children's Medicaid Manual
+    manual_index_url: https://policies.ncdhhs.gov/divisional-a-m/health-benefits-nc-medicaid/family-and-childrens-medicaid/fcm-policies-manuals/
+    source_discovery_group: us-nc/manual/medicaid
+    discovered_via: manual-review:medicaid-agent-queue
+    edition: '"Effective 12/01/2023 – CHANGE NO. 15-23"'
+    effective_start: '2023-12-01'
+    expression_date_note: The head of page 1 prints "Effective 12/01/2023 – CHANGE NO. 15-23". It is the start day of all six rows, and IV.C.3 says "MAGI Adult Group
+      eligibility can begin no earlier than December 1, 2023".
+    source_sha256: 1d3f44cd6676c385cd9223f81feff7bbaddf364ecfec5da63c6d2f6053d38513
+    variant: edition-2023-12
+    canonical_citation_path: us-nc/manual/dhb/medicaid/ma-3236
+    caveat: 'The box over section I on page 1 stands in no row: "Current Change Notice: 15-23", "Instructions to refer to MA-3421 have been added to the beginning
+      of section V." Left out too: the head of page 1 (agency, manual, chapter title, day line), the page numbers and the line "DocuSign Envelope ID" on each page.
+      Slip on the page: VI.C.2.c sends the reader to "IV above" for recertification, which is section V. The file is the one held since September 10, 2026 at us-nc/manual/dhb/medicaid/ma-3236,
+      cut there by page.'

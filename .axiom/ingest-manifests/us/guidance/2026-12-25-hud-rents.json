@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-25-hud-rents.json",
+      "sha256": "2773091706ab19ddab5de5d29e0ca5107a6ad9fc43ab15676857327a47499a28"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-25-hud-rents.json",
+      "sha256": "9bc0be9762c6f459b8b9f34e8fb3dcf3b8ecde9e097a03b757a4351d292f9c5a"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-25-hud-rents.jsonl",
+      "sha256": "2d74acee910f758e6c68fa8e17f7930a4b3514e104b94db721cb972553f32df5"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-25-hud-rents/official-documents/hud-fair-market-rents-fy2026.csv",
+      "sha256": "40c5c1c10ceb809de7e23d137864a4ce631a6c546fed4bc8c51a93a9990bd09d"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-25-hud-rents/official-documents/hud-pih-2026-15.pdf",
+      "sha256": "3bcaaae5c61ac7ec14129ff6d8251febeb565b959e2d57a2c66bd006d35c964c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-25-hud-rents/provenance/hud-fair-market-rents-fy2026.json",
+      "sha256": "163607c7953200a51ad71bb9befd6e7a76a0b0bf1836ee361427960b89f5c49c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-25-hud-rents/provenance/hud-pih-2026-15.json",
+      "sha256": "87c60e6e8a611df85073ce741f60438e8be8ecfa40fd0e57eff0afb9af5526a1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-hud-rents --manifest manifests/us-guidance-hud-rents.yaml (run note: docs/ingest-runs/2026-12-25-us-hud-rents.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 15,
+    "missing_count": 0,
+    "provision_count": 15,
+    "source_count": 15
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T12:30:16.636102+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "m6C62hC3kdvVP2zx7W3U79fWS6zISGAw3MilQp1cAUyUz8cKTgrqk8qXqpA6E7z3I7WMv1urqCAdl0q7FKeDBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-hud-rents"
+}

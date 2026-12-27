@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits.json",
+      "sha256": "00a8bbb327c168b0115a417b8d159e5d3b4167534acfe8cc3f9d6eca5e7736d0"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits.json",
+      "sha256": "fe71cabcb4a168e137b3c8997d89b1c7c8edbcec37c38f857dbd043ac95a77d3"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits.jsonl",
+      "sha256": "2af4a5f34e50f0b63c27293eac9abf28a60cc50fe5daaca598731da9dd9a59c3"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits/official-documents/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.pdf",
+      "sha256": "3f74b59aebc4cff1580311c5f07727fe66afd2b0a0c16018704a49ff4607f4f3"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits/provenance/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.json",
+      "sha256": "658aaf0ac3ecf4271ad4919140f0f467dd7b0f14076417a83fe07694166fbc47"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-okdhs-snap-disaster-limits --manifest manifests/us-ok-okdhs-snap-disaster-limits.yaml (run note: docs/ingest-runs/2026-12-25-okdhs-snap-disaster-limits-us-ok.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-25T12:23:08.914410+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7nTXmQnzKBwSknN7AdyRgPs+u4OZ9Czpnu0D5wJr4+2X1CfPtJNAkeEk1aB74D+1ZOCiasqpoqFvwV0geuDbAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-okdhs-snap-disaster-limits"
+}

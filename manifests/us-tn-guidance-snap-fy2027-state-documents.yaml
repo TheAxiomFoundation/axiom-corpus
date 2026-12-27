@@ -1,0 +1,48 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-tn-dhs-income-update-2027
+  jurisdiction: us-tn
+  document_class: guidance
+  title: 'TN.gov Income 2027: SNAP gross and net income standards and maximum allotments (FY 2027)'
+  source_url: https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/supplemental-nutrition-assistance-program-snap-eligibility-information.html
+  download_url: https://www.tn.gov/content/dam/tn/human-services/documents/TN.gov_Income_%202027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-tn/guidance/dhs/snap-income-update/2027
+  local_path: ../data/corpus/sources/us-tn/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-tn-dhs-income-update-2027.pdf
+  extraction:
+    # Sorted, and with its printed lines, the chart has each household size on a line with its five amounts.
+    segmentation: single_block
+    sort_text: true
+    start_page: 1
+    end_page: 1
+    # The column headings are several lines high, so sorting cuts them across: "Standard 130% Elderly or Standard 200%
+    # Income 100%". These seven lines stand at the top of both halves of the chart. They are put back as the headings
+    # that the page prints, from left to right. The words are the same, each as often.
+    text_replacements:
+      '                             Disabled 165%': amount
+      'Household                                                        amount': Maximum allotment
+      '             Standard 130%    Elderly or    Standard 200%  Income 100%': Maximum Net Income 100%
+      ' people in                                                                   allotment': Gross Income Standard 200%
+      '             Gross Income   Standard for   Gross Income  Maximum Net': Gross Income Standard for Elderly or Disabled 165%
+      'Number of                                                  Maximum': Gross Income Standard 130%
+      '                            Gross Income': Number of people in Household
+  metadata:
+    primary_source: true
+    source_authority: Tennessee Department of Human Services
+    program: SNAP
+    source_discovery_group: us-tn/guidance
+    index_url: https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/supplemental-nutrition-assistance-program-snap-eligibility-information.html
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: income_chart
+    edition: '"TN.gov_Income_ 2027", the name of the file; the chart prints no title and no date'
+    effective_start: '2026-10-01'
+    expression_date_note: The chart prints no day. The day comes from the federal memo of August 21, 2026 (us/guidance/usda/fns/snap-fy2027-cola/page-3 and page-4, "October 1, 2026, to September 30, 2027"). It gives the same 130, 165 and 100 percent limits and the same allotments, for all 24 household sizes. The memo has no 200 percent limits; they take the day of the table that they stand in.
+    supersedes_edition: '"TN.gov_Income_Update 2026", figures of fiscal year 2026'
+    capture_method: browser save
+    source_sha256: e3bfdfe2e5a635f0f79e7dee004635675abca788b655aff9e5b38cb2aaecd48d
+    fiscal_year: '2027'
+    caveat: 'In each line of the chart: number of people, 130 percent, 165 percent, 200 percent and 100 percent limit, maximum allotment. The 200 percent limits for 2, 5 and 8 people (3,607, 6,447, 9,287) are one dollar less than twice the 100 percent limits, and each person above 8 adds 947, where twice the 474 of the 100 percent column would be 948'

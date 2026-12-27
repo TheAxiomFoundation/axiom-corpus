@@ -1,0 +1,190 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: nc-dhhs-fns-210--edition-2026-10
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-210-household-composition--edition-2026-10
+  title: 'North Carolina FNS Manual: FNS 210 Household Composition (October 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-210-Household-Composition_10.1.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-210--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #04-2026, October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Change #20-2021, November 1, 2021'
+    source_last_modified: '2026-09-30'
+    source_sha256: c4f4853f49492148688de5402643e7e40eb9afe2820dc98a01acdf5fd3279b3b
+    variant: edition-2026-10
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-210-household-composition
+- source_id: nc-dhhs-fns-220--edition-2026-10
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10
+  title: 'North Carolina FNS Manual: FNS 220 Categorical Eligibility (October 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-220-Categorical-Eligibility-9.30.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-220--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #04-2026, October 01, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Change #02-2024, October 01, 2024'
+    source_last_modified: '2026-09-30'
+    source_sha256: 835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0
+    expression_date_note: The change date printed on every page. The file name says 9.30.2026.
+    variant: edition-2026-10
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility
+- source_id: nc-dhhs-fns-240--edition-2026-11
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-240-work-registration--edition-2026-11
+  title: 'North Carolina FNS Manual: FNS 240 Work Registration (November 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-240-Work-Registration_11.10.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-240--edition-2026-11.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #06-2026, November 1, 2026'
+    effective_start: '2026-11-01'
+    supersedes_edition: 'Change #02-2025, December 1, 2025'
+    source_last_modified: '2026-11-10'
+    source_sha256: 0ed68c4cc6106553b50b38b11bff9cfdce62f51a664f424dda2c7c21f56db6fe
+    expression_date_note: The change date printed on every page. The file name says 11.10.2026.
+    variant: edition-2026-11
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-240-work-registration
+- source_id: nc-dhhs-fns-260--edition-2026-11
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-260-able-bodied-adults-without-dependents--edition-2026-11
+  title: 'North Carolina FNS Manual: FNS 260 Able-Bodied Adults without Dependents (November 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-260-ABAWD_11.10.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-260--edition-2026-11.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #06-2026, November 1, 2026'
+    effective_start: '2026-11-01'
+    supersedes_edition: 'Change #02-2025, December 1, 2025'
+    source_last_modified: '2026-11-10'
+    source_sha256: 661aeaf098b2e7507c72b336debd213329db2e1661cda9e1213fb47280d2bd38
+    expression_date_note: The change date printed on every page. The file name says 11.10.2026.
+    variant: edition-2026-11
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-260-able-bodied-adults-without-dependents
+- source_id: nc-dhhs-fns-360--edition-2026-10
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-360-determining-benefit-levels--edition-2026-10
+  title: 'North Carolina FNS Manual: FNS 360 Determining Benefit Levels (October 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-360-Determining-Benefit-Levels-9.30.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-360--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #04-2026, October 01, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Change #01-2025, October 1, 2025'
+    source_last_modified: '2026-09-30'
+    source_sha256: e578737b4bbbe25fcfcfdb4cd30cdaa4bb293747aaf341b1a40f95603480dff6
+    expression_date_note: The change date printed on every page. The file name says 9.30.2026.
+    variant: edition-2026-10
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-360-determining-benefit-levels
+- source_id: nc-dhhs-fns-500--edition-2026-10
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-500-sr-category-and-reporting-requirements--edition-2026-10
+  title: 'North Carolina FNS Manual: FNS 500 SR Category & Reporting Requirements (October 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-500-SR-Category-Reporting-Requirements-9.30.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-500--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #04-2026, October 01, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Change #02-2024, October 01, 2024'
+    source_last_modified: '2026-09-30'
+    source_sha256: 2e87123c7c7c2a93227515fee4a76f0e0c8d8191637415656b3cec30090c2a5b
+    expression_date_note: The change date printed on every page. The file name says 9.30.2026.
+    variant: edition-2026-10
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-500-sr-category-and-reporting-requirements
+- source_id: nc-dhhs-fns-600--edition-2026-11
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-600-simplified-nutritional-assistance-program-snap--edition-2026-11
+  title: 'North Carolina FNS Manual: FNS 600 Simplified Nutritional Assistance Program (SNAP) (November 2026 edition)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-600-Simplified-Nutritional-Assistance-Program-SNAP-11.4.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-25-snap-fy2027-state-documents/official-documents/nc-dhhs-fns-600--edition-2026-11.pdf
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #05-2026, November 01, 2026'
+    effective_start: '2026-11-01'
+    supersedes_edition: 'Change #01-2025, October 01, 2025'
+    source_last_modified: '2026-11-04'
+    source_sha256: ecf0ca91ed8965c231361d588ab657e59b5a1b9333511195b1f4ab8366c89a45
+    expression_date_note: The change date printed on every page. The file name says 11.4.2026.
+    variant: edition-2026-11
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-600-simplified-nutritional-assistance-program-snap

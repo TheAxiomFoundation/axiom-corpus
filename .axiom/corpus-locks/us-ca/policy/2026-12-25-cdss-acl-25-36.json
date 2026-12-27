@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "policy",
+  "version": "2026-12-25-cdss-acl-25-36",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/policy/2026-12-25-cdss-acl-25-36.json", "sha256": "bb4db263888c4b14d0633f5766fceaad93aad7b47c33800be374f33d89b37643", "size": 323},
+    {"path": "data/corpus/inventory/us-ca/policy/2026-12-25-cdss-acl-25-36.json", "sha256": "4c2c7395664f4a439001c2d1f8dc240f4d4121596de794d413caf0f6c1d4d7f3", "size": 7966},
+    {"path": "data/corpus/provisions/us-ca/policy/2026-12-25-cdss-acl-25-36.jsonl", "sha256": "0eb9ef9e85d51803bd1acf50dab1911dd146bd7bc86a13c553beb8ade5fa2dce", "size": 14165},
+    {"path": "data/corpus/sources/us-ca/policy/2026-12-25-cdss-acl-25-36/official-documents/us-ca-cdss-tanf-acl-25-36.pdf", "sha256": "f1e7e06ad7d2e2f0b78ae8d640aaa3a761d8eedaf3006299f734f05abce3b6bf", "size": 268389},
+    {"path": "data/corpus/sources/us-ca/policy/2026-12-25-cdss-acl-25-36/provenance/us-ca-cdss-tanf-acl-25-36.json", "sha256": "b0aba20f67c2407ffbf93df8391f08c3ace249f7d52e4ffe5b92e753df4aa654", "size": 690}
+  ]
+}

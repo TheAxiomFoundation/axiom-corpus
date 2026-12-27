@@ -43,7 +43,7 @@ _PIECE = rf"""(?:
   # Dates.
   | (?:effective|eff|retroactive|until)\b
   | (?:(?:for|to)\s+)?(?:(?:taxable|tax|income|calendar)\s+)?years?\s+beginning\b
-  | (?:on(?:\s+(?:and|or)\s+after)?|after|in|as\s+of)(?=\s+(?:{_MONTH}\b|\d))
+  | (?:on(?:\s+(?:and|or)\s+after)?|from\s+and\s+after|after|in|as\s+of)(?=\s+(?:{_MONTH}\b|\d))
   # Editor's references.
   | (?:see(?:\s+also)?|referred\s+to\s+in)\b
   | repeal\s+(?:effective\b|applies(?=\s+to\s+(?:tax\w*\s+)?years\b))

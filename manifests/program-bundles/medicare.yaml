@@ -59,7 +59,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 1064
-      state: 47
+      state: 48
 layers:
 - jurisdiction: us
   screener:
@@ -11365,6 +11365,16 @@ layers:
     manifest: manifests/us-ga-msp-income-standards-2026.yaml
     scope: in
     part: Other
+  - key: us-ga/guidance/dch/medicaid/abd-fm-income-resource-limits/2026
+    name: 2026 Income and Resource Limits (ABD and Family Medicaid)
+    layer: state
+    citation_path: us-ga/guidance/dch/medicaid/abd-fm-income-resource-limits/2026
+    source_url: https://medicaid.georgia.gov/how-apply/basic-eligibility
+    sources:
+    - manifests/us-ga-msp-income-standards-2026.yaml
+    manifest: manifests/us-ga-msp-income-standards-2026.yaml
+    scope: in
+    part: Assets
 - jurisdiction: us-hi
   screener: []
   full:
