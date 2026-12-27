@@ -24,7 +24,7 @@ encoder that cites the manual has no section identifier.
 |---|---|---|
 | section | 439 (167 lettered, 272 numbered) | `part-vii/f`, `part-vii/f/3` |
 | item (`a.`, `b.`, … of a section over 3,000 characters) | 109, in 18 sections | `part-iv/c/6/a` |
-| container | 17 (a section with no text before its first subsection) | `part-ii/i` |
+| container | 17 (a section with no text before its first subsection or item) | `part-ii/i` |
 | contents (the Part row: its printed contents pages) | 26 | `part-vii` |
 | appendix | 20 | `part-xx/appendix-ii` |
 | table (one per page of Part XXIII.B) | 90 | `part-xxiii/b/table-page-1` |
@@ -56,8 +56,8 @@ the same order as before.
   VII.F.1 it speaks of "items a-e"): II.G.2, VII.F.1, XIII.D.2, XXV.D.2, XXV.D.4, XXV.E.2.
 
 An item often depends on the words before `a.`. They stay in the section, and
-`metadata.section_lead_in` of the item repeats them. Read both. Examples: only the section
-says that XIII.B.4 is for medical expenses of $235 or more a month (its heading is a sentence
+`metadata.section_lead_in` of the item repeats them. Read both. Examples: the
+items' own text doesn't say that XIII.B.4 is for medical expenses of $235 or more a month (its heading is a sentence
 that breaks off at "$35 a"), that X.A.5 is for elderly or disabled members, and that X.A.4
 leaves out vendor payments.
 

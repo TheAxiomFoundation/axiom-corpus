@@ -744,9 +744,10 @@ also recorded. A section's text stops at its first subsection.
   can hold a condition or an exception for the item, so read both. A section stays whole
   unless it is one plain list from its first `a.` to its end: at the indent of the letters
   and left of it nothing stands but the next letter. So a list whose letters start again, or
-  that has a closing paragraph at that indent, isn't cut, nor is a list under the word
-  `Example`. What the code can't see: a closing paragraph, table or centered heading that
-  stands right of that indent goes into the item before it. Read the pages of each section
+  that has a closing paragraph at that indent, isn't cut, nor is a list directly
+  under the word `Example`. What the code can't see: a list of examples that starts after
+  some lines of facts, and a closing paragraph, table or centered heading that
+  stands right of that indent and so goes into the item before it. Read the pages of each section
   that the option cuts.
 - A path that would open two units stops the extraction.
 
