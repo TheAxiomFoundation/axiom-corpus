@@ -556,6 +556,10 @@ keys keep more of the printed form. Without them extraction is unchanged.
   a paragraph of its own. A table that goes on over the page end stays together if both
   pages are named, and two tables with nothing printed between them are one paragraph.
   An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
+- `place_ruled_tables` names those pages of `ruled_table_rows` that draw their text first and
+  their tables after it. Without it such tables stand behind the last line of the page, in the
+  wrong section. Each table goes before the first line of text below it. The text keeps its
+  order.
 - `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
   such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
 
@@ -577,6 +581,9 @@ a part of one, as a page header, or as the line of a start or stop pattern, what
 patterns match. A `paragraph_start_pattern`, `start_at_pattern` or `start_after_pattern`
 that matches no line is an error too. Compare each named page with a picture of it, and do
 so again after an update of PyMuPDF, whose table finder gives the cells.
+
+`place_ruled_tables` stops with an error if a page has a line without a height, if its text or
+the rows of a table aren't drawn from top to bottom, or if the tables are in place without it.
 
 Extraction doesn't stop in these cases, so look for them in the comparison:
 

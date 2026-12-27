@@ -1,4 +1,4 @@
-"""``ruled_table_rows`` and ``paragraph_start_pattern`` of PDF ``labeled_sections``."""
+"""``ruled_table_rows``, ``place_ruled_tables`` and ``paragraph_start_pattern`` of PDF sections."""
 
 from typing import Any
 
@@ -347,3 +347,88 @@ def test_a_row_neither_starts_nor_ends_the_text() -> None:
     assert blocks(content, page_windows=[window], ruled_table_rows=[1]) == [
         ("2 Next", f"{MARK_ROWS}\n\nText.")
     ]
+
+
+def drawn_last(*items: str | list[list[str]], order: list[int] | None = None) -> bytes:
+    """One page that draws its text first and its tables after it, each at its height."""
+    document = fitz.open()
+    page, y, tables = document.new_page(), 60.0, []
+    for item in items:
+        if isinstance(item, str):
+            page.insert_text((LEFT, y), item, fontsize=9)
+            y += 20
+        else:
+            tables.append((y, item))
+            y += len(item) * HEIGHT + 20
+    for top, rows in tables:
+        table(page, top, rows, order=order)
+    return bytes(document.tobytes())
+
+
+PLACED = {"ruled_table_rows": [1], "place_ruled_tables": [1]}
+
+
+def test_a_table_drawn_after_the_text_goes_to_its_place() -> None:
+    content = drawn_last("1. One", "First:", SHORT, "2. Two", "Second:", RATES, "They apply.")
+    rates = (
+        "If income is: The tax is:\nOver $100 but not over $200 $10.00 plus 12% of the excess "
+        "over $100\nOver $200 $22.00 plus 22% of the excess over $200"
+    )
+    assert blocks(content, **PLACED) == [
+        ("1 One", "First:\n\nA $1\nB $2"),
+        ("2 Two", f"Second:\n\n{rates}\n\nThey apply."),
+    ]
+    # Without the key every table stands behind the last line of the page.
+    assert blocks(content, ruled_table_rows=[1]) == [
+        ("1 One", "First:"),
+        ("2 Two", f"Second: They apply.\n\nA $1\nB $2\n{rates}"),
+    ]
+
+
+def test_two_tables_without_text_between_them_keep_their_heights() -> None:
+    content = drawn_last("1. One", SHORT, [["C", "$3"], ["D", "$4"]], "The end.")
+    assert bodies(content, **PLACED) == ["A $1\nB $2\nC $3\nD $4\n\nThe end."]
+
+
+def test_a_page_whose_tables_are_in_place_stops_the_extraction() -> None:
+    with pytest.raises(ValueError, match="page 1: place_ruled_tables changes nothing"):
+        bodies(pdf(["1. Rates", RATES, "They apply."]), **PLACED)
+
+
+def test_table_rows_drawn_out_of_order_stop_the_extraction() -> None:
+    content = drawn_last("1. One", SHORT, "The end.", order=[1, 0])
+    with pytest.raises(ValueError, match="page 1: .*aren't drawn from top to bottom .*'B"):
+        bodies(content, **PLACED)
+
+
+def test_text_drawn_out_of_order_stops_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. One", fontsize=9)
+    page.insert_text((LEFT, 220), "The end.", fontsize=9)
+    page.insert_text((LEFT, 80), "First:", fontsize=9)
+    table(page, 100, SHORT)
+    with pytest.raises(ValueError, match="page 1: .*aren't drawn from top to bottom"):
+        bodies(bytes(document.tobytes()), **PLACED)
+
+
+def test_a_line_without_a_height_stops_the_extraction() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. One", fontsize=9)
+    page.insert_text((500, 200), "On its side", fontsize=9, rotate=90)
+    table(page, 100, SHORT)
+    with pytest.raises(ValueError, match="page 1: place_ruled_tables cannot place every line"):
+        bodies(bytes(document.tobytes()), **PLACED)
+
+
+@pytest.mark.parametrize("value", [True, [], [2], [1, 1], ["1"], [True], 1])
+def test_only_pages_of_ruled_table_rows_can_be_placed(value: object) -> None:
+    content = drawn_last("1. One", SHORT, "The end.")
+    with pytest.raises(ValueError, match="place_ruled_tables must be a list of different pages"):
+        bodies(content, ruled_table_rows=[1], place_ruled_tables=value)
+
+
+def test_place_ruled_tables_needs_ruled_table_rows() -> None:
+    with pytest.raises(ValueError, match="place_ruled_tables must be a list of different pages"):
+        bodies(drawn_last("1. One", SHORT, "The end."), place_ruled_tables=[1])

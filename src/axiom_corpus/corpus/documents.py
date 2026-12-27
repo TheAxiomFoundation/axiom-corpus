@@ -5109,10 +5109,12 @@ def _with_ruled_table_rows(
     number = page.number + 1
     fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
     rows: list[list[Any]] = []
-    for table in page.find_tables(strategy="lines_strict").tables:
+    table_of_row: list[int] = []
+    for table_number, table in enumerate(page.find_tables(strategy="lines_strict").tables):
         for row in table.rows:
             if any(cell is None for cell in row.cells):
                 raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
+            table_of_row.append(table_number)
             rows.append(sorted((fitz.Rect(cell) for cell in row.cells), key=lambda cell: cell.x0))
 
     words_by_line: dict[tuple[int, int], list[Any]] = {}
@@ -5151,11 +5153,13 @@ def _with_ruled_table_rows(
         placed.append((owners.pop(), line, cells))
 
     result: list[_PdfLine] = []
+    owners_of_lines: list[int | None] = []
     written: set[int] = set()
     for row_number, group in groupby(placed, key=lambda item: item[0]):
         items = list(group)
         if row_number is None:
             result.extend(line for _row, line, _cells in items)
+            owners_of_lines.extend(None for _item in items)
             continue
         if row_number in written:
             raise ValueError(
@@ -5176,6 +5180,7 @@ def _with_ruled_table_rows(
             texts.pop()
         extents = [line.extent for _row, line, _cells in items]
         known = [extent for extent in extents if extent is not None]
+        owners_of_lines.append(table_of_row[row_number])
         result.append(
             _PdfLine(
                 _PdfTableRow((" | " if "" in texts else " ").join(texts)),
@@ -5185,7 +5190,46 @@ def _with_ruled_table_rows(
                 else None,
             )
         )
+    if number in _placed_table_pages(extraction):
+        return _with_ruled_tables_in_place(result, owners_of_lines, number=number)
     return tuple(result)
+
+
+def _with_ruled_tables_in_place(
+    lines: Sequence[_PdfLine], tables: Sequence[int | None], *, number: int
+) -> tuple[_PdfLine, ...]:
+    """Put each table before the first line of text that stands below it on the page.
+
+    For a page that draws its text first and its tables after it (``place_ruled_tables``).
+    The text keeps its order, and so do the rows of a table. ``tables`` has the table that
+    each line is a row of, or None for text. A page where this can't be told from the
+    heights stops the extraction, and so does one whose tables are in place already.
+    """
+    tops = [line.extent[0] if line.extent is not None else None for line in lines]
+    if None in tops:
+        raise ValueError(f"PDF page {number}: place_ruled_tables cannot place every line")
+    heights = cast("list[float]", tops)
+    text = [place for place, table in enumerate(tables) if table is None]
+    order: list[int] = []
+    before: dict[int, list[list[int]]] = {}
+    for table in dict.fromkeys(table for table in tables if table is not None):
+        rows = [place for place, owner in enumerate(tables) if owner == table]
+        above = [place for place in text if heights[place] < heights[rows[0]]]
+        if above != text[: len(above)] or [heights[row] for row in rows] != sorted(
+            heights[row] for row in rows
+        ):
+            raise ValueError(
+                f"PDF page {number}: place_ruled_tables found lines that aren't drawn from "
+                f"top to bottom around the table with {lines[rows[0]].text!r}"
+            )
+        before.setdefault(len(above), []).append(rows)
+    for slot in range(len(text) + 1):
+        for rows in sorted(before.get(slot, ()), key=lambda rows: heights[rows[0]]):
+            order.extend(rows)
+        order.extend(text[slot : slot + 1])
+    if order == list(range(len(lines))):
+        raise ValueError(f"PDF page {number}: place_ruled_tables changes nothing")
+    return tuple(lines[place] for place in order)
 
 
 def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
@@ -8248,6 +8292,7 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     with the keys that change the page's text (``_with_ruled_table_rows`` compares it), nor
     with the two that read a section line by line and would cut or miss a row's cells.
     """
+    _placed_table_pages(extraction)
     value = extraction.get("ruled_table_rows")
     if value is None:
         return frozenset()
@@ -8274,6 +8319,22 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     ]
     if unsupported:
         raise ValueError(f"ruled_table_rows does not support {', '.join(unsupported)}")
+    return frozenset(value)
+
+
+def _placed_table_pages(extraction: dict[str, Any]) -> frozenset[int]:
+    """The pages of ``ruled_table_rows`` whose tables ``place_ruled_tables`` puts in place."""
+    value = extraction.get("place_ruled_tables")
+    if value is None:
+        return frozenset()
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(type(page) is not int for page in value)
+        or len(set(value)) != len(value)
+        or not set(value) <= set(extraction.get("ruled_table_rows") or ())
+    ):
+        raise ValueError("place_ruled_tables must be a list of different pages of ruled_table_rows")
     return frozenset(value)
 
 
