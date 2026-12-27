@@ -1,0 +1,158 @@
+{
+  "scope": "us-ks/statute/2026-12-25-ksrevisor-telecommunications-us-ks-chapter-66-article-20",
+  "reader": [
+    "extract-state-statutes",
+    "--manifest",
+    "manifests/us-ks-statute-ksrevisor-telecommunications.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-ksrevisor-telecommunications.md",
+  "documents": {
+    "us-ks-chapter-66": "us-ks/statute/chapter-66",
+    "us-ks-article-20": "us-ks/statute/chapter-66/article-20",
+    "us-ks-66-2001": "us-ks/statute/66-2001",
+    "us-ks-66-2002": "us-ks/statute/66-2002",
+    "us-ks-66-2003": "us-ks/statute/66-2003",
+    "us-ks-66-2004": "us-ks/statute/66-2004",
+    "us-ks-66-2005": "us-ks/statute/66-2005",
+    "us-ks-66-2005a": "us-ks/statute/66-2005a",
+    "us-ks-66-2006": "us-ks/statute/66-2006",
+    "us-ks-66-2007": "us-ks/statute/66-2007",
+    "us-ks-66-2008": "us-ks/statute/66-2008",
+    "us-ks-66-2009": "us-ks/statute/66-2009",
+    "us-ks-66-2010": "us-ks/statute/66-2010",
+    "us-ks-66-2011": "us-ks/statute/66-2011",
+    "us-ks-66-2012": "us-ks/statute/66-2012",
+    "us-ks-66-2013": "us-ks/statute/66-2013",
+    "us-ks-66-2014": "us-ks/statute/66-2014",
+    "us-ks-66-2015": "us-ks/statute/66-2015",
+    "us-ks-66-2016": "us-ks/statute/66-2016",
+    "us-ks-66-2017": "us-ks/statute/66-2017",
+    "us-ks-66-2018": "us-ks/statute/66-2018",
+    "us-ks-66-2019": "us-ks/statute/66-2019",
+    "us-ks-66-2020": "us-ks/statute/66-2020"
+  },
+  "rows": 23,
+  "provisions_sha256": "e487d4ca26db4554d91456013c6cf05b79334c3d8d3a6696602ca411d3df00a8",
+  "inventory_sha256": "888648ac50877a2fb27125d3353868c68f4d0661e9633386de66a2bf0b98f9ce",
+  "coverage_sha256": "9ed53273357d05af54af6f5b0ddfb96928c727c743cf5ac5820c567614c0f94d",
+  "expect": {
+    "us-ks-chapter-66": {
+      "": []
+    },
+    "us-ks-article-20": {
+      "": []
+    },
+    "us-ks-66-2001": {
+      "": [
+        "It is hereby declared to be the public policy of the state",
+        "and practices that are inconsistent with the public interest, convenience and necessity."
+      ]
+    },
+    "us-ks-66-2002": {
+      "": [
+        "The commission shall:",
+        "technology used to transmit that traffic that requires implementation by the commission."
+      ]
+    },
+    "us-ks-66-2003": {
+      "": [
+        "(a) On or before September 1, 1996, the commission shall begin to",
+        "or electing carriers with more than 150,000 access lines or their affiliates."
+      ]
+    },
+    "us-ks-66-2004": {
+      "": [
+        "(a) Pursuant to 47 U.S.C. § 251(f)(1), the obligations of an incumbent",
+        "eligibility for KUSF support pursuant to"
+      ]
+    },
+    "us-ks-66-2005": {
+      "": [
+        "until such monthly rates reach an amount equal to the statewide",
+        "rates for lifeline services shall remain subject to price cap regulation"
+      ]
+    },
+    "us-ks-66-2005a": {
+      "": []
+    },
+    "us-ks-66-2006": {
+      "": [
+        "the commission shall establish the Kansas lifeline service program",
+        "The commission shall approve a means test to determine the eligibility of customers",
+        "at any time upon provision of 90-days prior written notification"
+      ]
+    },
+    "us-ks-66-2007": {
+      "": [
+        "(a) All local exchange carriers, not including electing carriers, providing long distance",
+        "of such application within 45 days, the application shall be deemed approved."
+      ]
+    },
+    "us-ks-66-2008": {
+      "": [
+        "(B) $11,400,000",
+        "shall not exceed an annual $30,000,000 cap"
+      ]
+    },
+    "us-ks-66-2009": {
+      "": [
+        "(a) Local exchange carriers, not including electing carriers, that provided switched local",
+        "alternative service provider is the exclusive provider of service to such property."
+      ]
+    },
+    "us-ks-66-2010": {
+      "": [
+        "(a) The commission shall utilize a competitive bidding process to select a",
+        "for the month are made from the KUSF."
+      ]
+    },
+    "us-ks-66-2011": {
+      "": [
+        "(a) As used in this section, \"the internet\" means the international network",
+        "industry. The report also may include an expiration date for this section."
+      ]
+    },
+    "us-ks-66-2012": {
+      "": []
+    },
+    "us-ks-66-2013": {
+      "": []
+    },
+    "us-ks-66-2014": {
+      "": [
+        "The definitions in this act shall not be used as a basis",
+        "is a public utility for purposes of K.S.A."
+      ]
+    },
+    "us-ks-66-2015": {
+      "": [
+        "The commission shall not enforce any provision of this act nor any",
+        "authority of this act which is specifically preempted by the federal act."
+      ]
+    },
+    "us-ks-66-2016": {
+      "": []
+    },
+    "us-ks-66-2017": {
+      "": [
+        "(a) Except as otherwise provided in this section, no VoIP service, IP-enabled",
+        "switched telephone network (PSTN) and to terminate a call to the PSTN."
+      ]
+    },
+    "us-ks-66-2018": {
+      "": []
+    },
+    "us-ks-66-2019": {
+      "": [
+        "(a) The Kansas legislature finds and declares that:",
+        "take effect and be in force on and after October 1, 2016."
+      ]
+    },
+    "us-ks-66-2020": {
+      "": [
+        "(a) For the purposes of this section:",
+        "Kansas shall adhere to a court order issued pursuant to this act."
+      ]
+    }
+  }
+}

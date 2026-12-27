@@ -1,0 +1,247 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# Seven pages of the Food Stamp Manual that the library holds since September 10, 2026, cut again by rule, all with the start day of that copy.
+# The amounts from October 1, 2026 stand in release SR 26-26 and Tables E and I (scope 2026-12-25-snap-fy2027-state-documents).
+documents:
+- source_id: us-nh-dhhs-fsm-231-categorically-eligible-households-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/231-categorically-eligible-households-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 231 CATEGORICALLY AND EXPANDED CATEGORICALLY ELIGIBLE HOUSEHOLDS (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/231_categorically_eligible_households_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-231-categorically-eligible-households-fsm--edition-2026-09.html
+  extraction:
+    # One rule: when a household can take neither easy route.
+    segmentation: labeled_sections
+    # The page splits words over several elements ("E" + "xception").
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: &chrome
+    - '#header'
+    - .no-print
+    - .navBtnCusStyle
+    section_heading_pattern: '^(?=(?P<label>231 CATEGORICALLY|Certain SNAP households|References))(?=(?P<body>(?:Certain SNAP households|References).*)?)(?:(?=.*?(?P<heading>Certain SNAP households may be considered Categorically Eligible or Expanded Categorically Eligible|^References|^231 CATEGORICALLY.*)))'
+    section_label_replacements:
+      '231 CATEGORICALLY': release-line
+      'Certain SNAP households': criteria
+      'References': references
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: New Hampshire Department of Health and Human Services, Bureau of Family Assistance
+      document_subtype: policy_manual_topic
+      program: SNAP
+      federal_program: SNAP
+      manual: New Hampshire Food Stamp Manual
+      manual_landing_page: https://www.dhhs.nh.gov/fsm_htm/newfsm.htm
+      source_discovery_group: us-nh/manual/snap
+      discovered_via: manual-review:state-snap-manual-agent-queue
+      cut_note: 'the words are those of the held copy at the plain path, cut again by rule; the held row is one block with the release line and the references'
+      source_capture_note: 'the file that the scope us-nh/manual/2026-09-10-snap-state-manual-completion holds, unchanged; the State served it on 2026-09-10'
+    canonical_citation_path: us-nh/manual/dhhs/fsm/231-categorically-eligible-households-fsm
+    variant: edition-2026-09
+    document_number: SR 26-12
+    edition: SR 26-12
+    source_sha256: adff38ca71ab13d2faad8a9b5c2e6379b76fe72d1c659d55be7062163f8efa3b
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+    caveat: 'as printed: the last item of the list, "A household closed for substantial lottery or gambling winnings, until the household has certified under regular SNAP rules", does not follow on from the words before the list'
+- source_id: us-nh-dhhs-fsm-231-01-categorical-eligibility-criteria-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/231-01-categorical-eligibility-criteria-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 231.01 Categorical Eligibility Criteria (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/231_01_categorical_eligibility_criteria_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-231-01-categorical-eligibility-criteria-fsm--edition-2026-09.html
+  extraction:
+    # One rule. The label 231.01 stands without a space, or the release line would be named by the number.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>231\.01|Households that purchase|References))(?=(?P<body>(?:Households that purchase|References).*)?)(?:(?=.*?(?P<heading>Households that purchase and prepare food together are categorically eligible for SNAP|^References|^231\.01.*)))'
+    section_label_replacements:
+      '231.01': release-line
+      'Households that purchase': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/231-01-categorical-eligibility-criteria-fsm
+    variant: edition-2026-09
+    document_number: SR 22-37
+    edition: SR 22-37
+    source_sha256: bd0ed605c0ca26864d3d6644cf164ad988cf10039e9adf08065e3e891a70c2e6
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+- source_id: us-nh-dhhs-fsm-231-05-expanded-categorical-eligibility-criteria-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/231-05-expanded-categorical-eligibility-criteria-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 231.05 Expanded Categorical Eligibility Criteria (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/231.05_expanded_categorical_eligibility_criteria_(FSM).htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-231-05-expanded-categorical-eligibility-criteria-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>231\.05|Households may be considered|References))(?=(?P<body>(?:Households may be considered|References).*)?)(?:(?=.*?(?P<heading>Households may be considered Expanded Categorically eligible for SNAP|^References|^231\.05.*)))'
+    section_label_replacements:
+      '231.05': release-line
+      'Households may be considered': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/231-05-expanded-categorical-eligibility-criteria-fsm
+    variant: edition-2026-09
+    document_number: SR 22-37
+    edition: SR 22-37
+    source_sha256: 608a43700f0900a0fd3599b86b7424f06d429658ac47a876adcf9ca830198855
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+- source_id: us-nh-dhhs-fsm-611-01-computing-income-eligibility-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/611-01-computing-income-eligibility-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 611.01 Computing Income Eligibility (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/611_01_computing_income_eligibility_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-611-01-computing-income-eligibility-fsm--edition-2026-09.html
+  extraction:
+    # A row for each paragraph with a dot (which income tests a kind of household has), and one for each of the two tests.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>611\.01|Use the following information|● Households that are Categorically|● Households that are Expanded|● Target Population|● Households eligible for Regular SNAP|● For mixed Regular SNAP|Gross Income Test|Net Income Test|References))(?=(?P<body>(?:Use the following information|● Households that are Categorically|● Households that are Expanded|● Target Population|● Households eligible for Regular SNAP|● For mixed Regular SNAP|Gross Income Test|Net Income Test|References).*)?)(?:(?=.*?(?P<heading>Use the following information to determine whether an assistance group requesting SNAP is subject to an income test|Households that are Categorically Eligible for SNAP|Households that are Expanded Categorically Eligible for SNAP|Target Population households|Households eligible for Regular SNAP|mixed Regular SNAP and Target Population households|Gross Income Test|Net Income Test|^References|^611\.01.*)))'
+    section_label_replacements:
+      '611.01': release-line
+      'Use the following information': introduction
+      '● Households that are Categorically': categorically-eligible
+      '● Households that are Expanded': expanded-categorically-eligible
+      '● Target Population': target-population
+      '● Households eligible for Regular SNAP': regular-snap
+      '● For mixed Regular SNAP': mixed-households
+      'Gross Income Test': gross-income-test
+      'Net Income Test': net-income-test
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/611-01-computing-income-eligibility-fsm
+    variant: edition-2026-09
+    document_number: SR 22-37
+    edition: SR 22-37
+    source_sha256: 3fee73888fdf65930acb7c3fe138f187dcbacda7b75592e4261dad78d346d898
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+    caveat: 'the medical deduction of "$115" in step 3 of the net income test is out of date: section 603.09 (Medical Deduction), Table I and release SR 26-26 say $135. Never take the amount from this page. As printed: step 5 of the gross income test speaks of income "greater than" the limit and step 6 of income "less than" it; neither says what holds at the limit. Section 231.05 does for the expanded route: "less than or equal to". Step 7 of the net income test ends in a colon with nothing after it'
+- source_id: us-nh-dhhs-fsm-603-09-utility-standards-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/603-09-utility-standards-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: Utility Standards (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/603_09_utility_standards_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-603-09-utility-standards-fsm--edition-2026-09.html
+  extraction:
+    # The whole section is one row: the four standards refer to each other.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>Utility Standards \(FSM\)|Allow a deduction for utility|References))(?=(?P<body>(?:Allow a deduction for utility|References).*)?)(?:(?=.*?(?P<heading>Allow a deduction for utility costs incurred separately from rent or mortgage|^References|^Utility Standards \(FSM\).*)))'
+    section_label_replacements:
+      'Utility Standards (FSM)': release-line
+      'Allow a deduction for utility': standards
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/603-09-utility-standards-fsm
+    variant: edition-2026-09
+    document_number: SR 25-26
+    edition: SR 25-26
+    source_sha256: 7e3e8484e3fc2f5e07f5b3b0c6d9c5c33922aefe0d1cefe3581a84e36e7cda39
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+    caveat: 'the section says who gets which standard; the amounts stand in Table I and release SR 26-26. As printed: "consider the individual''s monthly incurred cost a shelter allowance" in the last sentence. The $15 in the exception for energy aid is an example of a payment that is too small'
+- source_id: us-nh-dhhs-fsm-603-09-medical-deduction-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/603-09-medical-deduction-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: Medical Deduction (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/603_09_medical_deduction_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-603-09-medical-deduction-fsm--edition-2026-09.html
+  extraction:
+    # Three rules: standard or real costs; how costs are spread over time; which costs count. The line of February 2026 stands with the references.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>Medical Deduction \(FSM\)|SNAP households containing|Care must be provided|Medical deductions include|References))(?=(?P<body>(?:SNAP households containing|Care must be provided|Medical deductions include|References).*)?)(?:(?=.*?(?P<heading>SNAP households containing an elderly or disabled member \(target population\)|Care must be provided by a licensed practitioner or qualified health professional and should be treated in the following ways|Medical deductions include, but are not limited to|^References|^Medical Deduction \(FSM\).*)))'
+    section_label_replacements:
+      'Medical Deduction (FSM)': release-line
+      'SNAP households containing': standard-and-actual-costs
+      'Care must be provided': averaging-and-one-time-costs
+      'Medical deductions include': allowable-expenses
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/603-09-medical-deduction-fsm
+    variant: edition-2026-09
+    document_number: SR 25-30
+    edition: SR 25-30
+    source_sha256: 977ea7e34c39f2ca80d79fcca5783b4e0a5f7e066faceb39061e495507a13f08
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+    caveat: 'the last line, "Editorial Revisions Made", says that the page was changed after its release, not where. As printed: costs over $135 but not over $170 have no rule (the first sentence ends at $135, the second begins when costs less $35 are more than $135); the first example grants the whole bill of $175, not what is left after $35; "The individual pay''s $35.00"; "Unanticipated changes reported ..., only if such changes are verified upon receipt" is no full sentence'
+- source_id: us-nh-dhhs-fsm-603-09-shelter-deduction-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/603-09-shelter-deduction-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: Shelter Deduction (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/603_09_shelter_deduction_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-603-09-shelter-deduction-fsm--edition-2026-09.html
+  extraction:
+    # Five rules. The deduction over half of the income goes on through the paragraph on an empty home, which says when it still applies.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>Shelter Deduction \(FSM\)|Allow the household to average|• For non\-target population|• Apply the homeless shelter deduction|• For households residing in a group|Allowable shelter deductions include|References))(?=(?P<body>(?:Allow the household to average|• For non\-target population|• Apply the homeless shelter deduction|• For households residing in a group|Allowable shelter deductions include|References).*)?)(?:(?=.*?(?P<heading>Allow the household to average shelter costs, as charged|deduct the amount of the verified unreimbursed monthly shelter costs, as charged|Apply the homeless shelter deduction|For households residing in a group living arrangement, determine shelter costs as follows|Allowable shelter deductions include|^References|^Shelter Deduction \(FSM\).*)))'
+    section_label_replacements:
+      'Shelter Deduction (FSM)': release-line
+      'Allow the household to average': averaging
+      '• For non-target population': excess-shelter-deduction
+      '• Apply the homeless shelter deduction': homeless-shelter-deduction
+      '• For households residing in a group': group-living
+      'Allowable shelter deductions include': allowable-costs
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/603-09-shelter-deduction-fsm
+    variant: edition-2026-09
+    document_number: SR 23-37
+    edition: SR 23-37
+    source_sha256: 42e4c36dc23b23e4771a3bd423779afc8395dbcdc33c269c8aea8165baca36f8
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older'
+    caveat: 'the maximum and the homeless deduction stand as amounts in Table I and release SR 26-26, not here. As printed: "PART 303.05" for a section'

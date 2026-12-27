@@ -55,7 +55,7 @@ tiers:
     state_manifests: eitc|earned-income
     known_sources: 0
     in_scope_by_layer:
-      federal: 61
+      federal: 65
       state: 471
 layers:
 - jurisdiction: us
@@ -654,6 +654,16 @@ layers:
     manifest: manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
     scope: in
     part: Deductions
+  - key: us/form/irs/ty2025/i8995a
+    name: Instructions for Form 8995-A, Qualified Business Income Deduction (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/i8995a
+    source_url: https://www.irs.gov/forms-pubs/about-form-8995-a
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025-closure.yaml
+    scope: in
+    part: Deductions
   - key: us/form/irs/ty2025/f8880
     name: Form 8880, Credit for Qualified Retirement Savings Contributions (2025)
     layer: federal
@@ -764,6 +774,36 @@ layers:
     manifest: manifests/us-irs-individual-income-tax-forms-ty2025.yaml
     scope: in
     part: Other
+  - key: us/form/irs/ty2025/f1040s1
+    name: Schedule 1 (Form 1040), Additional Income and Adjustments to Income (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/f1040s1
+    source_url: https://www.irs.gov/forms-pubs/schedules-for-form-1040
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Rates
+  - key: us/form/irs/ty2025/f1040s2
+    name: Schedule 2 (Form 1040), Additional Taxes (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/f1040s2
+    source_url: https://www.irs.gov/forms-pubs/schedules-for-form-1040
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Rates
+  - key: us/form/irs/ty2025/f1040s3
+    name: Schedule 3 (Form 1040), Additional Credits and Payments (2025)
+    layer: federal
+    citation_path: us/form/irs/ty2025/f1040s3
+    source_url: https://www.irs.gov/forms-pubs/schedules-for-form-1040
+    sources:
+    - manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    manifest: manifests/us-irs-individual-income-tax-forms-ty2025.yaml
+    scope: in
+    part: Credits
   - key: us/form/irs/ty2025/f1040sa
     name: Schedule A (Form 1040), Itemized Deductions (2025)
     layer: federal

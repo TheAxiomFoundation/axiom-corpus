@@ -1,0 +1,69 @@
+version: 2026-12-25-dpa-snap-manual-issue-2026-04
+documents:
+- source_id: ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-04-10-26
+  title: 'Alaska SNAP Manual: 2026-04 (10/26)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/transmittals/previous_transmittals/2026-04_(10_26).htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    toc_parent: Transmittals
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: link at the foot of http://dpaweb.hss.state.ak.us/manuals/fs/addenda/addendum_4.htm
+    edition: Transmittal number 2026-04, October 1, 2026
+    effective_start: '2026-10-01'
+    source_last_modified: '2026-12-01'
+    source_sha256: 309c2b5d767e9096e2f662086e7c5ed265ab5e15d6bee4ac31c9cbb30a83d735
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/official-documents/ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26.html
+  extraction:
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+- source_id: ak-dpa-snap-602-604-2-e--edition-2026-10
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-604-2-e--edition-2026-10
+  title: 'Alaska SNAP Manual: E. Shelter Deduction (October 2026 edition)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/604-2_e.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  extraction:
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    toc_parent: 602-4 Deductions
+    toc_order: 55
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 2026-04 (10/26)
+    effective_start: '2026-10-01'
+    supersedes_edition: 2025-03 (11/25)
+    source_last_modified: '2026-12-01'
+    source_sha256: 23284b576227afda444528a858ac38cb7e35abbaf29b39f3fff8ba78eee98be9
+    variant: edition-2026-10
+    canonical_citation_path: us-ak/manual/dpa/snap/602-604-2-e
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/official-documents/ak-dpa-snap-602-604-2-e--edition-2026-10.html

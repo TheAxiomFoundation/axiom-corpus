@@ -1,6 +1,7 @@
 documents:
   - source_id: cra-2025-employment-expenses-deduction
     jurisdiction: ca
+    language: en
     document_class: policy
     citation_path: ca/policy/cra/t1-2025/employment-expenses-deduction
     title: CRA Form T777 2025 Statement of Employment Expenses
@@ -17,6 +18,7 @@ documents:
       program: employment_expenses_deduction
   - source_id: cra-2025-employment-expenses-guide-t4044
     jurisdiction: ca
+    language: en
     document_class: policy
     citation_path: ca/policy/cra/t1-2025/employment-expenses-deduction/guide-t4044
     title: CRA Guide T4044 2025 Employment Expenses

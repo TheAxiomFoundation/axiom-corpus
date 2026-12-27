@@ -254,6 +254,7 @@ def reextract(old: Scope, new: Scope, manifest: Path, work_dir: Path) -> None:
         entry["local_path"] = str((old.base / source_path).resolve())
         entry["source_as_of"] = root["source_as_of"]
         entry["expression_date"] = root["expression_date"]
+        entry["language"] = root.get("language")  # the label the locked rows carry
         entry["metadata"] = _manifest_metadata(root)
         recorded = (root.get("metadata") or {}).get("download_url")
         if recorded and not _is_file_url(recorded):

@@ -30,10 +30,7 @@ RESEARCH_DATE = "2026-09-13"
 AMOUNTS_VERSION = "2026-09-14-ty2026-indexed-amounts"
 STATUTE_VERSION = "2026-09-14-income-tax-chapter"
 SINGLE_BLOCK = {"segmentation": "single_block"}
-# Publisher edges that answer HTTP 403 to the corpus client and serve a browser (CO
-# CloudFront, OH). The extractor tries the corpus client first and falls back to
-# curl_cffi with the named Chrome fingerprint; TLS stays verified.
-BROWSER_FALLBACK = {"browser_user_agent": True, "browser_impersonation": "chrome120"}
+# If a publisher refuses the corpus client, use an official download or a retained copy.
 
 
 def _doc(
@@ -137,7 +134,7 @@ STATES: dict[str, dict[str, Any]] = {
         "publisher": "Colorado Department of Revenue, Taxation Division",
         "index_url": "https://tax.colorado.gov/individual-income-tax-forms",
         "index_document_count": 23,
-        "index_count_method": "unique form links on the Individual Income Tax Forms page (read with a browser user agent)",
+        "index_count_method": "unique form links on the Individual Income Tax Forms page",
         "indexes_for_inflation": False,
         "documents": [
             _doc("us-co", "cdor", "dr-0104ep", document_class="form",
@@ -146,7 +143,6 @@ STATES: dict[str, dict[str, Any]] = {
                  tax_year="2026", subtype="estimated_tax_instructions",
                  authority="Colorado Department of Revenue", index_url="https://tax.colorado.gov/individual-income-tax-forms",
                  publication_date="2025-12-05", amounts=["flat rate (4.4%)", "estimated-tax threshold"],
-                 request=BROWSER_FALLBACK,
                  note="tax.colorado.gov (CloudFront) answers HTTP 403 to the corpus client and serves the file to a Chrome user agent (probed 2026-09-13)."),
         ],
         "notes": "Colorado is a flat 4.4% tax with no indexing; the 2026 DR 0104EP prints the rate.",
@@ -427,7 +423,6 @@ STATES: dict[str, dict[str, Any]] = {
                  authority="Ohio Department of Taxation", index_url="https://tax.ohio.gov/individual/resources/annual-tax-rates",
                  publication_date=None, amounts=["bracket schedule by year (2025 latest: 0% to $26,050, 2.75%, 3.125%)"],
                  extraction={"html_content_selector": "main#odx-main-content"},
-                 request=BROWSER_FALLBACK,
                  note="Latest published year: the page stops at taxable years beginning in 2025. tax.ohio.gov answers the corpus client with HTTP 404 whose body is a '403 Error Page' and serves a Chrome user agent (probed 2026-09-13)."),
         ],
         "notes": "Ohio indexes brackets; no 2026 bracket publication or IT 1040ES 2026 exists on the publisher as of 2026-09-13.",

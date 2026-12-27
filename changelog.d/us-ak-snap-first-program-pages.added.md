@@ -1,0 +1,1 @@
+Add sections 605-6 (categorical eligibility) and 602-2 (resources) of Alaska's SNAP manual as of October 2026 and transmittal 2026-03, and cut Addendum 4 and section 602-4 E by their headings, beside the held rows of the whole pages.

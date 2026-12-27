@@ -148,6 +148,7 @@ def extract_nz_legislation(
     limit: int | None = None,
     publisher_spans: bool = True,
     history_notes: bool = True,
+    own_lines: bool = False,
     table_clauses: Collection[str] = (),
 ) -> NZLegislationExtractReport:
     """Extract NZ PCO XML into normalized corpus artifacts.
@@ -161,6 +162,10 @@ def extract_nz_legislation(
     amendment notes (docs/nz-history-notes.md). Pass ``publisher_spans=False``
     or ``history_notes=False`` only to reproduce the bytes of a scope extracted
     before rows carried them.
+
+    Pass ``own_lines=True`` for a new capture. Without it a heading or label that
+    follows a line starting with "(" is run into that line, as the scopes locked
+    until 2026-12-24 have it (``render_nz_pco_marked_text``).
 
     ``table_clauses`` names schedule provisions that print numbered clauses as
     the rows of one table. Each clause gets a row of its own beside the row of
@@ -176,6 +181,7 @@ def extract_nz_legislation(
         source_dir=source_dir,
         source_pattern=source_pattern,
         limit=limit,
+        own_lines=own_lines,
     )
 
     grouped_records: dict[str, list[ProvisionRecord]] = defaultdict(list)
@@ -200,7 +206,9 @@ def extract_nz_legislation(
         source_key = _source_key(version, document_class, item.relative_name)
         source_sha256 = store.write_bytes(source_artifact_path, item.raw_bytes)
         grouped_sources[document_class][item.relative_name] = source_artifact_path
-        structure = _document_structure(item.current_bytes, table_clauses)
+        structure = _document_structure(
+            item.current_bytes, table_clauses, own_lines=own_lines
+        )
 
         document_record = _document_record(
             legislation,
@@ -610,7 +618,7 @@ def _provision_record(
 
 
 def _document_structure(
-    source_bytes: bytes, table_clauses: Collection[str] = ()
+    source_bytes: bytes, table_clauses: Collection[str] = (), *, own_lines: bool = False
 ) -> _DocumentStructure:
     root = ET.fromstring(source_bytes)
     fragments: list[_StructuralFragment] = []
@@ -632,7 +640,7 @@ def _document_structure(
         )
         parent_map = {child: parent for parent in schedule.iter() for child in list(parent)}
         hierarchy_tags = {"head1", "head2", "part", "subpart"}
-        schedule_rendered = _render_structural_own_body(schedule)
+        schedule_rendered = _render_structural_own_body(schedule, own_lines=own_lines)
         fragment_elements.append(schedule)
         fragments.append(
             _StructuralFragment(
@@ -678,7 +686,7 @@ def _document_structure(
             )
             hierarchy_suffixes[element] = suffix
             hierarchy_levels[element] = parent_level + 1
-            rendered = _render_structural_own_body(element)
+            rendered = _render_structural_own_body(element, own_lines=own_lines)
             fragment_elements.append(element)
             fragments.append(
                 _StructuralFragment(
@@ -985,7 +993,9 @@ def _structural_own_body(element: ET.Element) -> str | None:
     return _render_structural_own_body(element).text or None
 
 
-def _render_structural_own_body(element: ET.Element) -> NZRenderedText:
+def _render_structural_own_body(
+    element: ET.Element, *, own_lines: bool = False
+) -> NZRenderedText:
     """Render only text asserted directly by a schedule hierarchy node.
 
     Parts, subparts, and heads are containers. Their body may contain direct
@@ -1019,6 +1029,7 @@ def _render_structural_own_body(element: ET.Element) -> NZRenderedText:
                         for descendant in node.iter()
                         if descendant is not node and descendant.tag in excluded_subtrees
                     },
+                    own_lines=own_lines,
                 )
             )
             return
@@ -1114,8 +1125,9 @@ def _prepare_sources(
     source_dir: str | Path | None,
     source_pattern: str,
     limit: int | None,
+    own_lines: bool,
 ) -> list[_PreparedLegislation]:
-    converter = NZPCOConverter()
+    converter = NZPCOConverter(own_lines=own_lines)
     prepared: list[_PreparedLegislation] = []
     for source_name, source_bytes in _iter_source_xmls(
         source_xmls=source_xmls,

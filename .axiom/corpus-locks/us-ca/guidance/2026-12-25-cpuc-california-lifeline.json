@@ -1,0 +1,19 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-25-cpuc-california-lifeline",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-25-cpuc-california-lifeline.json", "sha256": "a9669fcf2b714df95636a92e5b0bd068a7d70b6b7bdb5c76a03ff675b7d92dee", "size": 341},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-25-cpuc-california-lifeline.json", "sha256": "2a1ac5c38c8b600bce634d19e0e92c6725316e12d9216958bfb41973d54f26c9", "size": 162070},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-25-cpuc-california-lifeline.jsonl", "sha256": "e471ff312904965bc6c34a04f61d3e43417a55cf5f8d3fbb8ecb170c86e02dfc", "size": 365588},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-california-lifeline-income-limits-2026-2027.pdf", "sha256": "0b3d24eb8f19905592d167d9639a808917dc7850d6c79fe1d35874cf990e757c", "size": 216689},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-decision-25-11-008.pdf", "sha256": "b4caf633d8fc1b80c64df0bdf50167b1396867b14d37dbc94a2c681acd9d1e93", "size": 484399},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-decision-26-10-034-attachment-2.pdf", "sha256": "b93935ad9254125991766ea20e0593022a3ebb63432a2bb6edd8e45f7c18ecf3", "size": 77515},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/official-documents/ca-cpuc-decision-26-10-034.pdf", "sha256": "6467240f0e5c6c8ecc20083048e525c95bf07d3ba4e2876fbc2566355d126a9e", "size": 2674009},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/provenance/ca-cpuc-california-lifeline-income-limits-2026-2027.json", "sha256": "a830479519a46d599ff4d8facf658f619fb35358e9af8002d7b4525689898b78", "size": 888},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/provenance/ca-cpuc-decision-25-11-008.json", "sha256": "3c2b06356c75a01832762786ca34f0761f278bd3373461305c900239347fce96", "size": 657},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/provenance/ca-cpuc-decision-26-10-034-attachment-2.json", "sha256": "0f9eb0b83885910a0a95ad15fec338fd4b589e157b6797858344613399d206b9", "size": 669},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-25-cpuc-california-lifeline/provenance/ca-cpuc-decision-26-10-034.json", "sha256": "2587445979117da7bb73331b35c1411f64b0f7be5efb9b734385b8c01906e746", "size": 658}
+  ]
+}

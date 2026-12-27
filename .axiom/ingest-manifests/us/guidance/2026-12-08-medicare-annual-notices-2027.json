@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-08-medicare-annual-notices-2027.json",
+      "sha256": "04b930b3d781a7e61262a58824c8c77a2dc945f5bdb1cd693944e63f56f4c62f"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-08-medicare-annual-notices-2027.json",
+      "sha256": "d4ea53ad90b1b79ad98198259cb3a4fba8e0066645598fc426c53c5f903949e8"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-08-medicare-annual-notices-2027.jsonl",
+      "sha256": "19315eb7fe1923e5b0bac505a53da1ab48e25aedc9534a1817b740a0c4a734ab"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-08-medicare-annual-notices-2027/official-documents/us-cms-cy2027-part-a-deductible-coinsurance-notice.html",
+      "sha256": "e21af0bcdc9c555ea0a185bf5373f2865b7797bd8fe9cc0d46ab9b56d804b8c2"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-08-medicare-annual-notices-2027/official-documents/us-cms-cy2027-part-a-premiums-notice.html",
+      "sha256": "ed68e76b6b785860bc75f3158b4149f349a2e07f7559621a4124a8192260ed8f"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-08-medicare-annual-notices-2027/official-documents/us-cms-cy2027-part-b-premium-deductible-notice.html",
+      "sha256": "e28836b953e16f0f98f9a29dec6e17ac434f4cd43426987c6b993dc51c28e263"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "aa35c12b7224a894099af17cd9dfedb90d57f1b8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-08-medicare-annual-notices-2027 --manifest manifests/us-cms-annual-notices-2027.yaml (run note: docs/ingest-runs/2026-12-08-series-2027-editions.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-08T20:59:19.147273+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "WlRBZTOQZ56UBCn022/ykYNejgF8MDksvJD1wT9GJKF54+7TuIufQInwTeS6poVetyuVrLlOKAHwygJjsaLNDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-08-medicare-annual-notices-2027"
+}

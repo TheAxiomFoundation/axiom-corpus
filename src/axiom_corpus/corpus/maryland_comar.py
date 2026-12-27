@@ -19,6 +19,7 @@ from lxml import etree
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -28,7 +29,7 @@ MARYLAND_COMAR_BRANCHES_API_URL = (
 )
 MARYLAND_COMAR_HTML_BASE_URL = "https://regs.maryland.gov"
 MARYLAND_COMAR_SOURCE_FORMAT = "maryland-comar-openlaw-xml"
-MARYLAND_COMAR_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+MARYLAND_COMAR_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 _COMAR_ROOT_RELATIVE = PurePosixPath("us/md/exec/comar/index.xml")
 _SOURCE_PREFIX = "maryland-comar-xml"

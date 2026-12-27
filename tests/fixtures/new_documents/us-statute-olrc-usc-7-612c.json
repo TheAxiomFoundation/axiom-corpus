@@ -1,0 +1,40 @@
+{
+  "manifest": "manifests/us-statute-olrc-usc-7-612c.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-olrc-usc-7-612c",
+    "--manifest",
+    "manifests/us-statute-olrc-usc-7-612c.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-us-olrc-usc-7-612c.md",
+  "documents": {
+    "us-usc-7-612c": "us/statute/7/612c"
+  },
+  "scope": "us/statute/2026-12-25-olrc-usc-7-612c",
+  "rows": 40,
+  "provisions_sha256": "b1799444ba3d4aad0ef4cc1d704691db3c5b72610b191102423c35c46d963bc6",
+  "inventory_sha256": "effe59c60945c7efdd3697f4ddc414999a177adf632cee833fcf6d3b1ffc9d8b",
+  "coverage_sha256": "c620262d47584b6762573700092cc3b8e82d1b3926d919ffbdbb9a0a3edef504",
+  "expect": {
+    "us-usc-7-612c": {
+      "text": [
+        "an amount equal to 30 per centum of the gross receipts from duties collected under the customs laws"
+      ],
+      "note-commodity-supplemental-food-program": [
+        "the States shall only provide assistance under the commodity supplemental food program to low-income persons aged 60 and older",
+        "not less than 1 year; but",
+        "not more than 3 years"
+      ],
+      "note-commodity-distribution-program-purchase-of-agricultural": [
+        "the Secretary may, during fiscal years 2008 through 2023, purchase and distribute sufficient agricultural commodities"
+      ],
+      "note-commodity-distribution-reform": [
+        "SEC. 3A. ADVANCE FUNDING FOR STATE OPTION CONTRACTS"
+      ],
+      "note-transfer-of-functions": [
+        "Secretary of Agriculture"
+      ]
+    }
+  }
+}

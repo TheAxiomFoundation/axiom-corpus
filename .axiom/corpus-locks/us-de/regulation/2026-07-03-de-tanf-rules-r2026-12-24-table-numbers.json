@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "regulation",
+  "version": "2026-07-03-de-tanf-rules-r2026-12-24-table-numbers",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers.json", "sha256": "bc016122702067e7c2976de25e9e6b7e6e5e7898df2bec23e02b098c841cbd40", "size": 355},
+    {"path": "data/corpus/inventory/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers.json", "sha256": "cf02cb7fc8fa53d5107d7424434cd7117510da08e9c7a5f19a3e75a6b7d5f323", "size": 54643},
+    {"path": "data/corpus/provisions/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers.jsonl", "sha256": "eeb2b34d788e197553a8f19376308d3fa66247985744f5d64eef7a179828ba10", "size": 131125},
+    {"path": "data/corpus/sources/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers/official-documents/de-dhss-dss-4000-financial-responsibility.pdf", "sha256": "29d869cb8ff534e7cdf47b79ad38fdb54c17662bb7ebe2ac2a239d703b1ed4be", "size": 339265}
+  ]
+}

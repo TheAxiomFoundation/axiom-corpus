@@ -154,11 +154,11 @@ then compare the bytes and extracted text with what the manifest describes.
 Preserve fetched bytes, hashes, final URLs, and retrieval dates; mutable URLs can
 later serve different content.
 
-Committee-management portals may reject ordinary HTTP clients based on browser or
-TLS fingerprints. Set `request.browser_impersonation: true` for those manifest
-documents when the ordinary fetch and browser user-agent fallback do not obtain the
-official file. Do not use impersonation to bypass access controls or to substitute
-a non-official copy.
+Official-document downloads name our own client, including rendered pages.
+Stop on HTTP 403 or 406, a check page, a redirect to a known check host, or an
+empty body. Use another official download or a retained copy with `local_path`. Older manifests hold `browser_impersonation`,
+`browser_impersonation_direct` or `browser_user_agent`, which record how a past
+capture was made; a new download ignores them.
 
 Inspect PDF text before relying on extraction. When the official PDF has a
 defective text layer, retain the official PDF as the source snapshot and add a text

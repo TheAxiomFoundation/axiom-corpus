@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "manual",
+  "version": "2026-12-25-dpa-snap-manual-issue-2026-04",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04.json", "sha256": "8320216734edf86a5fdd1a5f9799a50d49ff8fadd00d1238accee2aab6a464f6", "size": 338},
+    {"path": "data/corpus/inventory/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04.json", "sha256": "fab7ef78d793d6c2184782ea8c678d71dc4d7df9823b64a0b2466e2ce2c85a3a", "size": 7083},
+    {"path": "data/corpus/provisions/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04.jsonl", "sha256": "a786bc3c6a892ec069fbe11099e330dd2227e37194b5f4db292e5e000a208860", "size": 26547},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/official-documents/ak-dpa-snap-602-604-2-e--edition-2026-10.html", "sha256": "23284b576227afda444528a858ac38cb7e35abbaf29b39f3fff8ba78eee98be9", "size": 41757},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/official-documents/ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26.html", "sha256": "309c2b5d767e9096e2f662086e7c5ed265ab5e15d6bee4ac31c9cbb30a83d735", "size": 4290},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/provenance/ak-dpa-snap-602-604-2-e--edition-2026-10.json", "sha256": "3d9670811b24ab5559fa6e99569684ffea5b7c39d6fd7f85cc29ee1a765df70c", "size": 622},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-25-dpa-snap-manual-issue-2026-04/provenance/ak-dpa-snap-transmittals-previous-transmittals-2026-04-10-26.json", "sha256": "dcdc1310defb134bb5222cdee1fadfe952e911754eac9488a478875b94aaee37", "size": 719}
+  ]
+}

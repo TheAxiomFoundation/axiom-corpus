@@ -1,0 +1,41 @@
+{
+  "scope": "us-ar/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ar-manual-snap-fy2027-state-documents.yaml",
+  "rows": 6,
+  "provisions_sha256": "718ccb4318f54deabd332f907601b8f95a730a309f8622955a635a40cc70b7cc",
+  "inventory_sha256": "eeff13274de9fabf776b9bc1ae3e4b0bcc0a313004b321cfb1e2b157f338d1e6",
+  "coverage_sha256": "ee2c68f5cea5704d31f6f1cc48b067f45b9f49dcf87f7d627e7b5de476dcc322",
+  "expect": {
+    "ar-dhs-snap-basis-of-issuance-fy2027-exhibit-a": {
+      "document-1": [
+        "Arkansas Dept. of Human Services – SNAP Basis of Issuance October 2026 – September 2027 Regular Households Household Size Pretest Income Maximum Net Income* Maximum Benefits Minimum Benefits 1 1729 1330 306 25** 2 2345 1804 562 25** 3 2960 2277 808 No Published Minimum 4 3575 2750 1023 5 4191",
+        "18 12197 9384 3887 19 12813 9854 3887 20 13429 10328 3887",
+        "30 19589 15068 3887 Aged / Disabled Households 165% Income**** Household Size Maximum Net Income* Maximum Benefits Minimum Benefits 2152 1 1330 306 25** 2909 2 1804 562 25** 3665 3 2277 808 No Published Minimum 4421 4 2750 1023",
+        "7446 8 4644 1841 8203 9 5118 2066",
+        "24100 30 15068 3887 Regular households must pass the gross income pretest and maximum net income*",
+        "Aged / Disabled households must only pass the maximum net income limit for their household size",
+        "Minimum benefit allotment for a one-or-two-person household is $25** Exhibit A: Non-Categorically Eligible"
+      ]
+    },
+    "ar-dhs-snap-basis-of-issuance-fy2027-exhibit-b": {
+      "document-1": [
+        "Arkansas Dept. of Human Services – SNAP Basis of Issuance October 2026 – September 2027 Household Size Maximum Benefits Minimum Benefits 1 306 25** 2 562 25** 3 808 1 4 1023 1 5 1217 1 6 1463 1 7 1616 1 8 1841 1 9 2066 1",
+        "17 3866 1 18 3887 1 19 3887 1",
+        "30 3887 1 Categorically Eligible Households:",
+        "• Categorically eligible one and two person households are entitled to at least $25.",
+        "will be entitled to benefits of at least $2.00 if the Thrifty Food Plan reduced by 30% of their net income is at least $1.00. $1.00 benefit allotments are automatically rounded to $2.00 before issuance.",
+        "**This minimum applies to households of one or two members. Exhibit B: Categorically Eligible"
+      ]
+    },
+    "ar-dhs-snap-basis-of-issuance-fy2027-appendix-d": {
+      "document-1": [
+        "Arkansas Dept. of Human Services – SNAP Basis of Issuance: October 2026 – September 2027 Type of Deduction Amount Effective Date 1. Earned Income 20% 05/01/1986 2. Standard Deduction (Based on household size) Household size 1 $217 10/01/2026 Household size 2 $217 10/01/2026 Household size 3 $217 10/01/2026 Household size 4 $229 10/01/2026 Household size 5 $268 10/01/2026 Household size 6 and up $308 10/01/2026",
+        "3. Standard Utility Allowance (SUA) $354 10/01/2026 4. Maximum Excess Shelter $769 10/01/2026 5. Standard Medical Deduction $190 10/01/2024 6. Basic Utility Allowance (BUA) $284 10/01/2026 7. Homeless Living Allowance (HLA) $205.66 10/01/2026 8. Telephone Standard $53 10/01/2026",
+        "SSI Only – Individual $994 01/01/2026 SSI Only – Couple $1491 01/01/2026",
+        "All households $5,500) for 12 months (after 12 months, see amounts below). o This limit can only be given for 12 months in a 5-year period.",
+        "Households with at least one member who is 60 years of age or older or is disabled $4,750. • All other households $3,000.",
+        "(Part B Only): $185 Current Medicare Premium (Part D Only): $46.50"
+      ]
+    }
+  }
+}

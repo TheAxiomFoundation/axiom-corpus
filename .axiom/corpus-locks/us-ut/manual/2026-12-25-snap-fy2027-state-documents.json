@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ut",
+  "document_class": "manual",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ut/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "b6308305b24289b700666b2e6c0e405a727a023fc9cefe8702e86ccaa33e6610", "size": 336},
+    {"path": "data/corpus/inventory/us-ut/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "ce858e153fd176c69ea7368d6ccdee0da95d6aa718f40fa5fcd66d2fb9d5e1f5", "size": 6599},
+    {"path": "data/corpus/provisions/us-ut/manual/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "8fae14b6ec84b3d34cdb2823dbb3d895932c6bb5cf2ae1cb36439d4892179f8a", "size": 8230},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m--edition-2026-10.html", "sha256": "a097e99d12d4c8830b969232d1e496a9b5938d7360a6534448651a07831a246f", "size": 42351},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-25-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-2-snap-monthly-income-limits-and-m--edition-2026-10.json", "sha256": "56a7b51b66297abce3d862ebebc9cc21ea649dae3906f903817b1b004246756c", "size": 1089}
+  ]
+}

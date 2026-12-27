@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-25-state-snap-pages`: the 1,020 scopes of `us-rulespec-2026-12-25-state-medicaid-chip` and eight more, with October 2026 SNAP pages of Arizona, California, Colorado, New Hampshire, Tennessee, Utah and Vermont.

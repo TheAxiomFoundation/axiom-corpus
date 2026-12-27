@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "77c53316f701384c554f051c2e315891bccec5a3be3415b7cbf0ddcde2040602"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "c1e0136e5b4e079ab2d512f906a18703b946ce8a95ca3caa96d9cc470aa54cab"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "1d90e64e56867a2a2784b9caeac149bd4dc85816e74090534babb1112991e4cc"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.html",
+      "sha256": "1afa0b0345be01045af0093e45cf8b66d051a1144dcf5f745bb9b56db63de7dd"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/official-documents/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.html",
+      "sha256": "f08744ef8a189534f739c915292288f4a60e59fa7a79ec0b7b87ea25efd1ea06"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/provenance/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.json",
+      "sha256": "4ae4f7085c5c1ba42c97287c618f291811a08a46267a330cd6df22ff7025c98c"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents/provenance/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.json",
+      "sha256": "e97a8dbb38b5121ca4d12799ccae1bcec73ffb5e02ee6560f3cd8277fb38f33e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-vt-manual-snap-fy2027-state-documents-2026-12-26.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-vt.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 52,
+    "missing_count": 0,
+    "provision_count": 52,
+    "source_count": 52
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:32:25.642514+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xL3GmJfBrDP8MEofYU5xR/ZuK2QsshoPeD+PalV+K0HcpqaJeFRj4gad9tb/qWiGwoqLUMSXjaQCuG0CKqqqAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

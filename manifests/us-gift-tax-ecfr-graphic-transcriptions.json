@@ -1,0 +1,28 @@
+{
+  "graphics": {
+    "ER07JN23.016": {
+      "sha256": "de458cccce911288162ba3685aedbf2279378797f6fc9e93a9f3bba32089055c",
+      "text": "D_x = v^x · l_x; N_(x+1) = Σ(t=1 to ∞) D_(x+t); M_x = Σ(t=0 to ∞) v^(x+t+1) · d_(x+t); N̊_x = N_(x+1) + (1/2) M_x; M̄_x = (1 + i/2) · M_x; where: i = the applicable interest rate under Section 7520 of the Internal Revenue Code; v = 1 / (1 + i); d_x = l_x - l_(x+1); x = is the age of the measuring life (determined as age at nearest birthday); and l_x = the number associated with age x as set forth in the prescribed mortality table, representing the number of persons alive at age x."
+    },
+    "ER07JN23.017": {
+      "sha256": "648f6abf8d2d31e5370272dcd7edd55ed48ec0bf2d98ec418ae5e34dccd145bc",
+      "text": "A. Initial age | 60; B. Plus: Term of years | 10; C. Sum (Terminal age) | 70; D. N̊_x factor, Table H(2.8), age 60 | 271,994.30; E. Less: N̊_x factor, Table H(2.8), age 70 | 133,677.80; F. Difference | 138,316.50; G. D_x factor, Table H(2.8), age 60 | 16,911.03; H. Required Annuity Factor: F / G | 8.1791; I. Table K factor, semiannual payments at 2.8% | 1.0070; J. Annual Annuity Amount | $10,000; K. Present value of retained interest: H x I x J | $82,363.54"
+    },
+    "ER07JN23.018": {
+      "sha256": "be553c5696e0d26ba47ca3f8728da774623b7870ecdd691de352584f7b628a4a",
+      "text": "ᵘD_x = ᵘv^x · l_x; ᵘN_(x+1) = Σ(t=1 to ∞) ᵘD_(x+t); ᵘM_x = Σ(t=0 to ∞) ᵘv^(x+t+1) · d_(x+t); ᵘN̊_x = ᵘN_(x+1) + (1/2) ᵘM_x; ᵘM̄_x = (1 + ᵘi/2) · ᵘM_x; where: r = the adjusted payout rate; ᵘv = 1 - r; ᵘi = r / (1 - r); d_x = l_x - l_(x+1); x = is the age of the measuring life (determined as age at nearest birthday); and l_x = the number associated with age x as set forth in the prescribed mortality table, representing the number of persons alive at age x."
+    },
+    "ER07JN23.019": {
+      "sha256": "eb06544a136d1cc8d438dd76e65b570690d7b4ead69ef0d228f8c39191fe8bb8",
+      "text": "A. Initial age | 60; B. Plus: Term of years | 10; C. Sum (Terminal age) | 70"
+    },
+    "ER07JN23.020": {
+      "sha256": "bca8b653b260ef7f7329fa9751a9e0ac925c7699543ce7625162d70079c2d330",
+      "text": "D. Payout Rate | 4.80% | 5.00%; E. Equivalent Interest Rate Factor: D / (1 - D) | 0.05042 | 0.05263; F. ᵘN̊_x factor, Table Z, age 60 | 58,509.09 | 50,451.77; G. Less: ᵘN̊_x factor, TableZ, age 70 | 24,541.74 | 20,823.44; H. Difference | 33,967.35 | 29,628.33; I. ᵘD_x factor, Table Z, age 60 | 4,634.189 | 4,084.822; J. Intermediate Factor: H / I | 7.32973 | 7.25327; K. Payout Interest Factor: E x J | 0.36956 | 0.38174"
+    },
+    "ER07JN23.021": {
+      "sha256": "0f5b4965a6742eeedc025e32ec2640806e1e911929bdfc94ad3feb2014962960",
+      "text": "L. Payout Interest Factor at 5.00% | 0.38174; M. Less: Payout Interest Factor at 4.8% | 0.36956; N. Difference: L - M | 0.01218; O. Adjusted Payout Rate | 4.876%; P. Interpolation Adjustment: (5.00% - 4.876%) / (5.00% - 4.80%) = z / 0.01218; ((5.00% - 4.876%) / (5.00% - 4.80%)) · 0.01218 = z = 0.00755; Q. Payout Interest Factor at 5.00% | 0.38174; R. Less: Interpolation Adjustment z | 0.00755; S. Interpolated Payout Interest Factor: Q - R | 0.37419; T. Amount Transferred | $100,000; U. Present Value of Retained Payout Interest: S x T | $37,419"
+    }
+  }
+}

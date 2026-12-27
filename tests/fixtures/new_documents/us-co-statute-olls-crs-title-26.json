@@ -1,0 +1,42 @@
+{
+  "manifest": "manifests/us-co-olls-crs-title-26.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-olls-crs-title-26",
+    "--manifest",
+    "manifests/us-co-olls-crs-title-26.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-us-co-olls-crs-title-26.md",
+  "documents": {
+    "us-co-crs-2026-title-26": "us-co/statute/26"
+  },
+  "scope": "us-co/statute/2026-12-25-olls-crs-title-26",
+  "rows": 624,
+  "provisions_sha256": "ea928aef4ff5f89b268f6124285a65e112ed19163689313a80f2411bf59d1b5e",
+  "inventory_sha256": "41f52d7636a7c997454135dc153a4e157436e043cd1e85a4236b992546e24594",
+  "coverage_sha256": "7483dbb5c57c81625dbb2fc00b89b930191da220bf95951b4e19c18fe337ec76",
+  "expect": {
+    "us-co-crs-2026-title-26": {
+      "title-26": [
+        "HUMAN SERVICES CODE",
+        "Art. 2. Public Assistance, 26-2-101 to 26-2-1104."
+      ],
+      "article-2": [
+        "PART 7 COLORADO WORKS PROGRAM"
+      ],
+      "26-2-111": [
+        "has attained the age of sixty years or more, and meets the resource eligibility requirements of the federal supplemental security income program"
+      ],
+      "26-2-114": [
+        "The basic minimum award payable to those persons qualified to receive an old age pension shall be one hundred dollars monthly"
+      ],
+      "26-2-111.5": [
+        "The state department shall require old age pension applicants or recipients who may be eligible for supplemental security income"
+      ],
+      "26-25-108": [
+        "Source:"
+      ]
+    }
+  }
+}

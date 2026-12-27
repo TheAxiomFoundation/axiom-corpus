@@ -1,0 +1,20 @@
+version: 2026-12-25-curb-lifeline
+documents:
+- source_id: ks-curb-lifeline-program-affordable-connectivity-program
+  jurisdiction: us-ks
+  document_class: guidance
+  citation_path: us-ks/guidance/curb/lifeline-program-affordable-connectivity-program
+  title: 'Kansas Citizens'' Utility Ratepayer Board: Lifeline Program/Affordable Connectivity Program (sheet with 2022 income guidelines)'
+  source_url: https://www.curb.kansas.gov/Lifeline_Program_Affordable%20Connectivity%20Program%202023_02232023.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-12-25'
+  local_path: ../data/corpus/sources/us-ks/guidance/2026-12-25-curb-lifeline/official-documents/ks-curb-lifeline-program-affordable-connectivity-program.pdf
+  metadata:
+    primary_source: true
+    source_authority: Kansas Citizens' Utility Ratepayer Board
+    document_subtype: consumer_information_sheet
+    edition: No edition or date printed; both tables are headed 2022
+    expression_date_note: 'The sheet prints no date, so expression_date is the day of the capture. Its two income tables are headed 2022, and the file says of itself that it was made on 2023-02-23. It is an old summary: the state discount of $7.77 needs the order of the Kansas Corporation Commission that sets it.'
+    source_last_modified: '2026-01-20'
+    source_sha256: ec47ff38b85f64b390c2a4ac42dc12458e25a7292ea56bc0e1533cbeb980e857

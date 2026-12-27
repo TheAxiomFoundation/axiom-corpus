@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/statute/2026-12-25-co-general-assembly-school-meals.json",
+      "sha256": "b2cd24fe6fc69263a9e2eeb50c959e9f5c8579267ad1b9ca71329def724bf13d"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/statute/2026-12-25-co-general-assembly-school-meals.json",
+      "sha256": "7ecfa94835fd7d96189e75a73f69c4541717c245c627415e45115ab06f31badf"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/statute/2026-12-25-co-general-assembly-school-meals.jsonl",
+      "sha256": "f06b591bf20c12e75cf1cc1db021f7468c403d8b1e75a5b4dd3e45bff992ef55"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-25-co-general-assembly-school-meals/official-documents/us-co-statute-session-laws-2025-sb25b-003.pdf",
+      "sha256": "1577a5b3687b1bbdc6cc641701590feecfcc0d714638c31c098670ed9ede960a"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-25-co-general-assembly-school-meals/provenance/us-co-statute-session-laws-2025-sb25b-003.json",
+      "sha256": "12fbb596ccf42ed3e7c485640c28a5ca6cbbd540ae084f4c2b38ec3f112302f5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8eff3ce944e490c4c43de6ae262c3ecc87fa82be",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_co_sb25b_003_session_law (run note: docs/ingest-runs/2026-12-25-co-school-meals.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T12:34:35.182506+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "n0dH6dHQoR1K3skkh9IRao4oSl/04KZWB2iMhSYn56BRTtkdv0lLxKCXTjfCyYpwsi9H+2UBXwzxay7L25zBAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-co-general-assembly-school-meals"
+}

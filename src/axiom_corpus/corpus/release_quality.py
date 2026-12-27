@@ -594,12 +594,89 @@ def _citation_uniqueness_grandfathered(release: ReleaseManifest) -> bool:
     return expected is not None and selector_sha256(release) == expected
 
 
+_BILL_TEXT_FORMAT = "axiom-bills-diff-current-text"
+# The selectors of 2026-12-24 that select a bill comparison. Two scopes hold such
+# rows, found by searching the provisions of every federal statute scope that a
+# tracked selector selects: 2026-07-15-hr6644-current-law-r2026-07-18-dedup and
+# 2026-07-15-hr6644-current-law-r2026-07-19-expression-date. These are the
+# digests of every tracked selector with one of them. Later selectors get no pin.
+_HISTORICAL_STATUTE_SELECTORS = {
+    "a4fe7b185967413eb5fd947638aee40a1bd87a4baa91e2fdd298129c2eddddb8",  # us-rulespec-2026-07-17-pit-recovery
+    "8e3919eacc86fe4c092f6a1a5d1c5d35cacd3bac461337590a63372c2e789311",  # us-rulespec-2026-07-18
+    "79c091b4501eecb2996936ba51c87955f89460d9e3690b0fde88c30742547e9d",  # us-rulespec-2026-07-19
+    "6b18a3e3842b5cfa0736fc0352fada4d07d2417912383e0847b84a1e121552d6",  # us-rulespec-2026-07-19-dedup
+    "b8f41849f54c056c7072f2ac929b76e41b93889a7efda1e45d542d8e2322fb0c",  # us-rulespec-2026-07-21-az-140es-current
+    "8c169ebfa546c6aa83e49a1f4ce1146f4983a5f28dd2e9e4c48f185ebe7c6ba7",  # us-rulespec-2026-07-21-ga-pit-current
+    "f30c103c78522345e16c5c187d28eac77f68e74582b5ed56ec4acf158927a898",  # us-rulespec-2026-07-21-ks-k40es-current
+    "2c029e37a1057128d23ea79d96c8598c21a4693fc2817b5ffa0941628a2653d1",  # us-rulespec-2026-07-21-mi-pit-current
+    "ada56e6bc50d5c96714a80b7f4bdab0bc68c5cfda2505709490f8a1271c195c5",  # us-rulespec-2026-07-21-oh-hb96-current
+    "c164a21c26efbe833502df407794775bdfee357a1b621617801490aeea57efa0",  # us-rulespec-2026-07-21-pa-pit-current
+    "2edc30670f498a7f56b74024023c032f0e834643d6483bbd48fb11830f946d67",  # us-rulespec-2026-07-22-current
+    "18211b6f6b23fb698994abfa2726d7e483ba97c9315814bb87788996b891441e",  # us-rulespec-2026-07-22-current-la-status-fix
+    "0f7cf5d64b70e31717b4314fc2eaf337f8a75191a32e7e1df90206f3f722b57e",  # us-rulespec-2026-07-22-hi-capital-gain-current
+    "4303778fbe9434951e5943336728eba5dd5aa09250a76ebdea4f54963eab6e05",  # us-rulespec-2026-07-24-cms-435-correction
+    "9a2ee8b142c4ab19b66386536971425ac72e59f4a46d168914dafb5918246d25",  # us-rulespec-2026-07-24-cms-435-correction-immutable-scopes
+    "0faa8c72b41c3824a5b6ff89247f1dcb4a8e3bf6bd7366d1f3274c6fa17286cf",  # us-rulespec-2026-07-24-sc-act110-current
+    "ff442cae483bca2fe0d94ec0724c02b5157fae0cb2339ebf955d4df1fdf4a3d9",  # us-rulespec-2026-07-24-snap-cms-pit-union
+    "7ea1b61e956bb2e4ee8ac286fe7f534786f8b524dab3f5888a6c5180205853b2",  # us-rulespec-2026-07-31-idaho-statutes-current
+    "700f831ff225df410c389e2edb075ff911c7711feccf0410ec32d3bfef45e238",  # us-rulespec-2026-08-03-ecps-pit-tariff-union
+    "1b88863f0e6f09c3383e0572666da892d49125f34bda5088bd90a6706d8b37fd",  # us-rulespec-2026-08-08-obbb-alien-snap
+    "e8a66545095eff763e7e1dab473c9848e62a0407b83421bb0e879009e78a7fd9",  # us-rulespec-2026-08-09-cutover-surface-union
+    "56ec2f9b1996c2eae16a96e9b5254bb93ab5fa6329bc78be12d6ea24c8bdf9ed",  # us-rulespec-2026-08-23-canada-338-suspension-union
+    "aea3024644ff8c10cd1f7fabf757ece448ad2913d4120ea52c89e9f0ca1432a3",  # us-rulespec-2026-09-11-program-ingestion-union
+    "5e8e4953f0baf19a94b382d03a814d7b79607efe8c2643fe5c1fd4451b0125f8",  # us-rulespec-2026-09-13-cms-state-plans-union
+    "eb691d4f9b9d7df880e9664a455afab1f633958ee8a73d38fb8e3d84472a0166",  # us-rulespec-2026-09-13-federal-and-plans-union
+    "086bcb91fcbfac0331f8d40770807de8b0c0e92feed8292be42e0b806b57329d",  # us-rulespec-2026-09-13-followup-union
+    "d99adb00743236d6c7f12d0fb6053802cdddaa84b217eff142638916be08bc00",  # us-rulespec-2026-09-14-wave4-r2-union
+    "94662bac62375fda96c47e64b9ffe8e1782d01bb1630b679690e1be2a931c25b",  # us-rulespec-2026-09-14-wave4-union
+    "24af198531138cf3d8f0828a3fea221b7ed6e3afdc2f57a4b35a7e6ded30d639",  # us-rulespec-2026-09-24-irs-sales-tax-tables-union
+    "89ea3de4e2312473bbf992195b3d995e375d6014e03f78c02b8b66e28c20c5f0",  # us-rulespec-2026-09-24-snap-fy2027-cola
+    "079fea859a426de8a85474a767fb6e7f3058939820d9d2fbf8908bdbad3a5af4",  # us-rulespec-2026-10-07-w6-bundle-gaps-union
+    "aaa43893d846a829d897db199e4e34b372c9919e52d4c765640c1ded27a28db5",  # us-rulespec-2026-10-09-az-des-ece-dated
+    "b9fdf61c5c5c5ffdccd85fecdbf025e19d56b3ef3a9fb99c9a05f0773a771d5e",  # us-rulespec-2026-10-11-w5-remainder-union
+    "39ccd66c6803fb784a42c39d8f5e5a9d895e3993e61d9cf2fceafda31ab722b3",  # us-rulespec-2026-10-12-w5-benefits-union
+    "acdd6106f82490f6a9827b97943600321003125254c5ebfa42b635295e7208ed",  # us-rulespec-2026-10-13-snap-fy2026-memo-source-corrected
+    "c09b3bbc62b9134612eb2ec1bb8bb90042da57cd5f6058f61408701674e38620",  # us-rulespec-2026-10-13-w7-bundle-gaps-union
+    "8395fecaf863bc7e839a10808160bc3ac93048193cee55b14d2426446ed81519",  # us-rulespec-2026-10-16-snap-abawd-memo-source-corrected
+    "002113b75208226f3d57a2e52cdfd0836f5f311f0db3cab3014452a5ea1a3e7a",  # us-rulespec-2026-10-20-fs-pilot-reg-e-f
+    "af8622c3960b7d9d693020fe6393cf9de5fa21608f49117d5417c55b8e1b24e7",  # us-rulespec-2026-10-22-ca-concurrent-versions
+    "0a7bbd78608da08d9a1b3572719d2190f843bd3780d1b59c29b5989d82740793",  # us-rulespec-2026-10-23-ks-liheap
+    "642d9a8dcb84ad6cba16c75bb4adf005a99daac62d7805d6b9f29bd30dd8a9da",  # us-rulespec-2026-10-25-mt-separate-filing
+    "51c4f297bfcce6f4e54b74c47a07ff8d438076d21f94d2b4ea8a357f0567f755",  # us-rulespec-2026-10-25-nyc-ch127-title-52
+    "4fce914c090b565ccc5eae0780050a04c299bb9dead043bc0f6edf0550ba9c92",  # us-rulespec-2026-10-25-ssi-poms-public-laws
+    "c8f901852f437b64175224913893c3e313ed29d969a323795de76779b395c4ff",  # us-rulespec-2026-10-27-ks-liheap
+    "444c008bdf2afeb149d9f392f0ad64d86f460f2ba69aebc8861f37d87bd48bcb",  # us-rulespec-2026-10-29-ecfr-section-text
+    "811d8842d794697389198d187c15e4e05b683f4aa5d9b39d301b7709aa80ec8f",  # us-rulespec-2026-11-11-cms-w6-federal-guidance
+    "599c335a2aa03b685cb4075e1403c7fe25fcd62666cf7ab911962d25f6e4848b",  # us-rulespec-2026-11-14-cms-smd-26-006
+    "5911edf2f757cf4776c019cbb1eeb350b9578c094af26158bbbaa4794b482bba",  # us-rulespec-2026-11-24-tier1-source-text
+    "db1d3ebae8b092185b74321318a8f2784a888c1b7d8dd0cf9d6cce7cbfd0859e",  # us-rulespec-2026-11-26-medicaid-ce-line-structure
+    "ce7bc6514505d6e53aa3f42359c1d10ad556da9d990dd748d08af7c6f88c0572",  # us-rulespec-2026-12-05-ecfr-273-paragraphs
+    "30b2f1aeed0393891e1c361582204f6992d817a61b3575f85f4126b7a7b92254",  # us-rulespec-2026-12-08-az-des-ece-standards
+    "dc6dc4c4ba89c21c55cbbf0cc8b5366e6bb627ca53df35a51d6d5150f4d19e47",  # us-rulespec-2026-12-09-co-ccap-mn-msa
+    "8acb6c0ba6c3db52a2cb89b47a212c86817607ba2c3e3639bf22e2b79ac042d9",  # us-rulespec-2026-12-15-ecfr-273-4-stored-text
+    "ee4bbe89fd65355ea5ddd356d28815e5e87c3bcb729cdc51ae21d478c6c9c99c",  # us-rulespec-2026-12-19-trust-income-tax
+    "4459fad143394cdede1ab96b332dca18d1675378c117a331787341d845809346",  # us-rulespec-2026-12-20-ui-hhapi
+    "8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b",  # us-rulespec-2026-12-22-tier1-hhapi-gaps
+    "b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532",  # us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+    "490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318",  # us-rulespec-2026-12-23-trust-income-tax-sections
+    "ccb387af83192732ae443d3cdf14be0a86e9f4ddf940d6e3d8378d5937335942",  # us-rulespec-2026-12-24-trust-income-tax-sources
+    "a6cf4246cd1e68353edaa8e72bcbf077f38e891f3f49fb0681ffdac46483a168",  # us-rulespec-2026-12-25-student-loans
+    "767351deccf2503ca72bf74ff43677dad4e6e7b5519182120f0070e0fd5ac749",  # us-rulespec-2026-12-25-table-numbers
+    "1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a",  # us-rulespec-snap-2026-07-21
+}
+
+
+def _bill_text_grandfathered(release: ReleaseManifest) -> bool:
+    return selector_sha256(release) in _HISTORICAL_STATUTE_SELECTORS
+
+
 class _ScopeCitations(NamedTuple):
     """A scope's citation paths, in file order, and, for a scope of a pair a
     release layers, the navigation parent of each path."""
 
     paths: list[str]
     parents: dict[str, str | None] | None
+    bill_text: bool
 
 
 def _scope_citations(
@@ -608,16 +685,54 @@ def _scope_citations(
     """A scope's citation paths (and parents when ``keep_parents``), or None
     when its provisions do not parse (``_validate_scope`` reports that, once)."""
     path = store.provisions_path(scope.jurisdiction, scope.document_class, scope.version)
+    paths: list[str] = []
+    entries: list[tuple[str, str | None]] = []
+    bill_text = False
     try:
-        if not keep_parents:
-            return _ScopeCitations([record.citation_path for record in iter_provisions(path)], None)
-        entries = [
-            (record.citation_path, record.parent_citation_path)
-            for record in iter_provisions(path)
-        ]
+        for record in iter_provisions(path):
+            paths.append(record.citation_path)
+            if keep_parents:
+                entries.append((record.citation_path, record.parent_citation_path))
+            if record.source_format == _BILL_TEXT_FORMAT:
+                bill_text = True
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
         return None
-    return _ScopeCitations([path for path, _parent in entries], scope_parent_paths(entries))
+    return _ScopeCitations(paths, scope_parent_paths(entries) if keep_parents else None, bill_text)
+
+
+def _report_bill_text(scope: ReleaseScope, path: Path, collector: _IssueCollector) -> None:
+    collector.add(
+        "error",
+        "bill_comparison_text",
+        f"Replace {_BILL_TEXT_FORMAT} with official statute text",
+        scope=scope,
+        path=path,
+    )
+
+
+def _check_remote_statute_source(
+    store: CorpusArtifactStore, scope: ReleaseScope, collector: _IssueCollector
+) -> None:
+    """Search a statute scope that R2 holds whole for bill comparison text.
+
+    Such a scope skips the deep checks when any of its three local files is
+    absent. Its provisions are read here if they are present. If they are
+    absent, only a federal scope is refused.
+    """
+    path = store.provisions_path(*scope.key)
+    if not path.is_file() and scope.jurisdiction != "us":
+        return
+    found = _scope_citations(store, scope, keep_parents=False) if path.is_file() else None
+    if found is None or not found.paths:
+        collector.add(
+            "error",
+            "statute_source_unverified",
+            "Readable local provisions are required to exclude bill comparison text",
+            scope=scope,
+            path=path,
+        )
+    elif found.bill_text:
+        _report_bill_text(scope, path, collector)
 
 
 def _check_release_citation_uniqueness(
@@ -632,7 +747,7 @@ def _check_release_citation_uniqueness(
 ) -> None:
     """Report a citation path that two scopes of a profiled release both carry.
 
-    This is the only release-wide provision check: parent integrity is
+    The same scan checks statute sources for bill comparisons. Parent integrity is
     scope-local (Supabase derives versioned parent UUIDs, so a parent found only
     in another scope cannot satisfy a scope's foreign key; see
     ``missing_parent_citation``). Parsing errors remain owned by
@@ -650,8 +765,11 @@ def _check_release_citation_uniqueness(
     asked); by default they are read from the scope's provisions.
     """
     owners = _LayeredCitationOwners()
+    historical = _bill_text_grandfathered(release)
     for scope in release.scopes:
         if _scope_has_remote_artifacts(scope, artifact_rows):
+            if scope.document_class == "statute" and not historical:
+                _check_remote_statute_source(store, scope, collector)
             if require_unique:
                 collector.add(
                     "error",
@@ -672,6 +790,8 @@ def _check_release_citation_uniqueness(
         )
         if scope_citations is None:
             continue
+        if scope.document_class == "statute" and scope_citations.bill_text and not historical:
+            _report_bill_text(scope, path, collector)
         if layered_parents is not None and keep_parents:
             assert scope_citations.parents is not None
             layered_parents.record(scope, scope_citations.parents)
