@@ -3550,9 +3550,15 @@ def _extract_numbered_pdf_section_blocks(
 
 
 def _extract_labeled_pdf_section_blocks(
-    content: bytes, *, extraction: dict[str, Any]
+    content: bytes,
+    *,
+    extraction: dict[str, Any],
+    read: list[tuple[str, int]] | None = None,
 ) -> tuple[_DocumentBlock, ...]:
-    """Extract PDFs whose top-level sections begin with stable labels."""
+    """Extract PDFs whose top-level sections begin with stable labels.
+
+    ``read`` takes up the headings and the lines of the sections, each with its page.
+    """
     heading_pattern = extraction.get("section_heading_pattern")
     label_pattern = extraction.get("section_label_pattern")
     if heading_pattern is None and label_pattern is None:
@@ -3637,6 +3643,7 @@ def _extract_labeled_pdf_section_blocks(
     current_body_pages: list[int] = []
     current_start_page: int | None = None
     index = 0
+    read = [] if read is None else read
 
     def is_table_row(line_index: int) -> bool:
         """A row of a ruled table is text of its section, never a part of a heading."""
@@ -3705,6 +3712,8 @@ def _extract_labeled_pdf_section_blocks(
             return
         pages = current_body_pages or [current_start_page]
         body = section_text(current_body)
+        read.append((f"section {current_heading}", current_start_page))
+        read.extend(zip(current_body, current_body_pages, strict=True))
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -3944,7 +3953,38 @@ def _extract_labeled_pdf_section_blocks(
             "reserved_section_labels matched no section label: "
             + ", ".join(repr(label) for label in unmatched_reserved)
         )
+    if "place_ruled_tables" in extraction:
+        _check_that_only_tables_moved(content, extraction, read)
     return tuple(sections)
+
+
+def _check_that_only_tables_moved(
+    content: bytes, extraction: dict[str, Any], placed: list[tuple[str, int]]
+) -> None:
+    """Read the PDF again without ``place_ruled_tables`` and compare the two.
+
+    A table in its place can change what the reader makes of the lines around it, for
+    example what it takes for a running header or for the rest of a title. Only the table
+    rows may stand elsewhere: the sections, and the lines of text in them, are the same.
+    """
+    drawn: list[tuple[str, int]] = []
+    without = {key: value for key, value in extraction.items() if key != "place_ruled_tables"}
+    try:
+        _extract_labeled_pdf_section_blocks(content, extraction=without, read=drawn)
+    except ValueError as error:
+        raise ValueError(f"in the second reading, without place_ruled_tables: {error}") from error
+    text, text_drawn, rows, rows_drawn = (
+        [line for line in read if isinstance(line[0], _PdfTableRow) is is_row]
+        for is_row in (False, True)
+        for read in (placed, drawn)
+    )
+    pairs = [*zip_longest(text, text_drawn), *zip_longest(sorted(rows), sorted(rows_drawn))]
+    for with_places, without_places in pairs:
+        if with_places != without_places:
+            raise ValueError(
+                "place_ruled_tables changes more than the place of the tables. The first "
+                f"difference, with the page: {with_places!r} instead of {without_places!r}"
+            )
 
 
 def _extract_docx_blocks(
@@ -5109,10 +5149,13 @@ def _with_ruled_table_rows(
     number = page.number + 1
     fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
     rows: list[list[Any]] = []
-    for table in page.find_tables(strategy="lines_strict").tables:
+    table_of_row: list[int] = []
+    tables = page.find_tables(strategy="lines_strict").tables
+    for table_number, table in enumerate(tables):
         for row in table.rows:
             if any(cell is None for cell in row.cells):
                 raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
+            table_of_row.append(table_number)
             rows.append(sorted((fitz.Rect(cell) for cell in row.cells), key=lambda cell: cell.x0))
 
     words_by_line: dict[tuple[int, int], list[Any]] = {}
@@ -5151,7 +5194,7 @@ def _with_ruled_table_rows(
         placed.append((owners.pop(), line, cells))
 
     result: list[_PdfLine] = []
-    written: set[int] = set()
+    written: list[int] = []
     for row_number, group in groupby(placed, key=lambda item: item[0]):
         items = list(group)
         if row_number is None:
@@ -5162,7 +5205,7 @@ def _with_ruled_table_rows(
                 f"PDF page {number}: ruled_table_rows found a table row drawn in pieces: "
                 f"{items[0][1].text!r}"
             )
-        written.add(row_number)
+        written.append(row_number)
         texts: list[str] = []
         for column in range(len(rows[row_number])):
             cell_lines = [" ".join(cells[column]) for _row, _line, cells in items if column in cells]
@@ -5185,6 +5228,70 @@ def _with_ruled_table_rows(
                 else None,
             )
         )
+    places = _ruled_table_places(extraction).get(number)
+    if places and written:
+        if missing := set(range(len(tables))) - {table_of_row[row] for row in written}:
+            raise ValueError(
+                f"PDF page {number}: place_ruled_tables needs a row of its own in each table, "
+                f"but {len(missing)} of the {len(tables)} tables found have none"
+            )
+        return _with_tables_in_place(
+            result, [table_of_row[row] for row in written], places, page_number=number
+        )
+    return tuple(result)
+
+
+def _with_tables_in_place(
+    lines: list[_PdfLine],
+    table_of_row: list[int],
+    places: list[tuple[str, str, str | None]],
+    *,
+    page_number: int,
+) -> tuple[_PdfLine, ...]:
+    """Put each table between the two lines of text that the manifest names for it.
+
+    ``table_of_row`` has the table of each table row in ``lines``. ``places`` has for each
+    table its last row, by which the manifest names it, and the two lines, in the order in
+    which the page draws the tables. None stands for the end of the page. Nothing here
+    judges whether a place is right: whoever writes the manifest has read the page.
+    """
+    text = [line for line in lines if not isinstance(line.text, _PdfTableRow)]
+    rows = [line for line in lines if isinstance(line.text, _PdfTableRow)]
+    tables: dict[int, list[_PdfLine]] = {}
+    for table, row in zip(table_of_row, rows, strict=True):
+        tables.setdefault(table, []).append(row)
+    named = [last_row for last_row, _after, _before in places]
+    last_rows = [table[-1].text for table in tables.values()]
+    if named != last_rows:
+        raise ValueError(
+            f"PDF page {page_number}: place_ruled_tables names tables that end with {named!r}, "
+            f"but the page has tables that end with {last_rows!r}"
+        )
+    if len(set(last_rows)) != len(last_rows):
+        raise ValueError(
+            f"PDF page {page_number}: place_ruled_tables cannot tell tables apart that end "
+            f"with the same row: {last_rows!r}"
+        )
+    printed: list[str | None] = [*(line.text for line in text), None]
+    tables_before: dict[int, list[_PdfLine]] = {}
+    for (_last_row, after, before), table_rows in zip(places, tables.values(), strict=True):
+        for line in (after, before):
+            if printed.count(line) != 1:
+                raise ValueError(
+                    f"PDF page {page_number}: place_ruled_tables needs a line of text that "
+                    f"stands on the page once, not {printed.count(line)} times: {line!r}"
+                )
+        place = printed.index(before)
+        if printed.index(after) + 1 != place:
+            raise ValueError(
+                f"PDF page {page_number}: place_ruled_tables needs two lines that follow one "
+                f"another: {after!r}, {before!r}"
+            )
+        tables_before.setdefault(place, []).extend(table_rows)
+    result: list[_PdfLine] = []
+    for place in range(len(printed)):
+        result.extend(tables_before.get(place, []))
+        result.extend(text[place : place + 1])
     return tuple(result)
 
 
@@ -8250,6 +8357,8 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     """
     value = extraction.get("ruled_table_rows")
     if value is None:
+        if "place_ruled_tables" in extraction:
+            raise ValueError("place_ruled_tables needs ruled_table_rows")
         return frozenset()
     if not supported:
         raise ValueError("ruled_table_rows supports only PDF labeled_sections")
@@ -8275,6 +8384,37 @@ def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozen
     if unsupported:
         raise ValueError(f"ruled_table_rows does not support {', '.join(unsupported)}")
     return frozenset(value)
+
+
+def _ruled_table_places(
+    extraction: dict[str, Any],
+) -> dict[int, list[tuple[str, str, str | None]]]:
+    """For each page of ``place_ruled_tables``, each table's last row and its two lines."""
+    if "place_ruled_tables" not in extraction:
+        return {}
+    value = extraction["place_ruled_tables"]
+    if not isinstance(value, list) or not value:
+        raise ValueError("place_ruled_tables must be a list with an entry for each table")
+    places: dict[int, list[tuple[str, str, str | None]]] = {}
+    for entry in value:
+        if (
+            not isinstance(entry, dict)
+            or entry.keys() != {"page", "last_row", "after", "before"}
+            or type(entry["page"]) is not int
+            or entry["page"] not in extraction["ruled_table_rows"]
+            or not isinstance(entry["last_row"], str)
+            or not isinstance(entry["after"], str)
+            or not isinstance(entry["before"], str | None)
+        ):
+            raise ValueError(
+                "an entry of place_ruled_tables needs a page of ruled_table_rows, the "
+                "last_row of the table, the line after which the table goes and the line "
+                f"before which it goes: {entry!r}"
+            )
+        places.setdefault(entry["page"], []).append(
+            (entry["last_row"], entry["after"], entry["before"])
+        )
+    return places
 
 
 def _paragraph_start_pattern(
