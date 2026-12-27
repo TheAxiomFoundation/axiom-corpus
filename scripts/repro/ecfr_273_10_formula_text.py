@@ -12,7 +12,7 @@ The successor keeps every row, id and source file of its predecessor, and
 
 - inserts the four transcribed blocks into the text of 273.10, at the places
   where the eCFR XML in the predecessor's own sources has the images;
-- moves the recorded spans of the 116 paragraph rows below 273.10, whose
+- records the spans of the 116 paragraph rows below 273.10 again, because their
   offsets and parent digest depend on that text. Six rows get another text:
   273.10, (a), (a)(1), (a)(1)(iii), (a)(1)(iii)(A) and (a)(1)(iii)(B);
 - names the images in ``metadata.formula_images`` of those six rows;
@@ -111,7 +111,7 @@ def with_formulas(stored: str, rendered: str) -> str:
             out += before[i1:i2]
             continue
         inserted = after[j1:j2]
-        if all(_FORMULA_BLOCK.fullmatch(f"\n\n{block}") for block in inserted):
+        if all(_FORMULA_BLOCK.fullmatch(f".\n\n{block}", 1) for block in inserted):
             out += inserted
             continue
         _require(

@@ -19,6 +19,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
 )
 from axiom_corpus.corpus.models import ProvisionRecord
 from scripts.repro.ecfr_273_10_formula_text import CHANGED, IMAGES, NEW, OLD, SECTION, build
+from scripts.repro.ecfr_section_text_successors import digest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LOCKS = REPO_ROOT / ".axiom/corpus-locks"
@@ -45,6 +46,20 @@ def base(tmp_path_factory: pytest.TempPathFactory) -> Path:
 def _rows(base: Path, version: str) -> dict[str, dict]:
     text = (base / f"provisions/us/regulation/{version}.jsonl").read_text()
     return {row["citation_path"]: row for row in map(json.loads, text.splitlines())}
+
+
+def test_the_build_gives_the_signed_scope(base: Path) -> None:
+    lock = json.loads((LOCKS / "us/regulation" / f"{NEW}.json").read_text())
+    signed = {
+        Path(entry["path"]).relative_to("data/corpus").as_posix(): entry["sha256"]
+        for entry in lock["files"]
+    }
+    built = {
+        path.relative_to(base).as_posix(): digest(path)
+        for path in base.rglob("*")
+        if path.is_file() and NEW in path.as_posix()
+    }
+    assert built == signed
 
 
 def test_the_formulas_stand_in_their_paragraphs(base: Path) -> None:

@@ -43,9 +43,11 @@ The publisher's structure decides every boundary; no label is guessed:
    ``For Federal Register citations affecting §``).
 5. **Formulas.** eCFR prints some formulas as images, so its page has no text
    for them. A body may hold a reviewed transcription instead, in the one form
-   that ``ecfr._section_body`` writes. The alignment leaves such a block out,
-   and the block then belongs to the text that it follows. A row names the
-   images of its own formulas in ``metadata.formula_images``.
+   that ``ecfr._section_body`` writes, if the section names the image in
+   ``metadata.formula_images``. The alignment leaves such a block out, and the
+   block then belongs to the text that it follows. Each row names the images of
+   the formulas in its body in the same field. A block whose image the section
+   doesn't name is text that eCFR's page lacks, so its paragraph is refused.
 
 A section that already has rows below it keeps exactly that structure. If the
 rows below it were made here, the evidence they were made from must be
@@ -67,7 +69,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
@@ -135,7 +137,21 @@ _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _SKIP_TAGS = _HEADING_TAGS | {"script", "style"}
 _SKIP_CLASSES = frozenset({"citation", "editorial-note"})
 _VOID_TAGS = frozenset(
-    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "source",
+        "track",
+        "wbr",
+    }
 )
 #: Metadata keys this module derives; they are cleared on every row before the
 #: validated values are set, so nothing leaks from the section's metadata.
@@ -155,10 +171,17 @@ DERIVED_METADATA_KEYS = (
 )
 
 #: A formula that eCFR prints as an image, as ``_section_body`` writes it into a
-#: section body from a reviewed transcription. eCFR's page has no text there.
+#: section body from a reviewed transcription: one line, right after the text that
+#: it follows. eCFR's page has no text there.
 _FORMULA_BLOCK = re.compile(
-    r"\n\nFormula \(([A-Z0-9]+(?:\.[A-Z0-9]+)+), verified official image\): [^\n]+(?=\n\n|\Z)"
+    r"(?<=\S)\n\nFormula \(([A-Z0-9]+(?:\.[A-Z0-9]+)+), verified official image\): "
+    r"[^\n\v\f\r\x1c-\x1e\x85\u2028\u2029]+(?=\n\n|\Z)"
 )
+
+
+def _formula_images(section: ProvisionRecord) -> list[dict[str, Any]]:
+    """The images that the section names, each with a reviewed transcription in its body."""
+    return list((section.metadata or {}).get("formula_images") or [])
 
 
 # --------------------------------------------------------------------------- #
@@ -381,7 +404,9 @@ class ParagraphIdEvidence:
     sections: Mapping[str, SectionParagraphIds]
 
     def to_mapping(self) -> dict[str, Any]:
-        headings = any(run.heading for section in self.sections.values() for run in section.text_runs)
+        headings = any(
+            run.heading for section in self.sections.values() for run in section.text_runs
+        )
         return {
             "schema": HEADING_EVIDENCE_SCHEMA if headings else EVIDENCE_SCHEMA,
             "kind": EVIDENCE_KIND,
@@ -800,22 +825,29 @@ class SectionAlignment:
     repeated: tuple[str, ...] = ()
 
 
-def _without_formulas(body: str) -> tuple[str, list[tuple[int, int]]]:
-    """``body`` without its transcribed formula blocks, and where each one stood.
+def _without_formulas(body: str, graphics: Collection[str]) -> tuple[str, list[tuple[int, int]]]:
+    """``body`` without the formula blocks of ``graphics``, and where each one stood.
 
-    Each cut is an offset in the returned text and the number of characters
+    Any other text in the form of a formula block stays, so the comparison with
+    eCFR's page refuses its paragraph. Each cut is an offset in the returned text and the number of characters
     taken out there.
     """
+    kept: list[str] = []
     cuts: list[tuple[int, int]] = []
-    removed = 0
+    end = removed = 0
     for match in _FORMULA_BLOCK.finditer(body):
-        length = match.end() - match.start()
-        cuts.append((match.start() - removed, length))
-        removed += length
-    return _FORMULA_BLOCK.sub("", body), cuts
+        if match[1] not in graphics:
+            continue
+        kept.append(body[end : match.start()])
+        cuts.append((match.start() - removed, match.end() - match.start()))
+        end = match.end()
+        removed += match.end() - match.start()
+    return "".join(kept) + body[end:], cuts
 
 
-def _with_formulas(alignment: SectionAlignment, cuts: Sequence[tuple[int, int]]) -> SectionAlignment:
+def _with_formulas(
+    alignment: SectionAlignment, cuts: Sequence[tuple[int, int]]
+) -> SectionAlignment:
     """The same blocks at their places in the body that holds the formulas.
 
     A formula is part of the text that it follows, so a span that ends where a
@@ -884,25 +916,37 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
 
     See the module docstring for the rule. Every admitted block's start, own
-    text and end come from the publisher's runs, located by digest.
+    text and end come from the publisher's runs, located by digest. A body alone
+    names no formula image, so a paragraph with a formula block is refused here.
     """
     return _align_section(body, evidence, None)
+
+
+def _align_section_with_formulas(
+    body: str,
+    evidence: SectionParagraphIds,
+    exception: _PageException | None,
+    graphics: Collection[str],
+) -> SectionAlignment:
+    """The same, with the formulas whose images the section names left out and put back."""
+    plain, cuts = _without_formulas(body, graphics)
+    alignment = _align_section(plain, evidence, exception)
+    return _with_formulas(alignment, cuts) if cuts else alignment
 
 
 def _align_section(
     body: str, evidence: SectionParagraphIds, exception: _PageException | None
 ) -> SectionAlignment:
     """The rule of :func:`align_section`, with the exception made for this page, if any."""
-    plain, cuts = _without_formulas(body)
-    if cuts:
-        return _with_formulas(_align_section(plain, evidence, exception), cuts)
     merge_repeated_ids = exception is not None and exception.merge_repeated_ids
     note = section_note_start(body)
     region = body if note is None else body[:note]
     normal, offsets = normalized_with_offsets(region)
 
     def matches(at: int, run: TextRun) -> bool:
-        return at + run.chars <= len(normal) and run_digest(normal[at : at + run.chars]) == run.digest
+        return (
+            at + run.chars <= len(normal) and run_digest(normal[at : at + run.chars]) == run.digest
+        )
 
     def gap(k: int) -> str:
         """What the comparison leaves out of ``region`` before normalized index ``k``."""
@@ -966,9 +1010,7 @@ def _align_section(
         if run.pipes_digest is not None:
             text = normalize_text(region[start:end], keep_pipes=True)
             return run_digest(text) == run.pipes_digest
-        return not any(
-            _PIPE in unicodedata.normalize("NFKC", char) for char in region[start:end]
-        )
+        return not any(_PIPE in unicodedata.normalize("NFKC", char) for char in region[start:end])
 
     refused: dict[str, str] = {}
     if evidence.id_errors:
@@ -1027,9 +1069,11 @@ def _align_section(
     for owner, _, table_rows in evidence.tables:
         if owner:
             rows, columns = grid(owner)
-            if not rows or [
-                [stop > start for start, stop in row] for row in table_rows
-            ] != [[True] * columns] * rows:
+            if (
+                not rows
+                or [[stop > start for start, stop in row] for row in table_rows]
+                != [[True] * columns] * rows
+            ):
                 refused.setdefault(owner.split("/")[0], REASON_TABLE)
 
     previous_end: int | None = 0
@@ -1261,7 +1305,8 @@ def _section_units(
             STATUS_EVIDENCE_OTHER_DATE,
             detail=f"blocks are for {evidence.source_as_of}, the row is {section.source_as_of}",
         )
-    alignment = _align_section(body, evidence, exception)
+    graphics = {image["graphic"] for image in _formula_images(section)}
+    alignment = _align_section_with_formulas(body, evidence, exception, graphics)
     units = [
         block
         for block in alignment.blocks
@@ -1364,13 +1409,9 @@ def paragraph_record(
         metadata["own_char_end"] = unit.own_char_end
     if unit.contains_flush_paragraph:
         metadata["contains_flush_paragraph"] = True
-    # A row names the images of the formulas in its own text, not the section's others.
+    # A row names the images of the formulas in its body, not the section's others.
     held = {match[1] for match in _FORMULA_BLOCK.finditer(body, unit.char_start, unit.char_end)}
-    images = [
-        image
-        for image in (section.metadata or {}).get("formula_images") or []
-        if image["graphic"] in held
-    ]
+    images = [image for image in _formula_images(section) if image["graphic"] in held]
     if images:
         metadata["formula_images"] = images
     identifiers = dict(section.identifiers or {})

@@ -701,10 +701,9 @@ def test_a_formula_belongs_to_the_text_that_it_follows() -> None:
 
 
 def test_two_formulas_in_a_row_and_one_at_the_end() -> None:
-    body = SIMPLE_BODY.replace(
-        "(ii) Item two.", "(ii) Item two." + _FORMULA + _OTHER_FORMULA
-    )
-    rows = _rows(body + _FORMULA, SIMPLE_PAGE)
+    body = SIMPLE_BODY.replace("(ii) Item two.", "(ii) Item two." + _FORMULA + _OTHER_FORMULA)
+    images = [{"graphic": "ER01JA00.001"}, {"graphic": "ER01JA00.002"}]
+    rows = _rows(body + _FORMULA, SIMPLE_PAGE, metadata={"formula_images": images})
     assert rows["a/2/ii"].body == "(ii) Item two." + _FORMULA + _OTHER_FORMULA
     assert (rows["b"].body or "").endswith("what they say." + _FORMULA)
     assert (rows["a"].body or "").endswith(_FORMULA + _OTHER_FORMULA)
@@ -717,10 +716,25 @@ def test_two_formulas_in_a_row_and_one_at_the_end() -> None:
         "\n\nFormula (ER01JA00.001): x = 1",
         "\n\nFormula (ER01JA00.001, verified official image): x = 1\nand a second line",
         " Formula (ER01JA00.001, verified official image): x = 1",
+        "\n\nFormula (ER01JA00.001, verified official image): x = 1\rand more",
+        "\n\nFormula (ER01JA00.001, verified official image): x = 1\u2028and more",
+        # A block that doesn't stand right after its text would have no owner.
+        " \n\nFormula (ER01JA00.001, verified official image): x = 1",
+        "\n\n\nFormula (ER01JA00.001, verified official image): x = 1",
+        # An image that the section doesn't name.
+        "\n\nFormula (ER01JA00.003, verified official image): The Secretary may waive this.",
     ],
 )
-def test_only_the_adapters_formula_block_is_left_out(block: str) -> None:
+def test_only_a_named_formula_block_is_left_out(block: str) -> None:
     body = SIMPLE_BODY.replace("(i) Item one; and", "(i) Item one; and" + block)
+    images = [{"graphic": "ER01JA00.001"}]
+    assert set(_rows(body, SIMPLE_PAGE, metadata={"formula_images": images})) == {"b"}
+
+
+def test_a_named_block_does_not_cover_for_an_unnamed_one() -> None:
+    body = SIMPLE_BODY.replace("(i) Item one; and", "(i) Item one; and" + _FORMULA + _OTHER_FORMULA)
+    images = [{"graphic": "ER01JA00.001"}]
+    assert set(_rows(body, SIMPLE_PAGE, metadata={"formula_images": images})) == {"b"}
     assert set(_rows(body, SIMPLE_PAGE)) == {"b"}
 
 
@@ -734,12 +748,13 @@ def test_the_formula_block_is_the_one_that_the_adapter_writes() -> None:
         '<div id="p-1.1(a)"><p>(a) The formula is:</p><img src="x.png"></div>'
         '<div id="p-1.1(b)"><p>(b) End.</p></div>'
     )
-    rows = _rows(body, page)
+    rows = _rows(body, page, metadata={"formula_images": [{"graphic": "ER01JA00.001"}]})
     assert rows["a"].body == (
         "(a) The formula is:\n\nFormula (ER01JA00.001, verified official image): x = 1"
     )
     assert rows["b"].body == "(b) End."
-    # Without a reviewed transcription the paragraph gets no row.
+    # Without a reviewed transcription, or without its image named, the paragraph gets no row.
+    assert set(_rows(body, page)) == {"b"}
     assert set(_rows(_section_body(element), page)) == {"b"}
 
 
