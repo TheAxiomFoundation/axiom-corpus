@@ -17,7 +17,8 @@ pins the release's bytes, and a file that is there is never replaced.
 
 Exit status 0: every copy holds the whole release (of the named jurisdictions). 1: a copy lacks
 something, holds other bytes or could not be read, or its locks do not pin a scope of the release.
-Such a copy needs other locks, not files: use a worktree at the release's commit. 2: there is
+A copy whose locks do not
+pin a scope needs other locks, not files: use a worktree at the release's commit. 2: there is
 nothing to compare with, because the pin or the release object could not be read. A tree with an
 unusable object and no tree with a good one ends that way too, also with ``--download``: look at
 the file that the message names first.
