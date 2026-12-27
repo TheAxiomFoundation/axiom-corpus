@@ -3688,17 +3688,17 @@ def _extract_volume_part_pdf_section_blocks(
     - ``part-<n>/<letter>`` and ``part-<n>/<letter>/<number>``: ``section``.
       ``section_levels`` lists the label levels: a label line must fully match
       ``label_pattern`` with its left edge below ``label_max_left`` (default
-      90); the next line is the title when its left edge lies from
-      ``title_min_left`` to ``title_max_left`` (default 95 to 130), it starts
-      with a capital, it is at most ``title_max_chars`` long (default 90) and
+      90); the next line is the title when its left edge lies
+      ``title_indent_min`` to ``title_indent_max`` (default 18 to 54) right of the
+      label, it starts with a capital, it is at most ``title_max_chars`` long (default 90) and
       does not end with ``.``, ``,``, ``;`` or ``:``, and the line after it is
       not another label of the same level. With ``title_upper: true`` the
       title must be in capitals; capital lines right under it at the title
       indent continue it, and so does a line right under a title with an open
       parenthesis. ``read_titles`` lists titles that open a section whatever their
       length, end mark or next line. In a title's line such as ``Averaged - Expenses
-      which``, whose next line goes on with the sentence, the title ends at the dash
-      and the rest is the start of the body. A label must be later than the one before it at its
+      which``, whose next line goes on in lower case, the title ends at the first dash
+      with spaces, the dash is dropped and the rest is the start of the body. A label must be later than the one before it at its
       level, and a Part's contents page that lists letters limits the letters
       it may open. A section's text runs to the next label of its level or a
       level above.
@@ -3715,7 +3715,8 @@ def _extract_volume_part_pdf_section_blocks(
       and the printed page range). Each body page goes to the form whose range
       holds the header's page number, else to the one listed form whose number
       it prints, else to the form of the page before it; a header page at the
-      end of a form's range closes it. ``part-<n>/form-<number>``, ``form``.
+      end of a form's range closes it. ``form_pages`` maps a PDF page to its form
+      where the printed page number is wrong. ``part-<n>/form-<number>``, ``form``.
     - ``split_sections_over`` (a character count) gives the items ``a.``, ``b.``, ... of a
       longer section a unit each, ``part-<n>/<letter>/<number>/<item>``, ``item``. The text
       before the first item stays in the section, and ``section_lead_in`` of each item
@@ -3751,6 +3752,9 @@ def _extract_volume_part_pdf_section_blocks(
     form_parts = {str(item).upper() for item in extraction.get("form_parts") or ()}
     form_raw = extraction.get("form_number_pattern")
     form_re = re.compile(str(form_raw)) if form_raw else None
+    form_pages = {
+        int(page): str(number) for page, number in (extraction.get("form_pages") or {}).items()
+    }
     if form_parts and form_re is None:
         raise ValueError("form_parts requires form_number_pattern")
     levels: list[_SectionLevel] = []
@@ -3865,6 +3869,18 @@ def _extract_volume_part_pdf_section_blocks(
                 # same sentence: a short list item or a wrapped line, not a title.
                 return None
         return match.group("label")
+
+    def contents_entry(
+        level: _SectionLevel, lines: list[_PdfLine], index: int
+    ) -> tuple[str, str] | None:
+        """The label and the title of an entry of a Part contents page."""
+        match = contents_label(level, lines, index)
+        if match is not None:
+            return (match.group("label"), lines[index + 1].text) if index + 1 < len(lines) else None
+        # ``10. Overpaid Claims``: a label and its title in one text line.
+        label, _, title = lines[index].text.partition(" ")
+        match = level.label_re.fullmatch(label)
+        return (match.group("label"), title) if match is not None and title[:1].isupper() else None
 
     def contents_label(
         level: _SectionLevel, lines: list[_PdfLine], index: int
@@ -4048,8 +4064,14 @@ def _extract_volume_part_pdf_section_blocks(
 
         if zone[:1] == ("forms",) and kept:
             listed = form_lists.get(zone[1], [])
-            target = None
-            if header is not None and printed_page and not _ROMAN_PAGE_RE.fullmatch(printed_page):
+            target = next(
+                (entry for entry in listed if entry[0] == form_pages.get(page_number)), None
+            )
+            if page_number in form_pages and target is None:
+                raise ValueError(
+                    f"form_pages: Part {zone[1]} lists no form {form_pages[page_number]}"
+                )
+            if target is None and header is not None and printed_page and not _ROMAN_PAGE_RE.fullmatch(printed_page):
                 key = page_number_key(printed_page)
                 target = next(
                     (
@@ -4113,18 +4135,18 @@ def _extract_volume_part_pdf_section_blocks(
                 ):
                     part_unit.heading = f"PART {part_unit.label} {kept[index + 1].text}"
                     contents_headed.add(part_unit.label or "")
-                match = contents_label(levels[0], kept, index) if levels else None
-                if match is not None and index + 1 < len(kept):
-                    part_contents_letters.setdefault(part_unit.label or "", {})[
-                        match.group("label")
-                    ] = kept[index + 1].text
-                    contents_letter = match.group("label")
-                elif len(levels) > 1 and index + 1 < len(kept) and contents_letter is not None:
-                    number_match = contents_label(levels[1], kept, index)
-                    if number_match is not None:
+                entry = contents_entry(levels[0], kept, index) if levels else None
+                if entry is not None:
+                    contents_letter, listed_title = entry
+                    part_contents_letters.setdefault(part_unit.label or "", {})[contents_letter] = (
+                        listed_title
+                    )
+                elif len(levels) > 1 and contents_letter is not None:
+                    entry = contents_entry(levels[1], kept, index)
+                    if entry is not None:
                         part_contents_numbers.setdefault(
                             (part_unit.label or "", contents_letter), {}
-                        )[number_match.group("label")] = kept[index + 1].text
+                        )[entry[0]] = entry[1]
                 if form_re is not None and part_unit.label in form_parts:
                     form_match = form_re.fullmatch(line.text)
                     if form_match is not None:

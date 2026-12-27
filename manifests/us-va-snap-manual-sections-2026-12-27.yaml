@@ -24,10 +24,11 @@ documents:
   extraction:
     split_sections_over: 3000
     segmentation: volume_part_sections
-    part_header_pattern: (?i:VIRGINIA\s+DEPARTMENT\W*\s+(?P<title>.*?)\s*(?P<date>\d{1,2}/\d{2})\s+VOLUME\s+V,\s*(?:PART\s+(?P<part>[IVXL]+)\s*(?:,\s*APPENDIX\s+(?P<appendix>[IVXL]+)\s*)?,?\s*)?PAGE\s+(?P<page>[0-9]+[a-z]?|[ivxl]+))
+    part_header_pattern: (?i:VIRGINIA\s+DEPARTMENT\W*\s+(?P<title>.*?)\s*(?P<date>\d{1,2}/\d{2})\s+V?OLUME\s+V,\s*(?:PART\s+(?P<part>[IVXL]+)\s*(?:,\s*APPENDIX\s+(?P<appendix>[IVXL]+)\s*)?,?\s*)?PAGE\s+(?P<page>[0-9]+[a-z]?|[ivxl]+))
     part_header_title_strip_pattern: (?i:\bOF\s+SOCIAL\s+SERVICES\b)
     drop_line_patterns:
     - ^TRANSMITTAL\s*#\s*\d+$
+    - ^TRANSMITTAL 35#$
     section_levels:
     - label_pattern: (?P<label>[A-Z])\.
       title_upper: true
@@ -46,6 +47,10 @@ documents:
       XXIII: B
     form_parts:
     - XXIV
+    form_pages:
+      557: 032-03-0153-15
+      612: 032-03-0227-10
+      629: 032-03-824A-01
     form_number_pattern: (?P<number>032-\d\d-[0-9A-Z]{3,5}-\d\d)-eng
     ocr: true
     ocr_dpi: 300

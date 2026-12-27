@@ -18,11 +18,11 @@ encoder that cites the manual has no section identifier.
   a lettered section (`A.`) and a numbered subsection (`3.`) open with the
   label at the left margin and the title indented beside it. Each Part's
   printed contents page limits the labels where it lists them.
-- `full-manual`: 677 page units become 745 units under the same document:
+- `full-manual`: 677 page units become 746 units under the same document:
 
 | `unit_kind` | Units | Paths (examples) |
 |---|---|---|
-| section | 444 (167 lettered, 277 numbered) | `part-vii/f`, `part-vii/f/3` |
+| section | 445 (167 lettered, 278 numbered) | `part-vii/f`, `part-vii/f/3` |
 | item (`a.`, `b.`, … of a section over 3,000 characters) | 109, in 18 sections | `part-iv/c/6/a` |
 | container | 17 (a section with no text before its first subsection or item) | `part-ii/i` |
 | contents (the Part row: its printed contents pages) | 26 | `part-vii` |
@@ -31,7 +31,7 @@ encoder that cites the manual has no section identifier.
 | form (Part XXIV) | 36 | `part-xxiv/form-032-03-1100-40` |
 | front_matter (pages before Part I) | 3 | `table-of-contents`, `definitions`, `abbreviations-acronyms` |
 
-- Scope total: 746 provisions (the document row and 745 units).
+- Scope total: 747 provisions (the document row and 746 units).
 - `unit_kind` is a fact about the manual, not a decision about encoding.
   Every unit, the 36 forms and the 90 table pages included, goes to the
   queue's unit classification like any unit: classification decides, with a
@@ -54,9 +54,22 @@ the space under it), and on the numbers that each outline skips:
   account), XIX.G.1 and XIX.G.2. The rules for a title refuse them (too long, an end mark, or the
   next label at once), so the manifest lists their titles as `read_titles`. A section with a title
   only has the title as its body too.
-- XXV.K.1 has no title, only a sentence, and stays in XXV.K.
+- XVII.F.10 (refund of an overpaid claim) stood in XVII.F.9. The contents page prints this entry
+  with its label and title in one text line, which the reader did not see, so it took 10 for a
+  number that the contents page doesn't list. It reads such entries now.
+- XXV.K.1 has no title, only a sentence, and stays in XXV.K, as XIX.G.4 and XIX.G.5 stay in XIX.G.3.
+- A footer printed as `TRANSMITTAL 35#` (PDF page 212, in XII.D) and a header printed as
+  `10/24 OLUME V` (PDF page 560, in form 032-03-0148-03) stood in the text and are left out now.
+- The instruction pages 557, 612 and 629 print a page number of the next form's range. The
+  manifest gives them to their forms by `form_pages`: the first two print the form's number, the
+  third (its number is blank) prints the form's name.
 
-No printed word is lost or added by this, but the 11 dashes.
+No other printed word is lost or added by this, but the 11 dashes.
+
+Text at the margin of a lettered section, under its last numbered subsection, stays in that
+subsection. Read these with it in mind: XI.D.3 also holds the exclusion of combat-zone pay for all
+of XI.D; XI.C.6 and XI.E.12 hold the verification lists for all earned and all unearned income;
+XIX.G.3 holds four paragraphs on all of XIX.G.
 
 ## The items of long sections
 
@@ -110,7 +123,7 @@ The manifest has no browser impersonation setting.
 
 ## Checks on the manual
 
-- Labels against the Part contents pages: every one of the 405 lettered and
+- Labels against the Part contents pages: every one of the 406 lettered and
   numbered entries that the 26 contents pages list is a unit. 56 units are
   subsections in Parts whose contents pages list letters only (Parts XI, XIX
   and XXV list no numbers for some sections).
@@ -156,9 +169,9 @@ Floor 150 characters, manual limit 3,000 characters per unit:
 
 | Class | Sections | Items | Other units |
 |---|---|---|---|
-| unit (150 to 3,000) | 382 | 87 | 127 |
+| unit (150 to 3,000) | 383 | 87 | 128 |
 | too_small (under 150) | 22 | 16 | 2 (contents) |
-| needs_split (over 3,000) | 40 (longest 12,453, XX.E) | 6 (longest 5,651, XIV.A.3.d) | 46 (28 forms, 16 appendices, 2 front matter) |
+| needs_split (over 3,000) | 40 (longest 12,453, XX.E) | 6 (longest 5,651, XIV.A.3.d) | 45 (27 forms, 16 appendices, 2 front matter) |
 
 ## Former page paths
 

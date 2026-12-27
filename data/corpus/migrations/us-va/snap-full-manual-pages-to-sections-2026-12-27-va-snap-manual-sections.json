@@ -12,7 +12,7 @@
   "version": "2026-12-27-va-snap-manual-sections"
  },
  "legacy_page_count": 677,
- "canonical_unit_count": 728,
+ "canonical_unit_count": 729,
  "entries": [
   {
    "legacy": {
@@ -7237,7 +7237,7 @@
      "unit_kind": "section",
      "page_start": 212,
      "page_end": 213,
-     "body_sha256": "b4a8503e234848d21caa2c51aa3974efb75a30bb992eddb9d53a909646b48a3b"
+     "body_sha256": "4333c398968097a6814c0870562abe9c3556c7dc924d31f005748075eb5da559"
     }
    ]
   },
@@ -7261,7 +7261,7 @@
      "unit_kind": "section",
      "page_start": 212,
      "page_end": 213,
-     "body_sha256": "b4a8503e234848d21caa2c51aa3974efb75a30bb992eddb9d53a909646b48a3b"
+     "body_sha256": "4333c398968097a6814c0870562abe9c3556c7dc924d31f005748075eb5da559"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xii/e",
@@ -9571,7 +9571,16 @@
      "unit_kind": "section",
      "page_start": 283,
      "page_end": 283,
-     "body_sha256": "51273e6fc24eac6676a2cb4abae82c31831955379eec732cabf3cb9f1dcef1cc"
+     "body_sha256": "3e1af0f9827bbf9a6461add97d839b64011f6b261353cd9c087c0d15f7d9ceed"
+    },
+    {
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xvii/f/10",
+     "id": "e3c13eec-f39a-5b04-bba8-8761a92337c2",
+     "version": "2026-12-27-va-snap-manual-sections",
+     "unit_kind": "section",
+     "page_start": 283,
+     "page_end": 283,
+     "body_sha256": "5cc6ccde739ffa5010caa4a0e3eea8a5e036601acd98cdac011a9193c1ffbb69"
     }
    ]
   },
@@ -16485,8 +16494,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 555,
-     "page_end": 556,
-     "body_sha256": "bb4e361a7e38cf1fcaeb0477a6b0e9257d838179f2798a03d0bb16096beeb610"
+     "page_end": 557,
+     "body_sha256": "684429af71ab62959250f1a6a3719b0cae221f86b6be4f31c6887dfc593a6f5d"
     }
    ]
   },
@@ -16509,8 +16518,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 555,
-     "page_end": 556,
-     "body_sha256": "bb4e361a7e38cf1fcaeb0477a6b0e9257d838179f2798a03d0bb16096beeb610"
+     "page_end": 557,
+     "body_sha256": "684429af71ab62959250f1a6a3719b0cae221f86b6be4f31c6887dfc593a6f5d"
     }
    ]
   },
@@ -16528,13 +16537,13 @@
    "mapping_basis": "same-pdf-page-to-volume-part-unit",
    "canonical": [
     {
-     "citation_path": "us-va/manual/dss/snap/full-manual/part-xxiv/form-032-03-0148-03",
-     "id": "920e1372-d4ad-541b-a8e3-103f07e48744",
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xxiv/form-032-03-0153-15",
+     "id": "c4d2b6ad-7f2c-512a-a1cb-3dde3024747c",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 557,
-     "page_end": 560,
-     "body_sha256": "6f4009617bcbe49e36e80fa910147f20ee28b705012a5bb8cd8bc77ba518d3f6"
+     "page_start": 555,
+     "page_end": 557,
+     "body_sha256": "684429af71ab62959250f1a6a3719b0cae221f86b6be4f31c6887dfc593a6f5d"
     }
    ]
   },
@@ -16556,9 +16565,9 @@
      "id": "920e1372-d4ad-541b-a8e3-103f07e48744",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 557,
+     "page_start": 559,
      "page_end": 560,
-     "body_sha256": "6f4009617bcbe49e36e80fa910147f20ee28b705012a5bb8cd8bc77ba518d3f6"
+     "body_sha256": "50578c0435e8b147f262e498a04c99b49c21f4569d6faf4b2c0d02c11320dbfd"
     }
    ]
   },
@@ -16580,9 +16589,9 @@
      "id": "920e1372-d4ad-541b-a8e3-103f07e48744",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 557,
+     "page_start": 559,
      "page_end": 560,
-     "body_sha256": "6f4009617bcbe49e36e80fa910147f20ee28b705012a5bb8cd8bc77ba518d3f6"
+     "body_sha256": "50578c0435e8b147f262e498a04c99b49c21f4569d6faf4b2c0d02c11320dbfd"
     }
    ]
   },
@@ -17589,8 +17598,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 611,
-     "page_end": 611,
-     "body_sha256": "260b73769873ca70b83d374a9fcdf6960df2380cb74409dbbd95f866af2388a2"
+     "page_end": 612,
+     "body_sha256": "732712ed8c4d2270f915e1d02f61fa2644cce42240c92a0c04828993cc367292"
     }
    ]
   },
@@ -17608,13 +17617,13 @@
    "mapping_basis": "same-pdf-page-to-volume-part-unit",
    "canonical": [
     {
-     "citation_path": "us-va/manual/dss/snap/full-manual/part-xxiv/form-032-03-0440-00",
-     "id": "a900d42a-cc1d-56fe-a5a3-fcfb4d640fe1",
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xxiv/form-032-03-0227-10",
+     "id": "f425fa1a-f777-5d2e-92f5-996dfbbaebb4",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 612,
-     "page_end": 614,
-     "body_sha256": "01e6e64c1801d634131911ec3ddba236c3f530a8a3c456220f4126bfd8be8e46"
+     "page_start": 611,
+     "page_end": 612,
+     "body_sha256": "732712ed8c4d2270f915e1d02f61fa2644cce42240c92a0c04828993cc367292"
     }
    ]
   },
@@ -17636,9 +17645,9 @@
      "id": "a900d42a-cc1d-56fe-a5a3-fcfb4d640fe1",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 612,
+     "page_start": 613,
      "page_end": 614,
-     "body_sha256": "01e6e64c1801d634131911ec3ddba236c3f530a8a3c456220f4126bfd8be8e46"
+     "body_sha256": "f15e734abf72fe33c94893c82f447c991efac9d153d1ab563cba8b21171b708e"
     }
    ]
   },
@@ -17660,9 +17669,9 @@
      "id": "a900d42a-cc1d-56fe-a5a3-fcfb4d640fe1",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 612,
+     "page_start": 613,
      "page_end": 614,
-     "body_sha256": "01e6e64c1801d634131911ec3ddba236c3f530a8a3c456220f4126bfd8be8e46"
+     "body_sha256": "f15e734abf72fe33c94893c82f447c991efac9d153d1ab563cba8b21171b708e"
     }
    ]
   },
@@ -17805,8 +17814,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17829,8 +17838,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17853,8 +17862,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17877,8 +17886,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17901,8 +17910,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17925,8 +17934,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17949,8 +17958,8 @@
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
      "page_start": 621,
-     "page_end": 628,
-     "body_sha256": "5c4f4dc156b1a56822f746db68d0bec8952a701c310f7995d400519a459370f4"
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17968,13 +17977,13 @@
    "mapping_basis": "same-pdf-page-to-volume-part-unit",
    "canonical": [
     {
-     "citation_path": "us-va/manual/dss/snap/full-manual/part-xxiv/form-032-03-729d-01",
-     "id": "2bc592c8-b0b7-50bd-8fed-4f95f7a6d325",
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xxiv/form-032-03-824a-01",
+     "id": "4e20d4db-4230-5a49-80cd-ded79e2e4edc",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 629,
-     "page_end": 635,
-     "body_sha256": "c875893627c3c60554fbc265ee654c59d866aa75acc8949a6112fe06e29d4f68"
+     "page_start": 621,
+     "page_end": 629,
+     "body_sha256": "de3cde7769bec9d62450940a1c33f3e1e036131bd91575c51e89dd409344fc10"
     }
    ]
   },
@@ -17996,9 +18005,9 @@
      "id": "2bc592c8-b0b7-50bd-8fed-4f95f7a6d325",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 629,
+     "page_start": 631,
      "page_end": 635,
-     "body_sha256": "c875893627c3c60554fbc265ee654c59d866aa75acc8949a6112fe06e29d4f68"
+     "body_sha256": "0c5d8882a7f377aa350a25b9b084cbe67acf914af56ea61ebb0dfae7bc82cb45"
     }
    ]
   },
@@ -18020,9 +18029,9 @@
      "id": "2bc592c8-b0b7-50bd-8fed-4f95f7a6d325",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 629,
+     "page_start": 631,
      "page_end": 635,
-     "body_sha256": "c875893627c3c60554fbc265ee654c59d866aa75acc8949a6112fe06e29d4f68"
+     "body_sha256": "0c5d8882a7f377aa350a25b9b084cbe67acf914af56ea61ebb0dfae7bc82cb45"
     }
    ]
   },
@@ -18044,9 +18053,9 @@
      "id": "2bc592c8-b0b7-50bd-8fed-4f95f7a6d325",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 629,
+     "page_start": 631,
      "page_end": 635,
-     "body_sha256": "c875893627c3c60554fbc265ee654c59d866aa75acc8949a6112fe06e29d4f68"
+     "body_sha256": "0c5d8882a7f377aa350a25b9b084cbe67acf914af56ea61ebb0dfae7bc82cb45"
     }
    ]
   },
@@ -18068,9 +18077,9 @@
      "id": "2bc592c8-b0b7-50bd-8fed-4f95f7a6d325",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 629,
+     "page_start": 631,
      "page_end": 635,
-     "body_sha256": "c875893627c3c60554fbc265ee654c59d866aa75acc8949a6112fe06e29d4f68"
+     "body_sha256": "0c5d8882a7f377aa350a25b9b084cbe67acf914af56ea61ebb0dfae7bc82cb45"
     }
    ]
   },
@@ -18092,9 +18101,9 @@
      "id": "2bc592c8-b0b7-50bd-8fed-4f95f7a6d325",
      "version": "2026-12-27-va-snap-manual-sections",
      "unit_kind": "form",
-     "page_start": 629,
+     "page_start": 631,
      "page_end": 635,
-     "body_sha256": "c875893627c3c60554fbc265ee654c59d866aa75acc8949a6112fe06e29d4f68"
+     "body_sha256": "0c5d8882a7f377aa350a25b9b084cbe67acf914af56ea61ebb0dfae7bc82cb45"
     }
    ]
   },

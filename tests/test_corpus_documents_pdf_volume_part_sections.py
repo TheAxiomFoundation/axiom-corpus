@@ -290,6 +290,38 @@ def test_forms_follow_the_contents_page_ranges_and_printed_numbers() -> None:
     )
 
 
+def test_form_pages_overrides_a_wrong_printed_page_number() -> None:
+    contents: list[Line] = [
+        *_header("TABLE OF CONTENTS", "PART IX, PAGE i"),
+        "032-03-0001-01-eng",
+        "APPLICATION",
+        "1-2",
+        "032-03-0002-01-eng",
+        "NOTICE",
+        "3-4",
+    ]
+    content = _pdf(
+        [
+            contents,
+            ["Form 032-03-0001-01 eng"],
+            [*_header("APPLICATION", "PART IX, PAGE 3"), "How to use the application."],
+            ["Form 032-03-0002-01 eng"],
+        ]
+    )
+    options: dict[str, Any] = {
+        "form_parts": ["IX"],
+        "form_number_pattern": r"(?P<number>032-\d\d-[0-9A-Z]{3,5}-\d\d)-eng",
+    }
+
+    body = "How to use the application."
+    assert str(_cut(content, **options)["part-ix/form-032-03-0002-01"][1]).startswith(body)
+    units = _cut(content, form_pages={3: "032-03-0001-01"}, **options)
+    assert units["part-ix/form-032-03-0001-01"][1] == f"Form 032-03-0001-01 eng {body}"
+    assert units["part-ix/form-032-03-0002-01"][1] == "Form 032-03-0002-01 eng"
+    with pytest.raises(ValueError, match="lists no form 032-03-0009-01"):
+        _cut(content, form_pages={3: "032-03-0009-01"}, **options)
+
+
 def test_a_listed_form_with_no_pages_is_an_error() -> None:
     content = _pdf(
         [
@@ -532,3 +564,24 @@ def test_read_titles_open_a_section_that_the_shape_rules_refuse() -> None:
     assert units["part-ii/a/1"][1] == "Pensions count."
     assert units["part-ii/a/2"][:2] == ("2. Strike Benefits", "Strike Benefits")
     assert units["part-ii/a/3"][:2] == ("3. Loans:", "Loans do not count.")
+
+
+def test_a_contents_entry_can_have_its_label_and_title_in_one_line() -> None:
+    contents: list[Line] = [
+        *_header("CLAIMS", "PART II, PAGE i"),
+        *_label("A.", "CLAIMS"),
+        *_label("1.", "Collections"),
+        (108, "2. Overpaid Claims"),
+    ]
+    page: list[Line] = [
+        *_header("CLAIMS", "PART II, PAGE 1"),
+        *_label("A.", "CLAIMS"),
+        *_label("1.", "Collections"),
+        (108, "Collect the claim."),
+        *_label("2.", "Overpaid Claims"),
+        (108, "Refund the household."),
+    ]
+    units = _cut(_pdf([contents, page]))
+
+    assert units["part-ii/a/1"][1] == "Collect the claim."
+    assert units["part-ii/a/2"][:2] == ("2. Overpaid Claims", "Refund the household.")

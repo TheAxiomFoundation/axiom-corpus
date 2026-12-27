@@ -719,12 +719,14 @@ also recorded. A section's text stops at its first subsection.
   minus the label's, default 18 to 54), `title_max_chars` (default 90),
   `long_title_pattern` (a longer title it fully matches is accepted),
   `read_titles` (a list of exact titles, read on the page, that open a unit
-  whatever their length, end mark or next line) and
+  whatever their length, end mark or next line; the order of the labels and the
+  contents page's list of labels still hold) and
   `title_upper` (the title must be in capitals; a line right under it goes on
   with it when it is in capitals too or when the title has an open parenthesis).
 - When a title's line holds the start of the text (`Averaged - Expenses which`,
-  and the next line goes on in lower case), the title ends at the dash and the
-  rest opens the body. A section with a title only has the title as its body.
+  and the next line goes on in lower case), the title ends at the first dash
+  with spaces, the dash is dropped and the rest opens the body. This needs a title
+  that the contents page or `read_titles` lists. A section with a title only has the title as its body.
 - A label opens a unit only when its title starts with a capital, does not
   end in `.`, `,`, `;` or `:` and closes every parenthesis it opens; when the
   next line does not go on in lower case (a sub-label such as `a.` may
@@ -741,7 +743,9 @@ also recorded. A section's text stops at its first subsection.
   (`.../form-<number>`). `form_number_pattern` (names a `number` group)
   reads the form numbers from the Part's contents page and from each page. A
   page goes to the form whose printed page range its header page falls in,
-  else to the form whose number it prints, else to the form before it. A
+  else to the form whose number it prints, else to the form before it.
+  `form_pages` (`{PDF page: form number}`) overrides this for a page whose
+  printed page number is wrong. A
   form that the contents page lists and that gets no page stops the
   extraction.
 - `split_sections_over` (a character count, off by default) gives each item `a.`, `b.`, … of a
