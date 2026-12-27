@@ -12,7 +12,7 @@
   "version": "2026-12-27-va-snap-manual-sections"
  },
  "legacy_page_count": 677,
- "canonical_unit_count": 723,
+ "canonical_unit_count": 728,
  "entries": [
   {
    "legacy": {
@@ -583,7 +583,7 @@
      "unit_kind": "section",
      "page_start": 23,
      "page_end": 24,
-     "body_sha256": "937bfe8dc8b0da831bc013c7d52ab3bbd66a30b9c33df04185315b0330362c88"
+     "body_sha256": "ff7ee846d4ae9c33f0b41c6b969997da24272beebfcc7a865134e670a73ab647"
     }
    ]
   },
@@ -607,7 +607,7 @@
      "unit_kind": "section",
      "page_start": 23,
      "page_end": 24,
-     "body_sha256": "937bfe8dc8b0da831bc013c7d52ab3bbd66a30b9c33df04185315b0330362c88"
+     "body_sha256": "ff7ee846d4ae9c33f0b41c6b969997da24272beebfcc7a865134e670a73ab647"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-i/e/2",
@@ -616,7 +616,7 @@
      "unit_kind": "section",
      "page_start": 24,
      "page_end": 24,
-     "body_sha256": "1c6e733d53f650a7587bed158fd82cf9fedeccb37cc074e798fe00afb3092ea4"
+     "body_sha256": "a8faf7560ca33d03794099e9bbbd5b17ac7230ef02dcd13c48bcc24187196f02"
     }
    ]
   },
@@ -640,7 +640,7 @@
      "unit_kind": "section",
      "page_start": 25,
      "page_end": 25,
-     "body_sha256": "f7aa765983b0ec1ab3db3531cb1e7832ce099dc086a25c5624c17b10c7aedf30"
+     "body_sha256": "fdfc4e6b9d6e046aa6a35d0d7a406205363a55a9e3f95aed882e371f35581b41"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-i/e/4",
@@ -649,7 +649,7 @@
      "unit_kind": "section",
      "page_start": 25,
      "page_end": 25,
-     "body_sha256": "ee401cd995587706905dd085bd94993c44138f09db1ee1c387c7498974773f58"
+     "body_sha256": "abea2e31cd3e085a9f1e5b18dedbb5a428f648fdb7067f2d7bebae5f09601a4d"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-i/f",
@@ -3112,7 +3112,7 @@
      "unit_kind": "section",
      "page_start": 100,
      "page_end": 101,
-     "body_sha256": "ce24641e20f0c58330d6262c2a18993fa26ff8efb1617cbd0b554ff139127e15"
+     "body_sha256": "d13dab34e3c13f033dde2ccc29dc2f234dfa46e79c0bbdf6768e09c69f11ad73"
     }
    ]
   },
@@ -3136,7 +3136,7 @@
      "unit_kind": "section",
      "page_start": 100,
      "page_end": 101,
-     "body_sha256": "ce24641e20f0c58330d6262c2a18993fa26ff8efb1617cbd0b554ff139127e15"
+     "body_sha256": "d13dab34e3c13f033dde2ccc29dc2f234dfa46e79c0bbdf6768e09c69f11ad73"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-v/e",
@@ -3202,7 +3202,7 @@
      "unit_kind": "section",
      "page_start": 103,
      "page_end": 104,
-     "body_sha256": "d833eb69a9f2adfba986147b2d676e813b9d9eb02281337feec3c61d57d9382f"
+     "body_sha256": "5cd9e9cef20c79d2f1b4757e0edd49244b960fda875527281f0c574f5ffae279"
     }
    ]
   },
@@ -3226,7 +3226,7 @@
      "unit_kind": "section",
      "page_start": 103,
      "page_end": 104,
-     "body_sha256": "d833eb69a9f2adfba986147b2d676e813b9d9eb02281337feec3c61d57d9382f"
+     "body_sha256": "5cd9e9cef20c79d2f1b4757e0edd49244b960fda875527281f0c574f5ffae279"
     }
    ]
   },
@@ -5953,7 +5953,7 @@
      "unit_kind": "section",
      "page_start": 183,
      "page_end": 183,
-     "body_sha256": "eb7b11b2800fe923f5480f5bd92377307f1f5cb1341d30d86a14a6e8ae9a3e60"
+     "body_sha256": "63560412fb035341b78ccf76ed3a9a1cc747d36865564d06463970b378cef193"
     }
    ]
   },
@@ -6037,7 +6037,25 @@
      "unit_kind": "section",
      "page_start": 185,
      "page_end": 185,
-     "body_sha256": "ba374dc33aa333bbbdbdf6576d821629c5f597c2ba9454fa4742d6819480c723"
+     "body_sha256": "a2818b6dcbc8045cfdf92505073e4d941c3ca9c8dfd537e184c27d8fc15b34b3"
+    },
+    {
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xi/e/3",
+     "id": "8d40f565-e261-5586-9363-cabc87ca40d4",
+     "version": "2026-12-27-va-snap-manual-sections",
+     "unit_kind": "section",
+     "page_start": 185,
+     "page_end": 185,
+     "body_sha256": "eebccb9f29f69d1038a83e54611c4b23b35fb0c146e6878cf1dce6f75e8d3e77"
+    },
+    {
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xi/e/4",
+     "id": "3a892459-26a0-5f19-ac48-cc2fc4bc52ea",
+     "version": "2026-12-27-va-snap-manual-sections",
+     "unit_kind": "section",
+     "page_start": 185,
+     "page_end": 185,
+     "body_sha256": "05f0786f1aa541b908e2990b1397049019001afcda3fc128b927029d90f43151"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xi/e/5",
@@ -6649,7 +6667,16 @@
      "unit_kind": "section",
      "page_start": 197,
      "page_end": 197,
-     "body_sha256": "65fd4ff67b5a0095de8b1c24ed8e172843b32bf3246e545bef712970ebb3a345"
+     "body_sha256": "cd6d54745fdf6a3b91f523be546043ac1d852985f95478986785abb9f6785d98"
+    },
+    {
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xi/f/14",
+     "id": "a30cf5c8-a13f-5cf1-bf55-7678f1917907",
+     "version": "2026-12-27-va-snap-manual-sections",
+     "unit_kind": "section",
+     "page_start": 197,
+     "page_end": 197,
+     "body_sha256": "e845cee4ab2597eb78a251c2990126e51e8e5e2ddcfc76a1e024c1d2f9280082"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xi/f/15",
@@ -7666,7 +7693,7 @@
      "unit_kind": "section",
      "page_start": 225,
      "page_end": 226,
-     "body_sha256": "ff0d3ca4dce1fe8bd2aecad04971b5398f5eb0e92f65ee0204e303da7ab765d3"
+     "body_sha256": "10226aeefc648f5fc4443ccfa3294b4ac3ff7080a3bd519788f21e6f939dafa0"
     }
    ]
   },
@@ -7690,7 +7717,7 @@
      "unit_kind": "section",
      "page_start": 225,
      "page_end": 226,
-     "body_sha256": "ff0d3ca4dce1fe8bd2aecad04971b5398f5eb0e92f65ee0204e303da7ab765d3"
+     "body_sha256": "10226aeefc648f5fc4443ccfa3294b4ac3ff7080a3bd519788f21e6f939dafa0"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xiii/b/2",
@@ -7699,7 +7726,7 @@
      "unit_kind": "section",
      "page_start": 226,
      "page_end": 226,
-     "body_sha256": "7f3a67e02dd5a3dfe07ed630c207595cd40a831b5d1a50bce9abd644b34347ce"
+     "body_sha256": "e612ca5d0c622254ba1654bfeeff7d1c27086888cca419439d9da69f273c7191"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xiii/b/3",
@@ -7708,7 +7735,7 @@
      "unit_kind": "section",
      "page_start": 226,
      "page_end": 226,
-     "body_sha256": "1bb2c3247e6cd96f17f3c4f0e42e7df7f1a7089804dce82eea6ca965efae0e5a"
+     "body_sha256": "f6c057b3b2a85bb3f9043b9aa0e3ee08f291a146e29146d30f4f474cd4c6e52e"
     }
    ]
   },
@@ -7732,7 +7759,7 @@
      "unit_kind": "section",
      "page_start": 227,
      "page_end": 227,
-     "body_sha256": "1476e7b711c1b899d9ef209531430acf6e06524de0d584cf20f3b33d10afb726"
+     "body_sha256": "521f474d8148996e58fc3121381ae3485e1ce4b2ac62a2616e5403d7564048ab"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xiii/b/4/a",
@@ -10330,7 +10357,25 @@
      "unit_kind": "section",
      "page_start": 306,
      "page_end": 306,
-     "body_sha256": "928519d633b9ed45f9e2766ab664ec505a0ae0752321c213fa94e200756cfa5c"
+     "body_sha256": "cbfcc78ee174fa74ed4157254417fae54b2e50fd6b9c131d7cdaf552fce99012"
+    },
+    {
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xix/g/1",
+     "id": "0c1c4306-36b9-5d89-94d5-cd8ead6a8137",
+     "version": "2026-12-27-va-snap-manual-sections",
+     "unit_kind": "section",
+     "page_start": 306,
+     "page_end": 306,
+     "body_sha256": "17aabb2b935c87334c7adec6136f319d8c6392a823d8f19b9e24855adb9a6c2f"
+    },
+    {
+     "citation_path": "us-va/manual/dss/snap/full-manual/part-xix/g/2",
+     "id": "8b585f2d-824c-5795-b35f-81f1fd372ef5",
+     "version": "2026-12-27-va-snap-manual-sections",
+     "unit_kind": "section",
+     "page_start": 306,
+     "page_end": 306,
+     "body_sha256": "6b7f5b01030ffa9d5af9304fe260500651a7de576f2d5df1ce51f1373bd870cb"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xix/g/3",
@@ -10537,7 +10582,7 @@
      "unit_kind": "section",
      "page_start": 312,
      "page_end": 312,
-     "body_sha256": "fe35da5aa158c953ea435191e016440cc1e9a2a20e825436195f339483c93317"
+     "body_sha256": "ba641225aa0e2c4fd07e4330a19fb3a0976ffd8e5d390aeedab86889cb5f2e39"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xix/p",
@@ -12622,7 +12667,7 @@
      "unit_kind": "section",
      "page_start": 392,
      "page_end": 392,
-     "body_sha256": "4339fe6beb2b44172f22a0b8409cfead9b028872602f8a8305132cbb2a26790c"
+     "body_sha256": "da450fe6b45da0bbc9bbefcb99926bd2019bbc69394c447b56d0cb15eec3da0c"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xxi/b/2",
@@ -12631,7 +12676,7 @@
      "unit_kind": "section",
      "page_start": 392,
      "page_end": 392,
-     "body_sha256": "f46081928255b92d91f706bc488499f8f2281c6f6fff9a0cde9e36eae3da1f44"
+     "body_sha256": "e585341eeadec164fbb9c6af33c2b71138eca077b349c65504cbdc091a73d38b"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xxi/b/3",
@@ -12640,7 +12685,7 @@
      "unit_kind": "section",
      "page_start": 392,
      "page_end": 392,
-     "body_sha256": "143ffd5797ebee727d0e1579bbcdae5284594b6cf7afbea9e0e48dc31de9866a"
+     "body_sha256": "35cfbd066980e4cd2028c19116ea0a372c15f8992c11416cb9cbb06ac9695421"
     },
     {
      "citation_path": "us-va/manual/dss/snap/full-manual/part-xxi/c",

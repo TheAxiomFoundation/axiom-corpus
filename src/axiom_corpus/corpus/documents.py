@@ -3478,6 +3478,11 @@ class _SectionLevel:
     title_max_chars: int
     title_upper: bool
     long_title_re: re.Pattern[str] | None
+    read_titles: frozenset[str]
+
+
+# ``Medical Expenses - Households that ...``: a title and the start of its text on one line.
+_RUN_IN_TITLE_RE = re.compile(r"(?P<title>\S.*?)\s+[-–—]\s+(?P<text>\S.*)")
 
 
 @dataclass
@@ -3689,7 +3694,11 @@ def _extract_volume_part_pdf_section_blocks(
       does not end with ``.``, ``,``, ``;`` or ``:``, and the line after it is
       not another label of the same level. With ``title_upper: true`` the
       title must be in capitals; capital lines right under it at the title
-      indent continue it. A label must be later than the one before it at its
+      indent continue it, and so does a line right under a title with an open
+      parenthesis. ``read_titles`` lists titles that open a section whatever their
+      length, end mark or next line. In a title's line such as ``Averaged - Expenses
+      which``, whose next line goes on with the sentence, the title ends at the dash
+      and the rest is the start of the body. A label must be later than the one before it at its
       level, and a Part's contents page that lists letters limits the letters
       it may open. A section's text runs to the next label of its level or a
       level above.
@@ -3715,7 +3724,8 @@ def _extract_volume_part_pdf_section_blocks(
 
     Lines dropped by ``drop_line_patterns`` (searched) are left out. Lines
     before the first unit are left out. Every printed line of a page is either
-    in a header, dropped, or in exactly one unit's body or heading.
+    in a header, dropped, or in exactly one unit's body or heading; the title of a
+    section with no text and no units under it is its body too.
     """
     header_raw = extraction.get("part_header_pattern")
     if not isinstance(header_raw, str) or not header_raw:
@@ -3758,6 +3768,7 @@ def _extract_volume_part_pdf_section_blocks(
                 title_max_chars=int(raw.get("title_max_chars", 90)),
                 title_upper=bool(raw.get("title_upper", False)),
                 long_title_re=re.compile(str(long_title)) if long_title else None,
+                read_titles=frozenset(str(title) for title in raw.get("read_titles") or ()),
             )
         )
 
@@ -3826,7 +3837,9 @@ def _extract_volume_part_pdf_section_blocks(
             level.title_indent_min <= title.left - line.left <= level.title_indent_max
         ):
             return None
-        if same_title(title.text, (listed or {}).get(match.group("label"))):
+        if title.text in level.read_titles or same_title(
+            title.text, (listed or {}).get(match.group("label"))
+        ):
             return match.group("label")
         if not title.text[:1].isupper() or title.text.count("(") != title.text.count(")"):
             # An open parenthesis goes on to the next line: a wrapped sentence.
@@ -3871,6 +3884,15 @@ def _extract_volume_part_pdf_section_blocks(
         if not (level.title_indent_min <= title.left - line.left <= level.title_indent_max):
             return None
         return level.label_re.fullmatch(f"{line.text}.")
+
+    def goes_on(above: _PdfLine, line: _PdfLine) -> bool:
+        """Whether ``line`` stands right under ``above``, at its left edge, with no space between."""
+        if above.left is None or line.left is None or above.extent is None or line.extent is None:
+            return False
+        height = above.extent[1] - above.extent[0]
+        return abs(line.left - above.left) < 4 and (
+            0 < line.extent[0] - above.extent[0] < 1.5 * height
+        )
 
     def label_key(label: str) -> tuple[int, str]:
         return (int(label), "") if label.isdigit() else (0, label)
@@ -4148,19 +4170,35 @@ def _extract_volume_part_pdf_section_blocks(
                         continue
                     if listed_titles and label not in listed_titles:
                         continue
-                    title_lines = [kept[index + 1].text]
+                    title_line = kept[index + 1]
+                    title_lines = [title_line.text]
+                    text_line: _PdfLine | None = None
                     cursor = index + 2
                     if level.title_upper:
                         while (
                             cursor < len(kept)
                             and kept[cursor].left is not None
-                            and kept[index + 1].left is not None
-                            and abs(kept[cursor].left - kept[index + 1].left) < 4  # type: ignore[operator]
-                            and upper_share(kept[cursor].text) >= 0.9
+                            and title_line.left is not None
+                            and abs(kept[cursor].left - title_line.left) < 4  # type: ignore[operator]
+                            and (
+                                upper_share(kept[cursor].text) >= 0.9
+                                or (
+                                    " ".join(title_lines).count("(")
+                                    > " ".join(title_lines).count(")")
+                                    and goes_on(kept[cursor - 1], kept[cursor])
+                                )
+                            )
                             and len(title_lines) < 3
                         ):
                             title_lines.append(kept[cursor].text)
                             cursor += 1
+                    elif cursor < len(kept) and kept[cursor].text[:1].islower():
+                        # The next line goes on with the sentence: after the dash the
+                        # title's line holds the section's text, which stays in the body.
+                        run_in = _RUN_IN_TITLE_RE.fullmatch(title_line.text)
+                        if run_in is not None and goes_on(title_line, kept[cursor]):
+                            title_lines = [run_in.group("title")]
+                            text_line = title_line._replace(text=run_in.group("text"))
                     parent = part_unit if depth == 0 else level_units[depth - 1]
                     assert parent is not None
                     unit = open_unit(
@@ -4172,6 +4210,8 @@ def _extract_volume_part_pdf_section_blocks(
                         ),
                         page_number,
                     )
+                    if text_line is not None:
+                        unit.add(text_line.text, page_number, text_line.left)
                     unit.touch(page_number, date_text)
                     level_units[depth] = unit
                     last_labels[depth] = label
@@ -4235,6 +4275,9 @@ def _extract_volume_part_pdf_section_blocks(
         if unit.lead_in:
             metadata["section_lead_in"] = unit.lead_in
         body = _normalize_text("\n".join(unit.lines)) if unit.lines else None
+        if unit_kind == "section" and body is None:
+            # The title is all that the section says (an entry of a list).
+            body = unit.heading.removeprefix(f"{unit.label}. ")
         blocks.append(
             _DocumentBlock(
                 kind=unit.kind,

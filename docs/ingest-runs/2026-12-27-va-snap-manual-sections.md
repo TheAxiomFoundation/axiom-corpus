@@ -18,11 +18,11 @@ encoder that cites the manual has no section identifier.
   a lettered section (`A.`) and a numbered subsection (`3.`) open with the
   label at the left margin and the title indented beside it. Each Part's
   printed contents page limits the labels where it lists them.
-- `full-manual`: 677 page units become 740 units under the same document:
+- `full-manual`: 677 page units become 745 units under the same document:
 
 | `unit_kind` | Units | Paths (examples) |
 |---|---|---|
-| section | 439 (167 lettered, 272 numbered) | `part-vii/f`, `part-vii/f/3` |
+| section | 444 (167 lettered, 277 numbered) | `part-vii/f`, `part-vii/f/3` |
 | item (`a.`, `b.`, … of a section over 3,000 characters) | 109, in 18 sections | `part-iv/c/6/a` |
 | container | 17 (a section with no text before its first subsection or item) | `part-ii/i` |
 | contents (the Part row: its printed contents pages) | 26 | `part-vii` |
@@ -31,11 +31,32 @@ encoder that cites the manual has no section identifier.
 | form (Part XXIV) | 36 | `part-xxiv/form-032-03-1100-40` |
 | front_matter (pages before Part I) | 3 | `table-of-contents`, `definitions`, `abbreviations-acronyms` |
 
-- Scope total: 741 provisions (the document row and 740 units).
+- Scope total: 746 provisions (the document row and 745 units).
 - `unit_kind` is a fact about the manual, not a decision about encoding.
   Every unit, the 36 forms and the 90 table pages included, goes to the
   queue's unit classification like any unit: classification decides, with a
   class and a reason per unit.
+
+## Titles that hold text, and sections that were not cut
+
+Checked on 2026-12-27 on the printed lines of every section title (its left and right edge, and
+the space under it), and on the numbers that each outline skips:
+
+- 11 titles have the start of the text on their line (`4. Medical Expenses - Households that incur
+  and verify medical expenses of more than $35 a`, next line `month are allowed …`): I.E.1 to
+  I.E.4, XIII.B.1 to XIII.B.4 and XXI.B.1 to XXI.B.3. The first builds left that text in the
+  heading, so the body lacked it. The title now ends at the dash, and the text is in the body and
+  in `section_lead_in` of the items of XIII.B.4. The dash itself is not kept.
+- 4 titles in capitals end inside a parenthesis and go on in the next line: V.D, V.F, XI.D and
+  XIX.O. The end of the title stood at the start of the body; it is in the heading now.
+- 5 numbered sections stood in the text of the unit before them: XI.E.3 and XI.E.4 (two kinds of
+  unearned income, a title only), XI.F.14 (money in an individual development or HUD escrow
+  account), XIX.G.1 and XIX.G.2. The rules for a title refuse them (too long, an end mark, or the
+  next label at once), so the manifest lists their titles as `read_titles`. A section with a title
+  only has the title as its body too.
+- XXV.K.1 has no title, only a sentence, and stays in XXV.K.
+
+No printed word is lost or added by this, but the 11 dashes.
 
 ## The items of long sections
 
@@ -57,8 +78,7 @@ the same order as before.
 
 An item often depends on the words before `a.`. They stay in the section, and
 `metadata.section_lead_in` of the item repeats them. Read both. Examples: the
-items' own text doesn't say that XIII.B.4 is for medical expenses of $235 or more a month (its heading is a sentence
-that breaks off at "$35 a"), that X.A.5 is for elderly or disabled members, and that X.A.4
+items' own text doesn't say that XIII.B.4 is for medical expenses of $235 or more a month, that X.A.5 is for elderly or disabled members, and that X.A.4
 leaves out vendor payments.
 
 An independent review read all pages of the cut sections: every item starts and ends where
@@ -91,7 +111,7 @@ The manifest has no browser impersonation setting.
 ## Checks on the manual
 
 - Labels against the Part contents pages: every one of the 405 lettered and
-  numbered entries that the 26 contents pages list is a unit. 51 units are
+  numbered entries that the 26 contents pages list is a unit. 56 units are
   subsections in Parts whose contents pages list letters only (Parts XI, XIX
   and XXV list no numbers for some sections).
 - No path opens two units; no body holds a running header
@@ -136,8 +156,8 @@ Floor 150 characters, manual limit 3,000 characters per unit:
 
 | Class | Sections | Items | Other units |
 |---|---|---|---|
-| unit (150 to 3,000) | 379 | 87 | 127 |
-| too_small (under 150) | 20 | 16 | 2 (contents) |
+| unit (150 to 3,000) | 382 | 87 | 127 |
+| too_small (under 150) | 22 | 16 | 2 (contents) |
 | needs_split (over 3,000) | 40 (longest 12,453, XX.E) | 6 (longest 5,651, XIV.A.3.d) | 46 (28 forms, 16 appendices, 2 front matter) |
 
 ## Former page paths

@@ -455,3 +455,80 @@ def test_a_list_of_examples_stays_whole() -> None:
 def test_a_short_section_keeps_its_list() -> None:
     units = _cut(_pdf([[*LONG_SECTION, *_item("b.", "Taxes.")]]), split_sections_over=5000)
     assert not [path for path in units if path.startswith("part-ii/a/1/")]
+
+
+def test_the_text_on_a_titles_line_stays_in_the_body() -> None:
+    contents: list[Line] = [
+        *_header("INCOME", "PART II, PAGE i"),
+        *_label("A.", "GENERAL RULES"),
+        *_label("1.", "Medical Expenses"),
+        *_label("2.", "Shared Costs - Prorated"),
+    ]
+    page: list[Line] = [
+        *_header("INCOME", "PART II, PAGE 1"),
+        *_label("A.", "GENERAL RULES"),
+        *_label("1.", "Medical Expenses - Households with expenses of more than $35 a"),
+        (108, "month get the deduction."),
+        *_item("a.", "Billed expenses."),
+        *_item("b.", "Averaged expenses."),
+        *_label("2.", "Shared Costs - Prorated"),
+        (108, "This section applies to shared costs."),
+    ]
+    units = _cut(_pdf([contents, page]), split_sections_over=50)
+
+    lead_in = "Households with expenses of more than $35 a month get the deduction."
+    assert units["part-ii/a/1"][:2] == ("1. Medical Expenses", lead_in)
+    assert units["part-ii/a/1/b"][0] == "1. Medical Expenses: b."
+    assert units["part-ii/a/1/b"][2]["section_lead_in"] == lead_in
+    # A dash inside a title that ends on its line changes nothing.
+    assert units["part-ii/a/2"][:2] == (
+        "2. Shared Costs - Prorated",
+        "This section applies to shared costs.",
+    )
+
+
+def test_a_title_in_capitals_goes_on_until_its_parenthesis_closes() -> None:
+    contents: list[Line] = [
+        *_header("INCOME", "PART II, PAGE i"),
+        *_label("A.", "SPECIAL INCOME"),
+        *_label("B.", "OTHER INCOME"),
+    ]
+    page: list[Line] = [
+        *_header("INCOME", "PART II, PAGE 1"),
+        *_label("A.", "SPECIAL INCOME (7 CFR"),
+        (108, "273.10(e)(3))"),
+        (108, "Some income is special."),
+        *_label("B.", "OTHER INCOME (7 CFR 273.9(b)"),
+        (72, "If income is left, count it."),
+    ]
+    units = _cut(_pdf([contents, page]))
+
+    assert units["part-ii/a"][:2] == (
+        "A. SPECIAL INCOME (7 CFR 273.10(e)(3))",
+        "Some income is special.",
+    )
+    # A parenthesis that the manual never closes doesn't pull the text into the title.
+    assert units["part-ii/b"][:2] == (
+        "B. OTHER INCOME (7 CFR 273.9(b)",
+        "If income is left, count it.",
+    )
+
+
+def test_read_titles_open_a_section_that_the_shape_rules_refuse() -> None:
+    page: list[Line] = [
+        *_header("INCOME", "PART II, PAGE 1"),
+        *_label("A.", "GENERAL RULES"),
+        *_label("1.", "Pensions"),
+        (108, "Pensions count."),
+        *_label("2.", "Strike Benefits"),
+        *_label("3.", "Loans:"),
+        (108, "Loans do not count."),
+    ]
+    levels = [dict(level) for level in CONFIG["section_levels"]]
+    assert "part-ii/a/2" not in _cut(_pdf([page]))
+    levels[1]["read_titles"] = ["Strike Benefits", "Loans:"]
+    units = _cut(_pdf([page]), section_levels=levels)
+
+    assert units["part-ii/a/1"][1] == "Pensions count."
+    assert units["part-ii/a/2"][:2] == ("2. Strike Benefits", "Strike Benefits")
+    assert units["part-ii/a/3"][:2] == ("3. Loans:", "Loans do not count.")

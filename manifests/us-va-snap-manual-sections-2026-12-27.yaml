@@ -35,6 +35,12 @@ documents:
       title_max_chars: 70
       label_max_left: 115
       long_title_pattern: (?!.*\.\s).{0,100}\b7 CFR\b.*\)
+      read_titles:
+      - Workmen's or Unemployment Compensation
+      - Strike Benefits
+      - Funds Deposited in an Individual Development Account (IDA) or HUD Escrow Account
+      - 'Identifying Information:'
+      - Date of Request and Reason for Appeal (quote the claimant in requesting the hearing)
     appendix_start_pattern: (?i:(?:part\s+[ivxl]+\s+)?appendix\s+(?P<appendix>[ivxl]+)\b.*)
     table_page_parts:
       XXIII: B

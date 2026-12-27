@@ -717,8 +717,14 @@ also recorded. A section's text stops at its first subsection.
   group), `label_max_left` (default 90
   points), `title_indent_min` and `title_indent_max` (the title's left edge
   minus the label's, default 18 to 54), `title_max_chars` (default 90),
-  `long_title_pattern` (a longer title it fully matches is accepted) and
-  `title_upper` (the title must be in capitals).
+  `long_title_pattern` (a longer title it fully matches is accepted),
+  `read_titles` (a list of exact titles, read on the page, that open a unit
+  whatever their length, end mark or next line) and
+  `title_upper` (the title must be in capitals; a line right under it goes on
+  with it when it is in capitals too or when the title has an open parenthesis).
+- When a title's line holds the start of the text (`Averaged - Expenses which`,
+  and the next line goes on in lower case), the title ends at the dash and the
+  rest opens the body. A section with a title only has the title as its body.
 - A label opens a unit only when its title starts with a capital, does not
   end in `.`, `,`, `;` or `:` and closes every parenthesis it opens; when the
   next line does not go on in lower case (a sub-label such as `a.` may
