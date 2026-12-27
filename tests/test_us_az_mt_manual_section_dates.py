@@ -9,11 +9,13 @@ import json
 import re
 import shutil
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import fitz
 import pytest
 
+from axiom_corpus.corpus.corpus_locks import parse_lock, serialize_lock
 from scripts.repro.ecfr_section_text_successors import digest
 from scripts.repro.printed_date_successor import KINDS, date_fields, write_successor
 from scripts.repro.us_az_mt_manual_section_dates import (
@@ -280,12 +282,16 @@ def test_the_writer_refuses_a_dated_row_and_a_wrong_inventory(base: Path, tmp_pa
         copy = tmp_path / name
         shutil.copytree(base, copy, ignore=shutil.ignore_patterns("*section-dates*", "us-mt"))
         (copy / changed).write_text(text)
-        lock = json.loads((LOCKS / ARIZONA.scope / f"{ARIZONA.old}.json").read_text())
-        (entry,) = (entry for entry in lock["files"] if entry["path"].endswith(changed))
-        entry["sha256"], entry["size"] = digest(copy / changed), (copy / changed).stat().st_size
+        lock = parse_lock((LOCKS / ARIZONA.scope / f"{ARIZONA.old}.json").read_bytes())
+        fitting = tuple(
+            replace(entry, sha256=digest(copy / changed), size=(copy / changed).stat().st_size)
+            if entry.path.endswith(changed)
+            else entry
+            for entry in lock.files
+        )
         lock_path = tmp_path / f"{name}-locks" / ARIZONA.scope / f"{ARIZONA.old}.json"
         lock_path.parent.mkdir(parents=True)
-        lock_path.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n")
+        lock_path.write_bytes(serialize_lock(replace(lock, files=fitting)))
         with pytest.raises(ValueError, match=message):
             write_successor(
                 base=copy,
