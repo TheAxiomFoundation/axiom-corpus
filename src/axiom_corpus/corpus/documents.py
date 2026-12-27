@@ -159,6 +159,8 @@ class OfficialDocumentSource:
     request: dict[str, Any] | None = None
     extraction: dict[str, Any] | None = None
     metadata: dict[str, Any] | None = None
+    # Documents cut from one file give one name here, and the scope keeps the file once.
+    source_file_id: str | None = None
 
     def __post_init__(self) -> None:
         """Refuse a jurisdiction or language that is not a plain lower-case code."""
@@ -184,6 +186,13 @@ class OfficialDocumentSource:
                     f"official document {self.source_id!r} has an unusable {name} {value!r}; "
                     f"write {form}"
                 )
+        if self.source_file_id is not None and (
+            not isinstance(self.source_file_id, str) or not self.source_file_id
+        ):
+            raise ValueError(
+                f"official document {self.source_id!r} has an unusable source_file_id "
+                f"{self.source_file_id!r}; write a name"
+            )
         extraction = self.extraction or {}
         if "no_text_reason" in extraction:
             reason = extraction["no_text_reason"]
@@ -227,6 +236,7 @@ class OfficialDocumentSource:
             request=request,
             extraction=extraction,
             metadata=data.get("metadata"),
+            source_file_id=data.get("source_file_id"),
         )
 
 
@@ -406,6 +416,7 @@ def extract_official_documents(
 
     source_paths: list[Path] = []
     replacements: list[tuple[Path, bytes]] = []
+    stored: dict[Path, str] = {}
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
@@ -418,16 +429,27 @@ def extract_official_documents(
         source_format = _infer_source_format(source, downloaded)
         content = _sanitize_official_document_content(downloaded.content, source_format)
         relative_source = (
-            f"official-documents/{safe_segment(source.source_id)}{_extension(source_format)}"
+            f"official-documents/{safe_segment(source.source_file_id or source.source_id)}"
+            f"{_extension(source_format)}"
         )
         artifact_path = store.source_path(jurisdiction, document_class, run_id, relative_source)
+        if artifact_path in stored and (
+            source.source_file_id is None or stored[artifact_path] != sha256_bytes(content)
+        ):
+            raise ValueError(
+                f"official document {source.source_id!r}: another document of this run already "
+                f"keeps its source as {relative_source}, and it is "
+                + ("another file" if source.source_file_id else "not named by source_file_id")
+            )
+        stored[artifact_path] = sha256_bytes(content)
         # Keep first downloads for retries, but preserve the source behind accepted rows.
         if artifact_path.exists() and artifact_path.read_bytes() != content:
             replacements.append((artifact_path, content))
             source_sha = sha256_bytes(content)
         else:
             source_sha = store.write_bytes(artifact_path, content)
-        source_paths.append(artifact_path)
+        if artifact_path not in source_paths:
+            source_paths.append(artifact_path)
         source_key = f"sources/{jurisdiction}/{document_class}/{run_id}/{relative_source}"
         source_as_of_text = source.source_as_of or default_source_as_of
         expression_date_text = source.expression_date or default_expression_date
@@ -1324,6 +1346,9 @@ def _extract_blocks(
     _section_subdivisions(extraction or {}, supported=False)
     _ruled_table_pages(extraction or {}, supported=False)
     _paragraph_start_pattern(extraction or {}, supported=False)
+    _pictured_section_numbers(extraction or {}, supported=False)
+    _lines_under_printed_heading(extraction or {}, supported=False)
+    _pages_not_read_whole(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1546,6 +1571,9 @@ def _extract_pdf_blocks(
     _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
     _ruled_table_pages(extraction_config, supported=segmentation == "labeled_sections")
     _paragraph_start_pattern(extraction_config, supported=segmentation == "labeled_sections")
+    _pictured_section_numbers(extraction_config, supported=segmentation == "labeled_sections")
+    _lines_under_printed_heading(extraction_config, supported=segmentation == "labeled_sections")
+    _pages_not_read_whole(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -3617,6 +3645,30 @@ def _extract_labeled_pdf_section_blocks(
     else:
         lines = _filtered_pdf_lines(content, extraction=extraction)
         line_styles = ()
+    pictured_numbers = _pictured_section_numbers(extraction, supported=True)
+    if pictured_numbers or _lines_under_printed_heading(extraction, supported=True):
+
+        def opens_section(line: str, style: int) -> bool:
+            return bool(
+                not isinstance(line, _PdfTableRow)
+                and (not heading_requires_bold or style & fitz.TEXT_FONT_BOLD)
+                and _match_labeled_pdf_section(
+                    line,
+                    section_heading_re,
+                    section_label_re,
+                    label_template=str(label_template) if label_template is not None else None,
+                    label_replacements=label_replacements,
+                )
+            )
+
+        lines, line_styles = _with_placed_section_lines(
+            content,
+            lines,
+            line_styles,
+            extraction=extraction,
+            pictured=pictured_numbers,
+            opens_section=opens_section,
+        )
     without_table = _ruled_table_pages(extraction, supported=True) - {
         page for line, page in lines if isinstance(line, _PdfTableRow)
     }
@@ -3635,6 +3687,7 @@ def _extract_labeled_pdf_section_blocks(
         )
 
     sections: list[_DocumentBlock] = []
+    heading_pages: list[tuple[int, int]] = []  # a section's place in sections, its heading's page
     matched_suffix_keys: set[str] = set()
     current_label: str | None = None
     current_citation_label: str | None = None
@@ -3642,6 +3695,7 @@ def _extract_labeled_pdf_section_blocks(
     current_body: list[str] = []
     current_body_pages: list[int] = []
     current_start_page: int | None = None
+    pictured_labels = {(entry.page, entry.number) for entry in pictured_numbers}
     index = 0
     read = [] if read is None else read
 
@@ -3732,6 +3786,10 @@ def _extract_labeled_pdf_section_blocks(
                 )
             metadata["status"] = "reserved"
             matched_reserved_labels.add(current_label)
+        if (current_start_page, current_label) in pictured_labels:
+            pictured_labels.remove((current_start_page, current_label))
+            metadata["section_number_from_picture"] = True
+        heading_pages.append((len(sections), current_start_page))
         sections.append(
             _DocumentBlock(
                 kind="section",
@@ -3953,9 +4011,208 @@ def _extract_labeled_pdf_section_blocks(
             "reserved_section_labels matched no section label: "
             + ", ".join(repr(label) for label in unmatched_reserved)
         )
+    if pictured_labels:
+        raise ValueError(
+            "section_numbers_in_pictures gave numbers that opened no section: "
+            + ", ".join(f"{number!r} on PDF page {page}" for page, number in sorted(pictured_labels))
+        )
+    _mark_pages_not_read_whole(sections, heading_pages, extraction)
     if "place_ruled_tables" in extraction:
         _check_that_only_tables_moved(content, extraction, read)
     return tuple(sections)
+
+
+def _with_placed_section_lines(
+    content: bytes,
+    lines: tuple[tuple[str, int], ...],
+    styles: tuple[int, ...],
+    *,
+    extraction: dict[str, Any],
+    pictured: list[_PicturedNumber],
+    opens_section: Callable[[str, int], bool],
+) -> tuple[tuple[tuple[str, int], ...], tuple[int, ...]]:
+    """Give pictured section numbers, and lines under another heading, their printed place.
+
+    Reads ``section_numbers_in_pictures`` and ``lines_under_printed_heading``. Both need the
+    height of each line, so the filters that drop lines inside a page are refused.
+    """
+    by_page: dict[int, list[_PicturedNumber]] = {}
+    for entry in pictured:
+        by_page.setdefault(entry.page, []).append(entry)
+    kept_by_page: dict[int, list[tuple[str, int]]] = {}
+    for position, (line, page) in enumerate(lines):
+        kept_by_page.setdefault(page, []).append((line, styles[position] if styles else 0))
+    unread = sorted(set(by_page) - set(kept_by_page))
+    if unread:
+        raise ValueError(f"section_numbers_in_pictures names pages that gave no line: {unread}")
+    move = extraction.get("lines_under_printed_heading") is True
+    header = _page_header_patterns(extraction)
+    new: list[tuple[str, int]] = []
+    new_styles: list[int] = []
+    with fitz.open(stream=content, filetype="pdf") as document:
+        for number, kept in sorted(kept_by_page.items()):
+            page = document[number - 1]
+            read = _without_page_header(_pdf_page_styled_lines(page, extraction=extraction), header)
+            if [line[0] for line in read] != [line for line, _style in kept]:
+                raise ValueError(
+                    f"PDF page {number}: section_numbers_in_pictures and "
+                    "lines_under_printed_heading work only on whole pages, less their "
+                    "page_header_patterns"
+                )
+            placed = [
+                (line, style, extent) for (line, style), (_l, _s, extent) in zip(kept, read, strict=True)
+            ]
+            if pictured:
+                placed = _with_page_pictured_numbers(
+                    page, placed, by_page.get(number, []), move=move
+                )
+            if move:
+                placed = _under_printed_headings(placed, opens_section, page_number=number)
+            new.extend((line, number) for line, _style, _extent in placed)
+            new_styles.extend(style for _line, style, _extent in placed)
+    return tuple(new), tuple(new_styles) if styles else ()
+
+
+def _under_printed_headings(
+    lines: list[tuple[str, int, tuple[float, float] | None]],
+    opens_section: Callable[[str, int], bool],
+    *,
+    page_number: int,
+) -> list[tuple[str, int, tuple[float, float] | None]]:
+    """Move each line under the section heading that the page prints above it.
+
+    A PDF can draw a boxed note after the rest of its page. Read in that order the note
+    falls into the last section of the page. Headings run over the whole width of the page,
+    so the height alone says between which two a line stands. The lines between two headings
+    keep the order in which the file draws them.
+    """
+    tops: list[float] = []
+    for line, style, extent in lines:
+        if opens_section(line, style):
+            if extent is None:
+                raise ValueError(f"PDF page {page_number}: cannot tell the height of {line!r}")
+            tops.append(extent[0])
+    if not tops:
+        return lines
+    tops.sort()
+    bands: list[int] = []
+    for line, _style, extent in lines:
+        if extent is None:
+            raise ValueError(f"PDF page {page_number}: cannot tell the height of {line!r}")
+        # A heading and its number can differ by a point or two in height.
+        bands.append(sum(top <= extent[0] + 3 for top in tops))
+    order = sorted(range(len(lines)), key=lambda place: bands[place])
+    return [lines[place] for place in order]
+
+
+def _with_page_pictured_numbers(
+    page: Any,
+    lines: list[tuple[str, int, tuple[float, float] | None]],
+    entries: list[_PicturedNumber],
+    *,
+    move: bool,
+) -> list[tuple[str, int, tuple[float, float] | None]]:
+    """Read one page's ``section_numbers_in_pictures``.
+
+    A number with its title in the text goes before that line. A heading that is a picture
+    as a whole becomes a line of its own before the first line printed below it. The list
+    and the page must agree: every picture as high as a line of text belongs to one entry,
+    and every entry has its pictures.
+    """
+    where = f"section_numbers_in_pictures, PDF page {page.number + 1}"
+    pictures = [
+        box
+        for info in page.get_image_info()
+        for box in [fitz.Rect(info["bbox"])]
+        if _PICTURED_NUMBER_HEIGHTS[0] <= box.height <= _PICTURED_NUMBER_HEIGHTS[1]
+    ]
+    printed = [
+        (text, fitz.Rect(line["bbox"]))
+        for block in page.get_text("dict")["blocks"]
+        for line in block.get("lines", ())
+        for text in [_normalize_text("".join(span["text"] for span in line["spans"]))]
+        if text
+    ]
+    beside: set[str] = set()  # lines of text with a picture before them
+    alone: dict[int, Any] = {}  # rows of pictures without text, by their top
+    for picture in pictures:
+        middle = (picture.y0 + picture.y1) / 2
+        right = [
+            (box.x0, text)
+            for text, box in printed
+            if box.y0 <= middle <= box.y1 and box.x0 >= picture.x1 - 2
+        ]
+        if right:
+            beside.add(min(right)[1])
+        else:
+            top = round(picture.y0)
+            alone[top] = alone[top] | picture if top in alone else picture
+    listed = {entry.title for entry in entries if not entry.picture_rows}
+    rows = [top for entry in entries for top in entry.picture_rows]
+    if beside != listed:
+        raise ValueError(
+            f"{where}: titles with a picture before them are {sorted(beside)}, "
+            f"the list names {sorted(listed)}"
+        )
+    if sorted(rows) != sorted(alone):
+        raise ValueError(
+            f"{where}: rows of pictures without text stand at {sorted(alone)}, "
+            f"the list names {sorted(rows)}"
+        )
+    result = list(lines)
+    for entry in entries:
+        heading = f"{entry.number} {entry.title}"
+        if not entry.picture_rows:
+            places = [place for place, line in enumerate(result) if line[0] == entry.title]
+            if len(places) != 1:
+                raise ValueError(
+                    f"{where}: {entry.title!r} stands {len(places)} times among the page's lines"
+                )
+            result[places[0]] = (heading, *result[places[0]][1:])
+            continue
+        box = alone[entry.picture_rows[0]]
+        if any(line[2] is None for line in result):
+            raise ValueError(f"{where}: cannot tell the height of every line")
+        above = [line[2] is not None and line[2][0] < box.y0 for line in result]
+        place = above.index(False) if False in above else len(above)
+        if not move and any(above[place:]):
+            raise ValueError(
+                f"{where}: the file draws a line from above {heading!r} after one from below it; "
+                "lines_under_printed_heading reads such a page"
+            )
+        result.insert(place, (heading, fitz.TEXT_FONT_BOLD, (box.y0, box.y1)))
+    return result
+
+
+def _mark_pages_not_read_whole(
+    sections: list[_DocumentBlock],
+    heading_pages: list[tuple[int, int]],
+    extraction: dict[str, Any],
+) -> None:
+    """Write on each section what the PDF prints on its pages and its text lacks."""
+    marks: dict[int, list[dict[str, Any]]] = {}
+    for pages, labels, missing in _pages_not_read_whole(extraction, supported=True):
+        for label in labels:
+            places = [
+                (place, first, following)
+                for (place, first), following in zip(
+                    heading_pages, [*heading_pages[1:], None], strict=True
+                )
+                if sections[place].metadata["section_label"] == label
+                and first <= pages[0]
+                and (following is None or pages[-1] <= following[1])
+            ]
+            if len(places) != 1:
+                raise ValueError(
+                    f"pages_not_read_whole: section {label!r} does not run over PDF pages "
+                    f"{pages[0]}-{pages[-1]}"
+                )
+            marks.setdefault(places[0][0], []).append({"pages": pages, "missing": missing})
+    for place, entries in marks.items():
+        section = sections[place]
+        sections[place] = replace(
+            section, metadata={**section.metadata, "pages_not_read_whole": entries}
+        )
 
 
 def _check_that_only_tables_moved(
@@ -8432,6 +8689,131 @@ def _paragraph_start_pattern(
     if not isinstance(value, str) or not value:
         raise ValueError("paragraph_start_pattern must be a pattern")
     return re.compile(value)
+
+
+# A line of text is 8 to 12 points high; drawn rules are thinner, figures larger.
+_PICTURED_NUMBER_HEIGHTS = (5, 30)
+_KEYS_THAT_HIDE_LINE_HEIGHTS = (
+    "ocr",
+    "force_ocr",
+    "sort_text",
+    "text_replacements",
+    "ruled_table_rows",
+)
+
+
+@dataclass(frozen=True)
+class _PicturedNumber:
+    """A section number that a PDF draws as a picture, and its title.
+
+    ``picture_rows`` holds the tops, in whole points, of the rows of pictures that show a
+    heading of which the text holds neither number nor title.
+    """
+
+    page: int
+    number: str
+    title: str
+    picture_rows: tuple[int, ...] = ()
+
+
+def _lines_under_printed_heading(extraction: dict[str, Any], *, supported: bool) -> bool:
+    key = "lines_under_printed_heading"
+    if key not in extraction:
+        return False
+    if not supported:
+        raise ValueError(f"{key} supports only PDF labeled_sections")
+    if extraction[key] is not True:
+        raise ValueError(f"{key} must be true, or left out")
+    unsupported = [name for name in _KEYS_THAT_HIDE_LINE_HEIGHTS if extraction.get(name)]
+    if unsupported:
+        raise ValueError(f"{key} does not support {', '.join(unsupported)}")
+    return True
+
+
+def _pictured_section_numbers(
+    extraction: dict[str, Any], *, supported: bool
+) -> list[_PicturedNumber]:
+    key = "section_numbers_in_pictures"
+    if key not in extraction:
+        return []
+    if not supported:
+        raise ValueError(f"{key} supports only PDF labeled_sections")
+    unsupported = [name for name in _KEYS_THAT_HIDE_LINE_HEIGHTS if extraction.get(name)]
+    if unsupported:
+        raise ValueError(f"{key} does not support {', '.join(unsupported)}")
+    value = extraction[key]
+    if not isinstance(value, list) or not value:
+        raise ValueError(f"{key} must be a list with an entry for each number")
+    entries: list[_PicturedNumber] = []
+    for entry in value:
+        rows = entry.get("picture_rows", [0]) if isinstance(entry, dict) else None
+        if (
+            not isinstance(entry, dict)
+            or not {"page", "title", "number"} <= set(entry)
+            or set(entry) - {"page", "title", "number", "picture_rows"}
+            or type(entry["page"]) is not int
+            or entry["page"] < 1
+            or not all(isinstance(entry[name], str) and entry[name] for name in ("title", "number"))
+            or not isinstance(rows, list)
+            or not rows
+            or any(type(top) is not int or top < 0 for top in rows)
+            or rows != sorted(set(rows))
+        ):
+            raise ValueError(
+                f"{key}: an entry needs page, title and number, and can have picture_rows, "
+                f"not {entry!r}"
+            )
+        entries.append(
+            _PicturedNumber(
+                page=entry["page"],
+                number=entry["number"],
+                title=entry["title"],
+                picture_rows=tuple(entry.get("picture_rows", ())),
+            )
+        )
+    if len({entry.number for entry in entries}) != len(entries):
+        raise ValueError(f"{key} gives one number to two titles")
+    places = [(entry.page, entry.picture_rows) for entry in entries if entry.picture_rows]
+    if places != sorted(places):
+        raise ValueError(f"{key} must name headings in pictures in the order of the pages")
+    return entries
+
+
+def _pages_not_read_whole(
+    extraction: dict[str, Any], *, supported: bool
+) -> list[tuple[list[int], list[str], str]]:
+    """The pages that print more than their text holds: pages, section labels, what is missing."""
+    key = "pages_not_read_whole"
+    if key not in extraction:
+        return []
+    if not supported:
+        raise ValueError(f"{key} supports only PDF labeled_sections")
+    value = extraction[key]
+    if not isinstance(value, list) or not value:
+        raise ValueError(f"{key} must be a list of entries")
+    entries: list[tuple[list[int], list[str], str]] = []
+    for entry in value:
+        if not isinstance(entry, dict) or set(entry) != {"pages", "sections", "missing"}:
+            raise ValueError(f"{key}: an entry needs pages, sections and missing, not {entry!r}")
+        pages, labels, missing = entry["pages"], entry["sections"], entry["missing"]
+        if (
+            not isinstance(pages, list)
+            or not pages
+            or any(type(page) is not int or page < 1 for page in pages)
+            or pages != sorted(set(pages))
+        ):
+            raise ValueError(f"{key}: pages must be ascending page numbers from 1, not {pages!r}")
+        if (
+            not isinstance(labels, list)
+            or not labels
+            or any(not isinstance(label, str) or not label for label in labels)
+            or len(set(labels)) != len(labels)
+        ):
+            raise ValueError(f"{key}: sections must be different section labels, not {labels!r}")
+        if not isinstance(missing, str) or not _has_text(missing):
+            raise ValueError(f"{key}: missing must say what the text lacks, not {missing!r}")
+        entries.append((pages, labels, missing))
+    return entries
 
 
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:

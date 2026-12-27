@@ -1,0 +1,2654 @@
+documents:
+- source_id: wv-bfa-income-maintenance-manual-introduction
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual
+  title: West Virginia Income Maintenance Manual
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2
+      end_page: 7
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Introduction
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Introduction
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>I(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>I(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+- source_id: wv-bfa-income-maintenance-manual-chapter-01
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-1
+  title: 'West Virginia Income Maintenance Manual, Chapter 1: Application/Redetermination Process'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 34
+      end_page: 273
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 1
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 1
+    - Application/Redetermination Process
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>1(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-G]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-G])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>1(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-G]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-G])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>and Stalking|Jail Authority \(RJA\)|Application/Redetermination Process|Considerations|\(OMCFH\)|RECIPIENTS|LOW-INCOME MEDICARE BENEFICIARIES \(SLIMB\), AND|QUALIFIED INDIVIDUALS \(QI-1\)|Income Subsidy \(LIS\)/MPA Data Exchange|\(AGED, BLIND, DISABLED\)|GROUP \(BCC\) APPLICATION PROCESS|\(WVBCCSP\))$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+      APPENDIX D: appendix-d
+      APPENDIX E: appendix-e
+      APPENDIX F: appendix-f
+      APPENDIX G: appendix-g
+- source_id: wv-bfa-income-maintenance-manual-chapter-02
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-2
+  title: 'West Virginia Income Maintenance Manual, Chapter 2: Common Eligibility Requirements'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 278
+      end_page: 301
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 2
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 2
+    - Common Eligibility Requirements
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>2(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>2(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+- source_id: wv-bfa-income-maintenance-manual-chapter-03
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-3
+  title: 'West Virginia Income Maintenance Manual, Chapter 3: Eligibility Determination Groups'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 312
+      end_page: 402
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 3
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 3
+    - Eligibility Determination Groups
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>3(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>3(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>RELATIVES MEDICAID, AFDC-RELATED MEDICAID\)|\(IG\) AND NEEDS GROUP \(NG\)|Individuals with Intellectual Disabilities \(ICF/IID\) with Eligible/Ineligible Spouse|Eligible/Ineligible Spouse|Nursing Facility, ICF/IID, or Home and Community-Based Waiver|Services|Nursing Facility, ICF/IID, or Non-Institutional Home and Community-Based|Waiver|ASSISTANCE|in a Nursing Facility, ICF/IID, or a Home and Community-Based Waiver|LTC Services|COVERAGE)$
+- source_id: wv-bfa-income-maintenance-manual-chapter-04
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-4
+  title: 'West Virginia Income Maintenance Manual, Chapter 4: Income'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 407
+      end_page: 455
+    - start_page: 473
+      end_page: 719
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 4
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 4
+    - Income
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>4(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-H]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-H])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>4(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-H]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-H])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    section_numbers_in_pictures:
+    - page: 473
+      number: '4.1'
+      title: INTRODUCTION
+    - page: 475
+      number: '4.2'
+      title: DEFINITIONS
+    - page: 485
+      number: '4.3'
+      title: CHARTS OF INCOME SOURCES
+    - page: 523
+      number: '4.4'
+      title: SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM (SNAP)
+    - page: 577
+      number: '4.5'
+      title: WV WORKS
+    - page: 611
+      number: '4.6'
+      title: GENERAL INCOME INFORMATION FOR MEDICAID COVERAGE
+    - page: 623
+      number: '4.7'
+      title: MAGI METHODOLOGY – PARENTS/CARETAKER RELATIVES;
+    - page: 644
+      number: '4.8'
+      title: MEDICAID FOR CONTINUOUSLY ELIGIBLE NEWBORN
+    - page: 645
+      number: '4.9'
+      title: TRANSITIONAL MEDICAID (TM) (Categorically Needy,
+    - page: 646
+      number: '4.10'
+      title: MEDICAID FOR INDIVIDUALS APPROVED FOR OR RECEIVING
+    - page: 647
+      number: '4.11'
+      title: MEDICAID FOR DEEMED SUPPLEMENTAL SECURITY INCOME
+    - page: 654
+      number: '4.12'
+      title: MEDICAID FOR QMB, SLIMB, QI-1 (Categorically Needy,
+    - page: 657
+      number: '4.13'
+      title: MEDICAID FOR QUALIFIED DISABLED WORKING INDIVIDUALS
+    - page: 658
+      number: '4.14'
+      title: SSI-RELATED MEDICAID (Medically Needy, Categorically Need,
+    - page: 678
+      number: '4.15'
+      title: SSI-RELATED NON-CASH ASSISTANCE MEDICAID
+    - page: 692
+      number: '4.16'
+      title: AID TO FAMILIES WITH DEPENDENT CHILDREN (AFDC)-
+    - page: 714
+      number: '4.17'
+      title: FORMER WEST VIRGINIA FOSTER CHILDREN
+    - page: 715
+      number: '4.18'
+      title: MEDICAID FOR NON-QUALIFIED NONCITIZENS
+    - page: 716
+      number: '4.19'
+      title: MEDICAID FOR CHILDREN WITH DISABILITIES COMMUNITY
+    - page: 719
+      number: '4.20'
+      title: AIDS DRUG ASSISTANCE PROGRAM (ADAP) (CATEGORICALLY
+    heading_continuation_pattern: ^(?P<heading>SNAP|METHOD 1 AND METHOD 2|DEPENDENTS|Combat Zone|GROUPS|PREGNANT WOMEN; CHILDREN UNDER AGE 19, AND ADULT|GROUP \(Categorically Needy, Mandatory\)|CHILDREN \(CEN\) \(CATEGORICALLY AND MEDICALLY NEEDY,|MANDATORY\)|Mandatory\)|SSI \(Categorically Needy, Mandatory\)|\(SSI\) RECIPIENTS \(Categorically Needy, Mandatory\)|\(QDWI\) \(CATEGORICALLY NEEDY, MANDATORY\)|Optional\)|Related Spouse and SSI-Related Child|\(Categorically Needy, Optional\)|RELATED MEDICAID \(MEDICALLY NEEDY, MANDATORY FOR|CHILDREN AND OPTIONAL FOR PARENTS\)|Parent or Major Parent \(MP\)|Parent or a MP|\(CATEGORICALLY NEEDY, MANDATORY\)|SERVICE PROGRAM \(CDCSP\) \(CATEGORICALLY NEEDY,|OPTIONAL\)|NEEDY, OPTIONAL\))$
+    pages_not_read_whole:
+    - pages:
+      - 407
+      sections:
+      - APPENDIX A
+      missing: Two tables of income limits. The text runs their columns together, and a box on nursing homes stands between the rows.
+    - pages:
+      - 409
+      - 410
+      - 411
+      sections:
+      - APPENDIX B
+      missing: A table with seven numbered columns. The text runs the cells of a row together and does not say which cells are empty.
+    - pages:
+      - 412
+      - 413
+      - 414
+      - 415
+      - 416
+      - 417
+      - 418
+      - 419
+      - 420
+      - 421
+      - 422
+      - 423
+      - 424
+      - 425
+      - 426
+      - 427
+      - 428
+      - 429
+      - 430
+      - 431
+      - 432
+      - 433
+      - 434
+      - 435
+      - 436
+      - 437
+      - 438
+      - 439
+      - 440
+      - 441
+      - 442
+      - 443
+      - 444
+      - 445
+      - 446
+      - 447
+      sections:
+      - APPENDIX D
+      missing: The proration table is a picture. Its amounts, by monthly allotment and date of application, are not in the text. Amounts on grey cells count for WV WORKS only and are 0 for SNAP.
+    - pages:
+      - 453
+      sections:
+      - APPENDIX G
+      missing: The flow chart is a picture.
+    - pages:
+      - 486
+      - 487
+      - 488
+      - 489
+      - 490
+      - 491
+      - 492
+      - 493
+      - 494
+      - 495
+      - 496
+      - 497
+      - 498
+      - 499
+      - 500
+      - 501
+      - 502
+      - 503
+      - 504
+      - 505
+      - 506
+      - 507
+      - 508
+      - 509
+      - 510
+      - 511
+      - 512
+      - 513
+      - 514
+      - 515
+      - 516
+      - 517
+      - 518
+      - 519
+      sections:
+      - 4.3.1
+      missing: 'The chart has four columns: SNAP; AFDC-related Medicaid; PAC, QMB, SLMB, QI-1, QDWI, CDCSP, ADAP and SSI-related Medicaid; WV WORKS and DCA. The text runs their cells together and does not say in which column a cell stands.'
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX D: appendix-d
+      APPENDIX E: appendix-e
+      APPENDIX F: appendix-f
+      APPENDIX G: appendix-g
+      APPENDIX H: appendix-h
+- source_id: wv-bfa-income-maintenance-manual-chapter-05
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-5
+  title: 'West Virginia Income Maintenance Manual, Chapter 5: Assets'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 727
+      end_page: 831
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 5
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 5
+    - Assets
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>5(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>5(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    section_numbers_in_pictures:
+    - page: 743
+      number: 5.3.5.B.1
+      title: Client Intends to Purchase Another Home
+    - page: 744
+      number: 5.3.5.B.2
+      title: Client Does Not Intend to Purchase Another Home
+    - page: 755
+      number: 5.5.7.B.1
+      title: Income Producing
+    - page: 756
+      number: 5.5.7.B.2
+      title: Necessary for Self-Support
+    - page: 774
+      number: 5.5.39.B.1
+      title: Income-Producing Non-Homestead
+    - page: 774
+      number: 5.5.39.B.2
+      title: Other Non-Homestead Property
+    heading_continuation_pattern: ^(?P<heading>OF ILLINOIS|7452, ND of Illinois|RELOCATION PAYMENTS|INTERVENTION PAYMENTS|CAPTURED AND INTERNED|Property|Recipient|INCOME AND ASSETS|INTEREST, LAND, AND FUNDS MADE AVAILABLE FOR PROGRAM)$
+    pages_not_read_whole:
+    - pages:
+      - 747
+      sections:
+      - '5.4'
+      missing: The table of asset limits by program. The text runs its columns together.
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+- source_id: wv-bfa-income-maintenance-manual-chapter-06
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-6
+  title: 'West Virginia Income Maintenance Manual, Chapter 6: Data Exchanges'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 835
+      end_page: 865
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 6
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 6
+    - Data Exchanges
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>6(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>6(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>THE FEDERAL DATA HUB \(FDH\))$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+- source_id: wv-bfa-income-maintenance-manual-chapter-07
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-7
+  title: 'West Virginia Income Maintenance Manual, Chapter 7: Verification'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 870
+      end_page: 911
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 7
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 7
+    - Verification
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>7(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|A\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX A)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>7(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|A\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX A)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>ONLY|AND WVCHIP|Islands \(TTPI\)|IDENTITY)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+- source_id: wv-bfa-income-maintenance-manual-chapter-08
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-8
+  title: 'West Virginia Income Maintenance Manual, Chapter 8: Resource Development'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 916
+      end_page: 940
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 8
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 8
+    - Resource Development
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>8(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>8(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>WITHOUT GOOD CAUSE|BENEFITS|Reports from BMS|Morgan Counties)$
+- source_id: wv-bfa-income-maintenance-manual-chapter-09
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-9
+  title: 'West Virginia Income Maintenance Manual, Chapter 9: Client Notification'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 945
+      end_page: 980
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 9
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 9
+    - Client Notification
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>9(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>9(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>RECEIVE FROM DOHS|RECEIVED|EXPLANATION|FORM|IMM-SSIR-1A, IM-SSIR-1B, IM-SSIR-1C|INCOME MEDICARE BENEFICIARIES \(SLIMB\) AND QUALIFIED INDIVIDUALS \(QI-1\))$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+- source_id: wv-bfa-income-maintenance-manual-chapter-10
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-10
+  title: 'West Virginia Income Maintenance Manual, Chapter 10: The Case Maintenance Process'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 992
+      end_page: 1080
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 10
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 10
+    - The Case Maintenance Process
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>10(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>10(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>INFORMATION|Postpartum|INCOME \(MAGI\)|INCOME \(MAGI\) HOUSEHOLD|CASH ASSISTANCE MEDICAID|INCREASES)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+- source_id: wv-bfa-income-maintenance-manual-chapter-11
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-11
+  title: 'West Virginia Income Maintenance Manual, Chapter 11: Benefit Repayment'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1086
+      end_page: 1126
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 11
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 11
+    - Benefit Repayment
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>11(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>11(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    pages_not_read_whole:
+    - pages:
+      - 1123
+      - 1124
+      sections:
+      - APPENDIX A
+      missing: The referral forms are pictures.
+    - pages:
+      - 1125
+      sections:
+      - APPENDIX B
+      missing: The referral forms are pictures.
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+- source_id: wv-bfa-income-maintenance-manual-chapter-12
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-12
+  title: 'West Virginia Income Maintenance Manual, Chapter 12: Benefit Replacement'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1130
+      end_page: 1148
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 12
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 12
+    - Benefit Replacement
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>12(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|A\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX A)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>12(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|A\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX A)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>PHISHING|REPLACEMENT DESK GUIDE)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+- source_id: wv-bfa-income-maintenance-manual-chapter-13
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-13
+  title: 'West Virginia Income Maintenance Manual, Chapter 13: Determining Disability, Incapacity, and Blindness'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1154
+      end_page: 1208
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 13
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 13
+    - Determining Disability, Incapacity, and Blindness
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>13(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>13(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-C]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-C])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    section_numbers_in_pictures:
+    - page: 1154
+      number: '13.1'
+      title: INTRODUCTION
+    - page: 1156
+      number: '13.2'
+      title: CLIENT HAS BEEN FOUND NOT DISABLED BY SSA
+    - page: 1157
+      number: '13.3'
+      title: DEFINITIONS OF DISABILITY AND BLINDNESS
+    - page: 1159
+      number: '13.4'
+      title: PROCESS FOR DETERMINING DISABILITY, INCAPACITY AND
+    - page: 1163
+      number: '13.5'
+      title: DETERMINATION OF DISABILITY OR BLINDNESS WITHOUT
+    - page: 1165
+      number: '13.6'
+      title: PRESUMPTIVE MEDICAL APPROVAL
+    - page: 1168
+      number: '13.7'
+      title: OBTAINING MEDICAL REPORTS
+    - page: 1179
+      number: '13.8'
+      title: REFERRAL TO THE MEDICAL REVIEW TEAM (MRT)
+    - page: 1184
+      number: '13.9'
+      title: APPLICATION PROCESS WHEN SSA DETERMINATION OF
+    heading_continuation_pattern: ^(?P<heading>DISABILITY|BLINDNESS|MEDICAL REPORTS OR SOCIAL SUMMARY|RELATED MEDICAID AND M-WIN, AGE 18 OR OVER|RELATED MEDICAID AND M-WIN, UNDER AGE 18|DISABILITY IS INVOLVED|MEDICAID APPLICATION|DECISION|MRT’S DECISION TO DENY|ADDITIONAL MEDICAL REPORT|MADE AFTER MEDICAID APPROVAL|FOR THE SNAP PROGRAM|MEDICAID AND M-WIN, AGE 18 OR OLDER|MEDICAID AND M-WIN, UNDER AGE 18)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+- source_id: wv-bfa-income-maintenance-manual-chapter-14
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-14
+  title: 'West Virginia Income Maintenance Manual, Chapter 14: Work Requirements'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1212
+      end_page: 1255
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 14
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 14
+    - Work Requirements
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>14(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>14(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>\(SSP\) Requirement|ON ELIGIBILITY|RECIPIENT WORK-ELIGIBLE INDIVIDUAL SEPARATES)$
+- source_id: wv-bfa-income-maintenance-manual-chapter-15
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-15
+  title: 'West Virginia Income Maintenance Manual, Chapter 15: Noncitizens, Refugees, and Citizenship'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1264
+      end_page: 1350
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 15
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 15
+    - Noncitizens, Refugees, and Citizenship
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>15(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>15(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>NONCITIZEN STATUS|AND 40 QUALIFYING QUARTERS OF COVERAGE|ASSETS|and/or Children|Blindness, and Disability|ASSISTANCE \(RMA\)|Record|PROGRAM ONLY|CITIZENS ELIGIBILITY FOR REFUGEE CASH AND MEDICAL|ASSISTANCE)$
+    pages_not_read_whole:
+    - pages:
+      - 1274
+      sections:
+      - 15.2.3.A
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1275
+      sections:
+      - 15.2.3.B
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1276
+      - 1277
+      sections:
+      - 15.2.3.C
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1278
+      sections:
+      - 15.2.3.D
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1279
+      sections:
+      - 15.2.3.E
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1280
+      sections:
+      - 15.2.3.F
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1280
+      sections:
+      - 15.2.3.G
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1281
+      sections:
+      - 15.2.3.H
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1282
+      sections:
+      - 15.2.3.I
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1283
+      sections:
+      - 15.2.3.J
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1284
+      sections:
+      - 15.2.3.K.1
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1284
+      sections:
+      - 15.2.3.K.2
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1285
+      sections:
+      - 15.2.3.K.4
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1285
+      sections:
+      - 15.2.3.K.5
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1285
+      sections:
+      - 15.2.3.K.3
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1287
+      sections:
+      - 15.2.3.K.7
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1287
+      sections:
+      - 15.2.3.L
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1288
+      sections:
+      - 15.2.3.M
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1288
+      sections:
+      - 15.2.3.N
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1289
+      sections:
+      - 15.2.3.O
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1290
+      sections:
+      - 15.2.3.P
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1291
+      sections:
+      - 15.2.3.Q
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1291
+      sections:
+      - 15.2.3.R
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1292
+      - 1293
+      sections:
+      - 15.2.3.S
+      missing: The immigration forms and cards are pictures.
+    - pages:
+      - 1294
+      sections:
+      - 15.2.3.T
+      missing: The immigration forms and cards are pictures.
+- source_id: wv-bfa-income-maintenance-manual-chapter-16
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-16
+  title: 'West Virginia Income Maintenance Manual, Chapter 16: Specific SNAP Requirements'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1353
+      end_page: 1369
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 16
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 16
+    - Specific SNAP Requirements
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>16(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>16(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+- source_id: wv-bfa-income-maintenance-manual-chapter-17
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-17
+  title: 'West Virginia Income Maintenance Manual, Chapter 17: Supplemental Nutrition Assistance Program Employment and Training (SNAP E&T)'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1374
+      end_page: 1402
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 17
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 17
+    - Supplemental Nutrition Assistance Program
+    - Employment and Training \(SNAP E&T\)
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>17(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>17(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>Attainment|TRAINING OCCUPATION CATEGORIES)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+- source_id: wv-bfa-income-maintenance-manual-chapter-18
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-18
+  title: 'West Virginia Income Maintenance Manual, Chapter 18: WV WORKS Activities/Requirements'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1419
+      end_page: 1606
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 18
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 18
+    - WV WORKS Activities/Requirements
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>18(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>18(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    section_numbers_in_pictures:
+    - page: 1419
+      number: 18.1.1
+      title: PROGRAM BACKGROUND
+      picture_rows:
+      - 218
+    - page: 1420
+      number: 18.1.2
+      title: DEFINITIONS
+      picture_rows:
+      - 415
+    - page: 1422
+      number: 18.2.1
+      title: SIXTY-MONTH TIME LIMIT
+      picture_rows:
+      - 168
+    - page: 1423
+      number: 18.2.2
+      title: BENEFITS WHICH COUNT TOWARD THE LIMIT
+      picture_rows:
+      - 334
+    - page: 1424
+      number: 18.2.3
+      title: PROVISIONS FOR AN EXTENSION OF THE TIME LIMIT
+      picture_rows:
+      - 340
+    - page: 1431
+      number: 18.2.4
+      title: FORMAL CASE REVIEW IN 55TH MONTH
+      picture_rows:
+      - 199
+    - page: 1432
+      number: 18.2.5
+      title: EXTENSION PROCEDURE
+      picture_rows:
+      - 170
+    - page: 1434
+      number: 18.2.6
+      title: FAIR HEARING PROCEDURES
+      picture_rows:
+      - 402
+    - page: 1436
+      number: 18.4.1
+      title: INTRODUCTION
+      picture_rows:
+      - 168
+    - page: 1437
+      number: 18.4.2
+      title: REQUIRED PARTICIPATION
+      picture_rows:
+      - 350
+    - page: 1439
+      number: 18.4.3
+      title: REQUIRED MONTHLY PARTICIPATION HOURS
+      picture_rows:
+      - 446
+    - page: 1441
+      number: 18.4.4
+      title: MISSED WORK ACTIVITY HOURS
+      picture_rows:
+      - 610
+    - page: 1445
+      number: 18.4.5
+      title: PARTICIPANT DOCUMENTATION
+      picture_rows:
+      - 436
+    - page: 1449
+      number: 18.4.6
+      title: LIMITATIONS ON COUNTABLE HOURS
+      picture_rows:
+      - 342
+    - page: 1449
+      number: 18.4.7
+      title: DISABILITY/INCAPACITY – DEFINITION FOR TEMPORARY GOOD CAUSE
+      picture_rows:
+      - 536
+    - page: 1455
+      number: 18.6.1
+      title: BCSE REFERRALS
+      picture_rows:
+      - 257
+    - page: 1455
+      number: 18.6.2
+      title: GOOD CAUSE
+      picture_rows:
+      - 471
+    - page: 1458
+      number: 18.6.3
+      title: WHEN THE PARTICIPANT REFUSES TO COOPERATE, OR CLAIMS GOOD CAUSE FOR REFUSAL TO COOPERATE
+      picture_rows:
+      - 155
+      - 170
+    - page: 1458
+      number: 18.6.4
+      title: CASE MANAGER RESPONSIBILITIES
+      picture_rows:
+      - 442
+    - page: 1459
+      number: 18.6.5
+      title: DFA-AP-1, ACKNOWLEDGEMENT OF AUTOMATIC ASSIGNMENT OF SUPPORT RIGHTS AND OF COOPERATION REQUIREMENTS
+      picture_rows:
+      - 123
+      - 137
+    - page: 1461
+      number: 18.6.6
+      title: REDIRECTION OF CHILD SUPPORT PAYMENTS
+      picture_rows:
+      - 313
+    - page: 1462
+      number: 18.6.7
+      title: REDIRECTION OF SPOUSAL SUPPORT
+      picture_rows:
+      - 123
+    - page: 1462
+      number: 18.6.8
+      title: REDIRECTION OF CHILD/SPOUSAL SUPPORT IN SPECIAL SITUATIONS
+      picture_rows:
+      - 473
+    - page: 1463
+      number: 18.6.9
+      title: PENALTIES FOR FAILURE TO COOPERATE
+      picture_rows:
+      - 123
+    - page: 1463
+      number: 18.6.10
+      title: COMMUNICATION BETWEEN THE CASE MANAGER AND THE CHILD SUPPORT SPECIALIST
+      picture_rows:
+      - 502
+      - 517
+    - page: 1464
+      number: 18.6.11
+      title: BCSE CASE CLOSURE OF WV WORKS CASES
+      picture_rows:
+      - 325
+    - page: 1466
+      number: 18.7.1
+      title: MOBILITY COACHING
+      picture_rows:
+      - 521
+    - page: 1468
+      number: 18.7.2
+      title: CASE MANAGEMENT
+      picture_rows:
+      - 473
+    - page: 1470
+      number: 18.7.3
+      title: CASE MANAGEMENT FOR CARETAKERS AND CHILD ONLY
+      picture_rows:
+      - 574
+    - page: 1472
+      number: 18.7.4
+      title: OTHER WORK ACTIVITIES
+      picture_rows:
+      - 123
+    - page: 1473
+      number: 18.7.5
+      title: ASSESSMENT
+      picture_rows:
+      - 334
+    - page: 1477
+      number: 18.7.6
+      title: ASSESSMENT TESTING
+      picture_rows:
+      - 123
+    - page: 1483
+      number: 18.7.7
+      title: THE PRC AND DEVELOPMENT OF THE SSP
+      picture_rows:
+      - 448
+    - page: 1484
+      number: 18.7.8
+      title: PERIODIC SELF-SUFFICIENCY EVALUATION (PSSE) 12/24/36/48 MONTHS
+      picture_rows:
+      - 685
+    - page: 1488
+      number: 18.7.9
+      title: JOB DEVELOPMENT
+      picture_rows:
+      - 170
+    - page: 1488
+      number: 18.7.10
+      title: CHILD CARE REFERRAL
+      picture_rows:
+      - 418
+    - page: 1488
+      number: 18.7.11
+      title: MENTORING
+      picture_rows:
+      - 540
+    - page: 1490
+      number: 18.7.12
+      title: COURT FEES
+      picture_rows:
+      - 180
+    - page: 1490
+      number: 18.7.13
+      title: SEXUAL HARASSMENT AND DOMESTIC VIOLENCE, SEXUAL ASSAULT, AND STALKING
+      picture_rows:
+      - 326
+      - 341
+    - page: 1490
+      number: 18.7.14
+      title: WV WORKS VEHICLE PROGRAM
+      picture_rows:
+      - 520
+    - page: 1493
+      number: 18.7.15
+      title: VISION AND/OR DENTAL SERVICES
+      picture_rows:
+      - 228
+    - page: 1495
+      number: 18.7.16
+      title: LEGAL AID OF WV (LAWV) WV WORKS LEGAL SUPPORT PROJECT
+      picture_rows:
+      - 184
+    - page: 1496
+      number: 18.7.17
+      title: COMMUNITY AND TECHNICAL COLLEGE PROJECT
+      picture_rows:
+      - 457
+    - page: 1498
+      number: 18.7.18
+      title: SUBSTANCE ABUSE TESTING AND REFERRAL
+      picture_rows:
+      - 210
+    - page: 1503
+      number: 18.8.1
+      title: WORK PARTICIPATION AS AN ELIGIBILITY REQUIREMENT
+      picture_rows:
+      - 257
+    - page: 1505
+      number: 18.8.2
+      title: WORK PARTICIPATION AS AN ELIGIBILITY REQUIREMENT AT 24 MONTHS OF BENEFIT RECEIPT
+      picture_rows:
+      - 560
+      - 575
+    - page: 1509
+      number: 18.9.1
+      title: DEFINITION OF ACTIVITIES
+      picture_rows:
+      - 377
+    - page: 1512
+      number: 18.10.1
+      title: UNSUBSIDIZED EMPLOYMENT
+      picture_rows:
+      - 387
+    - page: 1513
+      number: 18.10.2
+      title: SUBSIDIZED PRIVATE AND PUBLIC SECTOR EMPLOYMENT
+      picture_rows:
+      - 247
+    - page: 1515
+      number: 18.10.3
+      title: JOB RETENTION FOLLOW-UP
+      picture_rows:
+      - 467
+    - page: 1519
+      number: 18.11.1
+      title: EMPLOYER INCENTIVE PROGRAM (EIP)
+      picture_rows:
+      - 323
+    - page: 1522
+      number: 18.11.2
+      title: OTHER AGENCY OJT PROGRAMS (OJ)
+      picture_rows:
+      - 123
+    - page: 1523
+      number: 18.12.1
+      title: TIME LIMITS
+      picture_rows:
+      - 510
+    - page: 1524
+      number: 18.12.2
+      title: DETERMINING PARTICIPATION HOURS
+      picture_rows:
+      - 516
+    - page: 1527
+      number: 18.12.3
+      title: ADMINISTRATION FOR CHILDREN AND FAMILIES (ACF) DECLARATION OF NEEDY STATE
+      picture_rows:
+      - 266
+      - 281
+    - page: 1528
+      number: 18.12.4
+      title: JOB READINESS
+      picture_rows:
+      - 468
+    - page: 1528
+      number: 18.12.5
+      title: JOB SEARCH
+      picture_rows:
+      - 662
+    - page: 1529
+      number: 18.12.6
+      title: JOB RETENTION
+      picture_rows:
+      - 624
+    - page: 1531
+      number: 18.13.1
+      title: COMMUNITY WORK EXPERIENCE PROGRAM (CW)
+      picture_rows:
+      - 300
+    - page: 1534
+      number: 18.13.2
+      title: JOINT OPPORTUNITIES FOR INDEPENDENCE PROGRAM (JN)
+      picture_rows:
+      - 123
+    - page: 1537
+      number: 18.13.3
+      title: OTHER WORK EXPERIENCE PROGRAMS (WE)
+      picture_rows:
+      - 518
+    - page: 1539
+      number: 18.15.1
+      title: DETERMINING THE HOURS OF PARTICIPATION
+      picture_rows:
+      - 271
+    - page: 1545
+      number: 18.16.1
+      title: VOCATIONAL EDUCATIONAL TRAINING (VT)
+      picture_rows:
+      - 168
+    - page: 1550
+      number: 18.16.2
+      title: COLLEGE (CL)
+      picture_rows:
+      - 540
+    - page: 1554
+      number: 18.18.1
+      title: JOB SKILLS TRAINING DIRECTLY RELATED TO EMPLOYMENT
+      picture_rows:
+      - 607
+    - page: 1555
+      number: 18.18.2
+      title: EDUCATION DIRECTLY RELATED TO EMPLOYMENT
+      picture_rows:
+      - 265
+    - page: 1555
+      number: 18.18.3
+      title: SATISFACTORY ATTENDANCE AT SECONDARY SCHOOL OR HIGH SCHOOL EQUIVALENCY PROGRAM
+      picture_rows:
+      - 445
+      - 459
+    - page: 1557
+      number: 18.19.1
+      title: WHO IS ELIGIBLE
+      picture_rows:
+      - 383
+    - page: 1558
+      number: 18.19.2
+      title: GENERAL REQUIREMENTS
+      picture_rows:
+      - 123
+    - page: 1560
+      number: 18.19.3
+      title: ALLOWABLE SUPPORT SERVICE PAYMENTS
+      picture_rows:
+      - 624
+    - page: 1577
+      number: 18.19.4
+      title: CORRECTING THE SUPPORT SERVICE PAYMENT AMOUNT
+      picture_rows:
+      - 390
+    - page: 1577
+      number: 18.19.5
+      title: ALLOWABLE SUPPORT SERVICE PAYMENTS FOR CARETAKERS
+      picture_rows:
+      - 498
+    - page: 1580
+      number: 18.19.6
+      title: SUPPORT SERVICE PAYMENT RETURNED BY THE PARTICIPANT TO THE LOCAL OFFICE
+      picture_rows:
+      - 489
+      - 504
+    - page: 1580
+      number: 18.19.7
+      title: SUPPORT SERVICE PAYMENT AND BA-67 REPLACEMENT PROCEDURES
+      picture_rows:
+      - 640
+    - page: 1581
+      number: 18.19.8
+      title: RECOUPMENT OF SUPPORT SERVICE PAYMENTS
+      picture_rows:
+      - 123
+    - page: 1582
+      number: 18.20.1
+      title: EMPLOYER INCENTIVE PROGRAM (EIP) EMPLOYERS
+      picture_rows:
+      - 203
+    - page: 1582
+      number: 18.20.2
+      title: EMPLOYMENT SUBSIDY PROGRAM (ESP) EMPLOYERS
+      picture_rows:
+      - 310
+    - page: 1582
+      number: 18.20.3
+      title: PROVIDERS OF VOCATIONAL SKILLS OR LIFE SKILLS TRAINING
+      picture_rows:
+      - 432
+    - page: 1583
+      number: 18.21.1
+      title: CORRECTIVE PAYMENTS
+      picture_rows:
+      - 168
+    - page: 1583
+      number: 18.21.2
+      title: CORRECTIVE PAYMENT PROCEDURE .......................................................... 165   West Virginia Income Maintenance Manual Chapter
+      picture_rows:
+      - 362
+    - page: 1584
+      number: 18.21.3
+      title: REASONS FOR CORRECTIVE PAYMENTS
+      picture_rows:
+      - 123
+    - page: 1584
+      number: 18.21.4
+      title: DISPOSITION OF CORRECTIVE PAYMENT
+      picture_rows:
+      - 523
+    - page: 1586
+      number: 18.22.1
+      title: ELIGIBILITY REQUIREMENTS FOR TRANSITIONAL BENEFIT OPTIONS
+      picture_rows:
+      - 575
+    - page: 1588
+      number: 18.22.2
+      title: DETERMINING THE TRANSITIONAL BENEFIT PERIOD
+      picture_rows:
+      - 414
+    - page: 1589
+      number: 18.22.3
+      title: SUPPORT SERVICE PAYMENTS
+      picture_rows:
+      - 418
+    - page: 1591
+      number: 18.22.4
+      title: EMPLOYMENT ASSISTANCE PROGRAM (EAP)
+      picture_rows:
+      - 525
+    heading_continuation_pattern: ^(?P<heading>BCSE Referral|PARTICIPANT \(CC\)|CWEP, JOIN AND EMPLOYER INCENTIVE PROGRAM|GRIEVANCES|PARTICIPANTS WITH RESPECT TO ON-THE-JOB WORKING|CONDITIONS, WORKERS’ COMPENSATION COVERAGE AND|WAGE RATES|GRIEVANCE|AGREEMENT DFA-TA-34|TEMPLATE)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+      APPENDIX D: appendix-d
+      APPENDIX E: appendix-e
+      APPENDIX F: appendix-f
+- source_id: wv-bfa-income-maintenance-manual-chapter-19
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-19
+  title: 'West Virginia Income Maintenance Manual, Chapter 19: School Clothing Allowance'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1611
+      end_page: 1625
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 19
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 19
+    - School Clothing Allowance
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>19(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>19(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>INSTRUCTIONS)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+- source_id: wv-bfa-income-maintenance-manual-chapter-20
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-20
+  title: 'West Virginia Income Maintenance Manual, Chapter 20: Emergency and Special Assistance Programs'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1636
+      end_page: 1717
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 20
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 20
+    - Emergency and Special Assistance Programs
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>20(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>20(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>Emergency|DISCOUNT PROGRAM\))$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+- source_id: wv-bfa-income-maintenance-manual-chapter-21
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-21
+  title: 'West Virginia Income Maintenance Manual, Chapter 21: Low Income Energy Assistance Program (LIEAP)'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1725
+      end_page: 1779
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 21
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 21
+    - Low Income Energy Assistance Program \(LIEAP\)
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>21(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-D]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-D])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>21(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-D]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-D])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>Payments)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+      APPENDIX D: appendix-d
+- source_id: wv-bfa-income-maintenance-manual-chapter-22
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-22
+  title: 'West Virginia Income Maintenance Manual, Chapter 22: West Virginia Children’s Health Insurance Program (WVCHIP)'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1787
+      end_page: 1836
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 22
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 22
+    - West Virginia Children’s Health Insurance Program
+    - \(WVCHIP\)
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>22(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>22(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>GROUP|GROUP \(IG\)|PROGRAM \(WVCHIP\) REQUIREMENTS \(MGCH-Gold, MGCB-|Blue, MGCP-Premium, MNCH-Deemed Newborn Gold, MNCB-|Deemed Newborn Blue\)|ENROLLMENT GROUPS)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+- source_id: wv-bfa-income-maintenance-manual-chapter-23
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-23
+  title: 'West Virginia Income Maintenance Manual, Chapter 23: Specific Medicaid Requirements'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1843
+      end_page: 1906
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 23
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 23
+    - Specific Medicaid Requirements
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>23(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|A\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX A)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>23(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|A\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX A)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: '^(?P<heading>CARE NEEDS PROGRAM \(CSHCN\) \(FORMERLY OFFICE OF|HANDICAPPED CHILDREN\)|Foster Care|CERVICAL CANCER MEDICAID \(BCC\)|with Intellectual Disability \(ICF/IID\) \(Code: MLTI\)|XIX Waivers)$'
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+- source_id: wv-bfa-income-maintenance-manual-chapter-24
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-24
+  title: 'West Virginia Income Maintenance Manual, Chapter 24: Long Term Care'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1926
+      end_page: 2112
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 24
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 24
+    - Long Term Care
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>24(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>24(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-F]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-F])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>Group|PROCESSING|for LTC programs \(IM-NL-LTC-2\)|Policy’s Issuance|FACILITY|AND THE MEDICAL NECESSITY FOR NURSING FACILITY|CARE|PROGRESS NOTES OR ORDERS|\(PNA\)|Disabled Waiver Program, Initiate Financial Eligibility \(DHS-2\.FRM\) YELLOW FORM|Disabled Waiver Program \(DHS-2\.FRM\) WHITE FORM|NURSING FACILITY SERVICES|SERVICES \(BoSS\)|Injury Waiver Program, Initiate Financial Eligibility \(DHS-2\.FRM\) YELLOW FORM|Injury Waiver Program \(DHS-2\.FRM\) WHITE FORM|EFFECTIVENESS|STATES’ IMPLEMENTATION DATES)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+      APPENDIX C: appendix-c
+      APPENDIX D: appendix-d
+      APPENDIX E: appendix-e
+      APPENDIX F: appendix-f
+- source_id: wv-bfa-income-maintenance-manual-chapter-25
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-25
+  title: 'West Virginia Income Maintenance Manual, Chapter 25: Medicaid Buy-In Procedures'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2114
+      end_page: 2119
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 25
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 25
+    - Medicaid Buy-In Procedures
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>25(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>25(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    section_numbers_in_pictures:
+    - page: 2114
+      number: '25.1'
+      title: INTRODUCTION
+    - page: 2114
+      number: 25.1.1
+      title: DEFINITION OF BUY-IN
+      picture_rows:
+      - 168
+    - page: 2114
+      number: 25.1.2
+      title: MEDICARE BUY-IN UNIT
+      picture_rows:
+      - 288
+    - page: 2114
+      number: 25.1.3
+      title: MEDICARE PROGRAM
+      picture_rows:
+      - 476
+    - page: 2116
+      number: '25.2'
+      title: ELIGIBLE INDIVIDUALS
+    - page: 2117
+      number: '25.3'
+      title: SPECIAL PROCEDURES
+    - page: 2117
+      number: 25.3.1
+      title: NECESSARY CONDITIONS FOR BUY-IN
+      picture_rows:
+      - 168
+    - page: 2117
+      number: 25.3.2
+      title: BUY-IN PROCESS FOR SSI RECIPIENTS
+      picture_rows:
+      - 346
+    - page: 2118
+      number: 25.3.3
+      title: BUY-IN PROCESS FOR ALL OTHER ELIGIBLE MEDICAID GROUPS
+      picture_rows:
+      - 358
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+- source_id: wv-bfa-income-maintenance-manual-chapter-26
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-26
+  title: 'West Virginia Income Maintenance Manual, Chapter 26: Medicaid Work Incentive (M-WIN)'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2125
+      end_page: 2159
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 26
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 26
+    - Medicaid Work Incentive \(M-WIN\)
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>26(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>26(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+|[A-B]\.\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))*|APPENDIX [A-B])$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>COVERAGE GROUP)$
+    section_citation_suffix_replacements:
+      APPENDIX A: appendix-a
+      APPENDIX B: appendix-b
+- source_id: wv-bfa-income-maintenance-manual-chapter-27
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-27
+  title: 'West Virginia Income Maintenance Manual, Chapter 27: Non-Emergency Medical Transportation (NEMT)'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2162
+      end_page: 2173
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 27
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 27
+    - Non-Emergency Medical Transportation \(NEMT\)
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>27(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>27(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+- source_id: wv-bfa-income-maintenance-manual-chapter-28
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-28
+  title: 'West Virginia Income Maintenance Manual, Chapter 28: Special Pharmacy'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2177
+      end_page: 2197
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 28
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 28
+    - Special Pharmacy
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>28(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>28(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>TESTING)$
+- source_id: wv-bfa-income-maintenance-manual-chapter-29
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/chapter-29
+  title: 'West Virginia Income Maintenance Manual, Chapter 29: COVID-19 Testing Group Medicaid'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: integrated_policy_manual
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: numbered_section
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2200
+      end_page: 2209
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter 29
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Chapter 29
+    - COVID-19 Testing Group Medicaid
+    section_heading_requires_bold: true
+    lines_under_printed_heading: true
+    section_heading_pattern: '^(?P<label>29(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)(?: ?[:–] ?| –?)(?P<heading>\S.*)$'
+    section_label_pattern: ^(?P<label>29(?:\.(?:\d{1,2}|[A-Za-z]{1,2})(?![A-Za-z0-9]))+)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_requires_heading: true
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+- source_id: wv-bfa-income-maintenance-manual-contents-and-change-logs
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/contents-and-change-logs
+  title: 'West Virginia Income Maintenance Manual: contents and change history logs by chapter'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: contents_and_change_history
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: chapter_front_matter
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 1
+    - start_page: 8
+      end_page: 33
+    - start_page: 274
+      end_page: 277
+    - start_page: 302
+      end_page: 311
+    - start_page: 403
+      end_page: 406
+    - start_page: 456
+      end_page: 472
+    - start_page: 720
+      end_page: 726
+    - start_page: 832
+      end_page: 834
+    - start_page: 866
+      end_page: 869
+    - start_page: 912
+      end_page: 915
+    - start_page: 941
+      end_page: 944
+    - start_page: 981
+      end_page: 991
+    - start_page: 1081
+      end_page: 1085
+    - start_page: 1127
+      end_page: 1129
+    - start_page: 1149
+      end_page: 1153
+    - start_page: 1209
+      end_page: 1211
+    - start_page: 1256
+      end_page: 1263
+    - start_page: 1351
+      end_page: 1352
+    - start_page: 1370
+      end_page: 1373
+    - start_page: 1403
+      end_page: 1418
+    - start_page: 1607
+      end_page: 1610
+    - start_page: 1626
+      end_page: 1635
+    - start_page: 1718
+      end_page: 1724
+    - start_page: 1780
+      end_page: 1786
+    - start_page: 1837
+      end_page: 1842
+    - start_page: 1907
+      end_page: 1925
+    - start_page: 2113
+      end_page: 2113
+    - start_page: 2120
+      end_page: 2124
+    - start_page: 2160
+      end_page: 2161
+    - start_page: 2174
+      end_page: 2176
+    - start_page: 2198
+      end_page: 2199
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Chapter \d+|Introduction
+    - West Virginia Income Maintenance Manual
+    - Page \w+
+    - Chapter \d+|Introduction
+    - Application/Redetermination Process|Assets|Benefit Repayment|Benefit Replacement|COVID-19 Testing Group Medicaid|Client Notification|Common Eligibility Requirements|Data Exchanges|Determining Disability, Incapacity, and Blindness|Eligibility Determination Groups|Emergency and Special Assistance Programs|Income|Long Term Care|Low Income Energy Assistance Program \(LIEAP\)|Medicaid Buy-In Procedures|Medicaid Work Incentive \(M-WIN\)|Non-Emergency Medical Transportation \(NEMT\)|Noncitizens, Refugees, and Citizenship|Resource Development|School Clothing Allowance|Special Pharmacy|Specific Medicaid Requirements|Specific SNAP Requirements|Supplemental Nutrition Assistance Program|The Case Maintenance Process|Verification|WV WORKS Activities/Requirements|West Virginia Children’s Health Insurance Program|Work Requirements
+    - \(WVCHIP\)|Employment and Training \(SNAP E&T\)
+    section_heading_requires_bold: true
+    section_label_pattern: ^(?P<label>Chapter \d{1,2}|Introduction)$
+    label_only_heading_pattern: ^\S.*$
+    label_only_heading_continuation: false
+    section_citation_suffix_replacements:
+      Introduction: introduction
+      Chapter 1: chapter-1
+      Chapter 2: chapter-2
+      Chapter 3: chapter-3
+      Chapter 4: chapter-4
+      Chapter 5: chapter-5
+      Chapter 6: chapter-6
+      Chapter 7: chapter-7
+      Chapter 8: chapter-8
+      Chapter 9: chapter-9
+      Chapter 10: chapter-10
+      Chapter 11: chapter-11
+      Chapter 12: chapter-12
+      Chapter 13: chapter-13
+      Chapter 14: chapter-14
+      Chapter 15: chapter-15
+      Chapter 16: chapter-16
+      Chapter 17: chapter-17
+      Chapter 18: chapter-18
+      Chapter 19: chapter-19
+      Chapter 20: chapter-20
+      Chapter 21: chapter-21
+      Chapter 22: chapter-22
+      Chapter 23: chapter-23
+      Chapter 24: chapter-24
+      Chapter 25: chapter-25
+      Chapter 26: chapter-26
+      Chapter 27: chapter-27
+      Chapter 28: chapter-28
+      Chapter 29: chapter-29
+- source_id: wv-bfa-income-maintenance-manual-contents
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/contents
+  title: 'West Virginia Income Maintenance Manual: contents and change history log'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: glossary_and_forms_list
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: whole_list
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 2210
+      end_page: 2211
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Acronyms, Forms, and
+    - Glossary
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Acronyms, Forms, and Glossary
+- source_id: wv-bfa-income-maintenance-manual-acronyms
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/acronyms
+  title: 'West Virginia Income Maintenance Manual: acronyms and abbreviations'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: glossary_and_forms_list
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: whole_list
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 2212
+      end_page: 2228
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Acronyms, Forms, and
+    - Glossary
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Acronyms, Forms, and Glossary
+- source_id: wv-bfa-income-maintenance-manual-forms
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/forms
+  title: 'West Virginia Income Maintenance Manual: forms'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: glossary_and_forms_list
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: whole_list
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 2229
+      end_page: 2239
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Acronyms, Forms, and
+    - Glossary
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Acronyms, Forms, and Glossary
+- source_id: wv-bfa-income-maintenance-manual-glossary
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual/glossary
+  title: 'West Virginia Income Maintenance Manual: glossary'
+  source_url: https://bfa.wv.gov/media/39948/download?inline=
+  local_path: ../data/corpus/sources/us-wv/manual/2026-07-21-wv-income-maintenance-manual/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2026-07-01'
+  source_file_id: wv-bfa-income-maintenance-manual-2026-07-01
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Bureau for Family Assistance
+    document_subtype: glossary_and_forms_list
+    programs:
+    - SNAP
+    - SNAP E&T
+    - WV WORKS
+    - Medicaid
+    - Emergency and Special Assistance
+    includes_snap_policy: true
+    manual_landing_page: https://bfa.wv.gov/income-maintenance-manual
+    source_document_filename: Binder4 - Effective 07-01-2026_0.pdf
+    source_document_effective_date: '2026-07-01'
+    extraction_granularity: whole_list
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 2240
+      end_page: 2275
+    page_header_patterns:
+    - West Virginia
+    - Income Maintenance Manual
+    - Acronyms, Forms, and
+    - Glossary
+    - West Virginia Income Maintenance Manual
+    - Page \d+
+    - Acronyms, Forms, and Glossary
