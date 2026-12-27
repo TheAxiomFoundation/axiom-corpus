@@ -54,14 +54,6 @@ IRS_SCHEDULES_INDEX = "https://www.irs.gov/forms-pubs/schedules-for-form-1040"
 IRS_IRB_INDEX = "https://www.irs.gov/internal-revenue-bulletins"
 
 SINGLE_BLOCK = {"segmentation": "single_block"}
-# Publisher edges that reject non-browser TLS fingerprints (plain requests and a
-# browser user agent both get HTTP 403). The extractor's curl_cffi path in
-# documents.py honours these keys and still verifies TLS.
-BROWSER_IMPERSONATION = {
-    "browser_user_agent": True,
-    "browser_impersonation": True,
-    "browser_impersonation_direct": True,
-}
 # dor.wa.gov Drupal pages: the page body is the one `.field--name-body` under <main>.
 WA_DOR_HTML = {"html_content_selector": "main .field--name-body"}
 NM_PIT_FORMS_INDEX = "https://www.tax.newmexico.gov/individuals/online-services-overview/personal-income-tax-forms/"
@@ -250,7 +242,6 @@ STATES: dict[str, dict[str, Any]] = {
         "authority": "Colorado Department of Revenue",
         "batch": 1,
         "retry_batch": 3,
-        "request": BROWSER_IMPERSONATION,
         "index_url": "https://tax.colorado.gov/2025-individual-income-tax-forms",
         "index_document_count": 45,
         "index_families": [
@@ -441,7 +432,6 @@ STATES: dict[str, dict[str, Any]] = {
         "authority": "New Hampshire Department of Revenue Administration",
         "batch": 2,
         "document_class": "guidance",
-        "request": BROWSER_IMPERSONATION,
         "index_url": "https://www.revenue.nh.gov/resource-center/current-year-forms-and-instructions",
         "index_document_count": 232,
         "index_families": [
@@ -927,23 +917,10 @@ def _write_manifest(path: Path, documents: list[dict[str, Any]], version: str = 
 
 
 def _probe(session: requests.Session, doc: dict[str, Any]) -> tuple[int, str]:
-    """Return (status, content-type) for a document's download URL.
-
-    Documents whose ``request`` asks for direct browser impersonation are probed the
-    way the extractor fetches them (curl_cffi, TLS verified); everything else uses a
-    plain HEAD with a GET fallback.
-    """
+    """Return (status, content-type) for a document's download URL: HEAD, then GET."""
     url = doc.get("download_url") or doc["source_url"]
-    if (doc.get("request") or {}).get("browser_impersonation_direct"):
-        from curl_cffi import requests as curl_requests
-
-        response = curl_requests.get(url, impersonate="chrome120", timeout=60, allow_redirects=True, stream=True)
-        try:
-            return response.status_code, response.headers.get("content-type", "")
-        finally:
-            response.close()
     response = session.head(url, allow_redirects=True, timeout=60)
-    if response.status_code >= 400 or response.status_code == 405:
+    if response.status_code >= 400 and response.status_code not in (403, 406):
         response = session.get(url, allow_redirects=True, timeout=120, stream=True)
     try:
         return response.status_code, response.headers.get("content-type", "")

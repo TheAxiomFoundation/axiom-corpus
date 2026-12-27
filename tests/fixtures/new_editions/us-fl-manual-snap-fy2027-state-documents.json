@@ -1,0 +1,29 @@
+{
+  "scope": "us-fl/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-fl-manual-snap-fy2027-state-documents.yaml",
+  "rows": 2,
+  "provisions_sha256": "eeea74dcc1906d5338dd76e22e78cea5910746cfb0f5fe24bfbc170aa05b8e59",
+  "inventory_sha256": "221d5f2b3d18595e78441bfec5d3365e8c0b05c9ab235d29f7231b9392bb6fa2",
+  "coverage_sha256": "b0251bf4072320183bafab82d44db310c528193cb22ed8513348a85570bdce8a",
+  "expect": {
+    "fl-dcf-ess-31176-appendix-a-1-food-assistance-income-elig--edition-2026-10": {
+      "document-1": [
+        "Gross and Net Income Limits",
+        "Effective October 1, 2026",
+        "1 $2,195 $306 $2,660 $1,729 $1,330",
+        "4 $4,538 $1,023 $5,500 $3,575 $2,750",
+        "9 $8,443 $2,066 10,236 $6,653 $5,118",
+        "10 $9,224 $2,291 $11,184 $7,269 $5,592",
+        "Each Additional +$781 +$225* +$948 +$616 +$474",
+        "Standard Utility Allowance $445 Basic Utility Allowance $360 Effective October 1, 2026 Telephone Standard $ 58",
+        "1-3 Members $217 4 Members $229 5 Members $268 6+ Members $308",
+        "Homeless Income Deduction Effective October 1, 2026 $206",
+        "AG'S Without Elderly or Disabled Member $769",
+        "Minimum Allotment for 1 or 2 Member Household $25",
+        "AG'S Without Elderly or Disabled Member $3,000 AG'S With an Elderly or Disabled Member** $4,750",
+        "capped at $3,887.",
+        "Appendix A-1"
+      ]
+    }
+  }
+}

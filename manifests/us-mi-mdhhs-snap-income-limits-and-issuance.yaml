@@ -1,0 +1,68 @@
+version: 2026-12-25-mdhhs-snap-income-limits-and-issuance
+documents:
+- source_id: mi-mdhhs-rft-250--edition-2026-10
+  jurisdiction: us-mi
+  document_class: manual
+  citation_path: us-mi/manual/mdhhs/rft/250--edition-2026-10
+  title: 'Michigan Reference Tables Manual: RFT 250 SNAP INCOME LIMITS (October 2026 edition)'
+  source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/250.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Health and Human Services
+    document_subtype: snap_reference_table
+    program: SNAP
+    contains_snap_policy: true
+    current_effective_tree: true
+    source_revision: RFB 2026-007
+    source_sha256: b28f5a190d760dd8f1706b43c5729fc18f7e03d6397af9a5abacf0856f065fa0
+    source_discovery_group: us-mi/manual/snap
+    discovered_via: official-current-manual-tree:michigan-mdhhs
+    federal_program: SNAP
+    current_effective_source_root: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/
+    current_manual_toc_urls:
+    - https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/000.pdf
+    edition: RFB 2026-007, 10-1-2026
+    effective_start: '2026-10-01'
+    supersedes_edition: RFB 2025-006, 10-1-2025
+    source_last_modified: '2026-10-01'
+    variant: edition-2026-10
+    canonical_citation_path: us-mi/manual/mdhhs/rft/250
+    fiscal_year: '2027'
+  local_path: ../data/corpus/sources/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance/official-documents/mi-mdhhs-rft-250--edition-2026-10.pdf
+- source_id: mi-mdhhs-rft-260--edition-2026-10
+  jurisdiction: us-mi
+  document_class: manual
+  citation_path: us-mi/manual/mdhhs/rft/260--edition-2026-10
+  title: 'Michigan Reference Tables Manual: RFT 260 SNAP ISSUANCE TABLE (October 2026 edition)'
+  source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/260.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Health and Human Services
+    document_subtype: snap_reference_table
+    program: SNAP
+    contains_snap_policy: true
+    current_effective_tree: true
+    source_revision: RFB 2026-007
+    source_sha256: 21e33388eb421bc202eaef32277baaa399e3d5f9a9fc7a28b90b678f7f61278b
+    source_discovery_group: us-mi/manual/snap
+    discovered_via: official-current-manual-tree:michigan-mdhhs
+    federal_program: SNAP
+    current_effective_source_root: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/
+    current_manual_toc_urls:
+    - https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/RF/Public/RFT/000.pdf
+    edition: RFB 2026-007, 10-1-2026
+    effective_start: '2026-10-01'
+    supersedes_edition: RFB 2025-006, 10-1-2025
+    source_last_modified: '2026-10-01'
+    variant: edition-2026-10
+    canonical_citation_path: us-mi/manual/mdhhs/rft/260
+    fiscal_year: '2027'
+    effective_end: '2027-09-30'
+    caveat: 'the table leaves a cell empty where it gives no benefit, and the rows don''t mark it: from a net income of 2197 (page 31) the amounts of a line belong to the last columns, read backwards from Eight Persons; in the lines from 2691 to 2976 (pages 37 to 41) the 25 is the amount for two persons and three persons have none. Three income ranges are misprinted: 4864 - 4686 for 4684 - 4686 (page 65), 4870 - 4810 for 4807 - 4810 (page 66), 5774 - 5766 for 5774 - 5776 (page 79)'
+  local_path: ../data/corpus/sources/us-mi/manual/2026-12-25-mdhhs-snap-income-limits-and-issuance/official-documents/mi-mdhhs-rft-260--edition-2026-10.pdf

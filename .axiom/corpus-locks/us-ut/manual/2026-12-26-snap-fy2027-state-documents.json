@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ut",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ut/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "aecb210abf5d0f490237aff8c5954ba26b8f9cc814f5f1946021c75fac333e0e", "size": 339},
+    {"path": "data/corpus/inventory/us-ut/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "a749e522824b46ffee26d3da7bc6ec652b1d74f44f4659957a7ec7abd2c358c1", "size": 48390},
+    {"path": "data/corpus/provisions/us-ut/manual/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "f2f18199f0d5690245aa0138e5157e694c6da1a7a7fc0fa5dacfa14d03f42e63", "size": 63039},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10.html", "sha256": "caf6f519fda96a83ea8ec27996ced84a24f8b7cd40a88c69cabf13e9178c01f6", "size": 17515},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10.html", "sha256": "98f5b0f521d578412575f84ce5949ce6962fee065f017d06d2e8fa0b66b4100e", "size": 8387},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10.html", "sha256": "65927be82bfe7a399122b32b9cd46c83cbf1d2c4a460f02adfd033dc9a254578", "size": 6705},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-400-income-standards-442-6-shelter-cost-deduction-snap-htm--edition-2026-10.json", "sha256": "4ff4b4380e88911dfb6d4010f374e1406f04be246188363e71506f29ed3278bb", "size": 690},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-600-issuances-and-payments-615-2-income-tests-snap-htm--edition-2026-10.json", "sha256": "d88bdf081e565c33c498785b262a8c93128b9b860084f388fbc5a404aeb9b24c", "size": 673},
+    {"path": "data/corpus/sources/us-ut/manual/2026-12-26-snap-fy2027-state-documents/provenance/ut-dws-eligibility-manual-tables-appendicies-and-charts-tables-appendicies-and-charts-table-14-snap-standard-deduction-shelter--edition-2026-10.json", "sha256": "dade5bb2e4e9b5eb4457665f903f770d2c0f01ccdcb3831e23916b438e8b2eab", "size": 891}
+  ]
+}

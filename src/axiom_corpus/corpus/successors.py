@@ -76,6 +76,7 @@ import subprocess
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 from axiom_corpus.corpus.releases import (
@@ -946,6 +947,7 @@ def refuse_links_into_bases(
     bases: Iterable[ScopeKey],
     rewritten: Iterable[Path] = (),
     moved: Iterable[Path] = (),
+    check_sources: bool = False,
     ingest_manifests: Path | None = None,
 ) -> None:
     """Refuse a file the caller changes that is also a base's artifact through a link.
@@ -966,7 +968,7 @@ def refuse_links_into_bases(
     A directory holds a path when the path's realpath equals or lies under
     the directory's, or when the directory, as it exists, is the same entry as
     the path or one of the path's existing ancestors, so a case alias or a
-    firmlink spelling counts. With ``moved`` given, a base's sources
+    firmlink spelling counts. With ``moved`` or ``check_sources`` given, a base's sources
     directory, and each symlink below it, matches a moved directory when
     either holds the other, and a rewritten file when it holds that file. A
     symlink below a base's sources that cannot be followed, one that loops or
@@ -1003,7 +1005,7 @@ def refuse_links_into_bases(
                         raise ValueError(
                             f"{target[0]} is also {_label(key)}'s {artifact} through a link"
                         )
-        if not moved_targets:
+        if not moved_targets and not check_sources:
             continue
         sources = corpus / "sources" / jurisdiction / document_class / version
         sources_target = _link_target(sources)
@@ -1043,6 +1045,110 @@ def refuse_links_into_bases(
                         raise ValueError(
                             f"{target[0]} is also {_label(key)}'s sources through a link"
                         )
+
+
+def write_recovery_report(path: Path, report: object) -> None:
+    """Replace a preflighted report atomically in its own directory."""
+    with TemporaryDirectory(dir=path.parent) as folder:
+        temporary = Path(folder) / path.name
+        temporary.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+        temporary.replace(path)
+
+
+def refuse_base_writes(
+    corpus: Path,
+    scopes: Iterable[ScopeKey],
+    *,
+    checkouts: Iterable[Path] = (),
+    outputs: Collection[str] = ("provisions", "inventory", "coverage", "sources", "manifest"),
+    report: Path | None = None,
+    ingest_manifests: Path | None = None,
+) -> None:
+    """Refuse an in-place write to a scope that a tracked selector marks as a base.
+
+    A tool that writes a scope's artifacts under ``corpus`` calls this before its
+    first destination read or write for each planned scope. The selectors read
+    are those committed at HEAD of the checkouts that hold the scope's paths
+    (``checkouts_holding``) or a path in
+    ``checkouts``. A corpus that no checkout holds, such as a scratch directory in
+    which a base is built again to compare its bytes, has no base in it.
+
+    It also refuses a scope spelled in a way no selector can hold, a path that
+    leads to another scope's artifact, and a file to be rewritten that a base
+    reaches through a link (``guard_scope_artifacts``, ``refuse_links_into_bases``).
+    Only ``outputs`` count as rewrites. A recovery report is checked even for an empty plan.
+    """
+    keys = sorted({canonical_scope_key(*scope) for scope in scopes})
+    named = tuple(checkouts)
+    paths: list[Path] = []
+    rewritten: list[Path] = []
+    source_roots: list[Path] = []
+    if report is not None:
+        if report.is_symlink():
+            raise ValueError(f"recovery report is a link: {report}")
+        if report.exists() and report.stat().st_nlink > 1:
+            raise ValueError(f"recovery report shares its file with another path: {report}")
+        paths.append(report)
+        rewritten.append(report)
+    for jurisdiction, document_class, version in keys:
+        parent = Path(jurisdiction) / document_class
+        files = {
+            artifact: corpus / artifact / parent / f"{version}{suffix}"
+            for artifact, suffix in _BASE_FILES
+        }
+        if ingest_manifests is not None:
+            files["manifest"] = ingest_manifests / parent / f"{version}.json"
+        for kind, path in files.items():
+            limit = os.pathconf(_existing_ancestor(path.parent), "PC_NAME_MAX")
+            if 0 < limit < len(os.fsencode(path.name)):
+                raise ValueError(
+                    f"artifact filename too long for {jurisdiction}/{document_class}/{version}: {path.name}"
+                )
+            paths.append(path)
+            if kind in outputs:
+                rewritten.append(path)
+        sources = corpus / "sources" / parent / version
+        paths.append(sources)
+        if "sources" in outputs:
+            source_roots.append(sources)
+            for path in sources.rglob("*"):
+                if path.name == ".git":
+                    raise ValueError(f"nested checkout in scope sources: {path.parent}")
+                if path.is_symlink():
+                    raise ValueError(
+                        f"scope sources hold a link: {path}; corpus files are never links"
+                    )
+                if path.is_file():
+                    rewritten.append(path)
+
+    holders: set[Path] = set()
+    memo: dict[Path, Path | None] = {}
+    for path in (*paths, *named):
+        links, physical_holder = checkouts_holding(path, memo=memo)
+        holders.update(links)
+        if physical_holder is not None:
+            holders.add(physical_holder)
+    if not holders:
+        return
+    releases_dir = min(holders, key=str) / "manifests" / "releases"
+    others = guard_scope_artifacts(
+        paths, releases_dir=releases_dir, rewritten=rewritten, holders_of=named
+    )
+    bases = frozenset().union(*map(tracked_base_scopes, (releases_dir, *others)))
+    if refused := sorted(bases.intersection(keys)):
+        raise ValueError(
+            "base scopes are carried unchanged and cannot be rewritten in place: "
+            + ", ".join(map(_label, refused))
+        )
+    # Source writers may create new files anywhere under their source roots.
+    refuse_links_into_bases(
+        corpus=corpus,
+        bases=bases,
+        rewritten=rewritten,
+        moved=source_roots,
+        check_sources=True,
+        ingest_manifests=ingest_manifests,
+    )
 
 
 def refuse_tracked_bases_as_primary(

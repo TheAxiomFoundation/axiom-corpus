@@ -1,0 +1,74 @@
+{
+  "scope": "us-md/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-md-manual-snap-fy2027-state-documents.yaml",
+  "rows": 35,
+  "provisions_sha256": "71e60b739e2c6af98ae690261ca88fe97cc1f45614865ad59403d537dd3040b7",
+  "inventory_sha256": "2eec613c9fb404aa4112dfca8ae1c49168be67fc43fab0f3687d1670961222d2",
+  "coverage_sha256": "acab6becc748ba5af3c0489e058071211d19c0aee88d7e50027a3337fc4f7ca2",
+  "expect": {
+    "md-dhs-snap-106-abawds--edition-2026-08": {
+      "page-1": [
+        "Section 106",
+        "The current 36-month period began July 1, 2026, and continues through June 30, 2029",
+        "REVISED AUGUST 2026"
+      ],
+      "page-2": [
+        "Maryland does not currently have any waivers."
+      ],
+      "page-11": [
+        "Section 106",
+        "REVISED AUGUST 2026"
+      ]
+    },
+    "md-dhs-snap-115-categorical-eligibility--edition-2026-12": {
+      "page-1": [
+        "Section 115",
+        "income below 200 percent of the federal poverty guidelines"
+      ],
+      "page-2": [
+        "200% of 2026 Monthly Federal Poverty Guidelines",
+        "1 $2,660 2 $3,607 3 $4,553 4 $5,500 5 $6,447 6 $7,394 7 $8,340 8 $9,287",
+        "Each Additional Household Member $947"
+      ],
+      "page-6": [
+        "entitled to at least a $25 per month allotment"
+      ]
+    },
+    "md-dhs-snap-200-resources--edition-2026-10": {
+      "page-1": [
+        "Section 200",
+        "resource limit is $3,000.",
+        "are permitted to have $4,750 in non-exempt resources",
+        "REVISED OCTOBER 2026"
+      ],
+      "page-10": [
+        "1,000 - 2,999.99 6 Months",
+        "- 3,000 (resource limit) $ 2,000 (excess resources)"
+      ]
+    },
+    "md-dhs-snap-600-standards--edition-2026-10": {
+      "page-1": [
+        "Section 600",
+        "people—--------------------$217",
+        "Household size of 6 or more $308",
+        "$769*",
+        "$205.66",
+        "$592",
+        "$362",
+        "Telephone Standard $42",
+        "REVISED AUGUST 2026"
+      ],
+      "page-2": [
+        "categorically eligible are eligible for a monthly"
+      ],
+      "page-3": [
+        "SNAP Income Guidelines Effective October 1, 2026",
+        "1 $1,729 $1,330 $2,195 $306",
+        "4 $3,575 $2,750 $4,538 $1023",
+        "8 $6,037 $4,644 $7,662 $1,841",
+        "Each additional member $616 $474 $781 $225",
+        "or is disabled. $4,750 All other households $3,000"
+      ]
+    }
+  }
+}

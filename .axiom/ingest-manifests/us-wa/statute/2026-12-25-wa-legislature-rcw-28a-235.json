@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235.json",
+      "sha256": "69b6e1e2a3866d8b34eaeba902e9c7fbf2732d83e391914d46d15cc39d284d87"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235.json",
+      "sha256": "68adb28a4a9cec475cb5896c702d05e4ceffa9611b2160491a437ac1052bc473"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235.jsonl",
+      "sha256": "ef434a9149f5193caf9424b390de5f6bb0a82663f4d6c000dcd0d08144ba5da9"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235/washington-rcw-html/chapters/chapter-28a.235-full.html",
+      "sha256": "680d5354eacc2fbfe7cbcd66a3d4dec783497688b182143fb80751ce1c439f4a"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235/washington-rcw-html/index.html",
+      "sha256": "95ad6c0e3b8e79d6ae244e19acb1bb88d692897b0db3df8663bd547b94640df2"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-25-wa-legislature-rcw-28a-235/washington-rcw-html/titles/title-28a.html",
+      "sha256": "ebc88feefb420464fbc5915eac2ad727e486bdd0a53c1b3c6a1e4b38fe0281aa"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8eff3ce944e490c4c43de6ae262c3ecc87fa82be",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_wa_rcw_28a_235 (run note: docs/ingest-runs/2026-12-25-wa-school-meals.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 38,
+    "missing_count": 0,
+    "provision_count": 38,
+    "source_count": 38
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T12:34:42.625773+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "a8Q2S10ZYxL5ODdZx13jyIkTDSW+sISVQtShbgyc5Wf+oc1Pa/3femH1oEskF1wMhO3A9e14wHYYSCRO7gLEDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-wa-legislature-rcw-28a-235"
+}

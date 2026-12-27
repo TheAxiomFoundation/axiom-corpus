@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "guidance",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "15e45e96a716ac6f0103f4d0cc3d1695981ab726a421c4ca5fc4b413573e9a01", "size": 338},
+    {"path": "data/corpus/inventory/us-nv/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "31f196dc0336563858f3369e8f0fc51d9a3d5d9972351121821ff27c722383be", "size": 5380},
+    {"path": "data/corpus/provisions/us-nv/guidance/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "53494b1ed2196a28cb6813de617b005566ce6cacaaddfe592a31994eeebded10", "size": 8932},
+    {"path": "data/corpus/sources/us-nv/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-nv-dss-income-limit-charts-snap-fy2027.html", "sha256": "687b3e7f14886695816a1311fc3d96b263596e03667e58259a5a4b4c27e6c332", "size": 163143},
+    {"path": "data/corpus/sources/us-nv/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-nv-dss-income-limit-charts-snap-fy2027.json", "sha256": "7b3e91089d71143c71a2a64fa2cbae7f61ab0232010695018bab4cf05b761bf1", "size": 647}
+  ]
+}

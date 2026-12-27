@@ -1,0 +1,70 @@
+{
+  "scope": "us-ca/guidance/2026-12-25-cpuc-california-lifeline",
+  "manifest": "manifests/us-ca-guidance-cpuc-california-lifeline.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-cpuc-california-lifeline",
+    "--manifest",
+    "manifests/us-ca-guidance-cpuc-california-lifeline.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-cpuc-california-lifeline.md",
+  "documents": {
+    "ca-cpuc-decision-25-11-008": "us-ca/guidance/cpuc/decision-25-11-008",
+    "ca-cpuc-decision-26-10-034": "us-ca/guidance/cpuc/decision-26-10-034",
+    "ca-cpuc-decision-26-10-034-attachment-2": "us-ca/guidance/cpuc/decision-26-10-034/attachment-2",
+    "ca-cpuc-california-lifeline-income-limits-2026-2027": "us-ca/guidance/cpuc/california-lifeline-income-limits/2026-2027"
+  },
+  "rows": 101,
+  "provisions_sha256": "e471ff312904965bc6c34a04f61d3e43417a55cf5f8d3fbb8ecb170c86e02dfc",
+  "inventory_sha256": "2a1ac5c38c8b600bce634d19e0e92c6725316e12d9216958bfb41973d54f26c9",
+  "coverage_sha256": "a9669fcf2b714df95636a92e5b0bd068a7d70b6b7bdb5c76a03ff675b7d92dee",
+  "expect": {
+    "ca-cpuc-decision-25-11-008": {
+      "page-1": [
+        "Decision 25-11-008 November 20, 2025",
+        "GO 153-A supersedes GO 153"
+      ],
+      "page-12": [
+        "General Order 153-A shall replace General Order 153"
+      ],
+      "page-13": [
+        "This order is effective today. Dated November 20, 2025"
+      ]
+    },
+    "ca-cpuc-decision-26-10-034": {
+      "page-1": [
+        "Date of Issuance 10/14/2026",
+        "Decision 26-10-034 October 8, 2026"
+      ],
+      "page-75": [
+        "decrease the reimbursement for wireless activation/reconnection charges to $15.00, once per customer per service year"
+      ],
+      "page-79": [
+        "General Order 153-A is adopted as set forth in Attachment 3 and is effective upon the issuance date of this decision"
+      ],
+      "page-80": [
+        "which shall become effective on February 1, 2027",
+        "which shall become effective January 1, 2029",
+        "Dated October 8, 2026"
+      ]
+    },
+    "ca-cpuc-decision-26-10-034-attachment-2": {
+      "page-2": [
+        "TracFone 4 15 22.5",
+        "GenMobile 15 30 28.75",
+        "AT&T Unlimited 50"
+      ]
+    },
+    "ca-cpuc-california-lifeline-income-limits-2026-2027": {
+      "page-1": [
+        "April 15, 2026",
+        "(ADMINISTRATIVE LETTER 11)"
+      ],
+      "page-2": [
+        "Effective June 1, 2026, to May 31, 2027",
+        "1 $24,600 2 $33,300 3 $42,100 4 $50,800 Each Additional Member $8,700"
+      ]
+    }
+  }
+}

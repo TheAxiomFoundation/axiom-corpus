@@ -21,6 +21,7 @@ from bs4.element import CData, NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -70,6 +71,30 @@ _CHAPTER_LABEL_RE = re.compile(
     r"|(?:^|\()\s*(?P<plain>Repealed|Reserved|Transferred|Renumbered)"
     r"(?P<plain_terms>,?\s+(?:by|eff|effective|for future|to|as)\b.*?)?\)?)\.?$",
     re.I,
+)
+# A whole section that says what became of it: "Reserved.", "Repealed, June 30, 2023." or
+# "Repealed by 2016 Act No. 270 (S.667), SECTION 7, eff June 30, 2023." No part of it takes
+# free text, because law can open with the same words.
+_NOTICE_DATE = (
+    r"(?:eff(?:ective|\.)? )?(?:January|February|March|April|May|June|July|August|September"
+    r"|October|November|December) \d{1,2}, \d{4}"
+)
+_NOTICE_ACT = (
+    r"by \d{4} Act No\.? ?\d+(?: \([HRS]\.? ?\d+(?:, [HRS]\.? ?\d+)*\))?"
+    r"(?:, (?:Part|Pt\.?) (?:[IVXLC]+|\d+[A-Z]?))?"
+    r"(?:, (?:Sections?|§§?) ?\d[A-Z0-9]*(?:[.-][A-Z0-9]+)*(?:\([A-Z0-9]+\))*"
+    r"(?:(?:, and |, | and )\d[A-Z0-9]*(?:[.-][A-Z0-9]+)*(?:\([A-Z0-9]+\))*)*)?"
+)
+_SECTION_NOTICE_RE = re.compile(
+    r"(?P<open>\[)?(?P<label>(?:This section is (?:hereby )?)?"
+    r"(?:Repealed|Reserved(?: for future use)?))"
+    rf"(?:,? {_NOTICE_ACT})?(?:,? {_NOTICE_DATE})?\.?(?(open)\]\.?)",
+    re.I,
+)
+# A publisher's note below a section has its heading on a line of its own or before a colon.
+# "Editor's notes are admissible in court." is law.
+_SECTION_NOTE_RE = re.compile(
+    r"^(?:(?:Editor|Code Commissioner).s Notes?|Effect of Amendments?)(?:[.:]?$|:)", re.I
 )
 # The heading of a publisher's note, with or without the note.
 _NOTE_RE = re.compile(r"^(?:Editor|Code Commissioner).s Notes?\b[.:]?(?P<note>.*)$", re.I)
@@ -1118,7 +1143,7 @@ def parse_south_carolina_chapter_html(
                         )
                     )
                 ),
-                status=_status(heading, body_lines),
+                status=_status(heading, lines),
             )
         )
     if sections and not any(_section_has_text(section) for section in sections):
@@ -1681,13 +1706,26 @@ def _footer_noise(line: str) -> bool:
     )
 
 
-def _status(heading: str | None, body_lines: list[str]) -> str | None:
-    joined = " ".join(part for part in [heading or "", *body_lines[:3]] if part).lower()
-    if "repealed" in joined:
-        return "repealed"
-    if "reserved" in joined:
-        return "reserved"
-    return None
+def _status(heading: str | None, lines: list[str]) -> str | None:
+    """Read a status from a section that prints a notice and nothing else.
+
+    Law can mention the repeal of another law, or its own repeal still to come, so any other
+    words give no status. An old title above a notice gives none either: it can't be told
+    from a first line of law. Only the history and the publisher's notes are left out.
+    """
+    lines = [heading or "", *lines]
+    end = next(
+        (i for i, line in enumerate(lines) if _is_history(line) or _SECTION_NOTE_RE.match(line)),
+        len(lines),
+    )
+    # The history is one line and only notes stand below it. Anything else there is law.
+    below = next((line for line in lines[end:] if not _is_history(line)), None)
+    if below is not None and not _SECTION_NOTE_RE.match(below):
+        return None
+    notice = _SECTION_NOTICE_RE.fullmatch(" ".join(filter(None, lines[:end])))
+    # The first line can be law, so never let it count as a separate caption.
+    # Strip only a complete publisher citation (including forms such as Part II).
+    return section_label(None, notice["label"], "repealed", "reserved") if notice else None
 
 
 def _clean_heading(value: str | None) -> str | None:

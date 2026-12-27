@@ -244,6 +244,12 @@ programs:
       - *benefit_part_rules
     comparison: {repo: TheAxiomFoundation/axiom-oracles, suite: "{st}-snap-ecps"}
     states:
+      ok:
+        exclude:
+          - key: us-ok/policy/okdhs/snap/appendix-c-3/landing-page
+            reason: &old_allotments "The October 1, 2025 allotment table expired before FY 2027"
+          - key: us-ok/policy/okdhs/snap/appendix-c-3/allotment-table-data
+            reason: *old_allotments
       az:
         crosswalk:
           "web:dbmefaapolicy.azdes.gov": us-az/manual/des/faa6/utility-allowance-current-amount
@@ -284,6 +290,11 @@ programs:
           - {citation_path: us-az/statute/46, title: "Arizona Revised Statutes Title 46, Welfare", source_url: "https://www.azleg.gov/arsDetail/?title=46", part: Whole program, note: "No manifest yet"}
 
   medicaid:
+    states:
+      nm:
+        exclude:
+          - key: us-nm/policy/cms/medicaid-state-plan/spa/nm-22-0016/approval-document
+            reason: Same file already listed at us-nm/policy/cms/medicaid-state-plan/spa/nc-22-0012/approval-document
     title: Medicaid
     plan_programs: [medicaid_chip]
     policyengine_folders: [gov/hhs/medicaid, gov/hhs/fpg]
@@ -400,6 +411,11 @@ programs:
     comparison: {repo: TheAxiomFoundation/axiom-oracles, suite: "{st}-medicare-ecps"}
 
   income_tax:
+    states:
+      wi:
+        exclude:
+          - key: us-wi/form/tax_forms/revenue.wi.gov/taxforms2025/2025-schedulesb-inst/taxforms2025-2025-schedulesb-inst-7163d493ed
+            reason: Same file already listed at us-wi/form/individual-income-tax/2025/schedule-sb-instructions
     title: Individual income tax
     plan_programs: [income_tax]
     policyengine_folders: [gov/irs]

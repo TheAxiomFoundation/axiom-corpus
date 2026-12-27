@@ -1,0 +1,29 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-dc-dhs-snap-eligibility-requirements-fy2027
+  jurisdiction: us-dc
+  document_class: guidance
+  title: 'SNAP Eligibility Requirements: income limits effective October 1, 2026 to September 30, 2027 (DHS page)'
+  source_url: https://dhs.dc.gov/service/snap-eligibility-requirements
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-dc/guidance/dhs/snap-eligibility-requirements/fy2027
+  local_path: ../data/corpus/sources/us-dc/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-dc-dhs-snap-eligibility-requirements-fy2027.html
+  metadata:
+    primary_source: true
+    source_authority: District of Columbia Department of Human Services, Economic Security Administration
+    program: SNAP
+    source_discovery_group: us-dc/guidance
+    index_url: https://dhs.dc.gov/service/snap-eligibility-requirements
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: agency_program_page
+    fiscal_year: '2027'
+    caveat: '/block-3, the general part of the page under "SNAP Policy Quick-Reference Guide", still prints the amounts of last year''s page, not those of fiscal year 2027: standard deduction $204, $254 and $291, shelter maximum $712, standard utility allowance $374, resource limit $4,500. Its deductions were out of date last year too (the federal ones from October 2025 were $209, $261, $299 and $744). /block-7, "Deductions" in the part for elderly and disabled residents, prints the fiscal year 2027 amounts ($217, $268, $308, $769, $397). Neither block gives the standard deduction for 4 persons. /block-9 prints a resource limit of $4,700: that is what the page prints; the federal memo for fiscal year 2027 gives $4,750. /block-4 still prints a lottery and gambling limit of $4,250. In /block-2 the 200 percent column is headed "Maximum Net Monthly Income"; the note under the table calls it the gross income standard'
+    edition: Effective October 1, 2026 – September 30, 2027 (printed over both income tables; the page itself prints no date)
+    supersedes_edition: Effective October 1, 2025 – September 30, 2026
+    source_last_modified: '2026-12-24'
+    source_sha256: d3eccb8ae4c4f6b757f5874759a75b83bb90e2dbad5f09fe7cf4904780d6f395
+    expression_date_note: the first day printed over the two income tables; the rest of the page is undated

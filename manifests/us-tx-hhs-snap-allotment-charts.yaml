@@ -1,0 +1,66 @@
+version: 2026-12-25-hhs-snap-allotment-charts
+documents:
+- source_id: tx-hhs-texas-works-c-1430-snap-allotment-charts--edition-2026-10
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/c-1430-snap-allotment-charts--edition-2026-10
+  title: 'Texas Works Handbook: C-1430, SNAP Allotment Charts (October 2026 edition)'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-1430-snap-allotment-charts
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  extraction:
+    html_content_selector: article.c-article div.c-field--name-body
+    html_drop_selectors:
+    - .c-field__label
+    html_navigation_heading_selectors:
+    - :is(h2, h3, h4, h5, h6):-soup-contains("Related"):-soup-contains("Polic"):not(:-soup-contains("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"))
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    program: SNAP
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    federal_program: SNAP
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:snap-completion-agent-queue batch 1 (https://github.com/TheAxiomFoundation/axiom-corpus/issues/680); publisher index https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    edition: 'C-1431: Revision 26-4; Effective Oct. 1, 2026. C-1432: Revision 19-1; Effective January 1, 2019'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'C-1431: Revision 25-4; Effective Oct. 1, 2025. C-1432: the same'
+    source_last_modified: '2026-12-24'
+    source_sha256: e6d5a75f2937f30d868fa152751820969bffa509e4a8b7d6b74b6a3861114e45
+    variant: edition-2026-10
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/c-1430-snap-allotment-charts
+    fiscal_year: '2027'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-25-hhs-snap-allotment-charts/official-documents/tx-hhs-texas-works-c-1430-snap-allotment-charts--edition-2026-10.html
+- source_id: tx-hhs-texas-works-c-1431-snap-allotment-chart-fy2027
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/c-1431-snap-allotment-chart/fy2027
+  title: 'Texas Works Handbook: C-1431, SNAP Allotment Chart (fiscal year 2027)'
+  source_url: https://fhb.hhs.texas.gov/sites/default/files/documents/snap-allotment-chart-2027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_table
+    program: SNAP
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    federal_program: SNAP
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: link in C-1431 of https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-1430-snap-allotment-charts
+    edition: Texas HHSC, Texas Works Handbook, Effective October 1, 2026, C-1431 (foot of each page)
+    effective_start: '2026-10-01'
+    fiscal_year: '2027'
+    source_last_modified: '2026-10-26'
+    source_sha256: f66cf1ebe77069796f86da322dce2e0e8d05676c58d7024e794b4ee6b2ac2870
+    caveat: 'the chart leaves a cell empty where it gives no allotment, and the rows don''t mark it: from a net income of 2197 (page 11) the amounts of a line belong to the last sizes, read backwards from size 10; in the lines from 2691 to 2976 (pages 13 and 14) the 25 is the amount for two persons and three persons have none. The chart shades the amounts above the maximum net income limit of each size, which only categorically eligible households get (C-1431); the rows don''t show the shading, but each page prints the limits'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-25-hhs-snap-allotment-charts/official-documents/tx-hhs-texas-works-c-1431-snap-allotment-chart-fy2027.pdf
+  extraction:
+    sort_text: true

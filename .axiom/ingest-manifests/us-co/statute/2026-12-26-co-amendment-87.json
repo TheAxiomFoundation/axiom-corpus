@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/statute/2026-12-26-co-amendment-87.json",
+      "sha256": "7bc83ba88bdd3f24dac22234a1e715bdb1cd46c6df4c8c5b73be09e91119e503"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/statute/2026-12-26-co-amendment-87.json",
+      "sha256": "7bb003a56c35edd2b7dfb9113cd25efffb009db02c5b4f12cbb711c9e85f6776"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/statute/2026-12-26-co-amendment-87.jsonl",
+      "sha256": "2473c2f3fe384c2d46353dd2a5ee8102d5500e1f85cd0c8d722585942552e781"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-final-text.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-2.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-3-flat-rate.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-3-income-modifications.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-3.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-4-flat-rate.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-4.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-26-co-amendment-87/official-documents/us-co-2026-amendment-87-section-5.pdf",
+      "sha256": "d08086dae40c7ba3ba70ae265a097976d42e7c0ab1235f0bf2940d10cdb36802"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0dc4ff9e794a15f581509b53ad762691460cf5af",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-co-amendment-87 --manifest manifests/us-co-initiated-measure-amendment-87-2026.yaml (run note: docs/ingest-runs/2026-12-26-co-amendment-87.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-26T16:38:08.905705+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "KHPf5r0ICNRX8nmLGikMRGEhqZm2/tDNur9S+j3FO+HHYAmRx/iqlavKxPmbUhaY7FCEtGi7CItqEZgTvA+XAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-co-amendment-87"
+}

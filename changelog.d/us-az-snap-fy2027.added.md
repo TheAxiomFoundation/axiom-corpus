@@ -1,0 +1,1 @@
+Add Arizona's page on SNAP medical expenses, with the $160 standard medical deduction and the 23.5 cent mileage rate from the budget month of October 2026, beside the held edition, and the State's notice of September 14, 2026 that gives the day.

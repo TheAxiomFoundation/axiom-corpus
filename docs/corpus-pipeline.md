@@ -277,6 +277,30 @@ axiom-corpus-ingest extract-usc \
   --source-xml data/uscode/usc26.xml
 ```
 
+For a new numbered-line capture, pass both `--numbered-lines` and
+`--law-text-only` to `axiom-corpus-ingest extract-usc`. The first starts each
+nested provision on a line and ends the line when a provision or continuation
+closes. Numbering inside quotations, notes and tables does not start a new
+line. The second keeps text beside paragraph blocks and moves editorial
+footnotes to metadata.
+Use the same options with section filters and the release dates. Set
+`numbered_lines: true` and `law_text_only: true` on the corresponding XML
+recovery plan entry. Leave these keys absent for older captures that used
+neither option.
+
+Before the first capture, compare each local House title (12, 20, 26 and 42)
+with the rows produced by both options. For example, run
+
+```bash
+uv run python scripts/compare_usc_title_rows.py usc20.xml --numbered-lines --law-text-only
+```
+
+The script also accepts a single-member House ZIP. It checks each section and
+its descendant rows against XML words in order, excluding each row’s own
+number and heading. It reports mixed lines as a citation path and a one-based
+line number. A word mismatch prevents line alignment for that row. Investigate
+any difference or mixed line (exit status 1) before capture.
+
 The title is inferred from USLM `docNumber` or identifiers by default. If
 `--source-as-of` and `--expression-date` are omitted, the adapter uses each
 USLM file's `dcterms:created` date when present. Targeted smoke runs can use
@@ -468,6 +492,29 @@ A `language` is two or three small letters with at most one further part for
 script or region, such as `zh-hant` or `pt-br`. Private codes are not supported.
 A manifest that gives one key two values is refused.
 
+### Documents without text
+
+Coverage compares citation paths, not text, so it cannot see that a document gave
+none. The run therefore stops, before it writes any row, when no block of a document
+holds a letter or digit in its body: a content selector or section pattern that matches
+nothing, a scan without OCR, an empty page. It reads every document first and names all
+that gave no text.
+
+A document that has no text to keep, such as an index of links or a scan retained only
+as a source, says so in its manifest entry:
+
+```yaml
+extraction:
+  no_text_reason: Index page; it holds only links to separate manual topics.
+```
+
+The document then gets its root row alone and is listed under `documents_without_text`
+in the command's output. The rows do not record the reason, so adding one to the entry
+of a stored capture leaves its rebuilt rows as they were. A reason on a document that
+does give text is refused; remove it. JSON read with `segmentation: source_only` needs
+no reason. The release content check still asks for a review of each such row
+(`manifests/reviewed-empty-nodes.yaml`).
+
 ### PDF page filters
 
 The page filters `page_windows`, `start_page`, `end_page`,
@@ -477,6 +524,11 @@ The page filters `page_windows`, `start_page`, `end_page`,
 writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
+
+Extraction also stops when the `start_at_pattern` of a page window matches no line, and
+shows the lines nearest to it, or when a window keeps no text. OCR often misreads signs:
+it can print `§` as `8` or `$`, so anchor an OCR window with `^[§$8]\s*20\b` rather than
+`^§\s*20\b`.
 
 `drop_lines` and `drop_line_patterns` drop a line they match wherever it sits,
 except a bare number (a line of digits only). A bare number goes only where a
@@ -493,6 +545,99 @@ that many pages. Where that matters, drop the page number with
 `page_header_patterns` instead of a bare-number `drop_line_patterns` entry. A
 bare number the page cannot place, OCR text or text that does not run left to
 right, is dropped wherever it sits.
+
+### Tables and paragraphs in PDF sections
+
+`labeled_sections` writes the running text of a PDF section as one paragraph. Three opt-in
+keys keep more of the printed form. Without them extraction is unchanged.
+
+- `ruled_table_rows` is a list of PDF pages, counted from 1. On these pages each row of a
+  table with ruled lines becomes one line, its cells from left to right, and the table is
+  a paragraph of its own. A table that goes on over the page end stays together if both
+  pages are named, and two tables with nothing printed between them are one paragraph.
+  An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
+- `place_ruled_tables` is for pages of `ruled_table_rows` that draw their text first and their
+  tables after it. Without it such tables stand behind the last line of the page, away from
+  their captions and sometimes in the wrong section. It has an entry for each table, with the
+  table's last row and the two lines of the page between which the table goes. Its form is
+  described below.
+- `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
+  such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
+
+```yaml
+extraction:
+  segmentation: labeled_sections
+  paragraph_start_pattern: '^\(\d\) '
+  ruled_table_rows: [5, 6, 7]
+```
+
+`ruled_table_rows` takes plain grids only. Extraction stops with an error if a named page
+has no such table, if cells are merged, if a line reaches over the edge of a row, if the PDF
+draws a row in pieces, if a cell lists several bare amounts under one another, if a row
+stands before the first section or where a section label needs its heading
+(`label_only_requires_heading`), or if `drop_lines` or `drop_line_patterns` matches a row.
+It doesn't work with `ocr`, `force_ocr`, `sort_text`, `text_replacements`,
+`join_line_end_hyphens` or `section_subdivisions`. A table row is never read as a heading or
+a part of one, as a page header, or as the line of a start or stop pattern, whatever the
+patterns match. A `paragraph_start_pattern`, `start_at_pattern` or `start_after_pattern`
+that matches no line is an error too. Compare each named page with a picture of it, and do
+so again after an update of PyMuPDF, whose table finder gives the cells.
+
+**The place of a table (`place_ruled_tables`).** The two entries for page 12 of Rev. Proc.
+2025-32, which has two tables:
+
+```yaml
+  ruled_table_rows: [12]
+  place_ruled_tables:
+    - page: 12
+      last_row: "Over $384,350 $103,291.75 plus 37% of the excess over $384,350"
+      after: "12"
+      before: "TABLE 5 - Section 1(j)(2)(E) – Estates and Trusts"
+    - page: 12
+      last_row: "Over $16,000 $3,851 plus 37% of the excess over $16,000"
+      after: "TABLE 5 - Section 1(j)(2)(E) – Estates and Trusts"
+      before: '.02 Unearned Income of Minor Children Subject to the "Kiddie Tax". For taxable'
+```
+
+Extract the pages with `ruled_table_rows` alone first. The entries of a page stand in the
+order in which its tables come out then. `last_row` names the table: it is the whole last
+row, as it comes out. The first row wouldn't do, because it is often the same heading in every
+table. `after` and `before` are whole lines of text as the PDF draws them, a page number
+included, and `before: null` stands for the end of the page. A page without an entry stays as
+it is.
+
+The code checks that
+
+- the last rows of the entries and of the page's tables are the same ones in the same order,
+  and no two of them are equal;
+- both lines stand on the page exactly once, as lines of text and not of a table;
+- no other line of text stands between them, or after the first one with `before: null`;
+- each table that PyMuPDF finds on the page has a row of its own, and so an entry. A table
+  inside a cell of another one has none;
+- a second reading without `place_ruled_tables` gives the same sections in the same order,
+  the same lines of text in each, page by page, and the same table rows. Only the rows may
+  stand elsewhere. So a table that changes what the reader takes for a running header or for
+  the rest of a title stops the extraction.
+
+Otherwise the extraction stops with an error that quotes the lines or rows, or says how many
+tables have no row. The code doesn't judge whether a table's place is right: whoever writes
+the entries compares each table with the printed page. A table above the first line of its
+page can't be placed. All rows of a table go to its place together, in the order in which the
+page draws them, and so do two tables with the same two lines. `page_header_patterns` looks
+for the running header after the tables are in place.
+
+Look for these cases in the comparison:
+
+- A table without full ruled lines on a named page stays running text if the page also has a
+  ruled one.
+- A cell with amounts in other forms stays one line, for example `$10 a month/$20 a month`,
+  `$10 - $19` or `-$10`.
+- A cell that the PDF draws from bottom to top reads backwards, and so do whole rows: the
+  lines stay in the order in which the page draws them.
+- A title inside a ruled box is a table row, so `start_at_pattern` and `stop_at_pattern` pass
+  over it. The text can start or stop at a later line, or not at all.
+- A running header inside a ruled box stays in the text, because `page_header_patterns` passes
+  over table rows.
 
 ### Dated sections in PDFs (`dated_sections`)
 
@@ -539,6 +684,117 @@ The page filters above apply. `scripts/build_ar_snap_page_section_migration.py`
 maps the Arkansas manual's former page paths to the sections that hold each
 page's text (`data/corpus/migrations/us-ar/`).
 
+### Page revision stamps in DOCX (`page_revision_stamp`)
+
+The Massachusetts 106 CMR files open each page with a header such as
+`Rev. 5/2019 | (2 of 4) | Page | 703.110`. The header of a section's first page is
+stored at the end of the section before it, so a stamp found in a body can be the
+date of the next section.
+
+`page_revision_stamp`, in DOCX `labeled_sections` only, gives each section the stamps
+of the pages that hold its text. `page_start_pattern` matches the first line of a page
+header, `stamp_line_pattern` the last one, with the month and year in a `stamp` group.
+
+- `metadata.manual_revision_stamps` lists the stamps as printed, in page order.
+- `metadata.manual_revision_date` is the first day of the month (`3/2018` becomes
+  `2018-03-01`). It is left out when the pages have different months. It is the date
+  of the page, not evidence that a rule began then.
+- A page header without a stamp, a year outside 1900 to 2099, or a stamp or text
+  outside a page stops the extraction.
+- A page whose header neither pattern matches is not seen: its text takes the stamp of
+  the page before it, without an error. So count the pages of a new file and compare
+  the number, as the script below does (`PAGES`).
+
+The option changes stored rows, so use it only for a new scope. Leave it out of a
+manifest from which a locked scope is rebuilt;
+`scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
+
+### Numbers split over inline elements (`html_join_inline_text`)
+
+The reader writes a space between any two strings of a web page. Some publishers' pages
+print one number or word in several inline elements: the Belgian tax office's
+`<span>21.526</span><span>,79</span>` reads `21.526 ,79`. For such a page, also when it is
+a field of a JSON file:
+
+```yaml
+extraction:
+  html_join_inline_text: true
+```
+
+Inline pieces then join where the page has no white space between them (`21.526,79`). The
+option takes only `true` or `false`, for the whole document; any other value, `"false"` in
+quotes too, and the option inside an entry of `anchor_ranges` are errors that name the
+document.
+
+An inline element that the page hides, with `hidden` or `display:none`, is left out and parts
+nothing: `145`, a hidden `6` and `7` read `1457`. Anything else that is hidden reads as
+without the option: a block, such as a section that opens on a click, keeps its text, apart
+from the text around it, and a line break parts. Nothing else in a text changes but its
+spaces.
+
+With the option, what `html_text_selector` matched is all that is read. If none of it has
+text that is read, the document has no text and the run refuses it. Without the option, and
+if the selector matches nothing, the reader takes the whole page then.
+
+The patterns of `labeled_sections` and the navigation filter read the joined text, so a row
+can appear or drop out:
+
+- a heading pattern that finds a split number behaves differently with the option on. Where
+  a page prints `20.` in two pieces, `(?P<label>\d(?: \d)?)\.` finds `2 0.` without the option
+  and nothing with it, and section 20 runs on in the row of the section before it. A pattern
+  for the whole number (`\d+`) finds it only with the option;
+- two links without a space between them, `Accueil` and `Contact`, become the row
+  `AccueilContact`.
+
+These still part words:
+
+- a block, a table cell, a line break, an image, and any element that is not a known
+  inline element;
+- a raised or lowered figure (`sup`, `sub`, `vertical-align`), on both sides: `145` with a
+  raised `6` reads `145 6`, as without the option. A raised figure in two pieces is one
+  figure, unless one of them is in a link that the other isn't in: the footnotes `1` and `2`
+  don't read `12`;
+- struck text, and the place of an element that a drop selector removes, unless the page
+  hides that element;
+- an inline element with a `class`. The reader does not read style sheets, so it cannot see
+  whether one raises the class. A number split at such an element stays split;
+- an inline element whose `style` has a `display` other than `inline`, a `position`, a
+  `float`, a `font-variant-position`, a `visibility` other than `visible`, or a margin or a
+  padding that is not zero or that is computed (`var(--gap)`). A border alone does not part,
+  nor does `display:inline` or `margin:0`;
+- an inline element with a `style` that the reader cannot read whole, such as one with
+  brackets in brackets (`rgb(var(--ink))`). It reads as without the option, also when it is
+  hidden. Of the declarations with one name the last counts, and one marked `!important`
+  before all others. A `text-decoration` with a `var(…)`, of its color too, counts as struck.
+
+Preformatted text is not joined by the option. A `pre` element reads as its source has it,
+with the option and without, so `145` with a raised `6` and then `7` reads `14567` there. Only
+an element that a drop selector takes out leaves a space there too, with the option on. A
+`pre` that is read as a part of something else (a table, a list item, a `blockquote`, an
+`anchor_range`, an HTML field that is read as one text) is read like the text around it, with
+the option too.
+
+Pieces that only a style sheet or a script keeps apart grow together: `145` with a footnote
+link `6` beside it reads `1456`, unless the link is raised by a tag or a style of its own.
+
+The option changes stored rows, so use it only for a new scope. Compare the numbers of the
+rows with the page before you sign.
+
+### Dates in Excel files
+
+A date cell of an `.xls` or `.xlsx` workbook reads as `2025-02-01T00:00:00`, whether the
+workbook counts its days from 1900 or 1904. Before 25 December 2026 a date cell of an `.xls`
+file read as its day number (`45689`). A filter or column name that is a date must have
+the same form as the row.
+
+In an `.xls` file only a cell whose format is one date (`d/mm/yyyy`), or one date and `;@` for
+text, reads as a date. A format with more parts, for negative numbers and zero, or with a
+condition can print a number as something else, so such a cell keeps its number: `45689` stays
+`45689` with `0;yyyy-mm-dd` and also with `d/m/yy;#,##0.00`. A negative number stays a number.
+
+In `.xls` and `.xlsx` files alike, a column name that stands twice gets `_2` at its second place.
+If a third column is already called that, a row shows its value for both.
+
 ### Retained copies (`local_path`)
 
 A manifest entry with `local_path` reads the document's bytes from that file
@@ -561,6 +817,81 @@ and `scripts/repair_local_file_download_urls.py` writes a successor scope from a
 locked scope's own bytes, by re-extraction with the committed manifest or, for
 recovery-batch scopes, by rewriting only the leaked URL. It then checks that the
 successor differs only in those URLs, their media types and the version.
+
+### Tables in PDFs (`table_rows`, and lists of pages)
+
+The default text of a PDF page comes in the order in which the file draws it. So it
+can put an amount away from its label: all labels of a table first and then all
+amounts, two tables beside each other run together, or a table after the text that is
+printed below it. Three opt-in `extraction` keys of an official-document manifest set
+the order. Without them extraction is unchanged.
+
+- `sort_text` writes the page printed line by printed line, across all columns. It
+  keeps a table without ruled lines together, and it mixes columns of running text.
+- `sort_blocks` orders the page's text blocks from top to bottom (see the next
+  section).
+- `table_rows` names pages whose tables are written row by row, and `table_row_text`
+  lists every line of each of these pages. **A named page is stored as listed, or not at
+  all.** `sort_text` or `sort_blocks` on the same page orders the text around its tables.
+
+Use `table_rows` for a document that gives one row per page, the default, and
+`ruled_table_rows` (see "Tables and paragraphs in PDF sections" above) for one that
+`labeled_sections` cuts into sections; each key is refused where the other belongs.
+
+`sort_text` and `sort_blocks` take `true` for every page or a list of pages;
+`table_rows` takes only a list. The pages count from 1, as the PDF counts them:
+
+```yaml
+extraction:
+  sort_text: [220]
+  table_rows: [128]
+  table_row_text:
+    128:
+      - "Standard allowances"
+      - "Allowance Amount"
+      - "Heating $930"
+      - "Telephone $50"
+      - "Page 128"
+```
+
+By default the rows of the document (`page-1`, `page-2`) count only the pages that have
+text. After a page without text their numbers are lower than the PDF's. With
+`page_citation_prefix` they carry the PDF's own page number.
+
+A page can't be read with both `sort_text` and `sort_blocks`. Lists and
+`table_rows` work only with the default per-page segmentation, and `table_rows`
+doesn't work with `ocr`, `force_ocr`, `text_replacements` or on a page that
+`amendment_markup` marks. A value that isn't such a list, a page named twice, a page
+that the PDF doesn't have and a list on a document that isn't a PDF stop the extraction
+before the first page is read.
+
+**The lines.** For each page in `table_rows` a person reads the picture of the page, not the
+reader's output, and lists every line in reading order: headings, repeated headings, rows,
+running text, footnotes and the page number. A line that the page prints twice is listed
+twice. Put each line in quotation marks, in this form:
+
+- A row is its cells from left to right with a space between them, and the printed lines of
+  one cell are joined with a space: `Heating $930`. If a cell holds several amounts under
+  one another, each beside its own label, each printed line of the row is a line.
+- Only where an empty cell stands before a filled one, ` | ` parts all cells of the line:
+  `2 | $612 |  | $3,607`, with two spaces between the bars, or `| SNAP | TDAP`. A box with
+  words in only one of its cells has no bars.
+- Text without a table or a blank line of the file in between is one line, headings
+  and paragraphs together. In a border with a table inside, each printed line can be a line
+  of its own.
+
+The stored text has to have these lines, in this order, nothing more and nothing less. (The
+blank lines between its paragraphs aren't listed.) Otherwise extraction stops before it
+writes any inventory, provision or coverage file, and names the page and the first line that
+differs, with what the reader writes there and what was listed. The list is a check and
+never a source: a page that the reader can't bring into the listed order can't be named.
+
+If the error shows only another form of what the page prints, such as two paragraphs in one
+line, look at the page again and correct the list. If it shows other words, another amount or
+another order, take the page out of `table_rows`. The headings of two tables beside each
+other in one line are another order: each belongs above its own table. If a line differs
+from the list, the whole run stops before any row is written. If the reader and the person
+who made the list make the same mistake, it stays.
 
 ### Amended rule text in PDFs
 
@@ -600,8 +931,9 @@ such PDFs. Without them extraction is unchanged.
     stretch reads as part of that insertion, keeps its delimiters and draws a
     warning. Extraction fails if a listed phrase never occurs as an underlined
     stretch in the marked pages.
-- `sort_blocks: true` orders a page's text blocks top to bottom, so a boxed note
-  drawn last in the content stream is read where it is printed. This is
+- `sort_blocks: true` (or a list of pages, see the section above) orders a page's
+  text blocks top to bottom, so a boxed note drawn last in the content stream is read
+  where it is printed. This is
   PyMuPDF's block sort, not the order `sort_text: true` gives. Each page is
   checked to hold the same characters as the default text.
 - `ignore_actual_text: true` extracts the glyphs drawn inside marked content
@@ -611,7 +943,8 @@ such PDFs. Without them extraction is unchanged.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements` and
-`sort_text`. They read the page's character layer, PyMuPDF's `rawdict`: the
+`sort_text` (a `sort_text` list may name other pages than these two keys). They read
+the page's character layer, PyMuPDF's `rawdict`: the
 characters with their positions. `rawdict` leaves out some glyphs that
 PyMuPDF's plain-text printer prints: a line whose box has no area, and the last
 span of a line (a run in its own font, size or colour) when that span's box has

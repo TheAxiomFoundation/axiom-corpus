@@ -3355,6 +3355,17 @@ layers:
     manifest: manifests/us-ga-ccdf-state-plan-appendix-fy2025-2027.yaml
     scope: in
     part: Household and eligibility
+  - key: us-ga/policy/acf/ccdf-plan/fy2025-2027
+    name: Georgia CCDF Plan, FFY 2025-2027
+    layer: state
+    citation_path: us-ga/policy/acf/ccdf-plan/fy2025-2027
+    source_url: https://www.decal.ga.gov/documents/attachments/CCDFStatePlan25-27.pdf
+    sources:
+    - manifests/us-ga-ccdf-state-plan-fy2025-2027.yaml
+    manifest: manifests/us-ga-ccdf-state-plan-fy2025-2027.yaml
+    scope: excluded
+    part: Other
+    reason: Same file already listed at us-ga/manual/decal/caps/ccdf-state-plan-2025-2027
   - key: us-ga/manual/dfcs/tanf-policy-manual-pdf-export
     name: 'Georgia Division of Family and Children Services (PAMMS): Division of Family and Children Services: TANF
       Policy Manual'

@@ -1,0 +1,422 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-la-dcfs-b-640-snap-income-limits-399187--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/b-640-snap-income-limits-399187--edition-2026-10
+  title: Louisiana Economic Independence Manual, B-640-SNAP Income Limits (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/399187
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-640-snap-income-limits-399187--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>(?:I{1,3}|IV)\.)$
+    label_only_heading_pattern: ^(?:STATEMENT OF POLICY|PROCEDURES|FORMS AND INSTRUCTIONS|REFERENCES)$
+    label_only_heading_continuation: false
+    section_heading_pattern: ^(?P<label>(?:GROSS|NET) INCOME ELIGIBILITY STANDARD|Gross Income Standard for Separate Household Status of Certain Elderly and Disabled)$
+    heading_continuation_pattern: ^(?P<heading>Members)$
+    join_line_end_hyphens: true
+    section_citation_suffix_replacements:
+      I.: statement-of-policy
+      GROSS INCOME ELIGIBILITY STANDARD: gross-income-eligibility-standard
+      NET INCOME ELIGIBILITY STANDARD: net-income-eligibility-standard
+      Gross Income Standard for Separate Household Status of Certain Elderly and Disabled: separate-household-status
+      II.: procedures
+      III.: forms
+      IV.: references
+    page_header_patterns:
+    - Division/Section
+    - Family Support
+    - Chapter No\./Name
+    - 4 – Economic Independence \(EI\)
+    - Part No\./Name
+    - B – Eligibility Factors
+    - Section No\./Name
+    - B-600-FITAP-SNAP Income
+    - Document No\./Name
+    - B-640-SNAP Income Limits
+    - Effective Date
+    - October 1, 2026
+    - \d+ of \d+
+    paragraph_start_pattern: ^(?:•|o |\d{1,2}\. |NOTE:|Note:|EXCEPTION:|Exception:|EXAMPLE:|Example:|\*\*\*$|\d$|(?:HH|Household) Size$|Each [Aa]dditional [Mm]ember|All households must pass|I\.$|INCOME ELIGI|There are th|GROSS INCOME|The gross in|Gross income|A household s|Households e|NET INCOME E|The net inco|Net income i|A one and tw|Gross Income|A person who|If the gross|II\.$|ROUNDING PRO|INCOME WORKS|LITE WILL AU|ANTICIPATED I|LITE ROUNDIN|AVERAGE CALC|IN THE AVERA|LITE WILL CA|REVIEW THE B|III\.$|There are no|IV\.$|August 21, 2)
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '399187'
+    effective_start: '2026-10-01'
+    edition: B – Eligibility Factors; B-600-FITAP-SNAP Income; B-640-SNAP Income Limits; Effective Date October 1, 2026
+    expression_date_note: 'Every page prints "Effective Date October 1, 2026" in its head: Division/Section Family Support; Chapter 4 – Economic Independence (EI); the part, the section and the document, as in edition; then that day. It is the only day of the edition and the start day of every row'
+    publisher_note: The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), which published the held edition; its head now shows the Louisiana Department of Health
+    supersedes_edition: Effective Date October 1, 2025 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    caveat: 'The page head, with the logo of the Louisiana Department of Health, and the page count at the foot stand in no row. On the page the State marks changed words with grey, which the row doesn''t show, and puts *** where it took words out. The row statement-of-policy also holds the heading INCOME ELIGIBILITY STANDARDS. In the tables each size starts a line of its own with its amount; the heads in two or three printed lines are put on one: ''BBCE Monthly Income'', ''Maximum Net Monthly Income'', ''165% Monthly Income Limits''. The first table of gross-income-eligibility-standard is the limit of 130 percent, the second that of 200 percent for broad-based (BBCE) households. In net-income-eligibility-standard the last paragraph gives no benefits to traditional categorically eligible households of three or more over the net limit; the EXCEPTION above it frees traditional households from the net test. LITE ROUNDING LOGIC in procedures says when the State''s computer rounds, not whether up or down. Printed so: ''MULTIPLE BY NUMBER OF HOURS'', ''exceeds the 165% of the poverty limit'''
+    page_count: 5
+    source_sha256: 6d9b605901325e8f8624a1f5f6731ae870faa2775173b6dcc3aa94cd0529c59d
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/b-640-snap-income-limits-399187
+- source_id: us-la-dcfs-b-650-snap-deductions-398997--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/b-650-snap-deductions-398997--edition-2026-10
+  title: Louisiana Economic Independence Manual, B-650-SNAP Deductions (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/398997
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-650-snap-deductions-398997--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>(?:I{1,3}|IV)\.)$
+    label_only_heading_pattern: ^(?:STATEMENT OF POLICY|PROCEDURES|FORMS AND INSTRUCTIONS|REFERENCES)$
+    label_only_heading_continuation: false
+    section_heading_pattern: ^(?P<label>B-65\d(?:-\d)?-SNAP - P[OR]) (?P<heading>.+)$
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    drop_line_patterns:
+    - ^I{1,2}\.$
+    - ^(?:STATEMENT OF POLICY|PROCEDURES)$
+    join_line_end_hyphens: true
+    section_citation_suffix_replacements:
+      B-651-SNAP - PO: b-651-po
+      B-651-1-SNAP - PO: b-651-1-po
+      B-652-SNAP - PO: b-652-po
+      B-653-SNAP - PO: b-653-po
+      B-653-1-SNAP - PO: b-653-1-po
+      B-653-2-SNAP - PO: b-653-2-po
+      B-653-3-SNAP - PO: b-653-3-po
+      B-654-SNAP - PO: b-654-po
+      B-654-1-SNAP - PO: b-654-1-po
+      B-654-2-SNAP - PO: b-654-2-po
+      B-654-3-SNAP - PO: b-654-3-po
+      B-654-4-SNAP - PO: b-654-4-po
+      B-654-5-SNAP - PO: b-654-5-po
+      B-654-6-SNAP - PO: b-654-6-po
+      B-655-SNAP - PO: b-655-po
+      B-656-SNAP - PO: b-656-po
+      B-657-SNAP - PO: b-657-po
+      B-651-SNAP - PR: b-651-pr
+      B-652-SNAP - PR: b-652-pr
+      B-653-SNAP - PR: b-653-pr
+      B-653-3-SNAP - PR: b-653-3-pr
+      B-654-SNAP - PR: b-654-pr
+      B-655-SNAP - PR: b-655-pr
+      B-656-SNAP - PR: b-656-pr
+      B-657-SNAP - PR: b-657-pr
+      III.: forms
+      IV.: references
+    page_header_patterns:
+    - Division/Section
+    - Family Support
+    - Chapter No\./Name
+    - 4 – Economic Independence \(EI\)
+    - Part No\./Name
+    - B – Eligibility Factors
+    - Section No\./Name
+    - B-600-FITAP-SNAP Income
+    - Document No\./Name
+    - B-650-SNAP Deductions
+    - Effective Date
+    - October 1, 2026
+    - \d+ of \d+
+    paragraph_start_pattern: ^(?:•|o |\d{1,2}\. |NOTE:|Note:|EXCEPTION:|Exception:|EXAMPLE:|Example:|\*\*\*$|Circumstances$|A SNAP household (?:owns|rents|lives|contains|receives) |If the court order obligates|(?:April|May|June|July|August|September) 2021$|I\.$|B-651-SNAP -|The followin|B-651-1-SNAP|Allow an ear|B-652-SNAP -|Allow a stan|B-653-SNAP -|A household i|B-653-1-SNAP|B-653-2-SNAP|Medical dedu|B-653-3-SNAP|The SMD is \$|All eligible|Households e|B-654-SNAP -|Verification|Allowable co|Except for s|Shelter cost|B-654-1-SNAP|The standard|Renters who a|SNAP househo|Residents of|Do not allow|Cooling cost|If a SNAP ho|B-654-2-SNAP|Allow a basi|The basic ut|B-654-3-SNAP|If the SNAP h|B-654-4-SNAP|B-654-5-SNAP|Shelter expe|A household t|B-654-6-SNAP|Households i|The homeless|For a SNAP h|A homeless h|LITE include|B-655-SNAP -|Deduct the a|If the house|If the child|A dependent c|Allow depend|Dependent ca|If the clien|B-656-SNAP -|Court ordere|Alimony or s|B-657-SNAP -|II\.$|There are no|Budgeting Me|Allow a medi|Medical expe|Households a|If the agenc|If a medical|The worker w|Budgeting An|When determi|If a househo|Households m|Workers must|Budgeting On|A one-time m|There are th|Budgeting Pr|Allow a dedu|When a clien|If verificat|If the cost o|Verify medic|Document med|Allow a hous|Households t|To be eligib|Certified ho|Determining t|Deduct month|The maximum s|Questionable|Any shelter e|If the SUA i|Refer to C-1|Some example|Homeless She|Homeless hou|Budgeting Ou|Verify depen|Document the|When a depen|Determine th|When actual t|When the dep|When the cli|Budgeting Ch|To determine|When a house|Mr\. A applie|Month$|Arrearages m|At redetermi|Usually, the|Included in t|Verify the l|Verify the c|Any document|Acceptable v|Failure or R|III\.$|OFS 85 Form /|IV\.$|7CFR 273\.9\(d|August 13, 2|August 29, 2|LAC 67:III, C)
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '398997'
+    effective_start: '2026-10-01'
+    edition: B – Eligibility Factors; B-600-FITAP-SNAP Income; B-650-SNAP Deductions; Effective Date October 1, 2026
+    expression_date_note: 'Every page prints "Effective Date October 1, 2026" in its head: Division/Section Family Support; Chapter 4 – Economic Independence (EI); the part, the section and the document, as in edition; then that day. It is the only day of the edition and the start day of every row'
+    publisher_note: The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), which published the held edition; its head now shows the Louisiana Department of Health
+    supersedes_edition: Effective Date June 1, 2026 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    caveat: 'The page head, with the logo of the Louisiana Department of Health, and the page count at the foot stand in no row. On the page the State marks changed words with grey, which the row doesn''t show, and puts *** where it took words out. PO is policy (I. STATEMENT OF POLICY), PR is procedure (II. PROCEDURES); these two headings have no text of their own and no row. Old amounts left in the new edition: b-654-6-po gives $205.66 as the homeless shelter deduction, but its last line still prints $198.99, the amount until September 30, 2026; b-654-pr prints $258.00 as the BUA for an unoccupied home, but b-654-2-po gives $267.00. The references still name the federal memos of August 2025 for fiscal year 2026. In the chart of b-654-4-po each case is a line that ends with its utility standard: SUA, BUA, Telephone or None. The example table in b-656-pr has one line for each month: total paid, then arrearages. Printed so: ''The telephone standard maybe allowed'', ''a household that consist of'', ''Verification of the medical expenses are not required'', ''over-the counter medication'', ''When actual transportation expense incurred'', ''7CFR 273.9(d)'', ''C-1122-5 SNAP'''
+    page_count: 22
+    source_sha256: e7f710b630f8a43c502277b04ca932cf7e76f0458a906f699db4cbad81745075
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/b-650-snap-deductions-398997
+- source_id: us-la-dcfs-b-1020-snap-whose-resources-are-considered-398825--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/b-1020-snap-whose-resources-are-considered-398825--edition-2026-10
+  title: Louisiana Economic Independence Manual, B-1020-SNAP Whose Resources Are Considered (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/398825
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-1020-snap-whose-resources-are-considered-398825--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_label_pattern: ^(?P<label>(?:I{1,3}|IV)\.)$
+    label_only_heading_pattern: ^(?:STATEMENT OF POLICY|PROCEDURES|FORMS AND INSTRUCTIONS|REFERENCES)$
+    label_only_heading_continuation: false
+    section_heading_pattern: '^(?P<label>B-1021-SNAP(?: PO)?|B-1022 – SNAP P[OR]) (?P<heading>[–-] .+)$'
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    drop_line_patterns:
+    - ^I{1,2}\.$
+    - ^(?:STATEMENT OF POLICY|PROCEDURES)$
+    join_line_end_hyphens: true
+    section_citation_suffix_replacements:
+      B-1021-SNAP PO: b-1021-po
+      B-1022 – SNAP PO: b-1022-po
+      B-1021-SNAP: b-1021-pr
+      B-1022 – SNAP PR: b-1022-pr
+      III.: forms
+      IV.: references
+    page_header_patterns:
+    - Division/Section
+    - Family Support
+    - Chapter No\./Name
+    - 4 – Economic Independence \(EI\)
+    - Part No\./Name
+    - B – Eligibility Factors
+    - Section No\./Name
+    - B-1000-FITAP-SNAP Resources
+    - Document No\./Name
+    - B-1020-SNAP Whose Resources Are Considered
+    - Effective Date
+    - October 1, 2026
+    - \d+ of \d+
+    paragraph_start_pattern: '^(?:•|o |\d{1,2}\. |NOTE:|Note:|EXCEPTION:|Exception:|EXAMPLE:|Example:|\*\*\*$|I\.$|B-1021-SNAP P|Consider the|B-1022 – SNA|If the house|II\.$|B-1021-SNAP –|The client’s|Count the re|Resources fo|LITE will de|Upon certifi|III\.$|OFS 4BBCE Fo|IV\.$|LAC 67: III\.)'
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '398825'
+    effective_start: '2026-10-01'
+    edition: B – Eligibility Factors; B-1000-FITAP-SNAP Resources; B-1020-SNAP Whose Resources Are Considered; Effective Date October 1, 2026
+    expression_date_note: 'Every page prints "Effective Date October 1, 2026" in its head: Division/Section Family Support; Chapter 4 – Economic Independence (EI); the part, the section and the document, as in edition; then that day. It is the only day of the edition and the start day of every row'
+    publisher_note: The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), which published the held edition; its head now shows the Louisiana Department of Health
+    supersedes_edition: Effective Date July 1, 2022 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    caveat: 'The page head, with the logo of the Louisiana Department of Health, and the page count at the foot stand in no row. On the page the State marks changed words with grey, which the row doesn''t show, and puts *** where it took words out. PO is policy, PR is procedure. The procedure heading of B-1021 prints no ''PR'': ''B-1021-SNAP – PERSONS LIQUID RESOURCES TO CONSIDER'' is b-1021-pr. The headings I. STATEMENT OF POLICY and II. PROCEDURES have no text of their own and no row. b-1022-po says that the resources of a broad-based (BBCE) household ''must *** be counted''; the edition of July 1, 2022 said ''must not be counted''. E-280-SNAP, which it names, is held in the edition of October 1, 2025; on December 26, 2026 the site showed that of November 15, 2026. Printed so: ''TANF/MOU services''; the regulation, LAC 67:III.1987.E, says TANF/MOE'
+    page_count: 2
+    source_sha256: c54c8da29d5b4ab076aae6bd254700c0d38b30f7eb2171f9302e7083047a1f23
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/b-1020-snap-whose-resources-are-considered-398825
+- source_id: us-la-dcfs-b-1030-snap-resource-limits-398860--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/b-1030-snap-resource-limits-398860--edition-2026-10
+  title: Louisiana Economic Independence Manual, B-1030-SNAP Resource Limits (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/398860
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-1030-snap-resource-limits-398860--edition-2026-10.pdf
+  extraction:
+    segmentation: single_block
+    page_header_patterns:
+    - Division/Section
+    - Family Support
+    - Chapter No\./Name
+    - 4 – Economic Independence \(EI\)
+    - Part No\./Name
+    - B – Eligibility Factors
+    - Section No\./Name
+    - B-1000-FITAP-SNAP Resources
+    - Document No\./Name
+    - B-1030-SNAP Resource Limits
+    - Effective Date
+    - October 1, 2026
+    - \d+ of \d+
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '398860'
+    effective_start: '2026-10-01'
+    edition: B – Eligibility Factors; B-1000-FITAP-SNAP Resources; B-1030-SNAP Resource Limits; Effective Date October 1, 2026
+    expression_date_note: 'Every page prints "Effective Date October 1, 2026" in its head: Division/Section Family Support; Chapter 4 – Economic Independence (EI); the part, the section and the document, as in edition; then that day. It is the only day of the edition and the start day of every row'
+    publisher_note: The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), which published the held edition; its head now shows the Louisiana Department of Health
+    supersedes_edition: Effective Date October 1, 2024 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    caveat: 'The page head, with the logo of the Louisiana Department of Health, and the page count at the foot stand in no row. On the page the State marks changed words with grey, which the row doesn''t show, and puts *** where it took words out. The whole page is one row and keeps its printed lines. The references still name the federal memo of August 2, 2024 for fiscal year 2025, but $4,750 is the amount of fiscal year 2027. The sentence that freed categorically eligible households from the resource test is gone (***). Printed so: ''shall not exceed.'' before the list of amounts'
+    page_count: 1
+    source_sha256: c74d873a855f384fe10fd936ea78938f4825a6f55ff28d484150030e6c5407a8
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/b-1030-snap-resource-limits-398860
+- source_id: us-la-dcfs-b-1060-snap-verification-of-resources-398817--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/b-1060-snap-verification-of-resources-398817--edition-2026-10
+  title: Louisiana Economic Independence Manual, B-1060 SNAP Verification of Resources (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/398817
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-b-1060-snap-verification-of-resources-398817--edition-2026-10.pdf
+  extraction:
+    segmentation: single_block
+    page_header_patterns:
+    - Division/Section
+    - Family Support
+    - Chapter No\./Name
+    - 4 – Economic Independence \(EI\)
+    - Part No\./Name
+    - B – Eligibility Factors \(SNAP\)
+    - Section No\./Name
+    - B-1000-SNAP Resources \(SNAP\)
+    - Document No\./Name
+    - B-1060 SNAP Verification of Resources
+    - Effective Date
+    - October 1, 2026
+    - \d+ of \d+
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '398817'
+    effective_start: '2026-10-01'
+    edition: B – Eligibility Factors (SNAP); B-1000-SNAP Resources (SNAP); B-1060 SNAP Verification of Resources; Effective Date October 1, 2026
+    expression_date_note: 'Every page prints "Effective Date October 1, 2026" in its head: Division/Section Family Support; Chapter 4 – Economic Independence (EI); the part, the section and the document, as in edition; then that day. It is the only day of the edition and the start day of every row'
+    publisher_note: The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), which published the held edition; its head now shows the Louisiana Department of Health
+    supersedes_edition: Effective Date March 1, 2026 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    caveat: The page head, with the logo of the Louisiana Department of Health, and the page count at the foot stand in no row. On the page the State marks changed words with grey, which the row doesn't show, and puts *** where it took words out. The whole page is one row and keeps its printed lines. The limit is printed as $3000 and as $3,000. The procedure of the edition of March 1, 2026 asked only households that are not broad-based (BBCE) for proof above $3,000; this one asks all
+    page_count: 1
+    source_sha256: 6de7a46958158b9b2537fe517249b3b893790f8ca4e5b74999d63878d9154b0f
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/b-1060-snap-verification-of-resources-398817
+- source_id: us-la-dcfs-c-0920-snap-benefit-amount-398707--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/c-0920-snap-benefit-amount-398707--edition-2026-10
+  title: Louisiana Economic Independence Manual, C-920-SNAP Benefit Amount (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/398707
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-c-0920-snap-benefit-amount-398707--edition-2026-10.pdf
+  extraction:
+    segmentation: single_block
+    page_header_patterns:
+    - Division/Section
+    - Family Support
+    - Chapter No\./Name
+    - 4 – Economic Independence \(EI\)
+    - Part No\./Name
+    - C – Case Processing
+    - Section No\./Name
+    - C-900-FITAP-SNAP Issuing Benefits
+    - Document No\./Name
+    - C-920-SNAP Benefit Amount
+    - Effective Date
+    - October 1, 2026
+    - \d+ of \d+
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '398707'
+    effective_start: '2026-10-01'
+    edition: C – Case Processing; C-900-FITAP-SNAP Issuing Benefits; C-920-SNAP Benefit Amount; Effective Date October 1, 2026
+    expression_date_note: 'Every page prints "Effective Date October 1, 2026" in its head: Division/Section Family Support; Chapter 4 – Economic Independence (EI); the part, the section and the document, as in edition; then that day. It is the only day of the edition and the start day of every row'
+    publisher_note: The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), which published the held edition; its head now shows the Louisiana Department of Health
+    supersedes_edition: Effective Date October 1, 2025 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    caveat: The page head, with the logo of the Louisiana Department of Health, and the page count at the foot stand in no row. On the page the State marks changed words with grey, which the row doesn't show, and puts *** where it took words out. The whole page is one row and keeps its printed lines. The $25 holds for one and two persons; the maximum amounts are in J-300-SNAP, another document
+    page_count: 1
+    source_sha256: 02647c69534420ae7c5af54c90181c64a41d7e54b05631ddb815d383dc240036
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/c-0920-snap-benefit-amount-398707
+- source_id: us-la-dcfs-j-0311-snap-basis-of-issuance-1-10-399081--edition-2026-10
+  jurisdiction: us-la
+  document_class: manual
+  citation_path: us-la/manual/dcfs/economic-independence/j-0311-snap-basis-of-issuance-1-10-399081--edition-2026-10
+  title: Louisiana Economic Independence Manual, J-0311-SNAP Basis of Issuance 1-10 (October 2026 edition)
+  source_url: https://public.powerdms.com/LADCFS/documents/399081
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-la/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-la-dcfs-j-0311-snap-basis-of-issuance-1-10-399081--edition-2026-10.pdf
+  extraction:
+    sort_text: true
+    text_replacements:
+      '0                                                                  ': '0 | | | | | | '
+      '3                                                                  ': '3 | | | | | | '
+      '6                                                                  ': '6 | | | | | | '
+      '0                                                           ': '0 | | | | | '
+      '3                                                           ': '3 | | | | | '
+      '6                                                           ': '6 | | | | | '
+      '0                                                          ': '0 | | | | | '
+      '3                                                          ': '3 | | | | | '
+      '6                                                          ': '6 | | | | | '
+      '0                                                         ': '0 | | | | | '
+      '3                                                         ': '3 | | | | | '
+      '6                                                         ': '6 | | | | | '
+      '0                                                  ': '0 | | | | '
+      '3                                                  ': '3 | | | | '
+      '6                                                  ': '6 | | | | '
+      '0                                                ': '0 | | | | '
+      '3                                                ': '3 | | | | '
+      '6                                                ': '6 | | | | '
+      '0                                               ': '0 | | | | '
+      '3                                               ': '3 | | | | '
+      '6                                               ': '6 | | | | '
+      '0                                        ': '0 | | | '
+      '3                                        ': '3 | | | '
+      '6                                        ': '6 | | | '
+      '0                                       ': '0 | | | '
+      '3                                       ': '3 | | | '
+      '6                                       ': '6 | | | '
+      '0                                      ': '0 | | | '
+      '3                                      ': '3 | | | '
+      '6                                      ': '6 | | | '
+      '0                        ': '0 '
+      '3                        ': '3 '
+      '6                        ': '6 '
+      '0                       ': '0 '
+      '3                       ': '3 '
+      '6                       ': '6 '
+      '0                    ': '0 | '
+      '3                    ': '3 | '
+      '6                    ': '6 | '
+      ' 25                ': ' 25 | '
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Health
+    document_subtype: policy_manual_pdf
+    manual: Louisiana Economic Independence Manual
+    program: SNAP
+    source_discovery_group: us-la/manual/snap
+    discovered_via: official-powerdms-api:ladcfs-economic-independence-policy-tree
+    powerdms_document_id: '399081'
+    effective_start: '2026-10-01'
+    edition: Basis of Coupon / EBT Issuance, 48 States & DC, October 1, 2026
+    expression_date_note: 'Every page prints "October 1, 2026" over its table; that is the start day of every row. The 10/1/2026 at the right of the first line seems to be the day of the print: the held edition has 9/8/2025 there, over a table of October 1, 2025'
+    publisher_note: The pages carry the name Food & Nutrition Service. The document stands on the PowerDMS site of the Department of Children & Family Services (LADCFS), under J-0311-SNAP Basis of Issuance 1-10; that title isn't printed on the pages
+    supersedes_edition: October 1, 2025 (page rows of us-la/manual/2026-07-17-la-snap-manual)
+    table_note: 'A line is the range of monthly net income, then ten places, one for each household size from 1 to 10. The bars aren''t printed: each stands for one size that has no amount on that line. They don''t part the other places, as bars do in other tables of the corpus. So ''2691 - 2693 | 25 | 215 409'' has nothing for one person, $25 for two, nothing for three, $215 for four, $409 for five. The last number of a page is its page number, 1 to 43, not an amount'
+    caveat: 'Where amounts end, by net income: one person after 2196, two after 2976, three after 2690, four after 3406, five after 4053, six after 4873. The table ends at 5006, before seven to ten persons run out. Lines run on in the row; a new range starts with ''number - number''. The amounts are for whole dollars of net income'
+    page_count: 43
+    source_sha256: 8a97ec6768df1992da8992a5655f71f0d71071e050a4081ca0e333a749723f2d
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-la/manual/dcfs/economic-independence/j-0311-snap-basis-of-issuance-1-10-399081

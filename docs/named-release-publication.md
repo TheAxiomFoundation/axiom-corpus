@@ -507,13 +507,25 @@ alone a scope that a selector they read marks as a base, and refuse one named
 as a primary scope. The threat model at the end of this section defines what
 each reads: the checkouts whose committed selectors count, the selectors a run
 is given, and the artifact paths it checks. Its stated limits list what lies
-outside that. Other scripts that rewrite a scope in place have no layer check
-yet: `scripts/self_contain_usc_scope.py`,
+outside that. Six writers that rewrite a scope in place refuse a base as well
+(`successors.refuse_base_writes`): `scripts/self_contain_usc_scope.py`,
 `scripts/slim_us_recovery_statutes.py`,
 `scripts/repair_us_release_source_references.py`, `scripts/recover_ingest.py`,
 `scripts/recover_ingest_batch.py` and the extract writer in
-`src/axiom_corpus/corpus/usc.py`. Don't run them on a base scope; #1002
-tracks their guard.
+`src/axiom_corpus/corpus/usc.py`. They consult selectors committed at HEAD
+in checkouts found along the scope artifact paths and source roots by
+`checkouts_holding`. Recovery and release repair also check their repository.
+Source writers refuse nested Git checkouts below the source root. Sharing a
+read-only input through a hard link does not make it an output.
+
+Batch recovery checks the scopes named by the plan before reading destination
+inventories. Release repair checks the selected scopes before fetching them
+and checks targets discovered during validation and manifest reconciliation.
+Batch and slim recovery reject linked, shared or base-owned reports and
+replace the report atomically. The USC extractor and self-containment script
+can still rebuild in scratch space outside a checkout.
+`scripts/repro/us_usc_119_162.py` checks the destination before fetching a
+retained ZIP and again before copying the finished artifacts back.
 
 **Composing a cut.** `axiom_corpus.corpus.successors.compose_successor` builds
 a successor's `ReleaseManifest` from its predecessor's. Each change names
@@ -1223,13 +1235,8 @@ Each limit lies outside one part of the definition above, named in brackets.
 9. [Paths] Rewrites outside the scope artifacts: the signer's writes, and
    repair's rewrites of its `--release` selector, `manifests/**/*.yaml` and
    `SIGNING-COMMANDS.md`, which follow links and write into shared files.
-10. [Tools] Other scripts that rewrite a scope in place:
-    `scripts/self_contain_usc_scope.py`,
-    `scripts/slim_us_recovery_statutes.py`,
-    `scripts/repair_us_release_source_references.py`,
-    `scripts/recover_ingest.py`, `scripts/recover_ingest_batch.py` and the
-    extract writer in `src/axiom_corpus/corpus/usc.py`. They have no layer
-    check (#1002).
+10. [Tools] Extract writers other than the U.S. Code's, such as the eCFR's.
+    They write the scope they are given without a layer check.
 11. [Checkouts] A checkout that holds a link but that the resolver does not
     recognise: a sparse checkout without `src/axiom_corpus` and
     `.axiom/corpus-locks`, or any checkout while `GIT_DIR` and `GIT_WORK_TREE`

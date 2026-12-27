@@ -1,0 +1,383 @@
+# Social Security determinations for 2027, one row for each (two for the earnings test), from the official PDF of the notice.
+# Run note: docs/ingest-runs/2026-12-26-ssa-determinations-2027.md.
+version: 2026-12-26-ssa-determinations-2027
+documents:
+- source_id: ssa-determinations-2027-cost-of-living-increase
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): cost-of-living increase and title II benefits'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-01'
+  citation_path: us/guidance/ssa/cost-of-living-increase/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 2
+      end_page: 3
+      start_at_pattern: ^Cost-of-Living Increases$
+      stop_at_pattern: ^Title XVI Payment Amounts$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: ^(?P<label>Cost-of-Living Increases|Program Amounts That Change Based|Title II Benefit Amounts)$
+    heading_continuation_pattern: ^(?P<heading>on the Cost-of-Living Increase)$
+    section_citation_suffix_replacements:
+      Cost-of-Living Increases: cost-of-living-increase
+      Program Amounts That Change Based: amounts-that-change
+      Title II Benefit Amounts: title-ii-benefit-amounts
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^(?:(?:General|Computation)$|SPECIAL MINIMUM PIAS AND MAXIMUM$)
+    text_replacements:
+      PAYABLE FOR DE-: PAYABLE FOR
+      CEMBER 2026—Continued: DECEMBER 2026—Continued
+      www.ssa.gov/oact/ProgData/: www.ssa.gov/oact/ProgData/tableForm.html
+      'tableForm.html or by writing to: Social': 'or by writing to: Social'
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    effective_date: '2026-12-01'
+    effective_date_note: 'December 1, 2026 is the day of the title II increase: the notice says benefits for December 2026, payable in January 2027. These rows also name amounts with another day. The SSI rates increase for payments made for January 2027, paid on December 31, 2026. Of the six amounts in the list, title II benefits and the assessment for direct payment of fees change from December 2026; title XVI payments, title VIII benefits, the student earned income exclusion and the representative payee fee are for 2027.'
+    determination_year: '2027'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.
+- source_id: ssa-determinations-2027-program-amounts
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): SSI payment amounts and other amounts for 2027'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/ssa/cost-of-living-program-amounts/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 3
+      end_page: 3
+      start_at_pattern: ^Title XVI Payment Amounts$
+      stop_at_pattern: ^Assessment for Direct Payment of Fees$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: ^(?P<label>Title XVI Payment Amounts|Title VIII Benefit Amount|Student Earned Income Exclusion|Fee for Services Performed as a)$
+    heading_continuation_pattern: ^(?P<heading>Representative Payee)$
+    section_citation_suffix_replacements:
+      Title XVI Payment Amounts: title-xvi-payment-amounts
+      Title VIII Benefit Amount: title-viii-benefit-amount
+      Student Earned Income Exclusion: student-earned-income-exclusion
+      Fee for Services Performed as a: representative-payee-fee
+    join_line_end_hyphens: true
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    effective_date: '2027-01-01'
+    effective_date_note: 'The notice: the federal benefit rates increase effective January 2027; the other three amounts are for 2027.'
+    determination_year: '2027'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.
+- source_id: ssa-determinations-2027-direct-payment-assessment
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): assessment for direct payment of fees'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-01'
+  citation_path: us/guidance/ssa/direct-payment-assessment/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 3
+      end_page: 3
+      start_at_pattern: ^Assessment for Direct Payment of Fees$
+      stop_at_pattern: ^National Average Wage Index for 2025$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: ^(?P<label>Assessment for Direct Payment of Fees)$
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    section_citation_suffix_replacements:
+      Assessment for Direct Payment of Fees: assessment
+    join_line_end_hyphens: true
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    effective_date: '2026-12-01'
+    effective_date_note: 'The notice: the dollar limit is effective for December 2026.'
+    determination_year: '2027'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.
+- source_id: ssa-determinations-2027-national-average-wage-index
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): national average wage index for 2025'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-26'
+  citation_path: us/guidance/ssa/national-average-wage-index/2025
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 3
+      end_page: 4
+      start_at_pattern: ^National Average Wage Index for 2025$
+      stop_at_pattern: ^OASDI Contribution and Benefit Base$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: ^(?P<label>National Average Wage Index for 2025)$
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    section_citation_suffix_replacements:
+      National Average Wage Index for 2025: index
+    join_line_end_hyphens: true
+    section_heading_requires_bold: true
+    paragraph_start_pattern: ^(?:(?:General|Computation|National Average Wage Index Amount|Program Amounts That Change Based|OASDI Contribution and Benefit Base|Lower Exempt Amount|Higher Exempt Amount|Computing the PIA|Computing the Old-Age and Survivor|Quarter of Coverage Amount|Old-Law Contribution and Benefit Base|SGA Amount for Statutorily Blind|SGA Amount for Non-Blind Individuals|Trial Work Period Earnings Threshold|Domestic Employee Coverage Threshold|Election Official and Election Worker)$|\([a-d]\) |We (?:then )?round this amount to the)
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    expression_date_note: The index is that of calendar year 2025. The notice gives no day from which it counts, so the expression date is the day of the capture, not a start. The amounts that follow from the index have dates of their own.
+    determination_year: '2025'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.
+- source_id: ssa-determinations-2027-contribution-and-benefit-base
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): OASDI contribution and benefit base'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/ssa/contribution-and-benefit-base/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 4
+      end_page: 4
+      start_at_pattern: ^OASDI Contribution and Benefit Base$
+      stop_at_pattern: ^Retirement Earnings Test Exempt$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: ^(?P<label>OASDI Contribution and Benefit Base)$
+    heading_continuation_pattern: ^(?P<heading>(?!))$
+    section_citation_suffix_replacements:
+      OASDI Contribution and Benefit Base: base
+    join_line_end_hyphens: true
+    section_heading_requires_bold: true
+    paragraph_start_pattern: ^(?:(?:General|Computation|National Average Wage Index Amount|Program Amounts That Change Based|OASDI Contribution and Benefit Base|Lower Exempt Amount|Higher Exempt Amount|Computing the PIA|Computing the Old-Age and Survivor|Quarter of Coverage Amount|Old-Law Contribution and Benefit Base|SGA Amount for Statutorily Blind|SGA Amount for Non-Blind Individuals|Trial Work Period Earnings Threshold|Domestic Employee Coverage Threshold|Election Official and Election Worker)$|\([a-d]\) |We (?:then )?round this amount to the)
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    effective_date: '2027-01-01'
+    effective_date_note: 'The notice: the base is for remuneration paid in 2027 and self-employment income earned in tax years beginning in 2027.'
+    determination_year: '2027'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.
+- source_id: ssa-determinations-2027-retirement-earnings-test
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): retirement earnings test exempt amounts'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/ssa/retirement-earnings-test/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      start_at_pattern: ^\(2\) The monthly exempt amounts$
+      stop_at_pattern: ^\(3\) The dollar amounts \(bend points\)$
+    - start_page: 4
+      end_page: 4
+      start_at_pattern: ^Retirement Earnings Test Exempt$
+      stop_at_pattern: ^Primary Insurance Amount Formula$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: '^(?P<label>\(2\)(?= The monthly exempt amounts$)|Retirement Earnings Test Exempt)(?: (?P<body>.+))?$'
+    heading_continuation_pattern: ^(?P<heading>Amounts)$
+    section_citation_suffix_replacements:
+      (2): tax-years
+      Retirement Earnings Test Exempt: exempt-amounts
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^(?:(?:General|Computation|National Average Wage Index Amount|Program Amounts That Change Based|OASDI Contribution and Benefit Base|Lower Exempt Amount|Higher Exempt Amount|Computing the PIA|Computing the Old-Age and Survivor|Quarter of Coverage Amount|Old-Law Contribution and Benefit Base|SGA Amount for Statutorily Blind|SGA Amount for Non-Blind Individuals|Trial Work Period Earnings Threshold|Domestic Employee Coverage Threshold|Election Official and Election Worker)$|\([a-d]\) |We (?:then )?round this amount to the)
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    effective_date: '2027-01-01'
+    effective_date_note: The exempt amounts are for tax years ending in calendar year 2027, as the notice says on its first page (row tax-years), not for tax years beginning in 2027. January 1, 2027 is the first day of that calendar year.
+    determination_year: '2027'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: 'Two rows for this one determination: tax-years is item (2) of the amounts that the national average wage index affects, under SUPPLEMENTARY INFORMATION on page 1 of the notice, and exempt-amounts is the section of its own on page 4. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.'
+- source_id: ssa-determinations-2027-wage-indexed-amounts
+  jurisdiction: us
+  document_class: guidance
+  title: 'Cost-of-Living Increase and Other Determinations for 2027 (91 FR 67380): other amounts that follow the national average wage index'
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/ssa/wage-indexed-amounts/2027
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 4
+      end_page: 6
+      start_at_pattern: ^Primary Insurance Amount Formula$
+      stop_at_pattern: ^\(Catalog of Federal Domestic Assistance:$
+    page_header_patterns:
+    - \d{5}
+    - Federal Register / Vol\. 91, No\. 205 / Monday, October 26, 2026 / Notices
+    drop_line_patterns:
+    - ^VerDate Sep<11>2014$
+    - ^\d{2}:\d{2} Oct 23, 2026$
+    - ^Jkt 271001$
+    - ^PO 00000$
+    - ^Frm 001\d{2}$
+    - ^Fmt 4703$
+    - ^Sfmt 4703$
+    - ^E:\\FR\\FM\\26OCN1\.SGM$
+    - ^26OCN1$
+    - ^khammond on DSK9W7S144PROD with NOTICE$
+    section_heading_pattern: ^(?P<label>Primary Insurance Amount Formula|Maximum Benefits Payable to a Family|Quarter of Coverage Amount|Old-Law Contribution and Benefit Base|Substantial Gainful Activity Amounts|Trial Work Period Earnings Threshold|Domestic Employee Coverage|Election Official and Election Worker)$
+    heading_continuation_pattern: ^(?P<heading>Threshold|Coverage Threshold)$
+    section_citation_suffix_replacements:
+      Primary Insurance Amount Formula: pia-bend-points
+      Maximum Benefits Payable to a Family: maximum-family-benefit
+      Quarter of Coverage Amount: quarter-of-coverage
+      Old-Law Contribution and Benefit Base: old-law-contribution-and-benefit-base
+      Substantial Gainful Activity Amounts: substantial-gainful-activity
+      Trial Work Period Earnings Threshold: trial-work-period
+      Domestic Employee Coverage: domestic-employee-coverage-threshold
+      Election Official and Election Worker: election-worker-coverage-threshold
+    join_line_end_hyphens: true
+    section_heading_requires_bold: true
+    paragraph_start_pattern: ^(?:(?:General|Computation|National Average Wage Index Amount|Program Amounts That Change Based|OASDI Contribution and Benefit Base|Lower Exempt Amount|Higher Exempt Amount|Computing the PIA|Computing the Old-Age and Survivor|Quarter of Coverage Amount|Old-Law Contribution and Benefit Base|SGA Amount for Statutorily Blind|SGA Amount for Non-Blind Individuals|Trial Work Period Earnings Threshold|Domestic Employee Coverage Threshold|Election Official and Election Worker)$|\([a-d]\) |We (?:then )?round this amount to the)
+  metadata:
+    primary_source: true
+    source_authority: Social Security Administration via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 67380
+    federal_register_document_number: 2026-21796
+    federal_register_publication_date: '2026-10-26'
+    federal_register_html_url: https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21796.htm
+    effective_date: '2027-01-01'
+    effective_date_note: 'The notice: the amounts are for 2027. They follow from the national average wage index of calendar year 2025.'
+    determination_year: '2027'
+    source_status: published_federal_register_notice
+    source_discovery_group: us/guidance/ssa
+    source_note: One row for each determination. The whole notice, with its summary, is us/guidance/ssa/cola/2027/federal-register.

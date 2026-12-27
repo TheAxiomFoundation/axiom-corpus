@@ -18,13 +18,14 @@ from bs4 import BeautifulSoup, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 PENNSYLVANIA_CODE_BASE_URL = "https://www.pacodeandbulletin.gov"
 PENNSYLVANIA_CODE_HOME_URL = f"{PENNSYLVANIA_CODE_BASE_URL}/"
 PENNSYLVANIA_CODE_SOURCE_FORMAT = "pennsylvania-code-html"
-PENNSYLVANIA_CODE_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+PENNSYLVANIA_CODE_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 _SOURCE_PREFIX = "pennsylvania-code"
 _TITLE_OPTION_RE = re.compile(r"^(?P<number>\d+)\s+(?P<name>.+)$")

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "guidance",
+  "version": "2026-12-25-ar-ade-school-breakfast",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/guidance/2026-12-25-ar-ade-school-breakfast.json", "sha256": "63c551043a9d28d489aba83389517910699821fef537e8635f6287a0a9b55d86", "size": 334},
+    {"path": "data/corpus/inventory/us-ar/guidance/2026-12-25-ar-ade-school-breakfast.json", "sha256": "aef509ad880af8d7ef044714a19bec1562872ef2d3f432366b6755b18f591c4c", "size": 6754},
+    {"path": "data/corpus/provisions/us-ar/guidance/2026-12-25-ar-ade-school-breakfast.jsonl", "sha256": "b6d1894a1fd0b3310357bea29b4d58c89f251fa23f58aa41de20649e6f1c4b64", "size": 11429},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-25-ar-ade-school-breakfast/official-documents/us-ar-guidance-ade-viewapprovedmemo-5752.html", "sha256": "1bbe35c912db0758f45432a0c5bf90e5d58662b9b9b8d6a98c25419a3a30d586", "size": 37738},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-25-ar-ade-school-breakfast/provenance/us-ar-guidance-ade-viewapprovedmemo-5752.json", "sha256": "e9afce3edb1ec5cc8632337cb231e1545af256856c5fddeab40c67cf5f4fcb69", "size": 603}
+  ]
+}

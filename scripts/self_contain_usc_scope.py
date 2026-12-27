@@ -9,7 +9,8 @@ title scope, so a partial scope cannot carry it a second time. This mirrors the
 released ``-r2026-07-15-self-contained`` statute scopes and the
 ``repair_us_release_source_references.py`` precedent: do not fabricate the omitted
 container and do not retain the dangling relationship; record the detached parent
-in metadata and rewrite the coverage report. Fail-closed on incomplete coverage.
+in metadata and rewrite the coverage report. Fail-closed on incomplete coverage and
+on a scope that a tracked selector marks as a base.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from pathlib import Path
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
+from axiom_corpus.corpus.successors import refuse_base_writes
 
 
 def self_contain_scope(
@@ -32,6 +34,9 @@ def self_contain_scope(
     document_class: str,
     version: str,
 ) -> dict[str, object]:
+    refuse_base_writes(
+        base, [(jurisdiction, document_class, version)], outputs=("provisions", "coverage")
+    )
     store = CorpusArtifactStore(base)
     inventory_path = store.inventory_path(jurisdiction, document_class, version)
     provisions_path = store.provisions_path(jurisdiction, document_class, version)

@@ -11,6 +11,7 @@ from __future__ import annotations
 import difflib
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -340,12 +341,16 @@ def test_the_double_jointed_r_and_tc_sections_differ_where_leginfo_prints_them()
     assert ch34_b3.replace("three-taxable-year", "three taxable year") == ch35_b3
 
 
-def test_no_other_us_ca_scope_carries_a_variant_path() -> None:
+# An edition of a document (`--edition-2026-10`) is no LegInfo version of a section.
+EDITION = re.compile(r"--edition-\d{4}-\d{2}(?=/|$)")
+
+
+def test_no_other_us_ca_scope_carries_a_leginfo_variant_path() -> None:
     carried: dict[str, str] = {}
     for path in sorted((CORPUS_ROOT / "provisions/us-ca").rglob("*.jsonl")):
         for line in path.read_text().splitlines():
             citation_path = json.loads(line)["citation_path"]
-            if "--" in citation_path:
+            if "--" in EDITION.sub("", citation_path):
                 carried[citation_path] = path.stem
     assert carried == dict.fromkeys(EXPECTED, VERSION)
 

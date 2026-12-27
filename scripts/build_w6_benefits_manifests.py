@@ -462,7 +462,7 @@ for row, sec in ((193, "527"), (194, "590")):
     doc([row], "us-ny", "statute", f"us-ny/statute/LAB/{sec}", f"N.Y. Labor Law § {sec}",
         f"https://www.nysenate.gov/legislation/laws/LAB/{sec}", "html",
         program="Unemployment insurance", authority="New York State Senate (OpenLegislation)",
-        subtype="codified_statute_section", request={"browser_impersonation": "chrome120"},
+        subtype="codified_statute_section",
         extraction={"html_content_selector": "div.nys-openleg-result-text"},
         access_note="www.nysenate.gov answers HTTP 403 (Cloudflare) to the plain corpus client and serves a Chrome TLS "
         "fingerprint; the documented fallback of docs/ingest-runs/2026-09-14-state-tax-statute-ty2026.md (TLS verified)")
