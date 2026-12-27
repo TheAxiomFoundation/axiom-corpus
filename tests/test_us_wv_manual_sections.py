@@ -110,6 +110,9 @@ def test_the_parts_of_chapter_24_have_their_own_units(rows: dict[str, dict[str, 
         ("chapter-18/18.4.7", "with or without a physician’s statement as described"),
         # Two notes that the file draws one after the other belong to two steps.
         ("chapter-4/4.14.4.D.5", "continue. Step 12: Subtract the maximum"),
+        # Cells of a table keep their order, also one that starts with "EXCEPTION FOR".
+        ("chapter-4/4.3.1", "SUPPLEMENTAL SECURITY INCOME (SSI) Unearned. Fees collected by"),
+        ("chapter-5/5.5.44", "SNAP WVW, AFDC-Related SSI Groups No No No"),
         # The note belongs to the title before.
         ("chapter-4/4.4.4.D.2", "Deductions from Boarder Income When the household"),
         ("chapter-26/26.6.4.B", "impairment. The client must be: o Disabled, but not blind"),

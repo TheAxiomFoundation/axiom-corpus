@@ -4137,7 +4137,7 @@ def _under_printed_headings(
 
 
 _NOTE_LABEL = re.compile(
-    r"\W?(?:[A-Z][A-Z-]+ ){0,3}(?:NOTE|EXCEPTION|EXAMPLE|Note|Exception|Example)\b"
+    r"\W?(?:[A-Z][A-Z-]+ ){0,3}(?:NOTE|EXCEPTION|EXAMPLE|Note|Exception|Example)\b(?! FOR)"
 )
 _LIST_MARK = re.compile(r"[•o](?:\s|$)|\(?\w{1,2}[.)]\s")
 _SENTENCE_END = re.compile(r"[.:;!?][)”\"’]*$")
@@ -4173,8 +4173,7 @@ def _with_notes_between_paragraphs(
     def text_between(group: list[int], place: int) -> bool:
         before = range(group[0])
         return not beside((group[-1], place), before) and any(
-            boxes[other][0] >= boxes[group[-1]][1] - _LINE_SLACK
-            and boxes[other][1] <= boxes[place][0] + _LINE_SLACK
+            boxes[other][0] >= boxes[group[-1]][1] and boxes[other][1] <= boxes[place][0]
             for other in before
         )
 

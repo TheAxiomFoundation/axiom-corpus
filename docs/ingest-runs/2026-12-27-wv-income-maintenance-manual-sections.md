@@ -60,7 +60,10 @@ All are described in `docs/corpus-pipeline.md`.
   one unit; the second title stands in its text.
 - Sentences that run over a page end: with the notes after the other text of the page, a note or
   a table cut 33 of them. Two are still cut, by a small table: 5.5.7.B.2 (page 756) and 5.5.35.C
-  (770).
+  (770). On page 286 (2.2.3.B.1) the page prints a note across two addresses, and it stands inside
+  the second one.
+- A few notes stand near their place, not at it: 3.4.1.B (page 350), 10.4.2.B.2 (1009, the note on
+  SSI/RSDI payees belongs to Example 1) and 13.7.1.A.3 (1169).
 - No path opens twice.
 
 ## Sections whose text lacks something

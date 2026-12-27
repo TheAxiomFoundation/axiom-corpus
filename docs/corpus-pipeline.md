@@ -829,11 +829,13 @@ extraction:
   the page. Read in that order a note falls into the last section of its page. With the key
   each line goes under the heading that the page prints above it. Under one heading, a group
   of lines drawn late goes to the strip where the page prints it, if no other line stands
-  beside it. A note ("NOTE", "EXCEPTION", "EXAMPLE") with text beside it, or in the middle of
+  beside it. A note ("NOTE", "EXCEPTION", "EXAMPLE", with up to three words in
+  capitals before it) with text beside it, or in the middle of
   a sentence, goes between two paragraphs. It goes behind the paragraph beside its top, or
   behind the list there, and before a paragraph that runs on to the next page. Between the
   items of a list it goes only if the page has nothing else there. All other
-  lines keep the order in which the page draws them, so the columns of a table don't change.
+  lines keep the order in which the page draws them, so the columns of a table don't change,
+  but a cell that starts with such a word can move.
   A small table without such a label can still cut a sentence at a page end, and the order
   of a note and the paragraph beside it is the reader's, not the page's. A
   bold line with another line beside it is the head of a table column, not a further line of
