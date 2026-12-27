@@ -684,6 +684,20 @@ class IsraelOpenLawSource:
         return f"https://{ISRAEL_OPENLAW_HOST}/w/index.php?oldid={self.source_revision_id}"
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """Refuse a mapping that repeats a key, where YAML's own loader keeps only the last value."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        keys = [key.value for key, _ in node.value]
+        repeated = sorted({key for key in keys if keys.count(key) > 1})
+        if repeated:
+            line = node.start_mark.line + 1
+            raise ValueError(
+                f"Israel manifest repeats {', '.join(repeated)} in the mapping at line {line}"
+            )
+        return super().construct_mapping(node, deep=deep)
+
+
 @dataclass(frozen=True)
 class IsraelOpenLawManifest:
     """Manifest binding local snapshots to official Israeli statute identities."""
@@ -692,7 +706,7 @@ class IsraelOpenLawManifest:
 
     @classmethod
     def load(cls, path: str | Path) -> Self:
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        data = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
         if not isinstance(data, dict):
             raise ValueError("Israel manifest must be a YAML mapping")
         rows = data.get("documents")
@@ -2448,7 +2462,10 @@ def _with_section_facts(
         (schedule_row(defect.row, "schedule_defects"), f"row {defect.row!r}", defect)
         for defect in source.schedule_defects
     ]:
-        if (noted[index].body or "").count(defect.printed) != 1:
+        # A lookahead also finds a second match that overlaps the first: two equal cells of a
+        # rate table share the separator between them, and str.count() sees only one.
+        matches = re.findall(f"(?={re.escape(defect.printed)})", noted[index].body or "")
+        if len(matches) != 1:
             raise ValueError(
                 f"Israel source {source.source_id} {name} does not print "
                 f"the declared defect exactly once: {defect.printed!r}"

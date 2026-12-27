@@ -88,12 +88,24 @@ right.
 
 The page's 0.33, 0.04 and 0.28 are the rates for 2014 (SH 2429, p. 266). Its 0.16, 1.47 and
 1.67 are the rates from August 2009 to March 2011 (SH 2203, p. 259).
-`test_the_flagged_rates_are_what_keeps_schedule_j_from_adding_up` does the sums.
+
+| Column, for an employee | Sum of the page's rates | Printed total |
+|---|---|---|
+| Rate above the bracket, both tables | 14.39 | 14.50 |
+| The same, with the work-injury rate for 2024 to 2027 | 14.49 | 14.60 |
+| Deduction from the wage above the bracket, both tables | 4.67 | 7.00 |
+| Rate up to the bracket, permanent table | 4.16 | 3.85 |
+| The same, with the work-injury rate for 2024 to 2027 | 4.26 | 3.95 |
+
+`test_the_flagged_rates_are_what_keeps_schedule_j_from_adding_up` does the sums. With the
+gazette's rates, every column of both tables gives its printed total.
 
 An agent compared every other rate in the two tables with the acts and found no other
 difference. In the table for 2025 and 2026, the heading of the deduction column for pay above
 the bracket still says 60% of the average wage. SH 3384, section 19(6), p. 396, changed those
-words in the whole schedule from 1 January 2026.
+words "everywhere" in the schedule from 1 January 2026. Section 20 of that act amends the
+temporary table itself and does not repeat the change, so that it reaches this table is a
+reading.
 
 **Section 342(ה)(3) and (4) of the National Insurance Law.** The page says column ה׳ of
 schedule J. SH 2023, section 66(3), p. 809, changed it to column ד׳.
@@ -130,14 +142,19 @@ day tried. This ran the date function alone. No encoder run was made.
 
 This change also signs `il/statute/2026-12-24-il-ito-section-121-2025`, prepared in
 [pull request 1184](https://github.com/TheAxiomFoundation/axiom-corpus/pull/1184). Its run note
-listed a source for the 35% band as still missing. The two scopes together hold one:
+listed a source for the 35% band as still missing. **It is still missing, for the top of the
+band.** The 2025 text prints the rate, 35%, and the end of the band below it, 269,280. Its own
+line for the band is a misprint: from 560,280 to 542,160.
 
-- the 2025 text prints the rate, 35%, and the end of the band below it, 269,280;
-- the 2026 text (section 121(א)(2) in this scope) prints 560,280 as the top of the band;
-- section 120ב(ה)(1) keeps the amounts of 1 January 2024 for the tax years 2025 to 2027.
+The 2026 text of section 121(א)(2), in the other scope, prints 560,280 as the top. That does not
+prove the top for 2025. The 2026 act (SH 3511, section 5, p. 416) replaced the whole line, and
+its words do not say which of the two amounts was new. Section 120ב(ה)(1) stops the yearly
+adjustment for 2025 to 2027, and the act changed other amounts all the same. A Knesset
+committee record says that the top stayed as it was. The run note
+`docs/ingest-runs/2026-12-24-il-ito-section-121-2025.md` cites it, and it is not in the corpus.
 
-That the 2026 act left the top as it was is stated in a Knesset committee record, which the
-other run note cites. It is not in the corpus.
+So a rule cannot take the top of the 35% band for 2025 from this release alone. A source for it
+has to be added first.
 
 ## Release
 

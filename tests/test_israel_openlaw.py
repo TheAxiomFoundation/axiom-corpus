@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -2274,23 +2275,44 @@ def test_the_flagged_rates_are_what_keeps_schedule_j_from_adding_up() -> None:
         tables[table][item - 1] for table, item in {key[:2] for key in gazette}
     )
 
-    def column_sum(table: int, column: int, *, corrected: bool) -> Decimal:
+    # A cell with a second rate prints it as "1.96 (הוראת שעה בשנים 2024 עד 2027: 2.06)".
+    second = re.compile(r"(\S+) \(הוראת שעה בשנים 2024 עד 2027: (\S+)\)")
+
+    def rate(cell: str, *, temporary: bool) -> Decimal:
+        if match := second.fullmatch(cell):
+            cell = match[2 if temporary else 1]
+        return Decimal(0 if cell == "–" else cell)
+
+    def column_sum(table: int, column: int, *, temporary: bool, corrected: bool) -> Decimal:
         total = Decimal(0)
         for item, line in enumerate(tables[table][:-1], start=1):
-            cell = line.split(" | ")[column].split(" ")[0]
+            cell = line.split(" | ")[column]
             if corrected:
                 cell = gazette.get((table, item, column), cell)
-            total += Decimal(0 if cell == "–" else cell)
+            total += rate(cell, temporary=temporary)
         return total
 
+    sums = {}
     for table, rows in enumerate(tables):
         totals = rows[-1].split(" | ")
         for column in range(2, 11):
-            # The total's line has no item number, so its cells stand one place earlier.
-            printed = Decimal(totals[column - 1].split(" ")[0])
-            assert column_sum(table, column, corrected=True) == printed
             wrong = any(key[0] == table and key[2] == column for key in gazette)
-            assert (column_sum(table, column, corrected=False) != printed) is wrong
+            for temporary in (False, True):
+                # The total's line has no item number, so its cells stand one place earlier.
+                printed = rate(totals[column - 1], temporary=temporary)
+                assert column_sum(table, column, temporary=temporary, corrected=True) == printed
+                summed = column_sum(table, column, temporary=temporary, corrected=False)
+                assert (summed != printed) is wrong
+                if wrong:
+                    sums[table, column, temporary] = (str(summed), str(printed))
+    # The figures that the notes and the run note give.
+    assert sums == {
+        **{(table, 2, False): ("14.39", "14.50") for table in (0, 1)},
+        **{(table, 2, True): ("14.49", "14.60") for table in (0, 1)},
+        **{(table, 8, temp): ("4.67", "7.00") for table in (0, 1) for temp in (False, True)},
+        (1, 5, False): ("4.16", "3.85"),
+        (1, 5, True): ("4.26", "3.95"),
+    }
 
 
 def test_the_contributions_increment_leaves_every_pilot_row_unchanged() -> None:
@@ -2893,6 +2915,35 @@ def test_a_wrong_dated_text_field_is_refused(
     with pytest.raises(ValueError, match=error):
         _extract(tmp_path, _sample_mapping(**overrides))
     assert not (tmp_path / "corpus").exists()
+
+
+def test_a_defect_quote_that_overlaps_itself_is_refused(tmp_path: Path) -> None:
+    """Two equal cells in a row share a separator, so the quote points at neither of them."""
+    html = SAMPLE_HTML.replace("סכום הפרט", "5 | 0.08 | 0.08 | 7")
+    assert html != SAMPLE_HTML
+    for name in ("wrong", "whole"):
+        (tmp_path / name).mkdir()
+    wrong = {**_ROW_DEFECT, "printed": "| 0.08 |"}
+    with pytest.raises(ValueError, match="exactly once"):
+        _extract(tmp_path / "wrong", _sample_mapping(schedule_defects=[wrong]), html)
+    whole = {**_ROW_DEFECT, "printed": "| 0.08 | 0.08 |"}
+    rows = _extract(tmp_path / "whole", _sample_mapping(schedule_defects=[whole]), html)
+    named = _metadata(rows["il/statute/sample-ordinance/schedule-p1/item-a"])
+    assert named["source_defects"] == [{"printed": "| 0.08 | 0.08 |", "note": "The act differs."}]
+
+
+@pytest.mark.parametrize(
+    "field", ["section_start_dates", "source_defects", "schedule_start_dates", "schedule_defects"]
+)
+def test_a_manifest_that_repeats_a_field_is_refused(tmp_path: Path, field: str) -> None:
+    """YAML keeps the last of two equal keys, which would drop the first one's dates or flags."""
+    text = IL_START_DATES_MANIFEST.read_text(encoding="utf-8")
+    line = f"    {field}:\n"
+    assert line in text
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(text.replace(line, f"    {field}: []\n{line}", 1), encoding="utf-8")
+    with pytest.raises(ValueError, match=f"repeats {field} in the mapping at line"):
+        IsraelOpenLawManifest.load(manifest)
 
 
 def test_a_start_date_for_a_section_printed_twice_is_refused(tmp_path: Path) -> None:
