@@ -3,7 +3,7 @@
 `us/statute/2026-12-27-pl-119-21-snap-sections` holds eight parts of Public Law 119-21, in the act's own words,
 and the line that says when the act was approved. The rows stand below `us/statute/public-law/`:
 
-| Row | Changes in 7 U.S.C. | Commencement | Row that prints the day |
+| Row | Changes in 7 U.S.C. | `commencement_date` | Row that prints the day |
 | --- | --- | --- | --- |
 | `119-21-section-10101/a` | 2012(u), thrifty food plan | October 1, 2025 | itself |
 | `119-21-section-10102/a` | 2015(o)(3), exceptions from the work requirement | July 4, 2025 | approval |
@@ -30,15 +30,30 @@ The memos are in the corpus already.
 
 - **2012(u), October 1, 2025.** The subsection is law since July 4, 2025. October 1, 2025 is the day from which
   USDA applies it. The new text prints it too, in (u)(3)(C), as the day of the first yearly adjustment.
+  GPO's margin note "Effective dates." stands beside that yearly adjustment, not beside the section.
 - **2015(o)(7), July 4, 2025.** The only other day in the text, December 31, 2028, is the last day of an
   exemption.
 
 ## What a record doesn't say
 
 A record gives the day of the change that it names. 10103(a) added a few words to one subclause of an older
-allowance, and 10102(b) replaced one clause of an older waiver. The rest of those paragraphs is older. The
-encoder accepts the day for the named provision, for what stands below it and for what contains it, so a rule
-on a whole paragraph must not take July 4, 2025 as the start of the parts that the act left alone.
+allowance, and 10102(b) replaced one clause of an older waiver. The rest of those paragraphs is older.
+
+The encoder accepts the day for a stored row that is the named provision, stands below it or contains it. The
+units beside each changed one have rows of their own in `2026-12-27-usc-7-snap-subparagraphs` or in the
+consolidated scope, so they don't get the day. **The two scopes belong in the same release.** The rows that
+contain a changed unit do get it: 2014(e)(6) and its (C) and (C)(iv), 2014(k)(4), 2015(o)(4) and its (A), and
+the sections. A rule made from one of these must not take July 4, 2025 as the start of a part that the act left
+alone.
+
+## An effect on other provisions of the chapter
+
+The encoder's release of December 2026 offers the nine rows as optional context for every provision that comes
+from the same file of title 7, also where the act changed nothing. It then refuses to carry the start of a
+landed rule over to its reviewed replacement, because the provision has an amendment document. A test with
+2017(a) showed this. The student loan scope has the same effect on title 20. The cause is in the encoder, which
+counts optional documents too. It should be repaired there before a release that holds these rows is used to
+replace rules of chapter 51.
 
 ## Left out
 

@@ -1,12 +1,12 @@
 # SNAP eligibility and deductions in 7 U.S.C. 2014 and 2015: the units below five paragraphs as rows
 
-Scope: `us/statute/2026-12-27-usc-7-snap-subparagraphs`, 29 rows below `us/statute/7`:
+Scope: `us/statute/2026-12-27-usc-7-snap-subparagraphs`, 35 rows below `us/statute/7`:
 
 | Paragraph | Rows |
 | --- | --- |
-| 2014(e)(6), excess shelter expense deduction | (A) to (E), and (C)(i) to (C)(iv) |
+| 2014(e)(6), excess shelter expense deduction | (A) to (E), (C)(i) to (iv), and (C)(iv)(I) to (IV) |
 | 2014(k)(4), third-party energy assistance payments | (A), (B) |
-| 2015(o)(4), waiver of the work requirement | (A) to (C) |
+| 2015(o)(4), waiver of the work requirement | (A) to (C), and (A)(i) and (ii) |
 | 2015(o)(6), exemptions | (A) to (J) |
 | 2015(o)(7), exemption for noncontiguous States | (A) to (E) |
 
@@ -15,9 +15,14 @@ Script: `python -m scripts.repro.us_usc_7_snap_subparagraphs`
 ## Why
 
 `2026-07-22-rulespec-title-7-consolidated` stores no row below a paragraph. The encoder then cuts a unit out
-of the paragraph's text at run time. For three of these units it can't find the end: (e)(6)(C)(i) comes with
-the text of (ii), and (k)(4)(A) with the text of (B). It refuses (C)(ii), (k)(4)(B) and (o)(6)(G). A row of its
-own ends that: the encoder takes the row before it cuts.
+of the paragraph's text at run time. Of the 29 units of the first two levels here, it cuts two too long:
+(e)(6)(C)(i) comes with the text of (ii), and (k)(4)(A) with the text of (B). It refuses three: (C)(ii),
+(k)(4)(B) and (o)(6)(G). A row of its own ends that: the encoder takes the row before it cuts.
+
+The six deepest rows have another reason. Public Law 119-21 changed only (e)(6)(C)(iv)(I) and (o)(4)(A)(ii), and
+`2026-12-27-pl-119-21-snap-sections` gives them a start day. The encoder gives the day to the stored row that a
+request is read from. Without rows here, a request for (iv)(II) or (A)(i) would be read from the row above it
+and get the day of a change that didn't touch it.
 
 ## Source
 
@@ -27,8 +32,9 @@ point 119-100. Nothing was downloaded. The reader's text of the five paragraphs 
 The rows hold the law's text only. Two footnotes of the House's editors, in (o)(6)(F) and (o)(6)(G), are in
 `metadata.footnotes`. The released paragraph rows still have them in the text.
 
-A row whose parent stands in the other scope is a root of this one, and `metadata.detached_parent_citation_path`
-names the parent. The four clauses of (e)(6)(C) have their parent here. The scope repeats no citation, so a
+The reader puts a space beside some cross-references and before a ".—" in the headings of (k)(4), as in the
+released rows. A row whose parent stands in the other scope is a root of this one, and
+`metadata.detached_parent_citation_path` names the parent. The four clauses of (e)(6)(C) have their parent here. The scope repeats no citation, so a
 release takes both.
 
 ## Later law
@@ -36,7 +42,7 @@ release takes both.
 Read on 2026-12-27 at uscode.house.gov, in the browser, without a download:
 
 - The site says that its text is current through Public Law 119-162, except for Public Law 119-155.
-- The letters and digits of each of the 29 texts on its pages of the two sections are the same as in the rows.
+- The letters and digits of each of the texts on its pages of the two sections are the same as in the rows.
   The one difference is the number of the footnote in (o)(6)(G), which the row keeps beside the text.
 - The House's classification tables cover the laws through Public Law 119-164. In the second session of the
   119th Congress they list no change of a section from 7 U.S.C. 2011 to 2039. In the first session they list
@@ -51,7 +57,7 @@ Read on 2026-12-27 at uscode.house.gov, in the browser, without a download:
 none for the amendments of 2025.
 
 - The changes that Public Law 119-21 made have their days in `2026-12-27-pl-119-21-snap-sections`.
-- (e)(6)(A), (C)(i) to (iii), and (o)(4)(B) print no date. The encoder can start a rule on them on the day on
-  which the file was captured. An earlier start needs a reviewed record.
-- (e)(6)(B), (e)(6)(D), and most of (o)(6) print years or days in the text, so the capture day is barred for
-  them. A rule on them needs a reviewed record of its start.
+- (e)(6)(A), (C)(i) to (iii), (C)(iv)(II) and (III), and (o)(4)(A)(i) and (B) can start a rule on the day on which
+  the file was captured, because nothing in them bars it. An earlier start needs a reviewed record.
+- (e)(6)(B), (e)(6)(D), and most of (o)(6) print years or days in the text, and the encoder reads a date in
+  (C)(iv)(IV) too, so the capture day is barred for them. A rule on them needs a reviewed record of its start.

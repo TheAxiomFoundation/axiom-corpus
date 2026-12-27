@@ -1,7 +1,9 @@
 """The units below five SNAP paragraphs of 7 U.S.C. 2014 and 2015, each as a row of its own."""
 
+import html
 import json
 import re
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -14,26 +16,21 @@ from scripts.repro.us_usc_7_snap_subparagraphs import PATHS, SOURCE, SOURCE_SCOP
 
 BASE = Path(__file__).resolve().parents[1] / "data/corpus"
 TITLE = "us/statute/7"
+ACT = "2026-12-27-pl-119-21-snap-sections"
 # Literal, so a change to the script's table cannot also change what is checked.
 ROWS = {
     "2014/e/6": ["A", "B", "C", "D", "E"],
     "2014/e/6/C": ["i", "ii", "iii", "iv"],
+    "2014/e/6/C/iv": ["I", "II", "III", "IV"],
     "2014/k/4": ["A", "B"],
     "2015/o/4": ["A", "B", "C"],
+    "2015/o/4/A": ["i", "ii"],
     "2015/o/6": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
     "2015/o/7": ["A", "B", "C", "D", "E"],
 }
-# The paragraphs that print words of their own before their first unit.
-OPENINGS = {
-    "2014/k/4": "Third-party energy assistance payments",
-    "2015/o/4": "Waiver",
-    "2015/o/6": "Exemptions",
-    "2015/o/7": "Exemption for noncontiguous States",
-    "2014/e/6": "Excess shelter expense deduction",
-    "2014/e/6/C": "",
-}
 
 
+@cache
 def _rows(version: str) -> dict[str, dict[str, Any]]:
     path = BASE / f"provisions/us/statute/{version}.jsonl"
     ensure_corpus_paths([path])
@@ -41,20 +38,47 @@ def _rows(version: str) -> dict[str, dict[str, Any]]:
     return {row["citation_path"]: row for row in rows}
 
 
+@cache
 def _source() -> str:
     ensure_corpus_paths([BASE / SOURCE])
     return (BASE / SOURCE).read_text(encoding="utf-8")
 
 
-def _letters(text: str) -> str:
-    return re.sub(r"\W", "", text)
+def _element(place: str) -> str:
+    """The markup inside the unit, read without an XML parser and without the script."""
+    source, start = _source(), f'identifier="/us/usc/t7/s{place}"'
+    assert source.count(start) == 1, place
+    at = source.index(start)
+    tag = source[source.rindex("<", 0, at) + 1 : at].split()[0]
+    text = source[source.index(">", at) + 1 :]
+    depth = 1
+    for mark in re.finditer(rf"<(/?){tag}\b[^>]*>", text):
+        depth += -1 if mark[1] else 1
+        if not depth:
+            return text[: mark.start()]
+    raise AssertionError(f"no end: {place}")
 
 
-def test_the_scope_holds_the_29_rows_and_repeats_none_of_the_other_scope() -> None:
+def _tokens(text: str) -> list[str]:
+    """Every word and every mark. The reader puts a space beside a cross-reference; that is no fault."""
+    return re.findall(r"\w+|[^\w\s]", text)
+
+
+def _printed(place: str) -> str:
+    """The text of the unit, its label and heading included, without the editors' footnotes."""
+    text = re.sub(r'<ns0:ref class="footnoteRef".*?</ns0:ref>', "", _element(place), flags=re.S)
+    text = re.sub(r"<ns0:note\b.*?</ns0:note>", "", text, flags=re.S)
+    units = "subparagraph|clause|subclause|item|subitem|chapeau|content|continuation|p"
+    text = re.sub(rf"</?ns0:(?:{units})\b", r" \g<0>", text)
+    text = re.sub(r"</ns0:(?:num|heading)>", r"\g<0> ", text)
+    return html.unescape(re.sub(r"<[^>]*>", "", text))
+
+
+def test_the_scope_holds_the_35_rows_and_repeats_none_of_the_other_scope() -> None:
     new, old = _rows(VERSION), _rows(SOURCE_SCOPE)
     assert list(new) == [f"{TITLE}/{place}/{label}" for place in ROWS for label in ROWS[place]]
     assert tuple(new) == PATHS
-    assert len(new) == 29
+    assert len(new) == 35
     assert not set(new) & set(old)
     for path, row in new.items():
         parent = path.rpartition("/")[0]
@@ -68,29 +92,41 @@ def test_the_scope_holds_the_29_rows_and_repeats_none_of_the_other_scope() -> No
         assert row["expression_date"] == row["source_as_of"] == "2026-06-26"
 
 
-def _read(law_text_only: bool) -> dict[str, usc.ProvisionRecord]:
-    document = usc.parse_uslm_title(_source(), title="7", law_text_only=law_text_only)
-    return {row.citation_path: row for row in repro.every_record(document)}
-
-
-def test_the_rows_hold_the_whole_text_of_their_paragraphs() -> None:
-    new, old = _rows(VERSION), _rows(SOURCE_SCOPE)
-    printed, law = _read(False), _read(True)
+def test_the_rows_hold_every_unit_that_the_file_has_there() -> None:
     for place, labels in ROWS.items():
-        path = f"{TITLE}/{place}"
-        if path in old:
-            # The file is the one that the released paragraph was read from.
-            assert printed[path].body == old[path]["body"]
-            whole = _letters(law[path].body or "")
-        else:
-            whole = _letters(new[path]["body"])
-        rows = [new[f"{path}/{label}"] for label in labels]
-        # Without its footnotes, the paragraph is its rows one after the other.
-        made = "".join(
-            _letters(label + (row["heading"] or "") + row["body"])
-            for label, row in zip(labels, rows, strict=True)
-        )
-        assert whole == made, place
+        found = re.findall(rf'identifier="/us/usc/t7/s{place}/([^/"]+)"', _element(place))
+        assert found == labels, place
+
+
+@pytest.mark.parametrize("path", PATHS)
+def test_the_text_is_word_for_word_the_text_of_the_official_file(path: str) -> None:
+    row, label = _rows(VERSION)[path], path.rpartition("/")[2]
+    made = f"({label}) {row.get('heading') or ''} {row['body']}"
+    assert _tokens(made) == _tokens(_printed(path.removeprefix(f"{TITLE}/")))
+
+
+def test_the_file_is_the_one_that_the_released_paragraphs_were_read_from() -> None:
+    document = usc.parse_uslm_title(_source(), title="7", law_text_only=False)
+    printed = {row.citation_path: row.body for row in repro.every_record(document)}
+    old = _rows(SOURCE_SCOPE)
+    released = [f"{TITLE}/{place}" for place in ROWS if f"{TITLE}/{place}" in old]
+    assert len(released) == 5
+    assert all(printed[path] == old[path]["body"] for path in released)
+
+
+def test_a_unit_that_public_law_119_21_left_alone_has_a_row_beside_each_changed_one() -> None:
+    """The encoder dates the stored row that it reads, so a missing row would lend its parent's day."""
+    stored = set(_rows(VERSION)) | set(_rows(SOURCE_SCOPE))
+    targets = [
+        target for row in _rows(ACT).values() for target in row["metadata"].get("amends", [])
+    ]
+    assert len(targets) == 10
+    for target in targets:
+        assert target in stored
+        place, _, _ = target.removeprefix(f"{TITLE}/").rpartition("/")
+        beside = re.findall(rf'identifier="(/us/usc/t7/s{place}/[^/"]+)"', _source())
+        assert target in {path.replace("/us/usc/t7/s", f"{TITLE}/") for path in beside}
+        assert {path.replace("/us/usc/t7/s", f"{TITLE}/") for path in beside} <= stored
 
 
 def test_the_footnotes_stand_beside_the_text() -> None:
@@ -110,18 +146,22 @@ def test_no_row_states_a_day_on_which_it_took_effect() -> None:
 
 
 @pytest.mark.parametrize("missing", ["2014/e/6", "2015/o/7"])
-def test_a_file_with_other_units_is_refused(monkeypatch: pytest.MonkeyPatch, missing: str) -> None:
-    ensure_corpus_paths([BASE / SOURCE])
+def test_a_file_with_other_units_is_refused(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, missing: str
+) -> None:
+    (tmp_path / SOURCE).parent.mkdir(parents=True)
+    (tmp_path / SOURCE).write_text(_source(), encoding="utf-8")
     monkeypatch.setitem(repro.UNITS, missing, "A B C D")
     with pytest.raises(ValueError, match=f"other units below {missing}"):
-        repro.build(base=BASE)
+        repro.build(base=tmp_path)
+    assert not (tmp_path / "provisions").exists()
 
 
 def test_the_build_gives_the_committed_rows_again(tmp_path: Path) -> None:
     rows = _rows(VERSION)
     (tmp_path / SOURCE).parent.mkdir(parents=True)
     (tmp_path / SOURCE).write_text(_source(), encoding="utf-8")
-    assert repro.build(base=tmp_path)["provision_count"] == 29
+    assert repro.build(base=tmp_path)["provision_count"] == 35
     made = (tmp_path / f"provisions/us/statute/{VERSION}.jsonl").read_text(encoding="utf-8")
     assert [json.loads(line) for line in made.splitlines()] == list(rows.values())
 

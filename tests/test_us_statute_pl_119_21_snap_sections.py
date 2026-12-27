@@ -37,6 +37,44 @@ CHANGES = {
     "10104": (JULY, ["2014/e/6/E"]),
     "10108": (JULY, ["2015/f"]),
 }
+# USDA's words on the day of each section, and the page. Checked by hand to be about that section.
+WAIVERS = (
+    "snap-obbb-abawd-waivers-implementation-memo/page-1",
+    "The statutory changes to ABAWD waiver criteria, as well as the provisions for Alaska and Hawaii, "
+    "were effective upon enactment.",
+)
+ENERGY = (
+    "snap-obbb-energy-assistance-payments-memo/page-2",
+    "Section 10103 of the OBBB was effective upon enactment, July 4, 2025.",
+)
+STATED = {
+    "10101/a": (
+        "snap-obbb-implementation-memo/page-2",
+        "This provision is effective October 1, 2025",
+    ),
+    "10102/a": (
+        "snap-obbb-abawd-exceptions-implementation-memo/page-4",
+        "These changes were effective upon enactment, July 4, 2025.",
+    ),
+    "10102/b": WAIVERS,
+    "10102/c": WAIVERS,
+    "10103/a": ENERGY,
+    "10103/b": ENERGY,
+    "10104": (
+        "snap-obbb-implementation-memo/page-4",
+        "This provision is effective upon enactment.",
+    ),
+    "10108": (
+        "snap-obbb-alien-eligibility-implementation-memo/page-3",
+        "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.",
+    ),
+}
+# What the memo says right before a sentence that names no section.
+BEFORE = {
+    "10101/a": "maximum allotments. This provision is effective October 1, 2025",
+    "10102/a": "Application of Modified Exception Criteria These changes were effective upon",
+    "10104": "standard utility allowances (SUAs). This provision is effective upon enactment.",
+}
 FILE = f"sources/us/statute/{STORED}/{LEAF}"
 
 
@@ -127,13 +165,15 @@ def test_the_note_says_that_the_day_rests_on_usda_and_quotes_it(place: str) -> N
     assert not re.search(
         r"(?i)take effect|effective date", _rows()[f"{LAW}-section-{place}"]["body"]
     )
-    quotes = re.findall(r"USDA says: “(.+?)” \((us/guidance/[^)]+)\)", note)
-    assert quotes
-    assert [path for _, path in quotes] == metadata["commencement_statement_citation_paths"]
+    page, words = STATED[place]
+    path = f"us/guidance/usda/fns/{page}"
+    assert note.endswith(f"USDA says: “{words}” ({path})")
+    assert note.count("USDA says") == 1
+    assert metadata["commencement_statement_citation_paths"] == [path]
     memos = {path: row for version in MEMOS for path, row in _rows(version, "guidance").items()}
-    for words, path in quotes:
-        assert " ".join(words.split()) in " ".join(memos[path]["body"].split())
-        assert re.search(r"effective (upon enactment|October 1, 2025)", words)
+    printed = " ".join(memos[path]["body"].split())
+    assert words in printed
+    assert BEFORE.get(place, words) in printed
 
 
 def test_the_approval_row_states_no_change() -> None:

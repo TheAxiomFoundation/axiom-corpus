@@ -6,8 +6,13 @@ Run from the repository root. The script fetches the locked source first:
     python -m scripts.repro.us_usc_7_snap_subparagraphs
 
 The released title 7 scope stores each of the five paragraphs as one row. This scope reads the same
-saved file, the House's chapter 51 of title 7, and holds the subparagraphs, and the clauses of
-2014(e)(6)(C). It repeats no row of that scope, so a release takes both.
+saved file, the House's chapter 51 of title 7, and holds the subparagraphs, the clauses of
+2014(e)(6)(C) and 2015(o)(4)(A), and the subclauses of 2014(e)(6)(C)(iv). It repeats no row of that
+scope, so a release takes both.
+
+The deepest rows are there because Public Law 119-21 changed one subclause and one clause only. The
+encoder gives a start day to the stored row that a request is read from. Without a row of its own, an
+unchanged neighbour would be read from the row above and get the day too.
 
 The rows state no day on which their text took effect. The sections' notes print days for older
 amendments, which changed parts of these units, and none for the amendments of 2025. The rows of Public
@@ -44,8 +49,10 @@ TITLE = "us/statute/7"
 UNITS = {
     "2014/e/6": "A B C D E",
     "2014/e/6/C": "i ii iii iv",
+    "2014/e/6/C/iv": "I II III IV",
     "2014/k/4": "A B",
     "2015/o/4": "A B C",
+    "2015/o/4/A": "i ii",
     "2015/o/6": "A B C D E F G H I J",
     "2015/o/7": "A B C D E",
 }
