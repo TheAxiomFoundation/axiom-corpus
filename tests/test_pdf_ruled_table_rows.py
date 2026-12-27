@@ -390,6 +390,19 @@ def test_two_tables_without_text_between_them_keep_their_heights() -> None:
     assert bodies(content, **PLACED) == ["A $1\nB $2\nC $3\nD $4\n\nThe end."]
 
 
+def test_text_beside_a_table_goes_after_it() -> None:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((LEFT, 60), "1. One", fontsize=9)
+    page.insert_text((LEFT, 80), "First:", fontsize=9)
+    page.insert_text((500, 100 + HEIGHT), "Beside.", fontsize=9)  # between the two rows
+    page.insert_text((LEFT, 220), "The end.", fontsize=9)
+    table(page, 100, SHORT)
+    assert bodies(bytes(document.tobytes()), **PLACED) == [
+        "First:\n\nA $1\nB $2\n\nBeside. The end."
+    ]
+
+
 def test_a_page_whose_tables_are_in_place_stops_the_extraction() -> None:
     with pytest.raises(ValueError, match="page 1: place_ruled_tables changes nothing"):
         bodies(pdf(["1. Rates", RATES, "They apply."]), **PLACED)
