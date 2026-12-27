@@ -43,7 +43,8 @@ from scripts.repro.printed_date_successor import date_fields, write_successor
 AZ = "us-az/manual/des"
 MT = "us-mt/manual/dphhs/snap-policy-manual"
 TWO_LINES = "prints two dates, which do not agree"
-NO_LINE = "the page prints no date"
+# Five of these pages print a date per table, one names the period of a revision.
+NO_LINE = "the page has no 'last revised' line"
 NO_DATE = {
     f"{MT}/snaptoc-table-of-contents": "a table of contents, 'Updated: 05.29.2026'",
     f"{MT}/snap1502-1-recertification": TWO_LINES,
