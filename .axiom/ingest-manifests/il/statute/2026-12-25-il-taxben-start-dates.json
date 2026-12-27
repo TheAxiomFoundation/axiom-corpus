@@ -6,11 +6,11 @@
     },
     {
       "path": "data/corpus/inventory/il/statute/2026-12-25-il-taxben-start-dates.json",
-      "sha256": "a589f9640941287d4dd2f60e30c8495a63351c1a9fbc85d14cb7a42bfdf3d087"
+      "sha256": "7e8bfa57f73370a2983f9ba34fffc30396b20798a77b170eb932d503cbd101d0"
     },
     {
       "path": "data/corpus/provisions/il/statute/2026-12-25-il-taxben-start-dates.jsonl",
-      "sha256": "b34900f927d5f9f0d040941595eab6d0836195b8af2bf4ede2ef9ac03ee48919"
+      "sha256": "ee70424281a71c2c76a9a6dab5c5529b97ca70ad7edcd3b81286564256c93168"
     },
     {
       "path": "data/corpus/sources/il/statute/2026-12-25-il-taxben-start-dates/openlaw/economic-efficiency-law-2026-wikisource.html",
@@ -34,7 +34,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "0a7ef2ed558437836457507fb608b0899b05be84",
+    "commit": "4ef1573a29c3d87ba5d032b72dcc4522c580dfd0",
     "dirty_tracked": false,
     "root": "."
   },
@@ -51,14 +51,14 @@
     "source_count": 1633
   },
   "document_class": "statute",
-  "generated_at": "2026-12-25T12:49:29.627707+00:00",
+  "generated_at": "2026-12-27T12:37:48.777708+00:00",
   "jurisdiction": "il",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "ibbOrR4W+b0FQqdhF4Lat/VdJ5jjwLSsaI/Z/g1kHJRS4yPNcqidms1UtI1+FpGXQG9wfkZ071Vi8LML4r0vDA=="
+    "value": "VGiU0zqxHh3mGcNA3YRjjnvdmMaA159MZGAM79d+WEKnXyQct4lNchsaZ/D6uTbUfJ8tBog8hCtrlPGNhZdqDA=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-12-25-il-taxben-start-dates"
