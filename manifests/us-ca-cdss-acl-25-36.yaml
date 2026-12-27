@@ -1,0 +1,28 @@
+version: 2026-12-25-cdss-acl-25-36
+documents:
+- source_id: us-ca-cdss-tanf-acl-25-36
+  jurisdiction: us-ca
+  document_class: policy
+  title: 'California Department of Social Services: All County Letter No. 25-36'
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-36.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-07-01'
+  citation_path: us-ca/policy/cdss/tanf/acl-25-36
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    official_publisher: California Department of Social Services
+    document_subtype: all_county_letter
+    program: TANF
+    federal_program: TANF
+    source_discovery_group: us-ca/policy/tanf
+    discovered_via: reference in All County Letter No. 26-39
+    expression_date_basis: printed effective date
+    edition: June 10, 2025; Attachment A for July 1, 2025, to June 30, 2026
+    source_last_modified: '2026-07-21'
+    source_sha256: f1e7e06ad7d2e2f0b78ae8d640aaa3a761d8eedaf3006299f734f05abce3b6bf
+    agency_segment: cdss
+    effective_start: '2025-07-01'
+    fiscal_year: 2025-26
+  local_path: ../data/corpus/sources/us-ca/policy/2026-12-25-cdss-acl-25-36/official-documents/us-ca-cdss-tanf-acl-25-36.pdf

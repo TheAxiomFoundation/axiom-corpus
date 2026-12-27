@@ -1,0 +1,21 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "manual",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "baff49dd481e0c0cba23776add6cdf18fdf53c931b57ee2374dde8ca2621ae01", "size": 339},
+    {"path": "data/corpus/inventory/us-il/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "153440c44b7c6ab8acc7962506b3b7fe5cafa276577e33a14783f83142eb0e65", "size": 54748},
+    {"path": "data/corpus/provisions/us-il/manual/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "29678704c577a413662df50d9438bdb694ff5555a9c598036e963bd8f3dad939", "size": 76245},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/official-documents/il-dhs-csmm-21868--edition-2026-10.html", "sha256": "a002d73952d7dc4eb82018944bec1e7b801e6e93a88622c847229edf3f94776d", "size": 22218},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/official-documents/il-dhs-csmm-21871--edition-2026-10.html", "sha256": "656970cfa77a2b45fd8d75f634af49a0d4299b95eed19ccd193128b49db774e5", "size": 33797},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/official-documents/il-dhs-csmm-43242--edition-2026-10.html", "sha256": "408e5c030ead98faa97f3d5a2968b1509de0046589a171ad7251887eebe727fc", "size": 15039},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/official-documents/il-dhs-csmm-67224--edition-2026-10.html", "sha256": "869bc47de50a61d62e98676aef8ce20ae96ebb55386432ef4ae683c91fe16725", "size": 9444},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/official-documents/il-dhs-csmm-80836--edition-2026-10.html", "sha256": "b575b4a34d207b2732067efc048c6eb3f2a5fbb9d38875aec8ebd952370cef47", "size": 13544},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/provenance/il-dhs-csmm-21868--edition-2026-10.json", "sha256": "45abaae5e36e6fa8f9c860af18afee78f1e45883f185ec93b123a5db3482fbc9", "size": 573},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/provenance/il-dhs-csmm-21871--edition-2026-10.json", "sha256": "0647f4b0c1b697d6c3e7729bb4b0a8741aaecf35e56beebe15069f847e2ba4fc", "size": 573},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/provenance/il-dhs-csmm-43242--edition-2026-10.json", "sha256": "81446de508f0ae0a1d5cf1a69dabb5502bf55aed63dbf97cc2127e44fbebc8fd", "size": 573},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/provenance/il-dhs-csmm-67224--edition-2026-10.json", "sha256": "f2b92600f57e96209861e92424ce2de32fdba3a9b67e1047e96b6b9b6605b907", "size": 572},
+    {"path": "data/corpus/sources/us-il/manual/2026-12-25-snap-fy2027-state-documents/provenance/il-dhs-csmm-80836--edition-2026-10.json", "sha256": "5b8d381351fe06502c5cd2013d514625a65506fd47bd2b6921fcec2254571dc7", "size": 573}
+  ]
+}

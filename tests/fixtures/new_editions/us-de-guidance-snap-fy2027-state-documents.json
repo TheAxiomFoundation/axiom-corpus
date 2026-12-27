@@ -1,0 +1,21 @@
+{
+  "scope": "us-de/guidance/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-de-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 8,
+  "provisions_sha256": "703a31452b48a50660c7610783f490b2c52212d1dd32f2ab628ad35d678af941",
+  "inventory_sha256": "2f0e22696c9ba9f23c66f6cfb473c9fbfb75754e4388db7972ca60228dac8634",
+  "coverage_sha256": "822edd512603e4909d324607fd1d515faa3c3f8cefac1ab3d5db4e7c91a68b65",
+  "expect": {
+    "us-de-dss-snap-income-limits-and-maximum-benefits-fy2027": {
+      "block-2": [
+        "Income Limits and Benefit Amounts",
+        "October 1, 2026 – September 30, 2027",
+        "Household Size Maximum Gross Monthly Income 200% FPL Elderly / Disabled Separate Household 165% FPL Gross Monthly Income Limit 130% FPL Net Monthly Income Limit 100% FPL Maximum Monthly Benefit Amount",
+        "1 $2,660 $2,195 $1,729 $1,330 $306",
+        "4 $5,500 $4,538 $3,575 $2,750 $1,023",
+        "8 $9,288 $7,662 $6,037 $4,644 $1,841",
+        "* For each additional person add $948 $781 $616 $474 $225"
+      ]
+    }
+  }
+}

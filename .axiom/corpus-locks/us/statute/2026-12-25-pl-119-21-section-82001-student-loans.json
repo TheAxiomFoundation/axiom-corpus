@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-25-pl-119-21-section-82001-student-loans",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-25-pl-119-21-section-82001-student-loans.json", "sha256": "682438f360276f4d3020c13c9893e061adbe1edd4fb4e05c72b885772afcf4a5", "size": 344},
+    {"path": "data/corpus/inventory/us/statute/2026-12-25-pl-119-21-section-82001-student-loans.json", "sha256": "47db444fa38517d954bcc691b88093ebb659b23ab6739d15714c2310ae4f425b", "size": 7583},
+    {"path": "data/corpus/provisions/us/statute/2026-12-25-pl-119-21-section-82001-student-loans.jsonl", "sha256": "82670639aad6b7139d0024bdf3f3f6972e1859af4d175d889c13fe19ea5242c9", "size": 24228},
+    {"path": "data/corpus/sources/us/statute/2026-12-25-pl-119-21-section-82001-student-loans/uslm/PLAW-119publ21.xml", "sha256": "762ae9af06640f023ddb9eb6f474ff7cfa275691de338d4fd985cfb04a7b6dea", "size": 2787974}
+  ]
+}

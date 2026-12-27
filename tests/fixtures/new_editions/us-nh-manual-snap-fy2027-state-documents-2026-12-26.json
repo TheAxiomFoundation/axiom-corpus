@@ -1,0 +1,119 @@
+{
+  "scope": "us-nh/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-nh-manual-snap-fy2027-state-documents-2026-12-26.yaml",
+  "rows": 41,
+  "provisions_sha256": "71d0b7391864fa94227a00d84ee05ac5c6fabf662f71f5be76b5af9a1691341f",
+  "inventory_sha256": "51db14a766f1c6d88aa83859414650d8b12ed268895f0e64130197796645639f",
+  "coverage_sha256": "d9963a49b25e193ceac7af4c0d525d4c09ef0d43319aabbf894ed4b288b949a8",
+  "expect": {
+    "us-nh-dhhs-fsm-231-categorically-eligible-households-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 26-12 Dated 03/26"
+      ],
+      "criteria": [
+        "A household cannot be considered Categorically Eligible or Expanded Categorically Eligible when:",
+        "someone disqualified because of noncompliance with SNAP work requirements due to Voluntary Quit;",
+        "until the household has certified under regular SNAP rules."
+      ]
+    },
+    "us-nh-dhhs-fsm-231-01-categorical-eligibility-criteria-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 22-37 Dated 01/23"
+      ],
+      "criteria": [
+        "categorically eligible for SNAP if all members receive public assistance (PA) or SSI.",
+        "because their PA grant amount is less than $10;",
+        "not subject to the SNAP resource test or additional income tests."
+      ]
+    },
+    "us-nh-dhhs-fsm-231-05-expanded-categorical-eligibility-criteria-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 22-37 Dated 01/23"
+      ],
+      "criteria": [
+        "gross income is less than or equal to 200% of the federal poverty income guidelines; and",
+        "less than 50% funded with State or Federal money",
+        "are not subject to the SNAP resource test."
+      ]
+    },
+    "us-nh-dhhs-fsm-611-01-computing-income-eligibility-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 22-37 Dated 01/23"
+      ],
+      "expanded-categorically-eligible": [
+        "subject to a gross income test of 200% of the federal poverty guidelines (FPG), but are not subject to a net income test"
+      ],
+      "target-population": [
+        "subject to a net income test of 100% of FPG."
+      ],
+      "regular-snap": [
+        "a gross income test of 130% of FPG and a net income test of 100% of FPG."
+      ],
+      "mixed-households": [
+        "a gross income test of 165% of FPG, and a net income test of 100% of FPG."
+      ],
+      "gross-income-test": [
+        "Add Steps 1 and 2, and subtract any farm losses."
+      ],
+      "net-income-test": [
+        "Multiply the total gross earned income by 80%.",
+        "($115, if monthly verified expenses are greater than $35 but less than $115, or actual verified costs, if greater); and",
+        "subtract 50% of the Adjusted Income from the total shelter and utilities costs."
+      ]
+    },
+    "us-nh-dhhs-fsm-603-09-utility-standards-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 25-26 Dated 10/25"
+      ],
+      "standards": [
+        "in the current or previous 12 months.",
+        "must total more than $20 annually.",
+        "and the payment is for $15, the household is not eligible for the heating/cooling (AC) standard.",
+        "incur costs for at least two (2) of the following:",
+        "basic service fees for a landline (residential) phone or mobile (cell) phone.",
+        "consider the individual’s monthly incurred cost a shelter allowance."
+      ]
+    },
+    "us-nh-dhhs-fsm-603-09-medical-deduction-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 25-30 Dated 12/25"
+      ],
+      "standard-and-actual-costs": [
+        "a standard medical deduction of $135 per month if the household’s monthly unreimbursed medical costs exceed $35 but are less than or equal to $135.",
+        "($175 - $35 = $140)",
+        "entitled to the verified actual costs of $175."
+      ],
+      "averaging-and-one-time-costs": [
+        "For households certified for 36 months",
+        "reported after the 24th month"
+      ],
+      "allowable-expenses": [
+        "The individual pays $29.00 out of pocket for medications and $6.99 per month for shipping.",
+        "The individual pay’s $35.00 out of pocket each month for prescriptions plus $4.99 for delivery totaling $39.99.",
+        "The costs of medical marijuana may not be used as a medical deduction."
+      ],
+      "references": [
+        "Editorial Revisions Made: 02/2026"
+      ]
+    },
+    "us-nh-dhhs-fsm-603-09-shelter-deduction-fsm--edition-2026-09": {
+      "release-line": [
+        "SR 23-37 Dated 10/23"
+      ],
+      "excess-shelter-deduction": [
+        "which exceeds 50% of the assistance group's adjusted income, up to the maximum shelter deduction",
+        "There is no maximum deduction."
+      ],
+      "homeless-shelter-deduction": [
+        "is charged for shelter for any part of the month;",
+        "as specified in PART 303.05, How to Verify Residence; and"
+      ],
+      "group-living": [
+        "subtract the maximum SNAP allotment for the household size and allow the remainder as a shelter expense."
+      ],
+      "allowable-costs": [
+        "insurance on the structure, but not on the personal property"
+      ]
+    }
+  }
+}

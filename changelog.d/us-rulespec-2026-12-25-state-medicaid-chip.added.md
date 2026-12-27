@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-25-state-medicaid-chip`: the 961 scopes of `us-rulespec-2026-12-25-state-snap-amounts` and 59 more, with State manuals, rules and income tables on Medicaid and CHIP eligibility and four State plans.

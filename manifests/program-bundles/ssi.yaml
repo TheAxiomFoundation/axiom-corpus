@@ -60,7 +60,7 @@ tiers:
     state_manifests: ssi|ssp|state-supplement|oss|aabd|sspp|capi
     known_sources: 0
     in_scope_by_layer:
-      federal: 1754
+      federal: 1755
       state: 1172
 layers:
 - jurisdiction: us
@@ -11251,6 +11251,17 @@ layers:
     layer: federal
     citation_path: us/manual/ssa/poms/si/00515.010
     source_url: https://secure.ssa.gov/apps10/poms.nsf/lnx/0500515010
+    sources:
+    - manifests/us-ssa-poms-si-remainder-2026-09-13.yaml
+    manifest: manifests/us-ssa-poms-si-remainder-2026-09-13.yaml
+    scope: in
+    part: Definitions from other programs
+  - key: us/manual/ssa/poms/si/r00529.020
+    name: 'POMS SI R00529.020: No Social Security Benefits for Prisoners (NSSBP) Title XVI Field Office (FO) Processing
+      Instructions (Redacted)'
+    layer: federal
+    citation_path: us/manual/ssa/poms/si/r00529.020
+    source_url: https://secure.ssa.gov/apps10/poms.nsf/lnx/0500529020R
     sources:
     - manifests/us-ssa-poms-si-remainder-2026-09-13.yaml
     manifest: manifests/us-ssa-poms-si-remainder-2026-09-13.yaml
@@ -22485,7 +22496,7 @@ layers:
     part: Benefit amount
     sources:
     - screener
-    - manifests/us-ca-capi-regulations.yaml
+    - manifests/us-ca-capi-regulations-subdivisions.yaml
     scope: in
   - key: us-ca/statute/wic/12200
     name: us-ca/statute/wic/12200

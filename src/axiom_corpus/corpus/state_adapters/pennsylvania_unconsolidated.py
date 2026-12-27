@@ -17,7 +17,9 @@ from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -26,10 +28,6 @@ PENNSYLVANIA_UNCONSOLIDATED_VIEW_URL = (
 )
 PENNSYLVANIA_UNCONSOLIDATED_SOURCE_FORMAT = (
     "pennsylvania-unconsolidated-statutes-html"
-)
-PENNSYLVANIA_UNCONSOLIDATED_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 Chrome/120 Safari/537.36"
 )
 PENNSYLVANIA_UNCONSOLIDATED_TIMEOUT_SECONDS = 120.0
 PENNSYLVANIA_UNCONSOLIDATED_REQUEST_ATTEMPTS = 3
@@ -255,6 +253,16 @@ def parse_pennsylvania_unconsolidated_article_html(
         body_text = "\n".join(body_lines).strip() or None
         notes = tuple(line for line in body_lines if _is_note(line))
         history = tuple(line for line in body_lines if _is_source_history(line, section))
+        # Keep notes and history in the printed body, outside the status decision.
+        law = "\n".join(line for line in body_lines if line not in notes and line not in history)
+        status = section_label(heading, law, "repealed", "expired")
+        # A heading with a label of its own goes first ("Expired."). Otherwise a whole notice
+        # decides: the law's place, or without any the last line of the history, or without
+        # history the heading ("This section is hereby repealed.").
+        notice = law or (history[-1] if history else heading) or ""
+        if not status and "added" not in notice.lower():
+            notice = re.sub(", effective immediately", "", notice, flags=re.I)
+            status = section_label(None, notice, "repealed", "expired")
         provisions.append(
             PennsylvaniaUnconsolidatedProvision(
                 kind="section",
@@ -269,7 +277,7 @@ def parse_pennsylvania_unconsolidated_article_html(
                 ordinal=ordinal,
                 source_history=history,
                 notes=notes,
-                status=_section_status(heading, body_text),
+                status=status,
             )
         )
     if len(provisions) == 2:
@@ -391,7 +399,7 @@ def _download_article(
         try:
             response = requests.get(
                 source_url,
-                headers={"User-Agent": PENNSYLVANIA_UNCONSOLIDATED_USER_AGENT},
+                headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
                 timeout=timeout_seconds,
             )
             response.raise_for_status()
@@ -401,6 +409,11 @@ def _download_article(
             return data
         except (requests.RequestException, ValueError) as exc:
             last_error = exc
+            response = getattr(exc, "response", None)
+            if not isinstance(exc, requests.RequestException) or (
+                response is not None and response.status_code in (403, 406)
+            ):
+                break  # the site refused: it is not asked again
             if attempt < request_attempts:
                 time.sleep(min(2**attempt, 8))
     raise ValueError(f"failed to download Pennsylvania source {source_url}: {last_error}")
@@ -552,15 +565,6 @@ def _purdons_identifier(article: int, section: str) -> str | None:
     if dot:
         number = f"{number}.{suffix}"
     return f"72 P.S. \u00a7 {number}"
-
-
-def _section_status(heading: str | None, body: str | None) -> str | None:
-    joined = f"{heading or ''} {body or ''}".lower()
-    if "repealed" in joined[:300]:
-        return "repealed"
-    if "expired" in joined[:300]:
-        return "expired"
-    return None
 
 
 def _is_note(text: str) -> bool:

@@ -67,6 +67,7 @@ def doc(
     extraction: dict[str, Any] | None = None,
     request: dict[str, Any] | None = None,
     alias_rows: dict[int, str] | None = None,
+    language: str | None = None,
     **metadata: Any,
 ) -> None:
     DOCS.append(
@@ -74,6 +75,7 @@ def doc(
             "rows": rows,
             "alias_rows": alias_rows or {},
             "jurisdiction": jurisdiction,
+            "language": language,
             "document_class": document_class,
             "citation_path": citation_path,
             "title": title,
@@ -460,7 +462,7 @@ for row, sec in ((193, "527"), (194, "590")):
     doc([row], "us-ny", "statute", f"us-ny/statute/LAB/{sec}", f"N.Y. Labor Law § {sec}",
         f"https://www.nysenate.gov/legislation/laws/LAB/{sec}", "html",
         program="Unemployment insurance", authority="New York State Senate (OpenLegislation)",
-        subtype="codified_statute_section", request={"browser_impersonation": "chrome120"},
+        subtype="codified_statute_section",
         extraction={"html_content_selector": "div.nys-openleg-result-text"},
         access_note="www.nysenate.gov answers HTTP 403 (Cloudflare) to the plain corpus client and serves a Chrome TLS "
         "fingerprint; the documented fallback of docs/ingest-runs/2026-09-14-state-tax-statute-ty2026.md (TLS verified)")
@@ -474,7 +476,8 @@ for row, slug, title, url, date in (
 ):
     doc([row], "us-ny", "guidance", f"us-ny/guidance/dol/{slug}", title, url, "pdf",
         program="Unemployment insurance", authority=NYDOL, subtype="claimant_publication", expression_date=date,
-        expression_note="the edition date the publication number carries")
+        expression_note="the edition date the publication number carries",
+        language="es" if "Spanish" in title else None)
 doc([187], "us-ny", "guidance", "us-ny/guidance/governor/news/2025-10-08-maximum-weekly-benefit-increase",
     "Governor Hochul and Labor Leaders Announce Maximum Weekly Benefit Increase for Unemployed Workers (October 8, 2025)",
     "https://www.governor.ny.gov/news/governor-hochul-and-labor-leaders-announce-maximum-weekly-benefit-increase-unemployed-workers",
@@ -1020,6 +1023,7 @@ def manifest_entry(d: dict[str, Any]) -> dict[str, Any]:
     entry: dict[str, Any] = {
         "source_id": d["citation_path"].replace("/", "-"),
         "jurisdiction": d["jurisdiction"],
+        **({"language": d["language"]} if d["language"] else {}),
         "document_class": d["document_class"],
         "title": d["title"],
         "source_url": d["source_url"],

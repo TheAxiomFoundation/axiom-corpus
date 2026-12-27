@@ -1,0 +1,30 @@
+version: 2026-12-25-okdhs-snap-disaster-limits
+documents:
+- source_id: okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10
+  jurisdiction: us-ok
+  document_class: policy
+  citation_path: us-ok/policy/okdhs/snap/appendix-c-3-a--edition-2026-10
+  title: 'OKDHS Appendix C-3-A: Maximum Gross Income Limits and Benefit Allotments for FNS Declared Disasters (October 2026 edition)'
+  source_url: https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-3-a.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Oklahoma Department of Human Services
+    official_publisher: Oklahoma Department of Human Services
+    document_subtype: policy_appendix
+    program: SNAP
+    federal_program: SNAP
+    forms_landing_page: https://oklahoma.gov/okdhs/searchcenter/okdhsformresults.html
+    source_discovery_group: us-ok/policy/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 10/1/2026 (foot of the page)
+    effective_start: '2026-10-01'
+    supersedes_edition: 10/1/2025
+    source_last_modified: '2026-11-30'
+    source_sha256: 3f74b59aebc4cff1580311c5f07727fe66afd2b0a0c16018704a49ff4607f4f3
+    variant: edition-2026-10
+    canonical_citation_path: us-ok/policy/okdhs/snap/appendix-c-3-a
+    fiscal_year: '2027'
+  local_path: ../data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits/official-documents/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.pdf

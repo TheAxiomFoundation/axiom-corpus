@@ -1,0 +1,1 @@
+Add ten of Oregon's SNAP rules (OAR chapter 461) as the agency prints them: the income standards, allotments, deductions, utility allowances, minimum benefit and resource limits from October 1, 2026, and four older rules with their printed effective days, beside the held copy.

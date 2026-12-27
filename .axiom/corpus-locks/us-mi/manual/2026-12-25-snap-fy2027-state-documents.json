@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "manual",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "a542876b405413ed9ffb6ba3614bca37bcff1c5c66194238d07141b99e2c8793", "size": 339},
+    {"path": "data/corpus/inventory/us-mi/manual/2026-12-25-snap-fy2027-state-documents.json", "sha256": "c32db750c86a1ecd7e4c201a69ec7b5855a4e806520fe1bb4be61eea1ee3266b", "size": 77636},
+    {"path": "data/corpus/provisions/us-mi/manual/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "9c1018e73266a5bdb66fb7d05c4f37c77e4cd01438fe69eb05bdc7e6a189e418", "size": 151575},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mi-mdhhs-bridges-bem-554--edition-2026-10.pdf", "sha256": "14a6ed14e6f0f40822df652aaba647135e66fcec6fef349d4041b4321a0a48a2", "size": 435457},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mi-mdhhs-rft-255--edition-2026-10.pdf", "sha256": "4a2c13a2bf2c6cdacf5f61732874e9fc7c826c8fc75943cf7cac5a72fcd2c97d", "size": 101039},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-25-snap-fy2027-state-documents/provenance/mi-mdhhs-bridges-bem-554--edition-2026-10.json", "sha256": "ab382c8ee727a2c5990f6b3c2506b038c23edf7b19004be97fdc7a5f3b9745da", "size": 654},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-25-snap-fy2027-state-documents/provenance/mi-mdhhs-rft-255--edition-2026-10.json", "sha256": "ada4aaaa3fbe48033d2f4b8ec26a7bfb70f678ce684285f08b7f430aaca51133", "size": 646}
+  ]
+}

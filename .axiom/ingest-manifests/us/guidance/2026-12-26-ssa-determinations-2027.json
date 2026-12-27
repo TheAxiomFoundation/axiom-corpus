@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-26-ssa-determinations-2027.json",
+      "sha256": "f5423aec40e2936402ec807fb0a8b5c2cabb988e2e84cd4c6ccd7b6fa7c5b8a4"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-26-ssa-determinations-2027.json",
+      "sha256": "37a8a1c875ecf1da0221d05b0d9b2b634af8b398187ef3590b1fb33917ff928e"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-26-ssa-determinations-2027.jsonl",
+      "sha256": "6f04a62184ceccf01884dca113098f97bd3be886f96802972df5d2581477a792"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-contribution-and-benefit-base.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-cost-of-living-increase.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-direct-payment-assessment.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-national-average-wage-index.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-program-amounts.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-retirement-earnings-test.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-ssa-determinations-2027/official-documents/ssa-determinations-2027-wage-indexed-amounts.pdf",
+      "sha256": "700ede41c38274b5a270fa3ef05d64ae93a60c9f5b7a0e20a04f2c444e40a20c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0dc4ff9e794a15f581509b53ad762691460cf5af",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-ssa-determinations-2027 --manifest manifests/us-ssa-determinations-2027-federal-register-parts.yaml (run note: docs/ingest-runs/2026-12-26-ssa-determinations-2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 27,
+    "missing_count": 0,
+    "provision_count": 27,
+    "source_count": 27
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-26T16:37:23.208874+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "luksX8Z75Umut5Hd2R9jLNllLzIRYB0ZefuT5dy/Ki0JDrtcP8JwJDCIsmEdVMGaqYFxa4V/5l5u/VAmSpKhAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-ssa-determinations-2027"
+}

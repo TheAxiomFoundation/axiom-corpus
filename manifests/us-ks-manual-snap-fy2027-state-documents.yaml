@@ -1,0 +1,95 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: ks-dcf-keesm-134-keesm7220--edition-2026-12
+  jurisdiction: us-ks
+  document_class: manual
+  citation_path: us-ks/manual/dcf/keesm/keesm7220--edition-2026-12
+  title: 'Kansas KEESM: 7220 Deductions for Food Assistance (December 2026 edition)'
+  source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7220.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-12-01'
+  extraction:
+    html_drop_selectors:
+    - h1
+    - h6
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-134-keesm7220--edition-2026-12.html
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families
+    document_subtype: eligibility_manual_section
+    program: economic_and_employment_services
+    contains_snap_policy: true
+    manual_landing_page: https://content.dcf.ks.gov/EES/KEESM/Current/Home.htm
+    manual_toc_directory: https://content.dcf.ks.gov/EES/KEESM/Current/whdata/
+    source_discovery_group: us-ks/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 12-26
+    expression_date_note: 'The page prints its edition as a month only, ''12-26'', in the line under the chapter title; expression_date is the first day of that month. That line is an h6 heading, which html_drop_selectors leaves out of the rows. The standard deduction amounts on the page apply from October 1, 2026: Appendix F-2 (10-26) prints the same amounts under ''EFFECTIVE October 1, 2026 – September 30, 2027''.'
+    supersedes_edition: April 2026 (expression_date of the held manifest; the printed month was not kept)
+    source_last_modified: '2026-11-24'
+    source_sha256: 17926c654ca66bf57c82d3a2615fb2f21f46739969c8303136ca92b44d7d5e32
+    variant: edition-2026-12
+    canonical_citation_path: us-ks/manual/dcf/keesm/keesm7220
+- source_id: ks-dcf-keesm-137-keesm7226--edition-2026-12
+  jurisdiction: us-ks
+  document_class: manual
+  citation_path: us-ks/manual/dcf/keesm/keesm7226--edition-2026-12
+  title: 'Kansas KEESM: 7226 Shelter Costs (December 2026 edition)'
+  source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7226.htm
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-12-01'
+  extraction:
+    html_drop_selectors:
+    - h1
+    - h6
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-25-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-137-keesm7226--edition-2026-12.html
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families
+    document_subtype: eligibility_manual_section
+    program: economic_and_employment_services
+    contains_snap_policy: true
+    manual_landing_page: https://content.dcf.ks.gov/EES/KEESM/Current/Home.htm
+    manual_toc_directory: https://content.dcf.ks.gov/EES/KEESM/Current/whdata/
+    source_discovery_group: us-ks/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 12-26
+    expression_date_note: 'The page prints its edition as a month only, ''12-26'', in the line under the chapter title; expression_date is the first day of that month. That line is an h6 heading, which html_drop_selectors leaves out of the rows. The shelter maximum, the utility allowances and the homeless shelter amount on the page apply from October 1, 2026: Appendix F-2 (10-26) prints the same amounts under ''EFFECTIVE October 1, 2026 – September 30, 2027''.'
+    supersedes_edition: April 2026 (expression_date of the held manifest; the printed month was not kept)
+    source_last_modified: '2026-11-24'
+    source_sha256: 88a6458be1527db8660bf7d5575949cfa4cf4d8bab5226829e9a6485f01cda75
+    variant: edition-2026-12
+    canonical_citation_path: us-ks/manual/dcf/keesm/keesm7226
+- source_id: us-ks-dcf-keesm-appendix-f-2-fy2027
+  jurisdiction: us-ks
+  document_class: manual
+  title: 'KEESM Appendix F-2: Food Assistance Program Standards Effective October 1, 2026 to September 30, 2027'
+  source_url: https://content.dcf.ks.gov/ees/keesm/appendix/appendix.html
+  download_url: https://content.dcf.ks.gov/ees/keesm/appendix/F-2%20FA%20Program%20Standards.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-ks/manual/dcf/keesm/appendix/f-2/fy2027
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-25-snap-fy2027-state-documents/official-documents/us-ks-dcf-keesm-appendix-f-2-fy2027.pdf
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families, Economic and Employment Services (KEESM)
+    program: SNAP
+    source_discovery_group: us-ks/manual
+    index_url: https://content.dcf.ks.gov/ees/keesm/appendix/appendix.html
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review; needs-closure-2026-09-11 snap_s20
+    document_subtype: manual_appendix_standards_chart
+    document_number: KEESM Appendix F-2 (10-26)
+    fiscal_year: '2027'
+    edition: 10-26, EFFECTIVE October 1, 2026 – September 30, 2027
+    effective_start: '2026-10-01'
+    supersedes_edition: 10-25, EFFECTIVE October 1, 2025 – September 30, 2026
+    source_last_modified: '2026-09-08'
+    source_sha256: ddb759e99b702d94bdcaea6205be45c27e370f82d51154116d0f8d8bcb2a696d
+    effective_end: '2027-09-30'
+  extraction:
+    sort_text: true

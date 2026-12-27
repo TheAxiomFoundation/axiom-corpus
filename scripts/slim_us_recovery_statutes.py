@@ -13,6 +13,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_scopes
+from axiom_corpus.corpus.successors import refuse_base_writes, write_recovery_report
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
     _iter_usc_provisions,
@@ -26,7 +27,13 @@ BASE = REPO / "data/corpus"
 PLAN = REPO / "us-source-recovery-plan.json"
 VERSION = "2026-07-13-recovery"
 SCOPE = ("us", "statute", VERSION)
-TITLE_IDS = {"uscode-title-5", "uscode-title-8", "uscode-title-20", "uscode-title-26", "uscode-title-37"}
+TITLE_IDS = {
+    "uscode-title-5",
+    "uscode-title-8",
+    "uscode-title-20",
+    "uscode-title-26",
+    "uscode-title-37",
+}
 
 
 def _sha256(data: bytes) -> str:
@@ -42,15 +49,21 @@ def _load_rows(path: Path) -> list[ProvisionRecord]:
 
 
 def main() -> int:
+    report_path = REPO / "recovered-coverage-report.json"
+    refuse_base_writes(
+        BASE,
+        [SCOPE],
+        report=report_path,
+        checkouts=[REPO],
+        ingest_manifests=REPO / ".axiom/ingest-manifests",
+    )
     # Corpus bytes may live outside git: fetch the scope before rewriting it,
     # never after (a later fetch would restore files this run removes).
     ensure_corpus_scopes([SCOPE], repo=REPO)
     store = CorpusArtifactStore(BASE)
     plan = json.loads(PLAN.read_text())
     entries = {
-        row["document_id"]: row
-        for row in plan["documents"]
-        if row["document_id"] in TITLE_IDS
+        row["document_id"]: row for row in plan["documents"] if row["document_id"] in TITLE_IDS
     }
     if set(entries) != TITLE_IDS:
         raise ValueError(f"missing federal title plan entries: {sorted(TITLE_IDS - set(entries))}")
@@ -105,7 +118,9 @@ def main() -> int:
                 source_download_url=url,
                 allowed_citation_paths=allowed,
             )
-            excerpt_items = [replace(row, source_path=source_key) for row in excerpt_inventory.items]
+            excerpt_items = [
+                replace(row, source_path=source_key) for row in excerpt_inventory.items
+            ]
             excerpt_records = list(
                 _iter_usc_provisions(
                     excerpt_document,
@@ -124,9 +139,7 @@ def main() -> int:
                 old_record = old_records_by_path.get(target)
                 if old_item is None or old_record is None:
                     raise ValueError(f"no previously verified exact row for {target}")
-                excerpt_items.append(
-                    replace(old_item, source_path=source_key, sha256=excerpt_sha)
-                )
+                excerpt_items.append(replace(old_item, source_path=source_key, sha256=excerpt_sha))
                 excerpt_records.append(replace(old_record, source_path=source_key))
             paths = {row.citation_path for row in excerpt_records}
             missing = section_targets - paths
@@ -152,11 +165,7 @@ def main() -> int:
         full_source.unlink()
         full_provenance.unlink()
 
-    requested = {
-        str(path)
-        for entry in entries.values()
-        for path in entry["covers_citation_paths"]
-    }
+    requested = {str(path) for entry in entries.values() for path in entry["covers_citation_paths"]}
     if resolved != requested:
         raise ValueError(f"citation reconciliation failed: {sorted(requested - resolved)}")
 
@@ -168,7 +177,6 @@ def main() -> int:
     if not coverage.complete:
         raise ValueError(f"slim scope coverage incomplete: {coverage.to_mapping()}")
     store.write_json(store.coverage_path(*SCOPE), coverage.to_mapping())
-    report_path = REPO / "recovered-coverage-report.json"
     report = json.loads(report_path.read_text())
     for document_id in sorted(TITLE_IDS):
         title = str(int(document_id.rsplit("-", 1)[-1]))
@@ -177,7 +185,7 @@ def main() -> int:
             or row.citation_path.startswith(f"us/statute/{title}/")
             for row in records
         )
-    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    write_recovery_report(report_path, report)
 
     coverage_path = store.coverage_path(*SCOPE)
     artifacts = sorted(path for path in store.source_path(*SCOPE, "").rglob("*") if path.is_file())
@@ -193,7 +201,18 @@ def main() -> int:
         for path in sorted(artifacts)
     ]
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"requested": len(requested), "resolved": len(resolved), "rows": len(records), "sources": len(generated_sources), "coverage": coverage.to_mapping()}, indent=2))
+    print(
+        json.dumps(
+            {
+                "requested": len(requested),
+                "resolved": len(resolved),
+                "rows": len(records),
+                "sources": len(generated_sources),
+                "coverage": coverage.to_mapping(),
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

@@ -1,0 +1,1 @@
+Ingest five 2027 editions that the source-watch series check found: the CY 2027 Medicare Part A premium, inpatient hospital deductible and Part B rate notices, the SSA "Cost-of-Living Increase and Other Determinations for 2027" notice, and the Connecticut TANF State Plan FFY 2027-2029.

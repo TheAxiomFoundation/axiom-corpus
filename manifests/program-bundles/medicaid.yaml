@@ -62,7 +62,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 497
-      state: 10638
+      state: 10654
 layers:
 - jurisdiction: us
   screener:
@@ -44102,6 +44102,16 @@ layers:
     manifest: manifests/us-ga-msp-income-standards-2026.yaml
     scope: in
     part: Other
+  - key: us-ga/guidance/dch/medicaid/abd-fm-income-resource-limits/2026
+    name: 2026 Income and Resource Limits (ABD and Family Medicaid)
+    layer: state
+    citation_path: us-ga/guidance/dch/medicaid/abd-fm-income-resource-limits/2026
+    source_url: https://medicaid.georgia.gov/how-apply/basic-eligibility
+    sources:
+    - manifests/us-ga-msp-income-standards-2026.yaml
+    manifest: manifests/us-ga-msp-income-standards-2026.yaml
+    scope: in
+    part: Assets
 - jurisdiction: us-hi
   screener:
   - key: us-hi/regulation/har/17/1718
@@ -44997,6 +45007,17 @@ layers:
     manifest: manifests/us-id-medicaid-1115-service-authority.yaml
     scope: in
     part: Other
+  - key: us-id/policy/dhw/medicaid/program-income-limits
+    name: 'Idaho Department of Health and Welfare: Medicaid Program Income Limits (2026)'
+    layer: state
+    citation_path: us-id/policy/dhw/medicaid/program-income-limits
+    source_url: https://healthandwelfare.idaho.gov/medicaid-program-income-limits
+    sources:
+    - manifests/us-id-medicaid-income-table.yaml
+    manifest: manifests/us-id-medicaid-income-table.yaml
+    scope: excluded
+    part: Other
+    reason: Same file already listed at us-id/guidance/dhw/medicaid-program-income-limits
   - key: us-id/policy/cms/magi-verification-plan/idaho-verification-plan-template-final
     name: Idaho MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -45381,6 +45402,17 @@ layers:
     manifest: manifests/us-id-medicaid-state-plan.yaml
     scope: in
     part: Other
+  - key: us-id/guidance/dhw/medicaid-program-income-limits/2026
+    name: 'Medicaid Program Income Limits: Medicare Savings Program (Effective January 2026)'
+    layer: state
+    citation_path: us-id/guidance/dhw/medicaid-program-income-limits/2026
+    source_url: https://healthandwelfare.idaho.gov/medicaid-program-income-limits
+    sources:
+    - manifests/us-id-msp-income-standards-2026.yaml
+    manifest: manifests/us-id-msp-income-standards-2026.yaml
+    scope: excluded
+    part: Other
+    reason: Same file already listed at us-id/guidance/dhw/medicaid-program-income-limits
 - jurisdiction: us-il
   screener:
   - key: us-il/guidance/hfs/all-kids/about
@@ -51392,6 +51424,158 @@ layers:
     manifest: manifests/us-me-medicaid-eligibility-manual.yaml
     scope: in
     part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-2
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 2: Basic Eligibility Criteria'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-2
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-3
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 3: Eligibility Groups Requirements'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-3
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-4
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 4: Budgeting for Eligibility Groups
+      for Which MAGI-Based Methodology Applies'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-4
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-6
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 6: SSI-Related Medicaid Coverage'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-6
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-7
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 7: SSI-Related Medicaid Budgeting'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-7
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-8
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 8: Medicare Savings Program'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-8
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-9
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 9: Limited Benefit Groups'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-9
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-10
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 10: Medically Needy Coverage'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-10
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-12
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 12: Residential Care'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-12
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-13
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 13: Home and Community-Based Waiver'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-13
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-14
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 14: Individuals in Medical Institutions'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-14
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-15
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 15: Transfer of Assets'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-15
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Assets
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-16
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 16: Assets'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-16
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Assets
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-17
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 17: Income'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-17
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-me/regulation/dhhs/ofi/chapter-332/part-18
+    name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 18: Presumptive Eligibility Determined
+      by Hospitals'
+    layer: state
+    citation_path: us-me/regulation/dhhs/ofi/chapter-332/part-18
+    source_url: https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/144c332-2025-101%20NSC.docx
+    sources:
+    - manifests/us-me-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-me-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Benefit amount
   - key: us-me/policy/cms/magi-verification-plan/maine-verification-plan-template-final
     name: Maine MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -78798,6 +78982,18 @@ layers:
     - manifests/us-nm-medicaid-state-plan.yaml
     manifest: manifests/us-nm-medicaid-state-plan.yaml
     scope: in
+    part: Other
+  - key: us-nm/policy/cms/medicaid-state-plan/spa/nm-22-0016/approval-document
+    name: 'New Mexico Medicaid SPA NM-22-0016: Approval Document (approved September 22, 2022, effective December
+      1, 2022)'
+    layer: state
+    citation_path: us-nm/policy/cms/medicaid-state-plan/spa/nm-22-0016/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/NM-22-0016.pdf
+    sources:
+    - manifests/us-nm-medicaid-state-plan.yaml
+    manifest: manifests/us-nm-medicaid-state-plan.yaml
+    scope: excluded
+    reason: Same file already listed at us-nm/policy/cms/medicaid-state-plan/spa/nc-22-0012/approval-document
     part: Other
   - key: us-nm/policy/cms/medicaid-state-plan/spa/nm-20-0019/approval-document
     name: 'New Mexico Medicaid SPA NM-20-0019: Approval Document (approved May 25, 2021, effective July 1, 2020)'
@@ -114252,6 +114448,7 @@ layers:
     part: Income
     sources:
     - screener
+    - manifests/us-wa-msp-income-standards-2026.yaml
     scope: in
   - key: us-wa/regulation/182/182-505/182-505-0100
     name: us-wa/regulation/182/182-505/182-505-0100

@@ -19,13 +19,14 @@ from bs4.element import NavigableString
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OHIO_ADMIN_CODE_BASE_URL = "https://codes.ohio.gov"
 OHIO_ADMIN_CODE_INDEX_URL = f"{OHIO_ADMIN_CODE_BASE_URL}/ohio-administrative-code"
 OHIO_ADMIN_CODE_SOURCE_FORMAT = "ohio-administrative-code-html"
-OHIO_ADMIN_CODE_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+OHIO_ADMIN_CODE_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 _SOURCE_PREFIX = "ohio-administrative-code"
 _WHITESPACE_RE = re.compile(r"[ \t\r\f\v]+")

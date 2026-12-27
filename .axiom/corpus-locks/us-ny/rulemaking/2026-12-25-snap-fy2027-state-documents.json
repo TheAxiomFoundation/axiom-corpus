@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "rulemaking",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents.json", "sha256": "ad09d68dcca0904ba3123e2e144feccb5c10f84ad23f343c7074353a3a3cd148", "size": 340},
+    {"path": "data/corpus/inventory/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents.json", "sha256": "e561e6e4138ad900ed036355fce6cffd7dc4140dbd053f0e3773e3197d7a221c", "size": 14918},
+    {"path": "data/corpus/provisions/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "bfa03367bd7cb71352e57ebacd583727fec3b0a1530a653393974926a47dc004", "size": 35740},
+    {"path": "data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice.pdf", "sha256": "425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0", "size": 857682},
+    {"path": "data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements.pdf", "sha256": "425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0", "size": 857682},
+    {"path": "data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep.pdf", "sha256": "425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0", "size": 857682},
+    {"path": "data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/provenance/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice.json", "sha256": "44d3da9d7ee37a582f3b572aac6fdb347e2b0f0c1dfc8a1c39b7f9f02e75bddf", "size": 639},
+    {"path": "data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/provenance/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements.json", "sha256": "e53097abc846051e50e2ff98477cb2b5ab49c606b0276512f8efc98464f527f8", "size": 643},
+    {"path": "data/corpus/sources/us-ny/rulemaking/2026-12-25-snap-fy2027-state-documents/provenance/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep.json", "sha256": "c39f287da56cce5ecf416bc39718751d9e7115f12ca209f27a55e7e90fa091c0", "size": 632}
+  ]
+}

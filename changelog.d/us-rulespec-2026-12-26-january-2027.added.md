@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-26-january-2027`: the 1,028 scopes of `us-rulespec-2026-12-25-state-snap-pages` and six more, with the Social Security, Medicare and Colorado income tax texts that count from January 1, 2027 and North Carolina's Medicaid income limits of April 1, 2026.

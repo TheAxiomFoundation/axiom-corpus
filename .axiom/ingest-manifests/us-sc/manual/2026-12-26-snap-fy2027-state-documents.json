@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "b98c40bcd94ff27e497579b501a389a4264e41f14760c9458ed27a982ee5eb1e"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "bc18c59431d14c76e7687bda7e00e1dcf1cb02b5466fd08b36310e24076d8ecf"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "c71a97c04e2011c29bba30695453fe232c0b427a88dac5e79afb9f11c4688312"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents/official-documents/sc-dss-snap-policy-manual-vol-73--edition-2026-10.pdf",
+      "sha256": "d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents/provenance/sc-dss-snap-policy-manual-vol-73--edition-2026-10.json",
+      "sha256": "a2be063ad4f1b5de0d08fa45d020325618af8f2d8a8712f0b085f6e659e2e76d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4c9cc0bdfe7d73dea11529a8f092dff83840290c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-sc-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-sc.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 459,
+    "missing_count": 0,
+    "provision_count": 459,
+    "source_count": 459
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-26T19:32:54.947539+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nIjdx2sUobPSAEoqbUSl0/JZU+SwOnHFOLMYlD33n7rJEAGYP1X2ze2J88equh0tLRzkNGR2FmPiwXT/FL+jCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

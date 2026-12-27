@@ -1,0 +1,45 @@
+version: 2026-12-25-snap-eligibility-page
+documents:
+- source_id: us-tn-dhs-snap-eligibility-information
+  jurisdiction: us-tn
+  document_class: guidance
+  title: 'Supplemental Nutrition Assistance Program (SNAP): Eligibility Information (DHS page, captured December 2026)'
+  source_url: https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap/supplemental-nutrition-assistance-program-snap-eligibility-information.html
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-12-25'
+  citation_path: us-tn/guidance/dhs/snap-eligibility-information
+  local_path: ../data/corpus/sources/us-tn/guidance/2026-12-25-snap-eligibility-page/official-documents/us-tn-dhs-snap-eligibility-information.html
+  extraction:
+    html_content_selector: '#main article'
+    html_join_inline_text: true
+    # One row for each heading, those in bold at the start of a paragraph too. So the two old amounts (resource-test and
+    # deductions) stand apart from the rest, and the lists of accepted papers stand apart from the rules.
+    segmentation: labeled_sections
+    section_heading_pattern: '^(?P<heading>(?P<label>Residency|Age and Relationship|Citizenship and Social Security Numbers|Work|Other Factors|Resource Test|Income Tests|Deductions|Eligibility Information|How to Submit Eligibility Verification Documents for SNAP|In order to determine eligibility)(?:\.|, applicants will need to submit certain verification documents\. Examples of accepted documents include:)?)(?:(?<=\.) (?P<body>.+))?$'
+    section_label_replacements:
+      Residency: residency
+      Age and Relationship: age-and-relationship
+      Citizenship and Social Security Numbers: citizenship-and-social-security-numbers
+      Work: work
+      Other Factors: other-factors
+      Resource Test: resource-test
+      Income Tests: income-tests
+      Deductions: deductions
+      Eligibility Information: eligibility-information
+      How to Submit Eligibility Verification Documents for SNAP: how-to-submit-documents
+      In order to determine eligibility: verification-documents
+  metadata:
+    primary_source: true
+    source_authority: Tennessee Department of Human Services
+    program: SNAP
+    source_discovery_group: us-tn/guidance
+    index_url: https://www.tn.gov/humanservices/for-families/supplemental-nutrition-assistance-program-snap.html
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: agency_program_page
+    edition: 'undated; the page''s own source gives December 11, 2026 as its last change'
+    expression_date_note: The page prints no day. The day is that of the capture; it is not the start of any rule.
+    source_last_modified: '2026-12-11'
+    capture_method: browser save
+    source_sha256: c839ccd49e283195ceeb10f9510213f6ca75ba0375d40541206ff435f90ffd3d
+    caveat: 'Two amounts are those of fiscal year 2026, although the page was changed on December 11, 2026. /resource-test prints 4,500 dollars for households with a disabled or elderly member and /deductions prints 744 dollars as the most for the shelter deduction. From October 1, 2026 the federal memo gives 4,750 and 769 dollars. /income-tests links to the income chart for 2027 (us-tn/guidance/dhs/snap-income-update/2027). The page names no utility allowance'
