@@ -1,9 +1,9 @@
 """Write a successor scope in which rows get the date that their section prints.
 
 A script that knows one publisher's date line (``us_vt_3squaresvt_section_dates``,
-``us_az_mt_manual_section_dates``) finds the dates; this module writes the scope.
-Only the named rows change, and only in ``expression_date`` and the date fields of
-``metadata``. Texts, ids by path and source files stay as they are.
+``us_az_mt_manual_section_dates``, ``us_ia_snap_manual_page_dates``) finds the dates;
+this module writes the scope. Only the named rows change, and only in
+``expression_date`` and the date fields of ``metadata``. Texts, ids by path and source files stay as they are.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import json
 import re
 import shutil
 from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -56,11 +56,13 @@ def write_successor(
     old: str,
     new: str,
     find_dates: Callable[[list[dict[str, Any]]], dict[str, dict[str, str]]],
+    replaces: Collection[str] = (),
 ) -> dict[str, int]:
     """Write scope ``new`` beside ``old``; return the number of dated rows per day.
 
     ``find_dates`` reads the rows of ``old`` and returns the fields of
-    :func:`date_fields` for each citation path that gets a date.
+    :func:`date_fields` for each citation path that gets a date. ``replaces`` names the
+    fields that the rows of ``old`` have already, with the date of the whole document.
     """
     jurisdiction, document_class = scope.split("/")
     outputs = {
@@ -110,7 +112,7 @@ def write_successor(
         result = deepcopy(record)
         fields = dates.get(record["citation_path"])
         if fields:
-            present = fields.keys() & result["metadata"].keys()
+            present = (fields.keys() & result["metadata"].keys()) - set(replaces)
             _require(not present, f"dated already: {record['citation_path']}")
             result["metadata"].update(fields)
             if "expression_date" in result:  # a row; an inventory item has no such field
