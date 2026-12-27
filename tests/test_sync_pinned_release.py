@@ -247,7 +247,10 @@ def test_an_object_that_an_encoder_would_not_read_is_not_present(
 
 
 @pytest.mark.parametrize(
-    "data", [b"\xff\xfe\x00", b"[]", b"[" * 200_000, b"{", b'{"schema_version": []}']
+    "data",
+    [b"\xff\xfe\x00", b"[]", b"[" * 200_000, b"{", b'{"schema_version": []}'],
+    # Pytest puts the test's name into the environment, where Linux allows 128 KiB.
+    ids=["no text", "list", "too deep", "cut off", "wrong schema"],
 )
 def test_bytes_that_are_no_object_are_passed_over(setup: Setup, data: bytes) -> None:
     setup.give_object(setup.copy, data)
