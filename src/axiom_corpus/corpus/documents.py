@@ -4135,18 +4135,18 @@ def _extract_volume_part_pdf_section_blocks(
                 ):
                     part_unit.heading = f"PART {part_unit.label} {kept[index + 1].text}"
                     contents_headed.add(part_unit.label or "")
-                entry = contents_entry(levels[0], kept, index) if levels else None
-                if entry is not None:
-                    contents_letter, listed_title = entry
+                contents_line = contents_entry(levels[0], kept, index) if levels else None
+                if contents_line is not None:
+                    contents_letter, listed_title = contents_line
                     part_contents_letters.setdefault(part_unit.label or "", {})[contents_letter] = (
                         listed_title
                     )
                 elif len(levels) > 1 and contents_letter is not None:
-                    entry = contents_entry(levels[1], kept, index)
-                    if entry is not None:
+                    contents_line = contents_entry(levels[1], kept, index)
+                    if contents_line is not None:
                         part_contents_numbers.setdefault(
                             (part_unit.label or "", contents_letter), {}
-                        )[entry[0]] = entry[1]
+                        )[contents_line[0]] = contents_line[1]
                 if form_re is not None and part_unit.label in form_parts:
                     form_match = form_re.fullmatch(line.text)
                     if form_match is not None:
