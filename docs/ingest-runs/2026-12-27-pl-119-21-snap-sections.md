@@ -49,7 +49,7 @@ alone.
 ## An effect on other provisions of the chapter
 
 **Don't release these rows before the encoder is repaired.** The encoder of December 27, 2026 offers all nine rows
-as context for every provision that comes from the same file of title 7, also where the act changed nothing.
+as context for every title 7 provision of the consolidated scope, also where the act changed nothing.
 One act row is enough for that. Two checks then fail:
 
 - **The carry to a new release.** 23 landed rules of chapter 51 count as changed, because the encoder compares the
