@@ -15,9 +15,9 @@ Script: `python -m scripts.repro.us_usc_7_snap_subparagraphs`
 ## Why
 
 `2026-07-22-rulespec-title-7-consolidated` stores no row below a paragraph. The encoder then cuts a unit out
-of the paragraph's text at run time. Of the 29 units of the first two levels here, it cuts two too long:
-(e)(6)(C)(i) comes with the text of (ii), and (k)(4)(A) with the text of (B). It refuses three: (C)(ii),
-(k)(4)(B) and (o)(6)(G). A row of its own ends that: the encoder takes the row before it cuts.
+of the paragraph's text at run time. Of the 35 units here, it cuts two too long: (e)(6)(C)(i)
+comes with the text of (ii), and (k)(4)(A) with the text of (B). It refuses nine: (e)(6)(C)(ii), (k)(4)(B),
+(o)(6)(G) and the six deepest units. A row of its own ends that: the encoder takes the row before it cuts.
 
 The six deepest rows have another reason. Public Law 119-21 changed only (e)(6)(C)(iv)(I) and (o)(4)(A)(ii), and
 `2026-12-27-pl-119-21-snap-sections` gives them a start day. The encoder gives the day to the stored row that a
@@ -34,7 +34,8 @@ The rows hold the law's text only. Two footnotes of the House's editors, in (o)(
 
 The reader puts a space beside some cross-references and before a ".—" in the headings of (k)(4), as in the
 released rows. A row whose parent stands in the other scope is a root of this one, and
-`metadata.detached_parent_citation_path` names the parent. The four clauses of (e)(6)(C) have their parent here. The scope repeats no citation, so a
+`metadata.detached_parent_citation_path` names the parent. The clauses and
+subclauses have their parent here. The scope repeats no citation, so a
 release takes both.
 
 ## Later law
