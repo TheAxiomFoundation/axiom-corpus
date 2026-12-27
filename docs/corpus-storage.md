@@ -736,6 +736,12 @@ exactly those 1,362 files.
   `corpus status` and the resolver treat them as current and let a later
   `sign-ingest-manifest --lock` sign them. Temporary files go under
   `data/corpus/.corpus-fetch-tmp/`, never inside a scope.
+  An encoder that runs offline needs the release object and the rows files in
+  its copy before it starts. `scripts/sync_pinned_release.py` compares named
+  copies with the release that a RuleSpec checkout pins and lists what each
+  lacks. It writes only with `--write`, from the content cache and the trees
+  named with `--from`. `--download` allows the release object's download, not
+  that of rows files.
 - `axiom.org` counts `data/corpus/provisions/` paths in GitHub trees for a
   status page; since
   [axiom.org#278](https://github.com/TheAxiomFoundation/axiom.org/pull/278) it
