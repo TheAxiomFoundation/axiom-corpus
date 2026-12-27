@@ -3969,7 +3969,10 @@ def _check_that_only_tables_moved(
     """
     drawn: list[tuple[str, int]] = []
     without = {key: value for key, value in extraction.items() if key != "place_ruled_tables"}
-    _extract_labeled_pdf_section_blocks(content, extraction=without, read=drawn)
+    try:
+        _extract_labeled_pdf_section_blocks(content, extraction=without, read=drawn)
+    except ValueError as error:
+        raise ValueError(f"in the second reading, without place_ruled_tables: {error}") from error
     text, text_drawn, rows, rows_drawn = (
         [line for line in read if isinstance(line[0], _PdfTableRow) is is_row]
         for is_row in (False, True)

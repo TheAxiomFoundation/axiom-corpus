@@ -529,6 +529,21 @@ def test_a_table_row_that_only_one_reading_has_stops_the_extraction() -> None:
         bodies(content, **keys, page_windows=[window])
 
 
+def test_an_error_of_the_second_reading_says_where_it_comes_from() -> None:
+    document = fitz.open()
+    drawn_last("1", "One", "First:", SHORT, "2", document=document)
+    content = drawn_last("Two", "The end.", document=document)
+    keys = {
+        "section_heading_pattern": r"^(?P<label>\d+)(?P<heading>)$",
+        "label_only_heading_pattern": "^(One|Two)$",
+        "label_only_requires_heading": True,
+    }
+    # Behind the last line, the table stands between the section's number and its title.
+    match = "^in the second reading, without place_ruled_tables: PDF page 1: .*'2' needs its head"
+    with pytest.raises(ValueError, match=match):
+        bodies(content, **keys, **places((SHORT, "First:", "2")))
+
+
 def test_a_table_inside_a_cell_stops_the_extraction() -> None:
     document = fitz.open()
     page = document.new_page()
@@ -679,7 +694,12 @@ def test_an_entry_is_a_mapping(entry: object) -> None:
 
 
 @pytest.mark.parametrize("value", [None, places((SHORT, "1. One", None))["place_ruled_tables"]])
-@pytest.mark.parametrize(("content", "kind"), [(pdf(["1. One"]), "pdf"), (b"<p>One</p>", "html")])
+# Every PDF gets an identifier by chance, so its bytes can't be the name of a test.
+@pytest.mark.parametrize(
+    ("content", "kind"),
+    [(pdf(["1. One"]), "pdf"), (b"<p>One</p>", "html")],
+    ids=["pdf", "html"],
+)
 def test_place_ruled_tables_needs_ruled_table_rows(
     value: object, content: bytes, kind: str
 ) -> None:

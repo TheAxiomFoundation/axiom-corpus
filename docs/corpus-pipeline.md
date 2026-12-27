@@ -556,10 +556,11 @@ keys keep more of the printed form. Without them extraction is unchanged.
   a paragraph of its own. A table that goes on over the page end stays together if both
   pages are named, and two tables with nothing printed between them are one paragraph.
   An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
-- `place_ruled_tables` is for pages of `ruled_table_rows` that draw their text first and
-  their tables after it. Without it such tables stand behind the last line of the page, away
-  from their captions and often in the wrong section. It has an entry for each table, with the table's last row and the two
-  lines of the page between which the table goes. Its form is described below.
+- `place_ruled_tables` is for pages of `ruled_table_rows` that draw their text first and their
+  tables after it. Without it such tables stand behind the last line of the page, away from
+  their captions and sometimes in the wrong section. It has an entry for each table, with the
+  table's last row and the two lines of the page between which the table goes. Its form is
+  described below.
 - `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
   such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
 
@@ -618,13 +619,14 @@ The code checks that
   stand elsewhere. So a table that changes what the reader takes for a running header or for
   the rest of a title stops the extraction.
 
-Otherwise the extraction stops with an error that quotes the lines or rows. The code doesn't
-look at where a table is printed, so it can't judge whether its place is right. Two tables can
-even be exchanged without an error, if the page draws their last rows in the same order as
-before. So whoever writes the entries compares each table with the printed page. A table above
-the first line of its page can't be placed. All rows of a table go to its place together, in
-the order in which the page draws them, and so do two tables with the same two lines.
-`page_header_patterns` looks for the running header after the tables are in place.
+Otherwise the extraction stops with an error that quotes the lines or rows, or says how many
+tables have no row. The code doesn't look at where a table is printed, so it can't judge
+whether its place is right. Two tables can even be exchanged without an error, if the page
+draws their last rows in the same order as before. So whoever writes the entries compares each
+table with the printed page. A table above the first line of its page can't be placed. All
+rows of a table go to its place together, in the order in which the page draws them, and so do
+two tables with the same two lines. `page_header_patterns` looks for the running header after
+the tables are in place.
 
 Extraction doesn't stop in these cases, so look for them in the comparison:
 
