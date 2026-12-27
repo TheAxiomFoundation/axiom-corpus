@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import calendar
+import hashlib
 import itertools
 import json
 import os
+import re
 import shutil
 import sys
 from collections.abc import Sequence
@@ -48,6 +51,10 @@ EVIDENCE = REPO_ROOT / "sources/ecfr-paragraph-ids/title-7-part-273.json"
 BASE = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text"
 STORED = f"{BASE}-r2026-12-02-ecfr-paragraphs"
 KEY = "snap-273-8-e-h"
+DAY_FIELDS = ("effective_date", "effective_basis")
+PRINTED_DATE = re.compile(rf"(?:{'|'.join(calendar.month_name[1:])}) \d{{1,2}}, \d{{4}}")
+# The key's finished rows as they are without their start days.
+WITHOUT_DAYS = "903a618f1edd1a4084e9908d8ad3bbe649a33c6c060385d15d009bc8a6ba05ac"
 SECTION = "us/regulation/1/1/1"
 ROWS = [["ab", "c"], ["d", "e"]]
 TEXT = "ab | c\nd | e"
@@ -668,7 +675,7 @@ def test_273_8_keeps_its_stored_rows_and_gains_e_and_h(
 def test_the_successor_takes_the_place_of_the_stored_scope(
     tmp_path: Path, evidence: ParagraphIdEvidence, stored: dict[str, ProvisionRecord]
 ) -> None:
-    from scripts.repro.ecfr_paragraph_successors import SCOPES, build
+    from scripts.repro.ecfr_paragraph_successors import SCOPES, build, load_start_days
 
     lock_dir = REPO_ROOT / ".axiom/corpus-locks"
     for entry in json.loads((lock_dir / f"us/regulation/{BASE}.json").read_text())["files"]:
@@ -676,7 +683,8 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO_ROOT / entry["path"], target)
     new = SCOPES[KEY]["new"]
-    # Another result than the checked one stops the build before it writes anything.
+    # Another result than the checked one stops the build before it writes anything. Depth 2
+    # leaves out the fourth level and below, where no row has a start day: only the hash differs.
     before = sorted(tmp_path.rglob("*"))
     with pytest.raises(ValueError, match=f"the finished rows aren't the ones .* {LOOK_AGAIN}"):
         build(
@@ -684,7 +692,7 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
             EVIDENCE,
             base=tmp_path,
             lock_dir=lock_dir,
-            policy=ParagraphPolicy(max_depth=1),
+            policy=ParagraphPolicy(max_depth=2),
         )
     assert sorted(tmp_path.rglob("*")) == before
     # So does another page: the build reads the recorded page itself and hashes what it reads.
@@ -702,6 +710,27 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
     assert json.loads(report_path.read_text("utf-8")) == json.loads(json.dumps(report))
     with (tmp_path / f"provisions/us/regulation/{new}.jsonl").open(encoding="utf-8") as lines:
         made = {row["citation_path"]: row for row in map(json.loads, lines)}
+    inventory = json.loads((tmp_path / f"inventory/us/regulation/{new}.json").read_text("utf-8"))
+    items = {item["citation_path"]: item for item in inventory["items"]}
+    # The start days are the only thing that the file of days adds, to the row and to its item.
+    days = load_start_days(REPO_ROOT / SCOPES[KEY]["start_days"])
+    assert (report["start_days"]["rows"], len(days)) == (39, 39)
+    for entries in (made, items):
+        stated = {
+            path: tuple(entry["metadata"].pop(field) for field in DAY_FIELDS)
+            for path, entry in entries.items()
+            if set(DAY_FIELDS) & set(entry.get("metadata") or {})
+        }
+        assert stated == {path: day[:2] for path, day in days.items()}
+    # A date that such a row prints isn't its day, and its basis names each of them.
+    for path, day in days.items():
+        named = day.effective_basis.partition(" The paragraph prints ")[2]
+        printed = set(PRINTED_DATE.findall(made[path]["body"]))
+        assert set(PRINTED_DATE.findall(named)) == printed, path
+    plain = "".join(
+        json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in made.values()
+    )
+    assert hashlib.sha256(plain.encode()).hexdigest() == WITHOUT_DAYS
     assert report["sections_without_rows"] == ["us/regulation/7/273/4"]
     assert report["policy"] == {
         "min_section_chars": 0,
@@ -717,8 +746,8 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
     for path, row in stored.items():
         assert (made[path]["id"], made[path].get("body")) == (row.id, row.body)
     records = [ProvisionRecord.from_mapping(row) for row in made.values()]
-    # The stored rows pass the check that a later run makes. The build alone leaves 273.4
-    # without rows, so such a run proposes the three that its text confirms, as before.
+    # Without their days the rows pass the check that a later run makes. The build alone leaves
+    # 273.4 without rows, so such a run proposes the three that its text confirms, as before.
     proposed = _materialize(records, evidence, ParagraphPolicy(), _key_exception()).records
     assert [row.citation_path.removeprefix("us/regulation/7/273/4/") for row in proposed] == [
         "b",
@@ -727,3 +756,12 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
     ]
     with pytest.raises(ValueError, match="paragraph rows differ from what their evidence gives"):
         materialize_paragraph_records(records, evidence)
+    # With them it stops: a later build starts from the scope below, not from the finished one.
+    dated = [
+        replace(row, metadata={**(row.metadata or {}), **dict(zip(DAY_FIELDS, day, strict=False))})
+        if (day := days.get(row.citation_path))
+        else row
+        for row in records
+    ]
+    with pytest.raises(ValueError, match="paragraph rows differ from what their evidence gives"):
+        _materialize(dated, evidence, ParagraphPolicy(), _key_exception())
