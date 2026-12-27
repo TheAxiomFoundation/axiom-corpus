@@ -137,21 +137,7 @@ _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _SKIP_TAGS = _HEADING_TAGS | {"script", "style"}
 _SKIP_CLASSES = frozenset({"citation", "editorial-note"})
 _VOID_TAGS = frozenset(
-    {
-        "area",
-        "base",
-        "br",
-        "col",
-        "embed",
-        "hr",
-        "img",
-        "input",
-        "link",
-        "meta",
-        "source",
-        "track",
-        "wbr",
-    }
+    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 )
 #: Metadata keys this module derives; they are cleared on every row before the
 #: validated values are set, so nothing leaks from the section's metadata.
@@ -404,9 +390,7 @@ class ParagraphIdEvidence:
     sections: Mapping[str, SectionParagraphIds]
 
     def to_mapping(self) -> dict[str, Any]:
-        headings = any(
-            run.heading for section in self.sections.values() for run in section.text_runs
-        )
+        headings = any(run.heading for section in self.sections.values() for run in section.text_runs)
         return {
             "schema": HEADING_EVIDENCE_SCHEMA if headings else EVIDENCE_SCHEMA,
             "kind": EVIDENCE_KIND,
@@ -1010,7 +994,9 @@ def _align_section(
         if run.pipes_digest is not None:
             text = normalize_text(region[start:end], keep_pipes=True)
             return run_digest(text) == run.pipes_digest
-        return not any(_PIPE in unicodedata.normalize("NFKC", char) for char in region[start:end])
+        return not any(
+            _PIPE in unicodedata.normalize("NFKC", char) for char in region[start:end]
+        )
 
     refused: dict[str, str] = {}
     if evidence.id_errors:
