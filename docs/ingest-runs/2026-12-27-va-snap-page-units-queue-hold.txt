@@ -1,6 +1,6 @@
 # Page units of the Virginia SNAP Full Manual, effective 10/01/2025 (us-va/manual/2026-07-21-va-snap-manual)
 # that the encoding queue should not take once a release selects the units of
-# us-va/manual/2026-12-21-va-snap-manual-sections (a list for the queue owner; no code reads this file).
+# us-va/manual/2026-12-27-va-snap-manual-sections (a list for the queue owner; no code reads this file).
 # The new scope cuts the same PDF (same sha256) by Part, section and subsection, with appendices,
 # contents pages, the Part XXIII.B allotment-table pages and the Part XXIV forms as units of their own.
 # Every new unit, the 36 form units and the 90 table units included, goes to the queue's unit

@@ -697,7 +697,7 @@ subsection (`part-vii`, `part-vii/f`, `part-vii/f/3`), one per Part appendix
 no Part (`table-of-contents`, `definitions`). `metadata.unit_kind` records what the unit is: `contents` (a
 Part row: the Part's printed contents pages), `section`, `container` (a
 section with no text of its own before its first subsection), `appendix`,
-`table`, `form` or `front_matter`. `section_label`, `page_start`,
+`table`, `form`, `front_matter` or `item`. `section_label`, `page_start`,
 `page_end` and `printed_dates` (the header dates of the unit's pages) are
 also recorded. A section's text stops at its first subsection.
 
@@ -738,6 +738,12 @@ also recorded. A section's text stops at its first subsection.
   else to the form whose number it prints, else to the form before it. A
   form that the contents page lists and that gets no page stops the
   extraction.
+- `split_sections_over` (a character count, off by default) gives each item `a.`, `b.`, … of a
+  longer section a unit of its own (`part-iv/c/6/a`, `unit_kind: item`). The text before the
+  first item stays in the section, and an item without that text can state half a rule. A
+  section stays whole unless it is one plain list from its first `a.` to its end: at the
+  indent of the letters and left of it nothing stands but the next letter. So a list whose
+  letters start again, or that has a closing paragraph for all items, isn't cut.
 - A path that would open two units stops the extraction.
 
 `scripts/build_va_snap_page_section_migration.py` maps the Virginia manual's

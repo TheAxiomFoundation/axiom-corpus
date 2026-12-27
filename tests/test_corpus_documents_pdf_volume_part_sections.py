@@ -385,3 +385,66 @@ def test_a_block_given_after_the_footer_goes_back_to_its_place() -> None:
     units = _cut(content)
 
     assert units["part-ii"][1] == "First paragraph. Table row 1 298 Last paragraph."
+
+
+def _item(label: str, *lines: str, left: float = 108.0) -> list[Line]:
+    return [(left, label), *((left + 36, line) for line in lines)]
+
+
+LONG_SECTION: list[Line] = [
+    *_header("INCOME", "PART II, PAGE 1"),
+    *_label("A.", "GENERAL RULES"),
+    *_label("1.", "Shelter Costs"),
+    (108, "The household can deduct:"),
+    *_item("a.", "Rent. This does not include", "Social Security tax."),
+]
+
+
+def test_a_long_plain_list_gives_each_item_a_unit() -> None:
+    # The second page stands 14 points to the right.
+    second = [
+        *_header("INCOME", "PART II, PAGE 2", "1/25"),
+        *_item("b.", "Taxes, if:", left=122),
+        (158, "1)"),
+        (194, "they are due."),
+    ]
+    content = _pdf([LONG_SECTION, second])
+
+    whole = _cut(content)
+    units = _cut(content, split_sections_over=50)
+
+    assert "part-ii/a/1/a" not in whole
+    assert whole["part-ii/a/1"][1] == " ".join(
+        str(units[f"part-ii/a/1{item}"][1]) for item in ("", "/a", "/b")
+    )
+    heading, body, metadata = units["part-ii/a/1"]
+    assert (heading, body) == ("1. Shelter Costs", "The household can deduct:")
+    assert (metadata["page_start"], metadata["page_end"]) == (1, 1)
+    assert metadata["printed_dates"] == ["10/24"]
+    heading, body, metadata = units["part-ii/a/1/b"]
+    assert (heading, body) == ("1. Shelter Costs: b.", "b. Taxes, if: 1) they are due.")
+    assert metadata["unit_kind"] == "item"
+    assert (metadata["page_start"], metadata["page_end"]) == (2, 2)
+    assert metadata["printed_dates"] == ["1/25"]
+
+
+@pytest.mark.parametrize(
+    "rest",
+    [
+        [],
+        [*_item("c.", "Taxes.")],
+        [*_item("b.", "Taxes."), *_item("a.", "Another list.")],
+        [*_item("b.", "Taxes."), (108, "This applies to all items.")],
+        [*_item("b.", "Taxes."), (72, "This applies to all items.")],
+        [*_item("b.", "Taxes."), (108, "2."), (144, "Not a letter.")],
+    ],
+    ids=["one item", "a gap", "a new start", "closing words", "words left of it", "a number"],
+)
+def test_a_long_section_that_is_not_one_plain_list_stays_whole(rest: list[Line]) -> None:
+    units = _cut(_pdf([[*LONG_SECTION, *rest]]), split_sections_over=50)
+    assert not [path for path in units if path.startswith("part-ii/a/1/")]
+
+
+def test_a_short_section_keeps_its_list() -> None:
+    units = _cut(_pdf([[*LONG_SECTION, *_item("b.", "Taxes.")]]), split_sections_over=5000)
+    assert not [path for path in units if path.startswith("part-ii/a/1/")]

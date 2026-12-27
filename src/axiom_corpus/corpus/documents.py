@@ -3490,16 +3490,77 @@ class _PartUnit:
     pages: list[int] = field(default_factory=list)
     dates: list[str] = field(default_factory=list)
     label: str | None = None
+    # The page and the left edge of each line, and the header date of each page.
+    line_places: list[tuple[int, float | None]] = field(default_factory=list)
+    page_dates: dict[int, str | None] = field(default_factory=dict)
 
-    def add(self, text: str, page: int) -> None:
+    def add(self, text: str, page: int, left: float | None = None) -> None:
         self.lines.append(text)
+        self.line_places.append((page, left))
         self.pages.append(page)
 
     def touch(self, page: int, date_text: str | None) -> None:
+        self.page_dates.setdefault(page, date_text)
         if page not in self.pages:
             self.pages.append(page)
         if date_text and date_text not in self.dates:
             self.dates.append(date_text)
+
+
+# Points by which two left edges of one list level can differ: a page can stand 14 points
+# to the right of the page before it, and the levels of an outline stand 36 apart.
+_LIST_INDENT_SLACK = 18.0
+
+
+def _lettered_items(unit: _PartUnit) -> list[int]:
+    """The lines that open the items ``a.``, ``b.``, ... of a section, or none.
+
+    The section must be one plain list from its first ``a.`` to its end: at the indent of the
+    letters and left of it stands nothing but the next letter. A line there, such as another
+    label or a paragraph on the whole list, would end up in the item before it.
+    """
+    starts: list[int] = []
+    edge = 0.0
+    for index, (text, (_page, left)) in enumerate(zip(unit.lines, unit.line_places, strict=True)):
+        if not starts:
+            if text == "a." and left is not None:
+                starts, edge = [index], left
+        elif left is None or left < edge + _LIST_INDENT_SLACK:
+            letter = f"{chr(ord('a') + len(starts))}."
+            if text != letter or left is None or left < edge - _LIST_INDENT_SLACK:
+                return []
+            starts.append(index)
+    return starts if len(starts) > 1 else []
+
+
+def _with_long_sections_split(units: list[_PartUnit], limit: int) -> list[_PartUnit]:
+    """Give each item of a section over ``limit`` characters a unit of its own."""
+    result: list[_PartUnit] = []
+    for unit in units:
+        result.append(unit)
+        if unit.unit_kind != "section" or len(_normalize_text("\n".join(unit.lines))) <= limit:
+            continue
+        starts = _lettered_items(unit)
+        if not starts:
+            continue
+        for start, end in zip(starts, [*starts[1:], len(unit.lines)], strict=True):
+            label = unit.lines[start].rstrip(".")
+            item = _PartUnit(
+                f"{unit.path}/{label}", f"{unit.heading}: {label}.", "item", label=label
+            )
+            for text, (page, left) in zip(
+                unit.lines[start:end], unit.line_places[start:end], strict=True
+            ):
+                item.add(text, page, left)
+                item.touch(page, unit.page_dates.get(page))
+            result.append(item)
+        # The unit opens on its title's page, which can be before its first line.
+        unit.pages = [unit.pages[0], *(page for page, _left in unit.line_places[: starts[0]])]
+        unit.lines = unit.lines[: starts[0]]
+        unit.line_places = unit.line_places[: starts[0]]
+        dates = (unit.page_dates.get(page) for page in unit.pages)
+        unit.dates = list(dict.fromkeys(date for date in dates if date))
+    return result
 
 
 def _part_slug(prefix: str, value: str) -> str:
@@ -3636,6 +3697,10 @@ def _extract_volume_part_pdf_section_blocks(
       holds the header's page number, else to the one listed form whose number
       it prints, else to the form of the page before it; a header page at the
       end of a form's range closes it. ``part-<n>/form-<number>``, ``form``.
+    - ``split_sections_over`` (a character count) gives the items ``a.``, ``b.``, ... of a
+      longer section a unit each, ``part-<n>/<letter>/<number>/<item>``, ``item``. The text
+      before the first item stays in the section. A section that isn't one plain list stays
+      whole (``_lettered_items``).
 
     Lines dropped by ``drop_line_patterns`` (searched) are left out. Lines
     before the first unit are left out. Every printed line of a page is either
@@ -4109,7 +4174,7 @@ def _extract_volume_part_pdf_section_blocks(
                 if opened:
                     continue
             if current is not None:
-                current.add(line.text, page_number)
+                current.add(line.text, page_number, line.left)
                 current.touch(page_number, date_text)
             index += 1
         if current is not None and kept:
@@ -4131,6 +4196,14 @@ def _extract_volume_part_pdf_section_blocks(
                 f"volume_part_sections: Part {part_label} lists forms with no pages: "
                 + ", ".join(missing)
             )
+    if extraction.get("split_sections_over") is not None:
+        limit = _positive_int(
+            extraction["split_sections_over"],
+            key="split_sections_over",
+            default=0,
+            noun="character count",
+        )
+        units = _with_long_sections_split(units, limit)
     parents = {unit.path.rsplit("/", 1)[0] for unit in units if "/" in unit.path}
     blocks: list[_DocumentBlock] = []
     for unit in units:

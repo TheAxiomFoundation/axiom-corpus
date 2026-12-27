@@ -1,8 +1,8 @@
 """Map the Virginia SNAP Full Manual's page units to the units that replace them.
 
 The 2026-07-21 scope cut the manual into one unit per text page
-(``.../full-manual/page-N``; ``page_number`` is the PDF page). The 2026-12-21
-scope cuts the same PDF (same sha256) by Part, section and subsection
+(``.../full-manual/page-N``; ``page_number`` is the PDF page). The 2026-12-27
+scope cuts the same PDF (same sha256) by Part, section, subsection and item
 (``.../full-manual/part-vii/f/3``), with appendices, contents pages, the
 allotment-table pages and the forms as units of their own. Each page entry
 lists every unit whose pages include that page, so a citation of a page
@@ -33,7 +33,7 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 CORPUS = REPO / "data" / "corpus"
 LEGACY_VERSION = "2026-07-21-va-snap-manual"
-CANONICAL_VERSION = "2026-12-21-va-snap-manual-sections"
+CANONICAL_VERSION = "2026-12-27-va-snap-manual-sections"
 DOCUMENT = "us-va/manual/dss/snap/full-manual"
 OUTPUT = (
     CORPUS / "migrations" / "us-va" / f"snap-full-manual-pages-to-sections-{CANONICAL_VERSION}.json"

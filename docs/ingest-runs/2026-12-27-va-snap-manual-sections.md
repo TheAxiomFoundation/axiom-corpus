@@ -1,7 +1,7 @@
-# 2026-12-21: Virginia SNAP Full Manual cut by section
+# 2026-12-27: Virginia SNAP Full Manual cut by section
 
-Scope `us-va/manual/2026-12-21-va-snap-manual-sections`, manifest
-`manifests/us-va-snap-manual-sections-2026-12-21.yaml`. It succeeds
+Scope `us-va/manual/2026-12-27-va-snap-manual-sections`, manifest
+`manifests/us-va-snap-manual-sections-2026-12-27.yaml`. It succeeds
 `2026-07-21-va-snap-manual`; that version is not changed.
 
 ## Why
@@ -18,23 +18,53 @@ encoder that cites the manual has no section identifier.
   a lettered section (`A.`) and a numbered subsection (`3.`) open with the
   label at the left margin and the title indented beside it. Each Part's
   printed contents page limits the labels where it lists them.
-- `full-manual`: 677 page units become 631 units under the same document:
+- `full-manual`: 677 page units become 742 units under the same document:
 
 | `unit_kind` | Units | Paths (examples) |
 |---|---|---|
-| section | 440 (167 lettered, 273 numbered) | `part-vii/f`, `part-vii/f/3` |
-| container | 16 (a section with no text before its first subsection) | `part-ii/i` |
+| section | 439 (167 lettered, 272 numbered) | `part-vii/f`, `part-vii/f/3` |
+| item (`a.`, `b.`, … of a section over 3,000 characters) | 111, in 19 sections | `part-iv/c/6/a` |
+| container | 17 (a section with no text before its first subsection) | `part-ii/i` |
 | contents (the Part row: its printed contents pages) | 26 | `part-vii` |
 | appendix | 20 | `part-xx/appendix-ii` |
 | table (one per page of Part XXIII.B) | 90 | `part-xxiii/b/table-page-1` |
 | form (Part XXIV) | 36 | `part-xxiv/form-032-03-1100-40` |
 | front_matter (pages before Part I) | 3 | `table-of-contents`, `definitions`, `abbreviations-acronyms` |
 
-- Scope total: 632 provisions (the document row and 631 units).
+- Scope total: 743 provisions (the document row and 742 units).
 - `unit_kind` is a fact about the manual, not a decision about encoding.
   Every unit, the 36 forms and the 90 table pages included, goes to the
   queue's unit classification like any unit: classification decides, with a
   class and a reason per unit.
+
+## The items of long sections
+
+A first cut of this scope (version `2026-12-21-…`, on this branch only, never in a release)
+stopped at `1.`. With today's main merged in, the reader gave its 632 rows again, byte for
+byte. `split_sections_over: 3000` then gives the items of 19 long sections a unit each. No
+other row changes in its text, and a section and its items together have the same words in
+the same order as before.
+
+57 sections have more than 3,000 characters:
+
+- 19 are cut at `a.`, `b.`, ….
+- 22 have no lettered list.
+- 10 have a list that isn't one plain list, because the letters start again or a number or
+  other text follows: V.F, VI.C, VII.E.2, VIII.B.4, IX.C, IX.D, XV.B, XVI.B, XX.L, XXV.H.
+- 6 end with a paragraph at the indent of the letters that is not part of the last item (in
+  VII.F.1 it speaks of "items a-e"): II.G.2, VII.F.1, XIII.D.2, XXV.D.2, XXV.D.4, XXV.E.2.
+
+An item often depends on the words before `a.`, which stay in the section: XI.F.11.k reads
+`Earned income tax credits (P.L. 101-508).`, and only the section says that this income
+isn't counted. Read an item with its section.
+
+## Which edition
+
+The PDF was fetched on 2026-07-21. On 2026-12-27 the State's manual page still links the same
+file as the full manual, and Transmittal 36 is the newest one it lists. **The amounts are those
+of fiscal year 2026**: don't encode amounts for October 1, 2026 or later from this scope. The
+page also links one PDF per Part under names without a date. They were not compared; they can
+be newer.
 
 ## Sources
 
@@ -88,20 +118,20 @@ households of 1 and 2. The tables hold no Virginia-specific values.
 
 Floor 150 characters, manual limit 3,000 characters per unit:
 
-| Class | Sections | Other units |
-|---|---|---|
-| unit (150 to 3,000) | 368 | 127 |
-| too_small (under 150) | 15 | 2 (contents) |
-| needs_split (over 3,000) | 57 (longest 12,453, XX.E) | 46 (28 forms, 16 appendices, 2 front matter) |
+| Class | Sections | Items | Other units |
+|---|---|---|---|
+| unit (150 to 3,000) | 380 | 89 | 127 |
+| too_small (under 150) | 20 | 16 | 2 (contents) |
+| needs_split (over 3,000) | 39 (longest 12,453, XX.E) | 6 (longest 5,651, XIV.A.3.d) | 46 (28 forms, 16 appendices, 2 front matter) |
 
 ## Former page paths
 
-`data/corpus/migrations/us-va/snap-full-manual-pages-to-sections-2026-12-21-va-snap-manual-sections.json`
-maps each of the 677 page paths to the units that hold its text (1 to 6 per
+`data/corpus/migrations/us-va/snap-full-manual-pages-to-sections-2026-12-27-va-snap-manual-sections.json`
+maps each of the 677 page paths to the units that hold its text (1 to 9 per
 page; containers are not listed), built by
 `scripts/build_va_snap_page_section_migration.py` (`--check --no-excerpts`
 verifies it). Its `cited_excerpts` map each excerpt that RuleSpec-US main
-(dc09c07b2) cites from a page unit to the one unit that holds it:
+(9826a1167) cites from a page unit to the one unit that holds it:
 
 | Page | Excerpts | Unit |
 |---|---|---|
@@ -113,7 +143,7 @@ merged only after this scope is in a release.
 
 ## Queue hold list
 
-`docs/ingest-runs/2026-12-21-va-snap-page-units-queue-hold.txt` lists the 677
+`docs/ingest-runs/2026-12-27-va-snap-page-units-queue-hold.txt` lists the 677
 page paths that the encoding queue should not take once a release selects
 this scope (566 of them are in queue batch lists today).
 

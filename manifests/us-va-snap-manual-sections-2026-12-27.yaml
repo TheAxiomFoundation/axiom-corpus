@@ -18,10 +18,11 @@ documents:
     source_document_effective_date: '2025-10-01'
     source_document_effective_date_note: Transmittal 36 identifies specified Public Law 119-21 provisions as effective November 1, 2025.
     manual_landing_page: https://www.dss.virginia.gov/relief/food-assistance/snap/snap-policy--procedures/snap-manual/
-    extraction_granularity: volume_part_section
+    extraction_granularity: volume_part_section_item
     source_discovery_group: us-va/manual/snap
     discovered_via: manual-review:state-snap-manual-agent-queue
   extraction:
+    split_sections_over: 3000
     segmentation: volume_part_sections
     part_header_pattern: (?i:VIRGINIA\s+DEPARTMENT\W*\s+(?P<title>.*?)\s*(?P<date>\d{1,2}/\d{2})\s+VOLUME\s+V,\s*(?:PART\s+(?P<part>[IVXL]+)\s*(?:,\s*APPENDIX\s+(?P<appendix>[IVXL]+)\s*)?,?\s*)?PAGE\s+(?P<page>[0-9]+[a-z]?|[ivxl]+))
     part_header_title_strip_pattern: (?i:\bOF\s+SOCIAL\s+SERVICES\b)
