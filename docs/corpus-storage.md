@@ -741,7 +741,8 @@ exactly those 1,362 files.
   copies with the release that a RuleSpec checkout pins and lists what each
   lacks. It writes only with `--write`, from the content cache and the trees
   named with `--from`. `--download` allows the release object's download, not
-  that of rows files.
+  that of rows files. A copy whose locks don't pin every scope of the release
+  needs a worktree at the release's commit. `releases/` shows there as untracked.
 - `axiom.org` counts `data/corpus/provisions/` paths in GitHub trees for a
   status page; since
   [axiom.org#278](https://github.com/TheAxiomFoundation/axiom.org/pull/278) it

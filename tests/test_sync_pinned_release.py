@@ -155,7 +155,7 @@ def test_a_wrong_object_in_a_copy_is_reported_and_kept(
     path = setup.give_object(setup.copy, b"{}")
     setup.give_object(setup.full)
     assert setup.run(f"--from={setup.full}", "--write") == 1
-    assert "not the pinned one" in capsys.readouterr().out
+    assert "unusable, left as it is" in capsys.readouterr().out
     assert path.read_bytes() == b"{}"
 
 
@@ -185,8 +185,9 @@ def test_a_scope_that_the_lock_pins_to_other_bytes_gets_no_file(
         for e in lock.files
     )
     write_lock(setup.copy, CorpusLock(*SCOPE, files))
-    assert setup.run(f"--from={setup.full}", "--write") == 0
-    assert "not pinned by this copy's locks, so a read of them fails: 1" in capsys.readouterr().out
+    assert setup.run(f"--from={setup.full}", "--write") == 1
+    out = capsys.readouterr().out
+    assert "NOT COMPLETE" in out and "not pinned by this copy's locks" in out
     assert setup.files() == {setup.pin.path.as_posix()}
 
 
@@ -209,3 +210,98 @@ def test_a_jurisdiction_without_rows_is_refused(setup: Setup) -> None:
 def test_a_checkout_without_a_pin_is_refused(setup: Setup, text: str) -> None:
     (setup.consumer / ".axiom/toolchain.toml").write_text(text)
     assert setup.run() == 2
+
+
+def test_the_verified_bytes_are_the_placed_bytes(
+    setup: Setup, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = setup.give_object(setup.full)
+    compare = sync.compare
+
+    def change_the_source_first(*args: Any) -> sync.CopyState:
+        source.write_bytes(b"EVIL")
+        return compare(*args)
+
+    monkeypatch.setattr(sync, "compare", change_the_source_first)
+    assert setup.run(f"--from={setup.full}", "--write") == 0
+    assert (setup.copy / setup.pin.path).read_bytes() == setup.bytes
+
+
+@pytest.mark.parametrize("kind", ["dangling link", "link to a good one", "linked folder", "folder"])
+def test_an_object_that_an_encoder_would_not_read_is_not_present(
+    setup: Setup, kind: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    good = setup.give_object(setup.full)
+    path = setup.copy / setup.pin.path
+    if kind == "linked folder":
+        (setup.copy / "releases").symlink_to(setup.full / "releases")
+    else:
+        path.parent.mkdir(parents=True)
+        if kind == "folder":
+            path.mkdir()
+        else:
+            path.symlink_to(good if kind == "link to a good one" else setup.full / "nothing")
+    assert setup.run(f"--from={setup.full}", "--write") == 1
+    out = capsys.readouterr().out
+    assert "release object: unusable" in out and "NOT COMPLETE" in out
+
+
+@pytest.mark.parametrize("data", [b"\xff\xfe\x00", b"[]", b"[" * 200_000, b"{"])
+def test_bytes_that_are_no_object_are_passed_over(setup: Setup, data: bytes) -> None:
+    setup.give_object(setup.copy, data)
+    assert setup.run() == 2
+    setup.give_object(setup.full)
+    assert setup.run(f"--from={setup.full}", "--write") == 1
+    (setup.copy / setup.pin.path).unlink()
+    assert setup.run("--write", "--download", download=lambda pin: data) == 2
+
+
+def test_a_wrong_key_is_named_as_the_reason(
+    setup: Setup, capsys: pytest.CaptureFixture[str]
+) -> None:
+    setup.give_object(setup.full)
+    for key in (_keys()[1], "no key"):
+        assert setup.run(f"--from={setup.full}", key=key) == 2
+        err = capsys.readouterr().err
+        assert "unusable" in err and "--download" not in err
+
+
+@pytest.mark.parametrize("broken", [False, True])
+def test_a_copy_without_usable_locks_gets_nothing_and_stops_no_other(
+    setup: Setup, broken: bool, capsys: pytest.CaptureFixture[str]
+) -> None:
+    setup.give_object(setup.full)
+    other = setup.copy.parent / "other"
+    other.mkdir()
+    if broken:
+        lock = other / ".axiom/corpus-locks/nz/statute/2026-07-10-nz-rulespec.json"
+        lock.parent.mkdir(parents=True)
+        lock.write_text("{")
+    assert setup.run(f"--from={setup.full}", f"--corpus={other}", "--write") == 1
+    out = capsys.readouterr().out
+    assert f"{other}: NOT COMPLETE" in out and f"{setup.copy}: complete" in out
+    assert not (other / "releases").exists()
+    assert ROWS in setup.files()
+
+
+def test_a_copy_named_twice_is_one_copy(setup: Setup, capsys: pytest.CaptureFixture[str]) -> None:
+    setup.give_object(setup.full)
+    assert setup.run(f"--from={setup.full}", f"--corpus={setup.copy}", "--write") == 0
+    assert capsys.readouterr().out.count("release object:") == 1
+
+
+def test_files_that_another_run_placed_count_as_present(
+    setup: Setup, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    setup.give_object(setup.full)
+    compare = sync.compare
+
+    def other_run_first(*args: Any) -> sync.CopyState:
+        state = compare(*args)
+        setup.give_object(setup.copy)
+        (setup.copy / ROWS).parent.mkdir(parents=True)
+        shutil.copyfile(setup.full / ROWS, setup.copy / ROWS)
+        return state
+
+    monkeypatch.setattr(sync, "compare", other_run_first)
+    assert setup.run(f"--from={setup.full}", "--write") == 0
