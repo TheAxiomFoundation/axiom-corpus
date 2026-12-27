@@ -51,7 +51,7 @@ the same order as before.
 - 22 have no lettered list.
 - 10 have a list that isn't one plain list, because the letters start again or a number or
   other text follows: V.F, VI.C, VII.E.2, VIII.B.4, IX.C, IX.D, XV.B, XVI.B, XX.L, XXV.H.
-- 6 end with a paragraph at the indent of the letters that is not part of the last item (in
+- 6 have a paragraph at the indent of the letters, which need not belong to the item before (in
   VII.F.1 it speaks of "items a-e"): II.G.2, VII.F.1, XIII.D.2, XXV.D.2, XXV.D.4, XXV.E.2.
 
 An item often depends on the words before `a.`, which stay in the section: XI.F.11.k reads
