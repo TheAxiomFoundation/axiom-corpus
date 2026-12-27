@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "manual",
+  "version": "2026-12-27-va-snap-manual-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/manual/2026-12-27-va-snap-manual-sections.json", "sha256": "fe37f0bb3fef1153ca9ec9a84ac15507b98a80f909b463c7a02c62bd1c43988c", "size": 338},
+    {"path": "data/corpus/inventory/us-va/manual/2026-12-27-va-snap-manual-sections.json", "sha256": "d2ba9af6cf366ccff6f346082a0f61f6004241a7f573150c85f58e86515b1ef2", "size": 1360359},
+    {"path": "data/corpus/provisions/us-va/manual/2026-12-27-va-snap-manual-sections.jsonl", "sha256": "d0718495415cb872bbb623f8155d3b341f1820432fc044998a783c3cb4ce12cd", "size": 2905209},
+    {"path": "data/corpus/sources/us-va/manual/2026-12-27-va-snap-manual-sections/official-documents/va-dss-snap-full-manual-2025-10-01.pdf", "sha256": "9868c25c0d17685234301783bc1833b4dab494d2380b050ab0dffb73dc4e8d8a", "size": 8147430}
+  ]
+}
