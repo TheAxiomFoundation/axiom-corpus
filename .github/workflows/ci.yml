@@ -431,6 +431,123 @@ jobs:
         run: |
           echo "Skipping release coverage: NEXT_PUBLIC_SUPABASE_ANON_KEY is not available in this GitHub Actions context."
 
+  release-consumers:
+    name: Check landed RuleSpec modules
+    # A new release may not break a landed rulespec-us module unless
+    # manifests/release-consumer-changes.yaml names it (docs/release-gate-policy.md).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          # The merge commit and its first parent, the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Find the new rulespec-us releases
+        id: find
+        run: |
+          set -euo pipefail
+          added="$(git diff --no-renames --diff-filter=A --name-only HEAD^1 HEAD -- \
+            'manifests/releases/us-rulespec-*.json')"
+          names="$(sed -e 's#^manifests/releases/##' -e 's#\.json$##' <<<"$added" | xargs)"
+          own="$(git diff --name-only HEAD^1 HEAD -- \
+            .github/workflows/ci.yml '*release_consumer*.py')"
+          echo "New releases: ${names:-none}"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+          # A change of the check itself runs its tests against the real encoder.
+          if [ -n "$names$own" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v6.2.0
+        if: steps.find.outputs.run == 'true'
+        with:
+          python-version: "3.14"
+      - name: Install package
+        if: steps.find.outputs.run == 'true'
+        run: bash .github/scripts/install-locked.sh --editable --extra dev
+      - uses: actions/checkout@v6.0.2
+        if: steps.find.outputs.run == 'true'
+        with:
+          repository: TheAxiomFoundation/rulespec-us
+          ref: main
+          path: _consumer/rulespec-us
+          persist-credentials: false
+      - name: Find the encoder that validates rulespec-us
+        id: encoder
+        if: steps.find.outputs.run == 'true'
+        run: |
+          python -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          import tomllib
+          from pathlib import Path
+
+          path = Path("_consumer/rulespec-us/.axiom/workflow-toolchain.toml")
+          pins = tomllib.loads(path.read_text())["workflow_toolchain"]
+          # The validator runs the encoder's main branch, or the commit it is held at.
+          if pins.get("encoder_verifier", "pinned") == "main":
+              ref = pins.get("encoder_verifier_hold", "main")
+          else:
+              ref = pins["axiom_encode_ref"]
+          if ref != "main" and re.fullmatch(r"[0-9a-f]{40}", ref) is None:
+              raise SystemExit(f"{path}: {ref!r} is no commit")
+          print(f"ref={ref}")
+          PY
+      - uses: actions/checkout@v6.0.2
+        if: steps.find.outputs.run == 'true'
+        with:
+          repository: TheAxiomFoundation/axiom-encode
+          ref: ${{ steps.encoder.outputs.ref }}
+          path: _consumer/axiom-encode
+          persist-credentials: false
+      - name: Find the axiom-oracles commit that the encoder imports
+        id: oracles
+        if: steps.find.outputs.run == 'true'
+        run: |
+          python -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          from pathlib import Path
+
+          text = Path("_consumer/axiom-encode/pyproject.toml").read_text()
+          print("ref=" + re.search(r"/axiom-oracles@([0-9a-f]{40})", text)[1])
+          PY
+      - uses: actions/checkout@v6.0.2
+        if: steps.find.outputs.run == 'true'
+        with:
+          repository: TheAxiomFoundation/axiom-oracles
+          ref: ${{ steps.oracles.outputs.ref }}
+          path: _consumer/axiom-oracles
+          sparse-checkout: axiom_oracles
+          persist-credentials: false
+      - name: Test the check with the encoder
+        if: steps.find.outputs.run == 'true'
+        # The encoder is imported from its checkout: the lock holds every package it needs here.
+        run: |
+          echo "PYTHONPATH=$PYTHONPATH" >> "$GITHUB_ENV"
+          python -c 'import axiom_encode.harness.proof_validator'
+          pytest -v tests/test_release_consumers_encoder.py
+        env:
+          AXIOM_CORPUS_PARTIAL_TESTS: "1"
+          PYTHONPATH: ${{ github.workspace }}/_consumer/axiom-encode/src:${{ github.workspace }}/_consumer/axiom-oracles
+      - name: Compare each new release with the pinned one
+        if: steps.find.outputs.names != ''
+        env:
+          NAMES: ${{ steps.find.outputs.names }}
+          # Read-only R2 token: the check fetches the rows of the scopes it compares.
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
+        run: |
+          status=0
+          for name in $NAMES; do
+            python scripts/check_release_consumers.py \
+              --release "$name" --consumer-root _consumer/rulespec-us > report.md || status=1
+            cat report.md
+            cat report.md >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$status"
+
   validate-release:
     name: Validate named release selectors
     # Local deep validation is mandatory for every tracked immutable selector.
