@@ -19,10 +19,10 @@ of the paragraph's text at run time. Of the 35 units here, it cuts two too long:
 comes with the text of (ii), and (k)(4)(A) with the text of (B). It refuses nine: (e)(6)(C)(ii), (k)(4)(B),
 (o)(6)(G) and the six deepest units. A row of its own ends that: the encoder takes the row before it cuts.
 
-The six deepest rows have another reason. Public Law 119-21 changed only (e)(6)(C)(iv)(I) and (o)(4)(A)(ii), and
-`2026-12-27-pl-119-21-snap-sections` gives them a start day. The encoder gives the day to the stored row that a
-request is read from. Without rows here, a request for (iv)(II) or (A)(i) would be read from the row above it
-and get the day of a change that didn't touch it.
+The six deepest rows have another reason. Below their clause and subparagraph, Public Law 119-21 changed only
+(e)(6)(C)(iv)(I) and (o)(4)(A)(ii). A record of a start day counts for the stored row that a request is read
+from. Without rows here, a request for (iv)(II) or (A)(i) would be read from the row above it and get the day
+of a change that didn't touch it, as soon as the corpus holds a record for the change.
 
 ## Source
 
@@ -57,8 +57,15 @@ Read on 2026-12-27 at uscode.house.gov, in the browser, without a download:
 `effective_date`. The notes of the two sections print days for older amendments, each of a part of a unit, and
 none for the amendments of 2025.
 
-- The changes that Public Law 119-21 made have their days in `2026-12-27-pl-119-21-snap-sections`.
-- (e)(6)(A), (C)(i) to (iii), (C)(iv)(II) and (III), and (o)(4)(A)(i) and (B) can start a rule on the day on which
-  the file was captured, because nothing in them bars it. An earlier start needs a reviewed record.
-- (e)(6)(B), (e)(6)(D), and most of (o)(6) print years or days in the text, and the encoder reads a date in
-  (C)(iv)(IV) too, so the capture day is barred for them. A rule on them needs a reviewed record of its start.
+- **This scope doesn't say when the changes of Public Law 119-21 began.** They are in (e)(6)(C)(iv)(I), (e)(6)(E),
+  (k)(4)(A) and (B), (o)(4)(A)(ii) and (C), and (o)(7). The act prints no effective date for them. Rows of the
+  act with a start day are separate work. They make the encoder offer the act as context for every provision
+  of the same title 7 file, and so 23 landed rules whose text didn't change would have to be made again.
+- Until then, nothing in the corpus stops a rule on (e)(6)(E), (k)(4)(A) or (B), (o)(4)(A)(ii) or (C), or (o)(7)(A),
+  (B), (C) or (E) from starting on the day on which the file was captured, June 26, 2026. That is later than the
+  change. The released paragraph rows behave in the same way. Hold these units by name.
+- (e)(6)(A), (C)(i) to (iii), (C)(iv)(II) and (III), (o)(4)(A)(i) and (B), and (o)(6)(B), (G) and (I) can start a rule
+  on the capture day too. An earlier start needs a reviewed record.
+- (e)(6)(B), (e)(6)(C) and its (iv) and (iv)(I), (e)(6)(D), (o)(7)(D) and the rest of (o)(6) print years or days in
+  the text, and the encoder reads a date in (C)(iv)(IV) too, so the capture day is barred for them. A rule on
+  them needs a reviewed record of its start.

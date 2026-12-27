@@ -16,7 +16,6 @@ from scripts.repro.us_usc_7_snap_subparagraphs import PATHS, SOURCE, SOURCE_SCOP
 
 BASE = Path(__file__).resolve().parents[1] / "data/corpus"
 TITLE = "us/statute/7"
-ACT = "2026-12-27-pl-119-21-snap-sections"
 # Literal, so a change to the script's table cannot also change what is checked.
 ROWS = {
     "2014/e/6": ["A", "B", "C", "D", "E"],
@@ -28,6 +27,19 @@ ROWS = {
     "2015/o/6": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
     "2015/o/7": ["A", "B", "C", "D", "E"],
 }
+# What sections 10101(a), 10102(a) to (c), 10103(a) and (b), 10104 and 10108 of Public Law 119-21 changed.
+CHANGED = (
+    "2012/u",
+    "2014/e/6/C/iv/I",
+    "2014/e/6/E",
+    "2014/k/4/A",
+    "2014/k/4/B",
+    "2015/f",
+    "2015/o/3",
+    "2015/o/4/A/ii",
+    "2015/o/4/C",
+    "2015/o/7",
+)
 
 
 @cache
@@ -115,13 +127,9 @@ def test_the_file_is_the_one_that_the_released_paragraphs_were_read_from() -> No
 
 
 def test_a_unit_that_public_law_119_21_left_alone_has_a_row_beside_each_changed_one() -> None:
-    """The encoder dates the stored row that it reads, so a missing row would lend its parent's day."""
+    """A record dates the stored row that is read, so a missing row would lend its parent's day."""
     stored = set(_rows(VERSION)) | set(_rows(SOURCE_SCOPE))
-    targets = [
-        target for row in _rows(ACT).values() for target in row["metadata"].get("amends", [])
-    ]
-    assert len(targets) == 10
-    for target in targets:
+    for target in (f"{TITLE}/{place}" for place in CHANGED):
         assert target in stored
         place, _, _ = target.removeprefix(f"{TITLE}/").rpartition("/")
         beside = re.findall(rf'identifier="(/us/usc/t7/s{place}/[^/"]+)"', _source())
@@ -140,7 +148,7 @@ def test_the_footnotes_stand_beside_the_text() -> None:
 
 
 def test_no_row_states_a_day_on_which_it_took_effect() -> None:
-    """The rows of Public Law 119-21 say when the changes of 2025 began."""
+    """The notes print days for older amendments of parts of a unit, and none for those of 2025."""
     for row in _rows(VERSION).values():
         assert {key for key in row["metadata"] if "effective" in key or "commence" in key} == set()
 

@@ -10,14 +10,13 @@ saved file, the House's chapter 51 of title 7, and holds the subparagraphs, the 
 2014(e)(6)(C) and 2015(o)(4)(A), and the subclauses of 2014(e)(6)(C)(iv). It repeats no row of that
 scope, so a release takes both.
 
-The deepest rows are there because Public Law 119-21 changed one subclause and one clause only. The
-encoder gives a start day to the stored row that a request is read from. Without a row of its own, an
-unchanged neighbour would be read from the row above and get the day too.
+The deepest rows are there because Public Law 119-21 changed one subclause and one clause only. A
+record of a start day counts for the stored row that a request is read from. Without a row of its own,
+an unchanged neighbour would be read from the row above and get the day of the change too.
 
 The rows state no day on which their text took effect. The sections' notes print days for older
-amendments, which changed parts of these units, and none for the amendments of 2025. The rows of Public
-Law 119-21 (``us_statute_pl_119_21_snap_sections``) say when its changes began. The script neither signs
-nor locks nor uploads its output.
+amendments, which changed parts of these units, and none for the amendments of 2025. The script neither signs nor
+locks nor uploads its output.
 """
 
 from __future__ import annotations
