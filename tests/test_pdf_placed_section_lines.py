@@ -232,6 +232,25 @@ def test_a_note_at_the_page_foot_does_not_cut_the_sentence_above_it() -> None:
     ]
 
 
+def test_a_table_cell_named_exception_for_keeps_its_place() -> None:
+    lines = [START[0], (80, "Interest is income."), (120, "Fees are not."), (160, "Then stop.")]
+    content = pdf([*lines, (82, "EXCEPTION FOR SAVINGS: None.", False, 300)])
+    assert texts(content, lines_under_printed_heading=True) == [
+        (
+            "1.1 SCOPE",
+            "Interest is income. Fees are not. Then stop. EXCEPTION FOR SAVINGS: None.",
+        )
+    ]
+
+
+def test_a_line_that_overlaps_the_head_of_a_table_does_not_cut_the_table() -> None:
+    # The line starts about 2 points above the foot of the head that stands beside it.
+    lines = [START[0], (92, "This includes cash."), (200, "Then stop.")]
+    content = pdf([*lines, (80, "SNAP", False, 300), (106, "No", False, 300)])
+    (_heading, body), *_ = texts(content, lines_under_printed_heading=True)
+    assert "SNAP No" in body
+
+
 def test_a_note_keeps_to_its_side_of_a_title_without_a_number() -> None:
     lines = [START[0], (80, "Add rent."), (120, "\u27a2 Boarders"), (150, "Add board.")]
     content = pdf([*lines, (82, "SHARED HOME EXCEPTION: None.", False, 300)])

@@ -835,7 +835,8 @@ extraction:
   behind the list there, and before a paragraph that runs on to the next page. Between the
   items of a list it goes only if the page has nothing else there. All other
   lines keep the order in which the page draws them, so the columns of a table don't change,
-  but a cell that starts with such a word can move.
+  but a cell that starts with such a word can move (not if "FOR" comes next, as in
+  "EXCEPTION FOR DEDICATED ACCOUNT").
   A small table without such a label can still cut a sentence at a page end, and the order
   of a note and the paragraph beside it is the reader's, not the page's. A
   bold line with another line beside it is the head of a table column, not a further line of
