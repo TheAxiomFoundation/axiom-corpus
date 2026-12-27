@@ -20,6 +20,7 @@ from scripts.repro.ecfr_section_text_successors import digest
 from scripts.repro.printed_date_successor import KINDS, date_fields, write_successor
 from scripts.repro.us_az_mt_manual_section_dates import (
     AZ,
+    HELD,
     LANDED,
     MT,
     NO_DATE,
@@ -83,7 +84,7 @@ def test_the_build_gives_the_signed_scope(base: Path, item: Scope) -> None:
     assert built == signed
 
 
-@pytest.mark.parametrize(("item", "count"), zip(SCOPES, (74, 415), strict=True), ids=IDS)
+@pytest.mark.parametrize(("item", "count"), zip(SCOPES, (74, 411), strict=True), ids=IDS)
 def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
     for before, after in zip(
         _records(base, item, item.old), _records(base, item, item.new), strict=True
@@ -106,14 +107,14 @@ def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
             assert new == old
         assert len(dated) == count
         undated = after.keys() - dated
-        assert undated == {path for path in after if _section(path) in NO_DATE or path in LANDED}
+        assert undated == {path for path in after if _section(path) in NO_DATE or path in HELD}
 
 
 def test_each_montana_date_ends_the_stored_file(base: Path) -> None:
     rows, _ = _records(base, MONTANA, MONTANA.new)
     days = {}
     for path, row in rows.items():
-        if path != _section(path) or path in NO_DATE:
+        if path != _section(path) or path in NO_DATE or path in HELD:
             continue
         with fitz.open(base / row["source_path"]) as document:
             text = " ".join("".join(page.get_text() for page in document).split())
@@ -124,7 +125,7 @@ def test_each_montana_date_ends_the_stored_file(base: Path) -> None:
         head = re.search(r"Supersedes:(.{0,220}?)Reference", text)
         older = re.findall(r"\d{1,2}/\d{1,2}/\d{2,4}", head[1]) if head else []
         assert all(iso_day(day) < days[path] for day in older), path
-    assert len(days) == 80
+    assert len(days) == 76
     assert max(days.values()) < "2026-07-17"  # the day of the capture
 
 
@@ -233,7 +234,8 @@ def test_no_date_and_landed_name_existing_rows(base: Path) -> None:
     paths = set()
     for item in SCOPES:
         paths |= _records(base, item, item.old)[0].keys()
-    assert paths >= NO_DATE.keys() | LANDED
+    assert paths >= NO_DATE.keys() | HELD
+    assert len(HELD) == 2 * len(LANDED) == 8
     assert Counter(path.split("/")[0] for path in NO_DATE) == {"us-az": 7, "us-mt": 3}
 
 
