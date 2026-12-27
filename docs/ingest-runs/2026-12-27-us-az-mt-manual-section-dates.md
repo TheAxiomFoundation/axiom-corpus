@@ -26,7 +26,7 @@ predecessors.
 
 | Scope | Rows | Dated rows | Effective | Revised only |
 | --- | ---: | ---: | ---: | ---: |
-| `us-mt/manual/2026-07-17-mt-snap-policy-manual-r2026-12-27-section-dates` | 435 | 415 | 354 | 61 |
+| `us-mt/manual/2026-07-17-mt-snap-policy-manual-r2026-12-27-section-dates` | 435 | 411 | 351 | 60 |
 | `us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-27-section-dates` | 88 | 74 | 36 | 38 |
 
 A dated row has the printed day in `expression_date` and in one field: `metadata.manual_effective_date`
@@ -43,9 +43,10 @@ Not dated:
 - Seven Arizona pages without a "last revised" line. Five of them print an effective date per table, and most
   more than one; `faa4/na-resources` names the period of a revision; only
   `faa6/self-employment-expense-deduction-current` prints no date.
-- Four Montana rows that are the source of a landed rulespec-us module: 201-6 page 3, 502-1 page 7, 602-3
-  page 6 and 1506-1 page 4. A new date on the row would refuse the module's signature. Their
-  `expression_date` already is the printed day.
+- Eight Montana rows, because of four landed rulespec-us modules: their sources, 201-6 page 3, 502-1 page 7,
+  602-3 page 6 and 1506-1 page 4, and the rows of these four sections. A module's signature covers its source
+  row and each row above it, so new fields on either would refuse it. Their `expression_date` already is the
+  printed day. They get the fields when the modules are encoded again.
 
 ## Limits
 

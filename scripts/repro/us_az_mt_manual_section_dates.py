@@ -19,8 +19,8 @@ printed day on all rows of the section, as ``expression_date`` and as
 
 ``NO_DATE`` names each section that gets no date, with the reason; the build stops
 at any other section without one clear line. The rows with a landed RuleSpec
-module stay as they are, because a new date on them would refuse the module's
-signature. No text, id or source file changes. The script neither signs nor locks
+module, and the rows above them, stay as they are, because a new date on them would
+refuse the module's signature. No text, id or source file changes. The script neither signs nor locks
 nor uploads its output. Run it from the repository root:
 
     uv run python -m scripts.repro.us_az_mt_manual_section_dates
@@ -71,6 +71,8 @@ LANDED = frozenset(
         f"{MT}/snap602-3-deductions-medical/page-6",
     }
 )
+# The signature of a module covers its row and each row above it.
+HELD = LANDED | {path.rsplit("/", 1)[0] for path in LANDED}
 
 _DAY = r"(?:[A-Z][a-z]+ \d{1,2}, ?\d{4}|\d{1,2}(?P<mark>[/.])\d{1,2}(?P=mark)\d{2}(?:\d{2})?)"
 # One Montana file draws "ff" and "ti" as single glyphs ("E\ufb00ec\u019fve").
@@ -165,7 +167,7 @@ def section_dates(
             f"the date line isn't in the last row: {section}",
         )
         for row in members:
-            if row["citation_path"] not in LANDED:
+            if row["citation_path"] not in HELD:
                 dated[row["citation_path"]] = date_fields(*line, printed_in["citation_path"])
     return dated
 
