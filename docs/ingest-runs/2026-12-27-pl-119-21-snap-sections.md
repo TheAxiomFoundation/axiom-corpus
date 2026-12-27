@@ -58,8 +58,8 @@ One act row is enough for that. Two checks then fail:
 - **The reviewed replacement of a landed rule.** The encoder refuses to carry the start of 2017(a) over, because
   the provision has an amendment document. The student loan scope has this effect on title 20.
 
-The repair is that an act row with named provisions reaches only a provision that is named, stands below one or
-contains one. After it, 2015(f) must still count as changed.
+The planned repair is that an act row with named provisions reaches only the units of a section that holds one of
+them. Of the 23, the four in sections 2012 and 2015 then still count as changed: 2012(a), (h) and (s), and 2015(f).
 
 ## Left out
 
