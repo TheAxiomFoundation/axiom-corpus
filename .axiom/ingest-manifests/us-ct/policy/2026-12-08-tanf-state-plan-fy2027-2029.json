@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029.json",
+      "sha256": "f1f89ec61e9085d73d559044e174e4225cf513e6c8f4caabf717808ee36a48b6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029.json",
+      "sha256": "e7987e6d3b641ada517cf0a7352ae1d3aaffd2094964c89f3cd55e16716f0578"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029.jsonl",
+      "sha256": "06d9bb099f12491ced4953fad9b7225db13acf3a77fff8398b9d5031926158da"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/policy/2026-12-08-tanf-state-plan-fy2027-2029/official-documents/us-ct-tanf-state-plan-fy2027-2029.pdf",
+      "sha256": "7532804d2d6e9e22cefa1bdba9866a99d79535eab87a462a81e2e668da8aabd9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "aa35c12b7224a894099af17cd9dfedb90d57f1b8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-08-tanf-state-plan-fy2027-2029 --manifest manifests/us-ct-tanf-state-plan-fy2027-2029.yaml (run note: docs/ingest-runs/2026-12-08-series-2027-editions.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 58,
+    "missing_count": 0,
+    "provision_count": 58,
+    "source_count": 58
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-08T20:59:31.455327+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "e5LLmoM9mi9DoPwO+l4cn0CLbCVvQZXcvmyiKfxVgZwhITBlz85y9mROgHcy0487sm8LbyfeP7HeAQeeviOlAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-08-tanf-state-plan-fy2027-2029"
+}

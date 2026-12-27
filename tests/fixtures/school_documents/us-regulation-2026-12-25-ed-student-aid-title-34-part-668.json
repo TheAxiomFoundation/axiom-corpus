@@ -1,0 +1,30 @@
+{
+  "scope": "us/regulation/2026-12-25-ed-student-aid-title-34-part-668",
+  "reader": "ecfr",
+  "rows": 230,
+  "roots": [
+    "us/regulation/34/668"
+  ],
+  "provisions_sha256": "d8c1585ee1dd15ce5fa567178715c4c5d8ea4b6fd2d150954b49c53ddc667ecd",
+  "inventory_sha256": "ff01a5b3e0ded570ab2552daaacf41a6917234ea990ad1ca5e2927450883d49f",
+  "coverage_sha256": "366fc10af6d3842a8384b4ca8d41b1c5720156b00b03b5f35a1a5ed2a85b6e2c",
+  "expect": {
+    "us/regulation/34/668/32": [
+      "Is not enrolled in either an elementary or secondary school.",
+      "(2) Is enrolled in an eligible workforce program as defined under 34 CFR 690.92 and—"
+    ],
+    "us/regulation/34/668/35": [
+      "(3) The overpayment amount is less than $25 and is neither a remaining balance nor"
+    ],
+    "us/regulation/34/668/84": [
+      "The Secretary may impose a fine of up to $71,545 1 per violation"
+    ],
+    "us/regulation/34/668/172": [
+      "[Official source image: https://img.federalregister.gov/ER20OC22.005/ER20OC22.005_original_size.png]"
+    ],
+    "us/regulation/34/668/subpart-L/appendix-c": [
+      "[Official source image: ecfr/graphics/ER01NO16.001.png]",
+      "[Official source image: ecfr/graphics/ER01NO16.002.png]"
+    ]
+  }
+}

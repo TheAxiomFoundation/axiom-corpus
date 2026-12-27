@@ -236,3 +236,78 @@ def test_extract_pennsylvania_statutes_from_source_dir_writes_complete_artifacts
     assert records[2].source_path.endswith(
         "/pennsylvania-consolidated-statutes-html/title-72.html"
     )
+
+
+def test_pennsylvania_unconsolidated_section_status():
+    page = """<div class="BodyContainer">
+    <div class="Comment">19710002u301h</div>
+    <p>ARTICLE III</p><p>PERSONAL INCOME TAX</p>
+    <div class="Comment">19710002u301s</div>
+    <p>Section 301. Definitions.--Repealed.</p>
+    <p>(301 repealed July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u302s</div>
+    <p>Section 302. Tax.--If the federal act is repealed, the tax continues.</p>
+    <div class="Comment">19710002u303s</div>
+    <p>Section 303. Expired.</p>
+    <p>Compiler's Note: The former credit ended in 2005.</p>
+    <div class="Comment">19710002u304s</div>
+    <p>Section 304. Rates.--The rate is fixed.</p>
+    <p>(304 repealed July 1, 2030, P.L.149, No.40)</p>
+    <p>Compiler's Note: Former section repealed.</p>
+    <div class="Comment">19710002u305s</div>
+    <p>Section 305. Loans.</p>
+    <p>(305 repealed July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u306s</div>
+    <p>Section 306. Grants.</p>
+    <p>(306 repealed July 7, 2005, P.L.149, No.40, effective immediately)</p>
+    <div class="Comment">19710002u307s</div>
+    <p>Section 307. Refunds.</p>
+    <p>(307 added July 1, 2003, P.L.1, No.1)</p>
+    <p>(307 repealed July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u308s</div>
+    <p>Section 308. This section is hereby repealed.</p>
+    <div class="Comment">19710002u309s</div>
+    <p>Section 309. Loans.--Repealed by Act 40, effective immediately.</p>
+    <div class="Comment">19710002u310s</div>
+    <p>Section 310. Loans.--Repealed, effective immediately.</p>
+    <div class="Comment">19710002u311s</div>
+    <p>Section 311. Loans.</p>
+    <p>(311 repealed and added July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u312s</div>
+    <p>Section 312. Expired.</p>
+    <p>(312 repealed July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u313s</div>
+    <p>Section 313. Repealed laws.</p>
+    <div class="Comment">19710002u314s</div>
+    <p>Section 314. Loans.</p>
+    <p>(314 REPEALED AND ADDED July 7, 2005, P.L.149, No.40)</p>
+    <div class="Comment">19710002u315s</div>
+    <p>Section 315. Loans.</p>
+    <p>(315 REPEALED July 7, 2005, P.L.149, No.40, EFFECTIVE IMMEDIATELY)</p>
+    <div class="Comment">19710002u316s</div>
+    <p>Section 316. Loans.--Expired, effective immediately.</p>
+    <div class="Comment">19710002u302.2s</div>
+    <p>Section 302.2.&nbsp;&nbsp;Imposition of Tax.--(302.2 repealed Aug. 4, 1991, P.L.97, No.22)</p>
+    </div>"""
+    provisions = parse_pennsylvania_unconsolidated_article_html(
+        page, act_year=1971, act_number=2, article=3
+    )
+    _, _, former, tax, expired, rates, loans, grants, refunds, *more = provisions
+    assert loans.status == grants.status == refunds.status == "repealed"
+    assert former.status == "repealed"
+    assert "(301 repealed" in former.body
+    assert expired.status == "expired"
+    assert tax.status is rates.status is None
+    assert {section.display_number: section.status for section in more} == {
+        "308": "repealed",
+        "309": "repealed",
+        "310": "repealed",
+        "311": None,
+        "312": "expired",  # The heading's own label goes before the history.
+        "313": None,
+        "314": None,
+        "315": "repealed",
+        "316": "expired",
+        "302.2": "repealed",  # As the act prints it.
+    }
+    assert more[1].body == "Repealed by Act 40, effective immediately."

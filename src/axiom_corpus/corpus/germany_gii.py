@@ -82,6 +82,7 @@ from axiom_corpus.corpus.coverage import (
     ProvisionCoverageReport,
     compare_provision_coverage,
 )
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import (
     DocumentClass,
     ProvisionRecord,
@@ -95,10 +96,7 @@ GERMAN_GII_SOURCE_FORMAT = "gesetze-im-internet.de-juris-xml"
 GII_BASE_URL = "https://www.gesetze-im-internet.de"
 GII_SOURCE_AUTHORITY = "Bundesministerium der Justiz (juris GmbH)"
 GII_REQUEST_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (compatible; axiom-corpus/0.1; "
-        "+https://axiom-foundation.org; hello@axiom-foundation.org)"
-    ),
+    "User-Agent": OFFICIAL_DOCUMENT_USER_AGENT,
     "Accept": "application/zip,application/octet-stream,*/*;q=0.8",
     "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
 }
@@ -1026,7 +1024,8 @@ def _fetch_zip(url: str, *, timeout: float) -> bytes:
             return response.content
         except requests.RequestException as error:  # pragma: no cover - network path
             last_error = error
-            if attempt == 4:
+            refused = error.response is not None and error.response.status_code in (403, 406)
+            if refused or attempt == 4:
                 break
             time.sleep(min(2**attempt, 10))
     if last_error is not None:  # pragma: no cover - network path

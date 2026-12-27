@@ -29,7 +29,6 @@ DISCOVERED_VIA = (
     "wave6 program-bundle gaps 2026-10-06 (axiom-corpus#780 bundles; group federal, "
     "docs/coverage/program-bundle-gaps-2026-10-06/wave6/federal.csv)"
 )
-IMPERSONATE = {"browser_impersonation": True, "browser_impersonation_direct": True}
 PAGES = {"page_citation_prefix": "page"}
 SINGLE = {"segmentation": "single_block"}
 IRS_BOOK = {"html_content_selector": ".book"}
@@ -1364,7 +1363,6 @@ AGENCY_GUIDANCE = [
         "2023-06-01",
         authority=FNS,
         subtype="policy_memorandum",
-        request=IMPERSONATE,
         download_url="https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-Provisions-in-FRA.pdf",
         note="the FNA page carries no text of its own; it embeds this PDF from the USDA guidance portal; the "
         "memorandum prints 'June __, 2023' (the day is not in the text layer), so expression_date is 2023-06-01",
@@ -1393,7 +1391,6 @@ AGENCY_GUIDANCE = [
         "2026-02-26",
         authority=FNS,
         subtype="policy_memorandum",
-        request=IMPERSONATE,
         bundle_rows=(
             "https://www.fns.usda.gov/snap/work-requirements/policies/waiver-reinstatement",
         ),
@@ -1408,7 +1405,6 @@ AGENCY_GUIDANCE = [
         "2019-03-12",
         authority=FNS,
         subtype="policy_memorandum",
-        request=IMPERSONATE,
     ),
     agency(
         "fns/wic/food-packages",
@@ -1440,7 +1436,6 @@ def ssa(
         source_format=fmt,
         expression_date=expression_date,
         extraction=extraction if extraction is not None else (PAGES if fmt == "pdf" else None),
-        request=IMPERSONATE,
         metadata={"document_subtype": subtype},
     )
 
@@ -1777,13 +1772,6 @@ def manifest_entry(doc: Doc, family: Family) -> dict[str, Any]:
     metadata["run_note"] = RUN_NOTE
     if doc.bundle_rows:
         metadata["bundle_addresses"] = list(doc.bundle_rows)
-    if doc.request and doc.request.get("browser_impersonation"):
-        metadata["access_note"] = (
-            "fetched with the chrome120 browser_impersonation request option, which a run note already "
-            "documents for this publisher (www.ssa.gov: docs/ingest-runs/2026-07-05-ssa-cola-2026.md; "
-            "www.usda.gov guidance portal: docs/ingest-runs/2026-09-13-federal-guidance-layer.md); "
-            "TLS verified; no challenge solved"
-        )
     entry["metadata"] = metadata
     return entry
 

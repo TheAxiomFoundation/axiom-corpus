@@ -106,9 +106,9 @@ gh workflow run activate-release.yml \
 ```
 
 The second run previews again, then waits for a reviewer to approve the
-`release-activation` deployment. Don't run `scripts/activate_release.py` or
-`publish_corpus.py --activate` by hand instead: neither waits for that reviewer or
-runs the activation gate (`scripts/check_release_gate.py`).
+`release-activation` deployment. Don't run `scripts/activate_release.py` by
+hand instead: it doesn't wait for that reviewer or run the activation gate
+(`scripts/check_release_gate.py`).
 
 Serving follows the per-scope map; only the pairs this release carries move, and
 each takeover is recorded in `corpus.scope_activation_history`.

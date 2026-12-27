@@ -22,7 +22,7 @@ Four scopes, all jurisdiction ``us``, document_class ``guidance``:
   ASPE page, and ACF LIHEAP IM 2026-01 with its FPG and state median income tables.
 
 Publishers: www.fna.usda.gov (the FNS site since the 2026-06-01 rename; memo pages embed
-their PDF from the USDA guidance portal, which serves only browser-impersonated clients),
+their PDF from the USDA guidance portal),
 www.govinfo.gov for Federal Register notices, www.cms.gov, acf.gov and aspe.hhs.gov.
 No mirror or archived copy is used.
 
@@ -36,7 +36,7 @@ docs/ingest-runs/2026-09-15-ssi-liheap-medicare.md) shares the helpers:
   the Model Plan Reference Guide and the OMB 0970-0075 Model Plan template). acf.gov
   answered the plain client with an AWS WAF challenge (HTTP 202, empty body,
   ``x-amzn-waf-action: challenge``) on 2026-09-15 and served a chrome120 TLS
-  fingerprint, so the documents are fetched with browser impersonation.
+  fingerprint.
 
 The wave-5 ``ssi-cfr-416-appendix-k`` family (``2026-09-15-title-20-part-416-appendix-k``,
 the Appendix to Subpart K of 20 CFR part 416 as an official document from the eCFR
@@ -63,11 +63,9 @@ FNA = "https://www.fna.usda.gov"
 PORTAL = "https://www.usda.gov/sites/default/files/guidance-documents/"
 FNA_AUTHORITY = "USDA Food and Nutrition Service (Food and Nutrition Administration since 2026-06-01)"
 GOVINFO_SUFFIX = " via U.S. Government Publishing Office"
-IMPERSONATE = {"browser_impersonation": True, "browser_impersonation_direct": True}
 PORTAL_NOTE = (
     "The FNA page carries only an embedded PDF from the USDA guidance portal "
-    "(www.usda.gov/sites/default/files/guidance-documents/), which answers HTTP 403 to plain clients and "
-    "serves the file to a browser-impersonated client; downloaded with browser impersonation."
+    "(www.usda.gov/sites/default/files/guidance-documents/)."
 )
 
 
@@ -214,16 +212,13 @@ def build_snap() -> list[dict[str, Any]]:
     for sid, page, fn, date, title, subtype, elements, meta in SNAP_PORTAL_MEMOS:
         docs.append(doc(
             sid, title, FNA + page, f"{SNAP_GROUP}/{sid}", date, source_format="pdf",
-            download_url=PORTAL + fn, request=IMPERSONATE,
+            download_url=PORTAL + fn,
             metadata={**SNAP_META, "document_subtype": subtype, "memo_date": date, "closure_elements": elements,
                       "index_url": SNAP_INDEX, "access_note": PORTAL_NOTE, **meta},
         ))
     for sid, page, path, fmt, date, title, subtype, elements, meta in SNAP_FNA_FILES:
         docs.append(doc(
             sid, title, FNA + page, f"{SNAP_GROUP}/{sid}", date, source_format=fmt, download_url=FNA + path,
-            # www.fna.usda.gov served the files to a plain client on 2026-09-13; the option only
-            # enables the extractor's browser fallback if the Akamai front door starts rejecting it.
-            request={"browser_impersonation": True},
             metadata={**SNAP_META, "document_subtype": subtype, "closure_elements": elements, "index_url": FNA + page, **meta},
         ))
     return docs
@@ -276,7 +271,7 @@ def build_wic() -> list[dict[str, Any]]:
                                 "'GCl \\4 1918'); every page is re-read with OCR")
         docs.append(doc(
             f"us-fns-wic-guidance-{slug}", title, FNA + page, f"{WIC_GROUP}/guidance/{slug}", date,
-            source_format="pdf", download_url=PORTAL + fn, request=IMPERSONATE, extraction=extraction, metadata=meta,
+            source_format="pdf", download_url=PORTAL + fn, extraction=extraction, metadata=meta,
         ))
     return docs
 
@@ -434,9 +429,7 @@ MODEL_PLAN_VERSION = "2026-09-15-liheap-model-plan"
 AT_INDEX = "https://acf.gov/ocs/resource/liheap-action-transmittals"
 ACF_ACCESS_NOTE = (
     "acf.gov answered the plain corpus client with an AWS WAF challenge (HTTP 202, empty body, "
-    "x-amzn-waf-action: challenge) on 2026-09-15, one probe each way; a chrome120 TLS fingerprint was served "
-    "(fingerprint-only wall, no CAPTCHA or JavaScript challenge solved, TLS verification on), so the family is "
-    "fetched with browser impersonation; the same host served the plain client on 2026-09-13"
+    "x-amzn-waf-action: challenge) on 2026-09-15. The same host served the plain client on 2026-09-13."
 )
 # (at number, page slug, AT pdf, date, fiscal year, attachments [(slug, file, title, format, pages)])
 MODEL_PLAN_TRANSMITTALS = [
@@ -494,7 +487,7 @@ def build_liheap_model_plan() -> list[dict[str, Any]]:
         }
         docs.append(doc(
             f"us-acf-ocs-liheap-at-{at['at']}", f"LIHEAP-AT-{at['at']}: {at['page_title']} (page)",
-            at["page"], group, at["date"], request=IMPERSONATE, source_as_of=WAVE5_AS_OF,
+            at["page"], group, at["date"], source_as_of=WAVE5_AS_OF,
             metadata={**common, "document_subtype": "action_transmittal_page"},
         ))
         file_name, pages = at["transmittal"]
@@ -503,7 +496,7 @@ def build_liheap_model_plan() -> list[dict[str, Any]]:
             f"LIHEAP-AT-{at['at']}: Model Plan Application for LIHEAP Funding for Federal Fiscal Year {at['fiscal_year']} (transmittal)",
             at["page"], f"{group}/transmittal", at["date"], source_format="pdf",
             download_url=f"https://acf.gov/sites/default/files/documents/ocs/{file_name}",
-            request=IMPERSONATE, source_as_of=WAVE5_AS_OF,
+            source_as_of=WAVE5_AS_OF,
             metadata={**common, "document_subtype": "action_transmittal", "pdf_page_count": pages,
                       "expression_date_note": f"the transmittal's printed DATE line, {at['date']}"},
         ))
@@ -518,7 +511,7 @@ def build_liheap_model_plan() -> list[dict[str, Any]]:
                 f"us-acf-ocs-liheap-at-{at['at']}-{slug}", f"LIHEAP-AT-{at['at']} {title}",
                 at["page"], f"{group}/{slug}", at["date"], source_format=fmt,
                 download_url=f"https://acf.gov/sites/default/files/documents/ocs/{file_name}",
-                request=IMPERSONATE, source_as_of=WAVE5_AS_OF, metadata=meta,
+                source_as_of=WAVE5_AS_OF, metadata=meta,
             ))
     return docs
 
@@ -577,7 +570,7 @@ FAMILIES = {
              "2026-09-13 closure run (needs-closure-2026-09-11 snap_g09-g12, g15): the FY 2026 COLA memorandum, the FY 2026 "
              "state SUA table, the FY 2026 quarterly ABAWD waiver status lists, the June 2026 BBCE chart and the OBBB "
              "implementation memoranda and Q&As not yet held, all from www.fna.usda.gov (the publisher's front door answered "
-             "HTTP 200 on 2026-09-13; memo PDFs from the USDA guidance portal with browser impersonation). The State Options "
+             "HTTP 200 on 2026-09-13; memo PDFs from the USDA guidance portal). The State Options "
              "Report (snap_g16) stays out under the forbidden-sources policy."),
     "wic": ("us-wic-fns-guidance-documents-2026-09-13.yaml", WIC_VERSION, build_wic, "wic-agent-queue.yaml",
             "guidance_documents_scope", ["wic_g04", "wic_g07", "wic_g08"],
@@ -604,7 +597,7 @@ FAMILIES = {
                           "action transmittals from the ACF OCS action-transmittal index, each with its OLDC cloning "
                           "instructions, Model Plan Reference Guide and OMB 0970-0075 Model Plan template (10 documents). "
                           "acf.gov fronted an AWS WAF challenge to the plain client on 2026-09-15 (HTTP 202, empty body) and "
-                          "served a chrome120 TLS fingerprint; fetched with browser impersonation, TLS verification on."),
+                          "served a chrome120 TLS fingerprint."),
 }
 # Families whose scope record goes on a named federal row rather than the first ``us`` row.
 QUEUE_ROW_NAMES: dict[str, str] = {}

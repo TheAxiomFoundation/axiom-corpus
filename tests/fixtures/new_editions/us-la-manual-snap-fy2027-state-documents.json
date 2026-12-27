@@ -1,0 +1,117 @@
+{
+  "scope": "us-la/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-la-manual-snap-fy2027-state-documents.yaml",
+  "rows": 93,
+  "provisions_sha256": "02652ce59501d420db9870a62ff191f02386a85d0e542ec7372d603f00afb084",
+  "inventory_sha256": "f8ed30a5808671458661e2c204c37b8abef0b700b0bf24107f3d87a97393819a",
+  "coverage_sha256": "ade181a13adbfab3bb6ff8c48a6327ec8672728bc344e8e37810102463a2396f",
+  "expect": {
+    "us-la-dcfs-b-640-snap-income-limits-399187--edition-2026-10": {
+      "gross-income-eligibility-standard": [
+        "is 130% of the non-farm federal income poverty level",
+        "HH Size Monthly Income 1 $1,729.00 2 $2,345.00 3 $2,960.00 4 $3,575.00 5 $4,191.00 6 $4,806.00 7 $5,421.00 8 $6,037.00 Each additional member + $616.00",
+        "Household Size BBCE Monthly Income 1 $2,660.00 2 $3,607.00 3 $4,554.00 4 $5,500.00 5 $6,447.00 6 $7,394.00 7 $8,340.00 8 $9,287.00 Each Additional Member + $947.00"
+      ],
+      "net-income-eligibility-standard": [
+        "Household Size Maximum Net Monthly Income 1 $1,330.00 2 $1,804.00 3 $2,277.00 4 $2,750.00 5 $3,224.00 6 $3,697.00 7 $4,170.00 8 $4,644.00 Each Additional Member + $474.00",
+        "over the net income limit are not eligible to receive benefits."
+      ],
+      "separate-household-status": [
+        "HH Size 165% Monthly Income Limits 1 $2,195.00 2 $2,976.00 3 $3,757.00 4 $4,538.00 5 $5,319.00 6 $6,100.00 7 $6,881.00 8 $7,662.00 Each additional member + $781.00"
+      ],
+      "procedures": [
+        "(WEEKLY/BIWEEKLY/SEMI-MONTHLY): LITE WILL ADD ALL PAY ENTERED, ROUND, DIVIDE BY NUMBER OF ENTRIES, ROUND, APPLY CONVERSION FACTOR, AND ROUND."
+      ]
+    },
+    "us-la-dcfs-b-650-snap-deductions-398997--edition-2026-10": {
+      "b-651-1-po": [
+        "Allow an earned income deduction of 20% of the total countable gross earned income for the household."
+      ],
+      "b-652-po": [
+        "• 1 to 3 household members – $217 • 4 household members – $229 • 5 household members – $268 • 6 or more household members – $308"
+      ],
+      "b-653-3-po": [
+        "has verified allowable medical expenses of at least $35.01. The SMD is $161 a month per household.",
+        "$196 standard medical expense threshold minus $35 equals the $161 SMD."
+      ],
+      "b-654-1-po": [
+        "Allow a standard utility allowance (SUA) of $478.00 for SNAP households which have primary heating or cooling costs separate from their rent or mortgage.",
+        "must incur heating or cooling costs in order to receive the SUA."
+      ],
+      "b-654-2-po": [
+        "Allow a basic utility allowance (BUA) of $267.00 for SNAP households that incur utility expenses"
+      ],
+      "b-654-3-po": [
+        "allow the telephone standard of $79.00 for one telephone, regardless of type.",
+        "is included in the cost of the rent."
+      ],
+      "b-654-4-po": [
+        "do not include heating or cooling costs. BUA A SNAP household rents their residence, all utilities except the telephone are included in the rent. The household has a telephone. Telephone",
+        "pays rent only. None"
+      ],
+      "b-654-6-po": [
+        "The homeless shelter deduction is $205.66 per month.",
+        "will receive the homeless shelter deduction of $198.99."
+      ],
+      "b-656-po": [
+        "will be allowed as a deduction when determining net income eligibility and benefit level."
+      ],
+      "b-654-pr": [
+        "Deduct monthly shelter costs that exceed 50% of the income remaining after all other deductions have been allowed. The maximum shelter deduction is $769.00.",
+        "the BUA amount of $258.00 must be entered"
+      ],
+      "b-656-pr": [
+        "April 2021 $1000 $ 500 May 2021 $ 500 None June 2021 $1500 $1000 July 2021 $ 200 None August 2021 $ 0 None September 2021 $ 300 None"
+      ]
+    },
+    "us-la-dcfs-b-1020-snap-whose-resources-are-considered-398825--edition-2026-10": {
+      "b-1022-po": [
+        "If the household is determined to be BBCE as defined in E-280-SNAP, the household’s resources reported must *** be counted."
+      ],
+      "b-1021-pr": [
+        "resources are $3000 or less."
+      ],
+      "b-1022-pr": [
+        "are counted for eligibility determination purposes. Resource questions *** must be cleared",
+        "non-cash TANF/MOU services."
+      ]
+    },
+    "us-la-dcfs-b-1030-snap-resource-limits-398860--edition-2026-10": {
+      "document-1": [
+        "• $4,750 for households which include at least one member age 60 or over or a member who is disabled. • $3,000 for all other households. ***"
+      ]
+    },
+    "us-la-dcfs-b-1060-snap-verification-of-resources-398817--edition-2026-10": {
+      "document-1": [
+        "Verify all resources for BBCE and non-BBCE households at certification, simplified report, and redetermination.",
+        "resources of more than $3,000,"
+      ]
+    },
+    "us-la-dcfs-c-0920-snap-benefit-amount-398707--edition-2026-10": {
+      "document-1": [
+        "The minimum ongoing benefit amount for one and two person households is $25."
+      ]
+    },
+    "us-la-dcfs-j-0311-snap-basis-of-issuance-1-10-399081--edition-2026-10": {
+      "page-1": [
+        "48 States & DC October 1, 2026 Reduction Amt: 30%",
+        "0 - 0 306 562 808 1023 1217 1463 1616 1841 2066 2291 1 - 3 305 561 807 1022 1216 1462 1615 1840 2065 2290"
+      ],
+      "page-19": [
+        "2194 - 2196 25 25 149 364 558 804 957 1182 1407 1632 2197 - 2200 | 25 148 363 557 803 956 1181 1406 1631"
+      ],
+      "page-24": [
+        "2691 - 2693 | 25 | 215 409 655 808 1033 1258 1483"
+      ],
+      "page-26": [
+        "2974 - 2976 | 25 | 130 324 570 723 948 1173 1398 2977 - 2980 | | | 129 323 569 722 947 1172 1397"
+      ],
+      "page-30": [
+        "3404 - 3406 | | | 1 195 441 594 819 1044 1269 3407 - 3410 | | | | 194 440 593 818 1043 1268"
+      ],
+      "page-43": [
+        "5004 - 5006 | | | | | | 114 339 564 789 43"
+      ]
+    }
+  }
+}

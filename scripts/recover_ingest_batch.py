@@ -27,6 +27,7 @@ from axiom_corpus.corpus.ecfr import EcfrPartTarget, iter_ecfr_title_provisions
 from axiom_corpus.corpus.ingest_manifests import build_ingest_manifest, default_ingest_manifest_path
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_paths, require_materialized
+from axiom_corpus.corpus.successors import refuse_base_writes, write_recovery_report
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
@@ -267,7 +268,9 @@ def _ecfr_paragraph_records(
             continue
         anchors = generate_anchors_for_provision(section)
         requested = [
-            target for target in (target_paths or []) if target.startswith(section.citation_path + "/")
+            target
+            for target in (target_paths or [])
+            if target.startswith(section.citation_path + "/")
         ]
         by_path = {anchor.citation_path: anchor for anchor in anchors}
         # A lowercase alpha top-level label can be read as a roman child by the
@@ -372,7 +375,9 @@ def _plan_document_id(path: Path, document_ids: set[str]) -> str | None:
         document_id = "release-scope-us-guidance-2026-05-02-irs-rev-proc-2025-32"
     if document_id in document_ids:
         return document_id
-    matches = [candidate for candidate in document_ids if candidate.replace("/", "_") == document_id]
+    matches = [
+        candidate for candidate in document_ids if candidate.replace("/", "_") == document_id
+    ]
     if len(matches) > 1:
         raise ValueError(f"ambiguous fetch-safe document id {document_id}: {matches}")
     return matches[0] if matches else None
@@ -457,13 +462,23 @@ def _targeted_state_html(
         target, str(provenance["url"]), source_key, "html", str(provenance["sha256"]), metadata
     )
     record = ProvisionRecord(
-        id=deterministic_provision_id(target), jurisdiction=str(entry["jurisdiction"]),
-        document_class=str(entry["document_class"]), citation_path=target, body=text,
-        citation_label=label, version=str(entry["proposed_version"]),
-        source_url=str(provenance["url"]), source_path=source_key,
-        source_id=str(entry["document_id"]), source_format="html",
-        source_as_of="2026-07-13", expression_date="2026-07-13", level=2,
-        ordinal=1, kind="section", metadata=metadata,
+        id=deterministic_provision_id(target),
+        jurisdiction=str(entry["jurisdiction"]),
+        document_class=str(entry["document_class"]),
+        citation_path=target,
+        body=text,
+        citation_label=label,
+        version=str(entry["proposed_version"]),
+        source_url=str(provenance["url"]),
+        source_path=source_key,
+        source_id=str(entry["document_id"]),
+        source_format="html",
+        source_as_of="2026-07-13",
+        expression_date="2026-07-13",
+        level=2,
+        ordinal=1,
+        kind="section",
+        metadata=metadata,
     )
     return [item], [record]
 
@@ -586,9 +601,7 @@ def _targeted_multi_section_html(
     for section_path in section_paths:
         label = section_path.rsplit("/", 1)[-1]
         pattern = re.compile(rf"^§+\s*{re.escape(label)}(?:\.|\s)", re.I)
-        matches = [
-            (start, heading) for start, heading in heading_starts if pattern.search(heading)
-        ]
+        matches = [(start, heading) for start, heading in heading_starts if pattern.search(heading)]
         if not matches:
             raise ValueError(f"state statute page does not contain declared section {label}")
         if len(matches) > 1:
@@ -610,15 +623,27 @@ def _targeted_multi_section_html(
         metadata = dict(common_metadata)
         if record_selection is not None:
             metadata["version_selection"] = record_selection
-        records.append(ProvisionRecord(
-            id=deterministic_provision_id(section_path), jurisdiction=str(entry["jurisdiction"]),
-            document_class=str(entry["document_class"]), citation_path=section_path,
-            body=text[start:end].strip(), citation_label=label,
-            version=str(entry["proposed_version"]), source_url=str(provenance["url"]),
-            source_path=source_key, source_id=str(entry["document_id"]), source_format="html",
-            source_as_of="2026-07-13", expression_date="2026-07-13", level=2,
-            ordinal=index + 1, kind="section", metadata=metadata,
-        ))
+        records.append(
+            ProvisionRecord(
+                id=deterministic_provision_id(section_path),
+                jurisdiction=str(entry["jurisdiction"]),
+                document_class=str(entry["document_class"]),
+                citation_path=section_path,
+                body=text[start:end].strip(),
+                citation_label=label,
+                version=str(entry["proposed_version"]),
+                source_url=str(provenance["url"]),
+                source_path=source_key,
+                source_id=str(entry["document_id"]),
+                source_format="html",
+                source_as_of="2026-07-13",
+                expression_date="2026-07-13",
+                level=2,
+                ordinal=index + 1,
+                kind="section",
+                metadata=metadata,
+            )
+        )
     records.extend(_ecfr_paragraph_records(records, targets))
     paths = {row.citation_path for row in records}
     by_section = {row.citation_path: row for row in records if row.kind == "section"}
@@ -634,20 +659,35 @@ def _targeted_multi_section_html(
             continue
         following = re.search(r"\s\([A-Za-z]\d*\)\s+", (parent.body or "")[match.end() :])
         end = match.end() + following.start() if following else len(parent.body or "")
-        records.append(replace(
-            parent, id=deterministic_provision_id(target), citation_path=target,
-            body=(parent.body or "")[match.start():end].strip(), citation_label=label,
-            parent_citation_path=parent_path, parent_id=parent.id, level=parent.level + 1,
-            ordinal=len(records) + 1, kind="paragraph",
-        ))
+        records.append(
+            replace(
+                parent,
+                id=deterministic_provision_id(target),
+                citation_path=target,
+                body=(parent.body or "")[match.start() : end].strip(),
+                citation_label=label,
+                parent_citation_path=parent_path,
+                parent_id=parent.id,
+                level=parent.level + 1,
+                ordinal=len(records) + 1,
+                kind="paragraph",
+            )
+        )
         paths.add(target)
     if not all(target in paths for target in targets):
         missing = [target for target in targets if target not in paths]
         raise ValueError(f"state statute paragraph extraction missed declared targets: {missing}")
-    items = [SourceInventoryItem(
-        row.citation_path, str(provenance["url"]), source_key, "html",
-        str(provenance["sha256"]), row.metadata,
-    ) for row in records]
+    items = [
+        SourceInventoryItem(
+            row.citation_path,
+            str(provenance["url"]),
+            source_key,
+            "html",
+            str(provenance["sha256"]),
+            row.metadata,
+        )
+        for row in records
+    ]
     return items, records
 
 
@@ -729,9 +769,7 @@ def _generic(
     extract_data = data
     if source_format == "html":
         decoded = data.decode("utf-8-sig", errors="replace")
-        visible = BeautifulSoup(decoded, "lxml").get_text(
-            " ", strip=True
-        )
+        visible = BeautifulSoup(decoded, "lxml").get_text(" ", strip=True)
         if len(visible) < 200 or "enable JavaScript" in visible:
             raise ValueError(
                 "unrecoverable: official response is an application shell with no legal text"
@@ -777,6 +815,7 @@ def _generic(
         source_format=source_format,
         source_as_of="2026-07-13",
         expression_date="2026-07-13",
+        language=entry.get("language"),
         metadata={"fetched_at": provenance["fetched_at"], "recovery_parser": parser},
     )
     blocks = _extract_blocks(
@@ -863,32 +902,44 @@ def _assembled_html_pages(
             "recovery_parser": entry["parser"],
             "role": page["role"],
         }
-        items.append(SourceInventoryItem(
-            citation, str(page["source_url"]), source_key, "html",
-            str(provenance["sha256"]), metadata,
-        ))
-        records.append(ProvisionRecord(
-            id=deterministic_provision_id(citation),
-            jurisdiction=str(entry["jurisdiction"]),
-            document_class=str(entry["document_class"]),
-            citation_path=citation,
-            body=body,
-            citation_label=str(page["section_identifier"]),
-            version=str(entry["proposed_version"]),
-            source_url=str(page["source_url"]),
-            source_path=source_key,
-            source_id=f"az-des-faa5-{safe_segment(str(page['name']))}",
-            source_format="html",
-            source_as_of="2025-10-30",
-            expression_date="2025-10-30",
-            level=citation.count("/") - 1,
-            ordinal=ordinal,
-            kind="section",
-            metadata=metadata,
-        ))
+        items.append(
+            SourceInventoryItem(
+                citation,
+                str(page["source_url"]),
+                source_key,
+                "html",
+                str(provenance["sha256"]),
+                metadata,
+            )
+        )
+        records.append(
+            ProvisionRecord(
+                id=deterministic_provision_id(citation),
+                jurisdiction=str(entry["jurisdiction"]),
+                document_class=str(entry["document_class"]),
+                citation_path=citation,
+                body=body,
+                citation_label=str(page["section_identifier"]),
+                version=str(entry["proposed_version"]),
+                source_url=str(page["source_url"]),
+                source_path=source_key,
+                source_id=f"az-des-faa5-{safe_segment(str(page['name']))}",
+                source_format="html",
+                source_as_of="2025-10-30",
+                expression_date="2025-10-30",
+                level=citation.count("/") - 1,
+                ordinal=ordinal,
+                kind="section",
+                metadata=metadata,
+            )
+        )
     if by_citation:
         raise ValueError(f"assembled HTML provenance pages lack markers: {sorted(by_citation)}")
     return items, records
+
+
+def _names_a_page(citation_path: str) -> bool:
+    return re.fullmatch(r"page-\d+", citation_path.rsplit("/", 1)[-1]) is not None
 
 
 def _materialize_planned_targets(
@@ -896,41 +947,37 @@ def _materialize_planned_targets(
     items: list[SourceInventoryItem],
     records: list[ProvisionRecord],
 ) -> tuple[list[SourceInventoryItem], list[ProvisionRecord]]:
-    """Emit exact RuleSpec paths only when the parsed source proves the target exists."""
+    """Copy planned pages to their exact paths; refuse a planned section.
+
+    The extractor behind ``_generic`` returns a PDF's pages, or the text between a web
+    page's headings. Neither is a section. This step used to file the first row that
+    printed a section's number as that section, so a rule's amendment history, a list of
+    section numbers or one page of a longer section became the law of the citation
+    (axiom-corpus#594).
+    """
     targets = list(entry.get("covers_citation_paths") or [])
     if not targets:
         return items, records
     existing = {record.citation_path for record in records}
+    planned = [target for target in targets if target not in existing]
+    sections = [target for target in planned if not _names_a_page(target)]
+    if sections:
+        raise ValueError(
+            "the document reader returns pages and blocks, not the planned section "
+            f"{', '.join(sections)}: extract sections with an official-documents manifest "
+            "(segmentation: labeled_sections)"
+        )
     source_item = items[0]
     aliases: list[ProvisionRecord] = []
     alias_items: list[SourceInventoryItem] = []
-    for target in targets:
-        if target in existing:
-            continue
+    for target in planned:
         label = target.rsplit("/", 1)[-1]
-        candidates: list[ProvisionRecord]
-        if label.startswith("page-"):
-            candidates = [
-                record
-                for record in records
-                if record.citation_path.rsplit("/", 1)[-1] == label
-            ]
-        else:
-            printed = label.replace("-", "[:-]")
-            pattern = re.compile(rf"(?<![\w.])(?:§\s*)?{printed}(?![\w.])", re.I)
-            candidates = [record for record in records if pattern.search(record.body or "")]
-            heading_candidates = [
-                record
-                for record in candidates
-                if re.search(rf"(?:§\s*)?{printed}\b", (record.body or "")[:500], re.I)
-            ]
-            if heading_candidates:
-                candidates = heading_candidates
-        if not candidates:
-            raise ValueError(f"parsed source does not print planned citation label {label}")
-        # A compiled PDF may repeat a heading on continuation pages.  The first
-        # heading-bearing page is the canonical start and is retained whole.
-        source = candidates[0]
+        source = next(
+            (record for record in records if record.citation_path.rsplit("/", 1)[-1] == label),
+            None,
+        )
+        if source is None:
+            raise ValueError(f"parsed source has no planned page {label}")
         parent_path = target.rsplit("/", 1)[0]
         metadata = dict(source.metadata or {})
         metadata["recovery_target_alias"] = True
@@ -943,7 +990,7 @@ def _materialize_planned_targets(
             parent_id=deterministic_provision_id(parent_path),
             level=target.count("/") - 1,
             ordinal=len(records) + len(aliases) + 1,
-            kind="section" if not label.startswith("page-") else "page",
+            kind="page",
             metadata=metadata,
         )
         aliases.append(alias)
@@ -1106,9 +1153,7 @@ def _parse(
     if parser == "usc:uslm-xml":
         xml = decode_uslm_bytes(data)
         if "uslm" not in xml[:2000].lower():
-            raise ValueError(
-                "unrecoverable: official response is XHTML, not a USLM title snapshot"
-            )
+            raise ValueError("unrecoverable: official response is XHTML, not a USLM title snapshot")
         usc_title: int | None = (
             int(str(entry["document_id"]).removeprefix("uscode-title-"))
             if str(entry["document_id"]).startswith("uscode-title-")
@@ -1147,6 +1192,34 @@ def main() -> int:
     plan_documents = plan.get("documents") if isinstance(plan, dict) else plan
     if not isinstance(plan_documents, list):
         raise ValueError("recovery plan must be a list or an object with a documents list")
+    store = CorpusArtifactStore(BASE)
+    placed: dict[str, ScopeKey] = {}
+    destinations: dict[ScopeKey, tuple[Path, ...]] = {}
+    for entry in plan_documents:
+        try:
+            scope = (
+                str(entry["jurisdiction"]),
+                str(entry["document_class"]),
+                str(entry["proposed_version"]),
+            )
+            if not all(names_a_file(part) for part in scope):
+                continue
+            destinations[scope] = (
+                store.source_path(*scope, ""),
+                store.inventory_path(*scope),
+                store.provisions_path(*scope),
+            )
+        except KeyError, ValueError:
+            # Unplaceable entries are reported as unparsed in the processing loop.
+            continue
+        placed[str(entry["document_id"])] = scope
+    refuse_base_writes(
+        BASE,
+        destinations,
+        checkouts=[REPO],
+        ingest_manifests=REPO / ".axiom/ingest-manifests",
+        report=REPORT,
+    )
     entries = {str(row["document_id"]): row for row in plan_documents}
     previous_results = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     previous_summary = previous_results.get("_summary", {})
@@ -1154,8 +1227,7 @@ def main() -> int:
     previously_parsed = {
         key
         for key, value in previous_results.items()
-        if not key.startswith("_")
-        and value.get("parsed") is True
+        if not key.startswith("_") and value.get("parsed") is True
     }
     files: dict[str, Path] = {}
     only_document_id = os.environ.get("AXIOM_RECOVERY_ONLY_DOCUMENT_ID")
@@ -1183,7 +1255,6 @@ def main() -> int:
     for document_id in files:
         assert_ecfr_recovery_supported(entries[document_id], base=BASE)
 
-    store = CorpusArtifactStore(BASE)
     # Fetch, before the first write, what this run may read from each scope it
     # writes into (no-op without locks): the scope's sources directory, which
     # is listed into its ingest manifest, and the inventory and provisions
@@ -1191,42 +1262,13 @@ def main() -> int:
     # (an assembled replacement whose marked rows come back rewrites the scope
     # instead), which is known only after the first write, so every written
     # scope gets all three. An unfetched scope would read as empty. The scope
-    # is derived as the loop below derives it. An entry with a missing scope
-    # part, or one the store rejects as an unsafe path segment, fails there, is
-    # recorded as unparsed and writes nothing, so it is skipped here rather
-    # than aborting the batch (the appendix check above still refuses an eCFR
-    # entry like that).
-    written: set[ScopeKey] = set()
-    for document_id in files:
-        if document_id in previously_parsed and document_id not in REPROCESS:
-            continue
-        entry = entries[document_id]
-        try:
-            written.add(
-                (
-                    str(entry["jurisdiction"]),
-                    str(entry["document_class"]),
-                    str(entry["proposed_version"]),
-                )
-            )
-        except KeyError:
-            continue
-    preflight: list[Path] = []
-    for scope in sorted(written):
-        if not all(names_a_file(part) for part in scope):
-            # The store takes a NUL or a lone surrogate, but no file can be
-            # named with one: the loop's first write fails and records the
-            # entry as unparsed.
-            continue
-        try:
-            scope_paths = (
-                store.source_path(*scope, ""),
-                store.inventory_path(*scope),
-                store.provisions_path(*scope),
-            )
-        except ValueError:
-            continue
-        preflight.extend(path.absolute() for path in scope_paths)
+    # was checked for every plan entry, including any prior success we reuse.
+    written = {
+        placed[doc]
+        for doc in files
+        if doc in placed and (doc not in previously_parsed or doc in REPROCESS)
+    }
+    preflight = [path.absolute() for scope in sorted(written) for path in destinations[scope]]
     ensure_corpus_paths(preflight, repo=REPO)
     # The final reconciliation reads every provisions file and retained page in
     # the corpus (_all_ingested_citation_paths). Fetch them now too: a fetch that
@@ -1322,8 +1364,7 @@ def main() -> int:
         if inventory_path.exists() and not replace_scope:
             inventory_payload = json.loads(inventory_path.read_text())
             existing_items = [
-                SourceInventoryItem.from_mapping(row)
-                for row in inventory_payload.get("items", [])
+                SourceInventoryItem.from_mapping(row) for row in inventory_payload.get("items", [])
             ]
         if provisions_path.exists() and not replace_scope:
             existing_records = [
@@ -1343,7 +1384,9 @@ def main() -> int:
         records = existing_records + [
             row for row in records if row.citation_path not in existing_record_paths
         ]
-        items = existing_items + [row for row in items if row.citation_path not in existing_item_paths]
+        items = existing_items + [
+            row for row in items if row.citation_path not in existing_item_paths
+        ]
         store.write_inventory(inventory_path, items)
         store.write_provisions(provisions_path, records)
         coverage = compare_provision_coverage(
@@ -1529,8 +1572,7 @@ def main() -> int:
             ),
             "explicit_documented_exclusions": exclusions,
             "all_exclusions_have_citations_reasons_and_tracking": all(
-                row["citations"] and row["reason"] and row["tracking_issue"]
-                for row in exclusions
+                row["citations"] and row["reason"] and row["tracking_issue"] for row in exclusions
             ),
             "parse_failures_reviewed": True,
             "ready_to_sign": (
@@ -1544,7 +1586,7 @@ def main() -> int:
             ),
         },
     }
-    REPORT.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
+    write_recovery_report(REPORT, results)
     print(
         json.dumps(
             {

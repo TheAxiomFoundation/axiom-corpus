@@ -1,0 +1,94 @@
+{
+  "scope": "us-nh/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-nh-manual-snap-fy2027-state-documents.yaml",
+  "rows": 32,
+  "provisions_sha256": "e6475d664fb83865bae50e5d6fbe4f38101da6732241562b127ffbc5e0646f65",
+  "inventory_sha256": "5211a2bd5a8398640e592951c65176ef6e2e6953f9d876340270e211557d75ca",
+  "coverage_sha256": "c0991bdb3465c1ffa0744ec3d26e8f7ee21361f2692f49b749b73c47c5d069f0",
+  "expect": {
+    "us-nh-dhhs-sr-26-26": {
+      "release-head": [
+        "BFA SIGNATURE DATE: September 11, 2026",
+        "EFFECTIVE DATE: October 1, 2026"
+      ],
+      "allotments-and-income-limits": [
+        "have been updated as noted below, effective October 1, 2026.",
+        "1 $2,195 $1,729 $1,330 $2,660 $306",
+        "2 $2,976 $2,345 $1,804 $3,607 $562",
+        "3 $3,757 $2,960 $2,277 $4,554 $808",
+        "4 $4,538 $3,575 $2,750 $5,500 $1,023",
+        "5 $5,319 $4,191 $3,224 $6,447 $1,217",
+        "6 $6,100 $4,806 $3,697 $7,394 $1,463",
+        "7 $6,881 $5,421 $4,170 $8,340 $1,616",
+        "8* $7,662 $6,037 $4,644 $9,287 $1,841",
+        "up to HH size 17 Add $781 Add $616 Add $474 Add $947 Add $225",
+        "HH size 18 or more N/A N/A N/A N/A $3,887"
+      ],
+      "minimum-allotment": [
+        "The minimum SNAP allotment for household sizes of 1-2 increased from $24 to $25."
+      ],
+      "resource-limit": [
+        "increased from $4,500 to $4,750.",
+        "remains unchanged at $3,000."
+      ],
+      "standard-utility-allowances": [
+        "Effective October 1, 2026, the Standard Utility Allowances are as follows: Standard Utility Allowance (SUA) 2026-2027 Heating/Cooling (AC) $1,054 Utilities Only $386 Electric Only $225 Telephone Only $40"
+      ],
+      "standard-deduction": [
+        "Effective October 1, 2026, the Standard Deduction is as follows: Household Size Standard Deduction 1-3 $217 4 $229 5 $268 6+ $308"
+      ],
+      "shelter-homeless-and-medical-deductions": [
+        "increased from $744 to $769;",
+        "increased from $199 to $206 and",
+        "remains unchanged at $135."
+      ],
+      "substantial-lottery-or-gambling-winnings": [
+        "increased from $4,500 to $4,750."
+      ],
+      "required-reporting-for-changes-in-household-income": [
+        "increased from $125 to $150."
+      ],
+      "policy-manual-revisions-and-implementation": [
+        "PART 601, TABLE E SNAP Maximum Monthly Income Limits",
+        "PART 601, TABLE I SNAP Deductions",
+        "Policy released in this SR is effective October 1, 2026."
+      ]
+    },
+    "us-nh-dhhs-fsm-601-table-e-snap-maximum-monthly-income-limits-fsm--edition-2026-10": {
+      "release-line": [
+        "SR 26-26 Dated 10/26"
+      ],
+      "income-limits": [
+        "1 $2,195 $1,729 $1,330 $2,660",
+        "2 $2,976 $2,345 $1,804 $3,607",
+        "3 $3,757 $2,960 $2,277 $4,554",
+        "4 $4,538 $3,575 $2,750 $5,500",
+        "5 $5,319 $4,191 $3,224 $6,447",
+        "6 $6,100 $4,806 $3,697 $7,394",
+        "7 $6,881 $5,421 $4,170 $8,340",
+        "8 $7,662 $6,037 $4,644 $9,287",
+        "For each additional person: Add $781 Add $616 Add $474 Add $947"
+      ],
+      "references": [
+        "References: CFR 273.9(a); 7 USC 2014(a) - (c)"
+      ]
+    },
+    "us-nh-dhhs-fsm-601-table-i-snap-deductions-fsm--edition-2026-10": {
+      "release-line": [
+        "SR 26-26 Dated 10/26"
+      ],
+      "deductions": [
+        "Excess Shelter Deduction $769 Homeless Shelter Deduction $206 Medical Expense Deduction $135"
+      ],
+      "utility-standards": [
+        "Heating/Cooling (A/C) $1,054 Utilities-Only $386 Electric-Only $225 Telephone-Only $40"
+      ],
+      "standard-deduction": [
+        "1-3 $217 4 $229 5 $268 6+ $308"
+      ],
+      "references": [
+        "References: He-W 742.02;"
+      ]
+    }
+  }
+}

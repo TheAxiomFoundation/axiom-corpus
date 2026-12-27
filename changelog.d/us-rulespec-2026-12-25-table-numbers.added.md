@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-25-table-numbers`: Colorado Works, Delaware SNAP and Delaware TANF rules with the table and citation numbers that the old rows had lost. The other 909 scopes are those of `us-rulespec-2026-12-25-student-loans`. It is a pin release for rulespec-us and isn't activated.

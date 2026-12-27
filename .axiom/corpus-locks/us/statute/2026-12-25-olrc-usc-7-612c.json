@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-25-olrc-usc-7-612c",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-25-olrc-usc-7-612c.json", "sha256": "c620262d47584b6762573700092cc3b8e82d1b3926d919ffbdbb9a0a3edef504", "size": 325},
+    {"path": "data/corpus/inventory/us/statute/2026-12-25-olrc-usc-7-612c.json", "sha256": "effe59c60945c7efdd3697f4ddc414999a177adf632cee833fcf6d3b1ffc9d8b", "size": 67215},
+    {"path": "data/corpus/provisions/us/statute/2026-12-25-olrc-usc-7-612c.jsonl", "sha256": "b1799444ba3d4aad0ef4cc1d704691db3c5b72610b191102423c35c46d963bc6", "size": 167119},
+    {"path": "data/corpus/sources/us/statute/2026-12-25-olrc-usc-7-612c/official-documents/us-usc-7-612c.html", "sha256": "87b037eec4234a1487fbed6067b2cfa271468c44577f5f7b1b9781d8cb99a856", "size": 124173},
+    {"path": "data/corpus/sources/us/statute/2026-12-25-olrc-usc-7-612c/provenance/us-usc-7-612c.json", "sha256": "8b01b2bc524da9dbda2cbc6c120964dd4bf6cc32b92f205efff76e3fe48f4bfe", "size": 566}
+  ]
+}

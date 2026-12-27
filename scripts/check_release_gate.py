@@ -15,6 +15,11 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any, cast
 
+from axiom_corpus.corpus.activation_predecessors import (
+    clear_record,
+    default_record_path,
+    write_predecessors,
+)
 from axiom_corpus.corpus.releases import LAYER_BASE, LAYER_PRIMARY, parse_release_scope
 from axiom_corpus.corpus.selector_lineage import LineageBaseline
 from axiom_corpus.corpus.source_path_succession import (
@@ -1358,20 +1363,73 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--allow-regression", action="store_true")
     parser.add_argument("--active-state-file", type=Path)
     parser.add_argument("--active-state-output", type=Path)
+    parser.add_argument(
+        "--predecessors-output",
+        type=Path,
+        help=(
+            "Activate mode: record the release each pair serves, for activate_release.py "
+            "--expected-predecessors. Written only when every check passes on the live "
+            "database. In a GitHub Actions job it defaults to a file in RUNNER_TEMP."
+        ),
+    )
     parser.add_argument("--published-artifact", type=Path)
     parser.add_argument("--destination-path")
     return parser
 
 
+def _prepare_outputs(argv: Sequence[str] | None, parser: argparse.ArgumentParser) -> Path | None:
+    """Clear earlier runs' records; return where this run's record belongs.
+
+    Reads only the options it needs, so it runs before the full parser or
+    anything else can exit: a gate run that fails must leave no record behind.
+    """
+    early = argparse.ArgumentParser(add_help=False)
+    early.add_argument("--mode", nargs="?")
+    early.add_argument("--predecessors-output", nargs="?", action="append", default=[])
+    early.add_argument("--active-state-output", nargs="?", action="append", default=[])
+    args, _ = early.parse_known_args(argv)
+    if args.mode == "mirror":
+        return None
+    records = [Path(value) for value in args.predecessors_output if value]
+    if not records and (default := default_record_path()) is not None:
+        records = [default]
+    states = [Path(value) for value in args.active_state_output if value]
+    refusals = []
+    for path in records + states:
+        try:
+            clear_record(path)
+        except ValueError as exc:
+            # A state file of an earlier run is no record, and is written over.
+            if path in records:
+                refusals.append(str(exc))
+    if refusals:
+        raise SystemExit("; ".join(refusals))
+    for option, values in (
+        ("--predecessors-output", args.predecessors_output),
+        ("--active-state-output", args.active_state_output),
+    ):
+        if len(values) > 1 or not all(values):
+            parser.error(f"{option} needs one value, once")
+    record_path = records[0] if records else None
+    if record_path and states and os.path.realpath(record_path) == os.path.realpath(states[0]):
+        parser.error("--active-state-output and the predecessor record name the same file")
+    return record_path
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    record_path = _prepare_outputs(argv, parser)
+    args = parser.parse_args(argv)
     public_key = os.environ.get(RELEASE_OBJECT_PUBLIC_KEY_ENV) or os.environ.get(
         "RELEASE_TRUST_ROOT"
     )
     if not public_key:
         raise SystemExit(f"{RELEASE_OBJECT_PUBLIC_KEY_ENV} (or RELEASE_TRUST_ROOT) is required")
     provider: ActiveStateProvider | None = None
+    judged_rows: list[dict[str, Any]] = []
     if args.mode == "activate":
+        if args.predecessors_output is not None and args.active_state_file is not None:
+            raise SystemExit("--predecessors-output records the live database, not a state file")
         try:
             legacy_public_keys = _legacy_public_keys_from_env(public_key)
         except ValueError as exc:
@@ -1383,6 +1441,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args, public_key, legacy_public_keys=legacy_public_keys
             )
         )
+        live_provider = provider
+
+        def keeping_provider(release_object: Mapping[str, Any]) -> list[dict[str, Any]]:
+            rows = live_provider(release_object)
+            judged_rows.extend(rows)
+            return rows
+
+        provider = keeping_provider
         if args.active_state_output is not None:
             base_provider = provider
 
@@ -1414,7 +1480,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     acknowledged = any(result.warning for result in results)
     if acknowledged:
         print(f"RELEASE_GATE_REGRESSION_ACKNOWLEDGED={args.release}")
-    return 0 if all(result.passed for result in results) else 1
+    if not all(result.passed for result in results):
+        return 1
+    if record_path is not None and args.active_state_file is None:
+        project = _PROJECT_URL_RE.fullmatch(args.supabase_url)
+        assert project is not None  # the live provider refused any other URL
+        try:
+            write_predecessors(
+                record_path,
+                release_object={"release": args.release, "content_sha256": args.content_sha},
+                project_ref=project.group("ref"),
+                preview_rows=judged_rows,
+            )
+        except OSError as exc:
+            raise SystemExit(
+                f"every check passed, but the record could not be written: {exc}"
+            ) from exc
+    return 0
 
 
 if __name__ == "__main__":

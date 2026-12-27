@@ -1,0 +1,25 @@
+# Arkansas Act 123 of 2025, free school breakfast. Run note: docs/ingest-runs/2026-12-25-ar-school-breakfast.md.
+version: 2026-12-25-ar-general-assembly-school-breakfast
+documents:
+- source_id: us-ar-statute-session-laws-2025r-act-123
+  jurisdiction: us-ar
+  document_class: statute
+  title: Arkansas Act 123 of the 2025 Regular Session
+  source_url: https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT123.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-25-ar-general-assembly-school-breakfast/official-documents/us-ar-statute-session-laws-2025r-act-123.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-02-20'
+  citation_path: us-ar/statute/session-laws/2025r/act-123
+  extraction:
+    page_citation_prefix: page
+    amendment_markup: true
+  metadata:
+    primary_source: true
+    source_authority: Arkansas General Assembly
+    document_subtype: session_law
+    edition: Act 123 of the Regular Session (Senate Bill 59, as engrossed S1/30/25 S2/4/25 H2/12/25); approved 2/20/25
+    effective_start: '2025-02-20'
+    expression_date_note: 'Section 5, the emergency clause, puts the act in force on the day of its approval by the Governor. The last page prints APPROVED: 2/20/25. The free breakfast begins with the 2025-2026 school year.'
+    source_sha256: 426534a83c1856ebd499712673dd02e156461dd489923238da9402ea7f9e499d
+    run_note: docs/ingest-runs/2026-12-25-ar-school-breakfast.md

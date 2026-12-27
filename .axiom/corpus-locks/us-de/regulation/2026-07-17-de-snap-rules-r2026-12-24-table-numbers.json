@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "regulation",
+  "version": "2026-07-17-de-snap-rules-r2026-12-24-table-numbers",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers.json", "sha256": "524d8be728fa336ff12775e283afff437a2a2fec96b2b158534bdfe71f5d3c8c", "size": 358},
+    {"path": "data/corpus/inventory/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers.json", "sha256": "455cca7b63632f5939feed70c045577d794f2904c523e4a2d24f22dcd0425744", "size": 406670},
+    {"path": "data/corpus/provisions/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers.jsonl", "sha256": "bfa73cd386eb849e8aef89d0b7986d0971bd9d0120b3c7777182c33d74baa47c", "size": 948554},
+    {"path": "data/corpus/sources/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers/official-documents/de-dhss-dss-9000-food-stamp-program.pdf", "sha256": "0e45cd0cbf010ba459e061b5887c4411e12983153fb08f927d70fb430dede943", "size": 793653}
+  ]
+}

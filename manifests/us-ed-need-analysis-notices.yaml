@@ -1,0 +1,59 @@
+# Federal need analysis notices of the U.S. Department of Education. Run note: docs/ingest-runs/2026-12-25-ed-need-analysis.md.
+version: 2026-12-25-ed-need-analysis
+documents:
+- source_id: fr-2025-10243
+  jurisdiction: us
+  document_class: rulemaking
+  title: Federal Need Analysis Methodology for the 2026–27 Award Year (notice)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2025-06-05/pdf/2025-10243.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/official-documents/fr-2025-10243.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2025-06-05'
+  citation_path: us/rulemaking/federal-register/2025-06-05/2025-10243
+  extraction:
+    page_citation_prefix: page
+    text_replacements:
+      ¥$: −$
+      ¥ $: − $
+  metadata:
+    primary_source: true
+    source_authority: Office of the Federal Register (GPO govinfo edition)
+    issuing_agency: U.S. Department of Education, Federal Student Aid
+    document_subtype: notice
+    federal_register_citation: 90 FR 23922
+    federal_register_document_number: 2025-10243
+    edition: Vol. 90, No. 107, Thursday, June 5, 2025
+    expression_date_note: The notice prints no day from which it applies. It gives the values for award year 2026–27; the date is the day of publication.
+    text_note: The file's font gives the printed minus sign as a yen sign. The reader puts the minus sign back, in the first two lines of the assessment schedule.
+    source_last_modified: '2025-09-22'
+    source_sha256: 86ed5979eab60bc35bd065f7a318f9e159233cdf79d671b2898b3b6b5b6d1b39
+    run_note: docs/ingest-runs/2026-12-25-ed-need-analysis.md
+- source_id: fr-2026-10986
+  jurisdiction: us
+  document_class: rulemaking
+  title: Federal Need Analysis Methodology for the 2027–28 Award Year (notice)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-06-02/pdf/2026-10986.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/official-documents/fr-2026-10986.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-06-02'
+  citation_path: us/rulemaking/federal-register/2026-06-02/2026-10986
+  extraction:
+    page_citation_prefix: page
+    text_replacements:
+      ¥$: −$
+      ¥ $: − $
+  metadata:
+    primary_source: true
+    source_authority: Office of the Federal Register (GPO govinfo edition)
+    issuing_agency: U.S. Department of Education, Federal Student Aid
+    document_subtype: notice
+    federal_register_citation: 91 FR 32959
+    federal_register_document_number: 2026-10986
+    edition: Vol. 91, No. 105, Tuesday, June 2, 2026
+    expression_date_note: The notice prints no day from which it applies. It gives the values for award year 2027–28; the date is the day of publication.
+    text_note: The file's font gives the printed minus sign as a yen sign. The reader puts the minus sign back, in the first two lines of the assessment schedule.
+    source_last_modified: '2026-06-02'
+    source_sha256: 024cb93b8c5d5c33a2898f769a24b070ce04b3e158f1464f1b77b7c98c60bd25
+    run_note: docs/ingest-runs/2026-12-25-ed-need-analysis.md

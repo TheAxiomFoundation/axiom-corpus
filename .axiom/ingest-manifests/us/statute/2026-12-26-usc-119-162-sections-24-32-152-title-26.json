@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-26-usc-119-162-sections-24-32-152-title-26.json",
+      "sha256": "e2189fe7026f9575577c77c249502d0dc00e29fdfe9cdcf31b667b5dde35dead"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-26-usc-119-162-sections-24-32-152-title-26.json",
+      "sha256": "34b77e8e22441881217bef2dce7260c834277d8218a89686b1073c88bb9791bf"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-26-usc-119-162-sections-24-32-152-title-26.jsonl",
+      "sha256": "e5f9421d86966d6176561663cc30bdc3a90ebd352c8e5dfd2ab4983472651e6a"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-26-usc-119-162-sections-24-32-152-title-26/olrc/xml_usc26@119-162not155.zip",
+      "sha256": "5e82ba623490f938d52fd4e189f73c8550e3555e3f8456e6a28c26c829d2a708"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c010bfa6c8cb8841e67065bdb4a52fb64b62c8b8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_usc_26_24_32_152 (run note: docs/ingest-runs/2026-12-26-usc-26-24-32-152.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 339,
+    "missing_count": 0,
+    "provision_count": 339,
+    "source_count": 339
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-26T21:31:06.737186+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "aAXe7bkVsgzMBWKmFFRaWN+njtu+91gho+SiKkBovsADihReteu/r+Gh0Osuuy9FYgiKXz4QY70PuCW+c6RVCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-usc-119-162-sections-24-32-152-title-26"
+}

@@ -398,6 +398,70 @@ def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
     assert manifest_local_paths(clean) == []
 
 
+@pytest.mark.parametrize(
+    ("text", "home"),
+    [
+        # The examples of #1066 and of the reviews of its repair.
+        ("PYTHONPATH=src:/home/jane/lib://opt/v", "/home/jane"),
+        ("PYTHONPATH=C:\\Users\\jane\\lib", "C:\\Users\\jane"),
+        ("PYTHONPATH=src:'https://x.gov/d?a=1&b=2:/home/jane/lib' extract", "/home/jane"),
+        ("PYTHONPATH=src:<scratch>/lib:/home/jane/lib extract", "/home/jane"),
+        # Quotes, lists and option letters.
+        ("bash -c 'cat data/<input>/tmp && cat /opt/<input.xml>/Users/jane/out'", "/Users/jane"),
+        ("extract --note='see (/HOME/jane) there'", "/HOME/jane"),
+        ("extract --dirs=a,/./home/jane/b", "/./home/jane"),
+        ("/usr/bin/curl -4fsSLo/Users/jane/a.pdf https://x.gov/doc", "/Users/jane"),
+        ("env tar -vvxzXf/home/jane/a.tar", "/home/jane"),
+        ("gcc -I/home/jane/include", "/home/jane"),
+        ("tool -fsSLoC:\\Users\\jane\\a", "C:\\Users\\jane"),
+        ("rsync 'host:file:///home/jane/a' b", "///home/jane"),
+        # Drives: either case, doubled backslashes, forward slashes.
+        ("see 'the c:\\\\Users\\\\jane\\\\a.pdf'", "c:\\\\Users\\\\jane"),
+        ("tool '-id:/users/jane/a' or", "/users/jane"),
+        # A new entry after a web address.
+        ("PYTHONPATH=https://x.gov/d?a=1:/home/jane/lib", "/home/jane"),
+        ("PYTHONPATH=https://x.gov/d:C:\\Users\\jane", "C:\\Users\\jane"),
+        ("see 'https://x.gov/d /home/jane/a'", "/home/jane"),
+        ("see 'https://x.gov/d,/home/jane/a'", "/home/jane"),
+        ("see 'https://x.gov/d&/home/jane/a'", "/home/jane"),
+        ("see 'http:///home/jane/a'", "///home/jane"),
+        ("PYTHONPATH='https://x.gov/d;C:\\Users\\jane'", "C:\\Users\\jane"),
+        ("PYTHONPATH=https://x.gov/d:C:/Users/jane", "/Users/jane"),
+        ("PYTHONPATH=https://x.gov/a:/home/jane", "/home/jane"),
+        ("PYTHONPATH=https://x.gov/lib:/Users/jane", "/Users/jane"),
+    ],
+)
+def test_a_home_folder_is_found_anywhere(text: str, home: str) -> None:
+    found = manifest_local_paths({"note": text})
+    assert found == [("note", found[0][1])] and home in found[0][1]
+
+
+@pytest.mark.parametrize("end", list(" ,;|<>'\"`&:\\"))
+def test_a_web_address_ends_before_a_new_home_folder(end: str) -> None:
+    # The apostrophe in "don't" keeps the rest of the check from reading the text as a shell.
+    found = manifest_local_paths(f"don't https://x.gov/d{end}/home/jane/a")
+    assert [path[:10] for _, path in found] == ["/home/jane"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "curl 'HTTPS://x.gov:443/home/jane/a?b=/home/jane&c=/Users/jane#/home/jane'",
+        r"curl https://x.gov/d?a=b\&path=/home/jane",
+        "see 'https://x.gov/C:/Users/jane or https://x.gov/a/c:/users/jane/a'",
+        "PYTHONPATH='src:https://home/jane/lib:s3://bucket/home/jane' extract",
+        "see '-- /home/<user>/a' '-- C:\\Users\\<name>\\a' /opt/home/jane data/home/jane",
+        "extract <scratch>/home/jane -odata/home/jane ${BASE}/home/jane a-b/home/jane c-/home/jane d//home/jane",
+        "extract ./home/jane c+/home/jane",
+        "see 'the /home/ page or /homes/jane'",
+        # Any other machine path passes as it does without this rule.
+        "/usr/bin/curl -fsSLo/tmp/out https://x.gov/doc",
+    ],
+)
+def test_text_that_names_no_home_folder(text: str) -> None:
+    assert manifest_local_paths({"note": text}) == []
+
+
 _LOCAL_ARGUMENTS = [
     ("--key-id", "/Users/jane/signing.key", "signature.key_id"),
     ("--command", "curl https://agency.gov/doc>/tmp/out.xml", "command.text"),
@@ -413,6 +477,7 @@ _LOCAL_ARGUMENTS = [
     ),
     ("--command", "curl -4fsSLo/Users/jane/source.pdf https://agency.gov/doc", "command.text"),
     ("--command", "curl -sS4o/tmp/x https://agency.gov/doc", "command.text"),
+    ("--command", "PYTHONPATH=src:/home/jane/lib://opt/v extract", "command.text"),
     ("--command", "extract --dir /./Users/jane/cache", "command.text"),
     ("--command", "extract --dir /users/jane/cache", "command.text"),
     ("--command", "cd ~jane && extract", "command.text"),
