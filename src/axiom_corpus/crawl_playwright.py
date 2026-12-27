@@ -21,6 +21,7 @@ from urllib.parse import urljoin, urlparse
 import click
 from playwright.async_api import Page, async_playwright
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.crawl import R2_BUCKET, get_r2_client
 
 
@@ -743,7 +744,7 @@ async def crawl_spa_state(
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=headless)
         context = await browser.new_context(
-            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            user_agent=OFFICIAL_DOCUMENT_USER_AGENT
         )
         page = await context.new_page()
 

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/guidance/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "d37abe7020de762a0ae0bc6133410285eb8969f74717f37c809027b283128199"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/guidance/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "41c2a89f9a827fd6d82c49aadf9e25b69fa2d7848ed245e6d0f1bf6ad2da7683"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/guidance/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "376bfe8cb1735c42ebfebdb6704aa8003dc175f5d027ded619955b279e34b62b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027.pdf",
+      "sha256": "ac274014c7edf8bc10060fc86fda46e14a5d5f3a016e31610144527341ae8ca1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027.pdf",
+      "sha256": "c48035038d0a951f142557fc53af6143569cfdc7aa8e8a9683f772c2b164eac6"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027.json",
+      "sha256": "51f42ed79a276efd7033a6abb3312e0602216063f0c4e3cd2d32013eff58dc5f"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027.json",
+      "sha256": "d4969c3ae98c8adb78bd9b7896100bf86bba801e230479825b36d0160cbcc5eb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d05da656ad1d331feed3e88808f66e096286a7b7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-ma-guidance-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-ma.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T20:19:40.604309+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tQAZ5ofvwiQuIy/cgVqlHYMPlr/Cv4FXTIPG44EpNg0kAg+J6dBmrK5EfpuWKwi9z8xLc2BI0unMg1w/q4i6AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

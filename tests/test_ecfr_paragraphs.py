@@ -737,13 +737,38 @@ def test_policy_knobs() -> None:
         ParagraphPolicy(min_section_chars=-1)
 
 
-def test_a_section_with_a_version_scoped_id_is_refused() -> None:
-    section = _section(SIMPLE_BODY)
-    section = ProvisionRecord.from_mapping(
-        {**section.to_mapping(), "id": deterministic_provision_id(SECTION, "test")}
-    )
+def _section_with_id(row_id: str) -> ProvisionRecord:
+    return ProvisionRecord.from_mapping({**_section(SIMPLE_BODY).to_mapping(), "id": row_id})
+
+
+def test_rows_below_a_version_scoped_section_take_the_same_kind_of_id() -> None:
+    section = _section_with_id(deterministic_provision_id(SECTION, "test"))
     evidence = ParagraphIdEvidence(sections={SECTION: _evidence_for(SIMPLE_PAGE)})
-    with pytest.raises(ValueError, match="path-only"):
+    made = materialize_paragraph_records([section], evidence).records
+    assert made
+    ids = {section.citation_path: section.id, **{row.citation_path: row.id for row in made}}
+    for row in made:
+        assert row.id == deterministic_provision_id(row.citation_path, "test")
+        assert row.parent_id == ids[row.parent_citation_path or ""]
+    # A later run compares the stored rows with the same ids.
+    assert not materialize_paragraph_records([section, *made], evidence).records
+    path_only = [
+        ProvisionRecord.from_mapping(
+            {**row.to_mapping(), "id": deterministic_provision_id(row.citation_path)}
+        )
+        for row in made
+    ]
+    with pytest.raises(ValueError, match="paragraph rows differ"):
+        materialize_paragraph_records([section, *path_only], evidence)
+
+
+@pytest.mark.parametrize("sections", [{SECTION: SIMPLE_PAGE}, {}], ids=["evidence", "none"])
+def test_a_section_with_an_id_of_another_version_is_refused(sections: dict[str, str]) -> None:
+    section = _section_with_id(deterministic_provision_id(SECTION, "another"))
+    evidence = ParagraphIdEvidence(
+        sections={path: _evidence_for(page) for path, page in sections.items()}
+    )
+    with pytest.raises(ValueError, match="neither its path-only id nor the id of its version"):
         materialize_paragraph_records([section], evidence)
 
 
@@ -1368,15 +1393,7 @@ def test_a_part_without_body_shows_a_section_and_its_paragraph_once() -> None:
 # --------------------------------------------------------------------------- #
 
 
-@pytest.mark.parametrize(
-    ("key", "version", "added"), [("snap-273", SNAP_273, 1280), ("recovery", RECOVERY, 1053)]
-)
-def test_successor_keeps_every_predecessor_id_and_body(
-    tmp_path: Path, key: str, version: str, added: int
-) -> None:
-    from scripts.repro.ecfr_paragraph_successors import SCOPES, build
-
-    base = tmp_path / "corpus"
+def _copy_locked_scope(version: str, base: Path) -> None:
     lock = json.loads(
         (REPO_ROOT / ".axiom/corpus-locks/us/regulation" / f"{version}.json").read_text()
     )
@@ -1387,6 +1404,18 @@ def test_successor_keeps_every_predecessor_id_and_body(
             pytest.fail(f"locked file is missing: {entry['path']}")
         (base / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, base / relative)
+
+
+@pytest.mark.parametrize(
+    ("key", "version", "added"), [("snap-273", SNAP_273, 1280), ("recovery", RECOVERY, 1053)]
+)
+def test_successor_keeps_every_predecessor_id_and_body(
+    tmp_path: Path, key: str, version: str, added: int
+) -> None:
+    from scripts.repro.ecfr_paragraph_successors import SCOPES, build
+
+    base = tmp_path / "corpus"
+    _copy_locked_scope(version, base)
     report = build(key, EVIDENCE, base=base, lock_dir=REPO_ROOT / ".axiom/corpus-locks")
     new = SCOPES[key]["new"]
     before = [
@@ -1428,3 +1457,35 @@ def test_successor_keeps_every_predecessor_id_and_body(
             successor,
             ParagraphIdEvidence(sections={**evidence.sections, section: altered}),
         )
+
+
+def test_successor_of_a_scope_with_version_ids_moves_every_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts.repro.ecfr_paragraph_successors import SCOPES, build
+
+    key = "title-26-part-1"
+    old, new = SCOPES[key]["old"], SCOPES[key]["new"]
+    evidence_path = REPO_ROOT / "sources/ecfr-paragraph-ids/title-26-part-1.json"
+    lock_dir = REPO_ROOT / ".axiom/corpus-locks"
+    base = tmp_path / "corpus"
+    _copy_locked_scope(old, base)
+    with monkeypatch.context() as patched:
+        patched.setitem(SCOPES, key, {"old": old, "new": new})
+        with pytest.raises(ValueError, match="kept row has a version-scoped id"):
+            build(key, evidence_path, base=base, lock_dir=lock_dir)
+    report = build(key, evidence_path, base=base, lock_dir=lock_dir)
+    before = list(load_provisions(base / f"provisions/us/regulation/{old}.jsonl"))
+    after = list(load_provisions(base / f"provisions/us/regulation/{new}.jsonl"))
+    by_path = {row.citation_path: row for row in after}
+    assert report["version_scoped_ids_moved"] == len(before)
+    assert set(report["added_by_section"]) == {"us/regulation/26/1/1411-3"}
+    assert report["added_rows"] == len(after) - len(before) > 0
+    for row in before:
+        assert by_path[row.citation_path].body == row.body
+    for row in after:
+        assert row.id == deterministic_provision_id(row.citation_path, new)
+        if row.parent_citation_path:
+            assert row.parent_id == by_path[row.parent_citation_path].id
+    # The stored rows pass the check that a later run makes.
+    materialize_paragraph_records(after, load_paragraph_id_evidence(evidence_path))

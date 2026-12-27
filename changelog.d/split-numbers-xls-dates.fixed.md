@@ -1,0 +1,1 @@
+A date cell of an `.xls` workbook reads as a date, as in `.xlsx` files (`2025-02-01T00:00:00`), not as its day number (`45689`), if its number format is one date. A cell whose format has more parts or a condition keeps its number. The one `.xls` source that a manifest reads, the ONSS closing-fund rates of 2025, has no date cell, so its row stays the same.

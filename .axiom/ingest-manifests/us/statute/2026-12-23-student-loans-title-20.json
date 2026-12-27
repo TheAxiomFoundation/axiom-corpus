@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-23-student-loans-title-20.json",
+      "sha256": "c32c3642a39c44add92db59b37a318c33cf7dcdbedb47933f0cf39fa7db7e6fb"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-23-student-loans-title-20.json",
+      "sha256": "cfc639be5b5bcc292b41015d864ee839a73099abac85fd968d5be3634cc15d62"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-23-student-loans-title-20.jsonl",
+      "sha256": "430c99cacdcebaa9a3f62ff97261883246e88740e2f015053c9984cae7aa2c28"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-23-student-loans-title-20/olrc/xml_usc20@119-162not155.zip",
+      "sha256": "7e829c6caa3be5bdcc4ad661aabc94261acaaccff60d84b14fd9e55006f71e36"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6195d365fce7cd0b604340014acc7af21da5acbd",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_usc_119_162 --title 20"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 425,
+    "missing_count": 0,
+    "provision_count": 425,
+    "source_count": 425
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T04:23:02.365021+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7hKJK8E0vO03FULu68rPkzP7cRt+29dbL9ObWpQIC+g/WfQuOP1KGHhfbaG9PwN8xQPlm2JlJTWrfzo/gqk+Dg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-student-loans-title-20"
+}

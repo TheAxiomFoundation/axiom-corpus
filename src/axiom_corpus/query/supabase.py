@@ -29,13 +29,7 @@ from axiom_corpus.corpus.anchors import ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
 from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
-DEFAULT_AXIOM_SUPABASE_ANON_KEY = (
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
-    "eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN3b2NwaWpxcWFoaHV3dHVhaHdjI"
-    "iwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczMzU3NzcsImV4cCI6MjA5Mjkx"
-    "MTc3N30."
-    "spiF6Z6LLJmETL8eI0z_QbwgXce7J5CIqHTiXZ6K9Zk"
-)
+DEFAULT_AXIOM_SUPABASE_ANON_KEY = "sb_publishable_VmfgrF5B8x0pF0cIwfINtA_OKYUe157"
 DEFAULT_DOC_TYPE = "statute"
 DOC_TYPE_SEGMENTS = {"statute", "regulation", "rulemaking"}
 # Provision ids per `id=in.(...)` request: each UUID adds about 37 characters
@@ -75,6 +69,18 @@ class Rule:
         value = (self.identifiers or {}).get("corpus:span_of")
         return str(value) if value else None
 
+    @property
+    def table_row(self) -> str | None:
+        """The row that holds the whole table this row is a clause of (docs/nz-table-clauses.md)."""
+        value = (self.identifiers or {}).get("corpus:table_row")
+        return str(value) if value else None
+
+    @property
+    def subdivision_of(self) -> str | None:
+        """The section whose body contains this numbered MPP part."""
+        value = (self.identifiers or {}).get("corpus:subdivision_of")
+        return str(value) if value else None
+
 
 def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
     """The rows of ``children`` whose text is not already shown by a containing row.
@@ -84,11 +90,29 @@ def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
     section that contains it, is shown with its body: ``rule`` itself or any
     other row in ``children``. A part without a body shows its sections, so
     their paragraph rows are dropped there too.
+
+    A New Zealand clause row (``corpus:table_row``) repeats rows of a table that
+    another row holds whole. It is dropped where that row is shown with its body.
     """
     shown = [rule, *children]
     with_body = {row.citation_path for row in shown if row.body and row.citation_path}
+    # MPP nests by digit, so .111 is inside both .1 and .11.
+    parts = {
+        (row.subdivision_of, row.citation_path)
+        for row in shown
+        if row.subdivision_of and row.body
+    }
     out = []
     for child in children:
+        section = child.subdivision_of
+        if section in with_body:
+            continue
+        if section and child.citation_path:
+            path = child.citation_path
+            if any((section, path[:i]) in parts for i in range(len(section) + 2, len(path))):
+                continue
+        if child.table_row in with_body:
+            continue
         source = child.span_of
         path = child.citation_path
         if source is not None and path:
@@ -133,8 +157,13 @@ def _checked_identifiers(data: dict[str, Any]) -> dict[str, Any] | None:
     return identifiers
 
 
-def _without_spans(rows: list[Rule]) -> list[Rule]:
-    return [row for row in rows if row.span_of is None]
+def _without_spans(rows: list[Rule], rule: Rule | None = None) -> list[Rule]:
+    """The rows that aren't a second view of another row's text."""
+    rows = [row for row in rows if row.span_of is None and row.table_row is None]
+    if rule is not None:
+        return _not_repeated(rule, rows)
+    # Search pages may omit the containing section, even when it also matches.
+    return [row for row in rows if row.subdivision_of is None]
 
 
 @dataclass
@@ -312,9 +341,12 @@ class SupabaseQuery:
             path: Citation path or shorthand (e.g., "26/32")
             jurisdiction: The jurisdiction
             deep: If True, fetch ALL descendants recursively (not just direct children)
-            include_spans: Also return eCFR paragraph rows (``corpus:span_of``),
-                whose bodies are slices of their section's body. Off by default,
-                so a caller sees the rows it saw before such rows existed.
+            include_spans: Also return the rows that show another row's text a
+                second time: eCFR paragraph rows (``corpus:span_of``), whose
+                bodies are slices of their section's body, New Zealand clause
+                rows (``corpus:table_row``), and MPP parts covered by visible text. Off by
+                default, so a caller sees the rows it saw before such rows
+                existed. The path of such a row gives it either way.
 
         Returns:
             Section with rule and children, or None
@@ -351,7 +383,7 @@ class SupabaseQuery:
             children = self._direct_children(rule)
 
         if not include_spans:
-            children = _without_spans(children)
+            children = _without_spans(children, rule)
         return Section(rule=rule, children=children)
 
     def _direct_children(self, rule: Rule) -> list[Rule]:
@@ -529,10 +561,11 @@ class SupabaseQuery:
             query: Search query
             jurisdiction: Optional jurisdiction filter
             limit: Maximum results
-            include_spans: Also return eCFR paragraph rows (``corpus:span_of``).
-                Off by default: they are left out before ``limit`` applies, by
-                reading further pages, so a caller gets the rows it got before
-                such rows existed.
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``),
+                New Zealand clause rows (``corpus:table_row``), and MPP parts. Off by
+                default: they are left out before ``limit`` applies, by reading
+                further pages, so a caller gets the rows it got before such rows
+                existed.
 
         Returns:
             List of matching rules

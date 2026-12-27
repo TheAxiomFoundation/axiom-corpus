@@ -1,0 +1,696 @@
+# Instructions for Form 1041 and Schedule D (Form 1041), one row per form line or worksheet, tax years 2022 and 2025.
+# Run note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md.
+version: 2026-12-22-irs-form-1041-instructions
+documents:
+- source_id: irs-i1041-lines-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Form 1041 lines 1 to 8 and 18 to 30 (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-lines
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 21
+      end_page: 22
+      start_at_pattern: ^Line 1—Interest Income$
+      stop_at_pattern: ^Deductions$
+    - start_page: 27
+      end_page: 28
+      start_at_pattern: ^Line 18—Income Distribution
+      stop_at_pattern: ^Schedule A—
+    section_heading_requires_bold: true
+    section_heading_pattern: ^(?:(?P<line>Lines? \d+[a-e]?(?:,? and \d+[a-e]?)?)(?:—(?P<heading>[^.]+?)(?:\. (?P<body>.+))?)?|(?P<topic>Making
+      a Payment)(?:—.+)?)$
+    section_label_template: '{line}{topic}'
+    heading_continuation_pattern: ^(?P<heading>Estates and Trusts, etc\.|Generation-Skipping Transfer Taxes|Certain
+      Generation-Skipping Transfer Taxes|Tax Liability|Applicable Net Tax Liability)$
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    - Tax and Payments
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Line 1: line-1
+      Line 2a: line-2a
+      Line 2b: line-2b
+      Line 3: line-3
+      Line 4: line-4
+      Line 5: line-5
+      Line 6: line-6
+      Line 7: line-7
+      Line 8: line-8
+      Line 18: line-18
+      Line 19: line-19
+      Line 20: line-20
+      Line 21: line-21
+      Line 23: line-23
+      Line 25: line-25
+      Line 27: line-27
+      Line 28: line-28
+      Line 30a: line-30a
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-b-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Schedule B (Form 1041), Income Distribution Deduction (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-schedule-b
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 30
+      end_page: 31
+      start_at_pattern: ^Line 1—Adjusted Total Income$
+      stop_at_pattern: ^Schedule G—
+    section_heading_requires_bold: true
+    section_heading_pattern: ^(?:(?P<line>Lines? \d+[a-e]?(?:,? and \d+[a-e]?)?)(?:—(?P<heading>[^.]+?)(?:\. (?P<body>.+))?)?)$
+    section_label_template: '{line}'
+    heading_continuation_pattern: ^(?P<heading>Currently|Otherwise Required To Be Distributed)$
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Line 1: line-1
+      Line 2: line-2
+      Line 3: line-3
+      Line 5: line-5
+      Line 8: line-8
+      Lines 9 and 10: lines-9-and-10
+      Line 9: line-9
+      Line 10: line-10
+      Line 11: line-11
+      Line 12: line-12
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-g-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Schedule G (Form 1041), Part I, lines 1a to 2b (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-schedule-g
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 31
+      end_page: 32
+      start_at_pattern: ^Line 1a$
+      stop_at_pattern: ^Line 2c—
+    section_heading_requires_bold: true
+    section_heading_pattern: ^(?:(?P<line>Lines? \d+[a-e]?(?:,? and \d+[a-e]?)?)(?:—(?P<heading>[^.]+?)(?:\. (?P<body>.+))?)?)$
+    section_label_template: '{line}'
+    heading_continuation_pattern: ^(?P<heading>Payments, and Penalties)$
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Line 1a: line-1a
+      Line 1c: line-1c
+      Line 1d: line-1d
+      Line 2a: line-2a
+      Line 2b: line-2b
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-d-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Schedule D (Form 1041), lines 1a to 18a (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-schedule-d
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 7
+      end_page: 8
+      start_at_pattern: ^Lines 1a and 8a—
+      stop_at_pattern: ^Line 18b—
+    section_heading_requires_bold: true
+    section_heading_pattern: '^(?:(?P<line>Line 17, Column \([123]\)|Lines? \d+[a-c]?(?: and \d+[a-c]?)?|Lines 1b,
+      2, 3, 8b, 9, and 10)(?:, Column$|—(?P<heading>[^.]+))?)$'
+    section_label_template: '{line}'
+    heading_continuation_pattern: ^(?P<heading>Form 8949|\(h\)—Transactions Reported on Form 8949|Short-Term Capital
+      Gain or Loss)$
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Lines 1a and 8a: lines-1a-and-8a
+      Lines 1b, 2, 3, 8b, 9, and 10: lines-1b-2-3-8b-9-and-10
+      Lines 4 and 11: lines-4-and-11
+      Line 13: line-13
+      Line 17, Column (1): line-17-column-1
+      Line 17, Column (2): line-17-column-2
+      Line 17, Column (3): line-17-column-3
+      Line 18a: line-18a
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-qualified-dividends-tax-worksheet-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Qualified Dividends Tax Worksheet, Schedule G (Form 1041), Part I, line 1a (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-qualified-dividends-tax-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 32
+      end_page: 32
+      start_at_pattern: ^Qualified Dividends Tax Worksheet—
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-d-tax-worksheet-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Schedule D Tax Worksheet, Schedule D (Form 1041) (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-schedule-d-tax-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 12
+      end_page: 12
+      start_at_pattern: ^Schedule D Tax Worksheet$
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-unrecaptured-section-1250-gain-worksheet-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Unrecaptured Section 1250 Gain Worksheet, Schedule D (Form 1041), line 18b (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-unrecaptured-section-1250-gain-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 9
+      end_page: 9
+      start_at_pattern: ^Unrecaptured Section 1250 Gain Worksheet—
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-28-percent-rate-gain-worksheet-ty2022
+  jurisdiction: us
+  document_class: form
+  title: 28% Rate Gain Worksheet, Schedule D (Form 1041), line 18c (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-28-percent-rate-gain-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 10
+      end_page: 10
+      start_at_pattern: ^28% Rate Gain Worksheet—
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-capital-loss-carryover-worksheet-ty2022
+  jurisdiction: us
+  document_class: form
+  title: Capital Loss Carryover Worksheet, Schedule D (Form 1041) (2022)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2022.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2022-01-01'
+  citation_path: us/form/irs/ty2022/i1041-capital-loss-carryover-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 11
+      end_page: 11
+      start_at_pattern: ^Capital Loss Carryover Worksheet$
+    drop_lines:
+    - Instructions for Form 1041 (2022)
+    - 2022 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2022'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-lines-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Form 1041 lines 1 to 8 and 18 to 30 (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-lines
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 21
+      end_page: 22
+      start_at_pattern: ^Line 1—Interest Income$
+      stop_at_pattern: ^Deductions$
+    - start_page: 28
+      end_page: 30
+      start_at_pattern: ^Line 18—Income Distribution
+      stop_at_pattern: ^Schedule A—
+    section_heading_requires_bold: true
+    section_heading_pattern: ^(?:(?P<line>Lines? \d+[a-e]?(?:,? and \d+[a-e]?)?)(?:—(?P<heading>[^.]+?)(?:\. (?P<body>.+))?)?|(?P<topic>Making
+      a Payment)(?:—.+)?)$
+    section_label_template: '{line}{topic}'
+    heading_continuation_pattern: ^(?P<heading>Estates and Trusts, etc\.|Generation-Skipping Transfer Taxes|Certain
+      Generation-Skipping Transfer Taxes|Tax Liability|Applicable Net Tax Liability)$
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    - Tax and Payments
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Line 1: line-1
+      Line 2a: line-2a
+      Line 2b: line-2b
+      Line 3: line-3
+      Line 4: line-4
+      Line 5: line-5
+      Line 6: line-6
+      Line 7: line-7
+      Line 8: line-8
+      Line 18: line-18
+      Line 19: line-19
+      Line 20: line-20
+      Line 21: line-21
+      Line 23: line-23
+      Line 25a: line-25a
+      Line 25b: line-25b
+      Line 27: line-27
+      Line 28: line-28
+      Making a Payment: making-a-payment
+      Line 30a: line-30a
+      Line 30b: line-30b
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-b-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Schedule B (Form 1041), Income Distribution Deduction (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-schedule-b
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 31
+      end_page: 33
+      start_at_pattern: ^Line 1—Adjusted Total Income$
+      stop_at_pattern: ^Schedule G—
+    section_heading_requires_bold: true
+    section_heading_pattern: ^(?:(?P<line>Lines? \d+[a-e]?(?:,? and \d+[a-e]?)?)(?:—(?P<heading>[^.]+?)(?:\. (?P<body>.+))?)?)$
+    section_label_template: '{line}'
+    heading_continuation_pattern: ^(?P<heading>Currently|Otherwise Required To Be Distributed)$
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Line 1: line-1
+      Line 2: line-2
+      Line 3: line-3
+      Line 5: line-5
+      Line 8: line-8
+      Lines 9 and 10: lines-9-and-10
+      Line 9: line-9
+      Line 10: line-10
+      Line 11: line-11
+      Line 12: line-12
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-g-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Schedule G (Form 1041), Part I, lines 1a to 2b (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-schedule-g
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 33
+      end_page: 34
+      start_at_pattern: ^Line 1a$
+      stop_at_pattern: ^Line 2c—
+    section_heading_requires_bold: true
+    section_heading_pattern: ^(?:(?P<line>Lines? \d+[a-e]?(?:,? and \d+[a-e]?)?)(?:—(?P<heading>[^.]+?)(?:\. (?P<body>.+))?)?)$
+    section_label_template: '{line}'
+    heading_continuation_pattern: ^(?P<heading>Payments, and Penalties)$
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Line 1a: line-1a
+      Line 1c: line-1c
+      Line 1d: line-1d
+      Line 1e: line-1e
+      Line 2a: line-2a
+      Line 2b: line-2b
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-d-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Schedule D (Form 1041), lines 1a to 18a (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-schedule-d
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 7
+      end_page: 8
+      start_at_pattern: ^Lines 1a and 8a—
+      stop_at_pattern: ^Line 18b—
+    section_heading_requires_bold: true
+    section_heading_pattern: '^(?:(?P<line>Line 17, Column \([123]\)|Lines? \d+[a-c]?(?: and \d+[a-c]?)?|Lines 1b,
+      2, 3, 8b, 9, and 10)(?:, Column$|—(?P<heading>[^.]+))?)$'
+    section_label_template: '{line}'
+    heading_continuation_pattern: ^(?P<heading>Form 8949|\(h\)—Transactions Reported on Form 8949|Short-Term Capital
+      Gain or Loss)$
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+    section_citation_suffix_replacements:
+      Lines 1a and 8a: lines-1a-and-8a
+      Lines 1b, 2, 3, 8b, 9, and 10: lines-1b-2-3-8b-9-and-10
+      Lines 4 and 11: lines-4-and-11
+      Line 13: line-13
+      Line 17, Column (1): line-17-column-1
+      Line 17, Column (2): line-17-column-2
+      Line 17, Column (3): line-17-column-3
+      Line 18a: line-18a
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-qualified-dividends-tax-worksheet-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Qualified Dividends Tax Worksheet, Schedule G (Form 1041), Part I, line 1a (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-qualified-dividends-tax-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 34
+      end_page: 34
+      start_at_pattern: ^Qualified Dividends Tax Worksheet—
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-schedule-d-tax-worksheet-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Schedule D Tax Worksheet, Schedule D (Form 1041) (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-schedule-d-tax-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 13
+      end_page: 13
+      start_at_pattern: ^Schedule D Tax Worksheet$
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-unrecaptured-section-1250-gain-worksheet-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Unrecaptured Section 1250 Gain Worksheet, Schedule D (Form 1041), line 18b (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-unrecaptured-section-1250-gain-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 9
+      end_page: 9
+      start_at_pattern: ^Unrecaptured Section 1250 Gain Worksheet—
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-28-percent-rate-gain-worksheet-ty2025
+  jurisdiction: us
+  document_class: form
+  title: 28% Rate Gain Worksheet, Schedule D (Form 1041), line 18c (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-28-percent-rate-gain-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 10
+      end_page: 10
+      start_at_pattern: ^28% Rate Gain Worksheet—
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md
+- source_id: irs-i1041-capital-loss-carryover-worksheet-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Capital Loss Carryover Worksheet, Schedule D (Form 1041) (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041sd--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-22'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041-capital-loss-carryover-worksheet
+  extraction:
+    segmentation: single_block
+    page_windows:
+    - start_page: 11
+      end_page: 11
+      start_at_pattern: ^Capital Loss Carryover Worksheet$
+    drop_lines:
+    - Instructions for Form 1041 (2025)
+    - 2025 Instructions for Schedule D (Form 1041)
+    - TIP
+    - CAUTION
+    - '!'
+    drop_line_patterns:
+    - ^-?\d{1,2}-?$
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041sd
+    tax_year: '2025'
+    source_family: trust-income-tax
+    run_note: docs/ingest-runs/2026-12-22-trust-income-tax-sources.md

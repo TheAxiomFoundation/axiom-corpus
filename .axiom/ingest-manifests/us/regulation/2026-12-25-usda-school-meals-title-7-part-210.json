@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-25-usda-school-meals-title-7-part-210.json",
+      "sha256": "8adc4462ed7530912b37a4f97aea483583a3b84ed1566e871e2cba532e3be2b7"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-25-usda-school-meals-title-7-part-210.json",
+      "sha256": "1e98712787266712a07a911990d2f0e6d6aacf696c70887e5f49dd181c9e9d75"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-25-usda-school-meals-title-7-part-210.jsonl",
+      "sha256": "3e2ad1a1379d47c9bd3ba3b01a8b14a1c2e0361825c873d36b51d697919ea8a8"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/graphics/EC17SE91.000.png",
+      "sha256": "1a955a2157bc657a2f3ddaea035780e7eb4c51f0339ef634afd6aabc6c51ce94"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/graphics/EC17SE91.001.png",
+      "sha256": "1850edf88b165af686c43cd72bd72a8d22962a965bdc9231577e718feb603d63"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/graphics/EC17SE91.002.png",
+      "sha256": "b89fcc2eb070ffa5a81239e742f0503fc79354c1806bed49185ce1563802a06b"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/graphics/ER07OC94.022.png",
+      "sha256": "bd37eea051d5b7ac89f17200c3e93102d125311d6862204cf595e848ddcbc43c"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/graphics/transcriptions.json",
+      "sha256": "959b85d320bbf3f3530fe5eceb99de4592bf4755177b5de564a9b0ea3b4d7bd5"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/title-7-part-210.xml",
+      "sha256": "a15704b6157b07a090dbe9994eaa93412f38915e90be64488bdfdc84d0fbdc06"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-25-usda-school-meals-title-7-part-210/ecfr/title-7.structure.json",
+      "sha256": "b78e0ce4620ad51f96e276eb127e2e6656103a1cf3c2a4730d7f6f44684bc82a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8eff3ce944e490c4c43de6ae262c3ecc87fa82be",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_cfr_student_aid_and_school_meals 210 (run note: docs/ingest-runs/2026-12-25-ecfr-student-aid-and-school-meals.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 43,
+    "missing_count": 0,
+    "provision_count": 43,
+    "source_count": 43
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-25T12:34:06.668393+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "spvA1G111dRVXGGv/lmWb6GUbjFQlY/eyga8p5ZtuiRWLIx33VNFwzN+S/oYeLcH7UcM+FmJxu3ZFrF3MIVYAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-usda-school-meals-title-7-part-210"
+}

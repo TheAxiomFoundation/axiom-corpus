@@ -70,6 +70,7 @@ import click
 import httpx
 from bs4 import BeautifulSoup
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.sources.registry import SourceConfig, get_all_configs
 from axiom_corpus.sources.specs import get_section_pattern
 
@@ -475,7 +476,7 @@ class StateCrawler:
     def _get_headers(self) -> dict:
         """Get request headers that work for most sites."""
         return {
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "User-Agent": OFFICIAL_DOCUMENT_USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.5",
         }
@@ -579,6 +580,9 @@ class StateCrawler:
             try:
                 resp = await client.get(url, timeout=30)
                 if resp.status_code != 200:
+                    self.stats.errors.append(
+                        f"[{self.config.jurisdiction}] Crawl {url}: HTTP {resp.status_code}"
+                    )
                     return section_urls, child_links, depth
 
                 soup = BeautifulSoup(resp.text, "html.parser")

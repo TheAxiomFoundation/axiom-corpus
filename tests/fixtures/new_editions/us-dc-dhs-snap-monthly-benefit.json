@@ -1,0 +1,26 @@
+{
+  "scope": "us-dc/guidance/2026-12-25-dhs-snap-monthly-benefit",
+  "manifest": "manifests/us-dc-dhs-snap-monthly-benefit.yaml",
+  "rows": 4,
+  "provisions_sha256": "09da02a45851e7ef8ba1d2acd6b34fa3f5337d4f65600fee8a7704bf65b4f340",
+  "inventory_sha256": "21e4a9984fe55fb76054d7ce8db9114b1b11a558cf7710496cc17faaaa44b976",
+  "coverage_sha256": "f95f766cfadf2d537c8b0576b0ff99f62378d11ac48deae0f5e6b561180a5952",
+  "expect": {
+    "us-dc-dhs-snap-monthly-benefit-fy2027": {
+      "block-1": [
+        "The monthly benefit is called an allotment."
+      ],
+      "block-2": [
+        "Effective October 1, 2026 – September 30, 2027",
+        "1 $306",
+        "4 $1,023",
+        "8 $1,841",
+        "Each additional person $225",
+        "Minimum Allotment $25"
+      ],
+      "block-3": [
+        "W, X, Y, or Z 10 th of month"
+      ]
+    }
+  }
+}

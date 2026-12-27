@@ -230,6 +230,9 @@ def test_legacy_opt_out_reproduces_all_four_locked_files(official_xml, tmp_path)
         source_pattern=Path(SOURCE_NAME).name,
         source_as_of="2026-10-20",
         expression_date="2026-10-20",
+        # The scope was locked before rows carried positions or history notes.
+        publisher_spans=False,
+        history_notes=False,
     )
     assert report.provisions_written == 26
     lock = json.loads((ROOT / ".axiom/corpus-locks/nz/statute" / f"{OLD_VERSION}.json").read_text())

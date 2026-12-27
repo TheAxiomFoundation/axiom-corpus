@@ -1,0 +1,88 @@
+{
+  "scope": "us-vt/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-vt-manual-snap-fy2027-state-documents-2026-12-26.yaml",
+  "rows": 52,
+  "provisions_sha256": "1d90e64e56867a2a2784b9caeac149bd4dc85816e74090534babb1112991e4cc",
+  "inventory_sha256": "c1e0136e5b4e079ab2d512f906a18703b946ce8a95ca3caa96d9cc470aa54cab",
+  "coverage_sha256": "77c53316f701384c554f051c2e315891bccec5a3be3415b7cbf0ddcde2040602",
+  "expect": {
+    "vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10": {
+      "1700-2-1": [
+        "Allow a child support deduction when the support is Legally Obligated and is: Paid by a household member"
+      ],
+      "1700-3-2": [
+        "Use the actual cost of public transportation or .585 cents per mile."
+      ],
+      "1700-4": [
+        "Subtract 20% of Gross Earned Income."
+      ],
+      "1700-5-3": [
+        "Special diets regardless if the diet is related to a medical condition. Examples Utility costs"
+      ],
+      "1700-5-4": [
+        "are less than $35.01.",
+        "at least $35.01 and under $191.",
+        "greater that $191, the household may choose",
+        "minus $35. Example: the medical deduction is $156 when the standard medical expense is claimed ($191 - $35)."
+      ],
+      "1700-5-5": [
+        "If a change of more than $25 is reported",
+        "Expenses less than $191 but more than $35.01 switch the household to the medical standard."
+      ],
+      "1700-6-2": [
+        "Do not allow renters insurance."
+      ],
+      "1700-6-3": [
+        "The household’s BSD is equal to or less than the current HSD standard.",
+        "The BSD provides the household a larger deduction."
+      ],
+      "1700-6-7": [
+        "1700.6.7.1 Assignment of Utility Allowances",
+        "Assign the SUA to a household that meets one of the following criteria:",
+        "receives the $21 annual Fuel Assistance Program payment; or",
+        "within the past 12 months. Verification is not required unless questionable.",
+        "Assign the BUA to a household that does not qualify for the SUA but is responsible for paying any portion of two of the following expenses",
+        "Give the telephone allowance to households when this is their only utility expense.",
+        "anytime in the prior 12 months.",
+        "each will get the full SUA."
+      ],
+      "1700-7": [
+        "All households receive a standard deduction based on the number of eligible household members."
+      ],
+      "1700-8": [
+        "Release # 25-4 Date: 10/01/2025"
+      ]
+    },
+    "vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11": {
+      "2500-2": [
+        "Households applying after the first of the month and found eligible receive prorated benefits."
+      ],
+      "2500-5-5": [
+        "Prorated benefits of less than $10 are not issued for the initial month only."
+      ],
+      "2500-6": [
+        "Except during an initial month all eligible one and two-person households receive a minimum benefit"
+      ],
+      "2500-7-1": [
+        "Expanded categorical eligibility (ECE) households must be below 185% gross income.",
+        "Subtract 20% of the total earned income from the result of step 3. Subtract standard deduction for the household’s size.",
+        "(after the $35 is deducted)",
+        "then subtract 50% of the remaining income (determined in Step 9)",
+        "(determined in Step 10i)",
+        "(determined in step 10, 11, 12)",
+        "Exception: SCE and ECE households do not have a net income test."
+      ],
+      "2500-7-2": [
+        "Multiply the net income times 30%.",
+        "(example: $100 X 30% = $30.30, rounded to $31)",
+        "No benefit is issued if the initial month benefits are less than $10."
+      ],
+      "2500-9-3": [
+        "has not been used by the household in 274 days."
+      ],
+      "2500-14": [
+        "Release # 25-5 Effective Date: 11/01/2025"
+      ]
+    }
+  }
+}

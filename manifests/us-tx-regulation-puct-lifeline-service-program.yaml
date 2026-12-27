@@ -1,0 +1,21 @@
+version: 2026-12-25-puct-lifeline-service-program
+documents:
+- source_id: tx-puct-16-tac-26-412
+  jurisdiction: us-tx
+  document_class: regulation
+  citation_path: us-tx/regulation/tac/16/26.412
+  title: 16 Tex. Admin. Code § 26.412. Lifeline Service Program (Public Utility Commission of Texas, chapter 26, subchapter P)
+  source_url: https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/telecom/26.412/26.412.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2013-11-25'
+  local_path: ../data/corpus/sources/us-tx/regulation/2026-12-25-puct-lifeline-service-program/official-documents/tx-puct-16-tac-26-412.pdf
+  metadata:
+    primary_source: true
+    source_authority: Public Utility Commission of Texas
+    document_subtype: administrative_rule
+    edition: effective date 11/25/13 (P 41024)
+    effective_start: '2013-11-25'
+    rulemaking_project: '41024'
+    source_last_modified: '2013-11-20'
+    source_sha256: f6ae42f8eb27e0488684dc58e1d0b0b130b09717f0ffcb313e45e351a9c5d7e3

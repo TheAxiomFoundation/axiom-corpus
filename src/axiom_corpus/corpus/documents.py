@@ -15,15 +15,19 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass, field, replace
 from datetime import date
+from difflib import get_close_matches
+from functools import cache
 from io import BytesIO, StringIO
+from itertools import groupby, zip_longest
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
 from typing import Any, NamedTuple, Self, TextIO, cast
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 import fitz
@@ -33,9 +37,11 @@ import yaml
 from bs4 import BeautifulSoup, FeatureNotFound
 from bs4.element import Comment, NavigableString, Tag
 from openpyxl import load_workbook
+from openpyxl.styles.numbers import is_timedelta_format
+from openpyxl.utils.datetime import CALENDAR_MAC_1904, WINDOWS_EPOCH, from_excel
 from urllib3.exceptions import InsecureRequestWarning
 
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.citation_segment import citation_segment
 from axiom_corpus.corpus.content_quality import (
     PageNavigation,
@@ -44,18 +50,39 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.mpp_subdivisions import check_mpp_heading, split_mpp_subdivisions
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
     "Axiom/1.0 (Legal Archive; contact@axiom-foundation.org) "
     "https://github.com/TheAxiomFoundation/axiom-corpus"
 )
-OFFICIAL_DOCUMENT_BROWSER_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+# Request settings that recorded how a past capture named a browser. Signed
+# manifests keep them; a new download ignores them.
+_IGNORED_BROWSER_SETTINGS = (
+    "browser_impersonation",
+    "browser_impersonation_direct",
+    "browser_user_agent",
 )
-OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION = "chrome120"
-_BROWSER_FALLBACK_STATUSES = {403, 404, 406}
+_REFUSAL_STATUSES = {403, 406}
+# Response headers a bot check answers with, whatever the status.
+_CHECK_PAGE_HEADERS = {
+    "cf-mitigated": {"challenge"},
+    "x-amzn-waf-action": {"challenge", "captcha"},
+}
+# Whole titles of the check and refusal pages that answer with HTTP 200.
+_CHECK_PAGE_TITLES = {
+    "access denied",
+    "attention required! | cloudflare",
+    "just a moment...",
+    "pardon our interruption",
+    "radware page",
+    "request rejected",
+}
+# Scripts of a bot check. A page that also has text is the site's own page.
+_CHECK_PAGE_SCRIPTS = (b"_Incapsula_Resource", b"_cf_chl_opt", b"/TSPD/")
+_CHECK_PAGE_MAX_TEXT = 200
+_CHECK_PAGE_TITLE_RE = re.compile(rb"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _REQUEST_RETRY_STATUSES = {429, 500, 502, 503, 504}
 _REQUEST_RETRY_ATTEMPTS = 4
 _REQUEST_RETRY_BASE_DELAY_SECONDS = 0.5
@@ -81,6 +108,20 @@ _LEGACY_WORD_DOCUMENT_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 _PREFORMATTED_TAGS = {"pre"}
 _TEXT_TAGS = _HEADING_TAGS | _PREFORMATTED_TAGS | {"p", "li", "table", "blockquote"}
+# Elements that run on in the line they stand in (``html_join_inline_text``). ``q`` is
+# not one of them: a browser prints quotation marks around it.
+_INLINE_TAGS = {
+    "a", "abbr", "acronym", "b", "bdi", "bdo", "big", "cite", "code", "data", "del",
+    "dfn", "em", "font", "i", "ins", "kbd", "mark", "nobr", "s", "samp", "small",
+    "span", "strike", "strong", "sub", "sup", "time", "tt", "u", "var", "wbr",
+}
+_STRUCK_TAGS = {"del", "s", "strike"}
+# What a style's declarations are not divided at: a comment, a quoted text, brackets.
+_STYLE_UNIT_RE = re.compile(
+    r"""/\*.*?\*/|"[^"\\]*"|'[^'\\]*'|\((?:[^()"'\\]|"[^"\\]*"|'[^'\\]*')*\)""", re.DOTALL
+)
+# What a number format prints as it stands, or as a gap: "text", \x, _x and *x.
+_NUMBER_FORMAT_TEXT_RE = re.compile(r'"[^"]*"|[\\_*].')
 _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK BEGINS HERE",
     "HANDBOOK CONTINUES",
@@ -88,6 +129,15 @@ _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK ENDS HERE",
 }
 _WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+# Countries whose official documents are in English, so a manifest may leave the
+# language out. Every other jurisdiction must state it: a bilingual one (Canada,
+# Rwanda), one that also publishes translations, and one that is new here.
+_ENGLISH_DEFAULT_COUNTRIES = frozenset({"gh", "ng", "nz", "ug", "uk", "us", "zm"})
+# Parts of those countries that publish their law in another language too.
+_LANGUAGE_REQUIRED_REGIONS = frozenset({("us", "pr")})
+_JURISDICTION_RE = re.compile(r"[a-z]{2}(?:-[a-z0-9]+)*")
+# A language with at most one further part, for a script (`hant`) or region (`br`, `419`).
+_LANGUAGE_RE = re.compile(r"[a-z]{2,3}(?:-(?:[a-z]{4}|[a-z]{2}|[0-9]{3}))?")
 
 
 @dataclass(frozen=True)
@@ -110,6 +160,43 @@ class OfficialDocumentSource:
     extraction: dict[str, Any] | None = None
     metadata: dict[str, Any] | None = None
 
+    def __post_init__(self) -> None:
+        """Refuse a jurisdiction or language that is not a plain lower-case code."""
+        for name, value, pattern, form in (
+            (
+                "jurisdiction",
+                self.jurisdiction,
+                _JURISDICTION_RE,
+                "a lower-case code without spaces, as text",
+            ),
+            (
+                "language",
+                self.language,
+                _LANGUAGE_RE,
+                "two or three small letters, with at most one further part for script or "
+                "region, such as `es`, `zh-hant` or `pt-br`; private codes are not supported",
+            ),
+        ):
+            if name == "language" and value is None:
+                continue
+            if not isinstance(value, str) or not pattern.fullmatch(value):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable {name} {value!r}; "
+                    f"write {form}"
+                )
+        extraction = self.extraction or {}
+        if "no_text_reason" in extraction:
+            reason = extraction["no_text_reason"]
+            if not isinstance(reason, str) or not _has_text(reason):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable no_text_reason "
+                    f"{reason!r}; write why the document has no text to keep"
+                )
+        try:
+            _html_joins_inline_text(extraction)
+        except ValueError as error:
+            raise ValueError(f"official document {self.source_id!r}: {error}") from error
+
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
         request = data.get("request")
@@ -126,7 +213,7 @@ class OfficialDocumentSource:
             )
         return cls(
             source_id=str(data["source_id"]),
-            jurisdiction=str(data["jurisdiction"]),
+            jurisdiction=data["jurisdiction"],
             document_class=str(data.get("document_class", DocumentClass.POLICY.value)),
             title=str(data["title"]),
             source_url=str(data["source_url"]),
@@ -135,11 +222,58 @@ class OfficialDocumentSource:
             source_format=data.get("source_format"),
             source_as_of=data.get("source_as_of"),
             expression_date=data.get("expression_date"),
-            language=str(language) if language is not None else None,
+            language=language,
             local_path=data.get("local_path"),
             request=request,
             extraction=extraction,
             metadata=data.get("metadata"),
+        )
+
+
+def _record_language(source: OfficialDocumentSource) -> str:
+    """Return the language to write on a source's rows, or refuse to guess it."""
+    if source.language is not None:
+        return source.language
+    segments = source.jurisdiction.split("-")
+    if (
+        segments[0] in _ENGLISH_DEFAULT_COUNTRIES
+        and tuple(segments[:2]) not in _LANGUAGE_REQUIRED_REGIONS
+    ):
+        return "en"
+    raise ValueError(
+        f"official document {source.source_id!r} of jurisdiction {source.jurisdiction!r} "
+        "states no language; add the language the captured text is written in, such as "
+        "`language: es`"
+    )
+
+
+class _ManifestLoader(yaml.SafeLoader):
+    """Read YAML, but refuse a mapping that states one key twice."""
+
+    def compose_mapping_node(self, anchor: Any) -> yaml.MappingNode:
+        node = super().compose_mapping_node(anchor)
+        seen: set[Any] = set()
+        for key_node, _ in node.value:
+            key: Any = (key_node.tag, str(key_node.value))
+            if key_node.tag.endswith((":int", ":float", ":bool")):
+                key = cast(Any, self).construct_object(key_node)  # 1 and 01 are one key
+            if key in seen:
+                raise ValueError(
+                    f"two values for {key_node.value!r} in one mapping, the second on line "
+                    f"{key_node.start_mark.line + 1}"
+                )
+            seen.add(key)
+        return node
+
+
+class OfficialDocumentRefusedError(RuntimeError):
+    """A site refused an official document, so it is not asked for it again."""
+
+    def __init__(self, url: str, reason: str) -> None:
+        site = urlsplit(url).hostname or url
+        super().__init__(
+            f"{site} refused {url} ({reason}). It is not asked again: use an official "
+            "download, or a retained copy (local_path)"
         )
 
 
@@ -153,7 +287,11 @@ class OfficialDocumentManifest:
     def load(cls, path: str | Path) -> Self:
         """Load a manifest; a relative ``local_path`` is relative to the manifest file."""
         manifest_path = Path(path)
-        data = yaml.safe_load(manifest_path.read_text())
+        text = manifest_path.read_text()
+        try:
+            data = yaml.load(text, Loader=_ManifestLoader)
+        except ValueError as error:
+            raise ValueError(f"manifest {manifest_path}: {error}") from error
         if not isinstance(data, dict):
             raise ValueError("official document manifest must be a YAML mapping")
         documents = data.get("documents")
@@ -191,6 +329,8 @@ class OfficialDocumentExtractReport:
     coverage_path: Path
     coverage: ProvisionCoverageReport
     source_paths: tuple[Path, ...]
+    # Source ids that gave no text, as their manifest entries say.
+    documents_without_text: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -236,13 +376,21 @@ def extract_official_documents(
     limit: int | None = None,
     progress_stream: TextIO | None = None,
 ) -> OfficialDocumentExtractReport:
-    """Snapshot official HTML/PDF documents and extract normalized records."""
+    """Snapshot official HTML/PDF documents and extract normalized records.
+
+    Coverage compares citation paths, not text, so a document that gave no text would
+    count as covered by its bare root row. The run stops instead, before it writes any
+    row, unless the manifest says the document has none (``_text_refusal``).
+    """
     manifest = OfficialDocumentManifest.load(manifest_path)
     manifest.require_unique_sources()
     documents = _select_documents(manifest.documents, only_source_id=only_source_id, limit=limit)
     if not documents:
         raise ValueError("no official documents selected")
     jurisdiction, document_class = _single_scope(documents)
+    for source in documents:
+        _record_language(source)  # refuse before downloading or writing anything
+    _warn_ignored_browser_settings(documents)
     run_id = official_documents_run_id(version, only_source_id=only_source_id, limit=limit)
     default_source_as_of = source_as_of or version
     default_expression_date = _date_text(expression_date, default_source_as_of)
@@ -257,9 +405,12 @@ def extract_official_documents(
     )
 
     source_paths: list[Path] = []
+    replacements: list[tuple[Path, bytes]] = []
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
+    documents_without_text: list[str] = []
+    refused: list[str] = []
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -270,7 +421,12 @@ def extract_official_documents(
             f"official-documents/{safe_segment(source.source_id)}{_extension(source_format)}"
         )
         artifact_path = store.source_path(jurisdiction, document_class, run_id, relative_source)
-        source_sha = store.write_bytes(artifact_path, content)
+        # Keep first downloads for retries, but preserve the source behind accepted rows.
+        if artifact_path.exists() and artifact_path.read_bytes() != content:
+            replacements.append((artifact_path, content))
+            source_sha = sha256_bytes(content)
+        else:
+            source_sha = store.write_bytes(artifact_path, content)
         source_paths.append(artifact_path)
         source_key = f"sources/{jurisdiction}/{document_class}/{run_id}/{relative_source}"
         source_as_of_text = source.source_as_of or default_source_as_of
@@ -286,6 +442,11 @@ def extract_official_documents(
             )
         )
         block_count += len(blocks)
+        if not any(_has_text(block.body) for block in blocks):
+            documents_without_text.append(source.source_id)
+        refusal = _text_refusal(source, source_format, blocks)
+        if refusal is not None:
+            refused.append(refusal)  # read the rest, so that one run names them all
         inventory.extend(
             _inventory_items(
                 source,
@@ -311,9 +472,19 @@ def extract_official_documents(
             )
         )
 
+    if refused:
+        raise ValueError(
+            f"{len(refused)} of {len(documents)} official documents refused, no rows written. "
+            "A document that gave no text needs other extraction settings (content selector, "
+            "section pattern, page filter, OCR) or, if it has no text to keep, an "
+            "extraction.no_text_reason that says why:\n" + "\n".join(refused)
+        )
+
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
     provisions_path = store.provisions_path(jurisdiction, document_class, run_id)
     coverage_path = store.coverage_path(jurisdiction, document_class, run_id)
+    for path, replacement in replacements:
+        store.write_bytes(path, replacement)
     store.write_inventory(inventory_path, inventory)
     store.write_provisions(provisions_path, records)
     coverage = compare_provision_coverage(
@@ -336,6 +507,38 @@ def extract_official_documents(
         coverage_path=coverage_path,
         coverage=coverage,
         source_paths=tuple(source_paths),
+        documents_without_text=tuple(documents_without_text),
+    )
+
+
+def _has_text(text: str) -> bool:
+    """Whether a text holds a letter or digit of any script."""
+    return any(character.isalnum() for character in text)
+
+
+def _text_refusal(
+    source: OfficialDocumentSource, source_format: str, blocks: tuple[_DocumentBlock, ...]
+) -> str | None:
+    """Return why a document's text, or its lack of any, stops the run; None if it does not.
+
+    A manifest entry says that a document has no text to keep with
+    ``extraction.no_text_reason`` or, for JSON, with ``segmentation: source_only``. A
+    reason on a document that did give text is refused too: left in place, it would hide
+    the next loss.
+    """
+    extraction = source.extraction or {}
+    reason = extraction.get("no_text_reason")
+    if any(_has_text(block.body) for block in blocks):
+        if reason is None:
+            return None
+        return f"- {source.source_id}: gave text; remove its no_text_reason {reason!r}"
+    if reason is not None or (
+        source_format == "json" and extraction.get("segmentation") == "source_only"
+    ):
+        return None
+    return (
+        f"- {source.source_id}: {len(blocks)} blocks read from its {source_format} source, "
+        "none with text"
     )
 
 
@@ -400,20 +603,6 @@ def _download_document(
             download_url,
             config=_browser_render_config(request_config["browser_render"]),
         )
-    if request_config.get("browser_impersonation_direct"):
-        impersonation_config = request_config.get("browser_impersonation")
-        impersonate = (
-            OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION
-            if impersonation_config in (None, True)
-            else str(impersonation_config)
-        )
-        return _download_document_by_browser_impersonation(
-            source,
-            download_url,
-            headers=request_headers,
-            verify=verify,
-            impersonate=impersonate,
-        )
     if request_config.get("range_fetch"):
         if request_config.get("range_backend") == "curl":
             return _download_document_by_curl_ranges(
@@ -440,111 +629,18 @@ def _download_document(
         fresh_session.headers.update(session.headers)
         session = fresh_session
     response = _get_with_retries(session, download_url, headers=request_headers, verify=verify)
-    if _needs_browser_fallback(source, response):
+    content_type = response.headers.get("content-type")
+    if reason := _response_refusal(response):
         response.close()
-        headers = {str(key): str(value) for key, value in session.headers.items()}
-        headers["User-Agent"] = OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-        response = _get_with_retries(session, download_url, headers=headers, verify=verify)
-    if _needs_browser_fallback(source, response) and request_config.get("browser_impersonation"):
-        response.close()
-        impersonation_config = request_config.get("browser_impersonation")
-        impersonate = (
-            OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION
-            if impersonation_config is True
-            else str(impersonation_config)
-        )
-        return _download_document_by_browser_impersonation(
-            source,
-            download_url,
-            headers={**(request_headers or {}), "User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT},
-            verify=verify,
-            impersonate=impersonate,
-        )
-    if _needs_browser_fallback(source, response):
-        response.close()
-        raise RuntimeError(f"official document remained access-blocked: {download_url}")
+        raise OfficialDocumentRefusedError(download_url, reason)
     response.raise_for_status()
+    _require_document(source, response.content, content_type, response.url)
     return _DownloadedDocument(
         source=source,
         content=response.content,
-        content_type=response.headers.get("content-type"),
+        content_type=content_type,
         final_url=response.url,
     )
-
-
-def _browser_impersonation_headers(
-    headers: dict[str, str] | None,
-    *,
-    impersonate: str,
-) -> dict[str, str]:
-    """Headers for a curl_cffi fetch that stay consistent with the impersonated browser.
-
-    Chromium profiles (the default ``chrome120``, ``edge``) keep the official Chrome
-    User-Agent. For a Safari or Firefox profile no User-Agent is forced: a Chrome
-    User-Agent on a Safari TLS fingerprint is itself a bot signal (Cloudflare answers
-    HTTP 403 to it), so curl_cffi sends the profile's own User-Agent instead.
-    """
-    request_headers = dict(headers or {})
-    if impersonate.startswith(("chrome", "edge")):
-        request_headers.setdefault("User-Agent", OFFICIAL_DOCUMENT_BROWSER_USER_AGENT)
-    else:
-        request_headers.pop("User-Agent", None)
-    return request_headers
-
-
-def _download_document_by_browser_impersonation(
-    source: OfficialDocumentSource,
-    download_url: str,
-    *,
-    headers: dict[str, str] | None,
-    verify: bool,
-    impersonate: str,
-) -> _DownloadedDocument:
-    """Fetch a document through curl_cffi for sources blocked by TLS fingerprinting."""
-    try:
-        from curl_cffi import requests as curl_requests
-    except ImportError as exc:  # pragma: no cover - exercised only in incomplete installs
-        raise RuntimeError("browser_impersonation official-document fetches require curl-cffi") from exc
-
-    request_headers = _browser_impersonation_headers(headers, impersonate=impersonate)
-    for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
-        try:
-            response = curl_requests.get(
-                download_url,
-                headers=request_headers,
-                timeout=90,
-                allow_redirects=True,
-                verify=verify,
-                impersonate=cast(Any, impersonate),
-            )
-            if (
-                response.status_code in _REQUEST_RETRY_STATUSES
-                and attempt < _REQUEST_RETRY_ATTEMPTS
-            ):
-                cast(Any, response).close()
-                _sleep_before_retry(attempt)
-                continue
-            cast(Any, response).raise_for_status()
-            if _needs_browser_fallback(source, cast(requests.Response, response)):
-                cast(Any, response).close()
-                if attempt < _REQUEST_RETRY_ATTEMPTS:
-                    _sleep_before_retry(attempt)
-                    continue
-                raise RuntimeError(
-                    f"official document remained access-blocked after browser "
-                    f"impersonation: {download_url}"
-                )
-            return _DownloadedDocument(
-                source=source,
-                content=response.content,
-                content_type=response.headers.get("content-type"),
-                final_url=str(response.url),
-            )
-        except Exception:
-            if attempt >= _REQUEST_RETRY_ATTEMPTS:
-                raise
-            _sleep_before_retry(attempt)
-    raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
 
 
 _BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
@@ -632,16 +728,18 @@ def _download_document_by_browser_render(
         try:
             final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
             break
-        except ImportError:
+        except (ImportError, OfficialDocumentRefusedError):
             raise
         except Exception:
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
-    html = _flatten_rendered_frames(main_html, frames)
+    content = _flatten_rendered_frames(main_html, frames).encode("utf-8")
+    # The text can stand in a frame, so the whole page is checked, not the outer one.
+    _require_document(source, content, "text/html", final_url)
     return _DownloadedDocument(
         source=source,
-        content=html.encode("utf-8"),
+        content=content,
         content_type="text/html; charset=utf-8",
         final_url=final_url,
     )
@@ -661,21 +759,29 @@ def _render_page_in_browser(
         else:
             browser = playwright.chromium.launch(headless=True)
         try:
-            page = browser.new_page()
-            page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
-            if config.wait_for_selector:
-                page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
-                # Single-page apps fetch more content once the element appears.
-                page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
-            child_frames = page.main_frame.child_frames
-            if config.frame_wait_selector:
-                for frame in child_frames:
-                    frame.wait_for_function(
-                        "selector => { const node = document.querySelector(selector);"
-                        " return !!node && node.textContent.trim().length > 0; }",
-                        arg=config.frame_wait_selector,
-                        timeout=config.timeout_ms,
-                    )
+            page = browser.new_page(user_agent=OFFICIAL_DOCUMENT_USER_AGENT)
+            response = page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            if response and (reason := _refusal_reason(response.status, response.headers)):
+                raise OfficialDocumentRefusedError(url, reason)
+            try:
+                if config.wait_for_selector:
+                    page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
+                    # Single-page apps fetch more content once the element appears.
+                    page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
+                if config.frame_wait_selector:
+                    for frame in page.main_frame.child_frames:
+                        frame.wait_for_function(
+                            "selector => { const node = document.querySelector(selector);"
+                            " return !!node && node.textContent.trim().length > 0; }",
+                            arg=config.frame_wait_selector,
+                            timeout=config.timeout_ms,
+                        )
+            except Exception:
+                # The text of a real page can come late, so the page is read as a
+                # check page only when the wait fails.
+                if _is_check_host(page.url) or _is_check_page(page.content().encode(), "text/html"):
+                    raise OfficialDocumentRefusedError(url, "a check page") from None
+                raise
             page.wait_for_timeout(config.settle_ms)
             page.main_frame.evaluate(
                 "attribute => document.querySelectorAll('iframe')"
@@ -782,6 +888,9 @@ def _download_document_by_ranges(
             verify=verify,
             stream=True,
         )
+        if reason := _response_refusal(response):
+            response.close()
+            raise OfficialDocumentRefusedError(download_url, reason)
         response.raise_for_status()
         content_type = response.headers.get("content-type") or content_type
         final_url = response.url
@@ -792,6 +901,7 @@ def _download_document_by_ranges(
                 raise RuntimeError(
                     f"range fetch for {source.source_id} returned full response after partial chunks"
                 )
+            _require_document(source, response_content, content_type, final_url)
             return _DownloadedDocument(
                 source=source,
                 content=response_content,
@@ -800,6 +910,8 @@ def _download_document_by_ranges(
             )
         if response.status_code != 206:
             response.close()
+            if response.status_code < 300:
+                _require_document(source, response_content, content_type, final_url)
             raise RuntimeError(
                 f"range fetch for {source.source_id} returned HTTP {response.status_code}"
             )
@@ -818,6 +930,7 @@ def _download_document_by_ranges(
             total = range_total
         if not chunks[-1] and total is None:
             break
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
@@ -855,6 +968,8 @@ def _download_document_by_curl_ranges(
                 "--fail",
                 "--silent",
                 "--show-error",
+                "--write-out",
+                "%{url_effective}",
                 "--connect-timeout",
                 "10",
                 "--max-time",
@@ -879,10 +994,24 @@ def _download_document_by_curl_ranges(
                     download_url,
                 ]
             )
-            subprocess.run(command, check=True)
+            header_path.unlink(missing_ok=True)
+            try:
+                result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
+                final_url = result.stdout.decode()
+            except subprocess.CalledProcessError:
+                # curl fails on HTTP errors but still writes their headers.
+                if header_path.exists() and header_path.stat().st_size:
+                    failed = _parse_curl_header_dump(header_path.read_text(errors="replace"))
+                    if reason := _refusal_reason(*failed):
+                        raise OfficialDocumentRefusedError(download_url, reason) from None
+                raise
             status_code, response_headers = _parse_curl_header_dump(
                 header_path.read_text(errors="replace")
             )
+            if _is_check_host(final_url):
+                raise OfficialDocumentRefusedError(download_url, "a check page")
+            if reason := _refusal_reason(status_code, response_headers):
+                raise OfficialDocumentRefusedError(download_url, reason)
             response_content = body_path.read_bytes()
             content_type = response_headers.get("content-type") or content_type
             if status_code == 200:
@@ -890,13 +1019,16 @@ def _download_document_by_curl_ranges(
                     raise RuntimeError(
                         f"curl range fetch for {source.source_id} returned full response after partial chunks"
                     )
+                _require_document(source, response_content, content_type, final_url)
                 return _DownloadedDocument(
                     source=source,
                     content=response_content,
                     content_type=content_type,
-                    final_url=download_url,
+                    final_url=final_url,
                 )
             if status_code != 206:
+                if status_code < 300:
+                    _require_document(source, response_content, content_type, final_url)
                 raise RuntimeError(
                     f"curl range fetch for {source.source_id} returned HTTP {status_code}"
                 )
@@ -913,11 +1045,12 @@ def _download_document_by_curl_ranges(
                 total = range_total
             if not response_content and total is None:
                 break
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
         content_type=content_type,
-        final_url=download_url,
+        final_url=final_url,
     )
 
 
@@ -956,8 +1089,6 @@ def _parse_curl_header_dump(header_dump: str) -> tuple[int, dict[str, str]]:
 
 def _request_headers_from_config(request_config: dict[str, Any]) -> dict[str, str] | None:
     headers: dict[str, str] = {}
-    if request_config.get("browser_user_agent"):
-        headers["User-Agent"] = OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
     cookies = request_config.get("cookies")
     if isinstance(cookies, dict) and cookies:
         # Publisher-declared cookies (for example the govt.westlaw.com browser-check
@@ -966,18 +1097,92 @@ def _request_headers_from_config(request_config: dict[str, Any]) -> dict[str, st
     return headers or None
 
 
-def _needs_browser_fallback(
-    source: OfficialDocumentSource,
-    response: requests.Response,
-) -> bool:
-    if response.status_code in _BROWSER_FALLBACK_STATUSES:
+def _ignored_browser_settings(source: OfficialDocumentSource) -> set[str]:
+    """The settings of one document that would have named a browser."""
+    request_config = source.request or {}
+    ignored = {key for key in _IGNORED_BROWSER_SETTINGS if request_config.get(key)}
+    headers = request_config.get("headers")
+    if isinstance(headers, dict) and any(
+        str(key).lower() == "user-agent" and value != OFFICIAL_DOCUMENT_USER_AGENT
+        for key, value in headers.items()
+    ):
+        ignored.add("headers.User-Agent")
+    return ignored
+
+
+def _warn_ignored_browser_settings(documents: Sequence[OfficialDocumentSource]) -> None:
+    """Say once per run which settings the downloads ignore."""
+    ignoring = [
+        settings
+        for source in documents
+        if not source.local_path and (settings := _ignored_browser_settings(source))
+    ]
+    if ignoring:
+        warnings.warn(
+            f"ignored in {len(ignoring)} of {len(documents)} documents: "
+            f"{', '.join(sorted(set().union(*ignoring)))}. Every download names our own client",
+            stacklevel=3,
+        )
+
+
+def _refusal_reason(status_code: int, headers: Mapping[str, str]) -> str | None:
+    """Why the status or headers of a response are a refusal, if they are."""
+    for name, values in _CHECK_PAGE_HEADERS.items():
+        if (headers.get(name) or "").strip().lower() in values:
+            return f"HTTP {status_code}, a check page"
+    return f"HTTP {status_code}" if status_code in _REFUSAL_STATUSES else None
+
+
+def _is_html(content: bytes, content_type: str | None) -> bool:
+    return "html" in (content_type or "").lower() or content[:1024].lstrip().lower().startswith(
+        (b"<!doctype html", b"<html")
+    )
+
+
+def _is_check_page(content: bytes, content_type: str | None) -> bool:
+    if not _is_html(content, content_type):
+        return False
+    match = _CHECK_PAGE_TITLE_RE.search(content)
+    title = " ".join(match.group(1).decode("utf-8", "replace").split()).lower() if match else ""
+    if title in _CHECK_PAGE_TITLES:
         return True
-    declared_format = (source.source_format or "").lower()
-    content_type = (response.headers.get("content-type") or "").lower()
-    stripped = response.content.lstrip()
-    if declared_format == "pdf" and not response.content.startswith(b"%PDF"):
-        return "html" in content_type or stripped.startswith((b"<!doctype", b"<html"))
-    return declared_format == "pdf" and _pdf_is_access_denial(response.content)
+    if not any(script in content for script in _CHECK_PAGE_SCRIPTS):
+        return False
+    soup = BeautifulSoup(content, "html.parser")
+    for element in soup(["script", "style", "noscript"]):
+        element.decompose()
+    return len(" ".join(soup.get_text(" ").split())) <= _CHECK_PAGE_MAX_TEXT
+
+
+def _is_check_host(url: str) -> bool:
+    return urlsplit(url).hostname in {"unblock.federalregister.gov", "validate.perfdrive.com"}
+
+
+def _response_refusal(response: requests.Response) -> str | None:
+    """Why a response is a refusal, if its status, headers or error page say so."""
+    if _is_check_host(response.url):
+        return "a check page"
+    reason = _refusal_reason(response.status_code, response.headers)
+    if reason or response.status_code < 400:
+        return reason
+    is_check = _is_check_page(response.content, response.headers.get("content-type"))
+    return f"HTTP {response.status_code}, a check page" if is_check else None
+
+
+def _require_document(
+    source: OfficialDocumentSource, content: bytes, content_type: str | None, url: str
+) -> None:
+    """Refuse a served body that is a check or refusal page, not the document."""
+    if _is_check_host(url) or _is_check_page(content, content_type):
+        raise OfficialDocumentRefusedError(url, "a check page")
+    if not content:
+        raise OfficialDocumentRefusedError(url, "an empty body")
+    if (source.source_format or "").lower() != "pdf":
+        return
+    if not content.startswith(b"%PDF") and _is_html(content, content_type):
+        raise OfficialDocumentRefusedError(url, "a web page in place of the PDF")
+    if _pdf_is_access_denial(content):
+        raise OfficialDocumentRefusedError(url, "a refusal in place of the PDF")
 
 
 def _pdf_is_access_denial(content: bytes) -> bool:
@@ -1020,6 +1225,7 @@ def _get_with_retries(
                 response = session.get(url, **kwargs)
             if (
                 response.status_code in _REQUEST_RETRY_STATUSES
+                and _response_refusal(response) is None
                 and attempt < _REQUEST_RETRY_ATTEMPTS
             ):
                 response.close()
@@ -1102,10 +1308,22 @@ def _extract_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     if source_format not in {"html", "json"}:
         _reject_declared_navigation(extraction or {}, f"reads {source_format}")
+    if (extraction or {}).get("page_revision_stamp") is not None and (
+        source_format != "docx" or (extraction or {}).get("segmentation") != "labeled_sections"
+    ):
+        raise ValueError("page_revision_stamp supports only DOCX labeled_sections")
     if source_format == "pdf":
         return _extract_pdf_blocks(content, extraction=extraction)
+    if page_lists := _pdf_page_lists(extraction or {}):
+        raise ValueError(
+            f"{' and '.join(page_lists)}: a list of pages supports only PDF, not {source_format}"
+        )
+    _pdf_listed_rows(extraction or {}, ())
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction or {}, supported=False)
+    _ruled_table_pages(extraction or {}, supported=False)
+    _paragraph_start_pattern(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1280,36 +1498,54 @@ def _extract_pdf_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     extraction_config = extraction or {}
     segmentation = extraction_config.get("segmentation")
-    for key in ("sort_blocks", "ignore_actual_text"):
-        value = extraction_config.get(key)
-        if value is not None and not isinstance(value, bool):
-            raise ValueError(f"{key} must be true or false, not {value!r}")
+    ignore_actual_text = extraction_config.get("ignore_actual_text")
+    if ignore_actual_text is not None and not isinstance(ignore_actual_text, bool):
+        raise ValueError(f"ignore_actual_text must be true or false, not {ignore_actual_text!r}")
+    page_lists = _pdf_page_lists(extraction_config)
+    listed_rows = _pdf_listed_rows(extraction_config, page_lists.get("table_rows", ()))
     # ocr_dpi and ocr_orientation are read only when OCR runs (force_ocr, or ocr on a
     # page with no text layer); check them up front so a bad value fails every PDF
     # extraction.
     _pdf_ocr_dpi(extraction_config)
     _pdf_ocr_orientation(extraction_config)
     markup = _pdf_amendment_markup_config(extraction_config)
-    sort_blocks = extraction_config.get("sort_blocks") is True
-    layered = markup is not None or sort_blocks
-    if layered and segmentation is not None:
+    sort_blocks = bool(extraction_config.get("sort_blocks"))
+    layered = markup is not None or sort_blocks or "table_rows" in page_lists
+    if (layered or page_lists) and segmentation is not None:
         raise ValueError(
-            "amendment_markup and sort_blocks support only the default per-page "
-            f"PDF segmentation, not segmentation={segmentation!r}"
+            "amendment_markup, sort_blocks, table_rows and lists of pages support only the "
+            f"default per-page PDF segmentation, not segmentation={segmentation!r}"
         )
     if layered:
+        # Where a key has a list of pages, sort_text is checked page by page below.
         unsupported = [
-            key for key in _PDF_LAYERED_TEXT_UNSUPPORTED_KEYS if extraction_config.get(key)
+            key
+            for key in _PDF_LAYERED_TEXT_UNSUPPORTED_KEYS
+            if extraction_config.get(key) and not (key == "sort_text" and page_lists)
         ]
         if unsupported:
+            named = [
+                f"{key} (pages {', '.join(map(str, page_lists[key]))})"
+                if key in page_lists
+                else key
+                for key, used in (
+                    ("amendment_markup", markup is not None),
+                    ("sort_blocks", sort_blocks),
+                    ("table_rows", "table_rows" in page_lists),
+                )
+                if used
+            ]
             raise ValueError(
-                f"amendment_markup and sort_blocks do not support {', '.join(unsupported)}"
+                f"pages read with {' and '.join(named)} do not support {', '.join(unsupported)}"
             )
     if (
         segmentation != "labeled_sections"
         and extraction_config.get("section_citation_suffix_replacements") is not None
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
+    _ruled_table_pages(extraction_config, supported=segmentation == "labeled_sections")
+    _paragraph_start_pattern(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -1353,13 +1589,20 @@ def _extract_pdf_blocks(
                 f"amendment_markup start_page {markup.start_page} is past the last page "
                 f"of the PDF ({document.page_count})"
             )
+        page_extractions = _pdf_page_extractions(
+            extraction_config, page_lists, markup=markup, page_count=document.page_count
+        )
         for index, page in enumerate(document, start=1):
+            page_extraction = page_extractions[index - 1]
             markup_metadata: dict[str, Any] | None = None
             page_markup = markup if markup is not None and markup.covers(index) else None
-            if page_markup is not None or sort_blocks:
+            if page_extraction.get("table_rows"):
+                text = _pdf_page_table_text(page, extraction=page_extraction, page_number=index)
+                _pdf_check_listed_text(text, listed_rows[index], page_number=index)
+            elif page_markup is not None or page_extraction.get("sort_blocks"):
                 text, markup_metadata = _pdf_page_layered_text(
                     page,
-                    extraction=extraction_config,
+                    extraction=page_extraction,
                     markup=page_markup,
                     page_number=index,
                 )
@@ -1368,7 +1611,7 @@ def _extract_pdf_blocks(
                 ):
                     typographic_matches[phrase] += count
             else:
-                text = _normalize_text(_pdf_page_text(page, extraction=extraction_config))
+                text = _normalize_text(_pdf_page_text(page, extraction=page_extraction))
             if not text:
                 continue
             metadata: dict[str, Any] = {"page_number": index}
@@ -1392,6 +1635,98 @@ def _extract_pdf_blocks(
             f"in the marked pages: {unmatched}"
         )
     return tuple(blocks)
+
+
+# Extraction keys that can name the pages they apply to.
+_PDF_PAGE_LIST_KEYS = ("sort_text", "sort_blocks", "table_rows")
+
+
+def _pdf_page_lists(extraction: dict[str, Any]) -> dict[str, tuple[int, ...]]:
+    """Return the lists of PDF pages in the extraction keys that can take one.
+
+    Pages count from 1, as the PDF counts them. ``sort_text`` and ``sort_blocks`` also
+    take true (every page) and false; ``table_rows`` takes only a list, because
+    ``table_row_text`` has to say what stands on each of its pages.
+    """
+    lists: dict[str, tuple[int, ...]] = {}
+    for key in _PDF_PAGE_LIST_KEYS:
+        value = extraction.get(key)
+        if key not in extraction or (
+            key != "table_rows" and (value is None or isinstance(value, bool))
+        ):
+            continue
+        pages = tuple(value) if isinstance(value, list | tuple) else ()
+        if (
+            not pages
+            or any(isinstance(page, bool) or not isinstance(page, int) for page in pages)
+            or min(pages) < 1
+            or len(set(pages)) != len(pages)
+        ):
+            other = "" if key == "table_rows" else "true or false, or "
+            raise ValueError(
+                f"{key} must be {other}a list of page numbers from 1, each once, not {value!r}"
+            )
+        lists[key] = pages
+    return lists
+
+
+def _pdf_listed_rows(
+    extraction: dict[str, Any], table_pages: tuple[int, ...]
+) -> dict[int, tuple[str, ...]]:
+    """Return the lines that ``table_row_text`` lists for each page of ``table_rows``."""
+    value = extraction.get("table_row_text", {})
+    if not isinstance(value, Mapping) or ("table_row_text" in extraction and not value):
+        raise ValueError(
+            "table_row_text must be a mapping from each page of table_rows to its lines, "
+            f"not {value!r}"
+        )
+    for page, lines in value.items():
+        if isinstance(page, bool) or not isinstance(page, int) or page not in table_pages:
+            raise ValueError(f"table_row_text names page {page!r}, which table_rows does not name")
+        if (
+            not isinstance(lines, list | tuple)
+            or not lines
+            or any(not isinstance(line, str) or not line.strip() for line in lines)
+        ):
+            raise ValueError(
+                f"PDF page {page}: table_row_text must list every line of the page as text, "
+                f"none empty, not {lines!r}"
+            )
+    for page in table_pages:
+        if page not in value:
+            raise ValueError(
+                f"PDF page {page}: table_rows names it, but table_row_text has no lines for it"
+            )
+    return {page: tuple(lines) for page, lines in value.items()}
+
+
+def _pdf_page_extractions(
+    extraction: dict[str, Any],
+    page_lists: dict[str, tuple[int, ...]],
+    *,
+    markup: _PdfAmendmentMarkupConfig | None,
+    page_count: int,
+) -> list[dict[str, Any]]:
+    """Return each page's own extraction config, with every list of pages as true or false.
+
+    The whole document is checked here, before its first page is read.
+    """
+    for key, pages in page_lists.items():
+        if max(pages) > page_count:
+            raise ValueError(f"{key} names page {max(pages)}, but the PDF has {page_count} pages")
+    configs: list[dict[str, Any]] = []
+    for number in range(1, page_count + 1):
+        config = {**extraction, **{key: number in pages for key, pages in page_lists.items()}}
+        marked = markup is not None and markup.covers(number)
+        for one, other in (
+            ("sort_text", "sort_blocks"),
+            ("amendment_markup", "sort_text"),
+            ("amendment_markup", "table_rows"),
+        ):
+            if (marked if one == "amendment_markup" else config.get(one)) and config.get(other):
+                raise ValueError(f"PDF page {number} cannot be read with both {one} and {other}")
+        configs.append(config)
+    return configs
 
 
 # Amendment markup for PDF pages (opt-in with the ``amendment_markup`` extraction
@@ -1810,7 +2145,7 @@ def _pdf_page_character_blocks(
         return RuntimeError(
             f"PDF page {page_number}: PyMuPDF's rawdict does not line up with its text page "
             f"({detail}); keep the page out of the amendment_markup page range, or extract "
-            "this PDF without amendment_markup and sort_blocks"
+            "this PDF without amendment_markup, sort_blocks and table_rows"
         )
 
     blocks: list[dict[str, Any]] = []
@@ -1987,6 +2322,470 @@ def _pdf_check_layered_page_text(
         "the page out of the amendment_markup page range, or extract this PDF without "
         "these keys"
     )
+
+
+# Tables of PDF pages (opt-in with the ``table_rows`` extraction key). The default text of
+# a page comes in the order in which the file draws it, so it can put an amount away from
+# its label. On a page that ``table_rows`` names, PyMuPDF's table finder gives the boxes of
+# the tables and their cells from the lines and shaded boxes that the page draws. (Some
+# files mark their tables too, with ``/Table`` and ``/TD``; this reader doesn't use the
+# marks.) The page's own characters go into the cells: a word belongs to the cell its
+# middle is in, so no word is lost or doubled, and ``_pdf_page_table_text`` compares the
+# words to be sure. (The finder's own ``extract()`` doubles words where cells overlap.)
+
+# Words whose baselines differ by at most this much (points) stand on one printed line,
+# as in PyMuPDF's own sorted text.
+_PDF_PRINTED_LINE_TOLERANCE = 3.0
+# A line of a table cell with a word in it (three letters in a row) is a label or
+# running text; one without is an amount or a mark, as "$306", "9-17", "N", "Yes" and
+# "None" are. A sum of money, a percentage and a number with its unit are amounts with a
+# word too: "$930 per month", "30 days". "1. Rent" is a numbered label.
+_PDF_CELL_WORD = re.compile(r"(?<![^\W\d_])(?!(?:yes|none)\b)[^\W\d_]{3}", re.IGNORECASE)
+_PDF_CELL_AMOUNT = re.compile(r"[$£€]\s?[\d.]|\d\s?%|^\d[\d,.–-]*(?<!\.)\s")
+
+
+class _PdfWords(NamedTuple):
+    """Words that stand together on one printed line; an empty text is a blank line.
+
+    ``bars`` counts the bars in the text that the reader put between cells.
+    """
+
+    text: str
+    box: _PdfRect
+    baseline: float
+    bars: int = 0
+
+    def texts(self) -> list[str]:
+        return [self.text]
+
+
+@dataclass(eq=False)
+class _PdfTable:
+    """A table: its box, the boxes of its rows' cells, and what stands in it.
+
+    ``cells`` holds the words of each cell by row and cell number, ``drawn_before`` the
+    first words outside every table that the PDF draws after this table begins, and
+    ``lines`` the finished lines, with any table inside this one between them.
+    """
+
+    box: _PdfRect
+    rows: list[list[_PdfRect]]
+    cells: dict[tuple[int, int], list[_PdfWords]]
+    drawn_before: _PdfWords | None = None
+    lines: list[_PdfWords | _PdfTable] = field(default_factory=list)
+
+    def texts(self) -> list[str]:
+        return [text for line in self.lines for text in line.texts()]
+
+
+def _pdf_check_listed_text(text: str, listed: tuple[str, ...], *, page_number: int) -> None:
+    """Refuse the page unless its lines are the ``listed`` ones, which a person read on it."""
+    lines = [line for line in text.split("\n") if line]
+    for number, (line, wanted) in enumerate(zip_longest(lines, listed), start=1):
+        if line != wanted:
+            raise ValueError(
+                f"PDF page {page_number}: line {number} differs: table_rows writes "
+                f"{'nothing more' if line is None else repr(line)}, table_row_text lists "
+                f"{'nothing more' if wanted is None else repr(wanted)}"
+            )
+
+
+def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: int) -> str:
+    """Return the page's normalized text with its tables written row by row.
+
+    The text outside the tables keeps the order that ``sort_text`` or ``sort_blocks``
+    gives it, else the PDF's own. Each table is a paragraph of its own with one line for
+    each row, or for each printed line of a row (``_pdf_table_row_lines``).
+    """
+    # Sorting can join words that overlap, so the page is compared unsorted.
+    page_words = _normalize_text(
+        _pdf_page_text(page, extraction={**extraction, "sort_text": False})
+    )
+    blocks = _pdf_page_character_blocks(
+        page,
+        flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT),
+        sort=bool(extraction.get("sort_blocks")),
+        page_number=page_number,
+    )
+    tables, grids = _pdf_page_tables(page, page_number=page_number)
+    tables.extend(_pdf_shaded_tables(blocks, tables, grids))
+    # From top to bottom: a table comes before any inside it.
+    tables.sort(key=lambda table: (table.box[1], table.box[0]))
+    outside: list[_PdfWords] = []
+    waiting: list[_PdfTable] = []
+    for block in blocks:
+        for line in block["lines"]:
+            for owner, words in _pdf_line_words_by_cell(line, tables):
+                if owner is None:
+                    outside.append(words)
+                    for table in waiting:
+                        table.drawn_before = words
+                    waiting.clear()
+                    continue
+                table, row, cell = owner
+                if not table.cells:
+                    waiting.append(table)
+                table.cells.setdefault((row, cell), []).append(words)
+    filled = [table for table in tables if table.cells]
+    sort_text = bool(extraction.get("sort_text"))
+    lines: list[_PdfWords | _PdfTable] = [
+        *(_pdf_printed_lines([words for words in outside if words.text]) if sort_text else outside)
+    ]
+    bars = 0
+    for table in filled:
+        table.lines.extend(
+            line
+            for row in range(len(table.rows))
+            for line in _pdf_table_row_lines(table, row, tables=filled)
+        )
+        bars += sum(line.bars for line in table.lines if isinstance(line, _PdfWords))
+        drawn = next(
+            (place for place, item in enumerate(lines) if item is table.drawn_before), len(lines)
+        )
+        _pdf_place_table(table, lines, drawn=None if sort_text else drawn)
+
+    paragraphs: list[str] = []
+    for is_table, items in groupby(lines, key=lambda item: isinstance(item, _PdfTable)):
+        if is_table:
+            paragraphs.extend("\n".join(item.texts()) for item in items)
+        else:
+            paragraphs.append(
+                _normalize_text("\n".join(text for item in items for text in item.texts()))
+            )
+    text = "\n\n".join(paragraph for paragraph in paragraphs if paragraph)
+    before, after = Counter([*page_words.split(), *["|"] * bars]), Counter(text.split())
+    if before != after:
+        raise ValueError(
+            f"PDF page {page_number}: table_rows "
+            + " and ".join(
+                f"{verb} {sorted(words.elements())}"
+                for verb, words in (("loses", before - after), ("doubles", after - before))
+                if words
+            )
+        )
+    return text
+
+
+def _pdf_page_tables(page: Any, *, page_number: int) -> tuple[list[_PdfTable], list[_PdfTable]]:
+    """Find the page's tables, and the grids of shaded boxes that overlap them.
+
+    The finder runs twice. By default it takes the edges of shaded boxes for ruled lines,
+    and Word shades each printed line of a cell with a box of its own. So the ruled lines
+    alone (``lines_strict``) give the cells first, and a table that the default finds
+    counts only where no ruled table stands. Elsewhere it's a grid, which
+    ``_pdf_shaded_tables`` looks at.
+    """
+    fitz.no_recommend_layout()  # it prints an advertisement on standard output
+    tables: list[_PdfTable] = []
+    grids: list[_PdfTable] = []
+    for strategy in ("lines_strict", "lines"):
+        finder = page.find_tables(strategy=strategy)
+        if finder is None:
+            raise ValueError(f"PDF page {page_number}: PyMuPDF's table finder failed")
+        ruled = [table.box for table in tables]
+        for table in finder.tables:
+            box = _pdf_rect(fitz.Rect(table.bbox))
+            overlaps = any(
+                _pdf_box_holds(box, other) or _pdf_box_holds(other, box) for other in ruled
+            )
+            rows: list[list[_PdfRect]] = []
+            for row in table.rows:
+                cells = [_pdf_rect(fitz.Rect(cell)) for cell in row.cells if cell]
+                # A cell that reaches down from the row above has a place in this row too.
+                # Its words stand in the first of its rows, so here it is an empty cell.
+                taller = [cell for cell in rows[-1] if cell[3] > cells[0][1]] if rows else []
+                rows.append(sorted([*cells, *taller]))
+            (grids if overlaps else tables).append(_PdfTable(box=box, rows=rows, cells={}))
+    return tables, grids
+
+
+def _pdf_box_holds(outer: _PdfRect, inner: _PdfRect) -> bool:
+    """Whether the middle of ``inner`` stands in ``outer``."""
+    x, y = (inner[0] + inner[2]) / 2, (inner[1] + inner[3]) / 2
+    return outer[0] <= x <= outer[2] and outer[1] <= y <= outer[3]
+
+
+def _pdf_shaded_tables(
+    blocks: list[dict[str, Any]], ruled: list[_PdfTable], grids: list[_PdfTable]
+) -> list[_PdfTable]:
+    """Return the shaded tables that stand inside one cell of a ruled table.
+
+    Most grids only cut the cells of a ruled table along its shaded lines of text. A grid
+    is a table if it sets words of one ruled cell in several columns on several rows.
+    """
+    inside: list[_PdfTable] = []
+    for grid in grids:
+        columns: dict[tuple[int, int, int, int], set[int]] = {}
+        for owner, words in _pdf_words_by_cell(blocks, [grid]):
+            cell = _pdf_cell_at(words.box, ruled)
+            if owner is not None and cell is not None:
+                row = (ruled.index(cell[0]), cell[1], cell[2], owner[1])
+                columns.setdefault(row, set()).add(owner[2])
+        filled = Counter(row[:3] for row, numbers in columns.items() if len(numbers) > 1)
+        if any(rows > 1 for rows in filled.values()):
+            inside.append(grid)
+    return inside
+
+
+def _pdf_words_by_cell(
+    blocks: list[dict[str, Any]], tables: list[_PdfTable]
+) -> Iterator[tuple[tuple[_PdfTable, int, int] | None, _PdfWords]]:
+    for block in blocks:
+        for line in block["lines"]:
+            yield from _pdf_line_words_by_cell(line, tables)
+
+
+def _pdf_line_words_by_cell(
+    line: dict[str, Any], tables: list[_PdfTable]
+) -> Iterator[tuple[tuple[_PdfTable, int, int] | None, _PdfWords]]:
+    """Cut one line of the character layer where it enters or leaves a table cell.
+
+    Each piece comes with its table, row and cell, or None outside every table. A line
+    of spaces is a blank line, which parts paragraphs outside a table.
+    """
+    chars = [char for span in line.get("spans", ()) for char in span.get("chars", ())]
+    words: list[tuple[tuple[_PdfTable, int, int] | None, _PdfWords]] = []
+    for is_space, run in groupby(chars, key=lambda char: str(char["c"]).isspace()):
+        word = list(run)
+        box = word[0]["bbox"]
+        for char in word[1:]:
+            box = _pdf_union_rect(box, char["bbox"])
+        text = "" if is_space else _normalize_text("".join(char["c"] for char in word))
+        words.append((_pdf_cell_at(box, tables), _PdfWords(text, box, float(word[0]["origin"][1]))))
+    printed = [(owner, word) for owner, word in words if word.text]
+    if not printed:
+        yield from (item for item in words[:1] if item[0] is None)
+        return
+    for owner, group in groupby(printed, key=lambda item: item[0]):
+        yield owner, _pdf_join_words([word for _owner, word in group])
+
+
+def _pdf_cell_at(box: _PdfRect, tables: list[_PdfTable]) -> tuple[_PdfTable, int, int] | None:
+    """The table cell in which the middle of ``box`` stands, in the innermost table.
+
+    Where shaded boxes stand in a ruled cell, the finder gives both, and the smaller counts.
+    """
+    for table in reversed(tables):
+        holding = [
+            ((cell[2] - cell[0]) * (cell[3] - cell[1]), row, number)
+            for row, cells in enumerate(table.rows)
+            for number, cell in enumerate(cells)
+            if _pdf_box_holds(cell, box)
+        ]
+        if holding:
+            _area, row, number = min(holding)
+            return table, row, number
+    return None
+
+
+def _pdf_join_words(words: list[_PdfWords]) -> _PdfWords:
+    box = words[0].box
+    for word in words[1:]:
+        box = _pdf_union_rect(box, word.box)
+    return _PdfWords(" ".join(word.text for word in words), box, words[0].baseline)
+
+
+def _pdf_printed_line_groups(words: list[_PdfWords]) -> list[list[_PdfWords]]:
+    """Group the words that stand on one printed line, from left to right."""
+    lines: list[list[_PdfWords]] = []
+    for item in sorted(words, key=lambda item: item.baseline):
+        if lines and item.baseline - lines[-1][0].baseline <= _PDF_PRINTED_LINE_TOLERANCE:
+            lines[-1].append(item)
+        else:
+            lines.append([item])
+    return [sorted(line, key=lambda item: item.box[0]) for line in lines]
+
+
+def _pdf_printed_lines(words: list[_PdfWords]) -> list[_PdfWords]:
+    """Join the words that stand on one printed line, from left to right."""
+    return [_pdf_join_words(line) for line in _pdf_printed_line_groups(words)]
+
+
+def _pdf_join_cells(cells: list[list[_PdfWords]]) -> _PdfWords:
+    """Write the cells of a row, or of a printed line of it, one after the other.
+
+    If one of them is empty and stands before a filled one, bars part the cells:
+    ``2 | $612 |  | $3,607``. So the place of the empty cell stays, and the amount after
+    it doesn't read as the amount of another column.
+    """
+    line = _pdf_join_words([item for cell in cells for item in cell])
+    while not cells[-1]:
+        cells = cells[:-1]
+    if all(cells):
+        return line
+    text = " | ".join(" ".join(item.text for item in cell) for cell in cells)
+    return line._replace(text=text.lstrip(), bars=len(cells) - 1)
+
+
+def _pdf_is_amount(text: str) -> bool:
+    """Whether a printed line is an amount or a mark, with a word or without.
+
+    A heading can have brackets and abbreviations without a word: "(S.O.N.)", "(MM)".
+    """
+    if _PDF_CELL_AMOUNT.search(text):
+        return True
+    return (
+        _PDF_CELL_WORD.search(text) is None
+        and text[0] != "("
+        and any(char.isalnum() for char in text)
+    )
+
+
+def _pdf_amounts(cell: list[_PdfWords]) -> list[str]:
+    """Return the printed lines of a cell that are amounts or marks, with a word or without."""
+    return [
+        line.text
+        for line in cell
+        if _PDF_CELL_WORD.search(line.text) is None or _pdf_is_amount(line.text)
+    ]
+
+
+def _pdf_is_list(cell: list[_PdfWords]) -> bool:
+    """Whether most printed lines of a cell are amounts or marks.
+
+    A line with a word counts only in a cell of several lines of which none starts with a
+    small letter: running text can name a sum in most of its lines too, but a line of it
+    that goes on from the line before mostly starts with a small letter.
+    """
+    if len(cell) > 1 and not any(line.text[0].islower() for line in cell):
+        return len(_pdf_amounts(cell)) * 2 > len(cell)
+    return sum(_PDF_CELL_WORD.search(line.text) is None for line in cell) * 2 > len(cell)
+
+
+def _pdf_align_lists(cells: list[list[_PdfWords]]) -> tuple[list[list[_PdfWords]], bool]:
+    """Put each amount of a row on the line of its label, if the row holds several of them.
+
+    The labels are the lines of the cells with several lines that are no list themselves
+    or, where there is none, of the first cell with several lines. The second value says
+    whether amounts stand beside several labels, so that the row has to be written printed
+    line by printed line. If they all stand on one line, that is the middle of a wrapped
+    label. The cells stay whole too if an amount doesn't clearly belong to one line of the
+    labels.
+    """
+    several = [number for number, cell in enumerate(cells) if len(cell) > 1]
+    lists = [number for number in several if _pdf_is_list(cells[number])]
+    labels = [number for number in several if number not in lists] or several[:1]
+    if not labels:
+        return cells, False
+    amounts = [
+        number
+        for number, cell in enumerate(cells)
+        if cell
+        and number not in labels
+        # One line with a word, such as "30 days", is an amount if a label stands on its left.
+        and (_pdf_is_list(cell) or (number > labels[0] and _pdf_amounts(cell)))
+    ]
+    if len(_pdf_printed_lines([line for n in amounts for line in cells[n]])) < 2:
+        return cells, False
+    baselines = [
+        group[0].baseline
+        for group in _pdf_printed_line_groups([line for n in labels for line in cells[n]])
+    ]
+    aligned = list(cells)
+    for number in amounts:
+        found = _pdf_beside_labels(cells[number], baselines)
+        if found is None:
+            return cells, False
+        aligned[number] = found
+    return aligned, True
+
+
+def _pdf_beside_labels(amounts: list[_PdfWords], labels: list[float]) -> list[_PdfWords] | None:
+    """Return the amounts on the baselines of their labels, or None if one is doubtful.
+
+    An amount belongs to the nearest label, up to half the height of its text away. It is
+    doubtful if there is none, if another label is about as near, or if a second amount
+    has the same one.
+    """
+    aligned: list[_PdfWords] = []
+    for line in amounts:
+        offset, baseline = min((abs(line.baseline - label), label) for label in labels)
+        if offset * 2 > line.box[3] - line.box[1] or any(
+            abs(line.baseline - label) - offset < _PDF_PRINTED_LINE_TOLERANCE
+            for label in labels
+            if label != baseline
+        ):
+            return None
+        aligned.append(line._replace(baseline=baseline))
+    return aligned if len({line.baseline for line in aligned}) == len(aligned) else None
+
+
+def _pdf_table_row_lines(
+    table: _PdfTable, row: int, *, tables: list[_PdfTable]
+) -> list[_PdfWords]:
+    """Write one row of a table: its cells one after the other, from left to right.
+
+    A cell can hold a list: several amounts or marks under one another, each beside its
+    own line of another cell. Then the row is written printed line by printed line. One
+    amount alone is no list, since it can stand at the middle of a wrapped label.
+
+    A cell can also hold one of the ``tables``, as the border around a page does. Its own
+    printed lines stay apart, so that the table finds its place among them.
+    """
+    cells = [
+        _pdf_printed_lines(table.cells.get((row, cell), [])) for cell in range(len(table.rows[row]))
+    ]
+    around: list[_PdfWords] = []
+    for number, box in enumerate(table.rows[row]):
+        if len(cells[number]) > 1 and any(
+            other.box[3] - other.box[1] < table.box[3] - table.box[1]
+            and _pdf_box_holds(box, other.box)
+            for other in tables
+        ):
+            around.extend(cells[number])
+            cells[number] = []
+    if len(table.cells) == 1:
+        # A frame around text: there is no row in which an empty cell has a place to keep.
+        cells = [cell for cell in cells if cell]
+    cells, listed = _pdf_align_lists(cells)
+    lines = [line for cell in cells for line in cell]
+    if listed:
+        return [
+            _pdf_join_cells([[item for item in cell if item in line] for cell in cells])
+            for line in _pdf_printed_line_groups(lines)
+        ] + around
+    return ([_pdf_join_cells(cells)] if lines else []) + around
+
+
+def _pdf_place_table(
+    table: _PdfTable, lines: list[_PdfWords | _PdfTable], *, drawn: int | None
+) -> None:
+    """Put a table among the lines around it, or among those of the table around it.
+
+    The place is the one with the fewest lines on the wrong side. Of the lines that share
+    the table's columns, those above it go before it and those below it after; of the
+    lines beside it, those on its left go before it. Where that leaves a choice, a table
+    with text beside it stays where the PDF draws it (``drawn``), because that text can
+    be a column of its own; for any other the height of the remaining lines decides.
+    """
+    for item in lines:
+        if isinstance(item, _PdfTable) and _pdf_box_holds(item.box, table.box):
+            _pdf_place_table(table, item.lines, drawn=None)
+            return
+    # For each line: its number, 0 for the table's columns, 1 for beside it, 2 for
+    # neither, and whether it belongs before the table.
+    sides: list[tuple[int, int, bool]] = []
+    for index, item in enumerate(lines):
+        if isinstance(item, _PdfWords) and not item.text:
+            continue
+        across = min(item.box[2], table.box[2]) - max(item.box[0], table.box[0])
+        along = min(item.box[3], table.box[3]) - max(item.box[1], table.box[1])
+        height = min(item.box[3] - item.box[1], table.box[3] - table.box[1])
+        if along * 2 > height:
+            sides.append((index, 1, item.box[0] + item.box[2] < table.box[0] + table.box[2]))
+        else:
+            sides.append((index, 0 if across > 0 else 2, item.box[1] < table.box[1]))
+
+    columns = any(
+        kind == 1 and isinstance(lines[index], _PdfWords) for index, kind, _before in sides
+    )
+
+    def misplaced(place: int) -> tuple[int, int, bool, int, bool, int]:
+        wrong = Counter(kind for index, kind, before in sides if before != (index < place))
+        moved = place != drawn
+        return (wrong[0], wrong[1], columns and moved, wrong[2], moved, place)
+
+    lines.insert(min(range(len(lines) + 1), key=misplaced), table)
 
 
 def _pdf_warn_about_rules(
@@ -3468,9 +4267,15 @@ def _extract_numbered_pdf_section_blocks(
 
 
 def _extract_labeled_pdf_section_blocks(
-    content: bytes, *, extraction: dict[str, Any]
+    content: bytes,
+    *,
+    extraction: dict[str, Any],
+    read: list[tuple[str, int]] | None = None,
 ) -> tuple[_DocumentBlock, ...]:
-    """Extract PDFs whose top-level sections begin with stable labels."""
+    """Extract PDFs whose top-level sections begin with stable labels.
+
+    ``read`` takes up the headings and the lines of the sections, each with its page.
+    """
     heading_pattern = extraction.get("section_heading_pattern")
     label_pattern = extraction.get("section_label_pattern")
     if heading_pattern is None and label_pattern is None:
@@ -3521,6 +4326,7 @@ def _extract_labeled_pdf_section_blocks(
     join_hyphens = extraction.get("join_line_end_hyphens", False)
     if not isinstance(join_hyphens, bool):
         raise ValueError("join_line_end_hyphens must be true or false")
+    subdivisions = _section_subdivisions(extraction, supported=True)
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -3528,6 +4334,22 @@ def _extract_labeled_pdf_section_blocks(
     else:
         lines = _filtered_pdf_lines(content, extraction=extraction)
         line_styles = ()
+    without_table = _ruled_table_pages(extraction, supported=True) - {
+        page for line, page in lines if isinstance(line, _PdfTableRow)
+    }
+    if without_table:
+        raise ValueError(
+            f"ruled_table_rows names pages that gave no table row: {sorted(without_table)}"
+        )
+    paragraph_start_re = _paragraph_start_pattern(extraction, supported=True)
+    if paragraph_start_re and not any(
+        paragraph_start_re.search(line)
+        for line, _page in lines
+        if not isinstance(line, _PdfTableRow)
+    ):
+        raise ValueError(
+            f"paragraph_start_pattern matched no line: {paragraph_start_re.pattern!r}"
+        )
 
     sections: list[_DocumentBlock] = []
     matched_suffix_keys: set[str] = set()
@@ -3538,10 +4360,17 @@ def _extract_labeled_pdf_section_blocks(
     current_body_pages: list[int] = []
     current_start_page: int | None = None
     index = 0
+    read = [] if read is None else read
+
+    def is_table_row(line_index: int) -> bool:
+        """A row of a ruled table is text of its section, never a part of a heading."""
+        return isinstance(lines[line_index][0], _PdfTableRow)
 
     def is_heading_continuation(
         candidate_index: int, *, heading_style: int
     ) -> bool:
+        if is_table_row(candidate_index):
+            return False
         candidate = lines[candidate_index][0]
         is_distinct_section = _match_labeled_pdf_section(
             candidate,
@@ -3566,6 +4395,27 @@ def _extract_labeled_pdf_section_blocks(
             label_replacements=label_replacements,
         )
 
+    def section_text(body_lines: list[str]) -> str:
+        paragraphs: list[list[str]] = []
+        for line in body_lines:
+            is_row = isinstance(line, _PdfTableRow)
+            if (
+                not paragraphs
+                or is_row != isinstance(paragraphs[-1][0], _PdfTableRow)
+                or (not is_row and paragraph_start_re and paragraph_start_re.search(line))
+            ):
+                paragraphs.append([])
+            paragraphs[-1].append(line)
+        texts = (
+            "\n".join(paragraph)
+            if isinstance(paragraph[0], _PdfTableRow)
+            else _normalize_text(
+                _join_line_end_hyphens(paragraph) if join_hyphens else "\n".join(paragraph)
+            )
+            for paragraph in paragraphs
+        )
+        return "\n\n".join(text for text in texts if text)
+
     def flush() -> None:
         nonlocal current_label, current_citation_label, current_heading
         nonlocal current_body, current_body_pages
@@ -3578,9 +4428,9 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text(
-            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
-        )
+        body = section_text(current_body)
+        read.append((f"section {current_heading}", current_start_page))
+        read.extend(zip(current_body, current_body_pages, strict=True))
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -3608,6 +4458,30 @@ def _extract_labeled_pdf_section_blocks(
                 metadata=metadata,
             )
         )
+        if subdivisions:
+            for part in split_mpp_subdivisions(
+                current_body, section=current_label, pages=current_body_pages
+            ):
+                part_pages = current_body_pages[part.start : part.end]
+                parent = f".{part.parent_number}" if part.parent_number else ""
+                part_metadata: dict[str, Any] = {
+                    "citation_suffix": f"{current_citation_label}.{part.number}",
+                    "parent_citation_suffix": f"{current_citation_label}{parent}",
+                    "section_label": f"{current_label}.{part.number}",
+                    "page_start": min(part_pages),
+                    "page_end": max(part_pages),
+                }
+                if part.starts_in_handbook:
+                    part_metadata["starts_in_handbook"] = True
+                sections.append(
+                    _DocumentBlock(
+                        kind="subsection",
+                        ordinal=len(sections) + 1,
+                        heading=f"{current_label}.{part.number}",
+                        body=section_text(current_body[part.start : part.end]),
+                        metadata=part_metadata,
+                    )
+                )
         current_label = None
         current_citation_label = None
         current_heading = None
@@ -3624,7 +4498,7 @@ def _extract_labeled_pdf_section_blocks(
             label_template=str(label_template) if label_template is not None else None,
             label_replacements=label_replacements,
         )
-        if (
+        if is_table_row(index) or (
             match
             and heading_requires_bold
             and not line_styles[index] & fitz.TEXT_FONT_BOLD
@@ -3653,6 +4527,8 @@ def _extract_labeled_pdf_section_blocks(
             heading_style = line_styles[index] if heading_requires_bold else 0
             consumed_label_heading = False
             if drop_repeated and citation_label == current_citation_label:
+                if subdivisions:
+                    check_mpp_heading(line, page)
                 repeated_heading_text = heading_text
                 consumed_repeated_heading = False
                 if current_label in reserved_labels or label in reserved_labels:
@@ -3660,6 +4536,7 @@ def _extract_labeled_pdf_section_blocks(
                         not repeated_heading_text
                         and label_heading_re is not None
                         and index + 1 < len(lines)
+                        and not is_table_row(index + 1)
                         and label_heading_re.match(lines[index + 1][0])
                     ):
                         repeated_heading_text = lines[index + 1][0]
@@ -3683,20 +4560,31 @@ def _extract_labeled_pdf_section_blocks(
                     if full_heading.startswith(repeated_heading_text)
                     else ""
                 )
-                while remaining_heading and index < len(lines):
+                while remaining_heading and index < len(lines) and not is_table_row(index):
                     continuation_line = lines[index][0]
                     if not remaining_heading.startswith(continuation_line):
                         break
+                    if subdivisions:
+                        check_mpp_heading(*lines[index])
                     remaining_heading = remaining_heading.removeprefix(
                         continuation_line
                     ).strip()
                     index += 1
                 continue
             if not heading_text and label_heading_re is not None:
-                if index + 1 < len(lines) and label_heading_re.match(lines[index + 1][0]):
+                if (
+                    index + 1 < len(lines)
+                    and not is_table_row(index + 1)
+                    and label_heading_re.match(lines[index + 1][0])
+                ):
                     heading_text = lines[index + 1][0]
                     consumed_label_heading = True
                 elif label_requires_heading:
+                    if index + 1 < len(lines) and is_table_row(index + 1):
+                        raise ValueError(
+                            f"PDF page {page}: a row of ruled_table_rows stands where the "
+                            f"section label {line!r} needs its heading"
+                        )
                     if current_label is not None:
                         current_body.append(line)
                         current_body_pages.append(page)
@@ -3707,13 +4595,17 @@ def _extract_labeled_pdf_section_blocks(
             # a label folded into body text above has not used it.
             if suffix_key is not None:
                 matched_suffix_keys.add(suffix_key)
+            if subdivisions:
+                check_mpp_heading(line.removesuffix(inline_body), page)
+                if consumed_label_heading:
+                    check_mpp_heading(*lines[index + 1])
             heading_lines = [heading_text] if heading_text else []
             continuation_bodies: list[tuple[str, int]] = []
             index += 1
             if consumed_label_heading:
                 index += 1
             if heading_continuation_re is not None and not inline_body:
-                while index < len(lines):
+                while index < len(lines) and not is_table_row(index):
                     continuation_line, continuation_page = lines[index]
                     continuation_match = heading_continuation_re.match(continuation_line)
                     if continuation_match is None:
@@ -3723,6 +4615,8 @@ def _extract_labeled_pdf_section_blocks(
                     ).strip()
                     if not continuation_heading:
                         break
+                    if subdivisions:
+                        check_mpp_heading(continuation_heading, continuation_page)
                     heading_lines.append(continuation_heading)
                     continuation_body = (
                         continuation_match.groupdict().get("body") or ""
@@ -3738,6 +4632,8 @@ def _extract_labeled_pdf_section_blocks(
                 while index < len(lines) and is_heading_continuation(
                     index, heading_style=heading_style
                 ):
+                    if subdivisions:
+                        check_mpp_heading(*lines[index])
                     heading_lines.append(lines[index][0])
                     index += 1
             heading = " ".join(part for part in heading_lines if part)
@@ -3755,6 +4651,11 @@ def _extract_labeled_pdf_section_blocks(
         if current_label is not None:
             current_body.append(line)
             current_body_pages.append(page)
+        elif is_table_row(index):
+            raise ValueError(
+                f"PDF page {page}: ruled_table_rows found a table row before the first "
+                f"section: {line!r}"
+            )
         index += 1
     flush()
     unmatched = sorted(set(citation_suffix_replacements) - matched_suffix_keys)
@@ -3769,7 +4670,38 @@ def _extract_labeled_pdf_section_blocks(
             "reserved_section_labels matched no section label: "
             + ", ".join(repr(label) for label in unmatched_reserved)
         )
+    if "place_ruled_tables" in extraction:
+        _check_that_only_tables_moved(content, extraction, read)
     return tuple(sections)
+
+
+def _check_that_only_tables_moved(
+    content: bytes, extraction: dict[str, Any], placed: list[tuple[str, int]]
+) -> None:
+    """Read the PDF again without ``place_ruled_tables`` and compare the two.
+
+    A table in its place can change what the reader makes of the lines around it, for
+    example what it takes for a running header or for the rest of a title. Only the table
+    rows may stand elsewhere: the sections, and the lines of text in them, are the same.
+    """
+    drawn: list[tuple[str, int]] = []
+    without = {key: value for key, value in extraction.items() if key != "place_ruled_tables"}
+    try:
+        _extract_labeled_pdf_section_blocks(content, extraction=without, read=drawn)
+    except ValueError as error:
+        raise ValueError(f"in the second reading, without place_ruled_tables: {error}") from error
+    text, text_drawn, rows, rows_drawn = (
+        [line for line in read if isinstance(line[0], _PdfTableRow) is is_row]
+        for is_row in (False, True)
+        for read in (placed, drawn)
+    )
+    pairs = [*zip_longest(text, text_drawn), *zip_longest(sorted(rows), sorted(rows_drawn))]
+    for with_places, without_places in pairs:
+        if with_places != without_places:
+            raise ValueError(
+                "place_ruled_tables changes more than the place of the tables. The first "
+                f"difference, with the page: {with_places!r} instead of {without_places!r}"
+            )
 
 
 def _extract_docx_blocks(
@@ -3929,6 +4861,9 @@ def _extract_xls_blocks(
     """Extract selected legacy Excel workbook rows into corpus text blocks."""
     config = extraction or {}
     workbook = xlrd.open_workbook(file_contents=content)
+    # Read only for a workbook with a date cell: with the formats, a sheet also counts its
+    # formatted empty cells, which would give the rows more columns.
+    formats = cache(lambda: xlrd.open_workbook(file_contents=content, formatting_info=True))
     sheet_names = _xlsx_sheet_names(workbook.sheet_names(), config)
     blocks: list[_DocumentBlock] = []
     for sheet_name in sheet_names:
@@ -3948,7 +4883,8 @@ def _extract_xls_blocks(
 
         for row_number in range(1, worksheet.nrows + 1):
             row = tuple(
-                worksheet.cell_value(row_number - 1, column) for column in range(worksheet.ncols)
+                _xls_cell_value(workbook, worksheet, row_number - 1, column, formats=formats)
+                for column in range(worksheet.ncols)
             )
             if row_number == header_row_number:
                 headers = _xlsx_headers(row)
@@ -3995,6 +4931,47 @@ def _extract_xls_blocks(
             )
         )
     return tuple(blocks)
+
+
+def _xls_cell_value(
+    workbook: Any, worksheet: Any, row: int, column: int, *, formats: Callable[[], Any]
+) -> Any:
+    """Return a cell's value, a date cell's as the ``.xlsx`` reader gets it from openpyxl.
+
+    An ``.xls`` file stores a date as a day number; the cell's type says that it is a
+    date and the workbook's ``datemode`` whether the days count from 1900 or 1904. A
+    number that is no date in that system stays a number, and so does one that its format
+    does not certainly set as a date (``_xls_date_format``).
+    """
+    value = worksheet.cell_value(row, column)
+    if worksheet.cell_type(row, column) != xlrd.XL_CELL_DATE:
+        return value
+    styled = formats()
+    style = styled.xf_list[styled.sheet_by_name(worksheet.name).cell_xf_index(row, column)]
+    date_format = _xls_date_format(styled.format_map[style.format_key].format_str, value)
+    if date_format is None:
+        return value
+    epoch = CALENDAR_MAC_1904 if workbook.datemode else WINDOWS_EPOCH
+    try:
+        return from_excel(value, epoch, timedelta=is_timedelta_format(date_format))
+    except (OverflowError, ValueError):
+        return value
+
+
+def _xls_date_format(number_format: str | None, value: float) -> str | None:
+    """Return a date cell's number format without its texts, if it is that date alone.
+
+    A format can have parts for positive numbers, negative ones, zero and text, divided by
+    semicolons, or conditions (``[<100]``), and xlrd calls it a date as a whole. Only a
+    format of one part, or one with ``;@`` for text after it, is certain to print the
+    number as a date. With any other the cell keeps its number, and so does a negative
+    one, because the days count up from the first.
+    """
+    # xlrd knows the built-in East Asian date formats by their number only.
+    plain = _NUMBER_FORMAT_TEXT_RE.sub("", number_format or "").removesuffix(";@")
+    if value < 0 or re.search(r";|\[[<>=]", plain):
+        return None
+    return plain
 
 
 def _spreadsheet_block_metadata(
@@ -4148,6 +5125,84 @@ def _require_start_marker(started: bool, pattern: object, *, context: str) -> No
         raise ValueError(f"{context}: start_after_pattern did not match: {str(pattern)!r}")
 
 
+def _docx_page_revision_stamps(
+    lines: tuple[str, ...], config: object
+) -> tuple[tuple[str, date] | None, ...]:
+    """Give each line the revision stamp of the page whose text it is.
+
+    ``page_start_pattern`` matches the first line of a page header and
+    ``stamp_line_pattern`` its last, with the month and year in a ``stamp`` group.
+    The header stands *above* the text of its page, so the header of a section's
+    first page is in the body of the section before it: a stamp read from a body
+    can be the date of the next section.
+
+    A stamp is (as printed, first day of the month); a header line has none. A page
+    without a stamp, and text or a stamp outside a page, is an error: the text would
+    otherwise take the date of the page before it. That still happens on a page whose
+    header neither pattern matches: this reader cannot see it, so count the pages.
+    """
+    if config is None:
+        return (None,) * len(lines)
+    keys = {"page_start_pattern", "stamp_line_pattern"}
+    if not isinstance(config, dict) or set(config) != keys:
+        raise ValueError(f"page_revision_stamp must be a mapping with the keys {sorted(keys)}")
+    page_start_re = re.compile(str(config["page_start_pattern"]))
+    stamp_line_re = re.compile(str(config["stamp_line_pattern"]))
+    if "stamp" not in stamp_line_re.groupindex:
+        raise ValueError("page_revision_stamp: stamp_line_pattern needs a stamp group")
+
+    stamps: list[tuple[str, date] | None] = []
+    current: tuple[str, date] | None = None
+    page_start: str | None = None  # set from the first line of a header to its stamp
+    for line in lines:
+        if page_start_re.search(line):
+            if page_start is not None:
+                break
+            page_start = line
+            stamps.append(None)
+        elif stamp_line := stamp_line_re.search(line):
+            if page_start is None:
+                raise ValueError(f"page_revision_stamp: stamp outside a page header: {line!r}")
+            current, page_start = _printed_revision_stamp(stamp_line["stamp"] or ""), None
+            stamps.append(None)
+        elif page_start is None and current is None:
+            raise ValueError(f"page_revision_stamp: text before the first page: {line!r}")
+        else:
+            stamps.append(current if page_start is None else None)
+    if page_start is not None:
+        raise ValueError(f"page_revision_stamp: a page has no stamp: {page_start!r}")
+    return tuple(stamps)
+
+
+def _printed_revision_stamp(text: str) -> tuple[str, date]:
+    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``.
+
+    A year outside 1900 to 2099 is a misprint or not a year.
+    """
+    printed = re.sub(r"\s+(?=[./])|(?<=/)\s+|(?<=\d)\s+(?=\d)", "", text.strip())
+    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/((?:19|20)[0-9]{2})", printed)
+    if match is None:
+        raise ValueError(f"page_revision_stamp: not a month and year: {text!r}")
+    return printed, date(int(match[2]), int(match[1]), 1)
+
+
+def _revision_stamp_metadata(stamps: list[tuple[str, date]]) -> dict[str, Any]:
+    """Metadata of a section whose text stands on pages with these stamps.
+
+    If all pages have one month, it is the section's revision date. If not, no one
+    month dates the whole text, so only the printed stamps are recorded.
+    """
+    if not stamps:
+        return {}
+    metadata: dict[str, Any] = {
+        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _day in stamps))
+    }
+    days = {day for _printed, day in stamps}
+    if len(days) == 1:
+        metadata["manual_revision_date"] = days.pop().isoformat()
+    return metadata
+
+
 def _extract_labeled_docx_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -4178,10 +5233,11 @@ def _extract_labeled_docx_section_blocks(
     current_label: str | None = None
     current_heading: str | None = None
     current_body: list[str] = []
+    current_stamps: list[tuple[str, date]] = []
     started = start_after_re is None
 
     def flush() -> None:
-        nonlocal current_label, current_heading, current_body
+        nonlocal current_label, current_heading, current_body, current_stamps
         if current_label is None:
             return
         sections.append(
@@ -4193,14 +5249,18 @@ def _extract_labeled_docx_section_blocks(
                 metadata={
                     "citation_suffix": current_label,
                     "section_label": current_label,
+                    **_revision_stamp_metadata(current_stamps),
                 },
             )
         )
         current_label = None
         current_heading = None
         current_body = []
+        current_stamps = []
 
-    for line in _docx_lines(content):
+    lines = _docx_lines(content)
+    stamps = _docx_page_revision_stamps(lines, extraction.get("page_revision_stamp"))
+    for line, stamp in zip(lines, stamps, strict=True):
         if not started:
             if start_after_re is not None and start_after_re.search(line):
                 started = True
@@ -4223,9 +5283,12 @@ def _extract_labeled_docx_section_blocks(
             current_label = label
             current_heading = heading or label
             current_body = []
+            current_stamps = [stamp] if stamp is not None else []
             continue
         if current_label is not None:
             current_body.append(line)
+            if stamp is not None:
+                current_stamps.append(stamp)
     _require_start_marker(started, start_after_pattern, context="labeled_sections DOCX")
     flush()
     return tuple(sections)
@@ -4537,7 +5600,7 @@ def _filtered_pdf_styled_lines(
     for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         for line, style in kept:
             if not started:
-                if start_after_re is not None and start_after_re.search(line):
+                if start_after_re is not None and _matches_running_text(start_after_re, line):
                     started = True
                 continue
             lines.append((line, page_index, style))
@@ -4621,6 +5684,9 @@ def _windowed_pdf_styled_lines(
     manifest entry capture discontiguous sections of a large statute PDF —
     one source snapshot instead of one per slice — while keeping stray
     neighbour-section fragments out of the extracted bodies.
+
+    A window whose ``start_at_pattern`` never matches is an error, and so is a window
+    that keeps no text: the rest of the document would hide the loss.
     """
     windows = _parse_pdf_page_windows(extraction)
     drop_lines = {str(line).strip() for line in extraction.get("drop_lines", ())}
@@ -4658,19 +5724,37 @@ def _windowed_pdf_styled_lines(
             continue
         for line, style in kept:
             if not started[id(page_window)]:
-                if page_window.start_at_re is not None and page_window.start_at_re.search(line):
+                if page_window.start_at_re is not None and _matches_running_text(
+                    page_window.start_at_re, line
+                ):
                     started[id(page_window)] = True
                     lines.append((line, page_index, style))
                 continue
-            if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
+            if page_window.stop_at_re is not None and _matches_running_text(
+                page_window.stop_at_re, line
+            ):
                 stopped[id(page_window)] = True
                 break
             lines.append((line, page_index, style))
     for window in windows:
+        window_pages = range(window.start_page, window.end_page + 1)
+        read = [
+            line.text[:120] for page, on_page in pages if page in window_pages for line in on_page
+        ]
+        context = f"PDF page window {window.start_page}-{window.end_page} of {page_count} pages"
         if window.start_at_re is not None and not started[id(window)]:
+            pattern = window.start_at_re.pattern
+            # OCR misreads signs ("§" as "8" or "$"), so show the lines nearest the pattern.
+            closest = get_close_matches(pattern, read, n=3, cutoff=0.0)
             raise ValueError(
-                f"PDF page window {window.start_page}-{window.end_page} of {page_count} "
-                f"pages: start_at_pattern did not match: {window.start_at_re.pattern!r}"
+                f"{context}: start_at_pattern did not match: {pattern!r}; "
+                f"closest of the {len(read)} lines read: {closest!r}"
+            )
+        if extraction.get("no_text_reason") is None and not any(
+            page in window_pages and _has_text(line) for line, page, _style in lines
+        ):
+            raise ValueError(
+                f"{context}: no text kept; {len(read)} lines read, the first {read[:3]!r}"
             )
     return tuple(lines)
 
@@ -4744,11 +5828,194 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
         )
         if len(line_placements) != counts[line]:
             extent = None
-            left = None
-        if extent is None:
-            left = None
-        lines.append(_PdfLine(line, style, extent, left))
+        lines.append(_PdfLine(line, style, extent, None if extent is None else left))
+    if page.number + 1 in _ruled_table_pages(extraction, supported=True):
+        return _with_ruled_table_rows(page, tuple(lines), extraction=extraction)
     return tuple(lines)
+
+
+class _PdfTableRow(str):
+    """A PDF line that holds one whole row of a table and stays a line in its section.
+
+    Its joined cells can read like a heading, a page header or a mark of the page
+    (``Section`` beside ``101``), so nothing but the section's text takes it.
+    """
+
+    __slots__ = ()
+
+
+def _matches_running_text(pattern: re.Pattern[str], line: str) -> bool:
+    """Whether a mark that starts or ends the text matches a line that is no table row."""
+    return not isinstance(line, _PdfTableRow) and pattern.search(line) is not None
+
+
+# A printed line that is an amount and nothing else.
+_AMOUNT_LINE = re.compile(r"[$£€]?\s?\d[\d,.]*%?")
+
+
+def _with_ruled_table_rows(
+    page: Any, lines: tuple[_PdfLine, ...], *, extraction: dict[str, Any]
+) -> tuple[_PdfLine, ...]:
+    """Put each row of the page's ruled tables on one line, its cells from left to right.
+
+    A PDF draws a table as one line for each printed line of each cell, so a wrapped label
+    or amount comes in pieces. PyMuPDF's table finder gives the cells between the ruled
+    lines, and a word belongs to the cell that its middle is in. The words stay in the
+    order in which the page draws them, and none is lost: the rows are made of the same
+    lines that the page gives without this. An empty cell before a filled one keeps its
+    place through bars, as in ``2 | $612 |  | $3,607``.
+
+    Anything but a plain grid stops the extraction: a merged cell, a line that reaches
+    over a row's edge, a row that the page draws in pieces, and a cell that lists several
+    amounts under one another, which a single line would part from their labels.
+    """
+    number = page.number + 1
+    fitz.no_recommend_layout()  # the finder prints an advertisement on standard output
+    rows: list[list[Any]] = []
+    table_of_row: list[int] = []
+    tables = page.find_tables(strategy="lines_strict").tables
+    for table_number, table in enumerate(tables):
+        for row in table.rows:
+            if any(cell is None for cell in row.cells):
+                raise ValueError(f"PDF page {number}: ruled_table_rows cannot read merged cells")
+            table_of_row.append(table_number)
+            rows.append(sorted((fitz.Rect(cell) for cell in row.cells), key=lambda cell: cell.x0))
+
+    words_by_line: dict[tuple[int, int], list[Any]] = {}
+    for word in page.get_text("words", flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_WORDS)):
+        words_by_line.setdefault((word[5], word[6]), []).append(word)
+    printed = list(words_by_line.values())
+    if [" ".join(word[4] for word in words) for words in printed] != [line.text for line in lines]:
+        raise ValueError(f"PDF page {number}: ruled_table_rows cannot place the page's lines")
+
+    def place(word: Any) -> tuple[int, int] | None:
+        middle = fitz.Point((word[0] + word[2]) / 2, (word[1] + word[3]) / 2)
+        return next(
+            (
+                (row, column)
+                for row, cells in enumerate(rows)
+                for column, cell in enumerate(cells)
+                if cell.contains(middle)
+            ),
+            None,
+        )
+
+    placed: list[tuple[int | None, _PdfLine, dict[int, list[str]]]] = []
+    for line, words in zip(lines, printed, strict=True):
+        cells: dict[int, list[str]] = {}
+        owners: set[int | None] = set()
+        for word in words:
+            owner = place(word)
+            owners.add(None if owner is None else owner[0])
+            if owner is not None:
+                cells.setdefault(owner[1], []).append(word[4])
+        if len(owners) != 1:
+            raise ValueError(
+                f"PDF page {number}: ruled_table_rows found a line that reaches over "
+                f"the edge of a table row: {line.text!r}"
+            )
+        placed.append((owners.pop(), line, cells))
+
+    result: list[_PdfLine] = []
+    written: list[int] = []
+    for row_number, group in groupby(placed, key=lambda item: item[0]):
+        items = list(group)
+        if row_number is None:
+            result.extend(line for _row, line, _cells in items)
+            continue
+        if row_number in written:
+            raise ValueError(
+                f"PDF page {number}: ruled_table_rows found a table row drawn in pieces: "
+                f"{items[0][1].text!r}"
+            )
+        written.append(row_number)
+        texts: list[str] = []
+        for column in range(len(rows[row_number])):
+            cell_lines = [" ".join(cells[column]) for _row, _line, cells in items if column in cells]
+            if sum(_AMOUNT_LINE.fullmatch(text) is not None for text in cell_lines) > 1:
+                raise ValueError(
+                    f"PDF page {number}: ruled_table_rows cannot read a cell that lists "
+                    f"several amounts: {cell_lines!r}"
+                )
+            texts.append(" ".join(cell_lines))
+        while not texts[-1]:
+            texts.pop()
+        extents = [line.extent for _row, line, _cells in items]
+        known = [extent for extent in extents if extent is not None]
+        result.append(
+            _PdfLine(
+                _PdfTableRow((" | " if "" in texts else " ").join(texts)),
+                items[0][1].style,
+                (min(top for top, _bottom in known), max(bottom for _top, bottom in known))
+                if len(known) == len(extents)
+                else None,
+            )
+        )
+    places = _ruled_table_places(extraction).get(number)
+    if places and written:
+        if missing := set(range(len(tables))) - {table_of_row[row] for row in written}:
+            raise ValueError(
+                f"PDF page {number}: place_ruled_tables needs a row of its own in each table, "
+                f"but {len(missing)} of the {len(tables)} tables found have none"
+            )
+        return _with_tables_in_place(
+            result, [table_of_row[row] for row in written], places, page_number=number
+        )
+    return tuple(result)
+
+
+def _with_tables_in_place(
+    lines: list[_PdfLine],
+    table_of_row: list[int],
+    places: list[tuple[str, str, str | None]],
+    *,
+    page_number: int,
+) -> tuple[_PdfLine, ...]:
+    """Put each table between the two lines of text that the manifest names for it.
+
+    ``table_of_row`` has the table of each table row in ``lines``. ``places`` has for each
+    table its last row, by which the manifest names it, and the two lines, in the order in
+    which the page draws the tables. None stands for the end of the page. Nothing here
+    judges whether a place is right: whoever writes the manifest has read the page.
+    """
+    text = [line for line in lines if not isinstance(line.text, _PdfTableRow)]
+    rows = [line for line in lines if isinstance(line.text, _PdfTableRow)]
+    tables: dict[int, list[_PdfLine]] = {}
+    for table, row in zip(table_of_row, rows, strict=True):
+        tables.setdefault(table, []).append(row)
+    named = [last_row for last_row, _after, _before in places]
+    last_rows = [table[-1].text for table in tables.values()]
+    if named != last_rows:
+        raise ValueError(
+            f"PDF page {page_number}: place_ruled_tables names tables that end with {named!r}, "
+            f"but the page has tables that end with {last_rows!r}"
+        )
+    if len(set(last_rows)) != len(last_rows):
+        raise ValueError(
+            f"PDF page {page_number}: place_ruled_tables cannot tell tables apart that end "
+            f"with the same row: {last_rows!r}"
+        )
+    printed: list[str | None] = [*(line.text for line in text), None]
+    tables_before: dict[int, list[_PdfLine]] = {}
+    for (_last_row, after, before), table_rows in zip(places, tables.values(), strict=True):
+        for line in (after, before):
+            if printed.count(line) != 1:
+                raise ValueError(
+                    f"PDF page {page_number}: place_ruled_tables needs a line of text that "
+                    f"stands on the page once, not {printed.count(line)} times: {line!r}"
+                )
+        place = printed.index(before)
+        if printed.index(after) + 1 != place:
+            raise ValueError(
+                f"PDF page {page_number}: place_ruled_tables needs two lines that follow one "
+                f"another: {after!r}, {before!r}"
+            )
+        tables_before.setdefault(place, []).extend(table_rows)
+    result: list[_PdfLine] = []
+    for place in range(len(printed)):
+        result.extend(tables_before.get(place, []))
+        result.extend(text[place : place + 1])
+    return tuple(result)
 
 
 def _pdf_line_left(line: dict[str, Any]) -> float | None:
@@ -6745,7 +8012,7 @@ def _without_page_header[PageLine: tuple[Any, ...]](
     """
     header_length = 0
     for page_line, pattern in zip(page_lines, patterns, strict=False):
-        if pattern.fullmatch(page_line[0]) is None:
+        if isinstance(page_line[0], _PdfTableRow) or pattern.fullmatch(page_line[0]) is None:
             break
         header_length += 1
     return page_lines[header_length:]
@@ -6861,6 +8128,12 @@ def _same_pdf_row(first: tuple[float, float], second: tuple[float, float]) -> bo
 def _drop_pdf_line(
     line: str, drop_lines: set[str], drop_line_patterns: tuple[re.Pattern[str], ...]
 ) -> bool:
+    if isinstance(line, _PdfTableRow):
+        if line in drop_lines or any(pattern.search(line) for pattern in drop_line_patterns):
+            raise ValueError(
+                f"drop_lines or drop_line_patterns matches a row of ruled_table_rows: {line!r}"
+            )
+        return False
     if line in drop_lines:
         return True
     if re.match(r"^Page \d+$", line):
@@ -6935,8 +8208,15 @@ def _extract_html_blocks(
     renumbers every block after it), they drop only whole blocks. They are
     independent of the filter: ``html_keep_navigation_blocks: true`` keeps the
     blocks the filter would drop and still drops the declared ones.
+
+    ``html_join_inline_text: true`` reads the inline pieces of a line as the page
+    prints them (``_join_html_strings``), for a publisher that splits a number or word
+    over several elements. The patterns of ``labeled_sections`` and the navigation filter
+    read the joined text, so a heading pattern that finds a split number can find other
+    sections than without the option, and the filter can keep or drop another block.
     """
     config = extraction or {}
+    join_inline = _html_joins_inline_text(extraction)
     if config.get("segmentation") in {"labeled_sections", "anchor_range"}:
         _reject_declared_navigation(config, "declares its sections")
     navigation = (
@@ -6958,9 +8238,9 @@ def _extract_html_blocks(
     ]
     for selector in drop_selectors:
         for node in soup.select(selector):
-            node.decompose()
+            _drop_html_node(node, join_inline=join_inline)
     root = _html_content_root(soup, extraction=extraction)
-    title = _document_title(soup) or fallback_title
+    title = _document_title(soup, join_inline=join_inline) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
         title = fallback_title
@@ -6979,6 +8259,7 @@ def _extract_html_blocks(
         navigation=navigation,
         label_title=fallback_title,
         declared=declared,
+        join_inline=join_inline,
     )
     if webworks_blocks is not None:
         return webworks_blocks
@@ -7023,11 +8304,12 @@ def _extract_html_blocks(
     # root, as it did before ``pre`` was a text node, so text outside every text tag
     # stays in the row.
     read_text_outside_pre = bool((extraction or {}).get("html_text_selector"))
-    for node in _html_text_nodes(root, extraction=extraction):
+    text_nodes = _html_text_nodes(root, extraction=extraction)
+    for node in text_nodes:
         if br_breaks and node.name not in _PREFORMATTED_TAGS:
-            text = _normalize_text(node.get_text(" "))
+            text = _normalize_text(_html_text(node, join_inline=join_inline, strip=False))
         else:
-            text = _html_node_text(node)
+            text = _html_node_text(node, join_inline=join_inline)
         if not text:
             continue
         if node.name in _HEADING_TAGS:
@@ -7040,7 +8322,9 @@ def _extract_html_blocks(
         parts.append(text)
         nodes.append(node)
     flush()
-    if blocks.position and read_text_outside_pre:
+    # Where hidden text is left out, what ``html_text_selector`` matched can have none left.
+    # The rest of the page is no substitute for it.
+    if read_text_outside_pre and (blocks.position or (join_inline and text_nodes)):
         return blocks.kept()
     # The root fallback numbers its one block afresh: the ``pre`` blocks the walk
     # numbered are replaced, not kept.
@@ -7049,7 +8333,7 @@ def _extract_html_blocks(
     )
     blocks.add(
         title,
-        _html_root_text(root),
+        _html_root_text(root, join_inline=join_inline),
         declared=declared.drops(None, [root]),
     )
     return blocks.kept()
@@ -7217,7 +8501,9 @@ def _extract_json_html_blocks(
         html_text = base64.b64decode(html_text).decode("utf-8", errors="replace")
     if (extraction or {}).get("json_html_as_single_block"):
         soup = BeautifulSoup(html_text, "html.parser")
-        body = _normalize_text(soup.get_text(" ", strip=True))
+        body = _normalize_text(
+            _html_text(soup, join_inline=_html_joins_inline_text(extraction))
+        )
         if not body:
             return ()
         return (
@@ -7315,7 +8601,11 @@ def _extract_json_record_blocks(
         raw_text = _json_record_text(raw_text_value)
         if not raw_text:
             continue
-        body = _html_fragment_text(raw_text) if text_is_html else _normalize_text(raw_text)
+        body = (
+            _html_fragment_text(raw_text, join_inline=_html_joins_inline_text(extraction))
+            if text_is_html
+            else _normalize_text(raw_text)
+        )
         if not body:
             continue
 
@@ -7464,14 +8754,14 @@ def _json_record_value(row: dict[str, Any], field: str | None) -> Any:
     return current
 
 
-def _html_fragment_text(html_text: str) -> str:
+def _html_fragment_text(html_text: str, *, join_inline: bool = False) -> str:
     soup = BeautifulSoup(html_text, "html.parser")
     for comment in soup.find_all(string=lambda node: isinstance(node, Comment)):
         comment.extract()
     for selector in ("script", "style", "noscript", "svg"):
         for node in soup.select(selector):
-            node.decompose()
-    return _normalize_text(soup.get_text(" ", strip=True))
+            _drop_html_node(node, join_inline=join_inline)
+    return _normalize_text(_html_text(soup, join_inline=join_inline))
 
 
 def _extract_labeled_html_section_blocks(
@@ -7498,6 +8788,7 @@ def _extract_labeled_html_section_blocks(
     )
     stop_pattern = extraction.get("stop_text_pattern")
     stop_re = re.compile(str(stop_pattern)) if stop_pattern is not None else None
+    join_inline = _html_joins_inline_text(extraction)
 
     sections: list[_DocumentBlock] = []
     current_label: str | None = None
@@ -7527,7 +8818,7 @@ def _extract_labeled_html_section_blocks(
         current_body = []
 
     for node in _html_text_nodes(root, extraction=extraction):
-        node_text = _html_node_text(node)
+        node_text = _html_node_text(node, join_inline=join_inline)
         if not node_text:
             continue
         # Label and stop patterns match the text with a ``pre`` node's line breaks read
@@ -7633,7 +8924,9 @@ def _extract_anchor_range_html_block(
             break
         html_parts.append(str(node))
 
-    text = _html_fragment_text("".join(html_parts))
+    text = _html_fragment_text(
+        "".join(html_parts), join_inline=_html_joins_inline_text(extraction)
+    )
     if not text:
         return None
     label = extraction.get("section_label") or extraction.get("citation_suffix")
@@ -7765,6 +9058,110 @@ def _section_citation_suffix_replacements(extraction: dict[str, Any]) -> dict[st
             "section_citation_suffix_replacements must map labels to distinct suffixes"
         )
     return replacements
+
+
+def _section_subdivisions(extraction: dict[str, Any], *, supported: bool) -> bool:
+    """Whether the manifest asks for a row for each numbered part of a section.
+
+    ``section_subdivisions: cdss-mpp`` (PDF ``labeled_sections`` only) reads the numbers
+    that California's Manual of Policies and Procedures prints (``mpp_subdivisions``). The
+    section's own row is the same with and without it. Each part's row holds the part as
+    printed, with the parts below it, and is a child of the part or section that holds it.
+    """
+    value = extraction.get("section_subdivisions")
+    if value is None:
+        return False
+    if not supported:
+        raise ValueError("section_subdivisions supports only PDF labeled_sections")
+    if value != "cdss-mpp":
+        raise ValueError(f"section_subdivisions must be 'cdss-mpp', not {value!r}")
+    return True
+
+
+def _ruled_table_pages(extraction: dict[str, Any], *, supported: bool) -> frozenset[int]:
+    """The pages on which ``ruled_table_rows`` puts each table row on a line of its own.
+
+    The pages count from 1, as the PDF counts them. PDF ``labeled_sections`` only, and not
+    with the keys that change the page's text (``_with_ruled_table_rows`` compares it), nor
+    with the two that read a section line by line and would cut or miss a row's cells.
+    """
+    value = extraction.get("ruled_table_rows")
+    if value is None:
+        if "place_ruled_tables" in extraction:
+            raise ValueError("place_ruled_tables needs ruled_table_rows")
+        return frozenset()
+    if not supported:
+        raise ValueError("ruled_table_rows supports only PDF labeled_sections")
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(type(page) is not int or page < 1 for page in value)
+        or len(set(value)) != len(value)
+    ):
+        raise ValueError("ruled_table_rows must be a list of different page numbers from 1")
+    unsupported = [
+        key
+        for key in (
+            "ocr",
+            "force_ocr",
+            "sort_text",
+            "text_replacements",
+            "join_line_end_hyphens",
+            "section_subdivisions",
+        )
+        if extraction.get(key)
+    ]
+    if unsupported:
+        raise ValueError(f"ruled_table_rows does not support {', '.join(unsupported)}")
+    return frozenset(value)
+
+
+def _ruled_table_places(
+    extraction: dict[str, Any],
+) -> dict[int, list[tuple[str, str, str | None]]]:
+    """For each page of ``place_ruled_tables``, each table's last row and its two lines."""
+    if "place_ruled_tables" not in extraction:
+        return {}
+    value = extraction["place_ruled_tables"]
+    if not isinstance(value, list) or not value:
+        raise ValueError("place_ruled_tables must be a list with an entry for each table")
+    places: dict[int, list[tuple[str, str, str | None]]] = {}
+    for entry in value:
+        if (
+            not isinstance(entry, dict)
+            or entry.keys() != {"page", "last_row", "after", "before"}
+            or type(entry["page"]) is not int
+            or entry["page"] not in extraction["ruled_table_rows"]
+            or not isinstance(entry["last_row"], str)
+            or not isinstance(entry["after"], str)
+            or not isinstance(entry["before"], str | None)
+        ):
+            raise ValueError(
+                "an entry of place_ruled_tables needs a page of ruled_table_rows, the "
+                "last_row of the table, the line after which the table goes and the line "
+                f"before which it goes: {entry!r}"
+            )
+        places.setdefault(entry["page"], []).append(
+            (entry["last_row"], entry["after"], entry["before"])
+        )
+    return places
+
+
+def _paragraph_start_pattern(
+    extraction: dict[str, Any], *, supported: bool
+) -> re.Pattern[str] | None:
+    """The pattern of the lines that open a new paragraph in a section's text.
+
+    Without it all running text of a section is one paragraph. PDF ``labeled_sections`` only.
+    """
+    value = extraction.get("paragraph_start_pattern")
+    if value is None:
+        return None
+    if not supported:
+        raise ValueError("paragraph_start_pattern supports only PDF labeled_sections")
+    if not isinstance(value, str) or not value:
+        raise ValueError("paragraph_start_pattern must be a pattern")
+    return re.compile(value)
 
 
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
@@ -7912,6 +9309,7 @@ def _extract_webworks_html_blocks(
     navigation: PageNavigation | None = None,
     label_title: str | None = None,
     declared: _DeclaredNavigation | None = None,
+    join_inline: bool = False,
 ) -> tuple[_DocumentBlock, ...] | None:
     """Blocks of a WebWorks page, or ``None`` when ``root`` is not one or has no text.
 
@@ -7922,7 +9320,7 @@ def _extract_webworks_html_blocks(
         return None
     for selector in (".WebWorks_MiniTOC", ".ww_skin_page_globalization"):
         for node in page.select(selector):
-            node.decompose()
+            _drop_html_node(node, join_inline=join_inline)
 
     blocks = _PositionalBlocks(
         source_url=source_url, navigation=navigation, label_title=label_title
@@ -7943,7 +9341,7 @@ def _extract_webworks_html_blocks(
         nodes = []
 
     for node in page.find_all(_is_webworks_content_node):
-        text = _normalize_text(node.get_text(" ", strip=True))
+        text = _normalize_text(_html_text(node, join_inline=join_inline))
         if not text:
             continue
         if _has_webworks_heading_class(node):
@@ -7984,10 +9382,10 @@ def _main_content(soup: BeautifulSoup) -> Tag:
     return soup
 
 
-def _document_title(soup: BeautifulSoup) -> str | None:
+def _document_title(soup: BeautifulSoup, *, join_inline: bool = False) -> str | None:
     h1 = soup.find("h1")
     if isinstance(h1, Tag):
-        text = _normalize_text(h1.get_text(" ", strip=True))
+        text = _normalize_text(_html_text(h1, join_inline=join_inline))
         if text:
             return text
     if soup.title:
@@ -8042,13 +9440,209 @@ def _inside_text_tag(node: Tag, root: Tag) -> bool:
     return False
 
 
-def _html_node_text(node: Tag) -> str:
+def _html_joins_inline_text(extraction: dict[str, Any] | None) -> bool:
+    """The option of a document. A range of the page can't have it: elements are dropped,
+    with or without a gap, before the page is divided into ranges."""
+    config = extraction or {}
+    value = config.get("html_join_inline_text", False)
+    if not isinstance(value, bool):
+        raise ValueError(f"html_join_inline_text must be true or false, not {value!r}")
+    ranges = config.get("anchor_ranges")
+    if isinstance(ranges, list) and any(
+        isinstance(entry, dict) and "html_join_inline_text" in entry for entry in ranges
+    ):
+        raise ValueError("html_join_inline_text is for the whole document, not for anchor_ranges")
+    return value
+
+
+def _drop_html_node(node: Tag, *, join_inline: bool) -> None:
+    """Remove ``node``. Where pieces are joined, a space stays in its place, so that a
+    dropped element (a struck amount, for example) never joins what stood around it. An
+    element that the page hides leaves no space: the page shows none."""
+    if join_inline and not node.decomposed and not _html_is_hidden(node):
+        node.insert_before(" ")
+    node.decompose()
+
+
+def _html_text(node: Tag, *, join_inline: bool, strip: bool = True) -> str:
+    """Return the strings of ``node`` as one text, not yet normalized.
+
+    A space stands between any two strings, or with ``join_inline`` only between those
+    the page parts (``_join_html_strings``).
+    """
+    if join_inline:
+        return _join_html_strings(node.strings, node, strip=strip)
+    return node.get_text(" ", strip=strip)
+
+
+def _join_html_strings(strings: Iterable[Any], root: Tag, *, strip: bool = True) -> str:
+    """Join strings of ``root`` in order, with a space only where the page parts them.
+
+    Opt-in (``html_join_inline_text: true``). Some publishers' pages print one number in
+    several inline elements (``<span>21.526</span><span>,79</span>``), which reads
+    "21.526 ,79" with a space between any two strings. Two strings join when nothing but
+    inline elements stands between them (``_html_inline_setting``) and the page sets both
+    the same way. So a block, a line break, a table cell or an image parts them, and a
+    raised, lowered or struck figure stays apart from the text on both sides, as it does
+    without the option. A hidden inline element is left out and parts nothing
+    (``_html_is_left_out``). White space the page prints is kept. ``strip`` makes the white
+    space around a string one space, so a line break in the source is no paragraph.
+    """
+    pieces: list[str] = []
+    previous: NavigableString | None = None
+    place: tuple[Any, ...] = ()
+    for string in strings:
+        text = str(string)
+        if not text or _html_is_left_out(string, root):
+            continue
+        if strip:
+            before = " " if text[0].isspace() else ""
+            after = " " if text[-1].isspace() else ""
+            text = f"{before}{text.strip()}{after}"
+        previous_place, place = place, _html_inline_place(string)
+        if previous is not None and (
+            place != previous_place or _html_parts_between(previous, string, root)
+        ):
+            pieces.append(" ")
+        pieces.append(text)
+        previous = string
+    return "".join(pieces)
+
+
+def _html_parts_between(previous: NavigableString, string: NavigableString, root: Tag) -> bool:
+    """Whether an element that parts words, such as ``br``, starts between two strings."""
+    for element in previous.next_elements:
+        if element is string:
+            return False
+        if (
+            isinstance(element, Tag)
+            and _html_inline_setting(element) is None
+            and not _html_is_left_out(element, root)
+        ):
+            return True
+    return False
+
+
+def _html_is_left_out(element: Any, root: Tag) -> bool:
+    """Whether ``element`` is or stands in a hidden inline element, up to ``root`` itself.
+
+    Any other hidden element reads as without the option: a hidden block keeps its text,
+    because a page often hides the text of a section until a click. What stands around
+    ``root`` isn't looked at.
+    """
+    for part in (element, *element.parents):
+        if isinstance(part, Tag) and part.name in _INLINE_TAGS and _html_is_hidden(part):
+            return True
+        if part is root:
+            break
+    return False
+
+
+def _html_is_hidden(tag: Tag) -> bool:
+    """Whether an element's ``hidden`` attribute or its own style keeps it off the page."""
+    style = _html_style(tag)
+    shown = "none" if tag.has_attr("hidden") else "inline"
+    return style is not None and style.get("display", shown) == "none"
+
+
+def _html_inline_place(string: NavigableString) -> tuple[Any, ...]:
+    """The element whose line ``string`` runs in, and how the inline elements between set it.
+
+    For a raised, lowered or struck string also its link: two raised figures side by side
+    are two references if each has a link of its own.
+    """
+    line: int | None = None
+    settings: list[str] = []
+    for parent in string.parents:
+        setting = _html_inline_setting(parent)
+        if setting is None:
+            line = id(parent)
+            break
+        if setting:
+            settings.append(setting)
+    return (line, *settings, id(string.find_parent("a"))) if settings else (line,)
+
+
+def _html_inline_setting(tag: Tag) -> str | None:
+    """How an inline element sets its text: ``""`` in the line, as the text around it, or
+    how it raises, lowers or strikes it. ``None`` for an element that parts words.
+
+    An inline element parts words when its style gives it a ``display`` other than
+    ``inline``, a ``position``, a ``float``, a ``font-variant-position``, or a margin or a
+    padding that isn't zero, when the style leaves its place empty (``visibility``) or
+    cannot be read (``_html_style``), and also when it has a class: the page's style sheet
+    can raise the class, and the reader does not read style sheets. A split number then
+    stays split, where joining could make a wrong one ("145" and a raised "6" as "1456").
+    """
+    if tag.name not in _INLINE_TAGS or any(tag.get_attribute_list("class")):
+        return None
+    style = _html_style(tag)
+    if style is None or {"position", "float", "font-variant-position"} & style.keys():
+        return None
+    if (
+        style.get("display", "inline") != "inline"
+        or style.get("visibility", "visible") != "visible"
+    ):
+        return None
+    # A bracket: the value is computed, or stands in the style sheet (``var(--gap)``).
+    if any(
+        name.startswith(("margin", "padding")) and re.search(r"[1-9(]", value)
+        for name, value in style.items()
+    ):
+        return None
+    if tag.name in {"sub", "sup"}:
+        setting = tag.name
+    else:
+        level = style.get("vertical-align", "baseline")
+        setting = "" if level == "baseline" else level
+    if tag.name in _STRUCK_TAGS or any(
+        name.startswith("text-decoration") and re.search(r"line-through|var\(", value)
+        for name, value in style.items()
+    ):
+        setting += " struck"
+    return setting
+
+
+def _html_style(tag: Tag) -> dict[str, str] | None:
+    """The declarations in an element's ``style``, as a browser weighs them.
+
+    The last one of a name counts, and one marked ``!important`` before all others.
+    Comments are removed. ``None`` if a part of the style is not such a declaration.
+    """
+    style = str(tag.get("style") or "").lower()
+    if re.search(r"""["'()\\{}]|/\*""", _STYLE_UNIT_RE.sub("", style)):
+        return None
+    style = _STYLE_UNIT_RE.sub(
+        lambda unit: " " if unit[0].startswith("/*") else unit[0].replace(";", ","), style
+    )
+    values: dict[str, str] = {}
+    important: set[str] = set()
+    for declaration in style.split(";"):
+        if not declaration.strip():
+            continue
+        name, _, setting = declaration.partition(":")
+        value, mark, priority = setting.partition("!")
+        name, value = name.strip(), value.strip()
+        if not re.fullmatch(r"[-\w]+", name) or not value:
+            return None
+        if mark and priority.strip() != "important":
+            return None
+        if mark:
+            important.add(name)
+        elif name in important:
+            continue
+        values[name] = value
+    return values
+
+
+def _html_node_text(node: Tag, *, join_inline: bool = False) -> str:
     """Return the normalized text of one ``_html_text_nodes`` node.
 
     A ``pre`` node keeps its line breaks (``_normalize_preformatted_text``): its
     strings are read as printed, with no separator added between them, and each
     ``br`` inside it is a line break. Every other node reads as ``_normalize_text``
-    of its strings, each stripped and joined by single spaces.
+    of its strings, each stripped and joined by single spaces (``join_inline``: only
+    where the page parts them).
     """
     if node.name in _PREFORMATTED_TAGS:
         printed = copy(node)
@@ -8058,14 +9652,15 @@ def _html_node_text(node: Tag) -> str:
             line_break.insert_before("\n")
             line_break.unwrap()
         return _normalize_preformatted_text(printed.get_text())
-    return _normalize_text(node.get_text(" ", strip=True))
+    return _normalize_text(_html_text(node, join_inline=join_inline))
 
 
-def _html_root_text(root: Tag) -> str:
+def _html_root_text(root: Tag, *, join_inline: bool = False) -> str:
     """Return the text of the whole content root, for a page read by the root fallback.
 
     Every string under ``root`` is read stripped and joined by spaces
-    (``_normalize_text``), except that each outermost ``pre`` is read by
+    (``_normalize_text``; ``join_inline``: only where the page parts them), except that
+    each outermost ``pre`` is read by
     ``_html_node_text`` and set off by a line break on each side. Without a ``pre``
     this is the fallback's text as it always was. With one, ``_normalize_text`` of the
     result is the old fallback text, except inside the ``pre``, where the printed
@@ -8082,15 +9677,19 @@ def _html_root_text(root: Tag) -> str:
         )
     ]
     if not preformatted:
-        return _normalize_text(root.get_text(" ", strip=True))
+        return _normalize_text(_html_text(root, join_inline=join_inline))
     starts = {id(node) for node in preformatted}
     inside = {id(item) for node in preformatted for item in node.descendants}
     string_types = root.interesting_string_types or root.MAIN_CONTENT_STRING_TYPES
     pieces: list[str] = []
-    run: list[str] = []
+    run: list[NavigableString] = []
 
     def flush_run() -> None:
-        text = _normalize_text(" ".join(run))
+        text = _normalize_text(
+            _join_html_strings(run, root)
+            if join_inline
+            else " ".join(stripped for string in run if (stripped := string.strip()))
+        )
         if text:
             pieces.append(text)
         run.clear()
@@ -8104,9 +9703,7 @@ def _html_root_text(root: Tag) -> str:
         elif id(item) in inside or not isinstance(item, NavigableString):
             continue
         elif type(item) in string_types:
-            stripped = item.strip()
-            if stripped:
-                run.append(stripped)
+            run.append(item)
     flush_run()
     return "\n".join(pieces)
 
@@ -8220,6 +9817,7 @@ def _provision_records(
         final_url=final_url,
         block_count=len(blocks),
     )
+    language = _record_language(source)
     records = [
         ProvisionRecord(
             id=root_id,
@@ -8235,7 +9833,7 @@ def _provision_records(
             source_format=source_format,
             source_as_of=source_as_of,
             expression_date=expression_date,
-            language=source.language or "en",
+            language=language,
             level=1,
             ordinal=1,
             kind="document",
@@ -8244,10 +9842,19 @@ def _provision_records(
     ]
     block_paths = tuple(_block_citation_path(source, block) for block in blocks)
     available_parent_paths = {root_path, *block_paths}
+    levels: dict[str, int] = {}
     for block, citation_path in zip(blocks, block_paths, strict=True):
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        identifiers = None
+        parent_suffix = block.metadata.get("parent_citation_suffix")
+        if parent_suffix is not None:
+            # A numbered part (49-025.11) stands beside its section in the path.
+            parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
+            level = levels.get(parent_citation_path, 0) + 1
+            identifiers = {"corpus:subdivision_of": citation_path.rsplit(".", 1)[0]}
+        levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
                 f"document block citation path {citation_path!r} has missing parent "
@@ -8269,12 +9876,13 @@ def _provision_records(
                 source_format=source_format,
                 source_as_of=source_as_of,
                 expression_date=expression_date,
-                language=source.language or "en",
+                language=language,
                 parent_citation_path=parent_citation_path,
                 parent_id=deterministic_provision_id(parent_citation_path),
                 level=level,
                 ordinal=block.ordinal,
                 kind=block.kind,
+                identifiers=identifiers,
                 metadata={
                     "kind": block.kind,
                     **metadata,
@@ -8294,6 +9902,11 @@ def _source_metadata(
     block_count: int,
 ) -> dict[str, Any]:
     metadata = dict(source.metadata or {})
+    if (source.extraction or {}).get("page_revision_stamp") is not None and (
+        "manual_revision_date" in metadata
+    ):
+        # A section with several stamps would take the document's date.
+        raise ValueError(f"{source.source_id}: page_revision_stamp and manual_revision_date")
     metadata.update(
         {
             "title": source.title,

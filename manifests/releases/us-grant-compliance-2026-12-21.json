@@ -1,0 +1,17 @@
+{
+  "name": "us-grant-compliance-2026-12-21",
+  "description": "First cut of the federal grant rules captured on 2026-12-19: the Uniform Guidance, 2 CFR part 200 (14 sections and their part and subpart containers, current to 2026-12-17), and the National Science Foundation's PAPPG 24-1 chapter X with its Grant General Conditions (GC-1) effective 2026-07-31. Both scopes are complete, signed and locked (axiom-corpus#1087). It is a publish-only release: do not activate it. A later cut on the rulespec-us pin line can reuse both scopes unchanged. The regulation scope covers sections 200.204 and 200.205, which us/regulation/2026-09-24-nsf-slice-title-2-part-200 also holds, so no cut may select both.",
+  "quality_profile": "complete-expression-dates-v1",
+  "scopes": [
+    {
+      "document_class": "guidance",
+      "jurisdiction": "us",
+      "version": "2026-12-19-nsf-pappg-ch10-gc1"
+    },
+    {
+      "document_class": "regulation",
+      "jurisdiction": "us",
+      "version": "2026-12-19-uniform-guidance-title-2-part-200"
+    }
+  ]
+}

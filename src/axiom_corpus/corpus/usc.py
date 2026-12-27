@@ -7,9 +7,9 @@ import re
 import stat
 import zipfile
 import zlib
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from copy import deepcopy
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, cast
@@ -18,6 +18,7 @@ from xml.etree import ElementTree as ET
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.successors import refuse_base_writes
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 USC_READER_BASE = "https://uscode.house.gov/view.xhtml"
@@ -90,7 +91,8 @@ _SECTION_DESCENDANT_IDENTIFIER_RE = re.compile(
     r"/us/usc/t(?P<title>[^/]+)/s(?P<section>[^/]+)/(?P<label>[^/]+)"
 )
 _SECTION_NUM_RE = re.compile(r"(?:§+\s*|section\s+)?(?P<section>[0-9A-Za-z][0-9A-Za-z.-]*)", re.I)
-_BODY_SKIP_TAGS = {"num", "heading", "sourceCredit", "notes", "annotations"}
+_NOT_LAW_TAGS = {"sourceCredit", "notes", "annotations"}
+_BODY_SKIP_TAGS = {"num", "heading", *_NOT_LAW_TAGS}
 _BODY_BLOCK_TAGS = {
     "p",
     "subsection",
@@ -104,6 +106,8 @@ _BODY_BLOCK_TAGS = {
     "chapeau",
     "table",
 }
+# The narrow space that the House sets before a footnote mark.
+_NARROW_SPACE = "\u202f"
 _NESTED_PROVISION_KINDS = {
     "subsection": "subsection",
     "paragraph": "paragraph",
@@ -209,6 +213,9 @@ class UscTitleDocument:
     sections: tuple[UscSection, ...]
     created_date: str | None = None
     publication_name: str | None = None
+    # What ``law_text_only`` took out of the rows, by citation path, for their metadata.
+    set_aside: Mapping[str, Mapping[str, Any]] = field(default_factory=dict, hash=False)
+    numbered_lines: bool = False
 
     @property
     def citation_path(self) -> str:
@@ -258,18 +265,250 @@ def infer_uslm_title(xml_content: str) -> str:
     return parse_uslm_title(xml_content).title
 
 
-def parse_uslm_title(xml_content: str, title: str | int | None = None) -> UscTitleDocument:
+def parse_uslm_title(
+    xml_content: str,
+    title: str | int | None = None,
+    *,
+    law_text_only: bool = False,
+    numbered_lines: bool = False,
+) -> UscTitleDocument:
+    """Parse one title.
+
+    With numbered_lines, each nested level and following continuation starts
+    a line. The inventory and provision metadata omit the flag for legacy scopes.
+
+    ``law_text_only`` makes the rows hold the law, all of it and nothing else:
+
+    - text beside the ``<p>`` blocks of a ``<content>`` is kept, in its place;
+    - the House's footnotes leave the text, marks and notes, and ``footnotes`` in the
+      metadata lists them on the row where the mark stood;
+    - when a label repeats among siblings, the first keeps its row and the rows below it.
+      The second gets none. The parent's row holds the text of both, and
+      ``repeated_without_row`` in its metadata names the second.
+
+    It is off by default, because older scopes must rebuild to the same bytes.
+    """
     root = ET.fromstring(xml_content)
     title_token = _clean_title_token(title) if title is not None else _title_from_xml(root)
+    set_aside = _keep_law_text_only(root, title_token) if law_text_only else {}
     title_heading = _title_heading(root, title_token)
-    sections = tuple(_iter_sections(root, title_token))
-    return UscTitleDocument(
+    sections = tuple(_iter_sections(root, title_token, numbered_lines=numbered_lines))
+    document = UscTitleDocument(
         title=title_token,
         heading=title_heading,
         sections=sections,
         created_date=_created_date(root),
         publication_name=_first_local_text(root, "docPublicationName"),
+        numbered_lines=numbered_lines,
+        set_aside=set_aside,
     )
+    if law_text_only:
+        _check_one_row_per_path(document)
+    return document
+
+
+def _keep_law_text_only(root: ET.Element, title: str) -> dict[str, dict[str, Any]]:
+    """Change a parsed title in place, so that the reader finds the law and only the law.
+
+    Returns what left the text, by the citation path of the row where it stood.
+    """
+    set_aside: dict[str, dict[str, Any]] = {}
+    for section_elem in _iter_structural_sections(root):
+        footnotes = _lift_footnotes(section_elem)
+        section = _section_number(section_elem, title)
+        if section is None:
+            continue
+        _set_aside_in_row(section_elem, title, section, (), footnotes, set_aside)
+    return set_aside
+
+
+def _set_aside_in_row(
+    elem: ET.Element,
+    title: str,
+    section: str,
+    labels: tuple[str, ...],
+    footnotes: Mapping[ET.Element, list[dict[str, str | None]]],
+    set_aside: dict[str, dict[str, Any]],
+    *,
+    is_row: bool = True,
+) -> None:
+    """File what stands in ``elem`` under the row that holds it.
+
+    A row's direct children make rows, as in the reader. An ``elem`` without a row of its
+    own belongs to the row of ``labels``.
+    """
+    path = "/".join((f"us/statute/{title}/{section}", *labels))
+
+    def file(name: str, entry: dict[str, str | None]) -> None:
+        entries = set_aside.setdefault(path, {}).setdefault(name, [])
+        if entry not in entries:
+            entries.append(entry)
+
+    for footnote in footnotes.get(elem, ()):
+        file("footnotes", footnote)
+    seen: set[str] = set()
+    for child in elem:
+        kind = _local_name(child.tag)
+        if kind in _NOT_LAW_TAGS:
+            continue
+        if kind == "content":
+            _wrap_loose_text(child)
+        label = (
+            _row_label(child, title, section, labels)
+            if is_row and kind in _NESTED_PROVISION_KINDS
+            else None
+        )
+        if label is not None and label not in seen:
+            seen.add(label)
+            _set_aside_in_row(child, title, section, (*labels, label), footnotes, set_aside)
+            continue
+        if label is not None:
+            heading = _direct_child_text(child, "heading")
+            file("repeated_without_row", {"kind": kind, "label": label, "heading": heading})
+            # Under this name the rows above keep its text, and the reader makes no row of it.
+            child.tag = child.tag.removesuffix(kind) + "continuation"
+        _set_aside_in_row(child, title, section, labels, footnotes, set_aside, is_row=False)
+
+
+def _row_label(
+    elem: ET.Element, title: str, section: str, parent_labels: tuple[str, ...]
+) -> str | None:
+    identifier = elem.get("identifier")
+    if identifier is None:
+        return _label_from_num(elem) or None
+    return _nested_label_from_identifier(identifier, title, section, parent_labels)
+
+
+def _wrap_loose_text(content: ET.Element) -> None:
+    """Put the text beside a ``<content>``'s blocks into blocks of its own.
+
+    ``_content_blocks`` reads only the blocks of a ``<content>`` that has any.
+    """
+    if not any(_is_content_block(child) for child in content):
+        return
+    paragraph = content.tag.removesuffix("content") + "p"
+    blocks: list[ET.Element] = []
+    loose = ET.Element(paragraph)
+    loose.text, content.text = content.text, None
+    for child in list(content):
+        if not _is_content_block(child):
+            loose.append(child)
+            continue
+        blocks += [loose, child]
+        loose = ET.Element(paragraph)
+        loose.text, child.tail = child.tail, None
+    kept = {id(child) for child in content}
+    blocks.append(loose)
+    content[:] = [block for block in blocks if id(block) in kept or _element_text(block)]
+
+
+def _is_content_block(elem: ET.Element) -> bool:
+    tag = _local_name(elem.tag)
+    return tag in _BODY_BLOCK_TAGS or tag == "content"
+
+
+def _lift_footnotes(section_elem: ET.Element) -> dict[ET.Element, list[dict[str, str | None]]]:
+    """Take the House's footnotes out of a section; list them by the element that held the mark.
+
+    The first mark of a footnote is a ``<ref class="footnoteRef">`` with the ``<note>``
+    right behind it. A later mark of the same footnote is such a ``ref`` alone, or a number
+    in a bare ``<sup>`` right behind a narrow space, a comma or a full stop. Any other
+    superscript (a square metre, a fraction) is text. A few sections use a number twice; a
+    bare mark then means the last note before it. The House's file can hold a mark whose
+    note it lacks: its ``text`` is ``None``. A number in a link is the mark of a list note
+    that the law prints itself (42 U.S.C. 7412(b)(1)), so it stays.
+    """
+    marks: list[tuple[ET.Element, str, str | None]] = []
+    text_by_id: dict[str, str] = {}
+    id_by_mark: dict[str, str] = {}
+    before = ""
+
+    def lift(parent: ET.Element) -> None:
+        nonlocal before
+        before = (parent.text or before)[-1:]
+        for child in list(parent):
+            tag, after = _local_name(child.tag), child.tail or ""
+            if tag == "ref" and child.get("class") == "footnoteRef":
+                marks.append((parent, _clean_text("".join(child.itertext())), child.get("idref")))
+                _cut_out(parent, child)
+            elif tag == "note" and child.get("type") == "footnote":
+                mark, text = _footnote_mark_and_text(child)
+                note_id = child.get("id") or mark
+                text_by_id[note_id], id_by_mark[mark] = text, note_id
+                if not marks or marks[-1][2] != note_id:
+                    marks.append((parent, mark, note_id))
+                _cut_out(parent, child)
+            elif (
+                tag == "sup"
+                and _local_name(parent.tag) != "a"
+                and not len(child)
+                and (child.text or "").strip().isdigit()
+                and before in {_NARROW_SPACE, ",", "."}
+                and not after.startswith("\u2044")
+            ):
+                mark = (child.text or "").strip()
+                marks.append((parent, mark, id_by_mark.get(mark)))
+                _cut_out(parent, child)
+            elif tag not in _NOT_LAW_TAGS:
+                lift(child)
+            before = (after or before)[-1:]
+
+    lift(section_elem)
+    footnotes: dict[ET.Element, list[dict[str, str | None]]] = {}
+    for holder, mark, note_id in marks:
+        note = text_by_id.get(note_id or id_by_mark.get(mark, ""))
+        footnotes.setdefault(holder, []).append({"mark": mark, "text": note})
+    return footnotes
+
+
+def _footnote_mark_and_text(note: ET.Element) -> tuple[str, str]:
+    mark, text = "", note.text or ""
+    for child in note:
+        if _local_name(child.tag) == "num":
+            mark = _clean_text("".join(child.itertext()))
+        else:
+            text += "".join(child.itertext())
+        text += child.tail or ""
+    return mark, _clean_text(text)
+
+
+def _cut_out(parent: ET.Element, child: ET.Element) -> None:
+    """Remove a footnote's mark or note and close the gap in the sentence.
+
+    The narrow space beside a mark goes with it, unless nothing else parts two words.
+    """
+    index = list(parent).index(child)
+    previous = parent[index - 1] if index else None
+    text = (parent.text if previous is None else previous.tail) or ""
+    after = child.tail or ""
+    # Between a mark and its note there is no text. The narrow space waits for the note.
+    if right := after.lstrip(_NARROW_SPACE):
+        left = text.rstrip(_NARROW_SPACE)
+        parted = (left, right) == (text, after) or right[0].isspace() or right[0] in ".,;:?!)]”’—"
+        text = f"{left}{'' if parted else ' '}{right}"
+    parent.remove(child)
+    if previous is None:
+        parent.text = text
+    else:
+        previous.tail = text
+
+
+def _check_one_row_per_path(document: UscTitleDocument) -> None:
+    """Refuse two provisions under one path, and a note for a row that the reader didn't make."""
+    paths: set[str] = {document.citation_path}
+
+    def add(row: UscSection | UscSubsection | UscParagraph | UscNestedProvision) -> None:
+        if row.citation_path in paths:
+            raise ValueError(f"two provisions would share the row {row.citation_path}")
+        paths.add(row.citation_path)
+        below = row.descendants if isinstance(row, UscSection | UscSubsection) else row.children
+        for child in below:
+            add(child)
+
+    for section in document.sections:
+        add(section)
+    if lost := sorted(set(document.set_aside) - paths):
+        raise ValueError(f"the reader makes no row for {', '.join(lost[:5])}")
 
 
 def _source_artifact_bytes(
@@ -409,6 +648,20 @@ def _matching_title_element(root: ET.Element, title: str) -> ET.Element:
     raise ValueError(f"USLM XML does not contain title {title}")
 
 
+def _parse_for_extraction(
+    xml_content: str,
+    title: str | int | None = None,
+    *,
+    numbered_lines: bool,
+    law_text_only: bool = False,
+) -> UscTitleDocument:
+    if not numbered_lines and not law_text_only:
+        return parse_uslm_title(xml_content, title=title)
+    return parse_uslm_title(
+        xml_content, title=title, law_text_only=law_text_only, numbered_lines=numbered_lines
+    )
+
+
 def build_usc_inventory_from_xml(
     xml_content: str,
     *,
@@ -419,9 +672,10 @@ def build_usc_inventory_from_xml(
     limit: int | None = None,
     allowed_citation_paths: set[str] | None = None,
     source_path: str | None = None,
+    numbered_lines: bool = False,
 ) -> UscInventory:
     return _build_usc_inventory(
-        parse_uslm_title(xml_content, title=title),
+        _parse_for_extraction(xml_content, title=title, numbered_lines=numbered_lines),
         run_id=run_id,
         source_sha256=source_sha256,
         source_download_url=source_download_url,
@@ -749,10 +1003,11 @@ def iter_usc_title_provisions(
     expression_date: str | None = None,
     source_download_url: str | None = None,
     allowed_citation_paths: set[str] | None = None,
+    numbered_lines: bool = False,
 ) -> Iterator[ProvisionRecord]:
     # ``yield from`` keeps this a generator: the parse still runs on first iteration.
     yield from _iter_usc_provisions(
-        parse_uslm_title(xml_content, title=title),
+        _parse_for_extraction(xml_content, title=title, numbered_lines=numbered_lines),
         version=version,
         source_path=source_path,
         source_as_of=source_as_of,
@@ -1155,6 +1410,8 @@ def extract_usc(
     limit: int | None = None,
     allowed_citation_paths: set[str] | None = None,
     prior_release_point: bool = False,
+    law_text_only: bool = False,
+    numbered_lines: bool = False,
 ) -> UscExtractReport:
     """Snapshot one USLM title and write its scoped inventory, provisions and coverage.
 
@@ -1162,6 +1419,8 @@ def extract_usc(
     inventory item and provision row then takes ``source_download_url`` (the release
     point's own download) as its ``source_url``, because the default per-section reader
     URL always displays the current preliminary edition, not the text of this snapshot.
+
+    ``law_text_only`` is described at ``parse_uslm_title``.
     """
     if (source_xml is None) == (source_zip is None):
         raise ValueError("extract_usc takes exactly one of source_xml or source_zip")
@@ -1181,8 +1440,11 @@ def extract_usc(
         source_bytes = Path(source_xml).read_bytes()
         xml_content = decode_uslm_bytes(source_bytes)
         source_relative_name = None
-    document = parse_uslm_title(xml_content, title=title)
+    document = _parse_for_extraction(
+        xml_content, title, law_text_only=law_text_only, numbered_lines=numbered_lines
+    )
     run_id = usc_run_id(version, document.title, limit)
+    refuse_base_writes(store.root, [("us", DocumentClass.STATUTE.value, run_id)])
     if source_relative_name is None:
         source_relative_name = _usc_source_relative_name(document.title)
     source_artifact_path = store.source_path(
@@ -1279,12 +1541,14 @@ def extract_usc_directory(
     expression_date: date | str | None = None,
     source_download_url: str | None = None,
     limit: int | None = None,
+    numbered_lines: bool = False,
 ) -> UscExtractReport:
     only_title_token = _clean_title_token(only_title) if only_title is not None else None
     run_id = usc_run_id(version, only_title_token, limit) if only_title_token or limit else version
     source_files = tuple(_iter_uslm_source_files(Path(source_dir), only_title_token))
     if not source_files:
         raise ValueError(f"no USLM XML files found in {source_dir}")
+    refuse_base_writes(store.root, [("us", DocumentClass.STATUTE.value, run_id)])
 
     all_items: list[SourceInventoryItem] = []
     all_records: list[ProvisionRecord] = []
@@ -1296,7 +1560,7 @@ def extract_usc_directory(
     for source_xml_path in source_files:
         source_bytes = source_xml_path.read_bytes()
         xml_content = decode_uslm_bytes(source_bytes)
-        document = parse_uslm_title(xml_content)
+        document = _parse_for_extraction(xml_content, numbered_lines=numbered_lines)
         if only_title_token and document.title != only_title_token:
             continue
         source_artifact_path = store.source_path(
@@ -1609,32 +1873,28 @@ def _title_heading(root: ET.Element, title: str) -> str | None:
     return fallback or US_CODE_TITLE_NAMES.get(title) or f"Title {title}"
 
 
-def _iter_sections(root: ET.Element, title: str) -> Iterator[UscSection]:
+def _iter_sections(
+    root: ET.Element, title: str, *, numbered_lines: bool = False
+) -> Iterator[UscSection]:
     seen: set[tuple[str, str | int]] = set()
     for position, elem in enumerate(_iter_structural_sections(root)):
         identifier = elem.get("identifier")
-        # Quoted amendatory text can contain nested ``section`` elements whose
-        # printed number is prose such as ``Sec. “(a)``. Only fall back to the
-        # printed number for legacy elements that genuinely lack an identifier.
-        section = (
-            _section_from_identifier(identifier, title)
-            if identifier
-            else _section_from_num(elem)
-        )
-        if not section:
+        section = _section_number(elem, title)
+        if section is None:
             continue
-        section = section.strip()
         traversal_key = _source_traversal_key(elem, position)
         if traversal_key in seen:
             continue
         seen.add(traversal_key)
-        descendants = tuple(_iter_section_descendants(elem, title, section))
+        descendants = tuple(
+            _iter_section_descendants(elem, title, section, numbered_lines=numbered_lines)
+        )
         yield UscSection(
             title=title,
             section=section,
             identifier=identifier,
             heading=_direct_child_text(elem, "heading"),
-            body=_section_body(elem),
+            body=_section_body(elem, numbered_lines=numbered_lines),
             references_to=_extract_usc_references(elem),
             status=elem.get("status"),
             subsections=tuple(
@@ -1644,6 +1904,17 @@ def _iter_sections(root: ET.Element, title: str) -> Iterator[UscSection]:
             ),
             descendants=descendants,
         )
+
+
+def _section_number(elem: ET.Element, title: str) -> str | None:
+    identifier = elem.get("identifier")
+    # Quoted amendatory text can contain nested ``section`` elements whose
+    # printed number is prose such as ``Sec. “(a)``. Only fall back to the
+    # printed number for legacy elements that genuinely lack an identifier.
+    section = (
+        _section_from_identifier(identifier, title) if identifier else _section_from_num(elem)
+    )
+    return section.strip() if section else None
 
 
 def _section_descendant_allowed(
@@ -1740,13 +2011,14 @@ def _iter_section_descendants(
     section_elem: ET.Element,
     title: str,
     section: str,
+    numbered_lines: bool = False,
 ) -> Iterator[UscSubsection | UscNestedProvision]:
     seen: set[tuple[str, str | int]] = set()
     for position, elem in enumerate(section_elem):
         tag = _local_name(elem.tag)
         if tag == "subsection":
-            descendant: UscSubsection | UscNestedProvision | None = (
-                _subsection_from_element(elem, title, section)
+            descendant: UscSubsection | UscNestedProvision | None = _subsection_from_element(
+                elem, title, section, numbered_lines=numbered_lines
             )
         elif tag in _NESTED_PROVISION_KINDS:
             descendant = _nested_provision_from_element(
@@ -1754,6 +2026,7 @@ def _iter_section_descendants(
                 title=title,
                 section=section,
                 parent_labels=(),
+                numbered_lines=numbered_lines,
                 parent_kinds=(),
             )
         else:
@@ -1769,6 +2042,7 @@ def _subsection_from_element(
     elem: ET.Element,
     title: str,
     section: str,
+    numbered_lines: bool = False,
 ) -> UscSubsection | None:
     identifier = elem.get("identifier")
     if identifier is not None:
@@ -1785,6 +2059,7 @@ def _subsection_from_element(
     descendants = tuple(
         _iter_subsection_descendants(
             elem,
+            numbered_lines=numbered_lines,
             title=title,
             section=section,
             subsection=label,
@@ -1796,7 +2071,7 @@ def _subsection_from_element(
         label=label,
         identifier=identifier,
         heading=_direct_child_text(elem, "heading"),
-        body=_section_body(elem),
+        body=_section_body(elem, numbered_lines=numbered_lines),
         references_to=_extract_usc_references(elem),
         paragraphs=tuple(
             descendant
@@ -1829,18 +2104,18 @@ def _iter_subsection_descendants(
     title: str,
     section: str,
     subsection: str,
+    numbered_lines: bool = False,
 ) -> Iterator[UscParagraph | UscNestedProvision]:
     seen: set[tuple[str, str | int]] = set()
     for position, elem in enumerate(subsection_elem):
         tag = _local_name(elem.tag)
         if tag == "paragraph":
-            descendant: UscParagraph | UscNestedProvision | None = (
-                _paragraph_from_element(
-                    elem,
-                    title=title,
-                    section=section,
-                    subsection=subsection,
-                )
+            descendant: UscParagraph | UscNestedProvision | None = _paragraph_from_element(
+                elem,
+                numbered_lines=numbered_lines,
+                title=title,
+                section=section,
+                subsection=subsection,
             )
         elif tag in _NESTED_PROVISION_KINDS:
             descendant = _nested_provision_from_element(
@@ -1848,6 +2123,7 @@ def _iter_subsection_descendants(
                 title=title,
                 section=section,
                 parent_labels=(subsection,),
+                numbered_lines=numbered_lines,
                 parent_kinds=("subsection",),
             )
         else:
@@ -1865,6 +2141,7 @@ def _paragraph_from_element(
     title: str,
     section: str,
     subsection: str,
+    numbered_lines: bool = False,
 ) -> UscParagraph | None:
     identifier = elem.get("identifier")
     if identifier is not None:
@@ -1890,7 +2167,7 @@ def _paragraph_from_element(
         label=label,
         identifier=identifier,
         heading=_direct_child_text(elem, "heading"),
-        body=_section_body(elem),
+        body=_section_body(elem, numbered_lines=numbered_lines),
         references_to=_extract_usc_references(elem),
         children=tuple(
             _iter_nested_provisions(
@@ -1898,6 +2175,7 @@ def _paragraph_from_element(
                 title=title,
                 section=section,
                 parent_labels=(subsection, label),
+                numbered_lines=numbered_lines,
                 parent_kinds=("subsection", "paragraph"),
             )
         ),
@@ -1911,6 +2189,7 @@ def _iter_nested_provisions(
     section: str,
     parent_labels: tuple[str, ...],
     parent_kinds: tuple[str, ...],
+    numbered_lines: bool = False,
 ) -> Iterator[UscNestedProvision]:
     seen: set[tuple[str, str | int]] = set()
     for position, elem in enumerate(parent_elem):
@@ -1919,6 +2198,7 @@ def _iter_nested_provisions(
             title=title,
             section=section,
             parent_labels=parent_labels,
+            numbered_lines=numbered_lines,
             parent_kinds=parent_kinds,
         )
         traversal_key = _source_traversal_key(elem, position)
@@ -1945,6 +2225,7 @@ def _nested_provision_from_element(
     section: str,
     parent_labels: tuple[str, ...],
     parent_kinds: tuple[str, ...],
+    numbered_lines: bool = False,
 ) -> UscNestedProvision | None:
     kind = _NESTED_PROVISION_KINDS.get(_local_name(elem.tag))
     if kind is None:
@@ -1976,7 +2257,7 @@ def _nested_provision_from_element(
         kind=kind,
         identifier=identifier,
         heading=_direct_child_text(elem, "heading"),
-        body=_section_body(elem),
+        body=_section_body(elem, numbered_lines=numbered_lines),
         references_to=_extract_usc_references(elem),
         children=tuple(
             _iter_nested_provisions(
@@ -1984,39 +2265,84 @@ def _nested_provision_from_element(
                 title=title,
                 section=section,
                 parent_labels=labels,
+                numbered_lines=numbered_lines,
                 parent_kinds=kinds,
             )
         ),
     )
 
 
-def _section_body(elem: ET.Element) -> str:
+_INLINE_CONTAINERS = {"table", "quotedContent", "quotedText", "note"}
+
+
+def _numbered_text(elem: ET.Element) -> str:
+    """Collapse whitespace one line at a time, preserving inline text and tails."""
+    if _local_name(elem.tag) in _INLINE_CONTAINERS:
+        return _element_text(elem)
+    lines: list[str] = []
+    parts: list[str] = []
+
+    def flush() -> None:
+        line = _clean_text(" ".join(parts))
+        if line:
+            lines.append(line)
+        parts.clear()
+
+    def visit(node: ET.Element) -> None:
+        if node.text:
+            parts.append(node.text)
+        seen_part = False
+        for child in node:
+            tag = _local_name(child.tag)
+            if tag in _NESTED_PROVISION_KINDS:
+                flush()
+                seen_part = True
+            elif tag == "continuation" and seen_part:
+                flush()
+            if tag in _INLINE_CONTAINERS:
+                parts.append(_element_text(child))
+            else:
+                visit(child)
+            if tag in _NESTED_PROVISION_KINDS or tag == "continuation":
+                flush()
+            if child.tail:
+                parts.append(child.tail)
+
+    visit(elem)
+    flush()
+    return "\n".join(lines)
+
+
+def _section_body(elem: ET.Element, *, numbered_lines: bool = False) -> str:
+    render = _numbered_text if numbered_lines else _element_text
     parts: list[str] = []
     for child in elem:
         tag = _local_name(child.tag)
         if tag in _BODY_SKIP_TAGS:
             continue
         if tag == "content":
-            parts.extend(_content_blocks(child))
+            parts.extend(_content_blocks(child, render))
             continue
-        text = _element_text(child)
+        text = render(child)
         if text:
             parts.append(text)
     return "\n\n".join(part for part in parts if part)
 
 
-def _content_blocks(elem: ET.Element) -> list[str]:
+def _content_blocks(
+    elem: ET.Element, render: Callable[[ET.Element], str] = _element_text
+) -> list[str]:
     blocks: list[str] = []
     for child in elem:
         tag = _local_name(child.tag)
         if tag in _BODY_BLOCK_TAGS:
-            text = _element_text(child)
+            text = render(child)
             if text:
                 blocks.append(text)
         elif tag == "content":
-            blocks.extend(_content_blocks(child))
+            blocks.extend(_content_blocks(child, render))
     if not blocks:
-        text = _element_text(elem)
+        text = render(elem)
         if text:
             blocks.append(text)
     return blocks
@@ -2146,6 +2472,8 @@ def _title_metadata(
         "heading": document.heading,
         "section_count": len(document.sections),
     }
+    if document.numbered_lines:
+        metadata["numbered_lines"] = True
     if document.created_date:
         metadata["created_date"] = document.created_date
     if document.publication_name:
@@ -2169,6 +2497,8 @@ def _section_metadata(
         "parent_citation_path": document.citation_path,
         "references_to": list(section.references_to),
     }
+    if document.numbered_lines:
+        metadata["numbered_lines"] = True
     if document.created_date:
         metadata["created_date"] = document.created_date
     if document.publication_name:
@@ -2179,6 +2509,7 @@ def _section_metadata(
         metadata["status"] = section.status
     if source_download_url:
         metadata["source_download_url"] = source_download_url
+    metadata.update(document.set_aside.get(section.citation_path, {}))
     return metadata
 
 
@@ -2199,6 +2530,8 @@ def _subsection_metadata(
         "parent_citation_path": section.citation_path,
         "references_to": list(subsection.references_to),
     }
+    if document.numbered_lines:
+        metadata["numbered_lines"] = True
     if document.created_date:
         metadata["created_date"] = document.created_date
     if document.publication_name:
@@ -2207,6 +2540,7 @@ def _subsection_metadata(
         metadata["identifier"] = subsection.identifier
     if source_download_url:
         metadata["source_download_url"] = source_download_url
+    metadata.update(document.set_aside.get(subsection.citation_path, {}))
     return metadata
 
 
@@ -2230,6 +2564,8 @@ def _paragraph_metadata(
         "parent_citation_path": subsection.citation_path,
         "references_to": list(paragraph.references_to),
     }
+    if document.numbered_lines:
+        metadata["numbered_lines"] = True
     if document.created_date:
         metadata["created_date"] = document.created_date
     if document.publication_name:
@@ -2238,6 +2574,7 @@ def _paragraph_metadata(
         metadata["identifier"] = paragraph.identifier
     if source_download_url:
         metadata["source_download_url"] = source_download_url
+    metadata.update(document.set_aside.get(paragraph.citation_path, {}))
     return metadata
 
 
@@ -2259,6 +2596,8 @@ def _nested_metadata(
     }
     for kind, label in zip(provision.kinds, provision.labels, strict=True):
         metadata[kind] = label
+    if document.numbered_lines:
+        metadata["numbered_lines"] = True
     if document.created_date:
         metadata["created_date"] = document.created_date
     if document.publication_name:
@@ -2267,6 +2606,7 @@ def _nested_metadata(
         metadata["identifier"] = provision.identifier
     if source_download_url:
         metadata["source_download_url"] = source_download_url
+    metadata.update(document.set_aside.get(provision.citation_path, {}))
     return metadata
 
 

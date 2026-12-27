@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "a1e70a0de264758c2de13006270ba0ef6aac5b896d3f3bf6f540db95dcaacd4f"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "1a69d2a467d3d9f8b0356b307bcb09377d5ade8282a5fe17c5289fb4b596b855"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "a33c300fabd6972946196c6b9f549e07760f72989209776c141cd4059f3adcb7"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/official-documents/az-des-faa5-na-medical-expenses-and-deduction--edition-2026-10.html",
+      "sha256": "286553aa831ab103f406736f413a755235870de13fb050297bab3e1cb47c095f"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/official-documents/az-des-whats-changed-2026-09-14-other-items.pdf",
+      "sha256": "69224ef8a68cb3c702e425176645092d7be7c564e9e3c2e0198e582692076e84"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/official-documents/az-des-whats-changed-2026-09-14.pdf",
+      "sha256": "69224ef8a68cb3c702e425176645092d7be7c564e9e3c2e0198e582692076e84"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/provenance/az-des-faa5-na-medical-expenses-and-deduction--edition-2026-10.json",
+      "sha256": "ec567838826752c60038a86fa5096a821d7bc8909508e492a71aa31a8ef92383"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/provenance/az-des-whats-changed-2026-09-14-other-items.json",
+      "sha256": "dba785971522b53254e46687f3d31d831b66d9d6c0b7f783a0b5b229d2177531"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-25-snap-fy2027-state-documents/provenance/az-des-whats-changed-2026-09-14.json",
+      "sha256": "698a288a01957f1fe5e8482a9576f4d4f5f40323dd41fdb556f3866d4a57a5b7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6d8f9ef669d8232db6a40afa2aeadeb64a2fd5ac",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-az-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-az.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T21:48:58.021244+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "A8uO/EQ27bxvWyposUODavInEb5Gdrqx3UbWuKhi68Cj3dxqA68lPIZApPpen2JV+u+O+Qb+BVdT575lvXWlBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

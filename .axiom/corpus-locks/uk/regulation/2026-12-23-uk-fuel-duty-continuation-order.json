@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "uk",
+  "document_class": "regulation",
+  "version": "2026-12-23-uk-fuel-duty-continuation-order",
+  "files": [
+    {"path": "data/corpus/coverage/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order.json", "sha256": "c98fd53b3ccdec145f8c9dc9ab615a16982a9f3590f269e0da9cea26f9e9b86d", "size": 341},
+    {"path": "data/corpus/inventory/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order.json", "sha256": "c24fdc5fe052a29632adbd9b6f58b990f6115e5c36b581266fe61d0d6b2e084a", "size": 1829},
+    {"path": "data/corpus/provisions/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order.jsonl", "sha256": "7368368fa410912bfe09f5535bbbb0f4112c69d1ec6ad480a4e797213ed169ea", "size": 4445},
+    {"path": "data/corpus/sources/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order/uksi/2026/1299/article-1.xml", "sha256": "ad67c1ed980edb0a90f000b87d8b0dcf1ab7c114298007833435c74508a0aef2", "size": 7719},
+    {"path": "data/corpus/sources/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order/uksi/2026/1299/article-2.xml", "sha256": "9435bd11739e547de2301f1f72828685e5afa183eaf520bccbc6d2ee58a58771", "size": 11029},
+    {"path": "data/corpus/sources/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order/uksi/2026/1299/article-3.xml", "sha256": "6a207afce609dd56c19d5717aa545070b1780673934e8a3b199cc472133d7b67", "size": 7764}
+  ]
+}

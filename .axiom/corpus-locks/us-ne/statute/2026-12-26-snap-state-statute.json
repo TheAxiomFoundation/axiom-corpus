@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "statute",
+  "version": "2026-12-26-snap-state-statute",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/statute/2026-12-26-snap-state-statute.json", "sha256": "100886bd27a3219ca4678e39759012a89b4e1936875c84648d6692b5204a6570", "size": 328},
+    {"path": "data/corpus/inventory/us-ne/statute/2026-12-26-snap-state-statute.json", "sha256": "4650ee3019009a3eb2ea87295fa685501341260cc4443fd57d943ac79e839cc9", "size": 3651},
+    {"path": "data/corpus/provisions/us-ne/statute/2026-12-26-snap-state-statute.jsonl", "sha256": "988c80cbcb105599333dd68ec4ee915108ccb6879bc0f9a6915b858e46970afb", "size": 14273},
+    {"path": "data/corpus/sources/us-ne/statute/2026-12-26-snap-state-statute/official-documents/us-ne-statute-68-1017-02.html", "sha256": "24d5cf4fa20ea7d873d8dba6a360bf093ca3978f358cf413c0adef080400d85a", "size": 33018},
+    {"path": "data/corpus/sources/us-ne/statute/2026-12-26-snap-state-statute/provenance/us-ne-statute-68-1017-02.json", "sha256": "9115424967f392b33167cc7949bbf485d4a17865532c757551827f25414f66c6", "size": 515}
+  ]
+}

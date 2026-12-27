@@ -175,6 +175,24 @@ _PLACEHOLDER = re.compile(
 )
 
 
+# A web address, up to a character that ends it or starts a new entry, such as the
+# last colon in https://x.gov/doc:/home/jane. In https://x.gov/C:/Users/jane, a
+# slash stands before the drive, so it still belongs to the address.
+_WEB_ADDRESS = re.compile(
+    r"""https?://(?=[^/])(?:\\?&(?=[\w.-]+=)|(?<=/)[a-z]:(?=/Users/)"""
+    r"""|:(?![\\/]|[a-z]:[\\/])|[^\s'"`<>|;,\\:&])+""",
+    re.I,
+)
+# A home folder that names someone, in any case, with a drive or without. Letters
+# after one dash are options, as in -xzf/home/jane, unless one comes back, as
+# in -odata/home/jane. That path is relative, and so is data/home/jane.
+_HOME_FOLDER = re.compile(
+    r"""(?:(?<![\w.+)}*/-])(?<!<scratch>)|(?<![\w.+-])-(?!\w*(\w)\w+(?-i:\1))\w+(?=/)|(?=[a-z]:\\))"""
+    r"""(?P<path>(?:/[./]*|[a-z]:\\[\\/]*)(?:Users|home)[\\/]+\w[^\s'"`|;&:=,/\\<>)]*)""",
+    re.I,
+)
+
+
 def _command_paths(value: str) -> Iterator[str]:
     """Yield candidate values without guessing where an arbitrary option ends."""
     if not re.search(r"""[\s'"<>|;&]""", value):
@@ -248,6 +266,9 @@ def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
             ):
                 continue
             found.append((field, match.group()))
+        for match in _HOME_FOLDER.finditer(_WEB_ADDRESS.sub("url", value)):
+            if not any(match["path"] in path for _, path in found):
+                found.append((field, match["path"]))
         return found
     return []
 

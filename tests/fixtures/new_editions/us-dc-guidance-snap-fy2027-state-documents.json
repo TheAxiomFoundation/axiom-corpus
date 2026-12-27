@@ -1,0 +1,42 @@
+{
+  "scope": "us-dc/guidance/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-dc-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 13,
+  "provisions_sha256": "ee433aa933e557c01f5447ab2bff64978e2fde86f1717aa824bc002353d9f055",
+  "inventory_sha256": "5b625c9c4b3c53a334b20bd9bcd74a7284c23920bd6c1bb04241aa3318e19527",
+  "coverage_sha256": "93db8303e98d80f6a1f2f923d709a86e0ab2e6cd2a6320e615029dbcb18dba7b",
+  "expect": {
+    "us-dc-dhs-snap-eligibility-requirements-fy2027": {
+      "block-1": [
+        "General Eligibility Requirements"
+      ],
+      "block-2": [
+        "Effective October 1, 2026 – September 30, 2027",
+        "Maximum Gross Monthly Income (130% FPL) Maximum Net Monthly Income (200% FPL) Maximum Net Monthly Income (100% FPL)",
+        "1 $1,729 $2,660 $1,330",
+        "4 $3,575 $5,500 $2,750",
+        "8 $6,037 $9,288 $4,644",
+        "Each Additional Member $616 $948 $474"
+      ],
+      "block-3": [
+        "The standard deduction is $204 for households with 1 to 3 individuals, $254 for a household of 5, and $291 for households with 6 or more individuals",
+        "the resource limit is $4,500"
+      ],
+      "block-4": [
+        "A household member wins $4,250 or more in lottery or gambling winnings"
+      ],
+      "block-6": [
+        "Effective October 1, 2026– September 30, 2027",
+        "4 $2,750"
+      ],
+      "block-7": [
+        "The standard deduction is $217 for households with 1 to 3 individuals, $268 for households with 5 individuals, and $308 for households with 6 or more individuals",
+        "The excess shelter deduction is capped at $769",
+        "standard utility allowance deduction of $397"
+      ],
+      "block-9": [
+        "If the household includes a person who is age 60 or older or a person who has a disability, the resource limit is $4,700"
+      ]
+    }
+  }
+}

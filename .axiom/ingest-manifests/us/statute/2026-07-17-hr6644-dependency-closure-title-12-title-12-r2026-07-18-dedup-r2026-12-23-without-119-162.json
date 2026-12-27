@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-07-17-hr6644-dependency-closure-title-12-title-12-r2026-07-18-dedup-r2026-12-23-without-119-162.json",
+      "sha256": "020f23d5eded1d50abb7e0207f1424459b3b5c5ad2db6a135cb1db02606aae02"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-07-17-hr6644-dependency-closure-title-12-title-12-r2026-07-18-dedup-r2026-12-23-without-119-162.json",
+      "sha256": "67fbbab11b3a6b102460cbfdf3606368f9dc8ec58d71d0173cf4307b5a1d560e"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-07-17-hr6644-dependency-closure-title-12-title-12-r2026-07-18-dedup-r2026-12-23-without-119-162.jsonl",
+      "sha256": "d2e712c404541d21a873f1332aea16026b4e0a55f5ce895ca2fe7c3c605db9f0"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-17-hr6644-dependency-closure-title-12-title-12-r2026-07-18-dedup-r2026-12-23-without-119-162/uslm/usc12.xml",
+      "sha256": "cba368e847a44fa7eb82ce7a2aa9b84adad8e7e7593bcab1dd5a90d3ca5cab9f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "de0121a806497dbdd2997b5a79f2ba3a1bb1b591",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_statute_scopes_without_119_162 --scope 2026-07-17-hr6644-dependency-closure-title-12-title-12-r2026-07-18-dedup"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 416,
+    "missing_count": 0,
+    "provision_count": 416,
+    "source_count": 416
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T03:02:50.425605+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hNGED4i973YSvQ0nQndEVitaeqehC+YcLD9cKa3fPM1RIun6QLu49PybIY8TGj1qyrvnl5ktq9BeEYS8XWPgBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-17-hr6644-dependency-closure-title-12-title-12-r2026-07-18-dedup-r2026-12-23-without-119-162"
+}

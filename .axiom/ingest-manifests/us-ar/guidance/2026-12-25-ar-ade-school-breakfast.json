@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/guidance/2026-12-25-ar-ade-school-breakfast.json",
+      "sha256": "63c551043a9d28d489aba83389517910699821fef537e8635f6287a0a9b55d86"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/guidance/2026-12-25-ar-ade-school-breakfast.json",
+      "sha256": "aef509ad880af8d7ef044714a19bec1562872ef2d3f432366b6755b18f591c4c"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/guidance/2026-12-25-ar-ade-school-breakfast.jsonl",
+      "sha256": "b6d1894a1fd0b3310357bea29b4d58c89f251fa23f58aa41de20649e6f1c4b64"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/guidance/2026-12-25-ar-ade-school-breakfast/official-documents/us-ar-guidance-ade-viewapprovedmemo-5752.html",
+      "sha256": "1bbe35c912db0758f45432a0c5bf90e5d58662b9b9b8d6a98c25419a3a30d586"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/guidance/2026-12-25-ar-ade-school-breakfast/provenance/us-ar-guidance-ade-viewapprovedmemo-5752.json",
+      "sha256": "e9afce3edb1ec5cc8632337cb231e1545af256856c5fddeab40c67cf5f4fcb69"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8eff3ce944e490c4c43de6ae262c3ecc87fa82be",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-ar-ade-school-breakfast --manifest manifests/us-ar-school-breakfast-guidance.yaml (run note: docs/ingest-runs/2026-12-25-ar-school-breakfast.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T12:34:22.551790+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pxa/kfaNULDvzPZ0RlOlhBv/WQBeHoUuDcSx/cid+gVVu5nxDvXRI73q0i1iW+SchHlL8eCGvoyYCLOyjMBpAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-ar-ade-school-breakfast"
+}

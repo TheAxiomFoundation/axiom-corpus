@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "d37abe7020de762a0ae0bc6133410285eb8969f74717f37c809027b283128199", "size": 338},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "41c2a89f9a827fd6d82c49aadf9e25b69fa2d7848ed245e6d0f1bf6ad2da7683", "size": 7146},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "376bfe8cb1735c42ebfebdb6704aa8003dc175f5d027ded619955b279e34b62b", "size": 8964},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027.pdf", "sha256": "ac274014c7edf8bc10060fc86fda46e14a5d5f3a016e31610144527341ae8ca1", "size": 68656},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027.pdf", "sha256": "c48035038d0a951f142557fc53af6143569cfdc7aa8e8a9683f772c2b164eac6", "size": 74922},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027.json", "sha256": "51f42ed79a276efd7033a6abb3312e0602216063f0c4e3cd2d32013eff58dc5f", "size": 751},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027.json", "sha256": "d4969c3ae98c8adb78bd9b7896100bf86bba801e230479825b36d0160cbcc5eb", "size": 714}
+  ]
+}

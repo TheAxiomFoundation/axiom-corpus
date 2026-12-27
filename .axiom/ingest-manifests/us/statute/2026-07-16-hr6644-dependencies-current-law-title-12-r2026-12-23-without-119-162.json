@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-07-16-hr6644-dependencies-current-law-title-12-r2026-12-23-without-119-162.json",
+      "sha256": "1e52c8fa2cbdc3ae69074001de9cd87e0ec4d9a3c5e10eeb375a937c957fafa2"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-07-16-hr6644-dependencies-current-law-title-12-r2026-12-23-without-119-162.json",
+      "sha256": "24932a5066360a7f1d72125265d7f3c8795344b7064be191459e02ff0665b57b"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-07-16-hr6644-dependencies-current-law-title-12-r2026-12-23-without-119-162.jsonl",
+      "sha256": "791e0529e2e168dbd79448f8c1dc0302b2b0f73ce3629c19cd2a8bfd645c2418"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-16-hr6644-dependencies-current-law-title-12-r2026-12-23-without-119-162/uslm/usc12.xml",
+      "sha256": "d8f3c76a21576e0697f8f47312702aa6369b9d361cacb1be18f07c9100dd0495"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "de0121a806497dbdd2997b5a79f2ba3a1bb1b591",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_statute_scopes_without_119_162 --scope 2026-07-16-hr6644-dependencies-current-law-title-12"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 294,
+    "missing_count": 0,
+    "provision_count": 294,
+    "source_count": 294
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T03:02:46.709435+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ilfQ9S57SUkTczlTL1xkeB/NEZ2iqiJsBY+QKccETSGzLxSGIBlqgm+T03hGDIynkqz4qgKvo/RQTMwehPJ3BQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-16-hr6644-dependencies-current-law-title-12-r2026-12-23-without-119-162"
+}

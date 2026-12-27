@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/rulemaking/2026-12-25-ed-need-analysis.json",
+      "sha256": "06a060482dc9b9cf815cff58cfcdea613a4f03455f76557ab6ddd6f3ba834dc8"
+    },
+    {
+      "path": "data/corpus/inventory/us/rulemaking/2026-12-25-ed-need-analysis.json",
+      "sha256": "e16dc1fd0388cb0eda33aa4f9254daffb60b32918fdb6ae9594989e9a21bfc63"
+    },
+    {
+      "path": "data/corpus/provisions/us/rulemaking/2026-12-25-ed-need-analysis.jsonl",
+      "sha256": "caa91459da57dad307174cfd7dd46d6ca3a57eb662f26494af43de2d6919cb30"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/official-documents/fr-2025-10243.pdf",
+      "sha256": "86ed5979eab60bc35bd065f7a318f9e159233cdf79d671b2898b3b6b5b6d1b39"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/official-documents/fr-2026-10986.pdf",
+      "sha256": "024cb93b8c5d5c33a2898f769a24b070ce04b3e158f1464f1b77b7c98c60bd25"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/provenance/fr-2025-10243.json",
+      "sha256": "c1cf4642dea8d6086a1d52cd2b45be90b90a2ffb4fad320c50035101f5e85f52"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-25-ed-need-analysis/provenance/fr-2026-10986.json",
+      "sha256": "ab45c1a15a49b2107211b515a38e575e9008e6af5b910000e88de2fd2ff147e3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8eff3ce944e490c4c43de6ae262c3ecc87fa82be",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-ed-need-analysis --manifest manifests/us-ed-need-analysis-notices.yaml (run note: docs/ingest-runs/2026-12-25-ed-need-analysis.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-25T12:34:14.411586+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "c7/E6RWJvmOE2Lz3BsW5qNjpWEMlyM/fKePiHhNDIeWCGxNEkeetp66H9bmUFRiASz0gfCioln0GrjLYoXqIAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-ed-need-analysis"
+}

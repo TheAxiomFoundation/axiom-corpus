@@ -1,0 +1,27 @@
+version: 2026-12-25-hud-fair-market-rents-fy2027
+documents:
+- source_id: fr-2026-17891
+  jurisdiction: us
+  document_class: rulemaking
+  title: Fair Market Rents for the Housing Choice Voucher Program, Moderate Rehabilitation Single Room Occupancy Program, and Other Programs, Fiscal Year 2027 (notice)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-09-01/pdf/2026-17891.pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us/rulemaking/federal-register/2026-09-01/2026-17891
+  source_format: pdf
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Office of the Federal Register (GPO govinfo edition)
+    issuing_agency: U.S. Department of Housing and Urban Development
+    document_subtype: notice
+    edition: 91 FR 56156, September 1, 2026
+    federal_register_citation: 91 FR 56156
+    federal_register_document_number: 2026-17891
+    publication_date: '2026-09-01'
+    effective_start: '2026-10-01'
+    source_scope_note: "The notice prints how the rents are set, not the rents. It says that the rents are on huduser.gov. Its first and last pages also carry parts of other notices."
+    source_last_modified: '2026-09-01'
+    source_sha256: a4e7b5688bf970e0daccbe7372466f7fda74ae857ab7bd9b1b22377694e0bab4
+  local_path: ../data/corpus/sources/us/rulemaking/2026-12-25-hud-fair-market-rents-fy2027/official-documents/fr-2026-17891.pdf

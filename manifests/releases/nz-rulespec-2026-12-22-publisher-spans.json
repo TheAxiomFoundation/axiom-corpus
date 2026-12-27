@@ -1,0 +1,52 @@
+{
+  "description": "Successor to nz-rulespec-2026-10-23-amendment-markers. It replaces the six scopes that hold legislation XML from the Parliamentary Counsel Office with successors. Every row with a body also carries the publisher's label, heading, citation and reference positions, or the reason it was refused them (docs/nz-publisher-spans.md). Every row keeps its citation path, id, body and dates, and the retained XML is the same. The guidance and district plan scopes are unchanged. It is a publish-only pin release for rulespec-nz; do not activate it.",
+  "name": "nz-rulespec-2026-12-22-publisher-spans",
+  "quality_profile": "complete-expression-dates-v1",
+  "scopes": [
+    {
+      "document_class": "district-plan",
+      "jurisdiction": "nz",
+      "version": "2026-07-18-wellington-district-plan"
+    },
+    {
+      "document_class": "guidance",
+      "jurisdiction": "nz",
+      "version": "2026-07-20-rulespec-nz-guidance"
+    },
+    {
+      "document_class": "guidance",
+      "jurisdiction": "nz",
+      "version": "2026-07-25-rulespec-nz-guidance"
+    },
+    {
+      "document_class": "regulation",
+      "jurisdiction": "nz",
+      "version": "2026-06-16-rulespec-nz-pco-r2026-12-22-publisher-spans"
+    },
+    {
+      "document_class": "regulation",
+      "jurisdiction": "nz",
+      "version": "2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans"
+    },
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-06-16-rulespec-nz-pco-r2026-12-22-publisher-spans"
+    },
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans"
+    },
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-07-25-rulespec-nz-pco-r2026-12-22-publisher-spans"
+    },
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-10-23-rulespec-nz-pco-r2026-12-22-publisher-spans"
+    }
+  ]
+}

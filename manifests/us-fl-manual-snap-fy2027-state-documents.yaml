@@ -1,0 +1,40 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: fl-dcf-ess-31176-appendix-a-1-food-assistance-income-elig--edition-2026-10
+  jurisdiction: us-fl
+  document_class: manual
+  citation_path: us-fl/manual/dcf/ess-program-policy-manual/appendix-a-1-food-assistance-income-eligibility-standards-and-deductions--edition-2026-10
+  title: 'Florida ESS Program Policy Manual: Appendix A-1 Food Assistance Income Eligibility Standards and Deductions (October 2026 edition)'
+  source_url: https://ffic.myflfamilies.com/manual/essfiles/31176.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-fl/manual/2026-12-25-snap-fy2027-state-documents/official-documents/fl-dcf-ess-31176-appendix-a-1-food-assistance-income-elig--edition-2026-10.pdf
+  extraction:
+    # The file draws the table of group sizes column by column. Sorted, each size stands on a line with its amounts.
+    # single_block with a page filter keeps the printed lines. In running text "$5,118" at the end of one line and
+    # "10" at the start of the next read like $5,118.10.
+    segmentation: single_block
+    sort_text: true
+    start_page: 1
+    end_page: 1
+  metadata:
+    primary_source: true
+    source_authority: Florida Department of Children and Families
+    document_subtype: policy_manual_section
+    program: ESS
+    federal_program: SNAP
+    contains_snap_policy: true
+    manual_landing_page: https://www.myflfamilies.com/services/public-assistance/additional-resources-and-services/ess-program-manual
+    manual_section_group: Appendix A - Income Level Charts and Other Information
+    source_discovery_group: us-fl/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Appendix A-1, Effective October 1, 2026
+    effective_start: '2026-10-01'
+    supersedes_edition: Appendix A-1, Effective October 1, 2025
+    source_last_modified: '2026-09-30'
+    source_sha256: 1c859c33c1cda0a2598a2ccb41555b81d41c6a85bdc36ee6e80a52f1e4774bc9
+    fiscal_year: '2027'
+    caveat: 'the text keeps the printed lines of the page. In the first table a line gives the group size, the 165% need standard, the maximum benefit, the 200% gross, the 130% gross and the 100% net income limit, in this order. The 200% limit for nine members is printed without a dollar sign (10,236). The homeless income deduction is printed in whole dollars ($206; the federal amount is $205.66)'
+    variant: edition-2026-10
+    canonical_citation_path: us-fl/manual/dcf/ess-program-policy-manual/appendix-a-1-food-assistance-income-eligibility-standards-and-deductions

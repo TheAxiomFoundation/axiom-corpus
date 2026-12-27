@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Iterable
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,9 +27,11 @@ from axiom_corpus.corpus.resolver import (
     locked_entries_under,
     require_materialized,
 )
+from axiom_corpus.corpus.successors import refuse_base_writes
 
 REPO = Path(__file__).parents[1]
 BASE = REPO / "data/corpus"
+MANIFESTS = REPO / ".axiom/ingest-manifests"
 SELECTOR = REPO / "manifests/releases/us-rulespec-2026-07-13.json"
 SOURCE_CODES = {
     "missing_inventory_source_file",
@@ -44,9 +47,17 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _refuse_bases(
+    scopes: Iterable[tuple[str, str, str]],
+    outputs: tuple[str, ...] = ("inventory", "provisions", "coverage"),
+) -> None:
+    refuse_base_writes(BASE, scopes, checkouts=[REPO], ingest_manifests=MANIFESTS, outputs=outputs)
+
+
 def main() -> int:
     store = CorpusArtifactStore(BASE)
     release = ReleaseManifest.load(SELECTOR)
+    _refuse_bases(release.scope_keys, outputs=())
     # validate_release reads every scope without fetching: an absent file would
     # read as a missing-artifact issue, not as a source to repair.
     ensure_corpus_scopes(release.scope_keys, repo=REPO)
@@ -56,6 +67,19 @@ def main() -> int:
         for issue in report.issues
         if issue.code in SOURCE_CODES
     }
+    # Check both groups before writing even the first source repair.
+    _refuse_bases(
+        (
+            (str(issue.jurisdiction), str(issue.document_class), str(issue.version))
+            for issue in report.issues
+            if issue.code == "missing_parent_citation"
+        ),
+        ("provisions", "coverage"),
+    )
+    _refuse_bases(
+        (str(jurisdiction), str(document_class), str(version))
+        for jurisdiction, document_class, version in affected
+    )
     changed: set[Path] = set()
     repaired: list[str] = []
     for jurisdiction, document_class, version in sorted(affected):
@@ -129,6 +153,7 @@ def main() -> int:
         key = (str(issue.jurisdiction), str(issue.document_class), str(issue.version))
         citation = issue.message.split(" parent not found:", 1)[0]
         dangling_by_scope.setdefault(key, set()).add(citation)
+    _refuse_bases(dangling_by_scope, ("provisions", "coverage"))
     for scope, citations in sorted(dangling_by_scope.items()):
         inventory_path = store.inventory_path(*scope)
         provisions_path = store.provisions_path(*scope)
@@ -154,7 +179,7 @@ def main() -> int:
         changed.update((provisions_path, coverage_path))
 
     manifests: list[tuple[Path, dict[str, Any], list[Any]]] = []
-    for manifest_path in sorted((REPO / ".axiom/ingest-manifests").rglob("*.json")):
+    for manifest_path in sorted(MANIFESTS.rglob("*.json")):
         manifest = json.loads(manifest_path.read_text())
         files = manifest.get("applied_files")
         if isinstance(files, list):
@@ -189,6 +214,8 @@ def main() -> int:
         hash_drift = any(drifted(row) for row in files)
         if not referenced.intersection(changed) and not hash_drift:
             continue
+        jurisdiction, document_class, name = manifest_path.relative_to(MANIFESTS).parts
+        _refuse_bases([(jurisdiction, document_class, name.removesuffix(".json"))], ("manifest",))
         # Every file is re-hashed below: fetch the ones not in place.
         ensure_corpus_paths(sorted(referenced), repo=REPO)
         for row in files:

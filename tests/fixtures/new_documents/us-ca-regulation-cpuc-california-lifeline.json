@@ -1,0 +1,63 @@
+{
+  "scope": "us-ca/regulation/2026-12-25-cpuc-california-lifeline",
+  "manifest": "manifests/us-ca-regulation-cpuc-california-lifeline.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-cpuc-california-lifeline",
+    "--manifest",
+    "manifests/us-ca-regulation-cpuc-california-lifeline.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-cpuc-california-lifeline.md",
+  "documents": {
+    "ca-cpuc-general-order-153-a": "us-ca/regulation/cpuc/general-order-153-a",
+    "ca-cpuc-general-order-153-a--edition-2026-10": "us-ca/regulation/cpuc/general-order-153-a--edition-2026-10"
+  },
+  "rows": 126,
+  "provisions_sha256": "7024b40524849127147dbf333549d78bc0f7b6909ca6a7224155dbec30fe1886",
+  "inventory_sha256": "d7a7fc614157d6c758216595b269585aaac4d44c8b9cac9a0142edd995df89b1",
+  "coverage_sha256": "b4332d54436794789b6bc459dce6ae0c6303ca16e9d68868af4668b1c91b935f",
+  "expect": {
+    "ca-cpuc-general-order-153-a": {
+      "page-1": [
+        "Superseded by GO 153-A; Effective November 20, 2025; D.25-11-008"
+      ],
+      "page-12": [
+        "at or below 135% of the Federal Poverty Guidelines",
+        "less than or equal to 150%"
+      ],
+      "page-25": [
+        "at 55% of the highest reported URF COLR rate, rounded to the nearest $0.05"
+      ],
+      "page-26": [
+        "shall be capped at $39.00 per Subscriber per instance"
+      ],
+      "page-55": [
+        "Plan California SSA Basic Plan* $12.85 Standard Plan* $19 Family Plan (Line 1)** $19"
+      ]
+    },
+    "ca-cpuc-general-order-153-a--edition-2026-10": {
+      "page-2": [
+        "Amended October 8, 2026, Effective October 8, 2026; [D.26-10-XXX]"
+      ],
+      "page-15": [
+        "at or below 135% of the Federal Poverty Guidelines",
+        "less than or equal to 150%"
+      ],
+      "page-29": [
+        "at 55 percent of each Wireline Service Provider’s individual basic service rate and the federal EUCL, rounded to the nearest $0.05, or $19.00, whichever is less"
+      ],
+      "page-32": [
+        "shall be capped at $15.00 per Subscriber per instance",
+        "A $15.00 connection reimbursement"
+      ],
+      "page-64": [
+        "Tier A Voice Plan Up to $19 Up to 50% of provider’s regular basic service rate",
+        "1 Unlimited 8 GB Up to $20 $0 24 hours 2 Unlimited 15 GB Up to $20 $0 60 calendar days 3 Unlimited 20 GB Up to $20 $0 90 calendar days"
+      ],
+      "page-67": [
+        "(END OF GENERAL ORDER 153-A)"
+      ]
+    }
+  }
+}

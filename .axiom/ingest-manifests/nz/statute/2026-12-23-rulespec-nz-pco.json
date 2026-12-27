@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/nz/statute/2026-12-23-rulespec-nz-pco.json",
+      "sha256": "24677cc361b28910b3a60a01a79b13d458742a48dcce0ad1fdcd0722da4f1c0c"
+    },
+    {
+      "path": "data/corpus/inventory/nz/statute/2026-12-23-rulespec-nz-pco.json",
+      "sha256": "498ca74bef2acfb3270160f2ed316b9af60f7b8145b3b70b6e633e449f5874f4"
+    },
+    {
+      "path": "data/corpus/provisions/nz/statute/2026-12-23-rulespec-nz-pco.jsonl",
+      "sha256": "fa4e98d01c9b08e0304fe1c8b6d93381b522c8d6c56bad20d3647045ed1b00ca"
+    },
+    {
+      "path": "data/corpus/sources/nz/statute/2026-12-23-rulespec-nz-pco/act/public/2018/32/act_public_2018_32_en_2026-11-30.xml",
+      "sha256": "42fc209a29603db95c69af35cf4f3385924da3ac207be19ce473e724a5c23b1d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6169c673c18ba08c33b9ea56c220a7aeea9dc7e3",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.nz_social_security_2026_12_23 --xml-dir <folder>"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1254,
+    "missing_count": 0,
+    "provision_count": 1254,
+    "source_count": 1254
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T03:11:11.599432+00:00",
+  "jurisdiction": "nz",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "s4AAutpO+XVR6P7lbe3NOA4Lc1BZQO6nxU3wYgEV1JZR9A3Izyk9ToWOMnhTKuJJJhE37gzSnLidlnkvkQBdDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-rulespec-nz-pco"
+}

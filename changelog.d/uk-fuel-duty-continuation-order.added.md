@@ -1,0 +1,1 @@
+Capture the UK order that carries the temporary fuel duty cut through June 2027 (SI 2026/1299, articles 1 to 3) from legislation.gov.uk CLML, as scope `2026-12-23-uk-fuel-duty-continuation-order`, and add the `uk-rulespec-2026-12-23-fuel-duty-continuation-order` release selector (199 scopes, publish-only).

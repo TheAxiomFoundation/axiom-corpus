@@ -206,34 +206,38 @@ def test_parse_iowa_section_pdf_retains_whole_section_repeal_status():
 
 
 @pytest.mark.parametrize(
-    ("section", "ocr_tail"),
+    ("section", "caption", "ocr_tail"),
     [
         (
             "422.11K",
+            "Economic development region revolving fund contribution tax credit.",
             "development region revolving fund contribution tax credit. "
             "Repealed by 2010 Acts, ch 1138, §15, 16.",
         ),
         (
             "422.12G",
+            "Joint income tax checkoff for veterans trust fund and volunteer fire fighter "
+            "preparedness fund.",
             "preparedness fund. Repealed by its own terms; 2019 Acts, ch 152, §50.",
         ),
         (
             "422.12M",
+            "Income tax form — indication of dependent child health care coverage.",
             "tax form — indication of dependent child health care coverage. "
             "Repealed by 2017 Acts, ch 161, §1 – 3.",
         ),
     ],
 )
-def test_parse_iowa_section_pdf_retains_ocr_tail_repeal_status(section, ocr_tail):
+def test_parse_iowa_section_pdf_retains_ocr_tail_repeal_status(section, caption, ocr_tail):
     parsed = parse_iowa_section_pdf(
         _status_pdf(
             section=section,
-            heading="Historic tax credit.",
+            heading=caption.removesuffix(ocr_tail.partition(". ")[0] + "."),
             body=[ocr_tail],
             notes=[],
         ),
         section=section,
-        heading="Historic tax credit.",
+        heading=caption,
         source_year=2026,
     )
 

@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "9b668c995910344a8faf18413a541bf7a99a7490e004260e9b267eec76be47e6"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "55da3f321f9c3c535cd8a4aa2da5a7a2d4468fd7ae223f12d61ece5a2c98c037"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "c4d3cbe476cc5537463169143f6e170d87a55ae3915d9b7f3f473a0cef332972"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/official-documents/tx-hhs-texas-works-a-1420--edition-2026-11.html",
+      "sha256": "f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/official-documents/tx-hhs-texas-works-b-470-categorically-eligible-households--edition-2026-11.html",
+      "sha256": "fe5c93aede00b064edcef9e1723d04363ef5923d98bbde53cf0603865fdb21a2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/official-documents/tx-twh-c-120-snap-deduction-amounts--edition-2026-10.html",
+      "sha256": "8ea3fab82285868721a68e8daf217f8b7a47923adaf7297d1807ec6b4950a73b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/provenance/tx-hhs-texas-works-a-1420--edition-2026-11.json",
+      "sha256": "51b8ea6cc9d1d7007a96712d26c019f6c1783287cf37ccc9beb1543e99bcb596"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/provenance/tx-hhs-texas-works-b-470-categorically-eligible-households--edition-2026-11.json",
+      "sha256": "167f0597259eee5aff10204f65767da68df460e87e2c769fa3231636b3f2cb63"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/provenance/tx-twh-c-120-snap-deduction-amounts--edition-2026-10.json",
+      "sha256": "d958faf991859d89745ba5f5965d53ccdd2b81be6c7890d6f3801ee606eba63b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-tx-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-tx.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 179,
+    "missing_count": 0,
+    "provision_count": 179,
+    "source_count": 179
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:21:52.551614+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YgX5SABmZeEbfNSxGk9HBqzaplPPLYhBLZWKm5zn1Ggh1f+AMP6/CPz4CPcGOW9hAoZvjKDnCg/PZgUNq4hcCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

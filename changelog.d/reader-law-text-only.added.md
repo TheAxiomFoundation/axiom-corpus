@@ -1,0 +1,1 @@
+Two reader options, both off by default. `extract-usc --law-text-only` keeps the House's footnotes out of the law's text and lists them in the metadata, keeps text that stands beside a paragraph block, and never mixes two provisions with the same number. `extract-ecfr --mark-section-images` leaves a marker with the public address where a section prints a picture.

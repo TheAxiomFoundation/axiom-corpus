@@ -1,0 +1,1 @@
+Add 81 sections of 26 CFR part 1 on the income tax of trusts, estates and their beneficiaries (1.641(a)-0 to 1.663(c)-6, 1.67-3 and 1.67-4), and a release that selects them for encoding the trust income tax rules.

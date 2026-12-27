@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order.json",
+      "sha256": "c98fd53b3ccdec145f8c9dc9ab615a16982a9f3590f269e0da9cea26f9e9b86d"
+    },
+    {
+      "path": "data/corpus/inventory/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order.json",
+      "sha256": "c24fdc5fe052a29632adbd9b6f58b990f6115e5c36b581266fe61d0d6b2e084a"
+    },
+    {
+      "path": "data/corpus/provisions/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order.jsonl",
+      "sha256": "7368368fa410912bfe09f5535bbbb0f4112c69d1ec6ad480a4e797213ed169ea"
+    },
+    {
+      "path": "data/corpus/sources/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order/uksi/2026/1299/article-1.xml",
+      "sha256": "ad67c1ed980edb0a90f000b87d8b0dcf1ab7c114298007833435c74508a0aef2"
+    },
+    {
+      "path": "data/corpus/sources/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order/uksi/2026/1299/article-2.xml",
+      "sha256": "9435bd11739e547de2301f1f72828685e5afa183eaf520bccbc6d2ee58a58771"
+    },
+    {
+      "path": "data/corpus/sources/uk/regulation/2026-12-23-uk-fuel-duty-continuation-order/uksi/2026/1299/article-3.xml",
+      "sha256": "6a207afce609dd56c19d5717aa545070b1780673934e8a3b199cc472133d7b67"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "5cba0c92b360234c4c63a3bc5c422f4af5400935",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-uk-legislation --base data/corpus --version 2026-12-23-uk-fuel-duty-continuation-order --source clml --citation uksi/2026/1299/article/1 --citation uksi/2026/1299/article/2 --citation uksi/2026/1299/article/3 --as-of 2026-12-23 --expression-date 2026-12-23"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-23T23:01:39.318640+00:00",
+  "jurisdiction": "uk",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "T240OwtvfkxqYQMUsNp3w7rC3fSR9C49K6vrM7iMsms6xOUR4Na3sMhhrkf+laaPUVqSGYKG4OOUw96Sxhv8Bg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-uk-fuel-duty-continuation-order"
+}

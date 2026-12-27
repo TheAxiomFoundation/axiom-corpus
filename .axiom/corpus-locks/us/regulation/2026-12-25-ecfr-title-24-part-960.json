@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-12-25-ecfr-title-24-part-960",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-12-25-ecfr-title-24-part-960.json", "sha256": "63cd73dad354b3215f59f2c70eb462bc431223c735e7a4be2ca028b2e9a43d2a", "size": 873},
+    {"path": "data/corpus/inventory/us/regulation/2026-12-25-ecfr-title-24-part-960.json", "sha256": "aa8a7ce4a559e98064c9a3648016022b7cf871987468d2a1e8858d05166ed67b", "size": 32016},
+    {"path": "data/corpus/provisions/us/regulation/2026-12-25-ecfr-title-24-part-960.jsonl", "sha256": "9c2aa9b1afad03f9275b6722c1122b2370c2c596199c3a24e6c165ee2f1cc7d8", "size": 141928},
+    {"path": "data/corpus/sources/us/regulation/2026-12-25-ecfr-title-24-part-960/ecfr/title-24-part-960.xml", "sha256": "45da6e2dbfae2b043189f0249561b31a0b2304254838206da3d35d7e88315084", "size": 119669},
+    {"path": "data/corpus/sources/us/regulation/2026-12-25-ecfr-title-24-part-960/provenance/title-24-part-960.json", "sha256": "d85f0ac63d3347fd9e9511ca986bc0dfc26a5a2b622bd5805f5ffa15589c5aad", "size": 617}
+  ]
+}

@@ -317,9 +317,8 @@ def test_arizona_fixture_lists_both_sections(tmp_path):
     _assert_complete(report, expected=AZ_EXTRACTED)
 
 
-# Arizona's section parser reads any page, so a maintenance, empty or
-# wrong-shape page is written as a section with no text rather than an error;
-# only a page that cannot be fetched or that raises while parsing reaches here.
+# test_state_wrong_pages_arizona_illinois covers a page that holds no law or
+# another section; this covers one that cannot be fetched or parsed at all.
 @pytest.mark.parametrize("failure", ["missing-file", "parse-error"])
 def test_arizona_failed_section_page_remains_inventory_gap(tmp_path, monkeypatch, failure):
     # On main a section page that could not be fetched was logged as an error
@@ -1184,7 +1183,7 @@ def test_openleg_gap_path(tmp_path, monkeypatch):
         api_key="mock", source_as_of="2026-01-30",
     )
     relative = "new-york-openleg-json/TAX/614-1.json"
-    _assert_main_sections(store, report, "2026-test-us-ny-sections-tax-614-1-tax-614-1", {
+    _assert_main_sections(store, report, "2026-test-us-ny-sections-tax-614-1-tax-_3631342e31", {
         "us-ny/statute/TAX/614-1": ("Tax credit.", relative, valid),
     })
     assert report.coverage.missing_from_provisions == ("us-ny/statute/TAX/614.1",)
@@ -1215,7 +1214,7 @@ def test_openleg_returned_location(tmp_path, monkeypatch):
         api_key="mock", source_as_of="2026-01-30",
     )
     assert calls == list(responses)
-    assert report.coverage.version == "2026-test-us-ny-sections-tax-614-A-tax-614-A-tax-615"
+    assert report.coverage.version == "2026-test-us-ny-sections-tax-614-A-tax-_3631342d61-tax-615"
     assert [(r.citation_path, r.ordinal, r.body) for r in load_provisions(report.provisions_path)] == [
         ("us-ny/statute/TAX/614-a", 1, "First."),
         ("us-ny/statute/TAX/616", 2, "Second."),

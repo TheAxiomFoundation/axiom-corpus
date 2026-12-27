@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/nz/regulation/2026-12-23-rulespec-nz-pco.json",
+      "sha256": "c95a25b67822470e973e944ab493db3474baaa3c74b895c7b303fe169e32a36d"
+    },
+    {
+      "path": "data/corpus/inventory/nz/regulation/2026-12-23-rulespec-nz-pco.json",
+      "sha256": "cf5b5cfa2b041cd97715641c46107a3e1bebd50f6b36b716b8fa204099a035c5"
+    },
+    {
+      "path": "data/corpus/provisions/nz/regulation/2026-12-23-rulespec-nz-pco.jsonl",
+      "sha256": "173b201ba1ba640cba7c55d655b2a180a0999609060fc607700b01d400424f75"
+    },
+    {
+      "path": "data/corpus/sources/nz/regulation/2026-12-23-rulespec-nz-pco/secondary-legislation/pco-drafted/2018/202/secondary-legislation_pco-drafted_2018_202_en_2026-12-07.xml",
+      "sha256": "5a2d408d8e2b6cfce6b5cdf80375110603fef055d8be1801eec27c815080f43a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6169c673c18ba08c33b9ea56c220a7aeea9dc7e3",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.nz_social_security_2026_12_23 --xml-dir <folder>"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 517,
+    "missing_count": 0,
+    "provision_count": 517,
+    "source_count": 517
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-24T03:11:16.691421+00:00",
+  "jurisdiction": "nz",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4FxuBO5ez6e0EioTebOvJ9HNVuIKJGDIClfmxcZ2ERjv8bxpBONnzmkZYEMnh7lc2d2XNS6DL/Tbq1JXkf+NAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-rulespec-nz-pco"
+}

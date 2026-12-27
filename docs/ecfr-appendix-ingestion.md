@@ -21,6 +21,30 @@ The Python functions `build_ecfr_inventory`,
 
 Traversal preserves source order without converting a provision twice.
 
+## What a run leaves out
+
+A named-section run takes only those sections and their ancestors. A whole
+part skips appendices by default. To take supported appendices, extract the
+whole part under a new version with `--include-appendices`, omitting
+`--section` and `--source-xml`.
+
+Both commands report the count and first 20 omitted live appendices in JSON
+and warn on stderr with up to five names. The list covers parts with an
+inventory row, including unsupported identifiers and appendices inside
+reserved subparts. Unparented appendices count only on runs without part,
+section or limit filters.
+
+The extraction coverage file records the full `appendices_left_out` list and
+the distinct `section_selectors` in request order. Empty lists mean none.
+`complete` still measures rows against this run’s inventory. A complete
+section run can leave out much of the part.
+
+- Online runs compare against the structure. An appendix found only in XML
+  can still be skipped silently. Saved-file runs read the selected part’s XML.
+- `coverage --write` recomputes coverage and drops both lists. So do scripts that
+  compute coverage for a new scope, such as `scripts/compose_scope_versions.py`.
+- Older scopes lack both keys. Missing keys give no information about omissions.
+
 ## Part appendices
 
 A part appendix names its part. The adapter makes the part row its parent, at
@@ -161,7 +185,8 @@ collective note with a designator (`Appendixes A to Part 604`), identifiers that
 51`, `Appendix to 19 CFR Part 0`), and nodes other than appendices to a part,
 subpart or subchapter (`Figure 1 to Part 1213`, `Appendix A to Chapter I`). A parsed part that
 contradicts the enclosing part also fails validation. These errors do not imply full appendix coverage.
-Exact `--section` selectors exclude appendices before validation. The lower-level
+Both commands reject `--section` together with `--include-appendices`.
+The Python functions accept both and exclude appendices before validation. The lower-level
 iterator likewise applies an explicit citation allowlist before converting an
 appendix; selected unsupported identifiers still fail closed.
 Appendix validation errors (`EcfrAppendixError`, a `ValueError`) from either CLI
@@ -272,11 +297,30 @@ ordinary section-only recovery. Preserve appendix artifacts and use an
 appendix-aware inventory/extraction workflow for a separate run instead; these
 recovery scripts do not certify an appendix replay as complete.
 
-Sections capture only formula images, even in an appendix-enabled run.
+By default, sections capture only formula images, even in an appendix-enabled run.
 Appendices also capture and mark non-math images. Standalone `MATH` elements
 keep their transcription or marker even when a paragraph or cell inside
 `MATH` holds the image. A formula inside a flattened paragraph,
 heading or table cell still has no marker.
+
+With `--mark-section-images`, non-formula pictures in sections leave address markers.
+Markers for pictures inside paragraphs and tables follow the block, once per address.
+Supplying `--graphic-transcriptions` as well lets the reader save a listed picture,
+verify its SHA-256 and print `Picture (<ID>, verified official image): <text>` at
+each occurrence, including inside sentences and table cells. The reader accepts
+eCFR `/graphics/<ID>.gif` paths, including HTTPS addresses on `www.ecfr.gov` and
+`ecfr.gov`, and exact `https://img.federalregister.gov/<ID>/<ID>_original_size.png`
+addresses. Other references keep a marker and trigger no section picture download.
+
+With `--keep-empty-cells`, empty cells retain their columns in sections and appendices.
+Entirely empty rows are still omitted. Both rendering switches default to off.
+
+A run with `--keep-empty-cells` records its rendering options and the SHA-256 of the
+provision file in the coverage file, and reuses saved rows only if both fit. Every other
+run writes the same coverage bytes as before, because signed scopes pin them. A run
+without any of the three options reuses saved rows unless a row holds text that only an
+option writes: a section's picture marker, a verified text or an empty cell. Section
+selections, runs supplying transcriptions and runs that only mark pictures always reparse.
 
 The retained 20 CFR 416 source remains a 622-entry inventory by default, and its
 approved 14-record deeming slice reproduces the prior producer's bytes. The

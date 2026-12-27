@@ -864,6 +864,7 @@ documents:
     section_heading_pattern: ^(?P<label>8\.\s*139\.\s*640\.\s*\d+(?:\s*-\s*\d+)?)\s+(?P<heading>[A-Z][^:]{0,180}:|\[RESERVED\]|[A-Z][A-Z0-9
       /()\[\]\-\u2013\u2014,'&]{0,180})(?:\s+(?P<body>.*))?$
     normalize_label_internal_whitespace: true
+    no_text_reason: Repealed part; its page holds only the repeal notice and filing history.
   metadata:
     primary_source: true
     source_authority: New Mexico State Records Center and Archives
@@ -933,6 +934,7 @@ documents:
     section_heading_pattern: ^(?P<label>8\.\s*139\.\s*650\.\s*\d+(?:\s*-\s*\d+)?)\s+(?P<heading>[A-Z][^:]{0,180}:|\[RESERVED\]|[A-Z][A-Z0-9
       /()\[\]\-\u2013\u2014,'&]{0,180})(?:\s+(?P<body>.*))?$
     normalize_label_internal_whitespace: true
+    no_text_reason: Repealed part; its page holds only the repeal notice and filing history.
   metadata:
     primary_source: true
     source_authority: New Mexico State Records Center and Archives

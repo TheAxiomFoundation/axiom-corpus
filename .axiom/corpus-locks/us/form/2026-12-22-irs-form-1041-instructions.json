@@ -1,0 +1,29 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "form",
+  "version": "2026-12-22-irs-form-1041-instructions",
+  "files": [
+    {"path": "data/corpus/coverage/us/form/2026-12-22-irs-form-1041-instructions.json", "sha256": "af7147813348e8677f501ddc871564b132974228486c0558b05824e18c14eed9", "size": 336},
+    {"path": "data/corpus/inventory/us/form/2026-12-22-irs-form-1041-instructions.json", "sha256": "e71a4f19050fb3566b4df11dbe6086b8eb697aadb6f4338541d9cba65c2d691f", "size": 121502},
+    {"path": "data/corpus/provisions/us/form/2026-12-22-irs-form-1041-instructions.jsonl", "sha256": "6cf3dc57f49a4353190fff5c419bf241acc54a3debd6019624462382268df3e9", "size": 276325},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-28-percent-rate-gain-worksheet-ty2022.pdf", "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645", "size": 258167},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-28-percent-rate-gain-worksheet-ty2025.pdf", "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8", "size": 269429},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-capital-loss-carryover-worksheet-ty2022.pdf", "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645", "size": 258167},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-capital-loss-carryover-worksheet-ty2025.pdf", "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8", "size": 269429},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-lines-ty2022.pdf", "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806", "size": 602952},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-lines-ty2025.pdf", "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb", "size": 661748},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-qualified-dividends-tax-worksheet-ty2022.pdf", "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806", "size": 602952},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-qualified-dividends-tax-worksheet-ty2025.pdf", "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb", "size": 661748},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-b-ty2022.pdf", "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806", "size": 602952},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-b-ty2025.pdf", "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb", "size": 661748},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-tax-worksheet-ty2022.pdf", "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645", "size": 258167},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-tax-worksheet-ty2025.pdf", "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8", "size": 269429},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-ty2022.pdf", "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645", "size": 258167},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-ty2025.pdf", "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8", "size": 269429},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-g-ty2022.pdf", "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806", "size": 602952},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-g-ty2025.pdf", "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb", "size": 661748},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-unrecaptured-section-1250-gain-worksheet-ty2022.pdf", "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645", "size": 258167},
+    {"path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-unrecaptured-section-1250-gain-worksheet-ty2025.pdf", "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8", "size": 269429}
+  ]
+}

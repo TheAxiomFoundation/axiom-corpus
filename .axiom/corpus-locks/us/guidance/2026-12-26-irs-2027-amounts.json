@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-26-irs-2027-amounts",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-26-irs-2027-amounts.json", "sha256": "ba2fe674fca302ae3c4945f5394eedfcc359f2b408d163c7379a73d55cef153e", "size": 327},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-26-irs-2027-amounts.json", "sha256": "8edf365ff012c33e6d41a5ec36a410bce8189202477a77733d8704072d16f8ff", "size": 97160},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-26-irs-2027-amounts.jsonl", "sha256": "625cfb184f0fb022e8e903949a470fb91bf32840b88f9a0eccd5de301dc6b8c7", "size": 137689},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-notice-2026-66-footnotes.pdf", "sha256": "d36060fae77e49760073db883f048abb3076ac5d9cf73772977b4cd4aca46aba", "size": 198985},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-notice-2026-66.pdf", "sha256": "d36060fae77e49760073db883f048abb3076ac5d9cf73772977b4cd4aca46aba", "size": 198985},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-rev-proc-2026-24.pdf", "sha256": "bcb6b41a835b84d4315f738a7250801831021829e39d70225424e2f45afcb715", "size": 88557},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-rev-proc-2026-26-footnotes.pdf", "sha256": "b3ce6c8c10450371df5c07921de4c32c8e8ceff79fa57a42e6362c09e727ed60", "size": 106799},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-2027-amounts/official-documents/irs-rev-proc-2026-26.pdf", "sha256": "b3ce6c8c10450371df5c07921de4c32c8e8ceff79fa57a42e6362c09e727ed60", "size": 106799}
+  ]
+}

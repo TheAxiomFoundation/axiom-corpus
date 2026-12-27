@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/statute/2026-12-25-olls-crs-title-26.json",
+      "sha256": "7483dbb5c57c81625dbb2fc00b89b930191da220bf95951b4e19c18fe337ec76"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/statute/2026-12-25-olls-crs-title-26.json",
+      "sha256": "41f52d7636a7c997454135dc153a4e157436e043cd1e85a4236b992546e24594"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/statute/2026-12-25-olls-crs-title-26.jsonl",
+      "sha256": "ea928aef4ff5f89b268f6124285a65e112ed19163689313a80f2411bf59d1b5e"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-25-olls-crs-title-26/official-documents/us-co-crs-2026-title-26.html",
+      "sha256": "1bd63ca7d72edf6bd8c2965ebd461570fded37aa6e1e11b82ac12abd08c66f4e"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-25-olls-crs-title-26/provenance/us-co-crs-2026-title-26.json",
+      "sha256": "b518979858a991576b1de8389fc50bdc61e425ed1930afce26cb33d787fdaa8e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2746e639a90741e202b6d8c051618086f52ce902",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-olls-crs-title-26 --manifest manifests/us-co-olls-crs-title-26.yaml (run note: docs/ingest-runs/2026-12-25-us-co-olls-crs-title-26.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 624,
+    "missing_count": 0,
+    "provision_count": 624,
+    "source_count": 624
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T12:30:39.736740+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6KdP09MCbjIyLgyHxD9b+661uvvYtVvbr3Lu8sjQkvY10i9jvUfPTOr5PnTTezMy7MYhadomcUuTI2qB/bg5Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-olls-crs-title-26"
+}

@@ -71,6 +71,11 @@ STAGED_RELEASE_OBJECT_V4_MIGRATION = (
     Path(__file__).resolve().parents[1]
     / "supabase/migrations/20260927100000_stage_signed_release_object_v4.sql"
 )
+# Re-applied by the activation workflow just before it activates.
+EXPECTED_PREDECESSORS_MIGRATION = (
+    Path(__file__).resolve().parents[1]
+    / "supabase/migrations/20261224010000_activation_expected_predecessors.sql"
+)
 # Applied by hand before the first layered release is activated. Every test in
 # this module runs both without it and with it: with no base scope active the
 # layered schema must behave exactly like the schema before it, except that it
@@ -360,6 +365,7 @@ def postgres_dsn(request: pytest.FixtureRequest) -> Iterator[str]:
                     cursor.execute(CHUNKED_ACTIVATION_MIGRATION.read_text(encoding="utf-8"))
                     cursor.execute(STAGED_RELEASE_OBJECT_MIGRATION.read_text(encoding="utf-8"))
                     cursor.execute(STAGED_RELEASE_OBJECT_V4_MIGRATION.read_text(encoding="utf-8"))
+                    cursor.execute(EXPECTED_PREDECESSORS_MIGRATION.read_text(encoding="utf-8"))
                     if request.param == "layered":
                         cursor.execute(LAYERED_SERVING_MIGRATION.read_text(encoding="utf-8"))
                 connection.commit()
@@ -1877,7 +1883,8 @@ def test_preview_wrapper_query_matches_the_function_contract(clean_postgres: str
                 ),
             )
             # Exactly the statement the wrapper sends: timeout reset first, the
-            # four values inlined as validated plain literals.
+            # four values inlined as validated plain literals, the predecessors
+            # as a dollar-quoted jsonb literal.
             cursor.execute(
                 supabase.unbounded_statement(
                     supabase.ACTIVATE_RELEASE_QUERY,
@@ -1885,6 +1892,18 @@ def test_preview_wrapper_query_matches_the_function_contract(clean_postgres: str
                     release=supabase.sql_text_literal(release_object["release"]),
                     content_sha256=supabase.sql_text_literal(release_object["content_sha256"]),
                     object_sha256=supabase.sql_text_literal(object_sha256),
+                    expected_predecessors=supabase.sql_jsonb_literal(
+                        json.dumps(
+                            [
+                                {
+                                    "jurisdiction": identity["jurisdiction"],
+                                    "document_class": "statute",
+                                    "release": None,
+                                    "content_sha256": None,
+                                }
+                            ]
+                        )
+                    ),
                 )
             )
             result = cursor.fetchone()[0]

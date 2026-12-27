@@ -258,11 +258,14 @@ def test_sc_block_2_is_other_sections_tables_and_the_successor_carries_12_6_520(
         )
     ]
     # The recovery root is empty; the follow-up 1 successor carries the section
-    # (tests/test_sc_act110_with_12_6_520_successor.py).
-    assert [path.stem for path in carriers] == [
+    # (tests/test_sc_act110_with_12_6_520_successor.py), and so does its own successor
+    # (tests/test_hi_sc_section_text_successors.py).
+    successor = "2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6"
+    assert {path.stem for path in carriers} == {
         "2026-07-13-recovery",
-        "2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6",
-    ]
+        successor,
+        f"{successor}-r2026-12-23-section-text",
+    }
     page = next(iter(_rows("us-sc/statute/2026-07-13-recovery").values()))["source_path"]
     chapter_pages = {
         (CORPUS_ROOT / page).read_bytes(),

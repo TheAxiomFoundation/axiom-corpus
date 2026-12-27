@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642.json",
+      "sha256": "e57e65f172f42d7111658f3ddc9323de750eca401aa076f9ea994aae935c2d5d"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642.json",
+      "sha256": "5048264115b12858a51c91c437f6b937a0e8b9811e7c8f0d4f0378bdc6d70a72"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642.jsonl",
+      "sha256": "f2482f67eb281d1b2e9b31f11becbb8515e4840dcc03fcf8b984f2e4a7dc413e"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642/olrc/xml_usc26@119-162not155.zip",
+      "sha256": "5e82ba623490f938d52fd4e189f73c8550e3555e3f8456e6a28c26c829d2a708"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c010bfa6c8cb8841e67065bdb4a52fb64b62c8b8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_usc_26_151_642 --scope 2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642 (run note: docs/ingest-runs/2026-12-26-usc-26-151-642.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 107,
+    "missing_count": 0,
+    "provision_count": 107,
+    "source_count": 107
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-26T21:31:33.423945+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "oQc5jK1F7s4yopGK52lt+gahebihpZxRAQZwtzSoaAAUZeC5jgB6UyKJ2LUfhOKJdDG8I0kzG3GzRNEiOkBhBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-19-trust-income-tax-title-26-r2026-12-26-without-26-usc-642"
+}

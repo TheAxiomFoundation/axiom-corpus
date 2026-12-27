@@ -1,0 +1,15 @@
+# Landed RuleSpec modules that a new release breaks on purpose (docs/release-gate-policy.md,
+# "Landed modules"). A release that stores a newer text of the law breaks the modules that cite a
+# dropped path, quote the old text or have no rule for a paragraph that now needs one. Name each of
+# them here with the citations that break, and with the plan that repairs them before the pin
+# moves:
+#
+#   releases:
+#     us-rulespec-2027-01-01-example:
+#       plan: where the replacements are planned
+#       modules:
+#         us/statutes/1/1.yaml:
+#           - us/statute/1/1/a
+
+schema_version: axiom-corpus/release-consumer-changes/v1
+releases: {}
