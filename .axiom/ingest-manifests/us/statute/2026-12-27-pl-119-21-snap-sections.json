@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-27-pl-119-21-snap-sections.json",
+      "sha256": "2844d077ade8ca8a0cf6da46df017c35742c2729e65dccd643331f803644b2b2"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-27-pl-119-21-snap-sections.json",
+      "sha256": "18b5c60305b2d0a05a7411421c846cdc9f1ddf9d59c40d6630fdb9f5b0ce8fba"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-27-pl-119-21-snap-sections.jsonl",
+      "sha256": "d4a89c0fa3e05b4886302ea3be43c347c3ef02b4107e938c2cad8b893c5e9eab"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-27-pl-119-21-snap-sections/uslm/PLAW-119publ21.xml",
+      "sha256": "762ae9af06640f023ddb9eb6f474ff7cfa275691de338d4fd985cfb04a7b6dea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e0af95247b583e95cf17a47436dd98f64510fbe4",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_statute_pl_119_21_snap_sections"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-27T18:16:09.321653+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mRTPTGYUxa0Ddd1QeYRRijYzvOblXFA/bDXZgjKm04q+ULpfpdze683IfwdzFezSaV19rQ9yaXc1fZS5Llr+Dg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-pl-119-21-snap-sections"
+}
