@@ -24,7 +24,9 @@ code here writes one). A key listed in ``_WITHOUT_ROWS`` adds no rows below
 the sections it names; the report lists them in ``sections_without_rows`` and
 marks their outcomes ``rows_suppressed``. The evidence file is copied into
 the successor's sources, so the signed scope carries the blocks it was
-confirmed against. A key with a ``page_exception`` also names the hash of its
+confirmed against. A key with ``start_days`` names a file of days: some of its new
+rows get the first day of their present words and what gives it
+(``with_start_days``). A key with a ``page_exception`` also names the hash of its
 finished rows. ``--report`` has to name a new file, outside the
 corpus's provisions, inventory, coverage and sources, and its locks. The script
 neither signs nor locks nor uploads its output.
@@ -40,8 +42,9 @@ import shutil
 from collections import Counter
 from copy import deepcopy
 from dataclasses import asdict
+from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
@@ -65,6 +68,7 @@ from scripts.repro.ecfr_section_text_successors import (
     rows,
 )
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
 REVISION = "r2026-12-02-ecfr-paragraphs"
 _SNAP_273 = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained"
 _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text"
@@ -111,7 +115,9 @@ SCOPES: dict[str, dict[str, Any]] = {
             table=("h/4", 6, 2),
             merge_repeated_ids=True,
         ),
-        "provisions_sha256": "903a618f1edd1a4084e9908d8ad3bbe649a33c6c060385d15d009bc8a6ba05ac",
+        # The first day of the present words of 37 rows. The other rows have none yet.
+        "start_days": "sources/start-days/title-7-part-273.json",
+        "provisions_sha256": "2114c44306e2ecd0269e4d4541cd2abeedce9ccdc1e99f457497c59ae3b06530",
     },
     "title-26-part-1": {
         "old": _TITLE_26_PART_1,
@@ -237,6 +243,74 @@ def key_exception(key: str) -> tuple[_PageException | None, str | None]:
     return exception, finished
 
 
+START_DAYS_SCHEMA = "axiom-corpus/start-days/v1"
+
+
+class StartDay(NamedTuple):
+    """The first day of a row's present words, what gives it, and the text it was found for."""
+
+    effective_date: str
+    effective_basis: str
+    text_sha256: str
+
+
+def load_start_days(path: Path) -> dict[str, StartDay]:
+    """The days of ``path`` by citation path. Anything but whole entries is refused."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entries = data.get("days")
+    fields = {"path", *StartDay._fields}
+    _require(
+        data.get("schema") == START_DAYS_SCHEMA
+        and bool(entries)
+        and all(set(entry) == fields and all(entry.values()) for entry in entries),
+        f"no whole file of start days: {path}",
+    )
+    days = {
+        entry["path"]: StartDay(*(entry[name] for name in StartDay._fields)) for entry in entries
+    }
+    _require(len(days) == len(entries), f"a path stands twice in {path}")
+    for citation, day in days.items():
+        _require(
+            date.fromisoformat(day.effective_date).isoformat() == day.effective_date,
+            f"{citation}: no day of the form YYYY-MM-DD: {day.effective_date}",
+        )
+    return days
+
+
+def key_start_days(key: str) -> dict[str, StartDay]:
+    """The days that ``key`` names, or none."""
+    name = SCOPES[key].get("start_days")
+    return load_start_days(REPO_ROOT / name) if name else {}
+
+
+def with_start_days(
+    rows: list[dict[str, Any]], items: list[dict[str, Any]], days: dict[str, StartDay]
+) -> None:
+    """Write each day and what gives it into the metadata of its row and of the row's item.
+
+    A path without a row, a row that this build doesn't make, a row with another
+    text than the one the day was found for, and a row that has a day already stop
+    the build. Every other row and item stays as it is.
+    """
+    made = {row["citation_path"]: (row, item) for row, item in zip(rows, items, strict=True)}
+    for path, day in days.items():
+        _require(path in made, f"{path}: a start day, but no row")
+        row, item = made[path]
+        _require(
+            item["citation_path"] == path
+            and (row.get("metadata") or {}).get("paragraph_unit_rules") == UNIT_RULES_VERSION,
+            f"{path}: a start day for a row that this build doesn't make",
+        )
+        _require(
+            hashlib.sha256(row["body"].encode()).hexdigest() == day.text_sha256,
+            f"{path}: another text than the one its start day was found for",
+        )
+        stated = {"effective_date": day.effective_date, "effective_basis": day.effective_basis}
+        for entry in (row, item):
+            _require(not stated.keys() & entry["metadata"].keys(), f"{path}: a day already")
+            entry["metadata"] = entry["metadata"] | stated
+
+
 def check_report(report: Path | None, base: Path, lock_dir: Path, evidence: Path) -> None:
     """Refuse a report path that can't be written, or that touches what this run reads or writes.
 
@@ -279,6 +353,7 @@ def build(
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
     exception, finished = key_exception(key)
+    start_days = key_start_days(key)
     check_report(report_path, base, lock_dir, evidence_path)
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
     version_ids = bool(SCOPES[key].get("version_ids"))
@@ -360,6 +435,7 @@ def build(
                 **deepcopy(record.metadata or {}),
             }
             new_items.append(rewrite(item, old, new))
+    with_start_days(updated, new_items, start_days)
 
     paths = [row["citation_path"] for row in updated]
     _require(len(paths) == len(set(paths)), "successor has duplicate citations")
@@ -402,7 +478,8 @@ def build(
     if finished is not None:
         _require(
             hashlib.sha256(provisions.encode()).hexdigest() == finished,
-            f"{key}: the finished rows aren't the ones its exception was made for; {LOOK_AGAIN}",
+            f"{key}: the finished rows aren't the ones its exception and its start days were made "
+            f"for; {LOOK_AGAIN}",
         )
 
     source_prefix = f"sources/us/regulation/{old}/"
@@ -452,6 +529,10 @@ def build(
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),
         "added_by_section": added_by_section,
+        "start_days": {
+            "path": SCOPES[key].get("start_days"),
+            "rows": len(start_days),
+        },
         "sections_without_rows": sorted(without_rows),
         "version_scoped_ids_moved": moved_ids,
         "section_outcomes": [
@@ -486,6 +567,7 @@ def main() -> None:
     # Every refusal of the arguments comes before the first fetch.
     policy = ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth)
     key_exception(args.key)
+    key_start_days(args.key)
     check_report(args.report, args.base, args.lock_dir, args.evidence)
     check_before_fetch(args.base, SCOPES[args.key]["new"], {"--evidence": args.evidence})
     ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
