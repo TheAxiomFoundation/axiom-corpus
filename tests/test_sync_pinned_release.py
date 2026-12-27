@@ -246,7 +246,9 @@ def test_an_object_that_an_encoder_would_not_read_is_not_present(
     assert "release object: unusable" in out and "NOT COMPLETE" in out
 
 
-@pytest.mark.parametrize("data", [b"\xff\xfe\x00", b"[]", b"[" * 200_000, b"{"])
+@pytest.mark.parametrize(
+    "data", [b"\xff\xfe\x00", b"[]", b"[" * 200_000, b"{", b'{"schema_version": []}']
+)
 def test_bytes_that_are_no_object_are_passed_over(setup: Setup, data: bytes) -> None:
     setup.give_object(setup.copy, data)
     assert setup.run() == 2
@@ -305,3 +307,44 @@ def test_files_that_another_run_placed_count_as_present(
 
     monkeypatch.setattr(sync, "compare", other_run_first)
     assert setup.run(f"--from={setup.full}", "--write") == 0
+
+
+def test_an_object_in_another_encoding_is_refused(setup: Setup) -> None:
+    for encoding in ("utf-16", "utf-8-sig"):
+        setup.give_object(setup.full, setup.bytes.decode().encode(encoding))
+        assert setup.run(f"--from={setup.full}", "--write") == 2
+
+
+def test_a_folder_that_becomes_a_symlink_gets_no_object(
+    setup: Setup, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    setup.give_object(setup.full)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    compare = sync.compare
+
+    def link_after_the_look(*args: Any) -> sync.CopyState:
+        (setup.copy / "releases").symlink_to(outside)
+        return compare(*args)
+
+    monkeypatch.setattr(sync, "compare", link_after_the_look)
+    assert setup.run(f"--from={setup.full}", "--write") == 1
+    assert list(outside.iterdir()) == []
+
+
+def test_locks_that_cannot_be_read_stop_no_other_copy(
+    setup: Setup, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    setup.give_object(setup.full)
+    other = setup.copy.parent / "other"
+    other.mkdir()
+
+    def refuse_one(corpus: Path) -> Any:
+        if corpus == other:
+            raise PermissionError("not readable")
+        return load_locks(corpus)
+
+    monkeypatch.setattr(sync, "load_locks", refuse_one)
+    assert setup.run(f"--from={setup.full}", f"--corpus={other}", "--write") == 1
+    out = capsys.readouterr().out
+    assert "not readable" in out and f"{setup.copy}: complete" in out

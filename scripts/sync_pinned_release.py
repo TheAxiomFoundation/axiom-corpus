@@ -17,8 +17,10 @@ pins the release's bytes, and a file that is there is never replaced.
 
 Exit status 0: every copy holds the whole release (of the named jurisdictions). 1: a copy lacks
 something, holds other bytes or could not be read, or its locks do not pin a scope of the release.
-Such a copy needs newer locks, not files: use a worktree at the release's commit. 2: there is
-nothing to compare with, because the pin or the release object could not be read.
+Such a copy needs other locks, not files: use a worktree at the release's commit. 2: there is
+nothing to compare with, because the pin or the release object could not be read. A tree with an
+unusable object and no tree with a good one ends that way too, also with ``--download``: look at
+the file that the message names first.
 """
 
 from __future__ import annotations
@@ -95,7 +97,7 @@ def download_object(pin: Pin) -> bytes:
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             data: bytes = response.read(MAX_OBJECT_BYTES + 1)
-    except (OSError, HTTPException) as exc:
+    except (OSError, HTTPException, ValueError) as exc:  # ValueError: a malformed redirect
         raise SyncError(f"the release object could not be downloaded: {exc!r}") from exc
     return data
 
@@ -105,15 +107,26 @@ def verified_payload(data: bytes, pin: Pin, public_key: str) -> dict[str, Any]:
     if len(data) > MAX_OBJECT_BYTES:
         raise SyncError(f"larger than {MAX_OBJECT_BYTES} bytes")
     try:
-        payload = json.loads(data)
+        payload = json.loads(data.decode("utf-8"))  # an encoder reads no other encoding
         if not isinstance(payload, dict):
             raise SyncError("not a JSON object")
         verify_release_object(payload, public_key=public_key)
-    except (ValueError, RuntimeError) as exc:  # ReleaseManifestError, RecursionError
+    except (ValueError, RuntimeError, TypeError) as exc:
+        # ReleaseManifestError and RecursionError are RuntimeErrors.
         raise SyncError(str(exc) or type(exc).__name__) from exc
     if (payload["release"], payload["content_sha256"]) != (pin.release, pin.content_sha256):
         raise SyncError("another release than the pinned one")
     return payload
+
+
+def object_path(tree: Path, pin: Pin) -> Path:
+    """The pinned path below ``tree``, where no part of it is a symlink."""
+    path = tree
+    for part in pin.path.parts:
+        path = path / part
+        if path.is_symlink():
+            raise SyncError(f"{path} is a symlink")
+    return path
 
 
 def read_object(tree: Path, pin: Pin) -> bytes | None:
@@ -121,11 +134,7 @@ def read_object(tree: Path, pin: Pin) -> bytes | None:
 
     An encoder reads a regular file there and follows no symlink, so nothing else will do.
     """
-    path = tree
-    for part in pin.path.parts:
-        path = path / part
-        if path.is_symlink():
-            raise SyncError(f"{path} is a symlink")
+    path = object_path(tree, pin)
     if not path.exists():
         return None
     if not path.is_file():
@@ -210,7 +219,11 @@ def compare(
     corpus: Path, object_state: str, entries: Sequence[LockEntry], files: LocalFiles
 ) -> CopyState:
     state = CopyState(corpus, object_state)
-    locks = load_locks(corpus)
+    try:
+        locks = load_locks(corpus)
+    except OSError as exc:
+        state.failed[LOCKS] = str(exc)
+        return state
     if locks.errors or not locks:
         why = locks.errors[0] if locks.errors else "no scope locks; is this a corpus copy?"
         state.failed[LOCKS] = why
@@ -246,7 +259,7 @@ def place(state: CopyState, pin: Pin, data: bytes, files: LocalFiles) -> None:
         try:
             place_object(state.corpus, pin, data)
             state.object_state = "placed"
-        except OSError as exc:
+        except (SyncError, OSError) as exc:
             state.failed[pin.path.as_posix()] = str(exc)
     report = materialize(state.corpus, state.local, None, [files], workers=1)
     state.placed = sorted(report.materialized)
@@ -257,7 +270,7 @@ def place(state: CopyState, pin: Pin, data: bytes, files: LocalFiles) -> None:
 
 
 def place_object(corpus: Path, pin: Pin, data: bytes) -> None:
-    target = corpus / pin.path
+    target = object_path(corpus, pin)
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
     try:
@@ -278,7 +291,10 @@ def describe(state: CopyState) -> Iterator[str]:
         ("missing, held on this computer", [entry.path for entry in state.local]),
         ("missing, held by no named tree", state.nowhere),
         ("other bytes than the lock, left as they are", state.modified),
-        ("not pinned by this copy's locks, so it needs newer locks", state.unpinned),
+        (
+            "not pinned by this copy's locks, which are of another day than the release",
+            state.unpinned,
+        ),
         ("not read or not placed", [f"{path}: {why}" for path, why in state.failed.items()]),
     ):
         if paths:
