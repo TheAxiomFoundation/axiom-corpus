@@ -41,6 +41,11 @@ The publisher's structure decides every boundary; no label is guessed:
 4. **Section notes stay with the section.** The body is aligned only up to
    the first section note (``Editorial Note:``, ``Effective Date Note:``,
    ``For Federal Register citations affecting §``).
+5. **Formulas.** eCFR prints some formulas as images, so its page has no text
+   for them. A body may hold a reviewed transcription instead, in the one form
+   that ``ecfr._section_body`` writes. The alignment leaves such a block out,
+   and the block then belongs to the text that it follows. A row names the
+   images of its own formulas in ``metadata.formula_images``.
 
 A section that already has rows below it keeps exactly that structure. If the
 rows below it were made here, the evidence they were made from must be
@@ -63,7 +68,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -146,6 +151,13 @@ DERIVED_METADATA_KEYS = (
     "paragraph_unit_rules",
     "parent_body_sha256",
     "paragraph_evidence",
+    "formula_images",
+)
+
+#: A formula that eCFR prints as an image, as ``_section_body`` writes it into a
+#: section body from a reviewed transcription. eCFR's page has no text there.
+_FORMULA_BLOCK = re.compile(
+    r"\n\nFormula \(([A-Z0-9]+(?:\.[A-Z0-9]+)+), verified official image\): [^\n]+(?=\n\n|\Z)"
 )
 
 
@@ -788,6 +800,45 @@ class SectionAlignment:
     repeated: tuple[str, ...] = ()
 
 
+def _without_formulas(body: str) -> tuple[str, list[tuple[int, int]]]:
+    """``body`` without its transcribed formula blocks, and where each one stood.
+
+    Each cut is an offset in the returned text and the number of characters
+    taken out there.
+    """
+    cuts: list[tuple[int, int]] = []
+    removed = 0
+    for match in _FORMULA_BLOCK.finditer(body):
+        length = match.end() - match.start()
+        cuts.append((match.start() - removed, length))
+        removed += length
+    return _FORMULA_BLOCK.sub("", body), cuts
+
+
+def _with_formulas(alignment: SectionAlignment, cuts: Sequence[tuple[int, int]]) -> SectionAlignment:
+    """The same blocks at their places in the body that holds the formulas.
+
+    A formula is part of the text that it follows, so a span that ends where a
+    formula was taken out ends after the formula.
+    """
+
+    def place(offset: int) -> int:
+        return offset + sum(length for at, length in cuts if at <= offset)
+
+    return replace(
+        alignment,
+        blocks=tuple(
+            replace(
+                block,
+                char_start=place(block.char_start),
+                char_end=place(block.char_end),
+                own_char_spans=tuple((place(a), place(b)) for a, b in block.own_char_spans),
+            )
+            for block in alignment.blocks
+        ),
+    )
+
+
 @dataclass
 class _Group:
     key: str
@@ -842,6 +893,9 @@ def _align_section(
     body: str, evidence: SectionParagraphIds, exception: _PageException | None
 ) -> SectionAlignment:
     """The rule of :func:`align_section`, with the exception made for this page, if any."""
+    plain, cuts = _without_formulas(body)
+    if cuts:
+        return _with_formulas(_align_section(plain, evidence, exception), cuts)
     merge_repeated_ids = exception is not None and exception.merge_repeated_ids
     note = section_note_start(body)
     region = body if note is None else body[:note]
@@ -1310,6 +1364,15 @@ def paragraph_record(
         metadata["own_char_end"] = unit.own_char_end
     if unit.contains_flush_paragraph:
         metadata["contains_flush_paragraph"] = True
+    # A row names the images of the formulas in its own text, not the section's others.
+    held = {match[1] for match in _FORMULA_BLOCK.finditer(body, unit.char_start, unit.char_end)}
+    images = [
+        image
+        for image in (section.metadata or {}).get("formula_images") or []
+        if image["graphic"] in held
+    ]
+    if images:
+        metadata["formula_images"] = images
     identifiers = dict(section.identifiers or {})
     identifiers.pop("ecfr:paragraph", None)
     if identifiers:

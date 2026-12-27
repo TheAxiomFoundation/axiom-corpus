@@ -1,0 +1,1 @@
+Put the four formulas of 7 CFR 273.10(a)(1)(iii), which eCFR prints as images, into the text of the section and of its five paragraph rows that hold them. The text is the reviewed transcription of each image, and `metadata.formula_images` names the image and its SHA-256. The paragraph rule of `ecfr_paragraphs` now accepts such a block after the text that it follows.
