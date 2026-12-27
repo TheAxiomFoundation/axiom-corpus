@@ -928,9 +928,7 @@ def _align_section(
     normal, offsets = normalized_with_offsets(region)
 
     def matches(at: int, run: TextRun) -> bool:
-        return (
-            at + run.chars <= len(normal) and run_digest(normal[at : at + run.chars]) == run.digest
-        )
+        return at + run.chars <= len(normal) and run_digest(normal[at : at + run.chars]) == run.digest
 
     def gap(k: int) -> str:
         """What the comparison leaves out of ``region`` before normalized index ``k``."""
@@ -1055,11 +1053,9 @@ def _align_section(
     for owner, _, table_rows in evidence.tables:
         if owner:
             rows, columns = grid(owner)
-            if (
-                not rows
-                or [[stop > start for start, stop in row] for row in table_rows]
-                != [[True] * columns] * rows
-            ):
+            if not rows or [
+                [stop > start for start, stop in row] for row in table_rows
+            ] != [[True] * columns] * rows:
                 refused.setdefault(owner.split("/")[0], REASON_TABLE)
 
     previous_end: int | None = 0
