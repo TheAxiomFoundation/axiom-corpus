@@ -3,8 +3,7 @@
 
 The rows of these two scopes had 2026-11-10 as ``expression_date``. That is the day
 of Public Law 119-142, up to which the House had updated the title. It is not the
-start of any of the provisions, and the rows print no such day. Most scopes of the
-U.S. Code in the releases have the day of the capture there. An encoder reads a row whose
+start of any of the provisions, and the rows print no such day. An encoder reads a row whose
 ``expression_date`` is its ``source_as_of`` as "the text as it stood on that day",
 and takes the other day for a date of the provision.
 
