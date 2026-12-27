@@ -3,6 +3,8 @@ import http.client
 import importlib.util
 import io
 import json
+import os
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -1856,7 +1858,11 @@ def test_activate_corpus_release_uses_verified_management_query(monkeypatch):
     release_object, public_key = _signed_release_object()
     captured = []
 
-    def fake_run(command, *, input, capture_output, check, timeout):
+    headers = []
+
+    def fake_run(command, *, input, capture_output, check, timeout, pass_fds):
+        assert f"@/dev/fd/{pass_fds[0]}" in command
+        headers.append(os.read(pass_fds[0], 1000))
         payload = json.loads(input)
         captured.append((command, payload, capture_output, check, timeout))
         query = payload["query"]
@@ -1903,10 +1909,10 @@ def test_activate_corpus_release_uses_verified_management_query(monkeypatch):
         assert "--fail-with-body" in command
         assert "--data-binary" in command
         assert command[-1] == "https://api.supabase.com/v1/projects/example/database/query"
-        assert "Authorization: Bearer management" in command
         assert "User-Agent: axiom-corpus/0.1" in command
         assert capture_output is True
         assert check is False
+    assert headers == [b"Authorization: Bearer management\n"] * 4
 
     staged = [
         payload
@@ -2017,6 +2023,85 @@ def test_stage_release_activation_upload_bounds_every_management_request(monkeyp
     assert "".join(payload["parameters"][5] for payload in staged) == canonical_json_bytes(
         release_object
     ).decode("ascii")
+
+
+# Stands in for curl: it writes down its arguments, the header it finds in the pipe and its
+# input, waits as long as ``wait`` says and answers with the text and code of ``answer``.
+STAND_IN_FOR_CURL = """#!{python}
+import json, pathlib, sys, time
+here = pathlib.Path(__file__).parent
+(source,) = [argument[1:] for argument in sys.argv if argument.startswith("@/dev/fd/")]
+with open(source) as header:
+    seen = {{"arguments": sys.argv[1:], "header": header.read(), "body": sys.stdin.read()}}
+(here / "seen.json").write_text(json.dumps(seen))
+time.sleep(float((here / "wait").read_text()))
+code, _, text = (here / "answer").read_text().partition(" ")
+print(text, end="")
+sys.exit(int(code))
+"""
+
+
+@pytest.mark.parametrize(
+    ("answer", "wait", "error"),
+    [
+        ('0 [{"ok": true}]', 0, None),
+        ('22 {"message":"permission denied"}', 0, "request failed: .*permission denied"),
+        ("7 ", 0, "request failed: curl exit 7"),
+        ("0 no JSON", 0, "returned invalid JSON: no JSON"),
+        ("0 []", 30, "timed out after 5s"),
+        (None, 0, "curl is required"),
+    ],
+)
+def test_management_api_post_gives_curl_its_header_through_a_pipe(
+    tmp_path, monkeypatch, answer, wait, error
+):
+    import axiom_corpus.corpus.supabase as supabase
+
+    if answer is not None:
+        curl = tmp_path / "curl"
+        curl.write_text(STAND_IN_FOR_CURL.format(python=sys.executable))
+        curl.chmod(0o755)
+        (tmp_path / "answer").write_text(answer)
+        (tmp_path / "wait").write_text(str(wait))
+    monkeypatch.setenv("PATH", str(tmp_path))
+    pipes = []
+    make_pipe, run = os.pipe, subprocess.run
+
+    def recorded_pipe():
+        pipes.append(make_pipe())
+        return pipes[-1]
+
+    def run_for_two_seconds(command, **options):
+        monkeypatch.setattr(supabase.os, "pipe", make_pipe)
+        assert options["timeout"] == 15
+        return run(command, **{**options, "timeout": 2 if wait else 15})
+
+    monkeypatch.setattr(supabase.os, "pipe", recorded_pipe)
+    monkeypatch.setattr(supabase.subprocess, "run", run_for_two_seconds)
+
+    def post():
+        return supabase._management_api_post_json_with_curl(
+            "https://api.supabase.test/query",
+            payload={"query": "select 1"},
+            access_token="made-up-value",
+            timeout=5,
+        )
+
+    if error is None:
+        assert post() == [{"ok": True}]
+    else:
+        with pytest.raises(RuntimeError, match=error) as failure:
+            post()
+        assert "made-up-value" not in f"{failure.value!r} {failure.value.__cause__!r}"
+    if answer is not None:
+        seen = json.loads((tmp_path / "seen.json").read_text())
+        assert "made-up-value" not in " ".join(seen["arguments"])
+        assert seen["header"] == "Authorization: Bearer made-up-value\n"
+        assert seen["body"] == '{"query":"select 1"}'
+    ((read_end, write_end),) = pipes
+    for end in (read_end, write_end):
+        with pytest.raises(OSError, match="Bad file descriptor"):
+            os.fstat(end)
 
 
 def test_management_api_post_waits_out_throttle_then_succeeds(monkeypatch):
