@@ -558,8 +558,8 @@ keys keep more of the printed form. Without them extraction is unchanged.
   An empty cell before a filled one keeps its place through bars: `1 |  | $20`.
 - `place_ruled_tables` names those pages of `ruled_table_rows` that draw their text first and
   their tables after it. Without it such tables stand behind the last line of the page, in the
-  wrong section. Each table goes before the first line of text below it. The text keeps its
-  order.
+  wrong section. Each table goes between the lines of text above and below it. Only a page of
+  one column can be named: the heights say nothing about text or tables beside each other.
 - `paragraph_start_pattern` is a pattern for the printed lines that open a new paragraph,
   such as `^\(\d\) ` for `(2) Refundable portion.` It doesn't touch table lines.
 
@@ -582,8 +582,13 @@ patterns match. A `paragraph_start_pattern`, `start_at_pattern` or `start_after_
 that matches no line is an error too. Compare each named page with a picture of it, and do
 so again after an update of PyMuPDF, whose table finder gives the cells.
 
-`place_ruled_tables` stops with an error if a page has a line without a height, if its text or
-the rows of a table aren't drawn from top to bottom, or if the tables are in place without it.
+`place_ruled_tables` stops with an error that names the page and a line if
+
+- a line of the page has no height;
+- the text, or the rows of a table, aren't drawn from top to bottom;
+- a line of text stands beside a table, or a table beside another;
+- another running header (`page_header_patterns`) would be recognized after the move;
+- the tables are in place without the key.
 
 Extraction doesn't stop in these cases, so look for them in the comparison:
 

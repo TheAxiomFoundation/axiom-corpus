@@ -365,6 +365,22 @@ def drawn_last(*items: str | list[list[str]], order: list[int] | None = None) ->
     return bytes(document.tobytes())
 
 
+def placed_at(
+    lines: list[tuple[float, str]],
+    tables: list[tuple[float, list[list[str]]]],
+    *,
+    left: dict[str, float] | None = None,
+) -> bytes:
+    """One page that draws these lines and then these tables, each at the height given."""
+    document = fitz.open()
+    page = document.new_page()
+    for y, text in lines:
+        page.insert_text(((left or {}).get(text, LEFT), y), text, fontsize=9)
+    for top, rows in tables:
+        table(page, top, rows)
+    return bytes(document.tobytes())
+
+
 PLACED = {"ruled_table_rows": [1], "place_ruled_tables": [1]}
 
 
@@ -390,17 +406,42 @@ def test_two_tables_without_text_between_them_keep_their_heights() -> None:
     assert bodies(content, **PLACED) == ["A $1\nB $2\nC $3\nD $4\n\nThe end."]
 
 
-def test_text_beside_a_table_goes_after_it() -> None:
+def test_a_table_under_the_last_line_stays_under_it() -> None:
+    content = drawn_last("1. One", SHORT, "Second:", [["C", "$3"], ["D", "$4"]])
+    assert bodies(content, **PLACED) == ["A $1\nB $2\n\nSecond:\n\nC $3\nD $4"]
+
+
+def test_the_lower_of_two_tables_drawn_first_stays_the_lower() -> None:
+    content = placed_at(
+        [(60, "1. One"), (300, "The end.")], [(200, [["C", "$3"], ["D", "$4"]]), (100, SHORT)]
+    )
+    assert bodies(content, **PLACED) == ["A $1\nB $2\nC $3\nD $4\n\nThe end."]
+
+
+# The table of SHORT stands from 100 to 180, and a line reaches about 10 above its base
+# line and 3 below it.
+@pytest.mark.parametrize("y", [104, 113, 140, 179, 188])
+def test_text_beside_a_table_stops_the_extraction(y: float) -> None:
+    lines = [(60, "1. One"), (80, "First:"), (y, "2. Beside"), (220, "The end.")]
+    content = placed_at(lines, [(100, SHORT)], left={"2. Beside": 500})
+    with pytest.raises(ValueError, match="page 1: .*text beside a table: '2. Beside': 'A"):
+        bodies(content, **PLACED)
+
+
+def test_tables_beside_each_other_stop_the_extraction() -> None:
     document = fitz.open()
     page = document.new_page()
-    page.insert_text((LEFT, 60), "1. One", fontsize=9)
-    page.insert_text((LEFT, 80), "First:", fontsize=9)
-    page.insert_text((500, 100 + HEIGHT), "Beside.", fontsize=9)  # between the two rows
-    page.insert_text((LEFT, 220), "The end.", fontsize=9)
-    table(page, 100, SHORT)
-    assert bodies(bytes(document.tobytes()), **PLACED) == [
-        "First:\n\nA $1\nB $2\n\nBeside. The end."
-    ]
+    page.insert_text((LEFT, 60), "1. Left", fontsize=9)
+    page.insert_text((380, 62), "2. Right", fontsize=9)
+    page.insert_text((LEFT, 260), "The end.", fontsize=9)
+    for left, top, text in ((380, 130, "C"), (LEFT, 100, "A")):
+        for row in range(2):
+            for column in range(2):
+                x, y = left + column * 80, top + row * HEIGHT
+                page.draw_rect(fitz.Rect(x, y, x + 80, y + HEIGHT), width=0.5)
+                page.insert_text((x + 4, y + 12), f"{text}{row}{column}", fontsize=9)
+    with pytest.raises(ValueError, match="page 1: .*two tables beside each other: 'C00 C01': 'A00"):
+        bodies(bytes(document.tobytes()), **PLACED)
 
 
 def test_a_page_whose_tables_are_in_place_stops_the_extraction() -> None:
@@ -410,19 +451,49 @@ def test_a_page_whose_tables_are_in_place_stops_the_extraction() -> None:
 
 def test_table_rows_drawn_out_of_order_stop_the_extraction() -> None:
     content = drawn_last("1. One", SHORT, "The end.", order=[1, 0])
-    with pytest.raises(ValueError, match="page 1: .*aren't drawn from top to bottom .*'B"):
+    with pytest.raises(ValueError, match="page 1: .*aren't drawn from top to bottom: 'B"):
         bodies(content, **PLACED)
 
 
-def test_text_drawn_out_of_order_stops_the_extraction() -> None:
-    document = fitz.open()
-    page = document.new_page()
-    page.insert_text((LEFT, 60), "1. One", fontsize=9)
-    page.insert_text((LEFT, 220), "The end.", fontsize=9)
-    page.insert_text((LEFT, 80), "First:", fontsize=9)
-    table(page, 100, SHORT)
+@pytest.mark.parametrize(
+    "lines",
+    [
+        [(60, "1. One"), (220, "The end."), (80, "First:")],
+        # Both lines out of order stand on one side of the table.
+        [(60, "1. One"), (300, "2. Two"), (280, "The end of one.")],
+        [(60, "1. One"), (90, "Second:"), (75, "First:"), (220, "The end.")],
+        # A footnote before the last line of the text.
+        [(60, "1. One"), (700, "1 A footnote."), (220, "The end.")],
+    ],
+)
+def test_text_drawn_out_of_order_stops_the_extraction(lines: list[tuple[float, str]]) -> None:
     with pytest.raises(ValueError, match="page 1: .*aren't drawn from top to bottom"):
-        bodies(bytes(document.tobytes()), **PLACED)
+        bodies(placed_at(lines, [(100, SHORT)]), **PLACED)
+
+
+@pytest.mark.parametrize("windows", [False, True])
+def test_another_running_header_after_the_move_stops_the_extraction(windows: bool) -> None:
+    # Page 2 draws its number, which stands at its foot, and then the rest of the table.
+    document = fitz.open(stream=pdf(["1. One", "First:", SHORT]), filetype="pdf")
+    page = document.new_page()
+    page.insert_text((LEFT, 700), "2", fontsize=9)
+    table(page, 60, [["C", "$3"]])
+    content = bytes(document.tobytes())
+    extraction: dict[str, Any] = {
+        "ruled_table_rows": [1, 2],
+        "page_header_patterns": [r"\d+"],
+    }
+    if windows:
+        extraction["page_windows"] = [{"start_page": 1, "end_page": 2}]
+    assert bodies(content, **extraction) == ["First:\n\nA $1\nB $2\nC $3"]
+    with pytest.raises(ValueError, match="page 2: .*changes the page's running header: '2'"):
+        bodies(content, **extraction, place_ruled_tables=[2])
+
+
+def test_a_running_header_goes_before_the_tables_are_placed() -> None:
+    content = placed_at([(40, "Page 7"), (60, "1. One"), (220, "The end.")], [(100, SHORT)])
+    header = {"page_header_patterns": [r"Page \d+"]}
+    assert bodies(content, **PLACED, **header) == ["A $1\nB $2\n\nThe end."]
 
 
 def test_a_line_without_a_height_stops_the_extraction() -> None:
@@ -435,13 +506,33 @@ def test_a_line_without_a_height_stops_the_extraction() -> None:
         bodies(bytes(document.tobytes()), **PLACED)
 
 
-@pytest.mark.parametrize("value", [True, [], [2], [1, 1], ["1"], [True], 1])
+@pytest.mark.parametrize("value", [None, True, [], [2], [1, 1], ["1"], [True], [[1]], 1])
 def test_only_pages_of_ruled_table_rows_can_be_placed(value: object) -> None:
     content = drawn_last("1. One", SHORT, "The end.")
     with pytest.raises(ValueError, match="place_ruled_tables must be a list of different pages"):
         bodies(content, ruled_table_rows=[1], place_ruled_tables=value)
 
 
-def test_place_ruled_tables_needs_ruled_table_rows() -> None:
-    with pytest.raises(ValueError, match="place_ruled_tables must be a list of different pages"):
-        bodies(drawn_last("1. One", SHORT, "The end."), place_ruled_tables=[1])
+@pytest.mark.parametrize("value", [None, [1]])
+def test_place_ruled_tables_needs_ruled_table_rows(value: object) -> None:
+    match = "place_ruled_tables must be a list of different pages"
+    with pytest.raises(ValueError, match=match):
+        bodies(drawn_last("1. One", SHORT, "The end."), place_ruled_tables=value)
+    # Another reader refuses the key as well.
+    with pytest.raises(ValueError, match=match):
+        _extract_blocks(
+            b"<p>1. One</p>",
+            "html",
+            source_url="",
+            title="",
+            extraction={"place_ruled_tables": value},
+        )
+
+
+@pytest.mark.parametrize("pages", [True, 1, [[1]], "1", [], [0]])
+def test_wrong_pages_of_ruled_table_rows_are_named_first(pages: object) -> None:
+    content = drawn_last("1. One", SHORT, "The end.")
+    with pytest.raises(
+        ValueError, match="ruled_table_rows must be a list of different page numbers"
+    ):
+        bodies(content, ruled_table_rows=pages, place_ruled_tables=[1])
