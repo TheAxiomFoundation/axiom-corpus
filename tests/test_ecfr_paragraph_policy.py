@@ -680,7 +680,8 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO_ROOT / entry["path"], target)
     new = SCOPES[KEY]["new"]
-    # Another result than the checked one stops the build before it writes anything.
+    # Another result than the checked one stops the build before it writes anything. Depth 2
+    # leaves out the fourth level and below, where no row has a start day: only the hash differs.
     before = sorted(tmp_path.rglob("*"))
     with pytest.raises(ValueError, match=f"the finished rows aren't the ones .* {LOOK_AGAIN}"):
         build(
@@ -688,7 +689,7 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
             EVIDENCE,
             base=tmp_path,
             lock_dir=lock_dir,
-            policy=ParagraphPolicy(max_depth=1),
+            policy=ParagraphPolicy(max_depth=2),
         )
     assert sorted(tmp_path.rglob("*")) == before
     # So does another page: the build reads the recorded page itself and hashes what it reads.
