@@ -122,6 +122,7 @@ def test_one_key_names_days_and_each_basis_prints_its_day() -> None:
     assert [key for key in SCOPES if key_start_days(key)] == [KEY]
     days = {path.removeprefix(PART): day for path, day in key_start_days(KEY).items()}
     assert Counter(day.effective_date for day in days.values()) == {
+        "1996-11-18": 2,
         "1997-01-01": 12,
         "2000-12-29": 1,
         "2001-01-20": 3,

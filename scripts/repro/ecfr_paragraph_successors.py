@@ -115,9 +115,9 @@ SCOPES: dict[str, dict[str, Any]] = {
             table=("h/4", 6, 2),
             merge_repeated_ids=True,
         ),
-        # The first day of the present words of 37 rows. The other rows have none yet.
+        # The first day of the present words of 39 rows. The other rows have none yet.
         "start_days": "sources/start-days/title-7-part-273.json",
-        "provisions_sha256": "2114c44306e2ecd0269e4d4541cd2abeedce9ccdc1e99f457497c59ae3b06530",
+        "provisions_sha256": "ad13e8a2194c0010a9169c8f05ea007812575181beff4fa65267b880790ca7c7",
     },
     "title-26-part-1": {
         "old": _TITLE_26_PART_1,

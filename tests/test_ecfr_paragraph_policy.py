@@ -710,7 +710,7 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
     items = {item["citation_path"]: item for item in inventory["items"]}
     # The start days are the only thing that the file of days adds, to the row and to its item.
     days = load_start_days(REPO_ROOT / SCOPES[KEY]["start_days"])
-    assert (report["start_days"]["rows"], len(days)) == (37, 37)
+    assert (report["start_days"]["rows"], len(days)) == (39, 39)
     for entries in (made, items):
         stated = {
             path: tuple(entry["metadata"].pop(field) for field in DAY_FIELDS)
