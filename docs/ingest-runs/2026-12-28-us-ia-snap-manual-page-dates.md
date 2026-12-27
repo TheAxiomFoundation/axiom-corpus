@@ -4,7 +4,7 @@ Date: 2026-12-28.
 
 ## Why
 
-Iowa's Employees' Manual prints a day in the head of every page, for example "Revised September 27, 2024".
+Iowa's Employees' Manual prints a revision date in the head of every page, for example "Revised September 27, 2024".
 The rows had the newest of these days per chapter file. On 139 of 431 pages that is a later day than the
 page prints, by up to 504 days, and an encoder accepts it as the start of the rule.
 
@@ -35,7 +35,9 @@ The two pages without the word:
 - 7-J, PDF page 17 prints "June , 2021" there.
 
 They get no start from this change. An encoder that doesn't read `expression_date_kind` still accepts the
-day of the chapter on them, so a run has to hold them.
+day of the chapter on them, so a run has to hold them. On the first page that day (2026-01-30) contradicts the
+printed one, which most likely is its revision day: pages 34 and 35 have the same. Without the label it isn't
+taken as one.
 
 ## Limits
 

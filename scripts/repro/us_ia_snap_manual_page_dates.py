@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Put the printed revision day of each page of Iowa's SNAP manual on its row.
 
-Iowa's Employees' Manual prints a day in the head of every page, for example
+Iowa's Employees' Manual prints a revision date in the head of every page, for example
 "Revised September 27, 2024". The rows had the newest of these days per chapter, as
 ``expression_date`` and as ``metadata.manual_revision_date``, so a third of the pages
 had a later day than the one they print. The successor puts the page's own day there.
 
-``NO_LABEL`` names two pages that print a day without the word "Revised"; one of these
+``NO_LABEL`` names two pages that print a date without the word "Revised"; one of these
 has no day of the month. They keep the day of their chapter, and their
 ``metadata.expression_date_kind`` says that it is no date of the page.
 
