@@ -56,11 +56,13 @@ def write_successor(
     old: str,
     new: str,
     find_dates: Callable[[list[dict[str, Any]]], dict[str, dict[str, str]]],
+    day_of: Callable[[Mapping[str, str]], str] = day_of,
 ) -> dict[str, int]:
     """Write scope ``new`` beside ``old``; return the number of dated rows per day.
 
     ``find_dates`` reads the rows of ``old`` and returns the fields of
-    :func:`date_fields` for each citation path that gets a date.
+    :func:`date_fields` for each citation path that gets a date. A caller whose fields
+    hold no printed day gives its own ``day_of``.
     """
     jurisdiction, document_class = scope.split("/")
     outputs = {
