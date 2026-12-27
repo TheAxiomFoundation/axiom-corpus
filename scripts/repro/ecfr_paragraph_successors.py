@@ -25,8 +25,8 @@ the sections it names; the report lists them in ``sections_without_rows`` and
 marks their outcomes ``rows_suppressed``. The evidence file is copied into
 the successor's sources, so the signed scope carries the blocks it was
 confirmed against. A key with ``start_days`` names a file of days: some of its new
-rows get the first day of their present words and what gives it
-(``with_start_days``). A key with a ``page_exception`` also names the hash of its
+rows get the first day of their present words, or the earliest day that is proven
+for them, and what gives it (``with_start_days``). A key with a ``page_exception`` also names the hash of its
 finished rows. ``--report`` has to name a new file, outside the
 corpus's provisions, inventory, coverage and sources, and its locks. The script
 neither signs nor locks nor uploads its output.
@@ -115,9 +115,10 @@ SCOPES: dict[str, dict[str, Any]] = {
             table=("h/4", 6, 2),
             merge_repeated_ids=True,
         ),
-        # The first day of the present words of 39 rows. The other rows have none yet.
+        # 27 rows have the first day of their present words, and twelve the day of the
+        # earliest annual edition checked, which shows them. The other rows have none yet.
         "start_days": "sources/start-days/title-7-part-273.json",
-        "provisions_sha256": "ad13e8a2194c0010a9169c8f05ea007812575181beff4fa65267b880790ca7c7",
+        "provisions_sha256": "ee0c7e94b28f08b86e61af48e853cc8d13ecf9b2d6241b4b368306f25ee38ba2",
     },
     "title-26-part-1": {
         "old": _TITLE_26_PART_1,
@@ -247,7 +248,12 @@ START_DAYS_SCHEMA = "axiom-corpus/start-days/v1"
 
 
 class StartDay(NamedTuple):
-    """The first day of a row's present words, what gives it, and the text it was found for."""
+    """A row's start day, what gives it, and the text it was found for.
+
+    It is the first day of the row's present words. Where that isn't known, it is
+    the day of the earliest edition checked that shows them, and ``effective_basis``
+    begins with "At least since".
+    """
 
     effective_date: str
     effective_basis: str
@@ -255,14 +261,20 @@ class StartDay(NamedTuple):
 
 
 def load_start_days(path: Path) -> dict[str, StartDay]:
-    """The days of ``path`` by citation path. Anything but whole entries is refused."""
+    """The days of ``path`` by citation path. Anything but whole entries of texts is refused."""
     data = json.loads(path.read_text(encoding="utf-8"))
     entries = data.get("days")
     fields = {"path", *StartDay._fields}
     _require(
         data.get("schema") == START_DAYS_SCHEMA
+        and isinstance(entries, list)
         and bool(entries)
-        and all(set(entry) == fields and all(entry.values()) for entry in entries),
+        and all(
+            isinstance(entry, dict)
+            and set(entry) == fields
+            and all(isinstance(value, str) and value.strip() for value in entry.values())
+            for entry in entries
+        ),
         f"no whole file of start days: {path}",
     )
     days = {
@@ -363,6 +375,9 @@ def build(
     original = rows(base / f"provisions/us/regulation/{old}.jsonl")
     by_path = {row["citation_path"]: row for row in original}
     _require(len(by_path) == len(original), "predecessor has duplicate citations")
+    # A row that the predecessor has is kept as it is, so it gets no day here.
+    inherited = sorted(start_days.keys() & by_path.keys())
+    _require(not inherited, f"a start day for rows that the predecessor has: {inherited}")
     inventory = json.loads((base / f"inventory/us/regulation/{old}.json").read_text())
     items_by_path = {item["citation_path"]: item for item in inventory["items"]}
     _require(

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import calendar
 import hashlib
 import itertools
 import json
 import os
+import re
 import shutil
 import sys
 from collections.abc import Sequence
@@ -50,6 +52,7 @@ BASE = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-27
 STORED = f"{BASE}-r2026-12-02-ecfr-paragraphs"
 KEY = "snap-273-8-e-h"
 DAY_FIELDS = ("effective_date", "effective_basis")
+PRINTED_DATE = re.compile(rf"(?:{'|'.join(calendar.month_name[1:])}) \d{{1,2}}, \d{{4}}")
 # The key's finished rows as they are without their start days.
 WITHOUT_DAYS = "903a618f1edd1a4084e9908d8ad3bbe649a33c6c060385d15d009bc8a6ba05ac"
 SECTION = "us/regulation/1/1/1"
@@ -719,6 +722,11 @@ def test_the_successor_takes_the_place_of_the_stored_scope(
             if set(DAY_FIELDS) & set(entry.get("metadata") or {})
         }
         assert stated == {path: day[:2] for path, day in days.items()}
+    # A date that such a row prints isn't its day, and its basis names each of them.
+    for path, day in days.items():
+        named = day.effective_basis.partition(" The paragraph prints ")[2]
+        printed = set(PRINTED_DATE.findall(made[path]["body"]))
+        assert set(PRINTED_DATE.findall(named)) == printed, path
     plain = "".join(
         json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in made.values()
     )

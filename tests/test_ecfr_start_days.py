@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+import scripts.repro.ecfr_paragraph_successors as script
 from axiom_corpus.corpus.ecfr_paragraphs import UNIT_RULES_VERSION
 from scripts.repro.ecfr_paragraph_successors import (
     SCOPES,
@@ -22,6 +23,7 @@ from scripts.repro.ecfr_paragraph_successors import (
     with_start_days,
 )
 
+EVIDENCE = Path(__file__).resolve().parents[1] / "sources/ecfr-paragraph-ids/title-7-part-273.json"
 KEY = "snap-273-8-e-h"
 PART = "us/regulation/7/273/"
 BASIS = "1 FR 2, effective March 4, 2005."
@@ -101,7 +103,13 @@ def test_only_a_row_that_the_build_makes_and_that_has_no_day_gets_one() -> None:
         ({"schema": START_DAYS_SCHEMA}, "no whole file"),
         ({"schema": START_DAYS_SCHEMA, "days": []}, "no whole file"),
         ({"schema": START_DAYS_SCHEMA, "days": [_entry("p") | {"note": "x"}]}, "no whole file"),
-        ({"schema": START_DAYS_SCHEMA, "days": [_entry("p") | {"text_sha256": ""}]}, "no whole"),
+        ({"schema": START_DAYS_SCHEMA, "days": 5}, "no whole file"),
+        ({"schema": START_DAYS_SCHEMA, "days": ["p"]}, "no whole file"),
+        *(
+            ({"schema": START_DAYS_SCHEMA, "days": [_entry("p") | {field: value}]}, "no whole")
+            for field in ("path", *StartDay._fields)
+            for value in ("", " ", 5, None)
+        ),
         ({"schema": START_DAYS_SCHEMA, "days": [_entry("p"), _entry("p", "More.")]}, "twice"),
         ({"schema": START_DAYS_SCHEMA, "days": [_entry("p", day="20050304")]}, "YYYY-MM-DD"),
         ({"schema": START_DAYS_SCHEMA, "days": [_entry("p", day="2005-02-30")]}, "day"),
@@ -142,7 +150,38 @@ def test_one_key_names_days_and_each_basis_prints_its_day() -> None:
 
 
 def test_a_date_that_a_paragraph_prints_is_not_taken_for_the_day_of_its_words() -> None:
+    # The test of the finished scope compares these with the dates in the rows' texts.
     days = {path.removeprefix(PART): day for path, day in key_start_days(KEY).items()}
-    told = {path for path, day in days.items() if "The paragraph prints " in day.effective_basis}
-    assert told == {"2/j/1/iv", "2/j/3", "8/b", "8/f", "10/d/7", "10/e/4/ii"}
-    assert {days[path].effective_date for path in told} == {"2017-05-08"}
+    told = {
+        path: day.effective_date
+        for path, day in days.items()
+        if "The paragraph prints " in day.effective_basis
+    }
+    assert told == {
+        **dict.fromkeys(("2/j/1/iv", "2/j/3", "8/b", "8/f", "10/d/7", "10/e/4/ii"), "2017-05-08"),
+        "24/b": "2021-03-08",
+        "24/c": "2025-01-16",
+    }
+
+
+def test_a_row_that_the_predecessor_has_gets_no_day(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    old = SCOPES[KEY]["old"]
+    path = f"{PART}3/a"
+    row = {
+        "citation_path": path,
+        "body": "Text.",
+        "metadata": {"paragraph_unit_rules": UNIT_RULES_VERSION},
+    }
+    for name, text in (
+        (f"provisions/us/regulation/{old}.jsonl", json.dumps(row) + "\n"),
+        (f"inventory/us/regulation/{old}.json", json.dumps({"items": [{"citation_path": path}]})),
+    ):
+        (tmp_path / name).parent.mkdir(parents=True)
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    before = sorted(tmp_path.rglob("*"))
+    monkeypatch.setattr(script, "_locked_files", lambda *_: {})
+    with pytest.raises(ValueError, match=rf"rows that the predecessor has: \['{path}'\]"):
+        script.build(KEY, EVIDENCE, base=tmp_path)
+    assert sorted(tmp_path.rglob("*")) == before

@@ -263,13 +263,22 @@ made or a hash is renewed.
 has to be a folder. Any other path is refused before the first fetch.
 
 A key can also name a file of start days (`start_days`), such as
-`sources/start-days/title-7-part-273.json`. Each entry has a row's path, the first
-day of its present words (`effective_date`), what gives that day
-(`effective_basis`) and the SHA-256 of the row's text. The build writes the first
-two into the metadata of the row and of its inventory item, and stops at a path
-without a row and at another text. No other row changes. eCFR prints no such days,
-so the check of rows that a scope already holds doesn't know them: a later build
-starts from the scope below, as this one does, and not from the finished scope.
+`sources/start-days/title-7-part-273.json`. Each entry has a row's path, its start
+day, what gives that day, and the SHA-256 of the row's text. The build writes the
+day as `effective_date` and what gives it as `effective_basis` into the metadata of
+the row and of its inventory item. It stops at a path without a row, at a row that
+the scope below has already, and at another text. No other row changes.
+
+In that file 27 rows have the first day of their present words: the day on which
+the rule that last changed them came into force. For the other twelve that day isn't
+known. They have January 1, 1997, the day of the earliest annual edition that was
+checked. It shows the same words, which may be older, and `effective_basis` begins
+with "At least since". Where a row prints a date itself, its `effective_basis` says
+that this is another day.
+
+eCFR prints no start days, so the check of rows that a scope already holds doesn't
+know them. A later build starts from the scope below, as this one does, and not from
+the finished scope.
 
 Both exceptions serve 7 CFR 273.8 (key `snap-273-8-e-h`). There eCFR prints the id
 `(e)(2)(iv)` twice, for "Any other retirement plan or arrangement" and "Any
