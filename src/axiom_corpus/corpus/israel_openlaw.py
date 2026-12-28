@@ -17,7 +17,9 @@ parsed before the first artifact is written.
 An earlier text of the same page is a separate instrument with its own slug, such
 as ``income-tax-ordinance-as-of-2025-12-31``.  Its manifest pins the page revision
 (``source_revision_id``) and can write only the sections that differ
-(``emit_sections``), with the day each applies from (``section_start_dates``).
+(``emit_sections``), with the day each applies from (``section_start_dates``, and
+``schedule_start_dates`` for a schedule or a part of one).  A line that the page prints
+wrongly is kept and flagged (``source_defects``, and ``schedule_defects`` for a schedule).
 
 Structure of the source markup (``div#law-content``):
 
@@ -53,7 +55,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Self, cast
@@ -314,6 +316,7 @@ class IsraelOpenLawSupplement:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any], *, source_id: str) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), f"Israel source {source_id} supplement")
         source_file = _required_text(data, "source_file")
         if Path(source_file).name != source_file or Path(source_file).is_absolute():
             raise ValueError(
@@ -341,8 +344,32 @@ class IsraelOpenLawSectionStart:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel section_start_dates entry")
         return cls(
             section=_required_text(data, "section"),
+            effective_date=_required_iso_date(data, "effective_date"),
+            basis=_required_text(data, "basis"),
+        )
+
+
+@dataclass(frozen=True)
+class IsraelOpenLawScheduleStart:
+    """The day from which one schedule row's captured wording applies, and why.
+
+    ``row`` is the citation path below the instrument, such as ``schedule-j/sign-1``.
+    A schedule's heading and its table are separate rows, and a date on one says
+    nothing about the other, so the manifest names each row it dates.
+    """
+
+    row: str
+    effective_date: str
+    basis: str
+
+    @classmethod
+    def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel schedule_start_dates entry")
+        return cls(
+            row=_required_text(data, "row"),
             effective_date=_required_iso_date(data, "effective_date"),
             basis=_required_text(data, "basis"),
         )
@@ -358,8 +385,27 @@ class IsraelOpenLawSourceDefect:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel source_defects entry")
         return cls(
             section=_required_text(data, "section"),
+            printed=_required_text(data, "printed"),
+            note=_required_text(data, "note"),
+        )
+
+
+@dataclass(frozen=True)
+class IsraelOpenLawScheduleDefect:
+    """The same for a line of a schedule row, named as in ``IsraelOpenLawScheduleStart``."""
+
+    row: str
+    printed: str
+    note: str
+
+    @classmethod
+    def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel schedule_defects entry")
+        return cls(
+            row=_required_text(data, "row"),
             printed=_required_text(data, "printed"),
             note=_required_text(data, "note"),
         )
@@ -398,11 +444,18 @@ class IsraelOpenLawSource:
     # The page is still parsed whole and its counts still checked.
     emit_sections: tuple[str, ...] = ()
     section_start_dates: tuple[IsraelOpenLawSectionStart, ...] = ()
+    schedule_start_dates: tuple[IsraelOpenLawScheduleStart, ...] = ()
     source_defects: tuple[IsraelOpenLawSourceDefect, ...] = ()
+    schedule_defects: tuple[IsraelOpenLawScheduleDefect, ...] = ()
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
         """Validate and construct one manifest source."""
+        _refuse_unknown_fields(
+            data,
+            _field_names(cls) | {"jurisdiction", "document_class"},
+            f"Israel source {data.get('source_id')}",
+        )
         jurisdiction = str(data.get("jurisdiction", ISRAEL_OPENLAW_JURISDICTION))
         if jurisdiction != ISRAEL_OPENLAW_JURISDICTION:
             raise ValueError(f"Israel source jurisdiction must be il, got {jurisdiction!r}")
@@ -555,6 +608,22 @@ class IsraelOpenLawSource:
         start_sections = [item.section for item in starts]
         if len(set(start_sections)) != len(start_sections):
             raise ValueError(f"Israel source {source_id} section_start_dates names a section twice")
+        schedule_starts = tuple(
+            IsraelOpenLawScheduleStart.from_mapping(row)
+            for row in _mapping_rows(data, "schedule_start_dates", source_id)
+        )
+        start_rows = [item.row for item in schedule_starts]
+        if len(set(start_rows)) != len(start_rows):
+            raise ValueError(f"Israel source {source_id} schedule_start_dates names a row twice")
+        schedule_defects = tuple(
+            IsraelOpenLawScheduleDefect.from_mapping(row)
+            for row in _mapping_rows(data, "schedule_defects", source_id)
+        )
+        if emit_sections and (schedule_starts or schedule_defects):
+            raise ValueError(
+                f"Israel source {source_id} emit_sections writes no schedule row, so "
+                "schedule_start_dates and schedule_defects have no row to describe"
+            )
         defects = tuple(
             IsraelOpenLawSourceDefect.from_mapping(row)
             for row in _mapping_rows(data, "source_defects", source_id)
@@ -597,7 +666,9 @@ class IsraelOpenLawSource:
                 unicodedata.normalize("NFC", item.strip()) for item in emit_sections
             ),
             section_start_dates=starts,
+            schedule_start_dates=schedule_starts,
             source_defects=defects,
+            schedule_defects=schedule_defects,
         )
 
     @property
@@ -623,6 +694,25 @@ class IsraelOpenLawSource:
         return f"https://{ISRAEL_OPENLAW_HOST}/w/index.php?oldid={self.source_revision_id}"
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """Refuse a mapping that repeats a key, where YAML's own loader keeps only the last value.
+
+    A merge (``<<``) is refused too: it lets one mapping replace another's values unseen.
+    """
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        line = node.start_mark.line + 1
+        if any(key.tag == "tag:yaml.org,2002:merge" for key, _ in node.value):
+            raise ValueError(f"Israel manifest merges (<<) into the mapping at line {line}")
+        keys = [key.value for key, _ in node.value]
+        repeated = sorted({key for key in keys if keys.count(key) > 1})
+        if repeated:
+            raise ValueError(
+                f"Israel manifest repeats {', '.join(repeated)} in the mapping at line {line}"
+            )
+        return super().construct_mapping(node, deep=deep)
+
+
 @dataclass(frozen=True)
 class IsraelOpenLawManifest:
     """Manifest binding local snapshots to official Israeli statute identities."""
@@ -631,9 +721,10 @@ class IsraelOpenLawManifest:
 
     @classmethod
     def load(cls, path: str | Path) -> Self:
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        data = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
         if not isinstance(data, dict):
             raise ValueError("Israel manifest must be a YAML mapping")
+        _refuse_unknown_fields(data, {"documents"}, "Israel manifest")
         rows = data.get("documents")
         if not isinstance(rows, list) or not rows:
             raise ValueError("Israel manifest must contain a non-empty documents list")
@@ -1586,6 +1677,17 @@ def _required_iso_date(data: Mapping[str, Any], field_name: str) -> str:
     return date.fromisoformat(value.strip()).isoformat()
 
 
+def _field_names(cls: type) -> set[str]:
+    return {item.name for item in fields(cls)}
+
+
+def _refuse_unknown_fields(data: Mapping[str, Any], known: set[str], where: str) -> None:
+    """Refuse a misspelled field: every optional field reads as empty when it is missing."""
+    unknown = sorted(str(name) for name in data if name not in known)
+    if unknown:
+        raise ValueError(f"{where} has unknown fields: {', '.join(unknown)}")
+
+
 def _mapping_rows(
     data: Mapping[str, Any], field_name: str, source_id: str
 ) -> list[Mapping[str, Any]]:
@@ -2337,44 +2439,69 @@ def _with_section_facts(
     source: IsraelOpenLawSource,
     provisions: Sequence[IsraelOpenLawProvision],
 ) -> tuple[IsraelOpenLawProvision, ...]:
-    """Put the manifest's start dates and printed defects on their sections.
+    """Put the manifest's start dates and printed defects on their rows.
 
     A section printed in two versions is refused: the manifest names it by its
     number, which does not say which version is meant.
     """
     noted = list(provisions)
 
-    def add(ident: str, field_name: str, metadata: Mapping[str, Any]) -> str:
-        """Put ``metadata`` on the one section ``ident``, and return its body."""
+    def section_row(ident: str, field_name: str) -> int:
         found = _sections_named(source, noted, ident, field_name)
         if len(found) > 1:
             raise ValueError(
                 f"Israel source {source.source_id} {field_name} names section {ident!r}, "
                 "which the page prints in more than one version"
             )
-        provision = noted[found[0]]
-        noted[found[0]] = replace(provision, metadata={**provision.metadata, **metadata})
-        return provision.body or ""
+        return found[0]
 
-    for start in source.section_start_dates:
-        add(
-            start.section,
-            "section_start_dates",
-            {"effective_date": start.effective_date, "effective_basis": start.basis},
+    schedule_rows = {
+        provision.citation_path: index
+        for index, provision in enumerate(noted)
+        if provision.citation_path.startswith(f"{source.document_citation_path}/schedule-")
+    }
+
+    def schedule_row(row: str, field_name: str) -> int:
+        index = schedule_rows.get(f"{source.document_citation_path}/{row}")
+        if index is None:
+            raise ValueError(
+                f"Israel source {source.source_id} {field_name} names row {row!r}, "
+                "which is no schedule row of the page"
+            )
+        return index
+
+    starts = [
+        (section_row(start.section, "section_start_dates"), start)
+        for start in source.section_start_dates
+    ] + [
+        (schedule_row(start.row, "schedule_start_dates"), start)
+        for start in source.schedule_start_dates
+    ]
+    for index, start in starts:
+        dated = {"effective_date": start.effective_date, "effective_basis": start.basis}
+        noted[index] = replace(noted[index], metadata={**noted[index].metadata, **dated})
+
+    defects: dict[int, list[dict[str, str]]] = {}
+    for index, name, defect in [
+        (section_row(defect.section, "source_defects"), f"section {defect.section!r}", defect)
+        for defect in source.source_defects
+    ] + [
+        (schedule_row(defect.row, "schedule_defects"), f"row {defect.row!r}", defect)
+        for defect in source.schedule_defects
+    ]:
+        # A lookahead also finds a second match that overlaps the first: two equal cells of a
+        # rate table share the separator between them, and str.count() sees only one.
+        matches = re.findall(f"(?={re.escape(defect.printed)})", noted[index].body or "")
+        if len(matches) != 1:
+            raise ValueError(
+                f"Israel source {source.source_id} {name} does not print "
+                f"the declared defect exactly once: {defect.printed!r}"
+            )
+        defects.setdefault(index, []).append({"printed": defect.printed, "note": defect.note})
+    for index, found in defects.items():
+        noted[index] = replace(
+            noted[index], metadata={**noted[index].metadata, "source_defects": found}
         )
-    for ident in dict.fromkeys(defect.section for defect in source.source_defects):
-        defects = [defect for defect in source.source_defects if defect.section == ident]
-        body = add(
-            ident,
-            "source_defects",
-            {"source_defects": [{"printed": d.printed, "note": d.note} for d in defects]},
-        )
-        for defect in defects:
-            if body.count(defect.printed) != 1:
-                raise ValueError(
-                    f"Israel source {source.source_id} section {ident!r} does not print "
-                    f"the declared defect exactly once: {defect.printed!r}"
-                )
     return tuple(noted)
 
 
