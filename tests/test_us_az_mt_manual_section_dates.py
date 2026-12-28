@@ -24,6 +24,7 @@ from scripts.repro.us_az_mt_manual_section_dates import (
     LANDED,
     MT,
     NO_DATE,
+    NOTE_FIELDS,
     SCOPES,
     Line,
     Scope,
@@ -91,6 +92,7 @@ def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
     ):
         assert before.keys() == after.keys()
         dated = set()
+        notes = 0
         for path, new in after.items():
             old = json.loads(json.dumps(before[path]).replace(item.old, item.new))
             (field,) = new["metadata"].keys() & KINDS.keys() or (None,)
@@ -99,6 +101,11 @@ def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
                 day = new["metadata"].pop(field)
                 assert new["metadata"].pop("expression_date_kind") == KINDS[field]
                 assert new["metadata"].pop("section_date_text")
+                for name, other in NOTE_FIELDS.items():
+                    assert name not in new["metadata"]
+                    if other in new["metadata"]:
+                        new["metadata"][name] = new["metadata"].pop(other)
+                        notes += 1
                 named = new["metadata"].pop("section_date_citation_path")
                 assert _section(named) == _section(path)
                 if "expression_date" in old:
@@ -106,6 +113,7 @@ def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
                     new["expression_date"] = old["expression_date"]
             assert new == old
         assert len(dated) == count
+        assert notes == (55 if item is ARIZONA else 0)
         undated = after.keys() - dated
         assert undated == {path for path in after if _section(path) in NO_DATE or path in HELD}
 

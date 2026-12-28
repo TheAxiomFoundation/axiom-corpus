@@ -25,6 +25,7 @@ from scripts.repro.us_nm_nj_section_history_dates import (
     build,
     new_jersey_day,
     new_mexico_day,
+    section_days,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -74,7 +75,7 @@ def test_the_build_gives_the_signed_scope(base: Path, item: Scope) -> None:
     assert built == _files(item, item.new)
 
 
-@pytest.mark.parametrize(("item", "count"), zip(SCOPES, (324, 129), strict=True), ids=IDS)
+@pytest.mark.parametrize(("item", "count"), zip(SCOPES, (313, 123), strict=True), ids=IDS)
 def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
     for before, after in zip(
         _records(base, item, item.old), _records(base, item, item.new), strict=True
@@ -112,7 +113,7 @@ def test_no_new_mexico_section_starts_before_its_part(base: Path) -> None:
         assert printed, part
         assert row["expression_date"] >= f"{datetime.strptime(printed[1], '%B %d, %Y'):%Y-%m-%d}"
         parts[part] += 1
-    assert len(parts) == 25
+    assert len(parts) == 24
 
 
 def test_the_undated_sections(base: Path) -> None:
@@ -141,18 +142,24 @@ def test_the_undated_sections(base: Path) -> None:
             "landed"
             if path in LANDED
             else "no history"
+            if not history and "HISTORY:" not in (row["heading"] or "")
+            else "history in the heading"
             if not history
+            else "executive order"
+            if "Modified by Executive Order" in history
             else "administrative"
             if re.search("Administrative (?:change|correction)", after)
             else after
         ] += 1
     assert rows.keys() >= LANDED
-    assert {name: why[name] for name in ("landed", "no history", "administrative")} == {
+    assert {name: count for name, count in why.items() if count > 1} == {
         "landed": 9,
-        "no history": 59,
+        "no history": 25,
+        "history in the heading": 34,
+        "executive order": 6,
         "administrative": 65,
     }
-    assert len(why) == 4  # and 10:87-12.7, which ends with a public notice
+    assert len(why) == 6  # and 10:87-12.7, which ends with a public notice
 
 
 @pytest.mark.parametrize(
@@ -203,6 +210,7 @@ OPERATIVE = "Amended by R.2012 d.31, effective February 6, 2012 (operative March
         (f"{AMENDED} Recodified from N.J.A.C. 10:87-2.3.", None),
         (f"Administrative change. {AMENDED} Former N.J.A.C. 10:87-2.3 repealed.", "2004-05-17"),
         ("Administrative change.", None),
+        (f"{AMENDED} Modified by Executive Order No. 103(2020), effective April 2, 2020.", None),
     ],
 )
 def test_a_new_jersey_history(history: str, day: str | None) -> None:
@@ -210,6 +218,18 @@ def test_a_new_jersey_history(history: str, day: str | None) -> None:
     assert (found and found.day) == day
     assert new_jersey_day("10-87-1.1", f"(Reserved) History HISTORY: {history}") is None
     assert new_jersey_day("10-87-1.1", "The rule.") is None
+
+
+def test_a_day_after_the_compilation_is_refused() -> None:
+    row = {
+        "citation_path": "us-nm/regulation/nmac/8/1/2/8.1.2.3",
+        "body": "The rule. [8.1.2.3 NMAC - N, 1/1/2020]",
+        "metadata": {"nmac_current_through": "2019-12-31"},
+    }
+    with pytest.raises(ValueError, match="later than the compilation"):
+        section_days([row], NEW_MEXICO)
+    row["metadata"]["nmac_current_through"] = "2020-01-01"
+    assert section_days([row], NEW_MEXICO)[row["citation_path"]][FIELD] == "2020-01-01"
 
 
 def test_an_unclear_new_jersey_history_is_refused() -> None:

@@ -4,9 +4,9 @@
 The rows of both scopes had one day for the whole compilation: the day up to which the
 publisher had updated it. That day starts no rule. Each section prints its own history:
 
-- New Mexico ends a section with a note such as "[8.139.100.8 NMAC - Rp 8.139.100.8 NMAC,
-  7/16/2024; A, 7/1/2025]". Section 5 of each part gives one effective date, "unless a
-  later date is cited at the end of a section".
+- New Mexico ends a section with a note such as "[8.139.110.8 NMAC - Rp 8.139.110.8 NMAC,
+  7/16/2024]". Section 5 of a part gives the part's effective date, mostly with the words
+  "unless a later date is cited at the end of a section".
 - New Jersey ends a section with "HISTORY: ... Amended by R.2012 d.031, effective February
   6, 2012 (operative March 7, 2012). See: ...".
 
@@ -20,12 +20,15 @@ A section gets no day, and its row stays as it is, where
 - it prints no history, or it is reserved;
 - its newest change is an emergency amendment (New Mexico, "A/E"), which ends by itself;
 - a change without a day follows the newest day (New Jersey, "Administrative change");
+- an executive order modified it (New Jersey, order 103 of 2020). The text doesn't say
+  what the order changed or for how long;
 - ``NO_DAY`` names it (New Mexico), with the reason. The build stops at any other
   section of New Mexico without a clear note.
 
 The rows with a landed RuleSpec module stay as they are too, because new metadata would
-refuse the module's signature, and so do the rows above them, which have no text. No text, id or source file changes. The script neither
-signs nor locks nor uploads its output. Run it from the repository root:
+refuse the module's signature, and so do the rows above them, which have no text. No
+text, id or source file changes. The script neither signs nor locks nor uploads its
+output. Run it from the repository root:
 
     uv run python -m scripts.repro.us_nm_nj_section_history_dates
 """
@@ -53,11 +56,12 @@ LANDED = frozenset(
     for section in ("1.9", "1.16", "2.8", "2.15", "2.16", "3.5", "4.12", "8.3", "8.13")
 )
 OTHER_NUMBER = "its note has the number of the section before it"
-ENDED = "part 503 is a program that ended in May 2014"
+ENDED = "a program that has ended, by section 5 (part 503) or section 4 (part 504)"
 NO_DAY = {
     "8.100.640.18": OTHER_NUMBER,
     "8.139.410.14": OTHER_NUMBER,
-    **{f"8.139.503.{number}": ENDED for number in range(1, 14)},
+    **{f"8.139.503.{number}": ENDED for number in range(1, 14)},  # ended May 2014
+    **{f"8.139.504.{number}": ENDED for number in range(1, 13)},  # ended April 30, 2013
 }
 
 _NM_DAY = r"\d{1,2} ?/ ?\d{1,2} ?/ ?\d{2,4}"
@@ -113,6 +117,8 @@ def new_jersey_day(section: str, text: str) -> Day | None:
         return None
     _require(text.count("HISTORY:") == 1, f"two histories: {section}")
     body, history = text.split("HISTORY:")
+    if "Modified by Executive Order" in history:
+        return None
     changes = list(_NJ_EFFECTIVE.finditer(history))
     if not changes or re.search(r"\((?i:reserved)\)\s*(?:History\s*)?\Z", body):
         return None
@@ -164,7 +170,7 @@ def section_days(original: list[dict[str, Any]], item: Scope) -> dict[str, dict[
             continue
         through = row["metadata"][item.current_through]
         _require(found.day <= through, f"later than the compilation: {path}")
-        dated[path] = {**date_fields(FIELD, *found, path), CURRENT_THROUGH: through}
+        dated[path] = date_fields(FIELD, *found, path)
     return dated
 
 
@@ -182,7 +188,7 @@ def build(
         old=item.old,
         new=item.new,
         find_dates=lambda original: section_days(original, item),
-        drops=(item.current_through,),
+        renames={item.current_through: CURRENT_THROUGH},
     )
 
 

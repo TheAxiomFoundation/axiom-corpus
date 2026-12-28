@@ -2,8 +2,9 @@
 
 A script that knows one publisher's date line (``us_vt_3squaresvt_section_dates``,
 ``us_az_mt_manual_section_dates``, ``us_ia_snap_manual_page_dates``,
-``us_nm_nj_section_history_dates``) finds the dates; this module writes the scope. Only the named rows change, and only in
-``expression_date`` and the date fields of ``metadata``. Texts, ids by path and source files stay as they are.
+``us_nm_nj_section_history_dates``) finds the dates; this module writes the scope. Only
+the named rows change, and only in ``expression_date`` and the date fields of
+``metadata``. Texts, ids by path and source files stay as they are.
 """
 
 from __future__ import annotations
@@ -58,14 +59,14 @@ def write_successor(
     new: str,
     find_dates: Callable[[list[dict[str, Any]]], dict[str, dict[str, str]]],
     replaces: Collection[str] = (),
-    drops: Collection[str] = (),
+    renames: Mapping[str, str] | None = None,
 ) -> dict[str, int]:
     """Write scope ``new`` beside ``old``; return the number of dated rows per day.
 
     ``find_dates`` reads the rows of ``old`` and returns the fields of
     :func:`date_fields` for each citation path that gets a date. ``replaces`` names the
     fields that the rows of ``old`` have already, with the date of the whole document.
-    ``drops`` names the fields that a dated row loses, because they hold no date of its own.
+    ``renames`` gives a new name to a field of the dated rows; its value stays.
     """
     jurisdiction, document_class = scope.split("/")
     outputs = {
@@ -117,8 +118,10 @@ def write_successor(
         if fields:
             present = (fields.keys() & result["metadata"].keys()) - set(replaces)
             _require(not present, f"dated already: {record['citation_path']}")
-            for name in drops:
-                result["metadata"].pop(name, None)
+            for name, other in (renames or {}).items():
+                if name in result["metadata"]:
+                    _require(other not in result["metadata"], f"in use: {other}")
+                    result["metadata"][other] = result["metadata"].pop(name)
             result["metadata"].update(fields)
             if "expression_date" in result:  # a row; an inventory item has no such field
                 result["expression_date"] = day_of(fields)
