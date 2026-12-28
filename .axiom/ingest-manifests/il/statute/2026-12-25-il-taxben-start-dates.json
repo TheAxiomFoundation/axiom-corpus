@@ -34,7 +34,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "4ef1573a29c3d87ba5d032b72dcc4522c580dfd0",
+    "commit": "88875b1585d57fd99a5bae77031c6051b7160c23",
     "dirty_tracked": false,
     "root": "."
   },
@@ -51,14 +51,14 @@
     "source_count": 1633
   },
   "document_class": "statute",
-  "generated_at": "2026-12-27T12:37:48.777708+00:00",
+  "generated_at": "2026-12-28T08:58:38.184360+00:00",
   "jurisdiction": "il",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "VGiU0zqxHh3mGcNA3YRjjnvdmMaA159MZGAM79d+WEKnXyQct4lNchsaZ/D6uTbUfJ8tBog8hCtrlPGNhZdqDA=="
+    "value": "maQY8qu0Gjm7RZuFcLBAjAd4IBMjKBFT6dvaMhkEF+i4GfQcp9g0aJc5BIaAfm7GP+eL3laqBtAFweJmElNXDw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-12-25-il-taxben-start-dates"
