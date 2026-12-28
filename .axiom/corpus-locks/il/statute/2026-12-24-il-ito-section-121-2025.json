@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "il",
+  "document_class": "statute",
+  "version": "2026-12-24-il-ito-section-121-2025",
+  "files": [
+    {"path": "data/corpus/coverage/il/statute/2026-12-24-il-ito-section-121-2025.json", "sha256": "aa7d6c5c94302f66d7ec286acce19249c86f1dc4035e6ce9ab9c4c742c6e6e7b", "size": 330},
+    {"path": "data/corpus/inventory/il/statute/2026-12-24-il-ito-section-121-2025.json", "sha256": "9b86cfd0be544a57f52b6aa26fea509d1be36ed5f8889d5cfe7db800de68bef5", "size": 14836},
+    {"path": "data/corpus/provisions/il/statute/2026-12-24-il-ito-section-121-2025.jsonl", "sha256": "3cb423ccaf90e8e9444a67e5bfe6e5dbc914d84f476a9c7a79d40f81e709a4bb", "size": 25237},
+    {"path": "data/corpus/sources/il/statute/2026-12-24-il-ito-section-121-2025/openlaw/ito-wikisource-2025-rev2971879.html", "sha256": "33e8ef54f1f72af98991cd1b540466007a4dc81c42d79c09cb742c03468592f3", "size": 2447181},
+    {"path": "data/corpus/sources/il/statute/2026-12-24-il-ito-section-121-2025/openlaw/ito-wikisource-2025-tail-236c-247.html", "sha256": "f1598d9dc71470f42fc843b57438a471563d883857bcd735f4e475cd350f1031", "size": 78541}
+  ]
+}

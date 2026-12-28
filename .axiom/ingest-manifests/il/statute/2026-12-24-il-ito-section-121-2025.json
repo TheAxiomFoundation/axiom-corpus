@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/il/statute/2026-12-24-il-ito-section-121-2025.json",
+      "sha256": "aa7d6c5c94302f66d7ec286acce19249c86f1dc4035e6ce9ab9c4c742c6e6e7b"
+    },
+    {
+      "path": "data/corpus/inventory/il/statute/2026-12-24-il-ito-section-121-2025.json",
+      "sha256": "9b86cfd0be544a57f52b6aa26fea509d1be36ed5f8889d5cfe7db800de68bef5"
+    },
+    {
+      "path": "data/corpus/provisions/il/statute/2026-12-24-il-ito-section-121-2025.jsonl",
+      "sha256": "3cb423ccaf90e8e9444a67e5bfe6e5dbc914d84f476a9c7a79d40f81e709a4bb"
+    },
+    {
+      "path": "data/corpus/sources/il/statute/2026-12-24-il-ito-section-121-2025/openlaw/ito-wikisource-2025-rev2971879.html",
+      "sha256": "33e8ef54f1f72af98991cd1b540466007a4dc81c42d79c09cb742c03468592f3"
+    },
+    {
+      "path": "data/corpus/sources/il/statute/2026-12-24-il-ito-section-121-2025/openlaw/ito-wikisource-2025-tail-236c-247.html",
+      "sha256": "f1598d9dc71470f42fc843b57438a471563d883857bcd735f4e475cd350f1031"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "212a4339c145e71e8c37cd12526d0d683a8c28ca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-il-openlaw --base data/corpus --version 2026-12-24-il-ito-section-121-2025 --manifest manifests/il-ito-section-121-2025-openlaw.yaml --source-dir data/corpus/sources/il/statute/2026-12-24-il-ito-section-121-2025/openlaw"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T12:41:24.990511+00:00",
+  "jurisdiction": "il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "PIuUD+/3el4KS+nLO0YDzeJegYRcmoGy3Y9BnnPi12phMspS2sxs0Oe9iNFy0M2HgUJ147AU6l1nazqaAV4OAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-24-il-ito-section-121-2025"
+}

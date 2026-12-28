@@ -1,5 +1,7 @@
 import hashlib
 import json
+import re
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -2168,6 +2170,151 @@ def test_checked_in_contributions_artifacts_match_a_fresh_extraction(tmp_path: P
     assert load_provisions(report.provisions_path) == committed
 
 
+# --- the same four captures, with start dates and flagged lines ---------------
+
+IL_START_DATES_VERSION = "2026-12-25-il-taxben-start-dates"
+IL_START_DATES_MANIFEST = REPO_ROOT / "manifests" / "il-taxben-start-dates-openlaw.yaml"
+ITO = "il/statute/income-tax-ordinance"
+NII = "il/statute/national-insurance-law-1995"
+START_DATES = {
+    f"{ITO}/section-33a": "2009-01-01",
+    f"{ITO}/section-34": "1975-04-01",
+    f"{ITO}/section-36": "1978-04-01",
+    f"{ITO}/section-36a": "1996-01-01",
+    f"{ITO}/section-39b": "2026-01-01",
+    f"{ITO}/section-40": "2024-01-01",
+    f"{ITO}/section-40b": "1993-01-01",
+    f"{ITO}/section-66": "2024-01-01",
+    f"{ITO}/section-120a": "2017-01-01",
+    f"{ITO}/section-120b": "2025-01-01",
+    f"{ITO}/section-121": "2026-01-01",
+    f"{ITO}/section-121b": "2025-01-01",
+    f"{NII}/section-1": "2025-01-01",
+    f"{NII}/section-2": "2000-01-01",
+    f"{NII}/section-65": "2009-08-01",
+    f"{NII}/section-66": "2014-01-01",
+    f"{NII}/section-67": "1995-10-01",
+    f"{NII}/section-68": "2015-05-01",
+    f"{NII}/section-334": "2026-01-01",
+    f"{NII}/section-335": "2019-09-15",
+    f"{NII}/section-337": "2019-09-15",
+    f"{NII}/section-340": "2025-01-01",
+    f"{NII}/section-340a": "2025-01-01",
+    f"{NII}/section-341": "2026-01-01",
+    f"{NII}/section-342": "2026-01-01",
+    f"{NII}/section-348": "2018-09-01",
+    f"{NII}/schedule-j/sign-1": "2026-01-01",
+    f"{NII}/schedule-k/sign-1": "2012-01-01",
+    "il/statute/national-health-insurance-law-1994/section-14": "2026-05-24",
+}
+
+
+def test_the_start_date_scope_changes_only_the_dates_and_the_flags(tmp_path: Path) -> None:
+    """The captures are the released ones, so every other field must be too."""
+    report = extract_israel_openlaw(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version=IL_START_DATES_VERSION,
+        manifest_path=IL_START_DATES_MANIFEST,
+        source_dir=IL_CONTRIBUTIONS_SOURCE_DIR,
+    )
+    assert report.coverage.complete
+    released = _committed_contributions_provisions()
+    rows = {row.citation_path: row for row in load_provisions(report.provisions_path)}
+    assert list(rows) == list(released)
+
+    version_bound = {"id", "parent_id", "source_document_id", "source_path", "version"}
+    dates: dict[str, object] = {}
+    flags: dict[str, int] = {}
+    for path, row in rows.items():
+        before, after = released[path].to_mapping(), row.to_mapping()
+        metadata = dict(_metadata(row))
+        if "effective_date" in metadata:
+            dates[path] = metadata.pop("effective_date")
+            assert metadata.pop("effective_basis")
+        flags[path] = len(metadata.pop("source_defects", []))
+        after["metadata"] = metadata
+        assert {k: v for k, v in before.items() if k not in version_bound} == {
+            k: v for k, v in after.items() if k not in version_bound
+        }, path
+    assert dates == START_DATES
+    assert {path: count for path, count in flags.items() if count} == {
+        f"{ITO}/section-121b": 1,
+        f"{NII}/section-1": 1,
+        f"{NII}/section-340a": 1,
+        f"{NII}/section-342": 2,
+        f"{NII}/schedule-j/sign-1": 9,
+    }
+
+
+def test_the_flagged_rates_are_what_keeps_schedule_j_from_adding_up() -> None:
+    """With the gazette's rates in the flagged lines, every column gives its printed total."""
+    lines = (
+        _committed_contributions_provisions()[f"{NII}/schedule-j/sign-1"].body or ""
+    ).splitlines()
+    tables = [lines[6:17], lines[22:33]]
+    # (table, item, column): the rate in SH 2023, p. 813, or SH 2382, p. 756.
+    gazette = {
+        **{(table, 6, 2): "0.37" for table in (0, 1)},
+        **{(table, 7, 2): "0.06" for table in (0, 1)},
+        **{(table, 9, 2): "0.33" for table in (0, 1)},
+        **{(table, 10, 8): "3.85" for table in (0, 1)},
+        (1, 1, 5): "0.15",
+        (1, 3, 5): "1.32",
+        (1, 10, 5): "1.52",
+    }
+    (source,) = (
+        item
+        for item in IsraelOpenLawManifest.load(IL_START_DATES_MANIFEST).documents
+        if item.schedule_defects
+    )
+    # Item 7 prints the same line in both tables, so the manifest quotes it with item 6.
+    # The one flag that is not on a rate is on a column heading.
+    quoted = [line for defect in source.schedule_defects for line in defect.printed.split("\n")]
+    quoted = [line for line in quoted if line[0].isdigit()]
+    assert sorted(quoted) == sorted(
+        tables[table][item - 1] for table, item in {key[:2] for key in gazette}
+    )
+
+    # A cell with a second rate prints it as "1.96 (הוראת שעה בשנים 2024 עד 2027: 2.06)".
+    second = re.compile(r"(\S+) \(הוראת שעה בשנים 2024 עד 2027: (\S+)\)")
+
+    def rate(cell: str, *, temporary: bool) -> Decimal:
+        if match := second.fullmatch(cell):
+            cell = match[2 if temporary else 1]
+        return Decimal(0 if cell == "–" else cell)
+
+    def column_sum(table: int, column: int, *, temporary: bool, corrected: bool) -> Decimal:
+        total = Decimal(0)
+        for item, line in enumerate(tables[table][:-1], start=1):
+            cell = line.split(" | ")[column]
+            if corrected:
+                cell = gazette.get((table, item, column), cell)
+            total += rate(cell, temporary=temporary)
+        return total
+
+    sums = {}
+    for table, rows in enumerate(tables):
+        totals = rows[-1].split(" | ")
+        for column in range(2, 11):
+            wrong = any(key[0] == table and key[2] == column for key in gazette)
+            for temporary in (False, True):
+                # The total's line has no item number, so its cells stand one place earlier.
+                printed = rate(totals[column - 1], temporary=temporary)
+                assert column_sum(table, column, temporary=temporary, corrected=True) == printed
+                summed = column_sum(table, column, temporary=temporary, corrected=False)
+                assert (summed != printed) is wrong
+                if wrong:
+                    sums[table, column, temporary] = (str(summed), str(printed))
+    # The figures that the notes and the run note give.
+    assert sums == {
+        **{(table, 2, False): ("14.39", "14.50") for table in (0, 1)},
+        **{(table, 2, True): ("14.49", "14.60") for table in (0, 1)},
+        **{(table, 8, temp): ("4.67", "7.00") for table in (0, 1) for temp in (False, True)},
+        (1, 5, False): ("4.16", "3.85"),
+        (1, 5, True): ("4.26", "3.95"),
+    }
+
+
 def test_the_contributions_increment_leaves_every_pilot_row_unchanged() -> None:
     """The three pilot instruments are the same captures, so the same law.
 
@@ -2684,7 +2831,43 @@ def test_a_start_date_and_a_defect_reach_only_their_section(tmp_path: Path) -> N
         assert not {"effective_date", "source_defects"} & set(_metadata(row))
 
 
+def test_a_schedule_start_date_and_defect_reach_only_the_row_they_name(tmp_path: Path) -> None:
+    for name in ("plain", "dated"):
+        (tmp_path / name).mkdir()
+    plain = _extract(tmp_path / "plain", _sample_mapping())
+    dated = _extract(
+        tmp_path / "dated",
+        _sample_mapping(
+            schedule_start_dates=[
+                {
+                    "row": "schedule-p1/item-a",
+                    "effective_date": "2026-01-01",
+                    "basis": "Section 21 says so.",
+                }
+            ],
+            schedule_defects=[_ROW_DEFECT],
+        ),
+    )
+
+    assert list(dated) == list(plain)
+    named = "il/statute/sample-ordinance/schedule-p1/item-a"
+    assert _metadata(dated[named]) == {
+        **_metadata(plain[named]),
+        "effective_date": "2026-01-01",
+        "effective_basis": "Section 21 says so.",
+        "source_defects": [{"printed": "סכום הפרט", "note": "The act differs."}],
+    }
+    # The schedule above it, and every other row, keeps no date.
+    for path in set(plain) - {named}:
+        assert _metadata(dated[path]) == _metadata(plain[path])
+    assert {path: row.body for path, row in dated.items()} == {
+        path: row.body for path, row in plain.items()
+    }
+
+
 _START = {"section": "2", "effective_date": "2025-01-01", "basis": "Section 1."}
+_ROW_START = {"row": "schedule-p1", "effective_date": "2025-01-01", "basis": "Section 1."}
+_ROW_DEFECT = {"row": "schedule-p1/item-a", "printed": "סכום הפרט", "note": "The act differs."}
 _DEFECT = {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should read 121."}
 
 
@@ -2705,6 +2888,20 @@ _DEFECT = {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should r
         ({"section_start_dates": [{**_START, "basis": " "}]}, "non-empty basis"),
         ({"section_start_dates": [{**_START, "section": "3"}]}, "names section '3'"),
         ({"section_start_dates": [_START], "emit_sections": ["103כ"]}, "does not emit: 2"),
+        ({"schedule_start_dates": _ROW_START}, "list of mappings"),
+        ({"schedule_start_dates": [_ROW_START, _ROW_START]}, "names a row twice"),
+        ({"schedule_start_dates": [{**_ROW_START, "effective_date": "2025"}]}, "isoformat"),
+        ({"schedule_start_dates": [{**_ROW_START, "basis": " "}]}, "non-empty basis"),
+        ({"schedule_start_dates": [{**_ROW_START, "row": "schedule-p2"}]}, "no schedule row"),
+        # A section takes its date from section_start_dates, by its printed number.
+        ({"schedule_start_dates": [{**_ROW_START, "row": "section-2"}]}, "no schedule row"),
+        (
+            {"schedule_start_dates": [_ROW_START], "emit_sections": ["2"]},
+            "no row to describe",
+        ),
+        ({"schedule_defects": [_ROW_DEFECT], "emit_sections": ["2"]}, "no row to describe"),
+        ({"schedule_defects": [{**_ROW_DEFECT, "row": "schedule-p2"}]}, "no schedule row"),
+        ({"schedule_defects": [{**_ROW_DEFECT, "printed": "אין כאן"}]}, "exactly once"),
         ({"source_defects": [_DEFECT], "emit_sections": ["103כ"]}, "does not emit: 2"),
         # A corrected page, or a mistyped quotation, is not the recorded defect.
         ({"source_defects": [{**_DEFECT, "printed": "סעיף 121ג"}]}, "exactly once"),
@@ -2718,6 +2915,79 @@ def test_a_wrong_dated_text_field_is_refused(
     with pytest.raises(ValueError, match=error):
         _extract(tmp_path, _sample_mapping(**overrides))
     assert not (tmp_path / "corpus").exists()
+
+
+def test_a_defect_quote_that_overlaps_itself_is_refused(tmp_path: Path) -> None:
+    """Two equal cells in a row share a separator, so the quote points at neither of them."""
+    html = SAMPLE_HTML.replace("סכום הפרט", "5 | 0.08 | 0.08 | 7")
+    assert html != SAMPLE_HTML
+    for name in ("wrong", "whole"):
+        (tmp_path / name).mkdir()
+    wrong = {**_ROW_DEFECT, "printed": "| 0.08 |"}
+    with pytest.raises(ValueError, match="exactly once"):
+        _extract(tmp_path / "wrong", _sample_mapping(schedule_defects=[wrong]), html)
+    whole = {**_ROW_DEFECT, "printed": "| 0.08 | 0.08 |"}
+    rows = _extract(tmp_path / "whole", _sample_mapping(schedule_defects=[whole]), html)
+    named = _metadata(rows["il/statute/sample-ordinance/schedule-p1/item-a"])
+    assert named["source_defects"] == [{"printed": "| 0.08 | 0.08 |", "note": "The act differs."}]
+
+
+@pytest.mark.parametrize(
+    "field", ["section_start_dates", "source_defects", "schedule_start_dates", "schedule_defects"]
+)
+def test_a_manifest_that_repeats_a_field_is_refused(tmp_path: Path, field: str) -> None:
+    """YAML keeps the last of two equal keys, which would drop the first one's dates or flags."""
+    text = IL_START_DATES_MANIFEST.read_text(encoding="utf-8")
+    line = f"    {field}:\n"
+    assert line in text
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(text.replace(line, f"    {field}: []\n{line}", 1), encoding="utf-8")
+    with pytest.raises(ValueError, match=f"repeats {field} in the mapping at line"):
+        IsraelOpenLawManifest.load(manifest)
+
+
+def test_a_manifest_that_merges_mappings_is_refused(tmp_path: Path) -> None:
+    """A merge can hold a repeated key, or replace a value, before any other check sees it."""
+    text = IL_START_DATES_MANIFEST.read_text(encoding="utf-8")
+    line = "    schedule_start_dates:\n"
+    assert line in text
+    manifest = tmp_path / "manifest.yaml"
+    merge = "    <<: {schedule_start_dates: [{row: schedule-j}], schedule_start_dates: []}\n"
+    manifest.write_text(text.replace(line, merge + line, 1), encoding="utf-8")
+    with pytest.raises(ValueError, match="merges .* into the mapping at line"):
+        IsraelOpenLawManifest.load(manifest)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "where"),
+    [
+        ({"section_start_date": [_START]}, "source sample-ordinance has.*: section_start_date$"),
+        ({"schedule_start_date": [_ROW_START]}, "sample-ordinance has.*: schedule_start_date$"),
+        ({"source_defect": [_DEFECT]}, "source sample-ordinance has.*: source_defect$"),
+        ({"schedule_defect": [_ROW_DEFECT]}, "sample-ordinance has.*: schedule_defect$"),
+        ({"section_start_dates": [{**_START, "end_date": "x"}]}, "section_start_dates entry"),
+        ({"schedule_start_dates": [{**_ROW_START, "end": "x"}]}, "schedule_start_dates entry"),
+        ({"source_defects": [{**_DEFECT, "correct": "x"}]}, "source_defects entry"),
+        ({"schedule_defects": [{**_ROW_DEFECT, "correct": "x"}]}, "schedule_defects entry"),
+        (
+            {"supplement_files": [{"source_file": "a.html", "sha256": "0" * 64, "notes": "x"}]},
+            "source sample-ordinance supplement",
+        ),
+    ],
+)
+def test_an_unknown_manifest_field_is_refused(overrides: dict[str, object], where: str) -> None:
+    """A misspelled optional field would read as empty, and its dates or flags would vanish."""
+    with pytest.raises(ValueError, match=where) as refused:
+        _sample_source(**overrides)
+    assert "has unknown fields" in str(refused.value)
+
+
+def test_an_unknown_field_beside_documents_is_refused(tmp_path: Path) -> None:
+    manifest = tmp_path / "manifest.yaml"
+    text = IL_START_DATES_MANIFEST.read_text(encoding="utf-8")
+    manifest.write_text(text + "\ndocument: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Israel manifest has unknown fields: document$"):
+        IsraelOpenLawManifest.load(manifest)
 
 
 def test_a_start_date_for_a_section_printed_twice_is_refused(tmp_path: Path) -> None:
