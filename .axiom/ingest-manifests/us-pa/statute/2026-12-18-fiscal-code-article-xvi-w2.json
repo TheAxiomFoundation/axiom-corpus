@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2.json",
+      "sha256": "9b449a1ad3d210dfd190d33bb8c282ee9d173cbd481d0849db186a3f1a2c2edf"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2.json",
+      "sha256": "bd51610f195f603ec006c326ff6cfbe89f4931969136dfc42d7ceeddd8d0a91e"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2.jsonl",
+      "sha256": "f887b4ec349e64dd28269ad853de2297588dd0e58e669630460aa71af9f1087f"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2/official-documents/us-pa-fiscal-code-working-pennsylvanians-tax-credit.html",
+      "sha256": "ee8c9499cd226af74e351a70aa034d21374e51a4254fa32d3eb5f71bfe8e49bd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f2f628ccefe93c4e568b08363ddefd70e13a7e5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-fiscal-code-article-xvi-w2 --manifest manifests/us-pa-fiscal-code-working-pennsylvanians-tax-credit.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T16:56:27.462055+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3nhPYJ5+uF+lwpPsKrspJRNL32PYjjkPmIK5f5dwm5GhlIxf1S6Eq9Z1Dqas/Cjdw+WNONPxsgJsklmPAXTRDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-fiscal-code-article-xvi-w2"
+}
