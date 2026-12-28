@@ -20,6 +20,7 @@ import argparse
 import ast
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -32,7 +33,7 @@ from types import ModuleType
 from typing import Any, cast
 from xml.etree import ElementTree as ET
 
-from axiom_corpus.corpus.corpus_locks import LockEntry, parse_lock
+from axiom_corpus.corpus.corpus_locks import LockEntry, parse_lock, stored_together
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -90,6 +91,73 @@ def _require(condition: bool, message: str) -> None:
     """Keep integrity checks active when Python runs with optimization enabled."""
     if not condition:
         raise ValueError(message)
+
+
+def _existing_part(path: Path) -> tuple[Path, tuple[str, ...]]:
+    """The deepest ancestor of ``path`` (itself included) that exists, and the parts below it."""
+    parts = path.parts
+    for depth in range(len(parts), 0, -1):
+        here = Path(*parts[:depth])
+        if here.exists():
+            return here, parts[depth:]
+    return Path(parts[0]), parts[1:]
+
+
+def _stored_within(path: Path, target: Path) -> bool:
+    """True when the filesystem stores ``path`` at or below ``target``.
+
+    The deepest existing directory on the way to ``target`` is compared by
+    identity (``os.stat``) with each existing ancestor of the value, both as
+    spelled and resolved, so a link, a firmlink (``/System/Volumes/Data/...``)
+    or a bind mount reaches it. Below it nothing exists yet, and there the
+    value must name the target's components in the same place: ``DATA/corpus``
+    is ``data/corpus`` only where the filesystem looks names up
+    case-insensitively (``stored_together``). The question is where the value
+    lies, not which lock names it.
+    """
+    for theirs in (target.absolute(), target.resolve()):
+        anchor, rest = _existing_part(theirs)
+        try:
+            place = os.stat(anchor)
+        except OSError:  # removed since it was found
+            continue
+        for mine in (path.absolute(), path.resolve()):
+            parts = mine.parts
+            for depth in range(len(parts) - len(rest), 0, -1):
+                try:
+                    here = os.stat(Path(*parts[:depth]))
+                except OSError:
+                    continue
+                if os.path.samestat(here, place) and stored_together(
+                    anchor, "/".join(parts[depth : depth + len(rest)]), "/".join(rest)
+                ):
+                    return True
+    return False
+
+
+def check_report(report: Path | None, base: Path, lock_dir: Path, evidence: Path | None) -> None:
+    """Refuse a report path that can't be written, or that touches what this run reads or writes.
+
+    The report has to be a new file, and what exists above it has to be a
+    folder. It may not lie inside the corpus's provisions, inventory, coverage
+    or sources or among its locks as the filesystem stores them
+    (``_stored_within``), nor be the evidence file or a place above any of these.
+    """
+    if report is None:
+        return
+    trees = [base / name for name in ("provisions", "inventory", "coverage", "sources")]
+    touches = any(
+        _stored_within(report, place) or _stored_within(place, report)
+        for place in (*trees, lock_dir, evidence)
+        if place is not None
+    )
+    _require(
+        not touches
+        and not os.path.lexists(report)
+        and _existing_part(report.absolute())[0].is_dir(),
+        "--report has to name a new file in a folder, outside the corpus's provisions, "
+        f"inventory, coverage, sources and locks: {report}",
+    )
 
 
 def rows(path: Path) -> list[dict[str, Any]]:
@@ -237,6 +305,7 @@ def reconstruct(
     """Write one guarded successor and return its JSON-compatible comparison report."""
     if key not in SCOPES:
         raise ValueError(f"unknown assembled successor key: {key}")
+    check_report(report_path, base, lock_dir, None)
     config = SCOPES[key]
     old, new = config["old"], config["new"]
     targets = {
@@ -459,7 +528,8 @@ def reconstruct(
     }
     if report_path is not None:
         report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        with report_path.open("x", encoding="utf-8") as file:
+            file.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
     return report
 
 
@@ -468,7 +538,12 @@ def main() -> None:
     parser.add_argument("--key", required=True, choices=tuple(SCOPES))
     parser.add_argument("--base", type=Path, default=Path("data/corpus"))
     parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
-    parser.add_argument("--report", type=Path, help="Also write the JSON report to this path; it always prints to stdout.")
+    parser.add_argument(
+        "--report",
+        type=Path,
+        help="Write the JSON report to a new file outside the corpus's provisions, "
+        "inventory, coverage, sources and locks.",
+    )
     args = parser.parse_args()
     # reconstruct() refuses an existing successor; refuse it before the
     # predecessor is fetched as well, so a refused run downloads nothing.
@@ -485,6 +560,7 @@ def main() -> None:
         ),
         "successor output already exists",
     )
+    check_report(args.report, args.base, args.lock_dir, None)
     ensure_corpus_inputs(args.key, args.base)
     report = reconstruct(args.key, base=args.base, lock_dir=args.lock_dir, report_path=args.report)
     print(json.dumps(report, sort_keys=True))

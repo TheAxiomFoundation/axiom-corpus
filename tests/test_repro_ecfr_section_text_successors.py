@@ -6,6 +6,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
@@ -604,3 +605,100 @@ def test_every_non_body_field_survives_version_rewrite(tmp_path: Path, specs: li
                 if path and specs[index][2]:
                     expected[field] = deterministic_provision_id(path, NEW)
             assert {field: value for field, value in new.items() if field != "body"} == expected
+
+
+def test_report_refused_before_fetch_or_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from scripts.repro.ecfr_paragraph_successors import successor_targets
+
+    base, locks = tmp_path / "corpus", tmp_path / "locks"
+    key = "recovery"
+    config = repro.SCOPES[key]
+    targets = successor_targets(base, config["new"])
+    stored = successor_targets(base, config["old"])["provisions"]
+    stored.parent.mkdir(parents=True)
+    stored.write_bytes(b"old rows")
+    link = tmp_path / "linked"
+    link.symlink_to(base, target_is_directory=True)
+    earlier = tmp_path / "earlier.json"
+    earlier.write_bytes(b"{}")
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("fetched or read before checking --report")
+
+    monkeypatch.setattr(repro, "ensure_corpus_inputs", unexpected)
+    monkeypatch.setattr(repro, "_locked_files", unexpected)
+    argv = ["script", "--key", key, "--base", str(base), "--lock-dir", str(locks)]
+    for report in (
+        *targets.values(),
+        targets["sources"] / "report.json",
+        stored,
+        base / "coverage",
+        base,
+        locks / "us/regulation/report.json",
+        link / targets["inventory"].relative_to(base),
+        earlier,
+        earlier / "report.json",
+    ):
+        monkeypatch.setattr(sys, "argv", [*argv, "--report", str(report)])
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            repro.main()
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            repro.reconstruct(key, base=base, lock_dir=locks, report_path=report)
+    assert stored.read_bytes() == b"old rows"
+    assert earlier.read_bytes() == b"{}"
+
+
+def test_report_without_evidence(tmp_path: Path) -> None:
+    base, locks = tmp_path / "corpus", tmp_path / "locks"
+    repro.check_report(tmp_path / "reports/run.json", base, locks, None)
+    with pytest.raises(ValueError, match="--report has to name a new file"):
+        repro.check_report(base / "inventory/run.json", base, locks, None)
+
+
+def test_report_refused_when_started_by_path(tmp_path: Path) -> None:
+    report = tmp_path / "provisions/report.json"
+    result = subprocess.run(
+        [
+            sys.executable, "-I", "scripts/repro/ecfr_section_text_successors.py",
+            "--key", "recovery", "--base", str(tmp_path), "--report", str(report),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0
+    assert result.stderr.rstrip().endswith(
+        "--report has to name a new file in a folder, outside the corpus's provisions, "
+        f"inventory, coverage, sources and locks: {report}"
+    )
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("case", ["provisions", "new", "race"])
+def test_report_creation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str) -> None:
+    fixture = _fixture(tmp_path, monkeypatch, kinds=("changed",))
+    base, locks = fixture.base, fixture.lock_dir
+    provisions = fixture.artifact("provisions", NEW)
+    if case == "provisions":
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            repro.reconstruct("recovery", base=base, lock_dir=locks, report_path=provisions)
+        fixture.assert_no_successor()
+        return
+
+    path = tmp_path / "reports/run.json"
+    if case == "race":
+        check = repro.check_report
+
+        def check_then_create(*args):
+            check(*args)
+            path.parent.mkdir()
+            path.write_bytes(b"other writer")
+
+        monkeypatch.setattr(repro, "check_report", check_then_create)
+        with pytest.raises(FileExistsError):
+            repro.reconstruct("recovery", base=base, lock_dir=locks, report_path=path)
+        assert path.read_bytes() == b"other writer"
+        return
+
+    report = repro.reconstruct("recovery", base=base, lock_dir=locks, report_path=path)
+    assert path.read_bytes() == (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
