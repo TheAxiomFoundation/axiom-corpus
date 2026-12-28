@@ -352,8 +352,8 @@ class TableReader:
         first = next((i for i, g in enumerate(groups, 1) if g is header), 1)
         if first > 1:
             raise ValueError(f"{self.url}: table {number}, row {first}: thead after other rows")
-        if footer is not None and footer.find_next_sibling(["tbody", "tr"]):
-            first = next((i for i, g in enumerate(groups, 1) if g is footer), 1)
+        first = next((i for i, g in enumerate(groups, 1) if g is footer), 0)
+        if first and any(g is None or g.name != "tfoot" for g in groups[first:]):
             raise ValueError(f"{self.url}: table {number}, row {first}: tfoot before body rows")
         for index, row in enumerate(rows):
             self.location = f"{self.url}: table {number}, row {index + 1}"

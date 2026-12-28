@@ -836,7 +836,7 @@ Literal `[underlined:` conflicts with underline marking, and so does underlined
 text in or beside a `pre`, whose line breaks it would lose. Table mode refuses
 literal bars and ` // ` in cells, bars in a caption or other text outside the
 cells, cells outside a row, nested tables, nested rows or cells, spans outside
-1–999, overlaps, spans crossing a row group or table end, a footer before body
+1–999, overlaps, spans crossing a row group or table end, footer rows before body
 rows, a header after other rows, and hidden or dropped cells, rows or row groups.
 A whole table can be dropped, and a hidden table still reads. The content root must
 be outside the table. Tables in headings or preformatted text and any table missed

@@ -703,6 +703,19 @@ PARSERS = pytest.mark.parametrize("parser", ["lxml", "html.parser"])
             id="foot-first",
         ),
         pytest.param(
+            "<tfoot><tr><td>Total</td></tr><tbody><tr><td>2025</td></tr></tbody>",
+            1,
+            "tfoot before body rows",
+            id="foot-without-end-tag",
+        ),
+        pytest.param(
+            "<form><tfoot><tr><td>Total</td></tr></tfoot></form>"
+            "<tbody><tr><td>2025</td></tr></tbody>",
+            1,
+            "tfoot before body rows",
+            id="foot-in-form",
+        ),
+        pytest.param(
             "<tbody><tr><td>2025</td></tr></tbody><thead><tr><th>Year</th></tr></thead>",
             2,
             "thead after other rows",
