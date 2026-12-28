@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text.json", "sha256": "49fb33745d1a1b9a52162be1461a172e4a1b16833cffb9e1e2391293d89d8a2c", "size": 406},
+    {"path": "data/corpus/inventory/us/regulation/2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text.json", "sha256": "fbb6bb6f9c5c85ec050ccbaaffed4490c7717d02b16420def90c7ba7b1679f27", "size": 13513},
+    {"path": "data/corpus/provisions/us/regulation/2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text.jsonl", "sha256": "884e8b206e3634435991f81b08424507405fadeb6192cae09854488513275efa", "size": 29726},
+    {"path": "data/corpus/sources/us/regulation/2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text/official-documents/ecfr-2026-07-01-title-42-part-457.xml", "sha256": "f5e24a8e77a38b83e76fad7b94e9e4a0943a030d1ee08e90e376b86eb54a977e", "size": 398330},
+    {"path": "data/corpus/sources/us/regulation/2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text/official-documents/release-scope-us-regulation-2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained", "sha256": "eeb1393b1017b7092da6bb9d714d12bd6bad8a0b1b89f55e3ae5070fdb619af5", "size": 1277858},
+    {"path": "data/corpus/sources/us/regulation/2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained-r2026-12-24-section-text/provenance/release-scope-us-regulation-2026-06-03-cms-2454-ifc-42-cfr-conforming-amendments-r2026-07-15-self-contained.json", "sha256": "7cf1e9f1529d775b57b68fd760580659c8466aa3722124ff005f1957840bd3cd", "size": 457}
+  ]
+}
