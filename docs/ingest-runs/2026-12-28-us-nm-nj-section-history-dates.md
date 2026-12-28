@@ -45,7 +45,7 @@ still accepts that day on them. The rows without a text are 33 in New Mexico and
 | New Mexico | 4 | 8.139.501.8, .9, .10 and .13: the newest change is an emergency amendment of 10/15/2008, and no permanent one follows |
 | New Mexico | 2 | 8.100.640.18 and 8.139.410.14: the note has the number of the section before it |
 | New Jersey | 65 | an "Administrative change" or "correction" without a day follows the newest day |
-| New Jersey | 34 | reserved sections, whose history stands in the heading |
+| New Jersey | 34 | reserved sections; the word HISTORY stands in the heading, the history in the text |
 | New Jersey | 25 | no history: 23 sections, and two rows that hold the notes of the chapter and of subchapter 12 |
 | New Jersey | 6 | 10:87-6.20, 9.5, 10.1, 10.15, 10.16 and 10.20: "Modified by Executive Order No. 103(2020), effective April 2, 2020". The text doesn't say what the order changed or for how long |
 | New Jersey | 9 | landed rulespec-us modules; new fields would refuse their signatures. The rows above them have no text and no new fields either |

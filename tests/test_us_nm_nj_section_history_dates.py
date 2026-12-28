@@ -143,7 +143,7 @@ def test_the_undated_sections(base: Path) -> None:
             if path in LANDED
             else "no history"
             if not history and "HISTORY:" not in (row["heading"] or "")
-            else "history in the heading"
+            else "reserved"
             if not history
             else "executive order"
             if "Modified by Executive Order" in history
@@ -155,7 +155,7 @@ def test_the_undated_sections(base: Path) -> None:
     assert {name: count for name, count in why.items() if count > 1} == {
         "landed": 9,
         "no history": 25,
-        "history in the heading": 34,
+        "reserved": 34,
         "executive order": 6,
         "administrative": 65,
     }
