@@ -216,6 +216,7 @@ def test_california_keeps_day(body):
         "The office shall implement this section until Friday.",
         "Implementation of this section is contingent on funds.",
         "Implementation of this section shall be dependent on funds.",
+        "Implementation of this section is subject to an appropriation.",
         "Implementation of this section on July 1, 2030, or later.",
     ],
 )
@@ -360,11 +361,11 @@ def test_locked_california_start_days():
     assert len(rows) == 7979
     changes, counts = script.california_days(rows)
     assert counts == {
-        "effective": 3992,
+        "effective": 3966,
         "operative": 239,
         "note": 693,
-        "own text": 351,
-        "unit": 340,
+        "own text": 357,
+        "unit": 360,
     }
     days = {path: values["effective_date"] for path, values in changes.items()}
     assert len(days) == 5615
@@ -376,11 +377,16 @@ def test_locked_california_start_days():
         "15754": None,
         "1980": None,
         "14132.77": None,
+        "4511.5": None,
+        "4698.51": None,
+        "11274": None,
+        "11462.011": None,
+        "14165.56": None,
     }.items():
         assert days[f"us-ca/statute/wic/{number}"] == day
     assert (
         hashlib.sha256(json.dumps(days, sort_keys=True).encode()).hexdigest()
-        == "f5932b2317b0111bcbb7b5035657d72aff286d9eb3a8ad0603681b49da5b058c"
+        == "160074bf1f2aada6916c480874c23329029b3eb66185fbad770e29816cb27411"
     )
 
 

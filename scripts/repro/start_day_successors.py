@@ -46,15 +46,21 @@ START = re.compile(
 ACTIVE = re.compile(rf"\bshall (?:not )?(?:fully )?implement this {UNIT} (?:only|unless|until)\b")
 DEPENDS = re.compile(
     rf"\b[Ii]mplementation of this {UNIT} "
-    r"(?:(?:is|shall be) (?:contingent|dependent)|on (?:January|July) \d{1,2}, \d{4}, or)\b"
+    r"(?:(?:is|shall be) (?:contingent|dependent|subject)|on (?:January|July) \d{1,2}, \d{4}, or)\b"
 )
 OPERATIVE = re.compile(r"(?<!co)(?<!co-)operative", re.I)
 OWN = re.compile(rf"\bThis section shall (?:be|become) operative (?:on )?{DAY}\.")
 
 OPEN_SECTIONS = frozenset(
     {
+        # Implementation starts on the day of a declaration by the department's director.
+        "us-ca/statute/wic/11274",
+        # Implementation starts upon an appropriation.
+        "us-ca/statute/wic/11462.011",
         # A part is implemented only to the extent federal money is available.
         "us-ca/statute/wic/14001.11",
+        # Implementation starts upon federal approval.
+        "us-ca/statute/wic/14165.56",
         # Federal funding also limits implementation of the amendments to this section.
         "us-ca/statute/wic/14029.91",
     }
