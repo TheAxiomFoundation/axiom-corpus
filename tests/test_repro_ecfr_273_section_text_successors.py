@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -182,6 +183,115 @@ def test_only_insertions(stored: str, rendered: str, ok: bool) -> None:
     from scripts.repro.ecfr_273_section_text_successors import only_insertions
 
     assert only_insertions(stored, rendered) is ok
+
+
+def test_report_refused_before_fetch_or_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from scripts.repro import ecfr_273_section_text_successors as repro
+    from scripts.repro.ecfr_paragraph_successors import successor_targets
+
+    base, locks = tmp_path / "corpus", tmp_path / "locks"
+    key = "snap-273"
+    config = repro.SCOPES[key]
+    targets = successor_targets(base, config["new"])
+    stored = successor_targets(base, config["old"])["provisions"]
+    stored.parent.mkdir(parents=True)
+    stored.write_bytes(b"old rows")
+    link = tmp_path / "linked"
+    link.symlink_to(base, target_is_directory=True)
+    earlier = tmp_path / "earlier.json"
+    earlier.write_bytes(b"{}")
+    xml = tmp_path / "pending.xml"
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("fetched or read before checking --report")
+
+    monkeypatch.setattr(repro, "ensure_predecessor_scope", unexpected)
+    monkeypatch.setattr(repro, "fetch_input", unexpected)
+    monkeypatch.setattr(repro, "_locked_files", unexpected)
+    argv = ["script", "--key", key, "--base", str(base), "--lock-dir", str(locks)]
+    argv.extend(["--xml", str(xml)])
+    for report in (
+        *targets.values(),
+        targets["sources"] / "report.json",
+        stored,
+        base / "coverage",
+        base,
+        locks / "us/regulation/report.json",
+        link / targets["inventory"].relative_to(base),
+        earlier,
+        earlier / "report.json",
+        xml,
+    ):
+        monkeypatch.setattr(sys, "argv", [*argv, "--report", str(report)])
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            repro.main()
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            repro.build(key, xml=xml, base=base, lock_dir=locks, report_path=report)
+    assert stored.read_bytes() == b"old rows"
+    assert earlier.read_bytes() == b"{}"
+
+
+def _report_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
+    """A one-section recovery scope with its own XML and body pins."""
+    from scripts.repro import ecfr_273_section_text_successors as repro
+
+    base, locks = tmp_path / "corpus", tmp_path / "locks"
+    config = repro.SCOPES["recovery"]
+    old = config["old"]
+    paths = repro.successor_targets(base, old)
+    for path in paths.values():
+        path.parent.mkdir(parents=True, exist_ok=True)
+    paths["sources"].mkdir()
+    xml = paths["sources"] / "part.xml"
+    xml.write_text('<DIV8 N="273.21" TYPE="SECTION"><P>One two.</P></DIV8>')
+    citation = "us/regulation/7/273/21"
+    row = {
+        "citation_path": citation,
+        "kind": "section",
+        "source_format": "ecfr-xml",
+        "source_path": str(xml.relative_to(base)),
+        "source_as_of": config["as_of"],
+        "body": "One",
+    }
+    paths["provisions"].write_text(json.dumps(row) + "\n")
+    paths["inventory"].write_text(json.dumps({"items": [{"citation_path": citation}]}))
+    paths["coverage"].write_text("{}")
+    _lock_built_scope(base, locks, old)
+    pins = (hashlib.sha256(b"One").hexdigest(), hashlib.sha256(b"One two.").hexdigest())
+    monkeypatch.setitem(config, "sections", {citation: pins})
+    return base, locks
+
+
+@pytest.mark.parametrize("case", ["provisions", "new", "race"])
+def test_report_creation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str) -> None:
+    from scripts.repro import ecfr_273_section_text_successors as repro
+
+    base, locks = _report_fixture(tmp_path, monkeypatch)
+    targets = repro.successor_targets(base, repro.SCOPES["recovery"]["new"])
+    provisions = targets["provisions"]
+    if case == "provisions":
+        with pytest.raises(ValueError, match="--report has to name a new file"):
+            repro.build("recovery", base=base, lock_dir=locks, report_path=provisions)
+        assert not any(path.exists() for path in targets.values())
+        return
+
+    path = tmp_path / "reports/run.json"
+    if case == "race":
+        check = repro.check_report
+
+        def check_then_create(*args):
+            check(*args)
+            path.parent.mkdir()
+            path.write_bytes(b"other writer")
+
+        monkeypatch.setattr(repro, "check_report", check_then_create)
+        with pytest.raises(FileExistsError):
+            repro.build("recovery", base=base, lock_dir=locks, report_path=path)
+        assert path.read_bytes() == b"other writer"
+        return
+
+    report = repro.build("recovery", base=base, lock_dir=locks, report_path=path)
+    assert path.read_bytes() == (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
 
 
 def test_snap_successor_refuses_an_unpinned_xml(tmp_path: Path) -> None:

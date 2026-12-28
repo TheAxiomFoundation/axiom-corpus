@@ -60,6 +60,7 @@ from scripts.repro.ecfr_paragraph_successors import (
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
+    check_report,
     digest,
     ensure_predecessor_scope,
     rewrite,
@@ -196,6 +197,7 @@ def build(
     """Write one successor scope and return its JSON-compatible report."""
     if key not in SCOPES:
         raise ValueError(f"unknown part 273 section-text successor key: {key}")
+    check_report(report_path, base, lock_dir, xml)
     config = SCOPES[key]
     old, new = config["old"], config["new"]
     targets = successor_targets(base, new)
@@ -369,9 +371,8 @@ def build(
     }
     if report_path is not None:
         report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-        )
+        with report_path.open("x", encoding="utf-8") as file:
+            file.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
     return report
 
 
@@ -383,7 +384,12 @@ def main() -> None:
     )
     parser.add_argument("--base", type=Path, default=Path("data/corpus"))
     parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
-    parser.add_argument("--report", type=Path)
+    parser.add_argument(
+        "--report",
+        type=Path,
+        help="Write the JSON report to a new file outside the corpus's provisions, "
+        "inventory, coverage, sources and locks.",
+    )
     args = parser.parse_args()
     config = SCOPES[args.key]
     # Every refusal of the arguments comes before the first fetch: a key
@@ -394,6 +400,7 @@ def main() -> None:
         f"{args.key} renders from its locked XML; do not pass --xml",
     )
     _require(args.xml is not None or config["xml"] is None, f"--xml is required for {args.key}")
+    check_report(args.report, args.base, args.lock_dir, args.xml)
     check_before_fetch(args.base, config["new"], {"--xml": args.xml})
     ensure_predecessor_scope(config["old"], args.base)
     if args.xml is not None:

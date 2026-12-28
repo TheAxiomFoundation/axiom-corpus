@@ -1,0 +1,1 @@
+`ecfr_273_section_text_successors.py` and `ecfr_section_text_successors.py` check the path of their report before they fetch or read anything. A report needs a new file outside the corpus, and it never replaces a file.

@@ -37,7 +37,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import shutil
 from collections import Counter
 from copy import deepcopy
@@ -46,7 +45,6 @@ from datetime import date
 from pathlib import Path
 from typing import Any, NamedTuple
 
-from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr_paragraphs import (
     LOOK_AGAIN,
@@ -62,6 +60,8 @@ from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
+    _stored_within,
+    check_report,
     digest,
     ensure_predecessor_scope,
     rewrite,
@@ -165,48 +165,6 @@ def successor_targets(base: Path, new: str) -> dict[str, Path]:
         "coverage": base / f"coverage/us/regulation/{new}.json",
         "sources": base / f"sources/us/regulation/{new}",
     }
-
-
-def _existing_part(path: Path) -> tuple[Path, tuple[str, ...]]:
-    """The deepest ancestor of ``path`` (itself included) that exists, and the parts below it."""
-    parts = path.parts
-    for depth in range(len(parts), 0, -1):
-        here = Path(*parts[:depth])
-        if here.exists():
-            return here, parts[depth:]
-    return Path(parts[0]), parts[1:]
-
-
-def _stored_within(path: Path, target: Path) -> bool:
-    """True when the filesystem stores ``path`` at or below ``target``.
-
-    The deepest existing directory on the way to ``target`` is compared by
-    identity (``os.stat``) with each existing ancestor of the value, both as
-    spelled and resolved, so a link, a firmlink (``/System/Volumes/Data/...``)
-    or a bind mount reaches it. Below it nothing exists yet, and there the
-    value must name the target's components in the same place: ``DATA/corpus``
-    is ``data/corpus`` only where the filesystem looks names up
-    case-insensitively (``stored_together``). The question is where the value
-    lies, not which lock names it.
-    """
-    for theirs in (target.absolute(), target.resolve()):
-        anchor, rest = _existing_part(theirs)
-        try:
-            place = os.stat(anchor)
-        except OSError:  # removed since it was found
-            continue
-        for mine in (path.absolute(), path.resolve()):
-            parts = mine.parts
-            for depth in range(len(parts) - len(rest), 0, -1):
-                try:
-                    here = os.stat(Path(*parts[:depth]))
-                except OSError:
-                    continue
-                if os.path.samestat(here, place) and stored_together(
-                    anchor, "/".join(parts[depth : depth + len(rest)]), "/".join(rest)
-                ):
-                    return True
-    return False
 
 
 def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> None:
@@ -321,30 +279,6 @@ def with_start_days(
         for entry in (row, item):
             _require(not stated.keys() & entry["metadata"].keys(), f"{path}: a day already")
             entry["metadata"] = entry["metadata"] | stated
-
-
-def check_report(report: Path | None, base: Path, lock_dir: Path, evidence: Path) -> None:
-    """Refuse a report path that can't be written, or that touches what this run reads or writes.
-
-    The report has to be a new file, and what exists above it has to be a
-    folder. It may not lie inside the corpus's provisions, inventory, coverage
-    or sources or among its locks as the filesystem stores them
-    (``_stored_within``), nor be the evidence file or a place above any of these.
-    """
-    if report is None:
-        return
-    trees = [base / name for name in ("provisions", "inventory", "coverage", "sources")]
-    touches = any(
-        _stored_within(report, place) or _stored_within(place, report)
-        for place in (*trees, lock_dir, evidence)
-    )
-    _require(
-        not touches
-        and not os.path.lexists(report)
-        and _existing_part(report.absolute())[0].is_dir(),
-        "--report has to name a new file in a folder, outside the corpus's provisions, "
-        f"inventory, coverage, sources and locks: {report}",
-    )
 
 
 def fetch_input(path: Path) -> None:
