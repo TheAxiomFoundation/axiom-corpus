@@ -832,13 +832,19 @@ $987.60 - $168.00 | = $819.60 payable
 Use only with HTML or HTML from JSON. Both options exclude WebWorks,
 `html_br_breaks`, `html_text_selector`, labeled sections, anchor ranges,
 JSON records, source-only JSON and `json_html_as_single_block`.
-Literal `[underlined:` conflicts with underline marking. Table mode refuses
-literal bars and ` // ` in cells, nested tables, nested rows or cells, spans
-outside 1–999, overlaps, spans crossing a row group or table end, footers before
-bodies, and hidden or dropped cells, rows or row groups. A whole table can be
-dropped, and a hidden table still reads. The content root must be outside the
-table. Tables in headings or preformatted text and any table missed by the
-reader stop extraction.
+Literal `[underlined:` conflicts with underline marking, and so does underlined
+text in or beside a `pre`, whose line breaks it would lose. Table mode refuses
+literal bars and ` // ` in cells, bars in a caption or other text outside the
+cells, cells outside a row, nested tables, nested rows or cells, spans outside
+1–999, overlaps, spans crossing a row group or table end, a footer before body
+rows, a header after other rows, and hidden or dropped cells, rows or row groups.
+A whole table can be dropped, and a hidden table still reads. The content root must
+be outside the table. Tables in headings or preformatted text and any table missed
+by the reader stop extraction.
+
+When you turn an option on, compare the rows with the page. Look at cells that hold
+a list with a break inside an item (it gets a ` // ` of its own), a footnote number
+inside an underline (it has no mark of its own) or a `pre` (its lines are joined).
 
 ### Dates in Excel files
 

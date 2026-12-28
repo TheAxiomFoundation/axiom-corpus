@@ -131,6 +131,7 @@ class TableReader:
             else []
         )
         self.pending: dict[int, int] = {}
+        self.preformatted: list[Tag] = []
         self.location = url
 
     def prepare(self, soup: BeautifulSoup, root: Tag) -> None:
@@ -176,7 +177,18 @@ class TableReader:
                 if table.find_parent(doc._HEADING_TAGS | {"pre"}):
                     raise ValueError(f"{self.url}: table {index}, row 1: table in heading or pre")
                 self.pending[id(table)] = index
-        self.marked = {id(t) for t in doc._selected(root, self.selectors)}
+        self.preformatted = root.find_all("pre")
+        chosen = doc._selected(root, self.selectors)
+        for tag in chosen:
+            self._check_preformatted(tag)
+        self.marked = {id(t) for t in chosen}
+
+    def _check_preformatted(self, tag: Tag) -> None:
+        """Refuse marked text in, around or beside a ``pre``: it would be read as one line."""
+        block = tag if tag.name == "pre" else tag.find_parent("pre") or tag.find("pre")
+        if block is not None:
+            number = next((i for i, b in enumerate(self.preformatted, 1) if b is block), 1)
+            raise ValueError(f"{self.url}: pre {number}: underlined text in or beside a pre")
 
     def check_complete(self) -> None:
         if self.pending:
@@ -188,13 +200,17 @@ class TableReader:
         raw = doc._join_html_strings(strings, root) if self.join else " ".join(strings)
         return " ".join(raw.replace("\u200b", "").replace("\ufeff", "").split())
 
-    def _line(self, strings: list[NavigableString], root: Tag, *, cell: bool) -> str:
+    def _line(
+        self, strings: list[NavigableString], root: Tag, *, cell: bool, outside: bool = False
+    ) -> str:
         """Group adjacent strings by outermost mark, restarting at every line break."""
         plain = self._plain(strings, root)
         if self.selectors and "[underlined:" in plain:
             raise ValueError(f"{self.location}: literal [underlined:")
         if cell and ("|" in plain or " // " in f" {plain} "):
             raise ValueError(f"{self.location}: literal table separator")
+        if outside and "|" in plain:
+            raise ValueError(f"{self.location}: literal bar")
         if not plain or (not self.marked and not (cell and root.find("sup"))):
             return plain
         pieces: list[str] = []
@@ -235,7 +251,7 @@ class TableReader:
         strings: list[NavigableString] = []
 
         def end(blank: bool = False) -> None:
-            text = self._line(strings, root, cell=cell)
+            text = self._line(strings, root, cell=cell, outside=outside)
             strings.clear()
             if text or blank:
                 lines.append(text)
@@ -275,14 +291,17 @@ class TableReader:
             return doc._html_node_text(node, join_inline=self.join)
         if self.rows and node.name == "table":
             return self._table(node)
-        if not (self.rows and node.find("table")) and not (
-            self.selectors
-            and (
-                "[underlined:" in node.get_text()
-                or any(id(t) in self.marked for t in (node, *node.parents, *node.find_all(True)))
-            )
+        marked = bool(self.marked) and any(
+            id(t) in self.marked for t in (node, *node.parents, *node.find_all(True))
+        )
+        if (
+            not marked
+            and not (self.rows and node.find("table"))
+            and not (self.selectors and "[underlined:" in node.get_text())
         ):
             return doc._html_node_text(node, join_inline=self.join)
+        if marked:
+            self._check_preformatted(node)
         self.location = self.url
         text = " ".join(filter(None, self._lines(node)))
         return re.sub(r" *(?:\n\n *)+", "\n\n", text).strip()
@@ -303,6 +322,23 @@ class TableReader:
             raise ValueError(f"{self.location}: invalid {key} {raw!r}")
         return int(digits)
 
+    def _check_places(self, table: Tag, number: int) -> None:
+        """Refuse a cell that no row holds, and a table in this one, inside a cell or not.
+
+        The rows are the ``tr`` elements, so the text of such a cell would be lost and the
+        rows of such a table would be read twice. A place between two rows is named by the
+        row that follows.
+        """
+        row = 0
+        for tag in table.find_all(_CELLS | {"tr", "table"}):
+            holder = tag.find_parent(["tr", "table"])
+            if tag.name == "tr":
+                row += 1
+            elif tag.name == "table" or holder is table:
+                place = f"{self.url}: table {number}, row {row + (holder is table)}"
+                reason = "nested table" if tag.name == "table" else "cell outside a row"
+                raise ValueError(f"{place}: {reason}")
+
     def _table(self, table: Tag) -> str:
         """Expand rectangles before deciding the final width or pairing any lists."""
         number = self.pending.pop(id(table))
@@ -310,14 +346,17 @@ class TableReader:
         rows = table.find_all("tr")
         grid: list[dict[int, _Cell]] = [{} for _ in rows]
         groups = [row.find_parent(_GROUPS | {"table"}) for row in rows]
-        footer = table.find("tfoot")
-        if footer is not None and footer.find_next_sibling("tbody"):
+        self._check_places(table, number)
+        # A browser prints the first ``thead`` above all rows and the first ``tfoot`` below them.
+        header, footer = table.find("thead"), table.find("tfoot")
+        first = next((i for i, g in enumerate(groups, 1) if g is header), 1)
+        if first > 1:
+            raise ValueError(f"{self.url}: table {number}, row {first}: thead after other rows")
+        if footer is not None and footer.find_next_sibling(["tbody", "tr"]):
             first = next((i for i, g in enumerate(groups, 1) if g is footer), 1)
-            raise ValueError(f"{self.url}: table {number}, row {first}: tfoot before tbody")
+            raise ValueError(f"{self.url}: table {number}, row {first}: tfoot before body rows")
         for index, row in enumerate(rows):
             self.location = f"{self.url}: table {number}, row {index + 1}"
-            if row.find("table"):
-                raise ValueError(f"{self.location}: nested table")
             if row.find("tr"):
                 raise ValueError(f"{self.location}: nested tr")
             group = groups[index]
@@ -341,7 +380,7 @@ class TableReader:
                         target[place] = cell
                 column += width
         columns = max((max(r, default=-1) + 1 for r in grid), default=0)
-        self.location = f"{self.url}: table {number}, row 1"
+        self.location = f"{self.url}: table {number}, text outside the cells"
         result = [line for line in self._lines(table, outside=True) if line]
         for places in grid:
             result.extend(_row_text(places, columns))

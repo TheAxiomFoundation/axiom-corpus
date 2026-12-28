@@ -651,3 +651,132 @@ def test_nested_table_without_rows():
 def test_container_diagnosis(tag):
     with pytest.raises(ValueError, match=r"table 1, row 1: table in heading or pre"):
         blocks(f"<{tag}>{PAIR}</{tag}>", html_parser="html.parser", **OPTIONS)
+
+
+PARSERS = pytest.mark.parametrize("parser", ["lxml", "html.parser"])
+
+
+@PARSERS
+@pytest.mark.parametrize(
+    "rows,row,reason",
+    [
+        pytest.param("<td>2025</td><td>$943</td>", 1, "cell outside a row", id="no-row"),
+        pytest.param(
+            "<tr><td>Year</td><td>Amount</td></tr><td>2025</td><td>$943</td></tr>"
+            "<tr><td>2026</td><td>$967</td></tr>",
+            2,
+            "cell outside a row",
+            id="between-rows",
+        ),
+        pytest.param(
+            "<thead><th>Year</th><th>Amount</th></thead>"
+            "<tbody><tr><td>2025</td><td>$943</td></tr></tbody>",
+            1,
+            "cell outside a row",
+            id="head",
+        ),
+        pytest.param(
+            f"<caption>Rates{PAIR}</caption><tr><td>2026</td><td>$967</td></tr>",
+            1,
+            "nested table",
+            id="table-in-caption",
+        ),
+        pytest.param(
+            f"<tr><td>2026</td><td>$967</td></tr>{PAIR}", 2, "nested table", id="table-after-row"
+        ),
+        pytest.param(
+            f"<tbody><tr><td>2026</td><td>$967</td></tr>{PAIR}</tbody>",
+            2,
+            "nested table",
+            id="table-in-body",
+        ),
+        pytest.param(
+            f"<tr><td>2026</td></tr><tr><td>$967{PAIR}</td></tr>",
+            2,
+            "nested table",
+            id="table-in-cell",
+        ),
+        pytest.param(
+            "<tfoot><tr><td>Total</td></tr></tfoot><tr><td>2025</td></tr>",
+            1,
+            "tfoot before body rows",
+            id="foot-first",
+        ),
+        pytest.param(
+            "<tbody><tr><td>2025</td></tr></tbody><thead><tr><th>Year</th></tr></thead>",
+            2,
+            "thead after other rows",
+            id="head-last",
+        ),
+    ],
+)
+def test_misplaced_parts(rows, row, reason, parser):
+    with pytest.raises(ValueError, match=rf"/page: table 1, row {row}: {reason}$"):
+        blocks(f"<table>{rows}</table>", html_parser=parser, **OPTIONS)
+
+
+@PARSERS
+def test_later_heads_and_last_foot(parser):
+    rows = "".join(
+        f"<{group}><tr><td>{text}</td></tr></{group}>"
+        for group, text in [
+            ("thead", "Year"),
+            ("tbody", "2025"),
+            ("thead", "Month"),
+            ("tbody", "June"),
+            ("tfoot", "Total"),
+        ]
+    )
+    assert body(f"<table>{rows}</table>", html_parser=parser, **OPTIONS) == (
+        "Year\n2025\nMonth\nJune\nTotal"
+    )
+
+
+@PARSERS
+@pytest.mark.parametrize(
+    "rows",
+    [
+        "<caption>Single | Couple</caption><tr><td>$1</td><td>$2</td></tr>",
+        "<tr><td>$1</td><td>$2</td></tr>Single | Couple<tr><td>$3</td><td>$4</td></tr>",
+    ],
+    ids=["caption", "between-rows"],
+)
+def test_bar_outside_the_cells(rows, parser):
+    with pytest.raises(ValueError, match="/page: table 1, text outside the cells: literal bar$"):
+        blocks(f"<table>{rows}</table>", html_parser=parser, **OPTIONS)
+
+
+CHART = "<pre>Year  Amount\n{}  $943\n2026  $967</pre>"
+MARK = '<span class="poms-underline">{}</span>'
+
+
+@PARSERS
+@pytest.mark.parametrize(
+    "html,number",
+    [
+        pytest.param(CHART.format(MARK.format("2025")), 1, id="inside"),
+        pytest.param(MARK.format(CHART.format("2025")), 1, id="around"),
+        pytest.param(
+            f"<ul><li>{CHART.format('2025')}{MARK.format('Note')}</li></ul>", 1, id="list-item"
+        ),
+        pytest.param(CHART.format("2025") + f"<div>{MARK.format('Note')}</div>", 1, id="page"),
+        pytest.param(
+            CHART.format("2025") + "<p>Note</p>" + CHART.format(MARK.format("___")),
+            2,
+            id="second",
+        ),
+    ],
+)
+def test_marked_text_flattens_no_preformatted_text(html, number, parser):
+    with pytest.raises(
+        ValueError, match=rf"/page: pre {number}: underlined text in or beside a pre$"
+    ):
+        blocks(html, html_parser=parser, **OPTIONS)
+
+
+@PARSERS
+def test_preformatted_text_beside_a_marked_paragraph(parser):
+    html = CHART.format("2025") + f"<p>{MARK.format('Note')}</p>"
+    assert body(html, html_parser=parser, **OPTIONS) == (
+        "Year Amount\n2025 $943\n2026 $967\n\n[underlined: Note]"
+    )
