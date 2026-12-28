@@ -121,8 +121,10 @@ def test_only_the_dates_change(base: Path, item: Scope, count: int) -> None:
 def test_each_montana_date_ends_the_stored_file(base: Path) -> None:
     rows, _ = _records(base, MONTANA, MONTANA.new)
     days = {}
-    for path, row in rows.items():
-        if path != _section(path) or path in NO_DATE or path in HELD:
+    for row in rows.values():
+        # A page row stands for the four sections whose own row stays undated.
+        path = _section(row["citation_path"])
+        if path in days or "section_date_text" not in row["metadata"]:
             continue
         with fitz.open(base / row["source_path"]) as document:
             text = " ".join("".join(page.get_text() for page in document).split())
@@ -133,7 +135,7 @@ def test_each_montana_date_ends_the_stored_file(base: Path) -> None:
         head = re.search(r"Supersedes:(.{0,220}?)Reference", text)
         older = re.findall(r"\d{1,2}/\d{1,2}/\d{2,4}", head[1]) if head else []
         assert all(iso_day(day) < days[path] for day in older), path
-    assert len(days) == 76
+    assert len(days) == 80
     assert max(days.values()) < "2026-07-17"  # the day of the capture
 
 

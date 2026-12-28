@@ -36,9 +36,9 @@ A dated row has the printed day in `expression_date` and in one field: `metadata
 effective one is taken.
 
 55 of the dated Arizona rows (residency, noncitizens, residents of institutions) also had a note of the capture in
-`metadata.effective_date_note`, such as "Page says last revised 11/09/2026 at capture". An encoder takes any text in
-that field for an effective date, and then refuses the revision date. The note moves, word for word, to
-`metadata.page_date_check_note`, which no code reads.
+`metadata.effective_date_note`, such as "Page says last revised 11/09/2026 at capture". With
+axiom-encode#3006, an encoder takes a day in that field for an effective date, and then refuses the revision date of the
+19 residency rows. The note moves, word for word, to `metadata.page_date_check_note`. No code reads that field by name.
 
 Not dated:
 
