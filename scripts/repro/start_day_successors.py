@@ -46,7 +46,7 @@ START = re.compile(
 ACTIVE = re.compile(rf"\bshall (?:not )?(?:fully )?implement this {UNIT} (?:only|unless|until)\b")
 DEPENDS = re.compile(
     rf"\b[Ii]mplementation of this {UNIT} "
-    r"(?:(?:is|shall be) (?:contingent|dependent|subject)|on (?:January|July) \d{1,2}, \d{4}, or)\b"
+    r"(?:(?:is|shall be) (?:contingent|dependent|subject to)|on (?:January|July) \d{1,2}, \d{4}, or)\b"
 )
 OPERATIVE = re.compile(r"(?<!co)(?<!co-)operative", re.I)
 OWN = re.compile(rf"\bThis section shall (?:be|become) operative (?:on )?{DAY}\.")

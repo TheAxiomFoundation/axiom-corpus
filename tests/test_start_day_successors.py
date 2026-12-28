@@ -247,6 +247,7 @@ def test_california_open_sections():
         ("chapter", "Implementation of this chapter is dependent on funds.", True, True),
         ("chapter", "This chapter shall become effective later.", False, True),
         ("chapter", "This chapter shall be known as Friday.", True, False),
+        ("chapter", "Implementation of this chapter is subject matter for a course.", True, False),
     ],
 )
 def test_california_unit(kind, body, dated, blocked):
