@@ -2,8 +2,9 @@
 # manifests/il-taxben-contributions-openlaw.yaml, from the same captured files (same
 # names, same sha256), plus two things on some rows.
 #
-# 1. Start dates. The consolidations print no day from which a section applies, only the
-#    date of the consolidation (expression_date). A rule needs the day. Each entry under
+# 1. Start dates. The consolidations print the date of the consolidation (expression_date).
+#    A few sections name a day in their own words, but no field on a row gave the day from
+#    which its whole wording applies. A rule needs the day. Each entry under
 #    section_start_dates and schedule_start_dates gives the first day from which the
 #    WHOLE wording of the row applies: the latest start among the amendments that made
 #    it. Parts of a row can be older. The basis says which act fixes the day, on which

@@ -2946,6 +2946,50 @@ def test_a_manifest_that_repeats_a_field_is_refused(tmp_path: Path, field: str) 
         IsraelOpenLawManifest.load(manifest)
 
 
+def test_a_manifest_that_merges_mappings_is_refused(tmp_path: Path) -> None:
+    """A merge can hold a repeated key, or replace a value, before any other check sees it."""
+    text = IL_START_DATES_MANIFEST.read_text(encoding="utf-8")
+    line = "    schedule_start_dates:\n"
+    assert line in text
+    manifest = tmp_path / "manifest.yaml"
+    merge = "    <<: {schedule_start_dates: [{row: schedule-j}], schedule_start_dates: []}\n"
+    manifest.write_text(text.replace(line, merge + line, 1), encoding="utf-8")
+    with pytest.raises(ValueError, match="merges .* into the mapping at line"):
+        IsraelOpenLawManifest.load(manifest)
+
+
+@pytest.mark.parametrize(
+    ("overrides", "where"),
+    [
+        ({"section_start_date": [_START]}, "source sample-ordinance has.*: section_start_date$"),
+        ({"schedule_start_date": [_ROW_START]}, "sample-ordinance has.*: schedule_start_date$"),
+        ({"source_defect": [_DEFECT]}, "source sample-ordinance has.*: source_defect$"),
+        ({"schedule_defect": [_ROW_DEFECT]}, "sample-ordinance has.*: schedule_defect$"),
+        ({"section_start_dates": [{**_START, "end_date": "x"}]}, "section_start_dates entry"),
+        ({"schedule_start_dates": [{**_ROW_START, "end": "x"}]}, "schedule_start_dates entry"),
+        ({"source_defects": [{**_DEFECT, "correct": "x"}]}, "source_defects entry"),
+        ({"schedule_defects": [{**_ROW_DEFECT, "correct": "x"}]}, "schedule_defects entry"),
+        (
+            {"supplement_files": [{"source_file": "a.html", "sha256": "0" * 64, "notes": "x"}]},
+            "source sample-ordinance supplement",
+        ),
+    ],
+)
+def test_an_unknown_manifest_field_is_refused(overrides: dict[str, object], where: str) -> None:
+    """A misspelled optional field would read as empty, and its dates or flags would vanish."""
+    with pytest.raises(ValueError, match=where) as refused:
+        _sample_source(**overrides)
+    assert "has unknown fields" in str(refused.value)
+
+
+def test_an_unknown_field_beside_documents_is_refused(tmp_path: Path) -> None:
+    manifest = tmp_path / "manifest.yaml"
+    text = IL_START_DATES_MANIFEST.read_text(encoding="utf-8")
+    manifest.write_text(text + "\ndocument: []\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="Israel manifest has unknown fields: document$"):
+        IsraelOpenLawManifest.load(manifest)
+
+
 def test_a_start_date_for_a_section_printed_twice_is_refused(tmp_path: Path) -> None:
     anchor = '<div class="law-number tc_ selflink" id="סעיף_103כ">'
     html = SAMPLE_HTML.replace(anchor, anchor.replace("103כ", "2"))

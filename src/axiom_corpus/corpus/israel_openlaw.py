@@ -55,7 +55,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Self, cast
@@ -316,6 +316,7 @@ class IsraelOpenLawSupplement:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any], *, source_id: str) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), f"Israel source {source_id} supplement")
         source_file = _required_text(data, "source_file")
         if Path(source_file).name != source_file or Path(source_file).is_absolute():
             raise ValueError(
@@ -343,6 +344,7 @@ class IsraelOpenLawSectionStart:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel section_start_dates entry")
         return cls(
             section=_required_text(data, "section"),
             effective_date=_required_iso_date(data, "effective_date"),
@@ -365,6 +367,7 @@ class IsraelOpenLawScheduleStart:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel schedule_start_dates entry")
         return cls(
             row=_required_text(data, "row"),
             effective_date=_required_iso_date(data, "effective_date"),
@@ -382,6 +385,7 @@ class IsraelOpenLawSourceDefect:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel source_defects entry")
         return cls(
             section=_required_text(data, "section"),
             printed=_required_text(data, "printed"),
@@ -399,6 +403,7 @@ class IsraelOpenLawScheduleDefect:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        _refuse_unknown_fields(data, _field_names(cls), "Israel schedule_defects entry")
         return cls(
             row=_required_text(data, "row"),
             printed=_required_text(data, "printed"),
@@ -446,6 +451,11 @@ class IsraelOpenLawSource:
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
         """Validate and construct one manifest source."""
+        _refuse_unknown_fields(
+            data,
+            _field_names(cls) | {"jurisdiction", "document_class"},
+            f"Israel source {data.get('source_id')}",
+        )
         jurisdiction = str(data.get("jurisdiction", ISRAEL_OPENLAW_JURISDICTION))
         if jurisdiction != ISRAEL_OPENLAW_JURISDICTION:
             raise ValueError(f"Israel source jurisdiction must be il, got {jurisdiction!r}")
@@ -685,13 +695,18 @@ class IsraelOpenLawSource:
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
-    """Refuse a mapping that repeats a key, where YAML's own loader keeps only the last value."""
+    """Refuse a mapping that repeats a key, where YAML's own loader keeps only the last value.
+
+    A merge (``<<``) is refused too: it lets one mapping replace another's values unseen.
+    """
 
     def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        line = node.start_mark.line + 1
+        if any(key.tag == "tag:yaml.org,2002:merge" for key, _ in node.value):
+            raise ValueError(f"Israel manifest merges (<<) into the mapping at line {line}")
         keys = [key.value for key, _ in node.value]
         repeated = sorted({key for key in keys if keys.count(key) > 1})
         if repeated:
-            line = node.start_mark.line + 1
             raise ValueError(
                 f"Israel manifest repeats {', '.join(repeated)} in the mapping at line {line}"
             )
@@ -709,6 +724,7 @@ class IsraelOpenLawManifest:
         data = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
         if not isinstance(data, dict):
             raise ValueError("Israel manifest must be a YAML mapping")
+        _refuse_unknown_fields(data, {"documents"}, "Israel manifest")
         rows = data.get("documents")
         if not isinstance(rows, list) or not rows:
             raise ValueError("Israel manifest must contain a non-empty documents list")
@@ -1659,6 +1675,17 @@ def _required_iso_date(data: Mapping[str, Any], field_name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"Israel manifest requires a quoted ISO date for {field_name}")
     return date.fromisoformat(value.strip()).isoformat()
+
+
+def _field_names(cls: type) -> set[str]:
+    return {item.name for item in fields(cls)}
+
+
+def _refuse_unknown_fields(data: Mapping[str, Any], known: set[str], where: str) -> None:
+    """Refuse a misspelled field: every optional field reads as empty when it is missing."""
+    unknown = sorted(str(name) for name in data if name not in known)
+    if unknown:
+        raise ValueError(f"{where} has unknown fields: {', '.join(unknown)}")
 
 
 def _mapping_rows(

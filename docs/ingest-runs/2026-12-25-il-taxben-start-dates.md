@@ -10,8 +10,9 @@ five rows get flags on lines that the page prints wrongly.
 
 ## Why
 
-The consolidations on he.wikisource.org print the date of the consolidation and no day from
-which a section applies. axiom-encode refuses a start date that the row does not support. Its
+The consolidations on he.wikisource.org print the date of the consolidation. A few sections
+name a day in their own words, but no field on a row gave the day from which its whole wording
+applies. axiom-encode refuses a start date that the row does not support. Its
 date check was run on 15 of these rows on 24 December 2026. Each supported only the date of
 the consolidation, 24 May, 8 June or 15 June 2026, so none could be encoded for 2025 or early
 2026.
