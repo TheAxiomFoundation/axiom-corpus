@@ -875,6 +875,63 @@ sequentially within the runner's four cores. Raising `CONTENT_CHECK_VERSION`
 requires rebuilding the baseline in the same change: validation ignores a baseline made by other
 rules, and CI's check fails on it.
 
+## Landed modules
+
+A release can pass every check above and still break rulespec-us on the day its pin moves: a landed
+module cites a path that the release drops, quotes a text that the release no longer holds, or has
+no rule for a paragraph that now needs one. The `Check landed RuleSpec modules` CI job looks for
+that in every pull request that adds a `us-rulespec-*` selector. It compares the new release with
+the one that rulespec-us's main branch pins, for the citations of its modules and of the registers
+beside them:
+
+```
+python scripts/check_release_consumers.py --release NAME --consumer-root ../rulespec-us
+```
+
+axiom-encode says which text a citation names, whether that text prints a quote, and which
+paragraphs a module has to cover. The script calls its `resolve_local_corpus_source`, its
+proof-evidence matcher and its `find_source_subparagraph_coverage_issues`, and repeats none of their
+rules. The job takes the encoder commit that validates rulespec-us, from
+`.axiom/workflow-toolchain.toml` there. To run the script by hand, put that checkout's `src` and
+axiom-oracles, at the commit its `pyproject.toml` names, on `PYTHONPATH`.
+
+| Finding | Meaning | Fails |
+| --- | --- | --- |
+| `no_longer_resolves` | the citation resolves with the pinned release and not with the new one; the finding gives the encoder's reason | yes |
+| `lost_excerpt` | a quote is printed in the pinned text and not in the new one | yes |
+| `uncovered_text` | the new text has a paragraph that the module neither cites in a rule nor defers, and that wasn't missing already with the pinned text | yes |
+| `waiver_may_move` | the text changed and the module has a validation waiver, so the waiver's fingerprint can change | no |
+| `text_changed` | the text changed and prints every quote that it printed before | no |
+
+`uncovered_text` is asked only for the module's own `source_verification.corpus_citation_path`. By
+axiom-encode's rule a paragraph counts when it defines something or says who is eligible, and when
+it starts a line with a label from (a) to (h) or (j) to (r). A new (i), (s) or (1) is read as part
+of the labelled paragraph before it. The script doesn't hand in the coverage exemptions of a
+RuleSpec admission registry. rulespec-us has none; with one, a break from an exemption that no
+longer matches the text wouldn't be reported.
+
+A waiver doesn't excuse the first three. A release that stores a newer text of the law has to break
+the modules made from the old one, so `manifests/release-consumer-changes.yaml` records them: the
+release, the plan that repairs the modules before the pin moves, and each module with the citations
+that break. The job fails for a citation that isn't recorded.
+
+What the job doesn't do:
+
+- It isn't a required check, so a red run doesn't block a merge. Read it before merging a release.
+- It compares when the pull request runs. A module that lands later isn't compared, so run the script
+  again before the pin moves.
+- A citation that doesn't resolve with the pinned release, and a quote that isn't printed there, is
+  counted and not judged.
+- It isn't axiom-encode's validation, and doesn't replace it. Before the pin moves, run
+  `axiom-encode validate` on every module in the report, once with the pinned release and once with
+  the new one; a module that passes only with the pinned one is a break, whatever the report says.
+  For the first release that this was tried on (#1179, 66 modules), the report named all 13 such
+  modules. A module without a breaking finding still isn't proved valid: a quote that
+  moves from (a) to (b) of the cited section is only `text_changed`, and axiom-encode also checks
+  the subsection. A waiver's new fingerprint has to come from a validation run, and the rules for
+  carrying a module's attestation to a new release aren't checked.
+- It covers rulespec-us only.
+
 ## Recovery reconciliation
 
 `scripts/recover_ingest_batch.py` decides which planned citations a batch
