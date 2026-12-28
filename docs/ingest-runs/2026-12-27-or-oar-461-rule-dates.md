@@ -56,8 +56,11 @@ before then.
 - When a temporary order ends, the older text applies again, and newer histories don't always print
   that. A day could then be too early for the restored text. No such rule is known here, and the
   saved pages can't rule it out.
-- 70 of the days belong to a "minor correction". The history doesn't print what was corrected. The last change before it
-  is older, in one case by 20 years. The kind marks these rules, so that a later scope can move their start back.
+- 70 of the days belong to a "minor correction". The history doesn't print what was corrected. The
+  last change before it is older, in three cases by almost 20 years. The kind marks these rules, so
+  that a later scope can move their start back. That scope has to pass over every minor correction:
+  in 19 of the 70 histories more than one stands before the last change. The encoder doesn't read
+  the kind; it still accepts the day.
 - Six rules have newer amounts from October 1, 2026 in
   `us-or/regulation/2026-12-26-snap-fy2027-state-documents`: 461-155-0180, 461-155-0190,
   461-160-0015, 461-160-0420, 461-160-0430 and 461-165-0060. Don't take the amounts from here.
