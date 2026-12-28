@@ -16,7 +16,8 @@ its days in the old short form only, it took the capture day; they now have thei
 
 536 rules of chapter 461 get `metadata.rule_effective_date`: the effective day of the newest line
 of their own history. Six rules with temporary text get `metadata.printed_effective_end`, its
-printed last day. Bodies, headings, citation paths, `expression_date`, `source_as_of`, the
+printed last day. 70 rules whose newest line is a "minor correction" get
+`metadata.rule_effective_date_kind` = `minor-correction`. Bodies, headings, citation paths, `expression_date`, `source_as_of`, the
 history itself and all other metadata don't change. The 245 rules of other chapters get nothing.
 Nothing was fetched.
 
@@ -24,6 +25,7 @@ Nothing was fetched.
 |---|---|
 | `SSP 29-2026, amend filed 06/29/2026, effective 07/01/2026` | 2026-07-01 |
 | `SSP 28-2026, temporary amend filed 06/01/2026, effective 06/01/2026 through 11/27/2026` | end 2026-11-27, no start |
+| `SSP 1-2019, minor correction filed 01/14/2019, effective 01/14/2019` | 2019-01-14, kind `minor-correction` |
 | `SSP 8-2006, f. & cert. ef. 6-1-06` | 2006-06-01 |
 
 **Five rules get no start day:**
@@ -44,7 +46,7 @@ before then.
   after the capture or before the filing, and where an older line has a later day.
 - Two readings by other code, one of them of the saved State pages, give the same days.
 - `tests/test_us_or_oar_461_rule_dates.py` compares all 822 rows with the predecessor: only the
-  two fields, the version, and the ids and source paths that hold the version differ.
+  three fields, the version, and the ids and source paths that hold the version differ.
 - RuleSpec-US main (9826a1167) cites no path of chapter 461.
 
 ## Limits
@@ -54,7 +56,8 @@ before then.
 - When a temporary order ends, the older text applies again, and newer histories don't always print
   that. A day could then be too early for the restored text. No such rule is known here, and the
   saved pages can't rule it out.
-- 70 of the days belong to a "minor correction".
+- 70 of the days belong to a "minor correction". The history doesn't print what was corrected. The last change before it
+  is older, in one case by 20 years. The kind marks these rules, so that a later scope can move their start back.
 - Six rules have newer amounts from October 1, 2026 in
   `us-or/regulation/2026-12-26-snap-fy2027-state-documents`: 461-155-0180, 461-155-0190,
   461-160-0015, 461-160-0420, 461-160-0430 and 461-165-0060. Don't take the amounts from here.

@@ -10,6 +10,8 @@ from scripts.repro.us_or_oar_461_rule_dates import (
     CHAPTER,
     END_FIELD,
     FIELD,
+    KIND_FIELD,
+    MINOR_CORRECTION,
     SOURCE_VERSION,
     VERSION,
     rule_dates,
@@ -37,6 +39,16 @@ CORPUS = Path(__file__).resolve().parents[1] / "data" / "corpus"
         (
             "SSP 8-2006, f. & cert. ef. 6-1-06\nAFS 9-1997, f. & cert. ef. 7-1-97",
             {FIELD: "2006-06-01"},
+        ),
+        (
+            "SSP 1-2019, minor correction filed 01/14/2019, effective 01/14/2019\n"
+            "SSP 8-2008, f. & cert. ef. 4-1-08",
+            {FIELD: "2019-01-14", KIND_FIELD: MINOR_CORRECTION},
+        ),
+        (
+            "SSP 58-2024, amend filed 11/27/2024, effective 12/01/2024\n"
+            "SSP 14-2024, minor correction filed 02/21/2024, effective 02/21/2024",
+            {FIELD: "2024-12-01"},
         ),
         ("AFS 80-1989, f. 12-21-89, cert. ef. 2-1-90", {FIELD: "1990-02-01"}),
         (
@@ -98,7 +110,9 @@ def test_each_rule_has_the_dates_of_its_history() -> None:
         rule = row["kind"] == "rule" and row["citation_path"].startswith(CHAPTER)
         expected = rule_dates(metadata["history"], source_as_of=row["source_as_of"]) if rule else {}
         for found in (metadata, items[row["citation_path"]]):
-            assert {key: found[key] for key in (FIELD, END_FIELD) if key in found} == expected
+            assert {
+                key: found[key] for key in (FIELD, END_FIELD, KIND_FIELD) if key in found
+            } == expected
     ends = {
         row["citation_path"].rsplit("rule-", 1)[1]: (
             row["metadata"].get(FIELD),
@@ -116,6 +130,14 @@ def test_each_rule_has_the_dates_of_its_history() -> None:
         "461-135-1200": ("2026-07-15", "2027-01-10"),
     }
     assert sum(FIELD in row["metadata"] for row in rows) == 536
+    minor = {row["citation_path"] for row in rows if KIND_FIELD in row["metadata"]}
+    assert len(minor) == 70
+    assert minor == {
+        row["citation_path"]
+        for row in rows
+        if row["citation_path"].startswith(CHAPTER)
+        and "minor correction" in row["metadata"].get("history", "").split("\n", 1)[0]
+    }
 
 
 def test_only_the_fields_and_the_version_change() -> None:
@@ -124,6 +146,7 @@ def test_only_the_fields_and_the_version_change() -> None:
     for row in new:
         row["metadata"].pop(FIELD, None)
         row["metadata"].pop(END_FIELD, None)
+        row["metadata"].pop(KIND_FIELD, None)
         assert row["version"] == VERSION
         row["version"] = SOURCE_VERSION
         row["source_path"] = row["source_path"].replace(VERSION, SOURCE_VERSION, 1)

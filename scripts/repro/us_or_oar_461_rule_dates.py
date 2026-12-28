@@ -11,6 +11,10 @@ A temporary order prints its last day too. Its rule gets ``printed_effective_end
 and no ``rule_effective_date`` if that day is past on the day of this build: its text
 isn't in force any more, and a start day alone would let a rule be encoded from it.
 
+A "minor correction" has its own effective day, which is later than the day of the rule's
+last change. Where it is the newest order, ``rule_effective_date_kind`` says so, so that a
+later scope can move the start back. The history doesn't print what it corrected.
+
 Nothing else changes, and rows of other chapters get nothing. A rule whose newest
 line is "Reverted to ..." gets no field: that line repeats the day of an older
 order, and the history doesn't print from when its text applies again. A history
@@ -47,11 +51,13 @@ VERSION = f"{SOURCE_VERSION}-r2026-12-27-rule-dates"
 CHAPTER = "us-or/regulation/chapter-461/"
 FIELD = "rule_effective_date"
 END_FIELD = "printed_effective_end"
+KIND_FIELD = "rule_effective_date_kind"
+MINOR_CORRECTION = "minor-correction"
 BUILT_ON = dt.date(2026, 12, 27)
 
 _ORDER = r"(?:Renumbered from \d{3}-\d{3}-\d{4}, )?(?:SSP|AFS) \d+-\d{4}"
 _NEW = re.compile(
-    rf"{_ORDER}, (?:adopt|amend|minor correction) filed (?P<filed>\d\d/\d\d/\d{{4}}), "
+    rf"{_ORDER}, (?P<order>adopt|amend|minor correction) filed (?P<filed>\d\d/\d\d/\d{{4}}), "
     r"effective (?P<day>\d\d/\d\d/\d{4})"
 )
 _TEMPORARY = re.compile(
@@ -93,7 +99,8 @@ def rule_dates(history: str, *, source_as_of: str) -> dict[str, str]:
     if any(_day(other) > day for other in _ANY_DAY.findall(history)):
         raise MetadataSuccessorError(f"an older line has a later day: {history!r}")
     if not temporary:
-        return {FIELD: day.isoformat()}
+        minor = line.groupdict().get("order") == "minor correction"
+        return {FIELD: day.isoformat(), **({KIND_FIELD: MINOR_CORRECTION} if minor else {})}
     end = _day(temporary["end"])
     if end < dt.date.fromisoformat(source_as_of):
         raise MetadataSuccessorError(f"ended before the capture: {newest!r}")
@@ -116,7 +123,7 @@ def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
             raise MetadataSuccessorError(f"{row.citation_path}: {error}") from error
 
     def add_dates(citation_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
-        if FIELD in metadata or END_FIELD in metadata:
+        if metadata.keys() & {FIELD, END_FIELD, KIND_FIELD}:
             raise MetadataSuccessorError(f"{citation_path}: the field is present")
         return {**metadata, **dates.get(citation_path, {})}
 
@@ -134,6 +141,7 @@ def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
         **asdict(report),
         "rules": len(dates),
         "without_date": sorted(path for path, found in dates.items() if FIELD not in found),
+        "minor_corrections": sum(KIND_FIELD in found for found in dates.values()),
         "with_end": {path: found[END_FIELD] for path, found in dates.items() if END_FIELD in found},
     }
 
