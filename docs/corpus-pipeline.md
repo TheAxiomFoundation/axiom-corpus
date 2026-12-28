@@ -837,10 +837,10 @@ text in or beside a `pre`, whose line breaks it would lose. Table mode refuses
 literal bars and ` // ` in cells, bars in a caption or other text outside the
 cells, cells outside a row, nested tables, nested rows or cells, spans outside
 1–999, overlaps, spans crossing a row group or table end, footer rows before body
-rows, a header after other rows, and hidden or dropped cells, rows or row groups.
-A whole table can be dropped, and a hidden table still reads. The content root must
-be outside the table. Tables in headings or preformatted text and any table missed
-by the reader stop extraction.
+rows or before a second footer, a header after other rows, and hidden or dropped
+cells, rows or row groups. A whole table can be dropped, and a hidden table still
+reads. The content root must be outside the table. Tables in headings or
+preformatted text and any table missed by the reader stop extraction.
 
 When you turn an option on, compare the rows with the page. Look at cells that hold
 a list with a break inside an item (it gets a ` // ` of its own), a footnote number
