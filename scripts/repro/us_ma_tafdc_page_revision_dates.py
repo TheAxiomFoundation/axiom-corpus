@@ -7,7 +7,8 @@ retained files of its predecessor, with the option ``page_revision_stamp``. The
 option stands here and not in the shared manifest: the locked predecessor must
 still rebuild from that manifest. The build fails if a file does not have its number
 of pages (``PAGES``), if anything but the three date fields, the version and the source
-path changes, or if a date is not the first day after its printed month.
+path changes, or if the date fields are not those that the reader gives for the printed
+stamps.
 
 Nothing comes from the publisher, and the build itself has no network. Before it, the
 script fetches the locked predecessor from the corpus store if it is not on this
