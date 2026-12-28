@@ -18,7 +18,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass, field, replace
-from datetime import date
+from datetime import date, timedelta
 from difflib import get_close_matches
 from functools import cache
 from io import BytesIO, StringIO
@@ -4419,7 +4419,7 @@ def _docx_page_revision_stamps(
     first page is in the body of the section before it: a stamp read from a body
     can be the date of the next section.
 
-    A stamp is (as printed, first day of the month); a header line has none. A page
+    A stamp is (as printed, first day of the printed month); a header line has none. A page
     without a stamp, and text or a stamp outside a page, is an error: the text would
     otherwise take the date of the page before it. That still happens on a page whose
     header neither pattern matches: this reader cannot see it, so count the pages.
@@ -4469,20 +4469,30 @@ def _printed_revision_stamp(text: str) -> tuple[str, date]:
     return printed, date(int(match[2]), int(match[1]), 1)
 
 
+def _first_day_after_month(first_day: date) -> date:
+    """The first day of the month after the month that begins on ``first_day``."""
+    return (first_day + timedelta(days=31)).replace(day=1)
+
+
 def _revision_stamp_metadata(stamps: list[tuple[str, date]]) -> dict[str, Any]:
     """Metadata of a section whose text stands on pages with these stamps.
 
-    If all pages have one month, it is the section's revision date. If not, no one
-    month dates the whole text, so only the printed stamps are recorded.
+    If all pages have one month, it is the section's revision month. The stamp has no
+    day, so ``manual_revision_date`` is the first day of the *next* month, and
+    ``manual_revision_date_month_only`` is the printed month: the text existed by that
+    day, whichever day of the month it is from. If the months differ, no one month dates
+    the whole text, so only the printed stamps are recorded.
     """
     if not stamps:
         return {}
     metadata: dict[str, Any] = {
-        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _day in stamps))
+        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _month in stamps))
     }
-    days = {day for _printed, day in stamps}
-    if len(days) == 1:
-        metadata["manual_revision_date"] = days.pop().isoformat()
+    months = {month for _printed, month in stamps}
+    if len(months) == 1:
+        month = months.pop()
+        metadata["manual_revision_date"] = _first_day_after_month(month).isoformat()
+        metadata["manual_revision_date_month_only"] = f"{month:%Y-%m}"
     return metadata
 
 
@@ -9173,9 +9183,9 @@ def _source_metadata(
 ) -> dict[str, Any]:
     metadata = dict(source.metadata or {})
     if (source.extraction or {}).get("page_revision_stamp") is not None and (
-        "manual_revision_date" in metadata
+        "manual_revision_date" in metadata or "manual_revision_date_month_only" in metadata
     ):
-        # A section with several stamps would take the document's date.
+        # A section with several stamps would take the document's date or month.
         raise ValueError(f"{source.source_id}: page_revision_stamp and manual_revision_date")
     metadata.update(
         {

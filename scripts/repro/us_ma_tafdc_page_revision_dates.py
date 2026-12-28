@@ -6,8 +6,9 @@ Each page of these Massachusetts files opens with a header such as
 retained files of its predecessor, with the option ``page_revision_stamp``. The
 option stands here and not in the shared manifest: the locked predecessor must
 still rebuild from that manifest. The build fails if a file does not have its number
-of pages (``PAGES``), or if anything but the two date fields, the version and the
-source path changes.
+of pages (``PAGES``), if anything but the three date fields, the version and the source
+path changes, or if the date fields are not those that the reader gives for the printed
+stamps.
 
 Nothing comes from the publisher, and the build itself has no network. Before it, the
 script fetches the locked predecessor from the corpus store if it is not on this
@@ -29,7 +30,11 @@ from typing import Any
 
 import yaml
 
-from axiom_corpus.corpus.documents import _docx_lines, _printed_revision_stamp
+from axiom_corpus.corpus.documents import (
+    _docx_lines,
+    _printed_revision_stamp,
+    _revision_stamp_metadata,
+)
 from axiom_corpus.corpus.resolver import ensure_corpus_scopes
 from scripts.repro.hollow_root_successors import (
     SuccessorSpec,
@@ -41,7 +46,11 @@ MANIFEST = Path("manifests/us-ma-tafdc-regulations.yaml")
 SCOPE = ("us-ma", "regulation")
 OLD = "2026-06-27-ma-tafdc-regulations-r2026-10-13-hollow-roots"
 NEW = "2026-06-27-ma-tafdc-regulations-r2026-12-24-page-revision-dates"
-DATE_FIELDS = ("manual_revision_date", "manual_revision_stamps")
+DATE_FIELDS = (
+    "manual_revision_date",
+    "manual_revision_date_month_only",
+    "manual_revision_stamps",
+)
 PAGE_REVISION_STAMP = {
     # One header prints "Transitinal", another "Transiti o nal".
     "page_start_pattern": r"^106 CMR:\s*Department of Trans",
@@ -82,16 +91,20 @@ def compare(old: Iterable[dict[str, Any]], new: Iterable[dict[str, Any]]) -> dic
     counts: Counter[str] = Counter()
     for before, after in zip(old, new, strict=True):
         path, metadata = after["citation_path"], dict(after["metadata"])
-        day, stamps = (metadata.pop(key, None) for key in DATE_FIELDS)
+        dates = {key: metadata.pop(key) for key in DATE_FIELDS if key in metadata}
         moved = {"source_path": before["source_path"].replace(f"/{OLD}/", f"/{NEW}/")}
         if "version" in before:
             moved["version"] = NEW
         if {**after, "metadata": metadata} != {**before, **moved}:
             raise ValueError(f"{path}: more than the revision date changed")
-        days = [_printed_revision_stamp(stamp)[1].isoformat() for stamp in stamps or ()]
-        if max([day or "", *days]) > after.get("source_as_of", "9999"):
+        stamps = [_printed_revision_stamp(s) for s in dates.get("manual_revision_stamps", ())]
+        if dates != _revision_stamp_metadata(stamps):
+            raise ValueError(f"{path}: the dates do not follow from the printed stamps")
+        # The date itself can be after the capture: it is in the month after the stamp.
+        if any(f"{month:%Y-%m}" > after.get("source_as_of", "9999")[:7] for _, month in stamps):
             raise ValueError(f"{path}: revised after its capture")
-        counts["dated" if day else "several months" if stamps else "no stamp"] += 1
+        dated = "manual_revision_date" in dates
+        counts["dated" if dated else "several months" if stamps else "no stamp"] += 1
     return dict(counts)
 
 
