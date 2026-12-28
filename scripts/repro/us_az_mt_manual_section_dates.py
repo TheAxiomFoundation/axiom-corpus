@@ -17,6 +17,11 @@ printed day on all rows of the section, as ``expression_date`` and as
 - ``metadata.manual_effective_date`` where the line says "effective";
 - ``metadata.manual_revision_date`` where it says "revised" and nothing more.
 
+Arizona's dated rows also had a note of the capture in ``metadata.effective_date_note``, for
+example "Page says last revised 11/09/2026 at capture". An encoder takes any text in that
+field for an effective date, and then refuses the revision date. The note moves, word for
+word, to ``metadata.page_date_check_note``.
+
 ``NO_DATE`` names each section that gets no date, with the reason; the build stops
 at any other section without one clear line. The rows with a landed RuleSpec
 module, and the rows above them, stay as they are, because a new date on them would
@@ -71,6 +76,7 @@ LANDED = frozenset(
         f"{MT}/snap602-3-deductions-medical/page-6",
     }
 )
+NOTE_FIELDS = {"effective_date_note": "page_date_check_note"}
 # The signature of a module covers its row and each row above it.
 HELD = LANDED | {path.rsplit("/", 1)[0] for path in LANDED}
 
@@ -202,6 +208,7 @@ def build(
         old=item.old,
         new=item.new,
         find_dates=lambda original: section_dates(original, item.read_line),
+        renames=NOTE_FIELDS,
     )
 
 

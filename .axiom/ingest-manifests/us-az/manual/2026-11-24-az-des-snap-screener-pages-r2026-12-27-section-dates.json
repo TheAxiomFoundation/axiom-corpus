@@ -6,11 +6,11 @@
     },
     {
       "path": "data/corpus/inventory/us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-27-section-dates.json",
-      "sha256": "ceae20a18e6b28b8f9292b3ddbc4330c4badf01bdd0054fbf6e343f9434b3b44"
+      "sha256": "006cb66b9d34f192b10e31049fa343f8d8e297c4120327d6076a4a2c332cf09f"
     },
     {
       "path": "data/corpus/provisions/us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-27-section-dates.jsonl",
-      "sha256": "846258d8c61d97e10037190a884124c16d0b6977ab0e5f9acfdbda7c0e7d4672"
+      "sha256": "d19084243b2b5cf8bf22966cc3d578440b7d51476b3a4ca347054f08315bc689"
     },
     {
       "path": "data/corpus/sources/us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-27-section-dates/official-documents/az-des-faa3-arizona-residency.html",
@@ -102,7 +102,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "32a32e4540e1717ef8f07b9eda8116848cada334",
+    "commit": "3d5ab5ea489a489e665ea015b1afef6207a5afe1",
     "dirty_tracked": false,
     "root": "."
   },
@@ -119,14 +119,14 @@
     "source_count": 88
   },
   "document_class": "manual",
-  "generated_at": "2026-12-27T22:49:13.737009+00:00",
+  "generated_at": "2026-12-28T00:05:35.551756+00:00",
   "jurisdiction": "us-az",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "wR/aUg4aaEs2xVhuH67IvpLx+CzWzjTXc4Pfikyr1OBRaHxOPIib4EqDiYIZkMf9PHAqm5xN02DGkDRF+1yzAg=="
+    "value": "ZlK1X648l5OLLgItxRfG6IrNBKmW2YC5w2RPSqCh1jm/CNxqkeSP+7lh0cLjHtFOv9duWRciVEKI1j63bsKjCA=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-11-24-az-des-snap-screener-pages-r2026-12-27-section-dates"
