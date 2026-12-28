@@ -41,6 +41,7 @@ from openpyxl.styles.numbers import is_timedelta_format
 from openpyxl.utils.datetime import CALENDAR_MAC_1904, WINDOWS_EPOCH, from_excel
 from urllib3.exceptions import InsecureRequestWarning
 
+from axiom_corpus.corpus import html_table_rows
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.citation_segment import citation_segment
 from axiom_corpus.corpus.content_quality import (
@@ -194,6 +195,7 @@ class OfficialDocumentSource:
                 )
         try:
             _html_joins_inline_text(extraction)
+            html_table_rows.validate_options(extraction, self.source_format)
         except ValueError as error:
             raise ValueError(f"official document {self.source_id!r}: {error}") from error
 
@@ -1307,6 +1309,7 @@ def _extract_blocks(
     extraction: dict[str, Any] | None,
 ) -> tuple[_DocumentBlock, ...]:
     if source_format not in {"html", "json"}:
+        html_table_rows.validate_options(extraction or {}, source_format)
         _reject_declared_navigation(extraction or {}, f"reads {source_format}")
     if (extraction or {}).get("page_revision_stamp") is not None and (
         source_format != "docx" or (extraction or {}).get("segmentation") != "labeled_sections"
@@ -7487,6 +7490,7 @@ def _extract_html_blocks(
     """
     config = extraction or {}
     join_inline = _html_joins_inline_text(extraction)
+    html_table_rows.validate_options(config, "html")
     if config.get("segmentation") in {"labeled_sections", "anchor_range"}:
         _reject_declared_navigation(config, "declares its sections")
     navigation = (
@@ -7497,6 +7501,11 @@ def _extract_html_blocks(
         else None
     )
     soup = _html_soup(content, parser=(extraction or {}).get("html_parser"))
+    reader = (
+        html_table_rows.TableReader(soup, config, source_url)
+        if config.get("html_table_rows") or config.get("html_underlined_selectors")
+        else None
+    )
     kept_default_drops = set(_html_keep_default_drop_selectors(extraction))
     drop_selectors = [
         *(
@@ -7510,6 +7519,8 @@ def _extract_html_blocks(
         for node in soup.select(selector):
             _drop_html_node(node, join_inline=join_inline)
     root = _html_content_root(soup, extraction=extraction)
+    if reader:
+        reader.prepare(soup, root)
     title = _document_title(soup, join_inline=join_inline) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
@@ -7576,7 +7587,9 @@ def _extract_html_blocks(
     read_text_outside_pre = bool((extraction or {}).get("html_text_selector"))
     text_nodes = _html_text_nodes(root, extraction=extraction)
     for node in text_nodes:
-        if br_breaks and node.name not in _PREFORMATTED_TAGS:
+        if reader:
+            text = reader.node_text(node)
+        elif br_breaks and node.name not in _PREFORMATTED_TAGS:
             text = _normalize_text(_html_text(node, join_inline=join_inline, strip=False))
         else:
             text = _html_node_text(node, join_inline=join_inline)
@@ -7592,6 +7605,8 @@ def _extract_html_blocks(
         parts.append(text)
         nodes.append(node)
     flush()
+    if reader:
+        reader.check_complete()
     # Where hidden text is left out, what ``html_text_selector`` matched can have none left.
     # The rest of the page is no substitute for it.
     if read_text_outside_pre and (blocks.position or (join_inline and text_nodes)):
@@ -7603,7 +7618,7 @@ def _extract_html_blocks(
     )
     blocks.add(
         title,
-        _html_root_text(root, join_inline=join_inline),
+        reader.root_text(root) if reader else _html_root_text(root, join_inline=join_inline),
         declared=declared.drops(None, [root]),
     )
     return blocks.kept()
@@ -7744,6 +7759,7 @@ def _extract_json_html_blocks(
     extraction: dict[str, Any] | None,
 ) -> tuple[_DocumentBlock, ...]:
     config = extraction or {}
+    html_table_rows.validate_options(config, "json")
     if config.get("segmentation") in {"source_only", "records"}:
         _reject_declared_navigation(config, f"reads JSON as {config['segmentation']}")
     if config.get("json_html_as_single_block"):
