@@ -35,6 +35,11 @@ A dated row has the printed day in `expression_date` and in one field: `metadata
 `metadata.section_date_citation_path` the row that prints it. Where an Arizona line has both dates, the
 effective one is taken.
 
+55 of the dated Arizona rows (residency, noncitizens, residents of institutions) also had a note of the capture in
+`metadata.effective_date_note`, such as "Page says last revised 11/09/2026 at capture". An encoder takes any text in
+that field for an effective date, and then refuses the revision date. The note moves, word for word, to
+`metadata.page_date_check_note`, which no code reads.
+
 Not dated:
 
 - Montana 1502-1 (effective February 25, 2026, revised July 1, 2026) and 1704-1 (two "Revised" lines). A
