@@ -16,6 +16,8 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.documents import (
     OfficialDocumentSource,
     _extract_blocks,
+    _printed_revision_stamp,
+    _revision_stamp_metadata,
     _source_metadata,
     extract_official_documents,
 )
@@ -91,19 +93,39 @@ def test_a_section_takes_the_stamp_of_the_pages_that_hold_its_text() -> None:
     dates = {
         b.metadata["section_label"]: (
             b.metadata.get("manual_revision_date"),
+            b.metadata.get("manual_revision_date_month_only"),
             b.metadata["manual_revision_stamps"],
         )
         for b in blocks
     }
     assert dates == {
-        "703.000": ("2019-07-01", ["Rev. 7/2019"]),
-        "703.010": (None, ["3/2018", "11/2018"]),
-        "703.020": ("2018-11-01", ["11/2018"]),
-        "703.030": ("2024-05-01", ["Rev. 5/2024", "5/2024"]),
-        "703.040": ("2022-01-01", ["Rev. 1/2022"]),
+        "703.000": ("2019-08-01", "2019-07", ["Rev. 7/2019"]),
+        "703.010": (None, None, ["3/2018", "11/2018"]),
+        "703.020": ("2018-12-01", "2018-11", ["11/2018"]),
+        "703.030": ("2024-06-01", "2024-05", ["Rev. 5/2024", "5/2024"]),
+        "703.040": ("2022-02-01", "2022-01", ["Rev. 1/2022"]),
     }
     # The body of 703.000 ends with the header of the next section's page, stamp included.
     assert blocks[0].body.endswith("3/2018 | (1 of 2) | Page Page | 703.010")
+
+
+@pytest.mark.parametrize(
+    ("printed", "day", "month"),
+    [
+        ("12/2016", "2017-01-01", "2016-12"),
+        ("Rev. 1/2017", "2017-02-01", "2017-01"),
+        ("2/2024", "2024-03-01", "2024-02"),
+        ("12/2099", "2100-01-01", "2099-12"),
+    ],
+)
+def test_a_month_without_a_day_gives_the_first_day_after_it(
+    printed: str, day: str, month: str
+) -> None:
+    assert _revision_stamp_metadata([_printed_revision_stamp(printed)]) == {
+        "manual_revision_stamps": [printed],
+        "manual_revision_date": day,
+        "manual_revision_date_month_only": month,
+    }
 
 
 def test_the_option_changes_no_text_and_nothing_without_it() -> None:
@@ -180,6 +202,7 @@ def _manifest(folder: Path, lines: list[str]) -> Path:
 
 def _predecessor(folder: Path, lines: list[str] = LINES) -> dict[str, Any]:
     """Store the made-up predecessor and return the arguments of its successor build."""
+    folder.mkdir(exist_ok=True)
     manifest = _manifest(folder, lines)
     extract_official_documents(
         CorpusArtifactStore(folder / "old"), manifest_path=manifest, version=builder.OLD
@@ -200,17 +223,56 @@ def test_the_successor_adds_only_the_dates(tmp_path: Path) -> None:
     rows, _items = builder._read(tmp_path / "old", builder.OLD)
     changed, _items = builder._read(tmp_path / "new", builder.NEW)
     several = next(row for row in changed if row["citation_path"].endswith("/703.010"))
-    assert "manual_revision_date" not in several["metadata"]
+    assert set(builder.DATE_FIELDS) & set(several["metadata"]) == {"manual_revision_stamps"}
     several["metadata"]["manual_revision_stamps"] = ["3/2018", "5/2081"]
     with pytest.raises(ValueError, match="703.010: revised after its capture"):
         builder.compare(rows, changed)
     several["metadata"]["manual_revision_stamps"] = ["3/2018", "11/2018"]
-    changed[1]["metadata"]["manual_revision_date"] = "2081-03-01"
-    with pytest.raises(ValueError, match="revised after its capture"):
-        builder.compare(rows, changed)
     changed[1]["body"] += " "
     with pytest.raises(ValueError, match="more than the revision date changed"):
         builder.compare(rows, changed)
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [
+        {"manual_revision_date": "2019-07-01"},  # the first day of the printed month
+        {"manual_revision_date": "2019-07-31"},
+        {"manual_revision_date": "2019-09-01"},
+        {"manual_revision_date": None},
+        {"manual_revision_date_month_only": "2019-08"},
+        {"manual_revision_date_month_only": None},
+        {"manual_revision_stamps": None},
+        {"manual_revision_stamps": ["Rev. 7/2019", "8/2019"]},
+    ],
+)
+def test_dates_that_do_not_follow_from_the_stamps_are_refused(
+    tmp_path: Path, wrong: dict[str, Any]
+) -> None:
+    builder.build(**_predecessor(tmp_path))
+    rows, _items = builder._read(tmp_path / "old", builder.OLD)
+    changed, _items = builder._read(tmp_path / "new", builder.NEW)
+    metadata = next(r for r in changed if r["citation_path"].endswith("/703.000"))["metadata"]
+    assert metadata["manual_revision_date"] == "2019-08-01"
+    for key, value in wrong.items():
+        if value is None:
+            del metadata[key]
+        else:
+            metadata[key] = value
+    with pytest.raises(ValueError, match="703.000: the dates do not follow from the printed"):
+        builder.compare(rows, changed)
+
+
+def test_a_stamp_of_the_month_of_the_capture_is_accepted(tmp_path: Path) -> None:
+    # The capture is of June 27, 2026, so the date, July 1, 2026, is after it.
+    lines = _page("6/2026 | Page | 703.000", "703.000 Overview", "Text.")
+    assert builder.build(**{**_predecessor(tmp_path / "a", lines), "pages": {"703": 1}}) == {
+        "dated": 1,
+        "no stamp": 3,
+    }
+    lines = _page("7/2026 | Page | 703.000", "703.000 Overview", "Text.")
+    with pytest.raises(ValueError, match="703.000: revised after its capture"):
+        builder.build(**{**_predecessor(tmp_path / "b", lines), "pages": {"703": 1}})
 
 
 def test_a_page_that_neither_pattern_matches_fails_the_page_count(tmp_path: Path) -> None:
@@ -221,7 +283,7 @@ def test_a_page_that_neither_pattern_matches_fails_the_page_count(tmp_path: Path
     ]
     # The reader gives the section the month of the page before it, without an error.
     last = _blocks([*LINES, *unseen])[-1].metadata
-    assert (last["section_label"], last["manual_revision_date"]) == ("703.050", "2022-01-01")
+    assert (last["section_label"], last["manual_revision_date"]) == ("703.050", "2022-02-01")
 
     arguments = {**_predecessor(tmp_path, [*LINES, *unseen]), "pages": {"703": 8}}
     with pytest.raises(ValueError, match=r"sees pages \{'703': 7\}, the files have \{'703': 8\}"):
@@ -265,14 +327,18 @@ def test_the_build_has_no_network(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     assert socket.socket.connect is connect
 
 
-def test_a_document_date_cannot_stand_beside_page_stamps() -> None:
+@pytest.mark.parametrize(
+    "document_date",
+    [{"manual_revision_date": "2026-01-01"}, {"manual_revision_date_month_only": "2025-12"}],
+)
+def test_a_document_date_cannot_stand_beside_page_stamps(document_date: dict[str, str]) -> None:
     source = OfficialDocumentSource(
         source_id="703",
         jurisdiction="us-ma",
         document_class="regulation",
         title="703",
         source_url="https://example.test/703",
-        metadata={"manual_revision_date": "2026-01-01"},
+        metadata=document_date,
         extraction=STAMPED,
     )
     with pytest.raises(ValueError, match="page_revision_stamp and manual_revision_date"):

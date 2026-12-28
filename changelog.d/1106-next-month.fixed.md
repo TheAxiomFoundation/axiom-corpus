@@ -1,0 +1,1 @@
+`page_revision_stamp` now gives a month without a day the agreed form: `metadata.manual_revision_date` is the first day of the next month and `metadata.manual_revision_date_month_only` is the printed month (`3/2018` becomes `2018-04-01` with `2018-03`). The printed stamps do not change. No published scope uses the option.

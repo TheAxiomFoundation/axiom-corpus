@@ -696,9 +696,11 @@ of the pages that hold its text. `page_start_pattern` matches the first line of 
 header, `stamp_line_pattern` the last one, with the month and year in a `stamp` group.
 
 - `metadata.manual_revision_stamps` lists the stamps as printed, in page order.
-- `metadata.manual_revision_date` is the first day of the month (`3/2018` becomes
-  `2018-03-01`). It is left out when the pages have different months. It is the date
-  of the page, not evidence that a rule began then.
+- `metadata.manual_revision_date` is the first day of the *next* month (`3/2018` becomes
+  `2018-04-01`), because the stamp prints no day.
+- `metadata.manual_revision_date_month_only` is the printed month (`2018-03`).
+- Both fields are left out when the pages have different months. The day says only that
+  this version of the text existed by then. It does not show when the rule began.
 - A page header without a stamp, a year outside 1900 to 2099, or a stamp or text
   outside a page stops the extraction.
 - A page whose header neither pattern matches is not seen: its text takes the stamp of
