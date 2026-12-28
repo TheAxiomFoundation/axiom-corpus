@@ -18,9 +18,9 @@ printed day on all rows of the section, as ``expression_date`` and as
 - ``metadata.manual_revision_date`` where it says "revised" and nothing more.
 
 Arizona's dated rows also had a note of the capture in ``metadata.effective_date_note``, for
-example "Page says last revised 11/09/2026 at capture". An encoder takes any text in that
-field for an effective date, and then refuses the revision date. The note moves, word for
-word, to ``metadata.page_date_check_note``.
+example "Page says last revised 11/09/2026 at capture". With axiom-encode#3006,
+an encoder takes a day in that field for an effective date, and then refuses the revision
+date. The note moves, word for word, to ``metadata.page_date_check_note``.
 
 ``NO_DATE`` names each section that gets no date, with the reason; the build stops
 at any other section without one clear line. The rows with a landed RuleSpec
