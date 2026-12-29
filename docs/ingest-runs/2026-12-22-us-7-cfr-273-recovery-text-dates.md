@@ -46,7 +46,6 @@ subparts E, F and H, which have no text, parts 246, 247, 435 and 457, and the ol
   11 days, and found the same dates.
 - On 2026-12-29 the script was run again on the code of main: all 21 files equal the lock.
 - The stored eCFR files of 2026-04-29 and 2026-07-13 hold the same words in all 32 sections of the part.
-
 - A second reader of this branch computed all 1,115 values again from the history file with own code: no difference.
 
 ## Limits
