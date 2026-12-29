@@ -21,8 +21,8 @@ successor holds a copy.
 ## Result
 
 `us/regulation/2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates`:
-2,168 rows, 1,115 of them dated. These are all rows of part 273 with text in the scope. The other rows are parts 246, 247, 435 and 457
-and the older recovery rows; they do not change.
+2,168 rows, 1,115 of them dated. These are all rows of part 273 with text in the scope. The other rows are 273.19, 273.22 and
+subparts E, F and H, which have no text, parts 246, 247, 435 and 457, and the older recovery rows; they do not change.
 
 | First day of the unchanged text | Rows |
 | --- | ---: |
@@ -47,10 +47,13 @@ and the older recovery rows; they do not change.
 - On 2026-12-29 the script was run again on the code of main: all 21 files equal the lock.
 - The stored eCFR files of 2026-04-29 and 2026-07-13 hold the same words in all 32 sections of the part.
 
+- A second reader of this branch computed all 1,115 values again from the history file with own code: no difference.
+
 ## Limits
 
 - The field proves that the text stood, not that it was the law. Public Law 119-21 changed SNAP on 2025-07-04, and eCFR shows no
   change of part 273 since 2025-01-17: a statute can override a text that did not change.
-- axiom-encode takes no start from the field where the paragraph, its heading or the text above it prints a date. In the
-  paragraphs named above these are 273.11(m), 273.16(b)(8) and 273.16(b)(9), and 273.16(b) read as one unit.
+- axiom-encode takes no start from the field where the paragraph, its heading or the text above it prints a date. Of
+  273.1(b)(7), 273.11(m), 273.11(n) and 273.16(b) these are 273.11(m), 273.16(b)(8) and 273.16(b)(9), and 273.16(b) read as one
+  unit.
 - The 57 misplaced rows of axiom-corpus#1130 (parts 246, 247 and 435) are in this scope and stay as they are.

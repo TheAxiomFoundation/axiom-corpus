@@ -377,7 +377,7 @@ def part_273() -> dict[str, dict[str, Any] | None]:
 
 
 @pytest.fixture(scope="module")
-def small_scope() -> tuple[list[Any], ParagraphIdEvidence, TextHistory]:
+def one_scope() -> tuple[list[Any], ParagraphIdEvidence, TextHistory]:
     """The rows, evidence and history of the scope."""
     version = build.SOURCE_VERSIONS[0]
     return (
@@ -388,9 +388,9 @@ def small_scope() -> tuple[list[Any], ParagraphIdEvidence, TextHistory]:
 
 
 def test_a_row_that_is_not_its_evidence_stops_the_build(
-    small_scope: tuple[list[Any], ParagraphIdEvidence, TextHistory],
+    one_scope: tuple[list[Any], ParagraphIdEvidence, TextHistory],
 ) -> None:
-    rows, evidence, history = small_scope
+    rows, evidence, history = one_scope
     at = next(i for i, row in enumerate(rows) if is_ecfr_paragraph_row(row))
     edited = [*rows]
     edited[at] = dataclasses.replace(rows[at], body=f"{rows[at].body} More.")
@@ -413,9 +413,9 @@ def test_a_row_that_is_not_its_evidence_stops_the_build(
 
 
 def test_a_dated_scope_can_be_an_input_and_a_section_date_does_not_leak(
-    small_scope: tuple[list[Any], ParagraphIdEvidence, TextHistory],
+    one_scope: tuple[list[Any], ParagraphIdEvidence, TextHistory],
 ) -> None:
-    rows, evidence, history = small_scope
+    rows, evidence, history = one_scope
     dates = build.text_dates(rows, evidence, history)
     dated = [
         dataclasses.replace(row, metadata={**(row.metadata or {}), FIELD: value})
