@@ -62,13 +62,13 @@ none for the amendments of 2025.
   (k)(4)(A) and (B), (o)(4)(A)(ii) and (C), and (o)(7). The act prints no effective date for them. Rows of the
   act with a start day are separate work. They make the encoder offer the act as context for every title 7
   provision of the consolidated scope, and so 23 landed rules whose text didn't change would have to be made again.
-- Until then, nothing in the corpus stops a rule on one of these units from starting on the day on which the file was
-  captured, June 26, 2026, which is later than the change: (e)(6)(E), (k)(4)(A) and (B), (o)(4)(A), its (ii), (o)(4)(C),
-  and (o)(7)(A), (B), (C) and (E). **Hold these units by name.** For (k)(4)(B) and (o)(4)(A)(ii) this is new, because
+- Until then, nothing in the corpus stops a rule on one of these units from starting on June 26, 2026, the day through
+  which the file is current (release point 119-100). That is later than the change: (e)(6)(E), (k)(4)(A) and (B),
+  (o)(4)(A), its (ii), (o)(4)(C), and (o)(7)(A), (B), (C) and (E). **Hold these units by name.** For (k)(4)(B) and (o)(4)(A)(ii) this is new, because
   the encoder couldn't read them before. The others could take that day already.
 - (e)(6)(A), (C)(i) to (iii), (C)(iv)(II) and (III), (o)(4)(A)(i) and (B), and (o)(6)(B), (G) and (I) can start a rule
-  on the capture day too. An earlier start needs a reviewed record.
+  on that day too. An earlier start needs a reviewed record.
 - (e)(6)(B), (e)(6)(C) and its (iv) and (iv)(I), (e)(6)(D), (o)(7)(D) and the rest of (o)(6) print years or days in
-  the text, and the encoder reads a date in (C)(iv)(IV) too, so the capture day is barred for them. The encoder
+  the text, and the encoder reads a date in (C)(iv)(IV) too, so June 26, 2026 is barred for them. The encoder
   accepts a day that the text prints, also where it is no start: December 31, 2028 in (o)(7)(D) is the last day of
   an exemption. A rule on these units needs a reviewed record of its start.
