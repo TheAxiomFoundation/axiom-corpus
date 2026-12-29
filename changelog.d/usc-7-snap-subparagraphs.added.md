@@ -1,0 +1,1 @@
+Added a scope with the units below five SNAP paragraphs as rows of their own: 7 U.S.C. 2014(e)(6) and (k)(4) and 2015(o)(4), (6) and (7), 35 rows with the clauses of 2014(e)(6)(C) and 2015(o)(4)(A) and the subclauses of 2014(e)(6)(C)(iv). It repeats no row of the scope that holds the paragraphs.
