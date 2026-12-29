@@ -435,7 +435,7 @@ def test_part_273_dates(part_273: dict[str, dict[str, Any] | None]) -> None:
     dates = {path: value["date"] for path, value in part_273.items() if value}
     assert max(dates.values()) == "2022-12-06"
     assert Counter(path.split("/")[4] for path in dates).keys() == SECTIONS
-    # 84 FR 15083 revised 273.1(b)(7) and 82 FR 2010 renamed the program in 273.16(b)(5).
+    # 84 FR 15083, effective June 14, 2019, amended 273.1(b)(7).
     assert dates["us/regulation/7/273/1/b/7/ii"] == "2019-06-14"
     assert dates["us/regulation/7/273/16/b/5"] == "2017-05-08"
     # eCFR's history begins on 2017-01-01: the text can be older.

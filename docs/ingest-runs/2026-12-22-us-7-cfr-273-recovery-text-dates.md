@@ -6,8 +6,7 @@ Built 2026-12-22. Cut out of axiom-corpus#1115 on 2026-12-29: that pull request 
 ## Why
 
 These rows carry one date, the day of the capture (2026-07-13). A rule encoded from a paragraph that states no date could not
-start before August 1, 2026, so 273.1(b)(7) (ineligible household members) and 273.16(b) (disqualification penalties) had no
-rule for October 2025 to July 2026.
+start before that day, for example from 273.1(b)(7) (ineligible household members) or 273.16(b) (disqualification penalties).
 
 ## Source
 
@@ -46,7 +45,7 @@ and the older recovery rows; they do not change.
 - An independent review of #1115 computed all dates again with its own parsers, from the renderer pages and from eCFR's XML of
   11 days, and found the same dates.
 - On 2026-12-29 the script was run again on the code of main: all 21 files equal the lock.
-- On 2026-12-29 the stored eCFR files of 2026-04-29 and 2026-07-13 were compared: the paragraphs of all 32 sections are equal.
+- The stored eCFR files of 2026-04-29 and 2026-07-13 hold the same words in all 32 sections of the part.
 
 ## Limits
 
