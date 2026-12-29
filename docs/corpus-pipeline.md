@@ -782,6 +782,72 @@ link `6` beside it reads `1456`, unless the link is raised by a tag or a style o
 The option changes stored rows, so use it only for a new scope. Compare the numbers of the
 rows with the page before you sign.
 
+### Tables of web pages (`html_table_rows`, `html_underlined_selectors`)
+
+For a new scope that needs a chart's columns or a printed underline, set either
+option or both on the document. Both are off by default. They change a stored row's
+text and hash. Never enable them on a document a signed file already cites by hash.
+Its owner must handle that change separately. No existing manifest enables them.
+
+```yaml
+extraction:
+  html_table_rows: true
+  html_underlined_selectors: span.poms-underline
+```
+
+A table stands between paragraph breaks, even in a list item. Captions and other
+text outside the cells come first. A bar separates columns, including empty and
+missing cells. Equal texts in neighbouring places can be one cell spanning them.
+A single cell spanning the width reads once without bars. Empty rows disappear.
+
+For example, the two lines of the payment name and the leading blank above X
+keep their places in RS 02505.030.
+
+```text
+Advances Against Commissions // Services in current year |  | // X |
+```
+
+A break or a block edge ends a line. Empty inner blocks count until the last
+text. Only equally long lists of numbers in at least two populated cells pair
+line by line. No header, mark or span may take part. Here are two lines from
+RS 00640.075.
+
+```text
+1951 - 1954 | 900
+1955 - 1958 | 1,050
+```
+
+Lists of words never pair. Two conditions side by side can apply independently.
+When several cells have multiple lines, or a multiline cell contains underlining,
+` // ` shows the breaks. Otherwise spaces join the lines, as they always do in
+all-header rows. Raised text without letters reads as `[raised: 1]`.
+
+Underlining takes a CSS selector or a list. Each matched line with a letter or
+digit is marked once, also outside tables except in headings. Empty entry lines
+stay unmarked. The denominator in RS 00615.301 stays below the numerator.
+
+```text
+[underlined: $987.60 x 37 x 57 x .01] // 124 | = $168.00 (rounded up)
+$987.60 - $168.00 | = $819.60 payable
+```
+
+Use only with HTML or HTML from JSON. Both options exclude WebWorks,
+`html_br_breaks`, `html_text_selector`, labeled sections, anchor ranges,
+JSON records, source-only JSON and `json_html_as_single_block`.
+Literal `[underlined:` conflicts with underline marking, and so does underlined
+text in or beside a `pre`, whose line breaks it would lose. Table mode refuses
+literal bars and ` // ` in cells, bars in a caption or other text outside the
+cells, cells outside a row, nested tables, nested rows or cells, spans outside
+1–999, overlaps, spans crossing a row group or table end, footer rows before body
+rows or before a second footer, a header after other rows, and hidden or dropped
+cells, rows or row groups. A whole table can be dropped, and a hidden table still
+reads. The content root must be outside the table. Tables in headings or
+preformatted text and any table missed by the reader stop extraction.
+
+When you turn an option on, compare the rows with the page. Look at cells that hold
+a list with a break inside an item (it gets a ` // ` of its own), a footnote number
+inside an underline (it has no mark of its own) or a `pre` (its lines are joined).
+
 ### Dates in Excel files
 
 A date cell of an `.xls` or `.xlsx` workbook reads as `2025-02-01T00:00:00`, whether the
