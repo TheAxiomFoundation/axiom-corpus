@@ -1,0 +1,38 @@
+{
+  "manifest": "manifests/us-sc-manual-snap-manual-section-7-3-sponsored.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-manual-section-7-3-sponsored",
+    "--manifest",
+    "manifests/us-sc-manual-snap-manual-section-7-3-sponsored.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-manual-section-7-3-sponsored-us-sc.md",
+  "documents": {
+    "sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10": "us-sc/manual/dss/snap-policy-manual--sections-2026-10/chapter-7/7-3"
+  },
+  "scope": "us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored",
+  "rows": 2,
+  "provisions_sha256": "70bc039b4175abe5a616edbd8cafea55853e8dc36d884b04a381d27013e2a12b",
+  "inventory_sha256": "8d03fbc8722aad1866a615821b9f28e3c54998e2c97737bf63111a87355c4bd2",
+  "coverage_sha256": "8ca42e6f9d3e7003e09661015ce3216b8115c59a4c8e0359454c85638d1954b0",
+  "expect": {
+    "sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10": {
+      "3": [
+        "A sponsored non-citizen is a non-citizen for whom a person (the sponsor) has executed an Affidavit of Support Under Section 213A of the INA (USCIS Form I-864) on behalf of the non-citizen or Contract Between Sponsor and Household Member (USCIS I-864A). Deeming of sponsor’s income and resources Only in the event",
+        "until the non-citizen gains U. S. citizenship, has worked or can receive credit for 40 qualifying quarters of work",
+        "(if he or she has executed USCIS Form I–864 or I–864A) deemed as that of the eligible sponsored non-citizen",
+        "(A) A 20 % earned income amount for that portion of the income determined as earned income of the sponsor and the sponsor's spouse; and (B) An amount equal to the Program's monthly gross income eligibility limit",
+        "of the sponsor and sponsor's spouse, reduced by $1,500.",
+        "the Agency must divide the income and resources, where applicable, deemed under the provisions of this sections by the number of such sponsored non-citizens.",
+        "does not exceed 130 percent of the poverty income guideline for the household's size.",
+        "Each indigence determination is renewable for additional 12-month periods; NOTE: The Agency must notify",
+        "for 12 months after the Agency determines that the battering is substantially connected to the need for benefits, and the battered individual does not live with the batterer.",
+        "(F) A sponsored non-citizen child under 18 years of age of a sponsored non-citizen. (G) A citizen child under age 18 of a sponsored non-citizen. Eligible sponsored non-citizen’s responsibilities",
+        "Awaiting verification Until the non-citizen provides information or verification required to calculate deemed income and resources, the sponsored non-citizen is ineligible.",
+        "If the same sponsor is responsible for the entire household, the entire household is ineligible until such time as the household provides the needed sponsor information or verification.",
+        "in accordance with the provisions of Section 5.5 Responsibility for Obtaining Verification."
+      ]
+    }
+  }
+}

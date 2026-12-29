@@ -1,0 +1,213 @@
+version: 2026-12-26-snap-fy2027-state-rules
+documents:
+- source_id: us-oh-oac-5101-4-2-02--edition-2024-10
+  jurisdiction: us-oh
+  document_class: regulation
+  citation_path: us-oh/regulation/agency-5101-4/chapter-5101-4-2/rule-5101-4-2-02--edition-2024-10
+  title: "Ohio Administrative Code 5101:4-2-02, Food assistance: categorically eligible assistance groups (October 2024 edition)"
+  source_url: https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20241001.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2024-10-01'
+  local_path: ../data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-2-02--edition-2024-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: "^Rule 5101:4-2-02 (?P<label>Food assistance: categorically eligible assistance groups)\\.$"
+    section_citation_suffix_replacements:
+      "Food assistance: categorically eligible assistance groups": text
+    # Each printed paragraph is one here: the numbered ones, and those without a number by their first words.
+    paragraph_start_pattern: "^(\\((\\d|[a-z]|[A-H])\\) |An OWF or SSI recipient is any person:|An assistance group with gross income |Categorically eligible assistance groups are |An assistance group is considered to have |When an assistance group is approved for )"
+    drop_line_patterns:
+    - '^Ohio Administrative Code$'
+    - '^Effective: October 1, 2024$'
+    - '^Page \d$'
+  metadata:
+    primary_source: true
+    source_authority: "Ohio Department of Job and Family Services"
+    official_publisher: "Ohio Laws and Administrative Rules, Legislative Service Commission"
+    program: "SNAP"
+    contains_snap_policy: true
+    source_discovery_group: "us-oh/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    document_subtype: "administrative_rule"
+    rule_number: "5101:4-2-02"
+    edition: "Effective: October 1, 2024"
+    effective_start: "2024-10-01"
+    effective_start_note: "Printed at the head of the first page: 'Effective: October 1, 2024'. The line isn't in the text of the row"
+    source_sha256: "67b4b0babfd95d37e294433bc5220aacb65ad2346b5512700c68e3d7dcf84afe"
+    left_out: "the seal and the words 'AUTHENTICATED, OHIO LEGISLATIVE SERVICE COMMISSION DOCUMENT #318573' at the head of each page (a picture), 'Ohio Administrative Code', 'Rule 5101:4-2-02' and 'Effective: October 1, 2024' at the head of page 1, and the page numbers"
+    caveat: "As printed. This text was in force until the edition of November 1, 2026 replaced it (rule-5101-4-2-02--edition-2026-11 in this scope); that page lists 10/1/2024 as the last prior effective date, so no other edition stands between them. The PDF itself prints no last day. The words are those of the held copy of July 16, 2026, but for one: (C)(1) prints 'one hundred and thirty per cent' here, and the State's web page left out 'and'. (D)(1)(d) names rule 5101:4-3-20; the edition of November 2026 names 5101:4-3-13 there. (D)(2)(b) names 5101:4-3-11.1, 5101:4-3-19 and 5101:4-3-09; that edition names 5101:4-3-12 and 5101:4-3-09. The amounts for the 200 percent limit from October 1, 2026 are in the letter for that year, us-oh/guidance/odjfs/fact/112/gross-income-standards-200; it has none for earlier months. Slip: (G)(2) 'a potentially categorical eligible assistance group'. Left out: the seal and the words 'AUTHENTICATED, OHIO LEGISLATIVE SERVICE COMMISSION DOCUMENT #318573' at the head of each page (a picture), 'Ohio Administrative Code', 'Rule 5101:4-2-02' and 'Effective: October 1, 2024' at the head of page 1, and the page numbers"
+    variant: "edition-2024-10"
+    canonical_citation_path: "us-oh/regulation/agency-5101-4/chapter-5101-4-2/rule-5101-4-2-02"
+- source_id: us-oh-oac-5101-4-2-02--edition-2026-11
+  jurisdiction: us-oh
+  document_class: regulation
+  citation_path: us-oh/regulation/agency-5101-4/chapter-5101-4-2/rule-5101-4-2-02--edition-2026-11
+  title: "Ohio Administrative Code 5101:4-2-02, Food assistance: categorically eligible assistance groups (November 2026 edition)"
+  source_url: https://codes.ohio.gov/ohio-administrative-code/rule-5101:4-2-02
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-2-02--edition-2026-11.html
+  extraction:
+    # The rule's title line opens the row, and the site's line "Last updated" ends it.
+    segmentation: labeled_sections
+    html_content_selector:
+    - section.laws-header > h1
+    - section.laws-body
+    section_heading_pattern: "^Rule (?P<label>5101:4-2-02) \\| (?P<heading>Food assistance: categorically eligible assistance groups)\\.$"
+    section_label_replacements:
+      "5101:4-2-02": text
+    stop_text_pattern: '^Last updated '
+  metadata:
+    primary_source: true
+    source_authority: "Ohio Department of Job and Family Services"
+    official_publisher: "Ohio Laws and Administrative Rules, Legislative Service Commission"
+    program: "SNAP"
+    contains_snap_policy: true
+    source_discovery_group: "us-oh/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    document_subtype: "administrative_rule"
+    rule_number: "5101:4-2-02"
+    edition: "Effective: November 1, 2026"
+    effective_start: "2026-11-01"
+    effective_start_note: "Printed at the head of the page: 'Effective: November 1, 2026'. The line isn't in the text of the row"
+    promulgated_under: "111.15"
+    authorized_by: "5101.54"
+    amplifies: "329.04, 329.042, 5101.54"
+    five_year_review_date: "11/1/2031"
+    prior_effective_dates: "1/16/1987 (Emer.), 4/6/1987, 1/1/1988 (Emer.), 2/26/1988, 1/5/1990 (Emer.), 3/22/1990, 1/1/1991, 7/1/1992, 8/1/1992 (Emer.), 10/30/1992, 5/1/1995, 8/1/1995 (Emer.), 10/13/1995, 2/1/1997 (Emer.), 4/13/1997, 5/2/1998, 7/15/1999, 10/9/2000, 9/30/2001 (Emer.), 11/16/2001, 7/1/2003 (Emer.), 7/10/2003, 12/1/2004, 11/1/2008, 3/1/2010, 3/1/2011, 2/1/2013, 6/1/2015, 9/1/2021, 10/1/2024"
+    source_sha256: "955b2f95488827f2c37cc4e9853b72f4790ca39eaf0352b4463182428f880aef"
+    left_out: "the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    caveat: "As printed. This edition counts from November 1, 2026; for October 2026 take the edition of October 1, 2024 (rule-5101-4-2-02--edition-2024-10 in this scope). Against that one: 'AG' for assistance group; (D)(1)(d) says 'able-bodied adults (ABA)' instead of 'able-bodied adults without dependents' and names rule 5101:4-3-13 instead of 5101:4-3-20; (D)(2)(b) names 5101:4-3-12 and 5101:4-3-09 instead of 5101:4-3-11.1, 5101:4-3-19 and 5101:4-3-09; (E) points to the whole of rule 5101:4-4-39 instead of its paragraphs (A) and (B); (G)(3) gives form JFS 07200 its new name; the limit of two hundred per cent, the three waived factors and the other exceptions are the same. Slips: (B)(2)(c) 'An ineligible member of the AG ... are not to be included', (G)(2) 'a potentially categorical eligible AG'. Left out: the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    variant: "edition-2026-11"
+    canonical_citation_path: "us-oh/regulation/agency-5101-4/chapter-5101-4-2/rule-5101-4-2-02"
+- source_id: us-oh-oac-5101-4-4-23--edition-2026-04
+  jurisdiction: us-oh
+  document_class: regulation
+  citation_path: us-oh/regulation/agency-5101-4/chapter-5101-4-4/rule-5101-4-4-23--edition-2026-04
+  title: "Ohio Administrative Code 5101:4-4-23, Deductions from income (April 2026 edition)"
+  source_url: https://codes.ohio.gov/ohio-administrative-code/rule-5101:4-4-23
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-4-23--edition-2026-04.html
+  extraction:
+    # The rule's title line opens the row, and the site's line "Last updated" ends it.
+    segmentation: labeled_sections
+    html_content_selector:
+    - section.laws-header > h1
+    - section.laws-body
+    section_heading_pattern: "^Rule (?P<label>5101:4-4-23) \\| (?P<heading>Deductions from income)\\.$"
+    section_label_replacements:
+      "5101:4-4-23": text
+    stop_text_pattern: '^Last updated '
+  metadata:
+    primary_source: true
+    source_authority: "Ohio Department of Job and Family Services"
+    official_publisher: "Ohio Laws and Administrative Rules, Legislative Service Commission"
+    program: "SNAP"
+    contains_snap_policy: true
+    source_discovery_group: "us-oh/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    document_subtype: "administrative_rule"
+    rule_number: "5101:4-4-23"
+    edition: "Effective: April 1, 2026"
+    effective_start: "2026-04-01"
+    effective_start_note: "Printed at the head of the page: 'Effective: April 1, 2026'. The line isn't in the text of the row"
+    promulgated_under: "111.15"
+    authorized_by: "5101.54"
+    amplifies: "5101.54"
+    five_year_review_date: "3/1/2030"
+    prior_effective_dates: "6/2/1980, 4/1/1981, 6/1/1981, 10/1/1981, 1/22/1982, 2/1/1982, 5/1/1982, 1/1/1983, 5/20/1983, 9/24/1983 (Temp.), 11/11/1983, 2/1/1984 (Temp.), 4/1/1984, 10/1/1984 (Emer.), 11/17/1984, 8/16/1985 (Emer.), 11/1/1985 (Emer.), 1/1/1986, 5/1/1986 (Emer.), 6/15/1986 (Emer.), 8/1/1986 (Emer.), 10/30/1986, 4/10/1987 (Emer.), 6/22/1987, 8/1/1987 (Emer.), 10/25/1987, 10/29/1987 (Emer.), 1/22/1988, 9/1/1988 (Emer.), 11/28/1988, 10/1/1989 (Emer.), 12/21/1989, 1/5/1990 (Emer.), 3/22/1990, 10/1/1990 (Emer.), 11/8/1990, 7/1/1991, 10/1/1991 (Emer.), 12/20/1991, 8/1/1992 (Emer.), 10/1/1992 (Emer.), 10/30/1992, 10/1/1993, 11/15/1993, 7/1/1994, 9/1/1994 (Emer.), 10/1/1994, 12/1/1994 (Emer.), 1/1/1995, 5/1/1995, 10/1/1995 (Emer.), 10/31/1995, 12/15/1995, 2/1/1996 (Emer.), 3/14/1996, 9/22/1996 (Emer.), 10/1/1996 (Emer.), 12/21/1996, 1/1/1997 (Emer.), 3/23/1997, 4/1/1997 (Emer.), 6/6/1997, 10/1/1997 (Emer.), 11/20/1997, 3/1/1998 (Emer.), 6/1/1998, 10/1/1998 (Emer.), 12/31/1998, 10/1/1999 (Emer.), 12/16/1999, 10/1/2000 (Emer.), 12/10/2000, 3/1/2001 (Emer.), 6/1/2001 (Emer.), 10/1/2001 (Emer.), 12/13/2001, 10/1/2002 (Emer.), 11/11/2002, 10/1/2003 (Emer.), 12/11/2003, 10/1/2004 (Emer.), 12/6/2004, 10/1/2005 (Emer.), 12/22/2005, 10/1/2006 (Emer.), 11/23/2006, 10/1/2007 (Emer.), 10/29/2007, 10/1/2008 (Emer.), 12/18/2008, 5/1/2009, 7/1/2013, 9/1/2014, 3/1/2017, 1/1/2018, 7/1/2019, 12/1/2019, 3/1/2025"
+    source_sha256: "0fd815de5e17108d748b2f493d043837d6ea300a520b811893d64f1c38b86099"
+    left_out: "the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    caveat: "As printed, the same words as the held copy of July 16, 2026, whose row writes this day only in words (effective_date) and has the day of that copy as its row day. The rule gives no amount for the standard deduction, the shelter maximum, the homeless shelter deduction and the utility allowances; it sends to the yearly letter (FACT 112 for October 2026, us-oh/guidance/odjfs/fact/112). What the letter calls 'Single Telephone Allowance' is the 'Standard telephone allowance' of (A)(7)(d) here. '(12/2018)', '(5/2017)' and '(02/2014)' stand behind citations of federal laws; the rule doesn't explain them. Under (A)(7)(a)(iv) the marks (a) to (c) are a level below (iv) and not the types (a) to (d) of (A)(7). (A)(3)(a) lists who may have the medical deduction, but its (iv) names people who may not. Slips: '7 C.F.R 273.9' in (A)(2); 'the the attendant's meals' in (A)(3)(b)(xi); the bracket before '42 U.S.C. 618' in (A)(4) isn't closed; 'for the SSI benefits are paid' in (A)(5)(c); 'an utility allowance' in (A)(5)(d)(iii); 'does not to assist' in (A)(5)(d)(v); 'is entitled a utility allowance' in (A)(7); 'an other similar' in (A)(7)(a)(iv). Left out: the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    variant: "edition-2026-04"
+    canonical_citation_path: "us-oh/regulation/agency-5101-4/chapter-5101-4-4/rule-5101-4-4-23"
+- source_id: us-oh-oac-5101-4-4-27--edition-2026-05
+  jurisdiction: us-oh
+  document_class: regulation
+  citation_path: us-oh/regulation/agency-5101-4/chapter-5101-4-4/rule-5101-4-4-27--edition-2026-05
+  title: "Ohio Administrative Code 5101:4-4-27, Food assistance: determining monthly food assistance benefits (May 2026 edition)"
+  source_url: https://codes.ohio.gov/ohio-administrative-code/rule-5101:4-4-27
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-05-01'
+  local_path: ../data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-4-27--edition-2026-05.html
+  extraction:
+    # The rule's title line opens the row, and the site's line "Last updated" ends it.
+    segmentation: labeled_sections
+    html_content_selector:
+    - section.laws-header > h1
+    - section.laws-body
+    section_heading_pattern: "^Rule (?P<label>5101:4-4-27) \\| (?P<heading>Food assistance: determining monthly food assistance benefits)\\.$"
+    section_label_replacements:
+      "5101:4-4-27": text
+    stop_text_pattern: '^Last updated '
+  metadata:
+    primary_source: true
+    source_authority: "Ohio Department of Job and Family Services"
+    official_publisher: "Ohio Laws and Administrative Rules, Legislative Service Commission"
+    program: "SNAP"
+    contains_snap_policy: true
+    source_discovery_group: "us-oh/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    document_subtype: "administrative_rule"
+    rule_number: "5101:4-4-27"
+    edition: "Effective: May 1, 2026"
+    effective_start: "2026-05-01"
+    effective_start_note: "Printed at the head of the page: 'Effective: May 1, 2026'. The line isn't in the text of the row"
+    promulgated_under: "111.15"
+    authorized_by: "5101.54"
+    amplifies: "329.04, 329.042, 5101.54"
+    five_year_review_date: "5/1/2031"
+    prior_effective_dates: "6/2/1980, 10/1/1981, 5/1/1982, 10/1/1982, 6/1/1983, 11/1/1983 (Temp.), 12/22/1983, 8/20/1986 (Emer.), 11/15/1986, 1/16/1987 (Emer.), 4/6/1987, 5/1/1989 (Emer.), 7/17/1989, 1/5/1990 (Emer.), 3/22/1990, 7/1/1992, 8/1/1992 (Emer.), 10/30/1992, 2/1/1993, 9/1/1994, 8/1/1995 (Emer.), 10/13/1995, 9/22/1996 (Emer.), 12/21/1996, 4/1/1997 (Emer.), 6/6/1997, 2/2/1998, 9/28/1998, 5/1/1999, 6/1/2001 (Emer.), 8/27/2001, 12/1/2004, 3/1/2010, 6/1/2015, 2/1/2021"
+    source_sha256: "cd918bbe69e8961636210d15c4557ce2aadedacf0be81fd2076b1ba9588b3dc3"
+    left_out: "the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    caveat: "As printed, the same words as the held copy of July 16, 2026, whose row writes this day only in words (effective_date) and has the day of that copy as its row day. The rule gives no amount for the maximum allotment, the net income standard and the minimum benefit. For the tables of the first two it sends to the yearly letter; for the minimum benefit it names no source. FACT 112 has all three for October 2026 (us-oh/guidance/odjfs/fact/112). Slips: '(SNAP)_allotment' in (A), 'coupon/ EBT' in (A)(1)(b), 'the minimum benefitamount' in (A)(1)(d). Left out: the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    variant: "edition-2026-05"
+    canonical_citation_path: "us-oh/regulation/agency-5101-4/chapter-5101-4-4/rule-5101-4-4-27"
+- source_id: us-oh-oac-5101-4-4-31--edition-2026-04
+  jurisdiction: us-oh
+  document_class: regulation
+  citation_path: us-oh/regulation/agency-5101-4/chapter-5101-4-4/rule-5101-4-4-31--edition-2026-04
+  title: "Ohio Administrative Code 5101:4-4-31, Food assistance: anticipating income (April 2026 edition)"
+  source_url: https://codes.ohio.gov/ohio-administrative-code/rule-5101:4-4-31
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-4-31--edition-2026-04.html
+  extraction:
+    # The rule's title line opens the row, and the site's line "Last updated" ends it.
+    segmentation: labeled_sections
+    html_content_selector:
+    - section.laws-header > h1
+    - section.laws-body
+    section_heading_pattern: "^Rule (?P<label>5101:4-4-31) \\| (?P<heading>Food assistance: anticipating income)\\.$"
+    section_label_replacements:
+      "5101:4-4-31": text
+    stop_text_pattern: '^Last updated '
+  metadata:
+    primary_source: true
+    source_authority: "Ohio Department of Job and Family Services"
+    official_publisher: "Ohio Laws and Administrative Rules, Legislative Service Commission"
+    program: "SNAP"
+    contains_snap_policy: true
+    source_discovery_group: "us-oh/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    document_subtype: "administrative_rule"
+    rule_number: "5101:4-4-31"
+    edition: "Effective: April 1, 2026"
+    effective_start: "2026-04-01"
+    effective_start_note: "Printed at the head of the page: 'Effective: April 1, 2026'. The line isn't in the text of the row"
+    promulgated_under: "111.15"
+    authorized_by: "5101.54"
+    amplifies: "329.04, 329.042, 5101.54"
+    five_year_review_date: "4/1/2031"
+    prior_effective_dates: "6/2/1980, 1/1/1981, 6/1/1981, 6/18/1981, 4/14/1983, 6/17/1983, 12/25/1983 (Temp.), 3/1/1984, 12/31/1984 (Emer.), 4/1/1985, 5/1/1986 (Emer.), 8/1/1986 (Emer.), 10/1/1986, 1/16/1987, 4/6/1987, 8/1/1987 (Emer.), 10/25/1987, 12/25/1987, 7/20/1988 (Emer.), 10/16/1988, 5/1/1989 (Emer.), 7/17/1989, 10/1/1989 (Emer.), 10/1/1989, 12/21/1989, 5/1/1991 (Emer.), 6/1/1991, 8/1/1992 (Emer.), 10/31/1992, 9/1/1994, 12/1/1994, 8/1/1995 (Emer.), 8/1/1995, 10/31/1995, 7/1/1996, 9/22/1996 (Emer.), 12/1/1996, 4/1/1997 (Emer.), 6/6/1997, 9/28/1998, 5/1/1999, 6/1/2001 (Emer.), 8/27/2001, 6/1/2003 (Emer.), 6/16/2003, 11/1/2003, 5/22/2004, 10/1/2008 (Emer.), 12/18/2008, 9/1/2009, 6/1/2015, 7/1/2019, 2/1/2021, 8/1/2022, 10/1/2024"
+    source_sha256: "226715a9be0971ca9861a05701bc119c6a8b7908cba54e19f7897801f52aaad0"
+    left_out: "the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    caveat: "As printed, the same words as the held copy of July 16, 2026, whose row writes this day only in words (effective_date) and has the day of that copy as its row day. (I) and (P)(2)(b) each have an example beside their rules (one hundred dollars every other month; a cost in the fourth month of six). (U) points to rule 5101:4-4-39 for the monthly allotment, (V) to rule 5101:4-4-27 for the first month. (T) names steps (S)(4) to (S)(6) and (S)(8) for exact dollars and cents, not (S)(2). Slips: 'where the AG name is steadily employed' in (D), 'Wages held at the request of the employee is' in (F), 'the first twelve month' in (P)(3)(c), 'have it's net monthly income' in (Q)(1), 'Administrative code' in (Q)(1) and (2). Left out: the site's frame, the rule's number before the title and the lines 'Effective:' and 'Promulgated Under:' (they stand in rule_number, edition and promulgated_under), the lists under 'Supplemental Information' (they stand in the metadata), and the line 'Last updated' with a day and an hour (it stands nowhere else)"
+    variant: "edition-2026-04"
+    canonical_citation_path: "us-oh/regulation/agency-5101-4/chapter-5101-4-4/rule-5101-4-4-31"

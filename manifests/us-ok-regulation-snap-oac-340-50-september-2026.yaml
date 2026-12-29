@@ -1,0 +1,220 @@
+version: 2026-12-26-snap-oac-340-50-september-2026
+documents:
+- source_id: ok-oac-340-50-snap-rules--edition-2026-09
+  jurisdiction: us-ok
+  document_class: regulation
+  citation_path: us-ok/regulation/oac/340/50--edition-2026-09
+  title: "Oklahoma Administrative Code Title 340 Chapter 50 Supplemental Nutrition Assistance Program, twelve amended sections (September 2026 edition)"
+  source_url: https://rules.ok.gov/home
+  download_url: https://prod-ok-rules-api.tecuity.com/GetSegmentsByChapterNum?titleNum=340&chapterNum=50
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2026-09-15'
+  local_path: ../data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2026-09.json
+  extraction:
+    segmentation: records
+    json_record_text_field: text
+    json_record_text_is_html: true
+    # The page prints 'Definitions.', not 'Definitions .': pieces of one line are joined.
+    html_join_inline_text: true
+    json_record_label_field: sectionNum
+    json_record_heading_field: description
+    json_record_kind_field: name
+    json_record_status_field: statusName
+    json_record_exclude_statuses: [Revoked, Reserved]
+    json_record_include_labels:
+    - "340:50-7-31"
+    - "340:50-9-1"
+    - "340:50-9-5"
+    - "340:50-7-22"
+    - "340:50-7-29"
+    - "340:50-5-29"
+    - "340:50-5-86"
+    - "340:50-5-100"
+    - "340:50-3-3"
+    - "340:50-11-1"
+    - "340:50-11-5"
+    - "340:50-11-27"
+    json_record_metadata_fields:
+    - id
+    - parentId
+    - name
+    - titleNum
+    - chapterNum
+    - subChapterNum
+    - partNum
+    - sectionNum
+    - appendixNum
+    - description
+    - statusName
+    - segmentStatusId
+    - segmentTypeId
+    - recordStatus
+    - effectiveDate
+    - filingId
+    - hasEmergency
+    - segmentNotes
+  metadata:
+    primary_source: true
+    source_authority: "Oklahoma Department of Human Services"
+    official_publisher: "Oklahoma Secretary of State Office of Administrative Rules"
+    document_subtype: "administrative_code_sections"
+    program: "SNAP"
+    federal_program: "SNAP"
+    contains_snap_policy: true
+    rules_landing_page: "https://rules.ok.gov/home"
+    rules_api_url: "https://prod-ok-rules-api.tecuity.com/GetSegmentsByChapterNum?titleNum=340&chapterNum=50"
+    legacy_okdhs_chapter_url: "https://oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-50.html"
+    title_number: "340"
+    title_name: "Department of Human Services"
+    chapter_number: "50"
+    chapter_name: "Supplemental Nutrition Assistance Program"
+    source_discovery_group: "us-ok/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    edition: "Amended at 43 Ok Reg, Number 23, effective 9-15-26"
+    effective_start: "2026-09-15"
+    effective_start_note: "NOT printed in the text. The day is the State's own: the latest note in the history of each of the twelve sections (field segmentNotes of the same file, in the metadata of the row; the notes there don't always stand in the order of their days) says 'Amended at 43 Ok Reg, Number 23, effective 9-15-26', and the note's own field effectiveDate has the same day"
+    left_out: "the other records of the file: 205 records, 77 of them sections with text, of which this document takes 12"
+    source_sha256: "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122"
+    served_sha256: "0e5365d84fadc96500451224515c923f16a24996aebf70e885410fcc28e83ff4"
+    caveat: "As printed. The text of the row is the text of the section without its history note. The whole section stands in one line: the numbered paragraphs follow each other without a line break, as in the held rows. Six of the sections (5-29, 5-86, 5-100, 7-22, 7-29, 7-31) also carry the note 'effective 10-31-25 (emergency)'; that emergency text isn't in the file, so nothing here says which of these words applied before September 15, 2026. In 7-31(a)(6)(C)(i)(V) the second sentence lacks a verb. 7-29(c) lists '(1) through (11)', and (12), 'State-funded energy assistance', follows. 9-5 names 340:50-11-11 twice for the definition of categorical eligibility; the file has no such section, and the definition is in 340:50-11-111(b)(1). 9-5(j)(3) names 340:50-11-111(d) for households that aren't categorically eligible; that list is in (f) there. 7-31(a)(6) counts (6), the shelter deduction itself, among the deductions taken before it. 5-100(a)(1) cites 7 C.F.R. 273.4(k) for the screening; it is in 273.24(k). 5-100(a)(7) names (a)(2) through (a)(5) for countable months; (a)(2) is on the notice, and countable months begin at (a)(3). 'SSNAP' in 11-27 is the Simplified Supplemental Nutrition Assistance Program of 340:50-11-20 (same file, not in this scope), not SNAP in general. Slips, as printed: 3-3: '(1) through (8) in this subsection', 'Title I, X, or XIV, or XVI', 'per (b)(2) or (3) of this Section'; 5-29: 'Per 271.2 of Title 7'; 5-86: 'When a person: (A) is 16 or 17 years of age and is not the head of household or is attending school or enrolled in an employment training program on at least a half-time basis, is also exempt'; 5-100: 'her or her initial three-month time limit', 'In accord with 7 C.F.R. § 273.4(k), a screening', 'per (a)(2) through (a)(5) of this Section', 'is exempt from ABAWD work requirement', '65 years of age or older . (2)', 'denies the application . (2)', 'Title 1 of the Workforce Innovation'; 7-22: 'as part of a tax refund ; EITC', '(X) is income received by a member'; 7-29: '(1) through (11) of this subsection', '7 § C.F.R. § 273.9(d)(6)(iii)(F)', 'Department of Veteran's Affairs'; 7-31: 'Maximum Food Benefits Allotments', 'Allowable rent or mortgage costs for the (i) monthly', 'after the deductions listed in (1) through (6) of this subsection are allowed', 'OKDHS LIHEAP payment and prorated over the season the payment is intended to cover.'; 9-1: 'three or more members , the household', 'within the 30-calendar day.'; 9-5: '7 C.F.R. § 27312(a)(5)(vi)', 'OAC 340:50-11-11(b)(1)', 'OAC 340:50-7-1(a)(2) and 340:50-11-111(d)', '7 C.F. R. § 273.11(r)', '7 § C.F.R. 273.8', '7 § C.F.R. 273.15(k)'; 11-1: 'the household must (1) verify identity', 'register the applicant for work registration'; 11-27: 'one or more household members does not receive', 'TANF cash assistance . (2)', 'one of the actions described in (A) through (C) of this paragraph are taken', 'remains open . (3)'. Left out: the other records of the file: 205 records, 77 of them sections with text, of which this document takes 12"
+    variant: "edition-2026-09"
+    canonical_citation_path: "us-ok/regulation/oac/340/50"
+- source_id: ok-oac-340-50-snap-rules--edition-2021-09
+  jurisdiction: us-ok
+  document_class: regulation
+  citation_path: us-ok/regulation/oac/340/50--edition-2021-09
+  title: "Oklahoma Administrative Code Title 340 Chapter 50 Supplemental Nutrition Assistance Program, 340:50-7-1 Resources considered (September 2021 edition)"
+  source_url: https://rules.ok.gov/home
+  download_url: https://prod-ok-rules-api.tecuity.com/GetSegmentsByChapterNum?titleNum=340&chapterNum=50
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2021-09-15'
+  local_path: ../data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2021-09.json
+  extraction:
+    segmentation: records
+    json_record_text_field: text
+    json_record_text_is_html: true
+    # The page prints 'Definitions.', not 'Definitions .': pieces of one line are joined.
+    html_join_inline_text: true
+    json_record_label_field: sectionNum
+    json_record_heading_field: description
+    json_record_kind_field: name
+    json_record_status_field: statusName
+    json_record_exclude_statuses: [Revoked, Reserved]
+    json_record_include_labels:
+    - "340:50-7-1"
+    json_record_metadata_fields:
+    - id
+    - parentId
+    - name
+    - titleNum
+    - chapterNum
+    - subChapterNum
+    - partNum
+    - sectionNum
+    - appendixNum
+    - description
+    - statusName
+    - segmentStatusId
+    - segmentTypeId
+    - recordStatus
+    - effectiveDate
+    - filingId
+    - hasEmergency
+    - segmentNotes
+  metadata:
+    primary_source: true
+    source_authority: "Oklahoma Department of Human Services"
+    official_publisher: "Oklahoma Secretary of State Office of Administrative Rules"
+    document_subtype: "administrative_code_sections"
+    program: "SNAP"
+    federal_program: "SNAP"
+    contains_snap_policy: true
+    rules_landing_page: "https://rules.ok.gov/home"
+    rules_api_url: "https://prod-ok-rules-api.tecuity.com/GetSegmentsByChapterNum?titleNum=340&chapterNum=50"
+    legacy_okdhs_chapter_url: "https://oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-50.html"
+    title_number: "340"
+    title_name: "Department of Human Services"
+    chapter_number: "50"
+    chapter_name: "Supplemental Nutrition Assistance Program"
+    source_discovery_group: "us-ok/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    edition: "Amended at 38 Ok Reg 2245, eff 9-15-21"
+    effective_start: "2021-09-15"
+    effective_start_note: "NOT printed in the text. The day is the State's own: the latest note in the history of the section (field segmentNotes of the same file, in the metadata of the row; the notes there don't always stand in the order of their days) says 'Amended at 38 Ok Reg 2245, eff 9-15-21', and the note's own field effectiveDate has the same day. The words are those of the held copy of July 21, 2026"
+    left_out: "the other records of the file: 205 records, 77 of them sections with text, of which this document takes 1"
+    source_sha256: "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122"
+    served_sha256: "0e5365d84fadc96500451224515c923f16a24996aebf70e885410fcc28e83ff4"
+    caveat: "As printed, the same words as the held copy of July 21, 2026, whose only day is the day of that copy. The text of the row is the text of the section without its history note. The whole section stands in one line: the numbered paragraphs follow each other without a line break, as in the held rows. (a)(2) refers to 340:50-11-111(d) for households that aren't categorically eligible; in that section as it stands now the list is (f). (a) also refers to 340:50-11-111 through 340:50-11-115; of these only 11-111 still stands, the same file marks the other four 'Revoked'. (b) says 'equal to, or greater than' the standard, (b)(3) 'exceed'. Slips, as printed: 7-1: '(7 § C.F.R. 273.2(j)(2))', 'To regain resource eligibility,the household'. Left out: the other records of the file: 205 records, 77 of them sections with text, of which this document takes 1"
+    variant: "edition-2021-09"
+    canonical_citation_path: "us-ok/regulation/oac/340/50"
+- source_id: ok-oac-340-50-snap-rules--edition-2024-09
+  jurisdiction: us-ok
+  document_class: regulation
+  citation_path: us-ok/regulation/oac/340/50--edition-2024-09
+  title: "Oklahoma Administrative Code Title 340 Chapter 50 Supplemental Nutrition Assistance Program, 340:50-11-111 Categorically eligible household (September 2024 edition)"
+  source_url: https://rules.ok.gov/home
+  download_url: https://prod-ok-rules-api.tecuity.com/GetSegmentsByChapterNum?titleNum=340&chapterNum=50
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2024-09-14'
+  local_path: ../data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2024-09.json
+  extraction:
+    segmentation: records
+    json_record_text_field: text
+    json_record_text_is_html: true
+    # The page prints 'Definitions.', not 'Definitions .': pieces of one line are joined.
+    html_join_inline_text: true
+    json_record_label_field: sectionNum
+    json_record_heading_field: description
+    json_record_kind_field: name
+    json_record_status_field: statusName
+    json_record_exclude_statuses: [Revoked, Reserved]
+    json_record_include_labels:
+    - "340:50-11-111"
+    json_record_metadata_fields:
+    - id
+    - parentId
+    - name
+    - titleNum
+    - chapterNum
+    - subChapterNum
+    - partNum
+    - sectionNum
+    - appendixNum
+    - description
+    - statusName
+    - segmentStatusId
+    - segmentTypeId
+    - recordStatus
+    - effectiveDate
+    - filingId
+    - hasEmergency
+    - segmentNotes
+  metadata:
+    primary_source: true
+    source_authority: "Oklahoma Department of Human Services"
+    official_publisher: "Oklahoma Secretary of State Office of Administrative Rules"
+    document_subtype: "administrative_code_sections"
+    program: "SNAP"
+    federal_program: "SNAP"
+    contains_snap_policy: true
+    rules_landing_page: "https://rules.ok.gov/home"
+    rules_api_url: "https://prod-ok-rules-api.tecuity.com/GetSegmentsByChapterNum?titleNum=340&chapterNum=50"
+    legacy_okdhs_chapter_url: "https://oklahoma.gov/okdhs/library/policy/current/oac-340/chapter-50.html"
+    title_number: "340"
+    title_name: "Department of Human Services"
+    chapter_number: "50"
+    chapter_name: "Supplemental Nutrition Assistance Program"
+    source_discovery_group: "us-ok/regulation/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    edition: "Amended at 41 Ok Reg, Number 23, effective 9-14-24"
+    effective_start: "2024-09-14"
+    effective_start_note: "NOT printed in the text. The day is the State's own: the latest note in the history of the section (field segmentNotes of the same file, in the metadata of the row; the notes there don't always stand in the order of their days) says 'Amended at 41 Ok Reg, Number 23, effective 9-14-24', and the note's own field effectiveDate has the same day. The words are those of the held copy of July 21, 2026"
+    left_out: "the other records of the file: 205 records, 77 of them sections with text, of which this document takes 1"
+    source_sha256: "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122"
+    served_sha256: "0e5365d84fadc96500451224515c923f16a24996aebf70e885410fcc28e83ff4"
+    caveat: "As printed, the same words as the held copy of July 21, 2026, whose only day is the day of that copy. The text of the row is the text of the section without its history note. The whole section stands in one line: the numbered paragraphs follow each other without a line break, as in the held rows. The day in (f)(4), February 7, 2014, is about the conviction and isn't a start day. '2-1-1 Oklahoma' is the name of a service. (d) speaks of 'all household members', (b)(1)(C) of a household 'in which members receive or are authorized to receive' services, without 'all'. Slips, as printed: 11-111: 'OAC 340-50-7-1', 'lottery and gambling winning, per', '7 C.F.R § 273.4'. Left out: the other records of the file: 205 records, 77 of them sections with text, of which this document takes 1"
+    variant: "edition-2024-09"
+    canonical_citation_path: "us-ok/regulation/oac/340/50"

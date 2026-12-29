@@ -1,0 +1,79 @@
+# Two sections of chapter 388-478 WAC in the version of July 1, 2026. The held rows have the version before. Run note: docs/ingest-runs/2026-12-27-wac-388-478-july-2026-us-wa.md
+version: 2026-12-27-wac-388-478-july-2026
+documents:
+- source_id: us-wa-wac-388-478-0015--effective-2026-07-01
+  jurisdiction: us-wa
+  document_class: regulation
+  citation_path: us-wa/regulation/388/388-478/388-478-0015--effective-2026-07-01
+  title: WAC 388-478-0015 Need standards for cash assistance (effective July 1, 2026)
+  source_url: https://app.leg.wa.gov/WAC/default.aspx?cite=388-478-0015
+  download_url: https://app.leg.wa.gov/WAC/default.aspx?cite=388-478&full=true
+  source_format: html
+  source_as_of: '2026-06-03'
+  expression_date: '2026-07-01'
+  local_path: ../data/corpus/sources/us-wa/regulation/2026-12-27-wac-388-478-july-2026/official-documents/us-wa-wac-388-478-0015--effective-2026-07-01.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: span:has(> a[name="388-478-0015"])
+    html_drop_selectors:
+    - h3 > a.btn
+    html_join_inline_text: true
+    html_text_selector: div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")), div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div:has(> h3), div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div > div[style*="text-indent"], div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div tr, div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div:-soup-contains("[Statutory Authority")
+    section_heading_pattern: ^(?=(?P<label>\(Effective July 1, 2026\)$|\[Statutory Authority(?=:)))(?P<heading>\(Effective July 1, 2026\)$)?(?P<body>.*)$
+    section_label_replacements:
+      (Effective July 1, 2026): text
+      '[Statutory Authority': source-note
+  metadata:
+    primary_source: true
+    source_authority: Washington State Department of Social and Health Services
+    publisher: Washington State Legislature, Office of the Code Reviser
+    document_subtype: administrative_rule_section
+    rule_number: 388-478-0015
+    chapter: 388-478
+    edition: WSR 26-10-028, filed April 29, 2026
+    variant: effective-2026-07-01
+    canonical_citation_path: us-wa/regulation/388/388-478/388-478-0015
+    effective_start: '2026-07-01'
+    effective_basis: 'The page prints "(Effective July 1, 2026)" above this version. The first order in its source note gives the same effective date: WSR 26-10-028, filed April 29, 2026, effective 7/1/26.'
+    expression_date_note: expression_date is the printed first day of this version. source_as_of is the day that the held scope gives for the same page.
+    earlier_version: us-wa/regulation/388/388-478/388-478-0015 in us-wa/regulation/2026-06-25-388-478-r2026-07-15-self-contained-r2026-07-17-dedup has the version printed "(Effective until July 1, 2026)", with other amounts, $3,816 for one person to $22,379 for ten or more.
+    source_sha256: 375b1127bb44f4833d2270d1865ac2b67f660809af9df6b10a4f16119f574d33
+    caveat: 'As printed. The page prints the whole chapter 388-478; this document is the version of 388-478-0015 from July 1, 2026 on, with its mark, number, heading and text in the row "text" and its source note in the row "source-note". Left out: the button "PDF" beside the number. Each row of the table is one line: the size of the assistance unit, then the need standard. The page was saved before July 1, 2026. It doesn''t show whether the section was changed again after that.'
+- source_id: us-wa-wac-388-478-0055--effective-2026-07-01
+  jurisdiction: us-wa
+  document_class: regulation
+  citation_path: us-wa/regulation/388/388-478/388-478-0055--effective-2026-07-01
+  title: WAC 388-478-0055 How much do I get from my state supplemental payments (SSP)? (effective July 1, 2026)
+  source_url: https://app.leg.wa.gov/WAC/default.aspx?cite=388-478-0055
+  download_url: https://app.leg.wa.gov/WAC/default.aspx?cite=388-478&full=true
+  source_format: html
+  source_as_of: '2026-06-03'
+  expression_date: '2026-07-01'
+  local_path: ../data/corpus/sources/us-wa/regulation/2026-12-27-wac-388-478-july-2026/official-documents/us-wa-wac-388-478-0055--effective-2026-07-01.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: span:has(> a[name="388-478-0055"])
+    html_drop_selectors:
+    - h3 > a.btn
+    html_join_inline_text: true
+    html_text_selector: div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")), div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div:has(> h3), div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div > div[style*="text-indent"], div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div tr, div:has(> em > strong:-soup-contains("(Effective July 1, 2026)")) ~ div:-soup-contains("[Statutory Authority")
+    section_heading_pattern: ^(?=(?P<label>\(Effective July 1, 2026\)$|\[Statutory Authority(?=:)))(?P<heading>\(Effective July 1, 2026\)$)?(?P<body>.*)$
+    section_label_replacements:
+      (Effective July 1, 2026): text
+      '[Statutory Authority': source-note
+  metadata:
+    primary_source: true
+    source_authority: Washington State Department of Social and Health Services
+    publisher: Washington State Legislature, Office of the Code Reviser
+    document_subtype: administrative_rule_section
+    rule_number: 388-478-0055
+    chapter: 388-478
+    edition: WSR 26-11-010, filed May 11, 2026
+    variant: effective-2026-07-01
+    canonical_citation_path: us-wa/regulation/388/388-478/388-478-0055
+    effective_start: '2026-07-01'
+    effective_basis: 'The page prints "(Effective July 1, 2026)" above this version. The first order in its source note gives the same effective date: WSR 26-11-010, filed May 11, 2026, effective 7/1/26.'
+    expression_date_note: expression_date is the printed first day of this version. source_as_of is the day that the held scope gives for the same page.
+    earlier_version: us-wa/regulation/388/388-478/388-478-0055 in us-wa/regulation/2026-06-25-388-478-r2026-07-15-self-contained-r2026-07-17-dedup has the version printed "(Effective until July 1, 2026)", with $35.50 in (2)(a).
+    source_sha256: 375b1127bb44f4833d2270d1865ac2b67f660809af9df6b10a4f16119f574d33
+    caveat: 'As printed. The page prints the whole chapter 388-478; this document is the version of 388-478-0055 from July 1, 2026 on, with its mark, number, heading and text in the row "text" and its source note in the row "source-note". Left out: the button "PDF" beside the number. The page was saved before July 1, 2026. It doesn''t show whether the section was changed again after that.'

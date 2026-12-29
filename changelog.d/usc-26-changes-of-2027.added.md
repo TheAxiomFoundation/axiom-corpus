@@ -1,0 +1,1 @@
+Notes on the rows of 26 U.S.C. 25, 36B, 401 and 461 that change in 2027 or 2028, section 461(l) with one numbered part a line and a first day for each, and section 70601 of Public Law 119-21, which makes the limit on business losses permanent.

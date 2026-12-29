@@ -1,0 +1,650 @@
+version: 2026-12-27-snap-fy2027-state-documents
+# Twenty pages of the Food Stamp Manual that the library holds since September 10, 2026, cut again by rule. They start on the day of that copy.
+# Release SR 26-26 (October 1, 2026; scope 2026-12-25-snap-fy2027-state-documents) names none of them as changed. Seven other pages: scope 2026-12-26-snap-fy2027-state-documents.
+documents:
+- source_id: us-nh-dhhs-fsm-105-07-refusal-to-cooperate-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/105-07-refusal-to-cooperate-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 105.07 Refusal to Cooperate (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/105_07_refusal_to_cooperate_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-105-07-refusal-to-cooperate-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    # The page splits words over several elements ("T" + "o be eligible").
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: &chrome
+    - '#header'
+    - .no-print
+    - .navBtnCusStyle
+    section_heading_pattern: '^(?=(?P<label>105\.07|If the individual refuses|References))(?=(?P<body>(?:If the individual refuses|References).*)?)(?:(?=.*?(?P<heading>If the individual refuses to cooperate with the District Office in completing an eligibility requirement|^References|^105\.07.*)))'
+    section_label_replacements:
+      '105.07': release-line
+      'If the individual refuses': criteria
+      'References': references
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: New Hampshire Department of Health and Human Services, Bureau of Family Assistance
+      document_subtype: policy_manual_topic
+      program: SNAP
+      federal_program: SNAP
+      manual: New Hampshire Food Stamp Manual
+      manual_landing_page: https://www.dhhs.nh.gov/fsm_htm/newfsm.htm
+      source_discovery_group: us-nh/manual/snap
+      discovered_via: 'manual-review:snap-completion-agent-queue batch 1 (https://github.com/TheAxiomFoundation/axiom-corpus/issues/680); DHHS SNAP program page https://www.dhhs.nh.gov/programs-services/food-meals-assistance/supplemental-nutrition-assistance-program-snap links the manual at https://www.dhhs.nh.gov/fsm_htm/newfsm.htm'
+      cut_note: 'the words are those of the held copy at the plain path, cut again by rule; the held row is one block with the release line and the references'
+      source_capture_note: 'the file that the scope us-nh/manual/2026-09-10-snap-state-manual-completion holds, unchanged; the State served it on 2026-09-10'
+    canonical_citation_path: us-nh/manual/dhhs/fsm/105-07-refusal-to-cooperate-fsm
+    variant: edition-2026-09
+    document_number: SR 97-27
+    edition: SR 97-27
+    source_sha256: f8cc084c9f134222ecd5736d742b5151d6b12ce16d372aac60a0d235bc3700cb
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-211-03-disqualified-individuals-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/211-03-disqualified-individuals-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 211.03 Disqualified Individuals (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/211_03_disqualified_individuals_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-211-03-disqualified-individuals-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>211\.03|Certain individuals are disqualified|References))(?=(?P<body>(?:Certain individuals are disqualified|References).*)?)(?:(?=.*?(?P<heading>Certain individuals are disqualified for not complying with a program requirement|^References|^211\.03.*)))'
+    section_label_replacements:
+      '211.03': release-line
+      'Certain individuals are disqualified': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/211-03-disqualified-individuals-fsm
+    variant: edition-2026-09
+    document_number: SR 23-28
+    edition: SR 23-28
+    source_sha256: 242cb80a8d8a200460dfefaec830017c7c1d6837b43dbd2916da05c42cca2640
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-211-11-who-is-not-a-member-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/211-11-who-is-not-a-member-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 211.11 Who Is Not a Member (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/211_11_who_is_not_a_member_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-211-11-who-is-not-a-member-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>211\.11|Do not include|References))(?=(?P<body>(?:Do not include|References).*)?)(?:(?=.*?(?P<heading>Do not include the following|^References|^211\.11.*)))'
+    section_label_replacements:
+      '211.11': release-line
+      'Do not include': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/211-11-who-is-not-a-member-fsm
+    variant: edition-2026-09
+    document_number: SR 23-37
+    edition: SR 23-37
+    source_sha256: 39eddbc3254cc3c8bf29d3df8edec39602879242e1aa3d7204cf9050b9565c4e
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-227-03-striker-eligibility-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/227-03-striker-eligibility-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 227.03 Striker Eligibility (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/227_03_striker_eligibility_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-227-03-striker-eligibility-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>227\.03|A household with a striking|References))(?=(?P<body>(?:A household with a striking|References).*)?)(?:(?=.*?(?P<heading>A household with a striking member is not eligible for Food Stamp benefits unless|^References|^227\.03.*)))'
+    section_label_replacements:
+      '227.03': release-line
+      'A household with a striking': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/227-03-striker-eligibility-fsm
+    variant: edition-2026-09
+    document_number: SR 94-04
+    edition: SR 94-04
+    source_sha256: 8a112852338259154516adbeb70a824743d3a9706f6f835dd06d2badbe604463
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-239-01-student-eligibility-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/239-01-student-eligibility-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 239.01 Student Eligibility (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/239_01_student_eligibility_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-239-01-student-eligibility-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>239\.01|To be eligible for Food Stamp|References))(?=(?P<body>(?:To be eligible for Food Stamp|References).*)?)(?:(?=.*?(?P<heading>To be eligible for Food Stamp benefits, a student enrolled at least half\-time|^References|^239\.01.*)))'
+    section_label_replacements:
+      '239.01': release-line
+      'To be eligible for Food Stamp': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/239-01-student-eligibility-fsm
+    variant: edition-2026-09
+    document_number: SR 24-27
+    edition: SR 24-27
+    source_sha256: cd1cf8513278f273534ee0d69e9677f83c7b60b0c880723260decaf8ef44ef3f
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: a star stands before "for a minimum of 80 hours" and another before "Self-employed students", both inside one item of the list; the page doesn''t say what the stars stand for. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-245-03-criteria-for-exemption-from-abawd-work-participation-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/245-03-criteria-for-exemption-from-abawd-work-participation-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 245.03 Exceptions from SNAP ABAWD Work Requirements (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/245_03_criteria_for_exemption_from_abawd_work_participation_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-245-03-criteria-for-exemption-from-abawd-work-participation-fsm--edition-2026-09.html
+  extraction:
+    # The exceptions in one row; each of the two later parts has a heading of its own on the page.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>245\.03|If an individual does not|Loss of Exemption Status|Exemption After Loss|References))(?=(?P<body>(?:If an individual does not|Loss of Exemption Status|Exemption After Loss|References).*)?)(?:(?=.*?(?P<heading>The ABAWD work requirements do not apply if the individual meets one of the below exceptions|Loss of Exemption Status|Exemption After Loss of Eligibility for Failure to Meet ABAWD Work Requirements|^References|^245\.03.*)))'
+    section_label_replacements:
+      '245.03': release-line
+      'If an individual does not': criteria
+      'Loss of Exemption Status': loss-of-exemption-status
+      'Exemption After Loss': exemption-after-loss-of-eligibility
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/245-03-criteria-for-exemption-from-abawd-work-participation-fsm
+    variant: edition-2026-09
+    document_number: SR 26-24
+    edition: SR 26-24
+    source_sha256: db0d28cc53dece18ad2ceaf54774d2158e64ace6ed448ce1127108304e69e31d
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: the title and the lists speak of exceptions, the later parts of an exemption, for the same thing; "mental health issues that negatively impacts"; the last item of the list, "are obviously mentally or physically unfit for employment", does not follow on from "This includes". "50/50 custody" is the parents'' equal share, not a sum. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-245-05-abawd-work-participation-requirements-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/245-05-abawd-work-participation-requirements-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 245.05 ABAWD Work Requirements (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/245_05_abawd_work_participation_requirements_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-245-05-abawd-work-participation-requirements-fsm--edition-2026-09.html
+  extraction:
+    # The rule in one row; what counts as work and as a work program has a heading of its own on the page.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>245\.05|Unless exempt, ABAWDs|Work \(Paid or Unpaid\)|Participate in an Approved|References))(?=(?P<body>(?:Unless exempt, ABAWDs|Work \(Paid or Unpaid\)|Participate in an Approved|References).*)?)(?:(?=.*?(?P<heading>Unless exempt, ABAWDs must meet certain work requirements|Work \(Paid or Unpaid\) for at Least 80 Hours per Month|Participate in an Approved Work Program for at Least 80 Hours per Month|^References|^245\.05.*)))'
+    section_label_replacements:
+      '245.05': release-line
+      'Unless exempt, ABAWDs': criteria
+      'Work (Paid or Unpaid)': work
+      'Participate in an Approved': approved-work-program
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/245-05-abawd-work-participation-requirements-fsm
+    variant: edition-2026-09
+    document_number: SR 23-26
+    edition: SR 23-26
+    source_sha256: 0cfb193ba606249c5da1dcb8150ede7566f5f5f995dfeaf76d668db704b1c19e
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: the first program ends in "(WIOA" with no closing bracket; "a State of political subdivision of a State agency" and "the Chief Executive Office" stand so. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-245-07-determining-the-36-month-clock-and-3-countable-months--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/245-07-determining-the-36-month-clock-and-3-countable-months--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 245.07 Determining the 36 Month Clock and 3 Countable Months (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/245_07_determining_the_36_month_clock_and_3_countable_months.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-245-07-determining-the-36-month-clock-and-3-countable-months--edition-2026-09.html
+  extraction:
+    # Two rules, each with a heading of its own on the page.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>245\.07|36\-Month Period|Countable Months|References))(?=(?P<body>(?:36\-Month Period|Countable Months|References).*)?)(?:(?=.*?(?P<heading>36\-Month Period|Countable Months|^References|^245\.07.*)))'
+    section_label_replacements:
+      '245.07': release-line
+      '36-Month Period': 36-month-period
+      'Countable Months': countable-months
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/245-07-determining-the-36-month-clock-and-3-countable-months
+    variant: edition-2026-09
+    document_number: SR 23-26
+    edition: SR 23-26
+    source_sha256: 758a8e310f7f431084c3dbf47c53aeac7404661fac1f2e8d7eac98e4052a230c
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: both examples under "36-Month Period" run from the first month of 2020 to the end of 2023, which is 48 months, not 36. The rule says 36 months; never take the length from the examples. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-245-09-the-one-time-cure-reestablishing-eligibility-after-closing-for-failure-to-meet-abawd-requirem--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/245-09-the-one-time-cure-reestablishing-eligibility-after-closing-for-failure-to-meet-abawd-requirem--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 245.09 Regaining Eligibility After Closing for Failure to Meet ABAWD Work Requirements (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/245_09_the_one_time_cure_reestablishing_eligibility_after_closing_for_failure_to_meet_abawd_requirements_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-245-09-the-one-time-cure-reestablishing-eligibility-after-closing-for-failure-to-meet-abawd-requirem--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>245\.09|A non\-exempt ABAWD who|References))(?=(?P<body>(?:A non\-exempt ABAWD who|References).*)?)(?:(?=.*?(?P<heading>A non\-exempt ABAWD who has received 3 full months of SNAP benefits while not meeting ABAWD work requirements|^References|^245\.09.*)))'
+    section_label_replacements:
+      '245.09': release-line
+      'A non-exempt ABAWD who': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/245-09-the-one-time-cure-reestablishing-eligibility-after-closing-for-failure-to-meet-abawd-requirem
+    variant: edition-2026-09
+    document_number: SR 23-26
+    edition: SR 23-26
+    source_sha256: 92f7360a657109e827b0826dd874fc9b673d8e962f7eb5dbc1f8efae8c21090a
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'The file name and the path carry an older name of the page ("the one time cure"); the text says that there is no limit on how many times. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-245-13-the-3-consecutive-month-cure-period-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/245-13-the-3-consecutive-month-cure-period-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 245.13 The Additional 3 Month Cure Period (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/245_13_the_3_consecutive_month_cure_period_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-245-13-the-3-consecutive-month-cure-period-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>245\.13|ABAWDs who regain eligibility|References))(?=(?P<body>(?:ABAWDs who regain eligibility|References).*)?)(?:(?=.*?(?P<heading>ABAWDs who regain eligibility by meeting work requirements or an exemption|^References|^245\.13.*)))'
+    section_label_replacements:
+      '245.13': release-line
+      'ABAWDs who regain eligibility': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/245-13-the-3-consecutive-month-cure-period-fsm
+    variant: edition-2026-09
+    document_number: SR 23-26
+    edition: SR 23-26
+    source_sha256: 5bf691c3d32d11b189bf701555174763d7cdb43418240c6f9568e96219617cb5
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'The file name and the path carry an older name of the page ("the 3 consecutive month cure period"). Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-303-01-residence-for-eligibility-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/303-01-residence-for-eligibility-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 303.01 Residence for Eligibility (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/303_01_residence_for_eligibility_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-303-01-residence-for-eligibility-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>303\.01|Individuals must live|References))(?=(?P<body>(?:Individuals must live|References).*)?)(?:(?=.*?(?P<heading>Individuals must live in New Hampshire to be eligible for benefits|^References|^303\.01.*)))'
+    section_label_replacements:
+      '303.01': release-line
+      'Individuals must live': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/303-01-residence-for-eligibility-fsm
+    variant: edition-2026-09
+    document_number: SR 97-45
+    edition: SR 97-45
+    source_sha256: f046330e253aee1c708a8369a476d9f1055d5b81a5cc22697e8e3b2971527781
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: 321 is called a Section; it is a Part. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-305-01-definition-of-us-citizen-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/305-01-definition-of-us-citizen-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 305.01 Definition of U.S. Citizen (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/305_01_definition_of_us_citizen_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-305-01-definition-of-us-citizen-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>305\.01|U\.S\. citizens are|References))(?=(?P<body>(?:U\.S\. citizens are|References).*)?)(?:(?=.*?(?P<heading>U\.S\. citizens are|^References|^305\.01.*)))'
+    section_label_replacements:
+      '305.01': release-line
+      'U.S. citizens are': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/305-01-definition-of-us-citizen-fsm
+    variant: edition-2026-09
+    document_number: SR 01-24
+    edition: SR 01-24
+    source_sha256: d93af529fef249137e258aae3f56fbc53955970b71515faf40f44870615ad332
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: a star stands alone below the text, with no note to it; it is kept at the end of the row. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-305-09-determining-qualified-alien-status-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/305-09-determining-qualified-alien-status-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 305.09 Determining Qualified Alien Status (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/305_09_determining_qualified_alien_status_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-305-09-determining-qualified-alien-status-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>305\.09|To be eligible for Supplemental|References))(?=(?P<body>(?:To be eligible for Supplemental|References).*)?)(?:(?=.*?(?P<heading>non\-citizens must first be qualified aliens|^References|^305\.09.*)))'
+    section_label_replacements:
+      '305.09': release-line
+      'To be eligible for Supplemental': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/305-09-determining-qualified-alien-status-fsm
+    variant: edition-2026-09
+    document_number: SR 26-06
+    edition: SR 26-06
+    source_sha256: aea14b387e0c4cd7917db03d268685e2a230b9b07b775ed7fd883d0cd77f96f9
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: two names of one office run together: "U.S. Citizenship and Immigration Services (USCIS) Bureau of Citizenship and Immigration Services (BCIS)". Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-305-13-qualified-aliens-eligible-without-restriction-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/305-13-qualified-aliens-eligible-without-restriction-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 305.13 Qualified Aliens Eligible Without Restriction (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/305_13_qualified_aliens_eligible_without_restriction_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-305-13-qualified-aliens-eligible-without-restriction-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>305\.13|The following categories|References))(?=(?P<body>(?:The following categories|References).*)?)(?:(?=.*?(?P<heading>The following categories of qualified aliens are eligible for Supplemental Nutrition Assistance Program \(SNAP\) benefits without restriction|^References|^305\.13.*)))'
+    section_label_replacements:
+      '305.13': release-line
+      'The following categories': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/305-13-qualified-aliens-eligible-without-restriction-fsm
+    variant: edition-2026-09
+    document_number: SR 26-06
+    edition: SR 26-06
+    source_sha256: 23348b5574b588f5e2a2b1a456ba34d90fcc2d5c48c53e0771da602e7221f946
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: one item names two groups with nothing between them, "Iraqi and Afghan Special Immigrants (SIV) Certain Afghan Nationals Granted Parole"; "(Humanitarian Parolees)who". The days in the text belong to single groups; none is the start day of the page. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-305-15-qualified-aliens-eligible-after-meeting-certain-criteria-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/305-15-qualified-aliens-eligible-after-meeting-certain-criteria-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 305.15 Qualified Aliens Eligible With Restrictions (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/305_15_qualified_aliens_eligible_after_meeting_certain_criteria_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-305-15-qualified-aliens-eligible-after-meeting-certain-criteria-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>305\.15|The following categories|References))(?=(?P<body>(?:The following categories|References).*)?)(?:(?=.*?(?P<heading>The following categories of qualified aliens are eligible for Supplemental Nutrition Assistance Program \(SNAP\) benefits with restrictions|^References|^305\.15.*)))'
+    section_label_replacements:
+      '305.15': release-line
+      'The following categories': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/305-15-qualified-aliens-eligible-after-meeting-certain-criteria-fsm
+    variant: edition-2026-09
+    document_number: SR 26-06
+    edition: SR 26-06
+    source_sha256: d091beace76f7ffe1b0d8504f5c78c4dd7ce90a5333d21e06a7963e982cda0eb
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: the first sentence says categories, the list has one; "a Legal Permanent Residents( LPR)". Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-307-01-eligibility-within-institutions-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/307-01-eligibility-within-institutions-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 307.01 Eligibility Within Institutions (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/307_01_eligibility_within_institutions_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-307-01-eligibility-within-institutions-fsm--edition-2026-09.html
+  extraction:
+    # One rule.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>307\.01|Residents of institutions|References))(?=(?P<body>(?:Residents of institutions|References).*)?)(?:(?=.*?(?P<heading>Residents of institutions are not eligible for SNAP benefits|^References|^307\.01.*)))'
+    section_label_replacements:
+      '307.01': release-line
+      'Residents of institutions': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/307-01-eligibility-within-institutions-fsm
+    variant: edition-2026-09
+    document_number: SR 23-37
+    edition: SR 23-37
+    source_sha256: ec98cb0170d71b3154838b381c48a3fa530c771f7544415b3ecb97e376f9630d
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: the words say more than half of the meals, the bracket "50% of three meals daily"; section 211.11 says "over 50%". Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-309-01-ssn-eligibility-and-applicant-notification-requirement-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/309-01-ssn-eligibility-and-applicant-notification-requirement-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 309.01 SSN Eligibility and Applicant Notification Requirement (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/309_01_ssn_eligibility_and_applicant_notification_requirement_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-309-01-ssn-eligibility-and-applicant-notification-requirement-fsm--edition-2026-09.html
+  extraction:
+    # The rule with its exceptions, and how applicants are told of it.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>309\.01|The law requires|Applicants are notified|References))(?=(?P<body>(?:The law requires|Applicants are notified|References).*)?)(?:(?=.*?(?P<heading>The law requires that assistance group members furnish a social security number \(SSN\) or verification of an application for one before receiving benefits|Applicants are notified of the above requirements|^References|^309\.01.*)))'
+    section_label_replacements:
+      '309.01': release-line
+      'The law requires': criteria
+      'Applicants are notified': applicant-notification
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/309-01-ssn-eligibility-and-applicant-notification-requirement-fsm
+    variant: edition-2026-09
+    document_number: SR 98-42
+    edition: SR 98-42
+    source_sha256: 7709d71c9665ffa1608a05231b207163c5fd739c19144cb3beb27a33582bb4ca
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-415-09-penalty-for-transferring-resources-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/415-09-penalty-for-transferring-resources-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 415.09 Penalty for Transferring Resources (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/415_09_penalty_for_transferring_resources_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-415-09-penalty-for-transferring-resources-fsm--edition-2026-09.html
+  extraction:
+    # One rule with its chart.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>415\.09|Households which have|References))(?=(?P<body>(?:Households which have|References).*)?)(?:(?=.*?(?P<heading>Households which have transferred resources knowingly to qualify for Food Stamps are disqualified from participation in the program|^References|^415\.09.*)))'
+    section_label_replacements:
+      '415.09': release-line
+      'Households which have': criteria
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/415-09-penalty-for-transferring-resources-fsm
+    variant: edition-2026-09
+    document_number: SR 94-04
+    edition: SR 94-04
+    source_sha256: 705a10cc47d9d7511b323efbbaa6bc8d561e23f94009cd31cc79ddf29eeb6adf
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: the chart prints "$250 - 999.99" and "$1,000 - 2,999.99" without the second dollar sign, and "$5,000 - and over". The row has each line of the chart on a line of its own, the amount first, then the period. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-611-05-income-of-disqualified-and-excluded-individuals-fsm--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/611-05-income-of-disqualified-and-excluded-individuals-fsm--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 611.05 Income of Disqualified and Excluded Individuals (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/611_05_income_of_disqualified_and_excluded_individuals_fsm.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-611-05-income-of-disqualified-and-excluded-individuals-fsm--edition-2026-09.html
+  extraction:
+    # Who is disqualified and who is excluded, each with what counts of him; then the sums for the excluded: income, and costs (three sums with the same steps).
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>611\.05|Calculate the income|Disqualified Individuals|Excluded Individuals|Prorate the excluded member|Prorate the shelter costs|References))(?=(?P<body>(?:Calculate the income|Disqualified Individuals|Excluded Individuals|Prorate the excluded member|Prorate the shelter costs|References).*)?)(?:(?=.*?(?P<heading>Calculate the income of individuals who are penalized for failure to follow a technical program requirement or for program violations as follows|Disqualified Individuals|Excluded Individuals|gross earned income and gross unearned income among all members of the household, including the excluded member|Prorate the shelter costs in the following manner|^References|^611\.05.*)))'
+    section_label_replacements:
+      '611.05': release-line
+      'Calculate the income': introduction
+      'Disqualified Individuals': disqualified-individuals
+      'Excluded Individuals': excluded-individuals
+      'Prorate the excluded member': income-of-excluded-member
+      'Prorate the shelter costs': costs-of-excluded-member
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/611-05-income-of-disqualified-and-excluded-individuals-fsm
+    variant: edition-2026-09
+    document_number: SR 23-28
+    edition: SR 23-28
+    source_sha256: 5dea98be18fa4d290deed192c5795a4cd30660e93207de3a28438cc096832d85
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: '"Disqualified" and "excluded" are two groups with different sums. The page names as disqualified: "Failure to comply with SNAP work requirements, including voluntary quit; Intentional program violations; and Fleeing felon status, probation or parole violations, or failure to comply with the terms of their sentence for a conviction of certain crimes"; and as excluded: "Being an ineligible alien, or Failure or refusal to meet any of the requirements for ABAWD work participation, SSN enumeration, or SSN verification". The steps of the sums are numbered from 1 each time: 1 to 6 for income, 1 to 3 for each of the three kinds of costs. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'
+- source_id: us-nh-dhhs-fsm-801-01-exemptions-from-snap-work-requirements--edition-2026-09
+  jurisdiction: us-nh
+  document_class: manual
+  citation_path: us-nh/manual/dhhs/fsm/801-01-exemptions-from-snap-work-requirements--edition-2026-09
+  title: 'New Hampshire Food Stamp Manual: 801.01 Exemptions from SNAP Work Requirements (captured September 2026)'
+  source_url: https://www.dhhs.nh.gov/fsm_htm/html/801_01_exemptions_from_snap_work_requirements.htm
+  source_format: html
+  source_as_of: '2026-09-10'
+  expression_date: '2026-09-10'
+  local_path: ../data/corpus/sources/us-nh/manual/2026-12-27-snap-fy2027-state-documents/official-documents/us-nh-dhhs-fsm-801-01-exemptions-from-snap-work-requirements--edition-2026-09.html
+  extraction:
+    # The exemptions in one row, with the heading that stands over them; the later part has a heading of its own on the page.
+    segmentation: labeled_sections
+    html_text_selector: p, tr
+    html_join_inline_text: true
+    html_drop_selectors: *chrome
+    section_heading_pattern: '^(?=(?P<label>801\.01|EXEMPTIONS FROM SNAP GENERAL|Loss of Exemption Status|References))(?=(?P<body>(?:EXEMPTIONS FROM SNAP GENERAL|Loss of Exemption Status|References).*)?)(?:(?=.*?(?P<heading>EXEMPTIONS FROM SNAP GENERAL WORK REQUIREMENTS|Loss of Exemption Status|^References|^801\.01.*)))'
+    section_label_replacements:
+      '801.01': release-line
+      'EXEMPTIONS FROM SNAP GENERAL': criteria
+      'Loss of Exemption Status': loss-of-exemption-status
+      'References': references
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-nh/manual/dhhs/fsm/801-01-exemptions-from-snap-work-requirements
+    variant: edition-2026-09
+    document_number: SR 26-24
+    edition: SR 26-24
+    source_sha256: 802252de0a68c463a84073aabfcf696d6f881ea0ff74c92c28faf556218bf129
+    effective_start: '2026-09-10'
+    expression_date_note: 'NOT printed: September 10, 2026 is the first day on which our own copy proves these words, and the rule may be older. The page prints a release and a month, no day (row release-line); the manual''s introduction says of such a head that it gives the effective date of the policy'
+    caveat: 'as printed: the first item reads "aged 16 or 17, not head of household or who is attending school or a training program half-time or more"; "This includes, but not limited to". The two amounts, $7.25 and $4.25 an hour, are federal minimum wages. Left out: the four buttons at the top of the page (Hide, Back, <<, >>), nothing else'

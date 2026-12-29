@@ -1,0 +1,60 @@
+{
+  "scope": "us-mt/manual/2026-12-27-snap-october-2026-sections",
+  "manifest": "manifests/us-mt-manual-snap-october-2026-sections.yaml",
+  "rows": 105,
+  "provisions_sha256": "7c38122d9e00ff2e3311a079bf8a6a60eeb12c28c1a56f0d1257ffb716e0046c",
+  "inventory_sha256": "0c30047b08bf5baf821831e6c2e500fca00c0472070b467c7379027129b76a0d",
+  "coverage_sha256": "303fe9e8d5d5abfa9a9bad6c119f3d42d28e41050f1a3ec5ebdf0790dd0deaab",
+  "expect": {
+    "mt-dphhs-snap-snap400-resource-overview--edition-2026-10": {
+      "resource-limits": [
+        "CE and ECE households do not have to meet the resource test.",
+        "Eligibility is denied or terminated if the value of non-excluded assets exceeds the following for non-CE and non-ECE households: 1. $4,750 for all households with an elderly (Age 60 or older) or disabled member in the assistance unit. 2. $3,000 for all other households."
+      ],
+      "effective-date": [
+        "October 1, 2026"
+      ]
+    },
+    "mt-dphhs-snap-snap1501-1-reporting-requirements--edition-2026-10": {
+      "substantial-lottery-and-gambling-winnings": [
+        "wins substantial lottery or gambling winnings of $4,750 or greater.",
+        "immediately lose eligibility for SNAP benefits.",
+        "remain ineligible until they again meet the allowable financial resources and income eligibility requirements.",
+        "they must pass the resource test of $4,750.00 and the NMI income test.",
+        "it is a new HH (the composition changed). 2. If a HH is disqualified under this rule"
+      ],
+      "change-reporting-household-requirements": [
+        "earned income of more than $150 a month",
+        "resource limits of $3,000 or $4,750 depending on household composition"
+      ],
+      "simplified-report-processing": [
+        "After the 10th day of this notice, SNAP benefits are closed, and a closure notice is sent. If the report is received after the 3rd day"
+      ],
+      "effective-date": [
+        "October 1, 2026"
+      ]
+    },
+    "mt-dphhs-snap-snap800-abawd-overview--edition-2026-10": {
+      "three-month-rules": [
+        "1. Montana’s new ABAWD span will run from 07/01/2026 through 06/30/2029.",
+        "5. A countable month will not be counted",
+        "6. Any month of participation"
+      ],
+      "effective-date": [
+        "October 1, 2026"
+      ]
+    },
+    "mt-dphhs-snap-snap501-1-unearned-income--edition-2026-10": {
+      "lottery-and-gambling-winnings": [
+        "$4,750 or greater.",
+        "defined in SNAP 1501-1 Reporting Requirements immediately lose eligibility for SNAP benefits."
+      ],
+      "vendor-payments": [
+        "such as managing the household's expenses; or,"
+      ],
+      "effective-date": [
+        "October 1, 2026"
+      ]
+    }
+  }
+}

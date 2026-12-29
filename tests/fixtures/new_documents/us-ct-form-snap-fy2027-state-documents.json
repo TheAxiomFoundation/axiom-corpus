@@ -1,0 +1,31 @@
+{
+  "scope": "us-ct/form/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ct-form-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-ct-form-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-ct.md",
+  "documents": {
+    "us-ct-dss-w-1216-2026-10": "us-ct/form/dss/w-1216/2026-12-26"
+  },
+  "rows": 2,
+  "provisions_sha256": "021522e8fc0fd4abc5a4ee05d515af71f685df94bfdb80787aa5fdf73d4ca44e",
+  "inventory_sha256": "16bf84be919bd76cff4527372f5f3bc7579c5d602c6bdd0871b71f4e0cefcf95",
+  "coverage_sha256": "085b0b298fc1264636b476c9bbd5337308664ae6680638ec082b4bcc99072b0a",
+  "expect": {
+    "us-ct-dss-w-1216-2026-10": {
+      "block-1": [
+        "Utility Allowance (SUA $1,010, LUA $445, TUA $37)",
+        "Standard Deduction (1-3 = $217 4 = $229, 5 = $268, 6+ = $308)",
+        "Shelter hardship cannot exceed $769 unless AU has member 60 or older, or disabled.",
+        "Medical expenses in excess of $35 if age 60 and older, or disabled",
+        "If amount ends in .01 to .99, round up to the nearest whole dollar.",
+        "# of SNAP members Amount 1 $306 2 $562 3 $808 4 $1,023 5 $1,217 6 $1,463 7 $1,616 8 $1,841 9-17 + $225 per 18+ $3,887"
+      ]
+    }
+  }
+}

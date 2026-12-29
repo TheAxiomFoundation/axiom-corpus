@@ -1,0 +1,36 @@
+{
+  "scope": "us-ct/guidance/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ct-guidance-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-ct-guidance-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-ct.md",
+  "documents": {
+    "us-ct-dss-snap-eligibility-2026-10-01": "us-ct/guidance/dss/snap-eligibility/2026-10-01",
+    "us-ct-dss-snap-eligibility-2026-12-26": "us-ct/guidance/dss/snap-eligibility/2026-12-26"
+  },
+  "rows": 4,
+  "provisions_sha256": "75dd1303e4e8659d2eabe71721ff98bf14e29ed62f836328e540359ff0a69ee9",
+  "inventory_sha256": "aa75abd913df771a1649afe73ffbc711e73be93652b365d313ea98b9314d87ff",
+  "coverage_sha256": "fc739ba783193be1b4805a3ce0b1d861b70bdb6af04e95ba2860fc3399094164",
+  "expect": {
+    "us-ct-dss-snap-eligibility-2026-10-01": {
+      "income-and-benefit-chart": [
+        "If someone in your household is 60 years old or older, or has a disability, you can make a little more money than it says in the chart below and still get SNAP.",
+        "People in your household Maximum monthly income Each month, you could get up to...* 1 $2,660 $306 2 $3,607 $562 3 $4,554 $808 4 $5,500 $1,023 5 $6,447 $1,217 6 $7,394 $1,463 7 $8,340 $1,616 8 $9,287 $1,841 Each additional person + $947 + $225",
+        "This is the official guidance as of October 1, 2026."
+      ]
+    },
+    "us-ct-dss-snap-eligibility-2026-12-26": {
+      "students": [
+        "you must be any one of the things in the chart below.",
+        "A parent of a young child Caring for a child under age 6; or",
+        "where the employer pays wages to you for the training"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Add Wisconsin's FoodShare documents: DMS Operations Memo 26-32 with the income limits, allotments and utility allowances of October 2026, handbook section 4.6.7 in Release 26-02 with its definitions of Homeless and child, and the worksheet F-16033.

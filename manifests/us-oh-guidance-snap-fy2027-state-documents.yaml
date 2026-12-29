@@ -1,0 +1,47 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-oh-odjfs-fact-112
+  jurisdiction: us-oh
+  document_class: guidance
+  citation_path: us-oh/guidance/odjfs/fact/112
+  title: "Food Assistance Change Transmittal No. 112: October 1, 2026 Mass Change"
+  source_url: https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/Food%20Assistance%20Change%20Letters/2026/FACT_112_October_1_2026_Mass_Change.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-oh/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-oh-odjfs-fact-112.pdf
+  extraction:
+    # A row for each printed heading. The group "body" keeps the heading in the row: without it the first amount would lose its label.
+    segmentation: labeled_sections
+    section_heading_pattern: "^(?=(?P<label>Food Assistance Change Transmittal No\\. 112$|Standard Utility Allowance$|Maximum Food Assistance Allotments$|Net Income Standards \\(100% of poverty\\)$|Gross Income Standards \\(130% of poverty\\)$|Gross Income Standards \\(200% of poverty\\)$|Separate AG Income Standards -- Elderly and Disabled AGs Only \\(165% of poverty\\)$|Implementation(?=:)))(?P<body>.*)$"
+    # The path has the short name, the row keeps the printed heading.
+    section_citation_suffix_replacements:
+      "Food Assistance Change Transmittal No. 112": letter
+      "Standard Utility Allowance": allowances-deductions-and-resource-limits
+      "Maximum Food Assistance Allotments": maximum-allotments
+      "Net Income Standards (100% of poverty)": net-income-standards
+      "Gross Income Standards (130% of poverty)": gross-income-standards-130
+      "Gross Income Standards (200% of poverty)": gross-income-standards-200
+      "Separate AG Income Standards -- Elderly and Disabled AGs Only (165% of poverty)": separate-group-income-standards
+      "Implementation": implementation
+    paragraph_start_pattern: "^(August 31, 2026$|TO:|FROM:|SUBJECT:|Pursuant to |New policy|Additionally, |Limited Utility |Single |Standard Deduction$|\\$\\d+ for an AG size |Maximum (Excess|Homeless|Resource) )"
+    # Pages with a ruled table: each table row on a line of its own, size and amount together.
+    ruled_table_rows: [2, 3, 4]
+  metadata:
+    primary_source: true
+    source_authority: "Ohio Department of Job and Family Services, Office of Family Assistance"
+    program: "SNAP"
+    contains_snap_policy: true
+    source_discovery_group: "us-oh/guidance"
+    index_url: "https://emanuals.jfs.ohio.gov/FoodAssistance/FACT/"
+    discovered_via: "manual-review; plan of December 26, 2026 for the October 2026 captures"
+    document_subtype: "change_transmittal"
+    document_number: "FACT 112"
+    issue_date: "2026-08-31"
+    edition: "Food Assistance Change Transmittal No. 112 of August 31, 2026"
+    effective_start: "2026-10-01"
+    effective_start_note: "Page 1 prints the day: 'The new SNAP maximum allotments will be effective beginning October 1, 2026.' and 'The following amounts are increasing effective October 1, 2026: the standard deduction; excess shelter deduction; maximum homeless shelter deduction; the minimum benefit allotment and the gross income standards, net income standards, the separate assistance group standards for elderly and disabled assistance groups eligibility standards, and the maximum resource standard for households with at least one member age 60 or older or is disabled.' Its subject line is 'October 1, 2026, Mass Change'. These words stand in the row letter; the other rows print no start day of their own. The two sentences don't name the utility allowances ('All the utility allowances have increased.') and the maximum resource limit of $3,000: for these the day is the one in the subject line. August 31, 2026 is the day of the letter; September 4 and 7 (row implementation) are the days of the computer run"
+    fiscal_year: "2027"
+    source_sha256: "50feab077b3ca0db86705f4ff4618c5919499fabe5710443a195e8fcad4bd931"
+    left_out: "the letterhead of page 1 and the foot of each page, which are pictures (the department's name and web address, the names of the governor, lieutenant governor and director, the address and the telephone number of the department, and the line 'The State of Ohio is an Equal Opportunity Employer and Provider of ADA Services'); no amount stands in them"
+    caveat: "As printed. Slip: in the table of maximum allotments the amount for an AG size of 6 is printed '$1.463', with a full stop; USDA's memo of August 21, 2026 has $1,463. The maximum homeless shelter deduction is $205; USDA's memo has a maximum of $205.66. AG means assistance group. In the allotment table '9-17 each additional person +$225' is the step for each person from the ninth to the seventeenth, and '18+' is one amount for all larger groups. In the income tables 'each additional' is the step for each person after the eighth. The 200 percent table is not twice the 100 percent table (three people: $4,554 and $2,277, but two people: $3,607 and $1,804). The letter doesn't print that the amounts of the income tables are monthly at the tables themselves; page 1 does ('monthly net income standards (100% of poverty), monthly gross income standards (130% and 200% of poverty), and monthly separate assistance group standards'). It doesn't say who gets which utility allowance or who the 200 percent table is for: rules 5101:4-4-23 and 5101:4-2-02 of the Administrative Code do. The utility allowances and the 200 percent table aren't in USDA's memo. In the row letter 'cost- of-living' has a space that isn't printed: the line ends behind the hyphen there. Left out: the letterhead of page 1 and the foot of each page, which are pictures (the department's name and web address, the names of the governor, lieutenant governor and director, the address and the telephone number of the department, and the line 'The State of Ohio is an Equal Opportunity Employer and Provider of ADA Services'); no amount stands in them"

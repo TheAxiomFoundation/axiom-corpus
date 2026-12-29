@@ -1,0 +1,94 @@
+# North Carolina FNS Manual: FNS 220 Categorical Eligibility, by section (October 2026): the file of us-nc/manual/2026-12-25-snap-fy2027-state-documents, cut by its numbered sections. That scope holds the same pages one row a page,
+# so a section that runs over a page break stands there in two or more rows. The page rows stay; this cut stands beside them. Run note: docs/ingest-runs/2026-12-27-fns-220-sections-us-nc.md
+version: 2026-12-27-fns-220-sections
+documents:
+- source_id: nc-dhhs-fns-220--sections-2026-10
+  jurisdiction: us-nc
+  document_class: manual
+  citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--sections-2026-10
+  title: 'North Carolina FNS Manual: FNS 220 Categorical Eligibility, by section (October 2026)'
+  source_url: https://policies.ncdhhs.gov/wp-content/uploads/FNS-220-Categorical-Eligibility-9.30.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections/official-documents/nc-dhhs-fns-220--sections-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    page_header_patterns:
+    - FOOD AND NUTRITION SERVICES CERTIFICATION
+    - ELIGIBILITY REQUIREMENTS
+    - FNS 220 CATEGORICAL ELIGIBILITY
+    - '[1-7]'
+    - Section 220
+    - 'Change #04-2026'
+    - October 01, 2026
+    section_label_pattern: ^(?P<label>220\.0[1-7]|FNS 220 CATEGORICAL ELIGIBILITY)$
+    label_only_heading_pattern: '^(?:CATEGORICAL ELIGIBILITY(?: TYPES)?|INELIGIBLE FOR CATEGORICAL ELIGIBILITY STATUS|LOSS OF CATEGORICAL ELIGIBILITY|VERIFICATION OF WFFA, WORK FIRST EMPLOYMENT SERVICES,|APPLICATION PROCESSING FOR HOUSEHOLDS APPLYING FOR|SUSPENDED CATEGORICALLY ELIGIBLE HOUSEHOLDS)$'
+    heading_continuation_pattern: ^(?P<heading>OR SSI|BOTH FNS BENEFITS AND WFFA/SSI/WORK FIRST EMPLOYMENT|SERVICES)$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: '^(?:[A-E]\. |[1-8]\. |NOTE:|Note:|CHANGE #04-2026$|Categorical eligibility simplifies|FNS households|“Authorized to|Develop verification|Once determined|A FNS household|Do not deny the|If a household|If the household|Prior to July)'
+    section_citation_suffix_replacements:
+      FNS 220 CATEGORICAL ELIGIBILITY: title
+      '220.01': 220-01
+      '220.02': 220-02
+      '220.03': 220-03
+      '220.04': 220-04
+      '220.05': 220-05
+      '220.06': 220-06
+      '220.07': 220-07
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: FNS
+    federal_program: SNAP
+    manual_landing_page: https://policies.ncdhhs.gov/divisional-n-z/social-services/food-and-nutrition-services/fns-policies-manuals/
+    source_discovery_group: us-nc/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 'Change #04-2026, October 01, 2026'
+    page_numbers_note: page_start and page_end are both the printed page numbers and the pages of the file
+    variant: sections-2026-10
+    canonical_citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility
+    extraction_granularity: manual_section
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed on page 1 under the title, ''CHANGE #04-2026 OCTOBER 01, 2026'' (row ''title''), and at the foot of every page, ''Change #04-2026 October 01, 2026''. The name of the file says 9.30.2026'
+    source_last_modified: '2026-09-30'
+    pdf_document_created: '2026-09-19'
+    source_sha256: 835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0
+    page_rows:
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-1
+      text_sha256: 024609eb97968b4934ef97f3de06ee340d6fb15ebff20bab6a4d3a920aaa1351
+      rows:
+      - title
+      - 220-01
+      - 220-02
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-2
+      text_sha256: 83c248bff0a60c84594a26c9097eea8a0cb25892a2e9b29e2d3a0bc376d3de98
+      rows:
+      - 220-02
+      - 220-03
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-3
+      text_sha256: 9be3d8969711871d353bc149dec0609d7ec643aea413f57728f2570312a7766c
+      rows:
+      - 220-03
+      - 220-04
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-4
+      text_sha256: 86b894e90d4fc8198e3bd72e8b48937a4b8eb6de3e66f27189f587951969f826
+      rows:
+      - 220-05
+      - 220-06
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-5
+      text_sha256: 6103f8db719893fa82e609605c87bba76b60db9f45bbc2201472729b844e0234
+      rows:
+      - 220-06
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-6
+      text_sha256: bbdad1853a9048789e427b931e311e4dd3699be9f2da5c8398d8c671bdf56a4a
+      rows:
+      - 220-06
+    - citation_path: us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10/page-7
+      text_sha256: 3705842886df996f034f51fc1f60a7ac64f7e0b457b464f83ce3d50442559330
+      rows:
+      - 220-06
+      - 220-07
+    page_rows_note: page_rows lists the page rows of the same file in us-nc/manual/2026-12-25-snap-fy2027-state-documents. Each names under 'rows' the rows of this document that have text of that page, by the last part of their path. text_sha256 is the SHA-256 of the text (body) of the page row in UTF-8
+    caveat: 'As printed. One row for each numbered section, 220.01 to 220.07, and one, ''title'', for the title lines above 220.01 with the change number and the day. Three sections run over a page break; each stands whole in one row, the words of the next page following without a mark: 220.02, pages 1 and 2: A and B stand on page 1, C, D and E on page 2; 220.03, pages 2 and 3: the opening and A stand on page 2, B, C and D on page 3; 220.06, pages 4 to 7: "If the household’s income is at or below the 200% maximum" runs over the break from page 4 to 5. The page rows of the same file stay at us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--edition-2026-10; this is another cut, not another edition. The number and title of a section are its heading and don''t stand in its text. In 220.02 A to E the text under a lettered title follows the title in the same paragraph; the page has a gap between them. On page 2 the paragraphs of 220.02 that begin ''Note: Do not require or request'' and ''Once determined expanded (200%)'' are printed indented under E, and the one that begins ''NOTE: Refer to FNS 225 Citizenship'' at the margin of A to E. Left out: on each of the seven pages the three lines at the top, "FOOD AND NUTRITION SERVICES CERTIFICATION", "ELIGIBILITY REQUIREMENTS" and "FNS 220 CATEGORICAL ELIGIBILITY", and the four at the foot, the page number, "Section 220", "Change #04-2026" and "October 01, 2026". Kept as printed: ''can not be considered categorical eligible'' and the colon in ''FNS 240 Work Requirements: or'' in 220.03; ''unless one of the conditions referenced in 220.04 Loss of Categorical eligibility.'' in 220.02 E; ''failure to provided sufficient verification'' in 220.06 A 2; ''FNS unit’s are'' in 220.05 A and 220.06 D 1. In 220.03 C the condition is ''disqualified for conviction of a drug felony since August 23, 1996, for an act committed on or after August 23, 1996''; 220.07 says ''Effective July 1, 2010'''

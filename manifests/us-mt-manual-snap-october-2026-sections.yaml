@@ -1,0 +1,259 @@
+version: 2026-12-27-snap-october-2026-sections
+documents:
+- source_id: mt-dphhs-snap-snap400-resource-overview--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap400-resource-overview--edition-2026-10
+  title: 'Montana SNAP Policy Manual 400: Resource Overview (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP400.pdf
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap400-resource-overview--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>SNAP 400|Overview:|RESOURCES OF CATEGORICALLY AND EXPANDED CATEGORICALLY ELIGIBLE|RESOURCE LIMITS|DATE OF RESOURCE ELIGIBILITY APPLICATION/RECERTIFICATION|CURRENT MONTH INCOME|CHIMES|EFFECTIVE DATE:)(?:(?<=:) (?P<body>.+))?$
+    heading_continuation_pattern: ^(?P<heading>RESOURCES|Overview)$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: '^(?:\d{1,2}\.(?=\s|$)|[a-e]\.(?=\s|$)|[AB]\)(?=\s|$)|NOTE:|Example \d:|Month \d{1,2}\s*=|Total\s*=|RESOURCES$|Overview$|Supersedes: SNAP|References: 7|The filing unit''s|Resource eligibility|Resources for|CE and ECE households|Eligibility is|Resources available|The changes must|Income received|All resources,|When changes|EFFECTIVE DATE:)'
+    section_citation_suffix_replacements:
+      SNAP 400: snap-400
+      'Overview:': overview
+      RESOURCES OF CATEGORICALLY AND EXPANDED CATEGORICALLY ELIGIBLE: resources-of-categorically-and-expanded-categorically-eligible
+      RESOURCE LIMITS: resource-limits
+      DATE OF RESOURCE ELIGIBILITY APPLICATION/RECERTIFICATION: date-of-resource-eligibility-application-recertification
+      CURRENT MONTH INCOME: current-month-income
+      CHIMES: chimes
+      'EFFECTIVE DATE:': effective-date
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: '400'
+    official_listing_title: Resource Overview
+    source_sha256: 16fcc9681d9fa27e62aaff7b6da1c0f1cd9aad7840f6661d4cf769bdfa3933e5
+    extraction_granularity: printed_heading
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed at the end of the section: "EFFECTIVE DATE: October 1, 2026". It is the start day of every row. The file was made on September 16, 2026. The server gave December 26, 2026, 07:27 UTC, as its last change, as for all files of the manual that we asked for, so that date says nothing about the text'
+    supersedes_edition: 'Effective Date: October 1, 2024'
+    pdf_document_created: '2026-09-16'
+    page_count: 2
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap400-resource-overview
+    caveat: 'As printed. Each row is one section under its printed heading, whole, also where it runs over a page; the title lines with Supersedes and Reference are the first row, the printed effective date is the last. Left out: only the seal of the Department (a picture with the words MONTANA DPHHS) at the head of page 1. The file has no running heads, feet or page numbers. resource-limits has both limits: limit 1 is the last line of page 1 and limit 2 the first of page 2. Against the held edition one amount changed, $4,500 to $4,750; no other word of a rule. The detailed classes of resources stand elsewhere, in SNAP 401-1 to 403-1. The first row is the title; the heading ''Overview:'' follows it as a section'
+- source_id: mt-dphhs-snap-snap1501-1-reporting-requirements--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap1501-1-reporting-requirements--edition-2026-10
+  title: 'Montana SNAP Policy Manual 1501-1: Reporting Requirements (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP1501.1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap1501-1-reporting-requirements--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>SNAP 1501-1|Overview:|CHANGE REPORTING HOUSEHOLD REQUIREMENTS|RECERTIFICATION PERIODS FOR CHANGE REPORTERS|CHANGE REPORT FORM AND NOTICE|NOTIFICATION OF CHANGE REPORTING REQUIREMENTS|SIMPLIFIED REPORTING REQUIREMENTS|SUBSTANTIAL LOTTERY AND GAMBLING WINNINGS|NOTIFICATION OF SIMPLIFIED REPORTING REQUIREMENT|SIMPLIFIED REPORT FORM|SIMPLIFIED REPORT PROCESSING|SIMPLIFIED REPORT RECEIVED AFTER REPORT MONTH|ACTING ON CHANGES GENERAL|ACTING ON UNCLEAR INFORMATION|Effective Date:)(?:(?<=:) (?P<body>.+))?$
+    heading_continuation_pattern: ^(?P<heading>CASE MANAGEMENT|Reporting Requirements)$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: '^(?:\d{1,2}\.(?=\s|$)|[a-e]\.(?=\s|$)|[AB]\)(?=\s|$)|NOTE:|Example \d:|Month \d{1,2}\s*=|Total\s*=|CASE MANAGEMENT$|Reporting Requirements$|Supersedes: SNAP|Reference: 7|Overview: There|The following|All other households|Change reporting|An applying household|Eligibility is|Households are|At the initial|Simplified reporting|Able-bodied adults|Simplified Reporting Households|For reportable|An interview|ALL households,|Households disqualified|To make the correct|The Simplified Report form|At the time of|If the household|If a Simplified|If the report|The combined|Eligibility staff|Changes reported|Reported/discovered|Changes in medical|When a household|If a reported/discovered|When the increase|Unclear information|If the information|Procedures for|If the unclear information received|Significantly|How do eligibility|If an eligibility|If the unclear information appears|For example, if eligibility|If eligibility|Effective Date:)'
+    section_citation_suffix_replacements:
+      SNAP 1501-1: snap-1501-1
+      'Overview:': overview
+      CHANGE REPORTING HOUSEHOLD REQUIREMENTS: change-reporting-household-requirements
+      RECERTIFICATION PERIODS FOR CHANGE REPORTERS: recertification-periods-for-change-reporters
+      CHANGE REPORT FORM AND NOTICE: change-report-form-and-notice
+      NOTIFICATION OF CHANGE REPORTING REQUIREMENTS: notification-of-change-reporting-requirements
+      SIMPLIFIED REPORTING REQUIREMENTS: simplified-reporting-requirements
+      SUBSTANTIAL LOTTERY AND GAMBLING WINNINGS: substantial-lottery-and-gambling-winnings
+      NOTIFICATION OF SIMPLIFIED REPORTING REQUIREMENT: notification-of-simplified-reporting-requirement
+      SIMPLIFIED REPORT FORM: simplified-report-form
+      SIMPLIFIED REPORT PROCESSING: simplified-report-processing
+      SIMPLIFIED REPORT RECEIVED AFTER REPORT MONTH: simplified-report-received-after-report-month
+      ACTING ON CHANGES GENERAL: acting-on-changes-general
+      ACTING ON UNCLEAR INFORMATION: acting-on-unclear-information
+      'Effective Date:': effective-date
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: 1501-1
+    official_listing_title: Reporting Requirements
+    source_sha256: c4192c8bdabc8611e5633625ede74d748e20c07206791d5a207ccaa122beca1a
+    extraction_granularity: printed_heading
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed at the end of the section: "Effective Date: October 1, 2026". It is the start day of every row. The file was made on September 16, 2026. The server gave December 26, 2026, 07:27 UTC, as its last change, as for all files of the manual that we asked for, so that date says nothing about the text'
+    supersedes_edition: 'Effective Date: October 1, 2024'
+    pdf_document_created: '2026-09-16'
+    page_count: 8
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap1501-1-reporting-requirements
+    caveat: 'As printed. Each row is one section under its printed heading, whole, also where it runs over a page; the title lines with Supersedes and Reference are the first row, the printed effective date is the last. Left out: only the seal of the Department (a picture with the words MONTANA DPHHS) at the head of page 1. The file has no running heads, feet or page numbers. The bar over a large prize stands whole in substantial-lottery-and-gambling-winnings, from its definition to the way back (pages 3 and 4). It names $4,750.00 as the resource test for regular rule households with an elderly or disabled individual; the other limit, $3,000, stands in change-reporting-household-requirements, item 6, and in SNAP 400. Against the held edition only amounts changed: the prize $4,500 to $4,750; changes to report $125 to $150; the resource limits in item 6 ''$2,750 or $4,250'' to ''$3,000 or $4,750''. The two questions printed in bold in acting-on-unclear-information are paragraphs of that row. ''more than $150'' is the limit in the lists; the example in acting-on-unclear-information says ''changes in income of $150 or more''. Printed so: ''Social Security Income (SSI)'', ''by the time we aware of the change'', the title ''Substantial Lottery or Gambling Winnings'' for the section headed ''AND'', and days of 2023 and 2022 in the example of the 60-day filter'
+- source_id: mt-dphhs-snap-snap800-abawd-overview--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap800-abawd-overview--edition-2026-10
+  title: 'Montana SNAP Policy Manual 800: ABAWD Overview (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP800.pdf
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap800-abawd-overview--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>SNAP 800|Overview:|THREE-MONTH RULES:|EVALUATION OF ABAWD STATUS:|Effective Date:)(?:(?<=:) (?P<body>.+))?$
+    heading_continuation_pattern: ^(?P<heading>ABLE-BODIED ADULTS WITHOUT DEPENDENTS \(ABAWD\)|Overview)$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: '^(?:\d{1,2}\.(?=\s|$)|[a-e]\.(?=\s|$)|[AB]\)(?=\s|$)|NOTE:|Example \d:|Month \d{1,2}\s*=|Total\s*=|ABLE-BODIED ADULTS|Overview$|Supersedes: SNAP|Reference: 7|Overview: The|The following|Effective Date:)'
+    section_citation_suffix_replacements:
+      SNAP 800: snap-800
+      'Overview:': overview
+      'THREE-MONTH RULES:': three-month-rules
+      'EVALUATION OF ABAWD STATUS:': evaluation-of-abawd-status
+      'Effective Date:': effective-date
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: '800'
+    official_listing_title: ABAWD Overview
+    source_sha256: 6f37cb22c3c4f089bd476ebd2c4f5e1ea9bb7c8c7dfaeafb6a2cc1a5333f5ab5
+    extraction_granularity: printed_heading
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed at the end of the section: "Effective Date: October 1, 2026". It is the start day of every row. The file was made on October 15, 2026, after that day. The server gave December 26, 2026, 07:27 UTC, as its last change, as for all files of the manual that we asked for, so that date says nothing about the text'
+    supersedes_edition: 'Effective Date: October 1, 2025'
+    pdf_document_created: '2026-10-15'
+    page_count: 3
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap800-abawd-overview
+    caveat: 'As printed. Each row is one section under its printed heading, whole, also where it runs over a page; the title lines with Supersedes and Reference are the first row, the printed effective date is the last. Left out: only the seal of the Department (a picture with the words MONTANA DPHHS) at the head of page 1. The file has no running heads, feet or page numbers. three-month-rules, item 1, gives the State''s new 36-month span, July 1, 2026 to June 30, 2029; it began before the start day of this edition. SNAP 803-1, unchanged since October 1, 2025, still prints the span before, July 1, 2023 to June 30, 2026. Item 9 has no line of its own on the page: ''9. In a SNAP E&T County'' runs on behind the bracket of item 8 B), and the row keeps that. On the change of the upper age this section says ''Prior to 10/01/2025, the age was 55 and older''; SNAP 801-1 gives another day. Against the held edition only the two days of the span changed'
+- source_id: mt-dphhs-snap-snap501-1-unearned-income--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap501-1-unearned-income--edition-2026-10
+  title: 'Montana SNAP Policy Manual 501-1: Unearned Income (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP501.1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap501-1-unearned-income--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>SNAP 501-1|Overview:|ADOPTION SUBSIDIES:|AGENT ORANGE SETTLEMENT:|ANNUITY PAYMENT:|ASSISTANCE PROGRAMS:|CAPITAL GAINS:|CHARITABLE DONATIONS:|CHILD CARE BLOCK GRANT:|CHILD SUPPORT ARREARAGE:|CHILD SUPPORT OR SPOUSAL SUPPORT:|COMBAT PAY:|COMMUNITY SERVICES ADMINISTRATION:|CONTRACT FOR DEED:|CONTRIBUTIONS:|CRIME VICTIM COMPENSATION:|CROWD FUNDING ACCOUNTS:|DISASTER RELIEF ACT:|DISASTER UNEMPLOYMENT:|EDUCATIONAL INCOME:|ENERGY PAYMENTS:|FEMA FUNDS:|FOSTER CARE:|GARNISHMENT:|GIFTS:|HEALTH CARE IMPROVEMENT ACT OF 2000:|HOME EQUITY CONVERSION PLAN:|IN-KIND BENEFITS:|INCOME TAX REFUND/CREDIT:|INDIVIDUAL DEVELOPMENT ACCOUNT \(IDA\):|INTEREST, DIVIDEND & ROYALTY INCOME:|IRREGULAR OR INFREQUENT INCOME:|LEASE INCOME:|LOANS RECEIVED BY THE HOUSEHOLD:|LOAN REPAYMENTS TO THE HOUSEHOLD:|LOTTERY AND GAMBLING WINNINGS|LUMP SUM PAYMENTS:|MEDICAID INCENTIVES FOR PREVENTION OF CHRONIC DISEASES:|MEDICARE HEALTHY FOOD \(FLEX\) CARDS AND MEDICARE OTC CARDS:|NATIONAL FLOOD INSURANCE ACT:|NATIONAL SCHOOL LUNCH PROGRAM OR NUTRITIONAL PROGRAM FOR THE|NAZI PERSECUTION VICTIMS:|PASS THROUGH PAYMENT:|PAYMENTS TO PROTECTIVE PAYEE:|PENSION PAYMENTS:|PLAN FOR ACHIEVING SELF-SUPPORT \(PASS\):|POST EMPLOYMENT PAYMENT \(PEP\):|RADIATION EXPOSURE COMPENSATION ACT:|RECOUPMENT FOR PRIOR OVERPAYMENTS:|REIMBURSEMENTS:|RENTAL INCOME:|SALE OF A RESOURCE:|SAVINGS OFFER SUCCESS \(SOS\):|SEVERANCE PAY:|SICK LEAVE/ VACATION PAY:|SPINA BIFIDA \(Children with\):|SPONSORED ALIENS:|STIPENDS:|STRIKER INCOME:|SUBSIDIZED GUARDIANSHIP:|SUPPORTIVE SERVICES PAYMENTS:|TEMPORARY DISABILITY:|TRUST FUNDS:|UNEMPLOYMENT COMPENSATION:|UNIFORM RELOCATION ASSISTANCE:|VENDOR PAYMENTS:|VETERANS ADMINISTRATION:|VETERANS AID AND ATTENDANCE \(A&A\) PAYMENTS:|WEATHERIZATION:|WOMENS, INFANTS AND CHILDREN \(WIC\):|WORKERS’ COMPENSATION:|WORK PAYS INCENTIVE:|Effective Date:)(?:(?<=:) (?P<body>.+))?$
+    heading_continuation_pattern: ^(?P<heading>INCOME|Unearned Income|ELDERLY:)$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: '^(?:\d{1,2}\.(?=\s|$)|[a-e]\.(?=\s|$)|[AB]\)(?=\s|$)|NOTE:|Example \d:|Month \d{1,2}\s*=|Total\s*=|INCOME$|Unearned Income$|Supersedes: SNAP|Reference: 7|Overview: All|Title IV adoption|Payments from|Annuities are|All federal,|A capital gain|''Capital Gains''|Cash donations|Childcare payments|Child support|A child support|Payments paid|When child support|When determining|To document the|If a contract|Both the interest|Contributions|Payments received|GoFundMe, Kickstarter,|Payments issued|Public Law 100-707|Educational grants,|Energy payments|Federal Emergency|FEMA funds provided|If the payment|If the household|The gross income|If income is|The portion of|Monetary gifts|Countable gifts|There are several|Reverse Annuity|Home Equity Conversion Sale Leaseback Program -|Lump sum payments|Home equity loans;|See SNAP 502-1|Income tax refunds|An IDA may be|If funds are|Interest, dividend,|Royalties from|Definition of|Since interest,|\*\*\*\*\*PLEASE NOTE\*\*\*\*\*|Irregular or|Lease income|When the filing|All valid loans|Educational loans|Verification|The principal|The interest|ALL households,|Non-Recurring|MIPCD incentive|Humana Healthy|Humana, BCBS,|Public Law 109-64|The value of|Payments to individuals|Separate households|A payee for a|Monies received|Recurring payments|Income paid to|Individuals who|If the recoupment|Money withheld|When income is|If a means-tested|Reimbursements|When a reimbursement|The following|A property owner/landlord|When income from|If the installment|If proceeds from|Sale of self-employment|Savings Offer|When severance|Sick leave or|Vacation pay|Sick leave pay|If paid in a|Payments to children|The amount of|STIPENDS: Stipends|Income received|The income is|Supportive services|Income is countable|Trusts must be|Monies withdrawn|When the household|Unemployment|Eligibility staff|Payments under|A payment made|Some countable|Attendant care|Federal, state,|Workers'' Compensation|Those individuals|Payments are|Effective Date:)'
+    section_citation_suffix_replacements:
+      SNAP 501-1: snap-501-1
+      'Overview:': overview
+      'ADOPTION SUBSIDIES:': adoption-subsidies
+      'AGENT ORANGE SETTLEMENT:': agent-orange-settlement
+      'ANNUITY PAYMENT:': annuity-payment
+      'ASSISTANCE PROGRAMS:': assistance-programs
+      'CAPITAL GAINS:': capital-gains
+      'CHARITABLE DONATIONS:': charitable-donations
+      'CHILD CARE BLOCK GRANT:': child-care-block-grant
+      'CHILD SUPPORT ARREARAGE:': child-support-arrearage
+      'CHILD SUPPORT OR SPOUSAL SUPPORT:': child-support-or-spousal-support
+      'COMBAT PAY:': combat-pay
+      'COMMUNITY SERVICES ADMINISTRATION:': community-services-administration
+      'CONTRACT FOR DEED:': contract-for-deed
+      'CONTRIBUTIONS:': contributions
+      'CRIME VICTIM COMPENSATION:': crime-victim-compensation
+      'CROWD FUNDING ACCOUNTS:': crowd-funding-accounts
+      'DISASTER RELIEF ACT:': disaster-relief-act
+      'DISASTER UNEMPLOYMENT:': disaster-unemployment
+      'EDUCATIONAL INCOME:': educational-income
+      'ENERGY PAYMENTS:': energy-payments
+      'FEMA FUNDS:': fema-funds
+      'FOSTER CARE:': foster-care
+      'GARNISHMENT:': garnishment
+      'GIFTS:': gifts
+      'HEALTH CARE IMPROVEMENT ACT OF 2000:': health-care-improvement-act-of-2000
+      'HOME EQUITY CONVERSION PLAN:': home-equity-conversion-plan
+      'IN-KIND BENEFITS:': in-kind-benefits
+      'INCOME TAX REFUND/CREDIT:': income-tax-refund-credit
+      'INDIVIDUAL DEVELOPMENT ACCOUNT (IDA):': individual-development-account-ida
+      'INTEREST, DIVIDEND & ROYALTY INCOME:': interest-dividend-royalty-income
+      'IRREGULAR OR INFREQUENT INCOME:': irregular-or-infrequent-income
+      'LEASE INCOME:': lease-income
+      'LOANS RECEIVED BY THE HOUSEHOLD:': loans-received-by-the-household
+      'LOAN REPAYMENTS TO THE HOUSEHOLD:': loan-repayments-to-the-household
+      LOTTERY AND GAMBLING WINNINGS: lottery-and-gambling-winnings
+      'LUMP SUM PAYMENTS:': lump-sum-payments
+      'MEDICAID INCENTIVES FOR PREVENTION OF CHRONIC DISEASES:': medicaid-incentives-for-prevention-of-chronic-diseases
+      'MEDICARE HEALTHY FOOD (FLEX) CARDS AND MEDICARE OTC CARDS:': medicare-healthy-food-flex-cards-and-medicare-otc-cards
+      'NATIONAL FLOOD INSURANCE ACT:': national-flood-insurance-act
+      NATIONAL SCHOOL LUNCH PROGRAM OR NUTRITIONAL PROGRAM FOR THE: national-school-lunch-program-or-nutritional-program-for-the-elderly
+      'NAZI PERSECUTION VICTIMS:': nazi-persecution-victims
+      'PASS THROUGH PAYMENT:': pass-through-payment
+      'PAYMENTS TO PROTECTIVE PAYEE:': payments-to-protective-payee
+      'PENSION PAYMENTS:': pension-payments
+      'PLAN FOR ACHIEVING SELF-SUPPORT (PASS):': plan-for-achieving-self-support-pass
+      'POST EMPLOYMENT PAYMENT (PEP):': post-employment-payment-pep
+      'RADIATION EXPOSURE COMPENSATION ACT:': radiation-exposure-compensation-act
+      'RECOUPMENT FOR PRIOR OVERPAYMENTS:': recoupment-for-prior-overpayments
+      'REIMBURSEMENTS:': reimbursements
+      'RENTAL INCOME:': rental-income
+      'SALE OF A RESOURCE:': sale-of-a-resource
+      'SAVINGS OFFER SUCCESS (SOS):': savings-offer-success-sos
+      'SEVERANCE PAY:': severance-pay
+      'SICK LEAVE/ VACATION PAY:': sick-leave-vacation-pay
+      'SPINA BIFIDA (Children with):': spina-bifida-children-with
+      'SPONSORED ALIENS:': sponsored-aliens
+      'STIPENDS:': stipends
+      'STRIKER INCOME:': striker-income
+      'SUBSIDIZED GUARDIANSHIP:': subsidized-guardianship
+      'SUPPORTIVE SERVICES PAYMENTS:': supportive-services-payments
+      'TEMPORARY DISABILITY:': temporary-disability
+      'TRUST FUNDS:': trust-funds
+      'UNEMPLOYMENT COMPENSATION:': unemployment-compensation
+      'UNIFORM RELOCATION ASSISTANCE:': uniform-relocation-assistance
+      'VENDOR PAYMENTS:': vendor-payments
+      'VETERANS ADMINISTRATION:': veterans-administration
+      'VETERANS AID AND ATTENDANCE (A&A) PAYMENTS:': veterans-aid-and-attendance-a-a-payments
+      'WEATHERIZATION:': weatherization
+      'WOMENS, INFANTS AND CHILDREN (WIC):': womens-infants-and-children-wic
+      'WORKERS’ COMPENSATION:': workers-compensation
+      'WORK PAYS INCENTIVE:': work-pays-incentive
+      'Effective Date:': effective-date
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: 501-1
+    official_listing_title: Unearned Income
+    source_sha256: 36b0109bfbc709e52e9c6b86d2630d63dbb13cab3e3a82cbfc898c57323684f5
+    extraction_granularity: printed_heading
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed at the end of the section: "Effective Date: October 1, 2026". It is the start day of every row. The file was made on September 16, 2026. The server gave December 26, 2026, 07:27 UTC, as its last change, as for all files of the manual that we asked for, so that date says nothing about the text'
+    supersedes_edition: 'Effective Date: December 26, 2024'
+    pdf_document_created: '2026-09-16'
+    page_count: 17
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap501-1-unearned-income
+    caveat: 'As printed. Each row is one section under its printed heading, whole, also where it runs over a page; the title lines with Supersedes and Reference are the first row, the printed effective date is the last. Left out: only the seal of the Department (a picture with the words MONTANA DPHHS) at the head of page 1. The file has no running heads, feet or page numbers. Each kind of income is a row. Against the held edition two rules changed (and the way SNAP 602-5 is named): the prize to report, $4,500 to $4,750, in lottery-and-gambling-winnings; and in vendor-payments the fourth countable exception is gone, ''Rent or mortgage payments made to landlords or mortgagees through county or BIA General Assistance.'' Item 3 still ends in ''or,'', but no fourth exception follows; the next words on the page are the heading ''VETERANS ADMINISTRATION:''. The section names SNAP 501-1 (10/01/2024) as the edition it replaces, though the held one prints December 26, 2024. lottery-and-gambling-winnings sends the reader to SNAP 1501-1 for the bar. Printed so: the section names itself, ''(SNAP 501-1 Unearned Income)'' in assistance-programs, ''(SNAP 501-1)'' in loans-received-by-the-household and ''SNAP 501-1 Unearned Income'' in lump-sum-payments; ''''Rental Income"'' with two kinds of marks, ''WOMENS, INFANTS AND CHILDREN'', ''SICK LEAVE/ VACATION PAY'''

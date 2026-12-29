@@ -1,0 +1,144 @@
+version: 2026-12-26-ca-cdss-acin-sections
+# The letter of us-ca/guidance/2025-09-03-ca-cdss-acin (manifests/us-ca-cdss-acin-guidance.yaml), cut by its printed
+# headings instead of its pages. The file is the same. The page rows stay as they are, because rules on rulespec-us main
+# quote them; so this cut stands at a sibling path. docs/ingest-runs/2026-12-26-ca-cdss-acin-sections.md
+documents:
+- source_id: ca-cdss-acin-2025-i-46-25--edition-2025-10
+  jurisdiction: us-ca
+  document_class: guidance
+  citation_path: us-ca/guidance/cdss/acin-2025-i-46-25--edition-2025-10
+  title: CDSS All County Information Notice No. I-46-25, by section
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2025/I-46_25.pdf?ver=KfyywOVXv5fZDkjuw5l9AA%3D%3D
+  source_format: pdf
+  # The day on which this file first stood in the repository (commit b2adbef4a). The day of the download isn't recorded.
+  source_as_of: '2026-05-30'
+  expression_date: '2025-10-01'
+  local_path: ../data/corpus/sources/us-ca/guidance/2026-12-26-ca-cdss-acin-sections/official-documents/ca-cdss-acin-2025-i-46-25--edition-2025-10.pdf
+  extraction:
+    # A row for each printed heading, as for the letter of 2026 (us-ca-guidance-snap-fy2027-state-documents.yaml), with
+    # the same path endings. The headings stand in the heading field, so the text of a row holds the amounts alone.
+    # attachment-i and cf-11 have rows below them, so they hold a heading and no text: a row with text counts as the
+    # whole of what stands below it. The tables on PDF pages 3, 4 and 7 keep a line for each printed row.
+    segmentation: labeled_sections
+    ruled_table_rows: [3, 4, 7]
+    # The date above both titles and the running head of the pages. The date is put back below, in the two headings.
+    page_header_patterns:
+    - September 3, 2025|All County Information Notice No\. I-46-25
+    - Page (?:Two|Three|Four|Five)
+    # The first line of three headings on Attachment I: a section label has to differ from the next one, so
+    # section_label_replacements puts it back. The form number at the foot of the notice goes to its heading the same way.
+    # The bullet signs stand on lines of their own.
+    drop_lines:
+    - Gross Monthly Income Eligibility
+    - Gross Monthly Income Eligibility Standards for
+    - CF 11 (9/25)
+    - •
+    section_heading_pattern: '^(?:(?P<label>CALIFORNIA DEPARTMENT OF SOCIAL SERVICES|ALL COUNTY INFORMATION NOTICE NO\. I-46-25|Re-evaluation
+      of the Thrifty Food Plan|FFY 2026 (?:Maximum Allotments|Minimum Allotment for Households of One and Two Members|Maximum
+      Shelter Deduction|Homeless Shelter Deduction|Standard Deduction|Standard Utility Allowance \(SUA\)|Limited Utility
+      Allowance \(LUA\)|Telephone Utility Allowance \(TUA\)|Maximum Resource Limits|Income Eligibility Standards|COLA Notice)|Tables
+      of Benefit Issuance|COPIES AND TRANSLATIONS|California Department of Social Services|Net Monthly Income Eligibility|Standards
+      for Households Where|Maximum CalFresh Allotments|Modified Categorical Eligibility \(MCE\)/Broad-|Deduction|California
+      Health & Human Services Agency|The max allotments and IRTs are:|HOUSEHOLD|Resource Limits:|Standard Deductions for
+      FFY 2026:)|(?P<label_with_rest>Semi-Annual Reporting) (?P<heading>\(SAR\) \(130% of Poverty)|(?P<body>(?P<opening>This
+      notice informs County Welfare Departments|To increase awareness of program reporting requirements|In accordance with
+      MPP Section 63-504\.39|If you have any questions|Effective October 1, 2025, State and Federal laws|The maximum excess
+      shelter deduction|The Standard Utility Allowance \(SUA\)(?= of$)|If the SUA or the LUA was used|HOUSEHOLD SIZE|If you
+      think we made a mistake).*))$'
+    section_label_template: '{label}{label_with_rest}{opening}'
+    heading_continuation_pattern: ^(?:Based (?=Categorical))?(?P<heading>EXECUTIVE SUMMARY|ALL COUNTY INFORMATION NOTICE
+      NO\. I-46-25|ATTACHMENT I|CALFRESH PROGRAM|OCTOBER 1, 2025 – SEPTEMBER 30, 2026|California Monthly Income Eligibility
+      Standards|Allotments and Deductions|Standards \(100% of Poverty Level\)|Elderly/Disabled Are a Separate|Household \(165%
+      of Poverty Level\)|Level\)|Categorical Eligibility \(BBCE\) \(200% of|Poverty Level\)|California Department of Social
+      Services|NOTICE TO ALL CALFRESH RECIPIENTS|IMPORTANT — PLEASE READ|Page 1 of 1|RESOURCE LIMIT|ELDERLY/DISABLED|HOUSEHOLD
+      RESOURCE|LIMIT)$
+    section_label_replacements:
+      CALIFORNIA DEPARTMENT OF SOCIAL SERVICES: September 3, 2025 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES
+      ALL COUNTY INFORMATION NOTICE NO. I-46-25: September 3, 2025 ALL COUNTY INFORMATION NOTICE NO. I-46-25
+      Standards for Households Where: Gross Monthly Income Eligibility Standards for Households Where
+      Semi-Annual Reporting: Gross Monthly Income Eligibility Standards for Semi-Annual Reporting
+      # "Broad-" and "Based" stand on two lines.
+      Modified Categorical Eligibility (MCE)/Broad-: Gross Monthly Income Eligibility Standards for Modified Categorical Eligibility (MCE)/Broad-Based
+      California Health & Human Services Agency: CF 11 (9/25) California Health & Human Services Agency
+      # The file holds these two tables of CF 11 before their printed headings, which have a row of their own.
+      HOUSEHOLD: 'Resource Limits: HOUSEHOLD'
+      HOUSEHOLD SIZE: 'Standard Deductions for FFY 2026: HOUSEHOLD SIZE'
+    section_citation_suffix_replacements:
+      September 3, 2025 CALIFORNIA DEPARTMENT OF SOCIAL SERVICES: executive-summary
+      September 3, 2025 ALL COUNTY INFORMATION NOTICE NO. I-46-25: subject-and-reference
+      This notice informs County Welfare Departments: introduction
+      Re-evaluation of the Thrifty Food Plan: re-evaluation-of-the-thrifty-food-plan
+      FFY 2026 Maximum Allotments: maximum-allotments
+      FFY 2026 Minimum Allotment for Households of One and Two Members: minimum-allotment
+      FFY 2026 Maximum Shelter Deduction: maximum-shelter-deduction
+      FFY 2026 Homeless Shelter Deduction: homeless-shelter-deduction
+      FFY 2026 Standard Deduction: standard-deduction
+      FFY 2026 Standard Utility Allowance (SUA): standard-utility-allowance
+      FFY 2026 Limited Utility Allowance (LUA): limited-utility-allowance
+      FFY 2026 Telephone Utility Allowance (TUA): telephone-utility-allowance
+      FFY 2026 Maximum Resource Limits: maximum-resource-limits
+      FFY 2026 Income Eligibility Standards: income-eligibility-standards
+      Tables of Benefit Issuance: tables-of-benefit-issuance
+      FFY 2026 COLA Notice: cola-notice
+      To increase awareness of program reporting requirements: income-reporting-threshold
+      In accordance with MPP Section 63-504.39: notice-to-households
+      COPIES AND TRANSLATIONS: copies-and-translations
+      If you have any questions: questions-and-signature
+      California Department of Social Services: attachment-i
+      Net Monthly Income Eligibility: attachment-i/net-income-100-percent
+      Gross Monthly Income Eligibility Standards for Households Where: attachment-i/gross-income-separate-household-165-percent
+      Maximum CalFresh Allotments: attachment-i/maximum-calfresh-allotments
+      Gross Monthly Income Eligibility Standards for Semi-Annual Reporting: attachment-i/gross-income-semi-annual-reporting-130-percent
+      Gross Monthly Income Eligibility Standards for Modified Categorical Eligibility (MCE)/Broad-Based: attachment-i/gross-income-modified-categorical-eligibility-200-percent
+      Deduction: attachment-i/deduction
+      CF 11 (9/25) California Health & Human Services Agency: cf-11
+      Effective October 1, 2025, State and Federal laws: cf-11/introduction
+      'The max allotments and IRTs are:': cf-11/maximum-allotments-and-income-reporting-thresholds
+      The maximum excess shelter deduction: cf-11/shelter-deductions
+      The Standard Utility Allowance (SUA): cf-11/utility-allowances
+      If the SUA or the LUA was used: cf-11/changes-in-benefits
+      'Standard Deductions for FFY 2026: HOUSEHOLD SIZE': cf-11/standard-deduction-amounts
+      'Resource Limits: HOUSEHOLD': cf-11/resource-limit-amounts
+      'Resource Limits:': cf-11/resource-limits
+      'Standard Deductions for FFY 2026:': cf-11/standard-deductions
+      If you think we made a mistake: cf-11/state-hearing
+    # Paragraphs, the lines of the letter's head, the bullets, and the rows of the tables in CF 11, which have merged cells.
+    paragraph_start_pattern: '^(?:(?:TO|SUBJECT|REFERENCE):$|The Act specifies|Net Monthly Income Eligibility Standards$|Gross
+      Monthly Income Eligibility Standards for (?:Households|Modified)|Sincerely,$|Original Document Signed By$|Attachments$|Per
+      MPP Section 21-115, the County|Additionally, the CWDs|Maximum CalFresh Allotments: These|Income Reporting Threshold
+      \(IRT\): You|Max$|IRT$|The (?:Limited|Telephone) Utility Allowance|The homeless shelter allowance|The amount of the
+      change|(?:1 to 3|4|5|6 or more) persons$|or you may call toll free)'
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    document_subtype: all_county_information_notice
+    document_number: ACIN I-46-25
+    program: CalFresh
+    federal_program: SNAP
+    topic: ffy_2026_cola
+    contains_snap_policy: true
+    source_discovery_group: us-ca/guidance/snap
+    variant: edition-2025-10
+    canonical_citation_path: us-ca/guidance/cdss/acin-2025-i-46-25
+    edition: September 3, 2025; amounts for October 1, 2025, through September 30, 2026
+    publication_date: '2025-09-03'
+    effective_start: '2025-10-01'
+    expression_date_basis: 'printed effective date: subject line on PDF page 2 ("EFFECTIVE OCTOBER 1, 2025"), title of Attachment
+      I on PDF page 7 ("OCTOBER 1, 2025 – SEPTEMBER 30, 2026"), CF 11 on PDF page 8 ("Effective October 1, 2025")'
+    fiscal_year: '2026'
+    next_notice: us-ca/guidance/cdss/acin-2026-i-40-26
+    source_sha256: 1df4a3686c1abc5de10345ef9b14575a0b8605721429acb079f1fd7b19ddcd7b
+    pdf_modified: '2025-09-10'
+    caveat: 'the letter and the file of us-ca/guidance/cdss/acin-2025-i-46-25, whose rows are its pages; this is no other
+      edition of the letter. The introduction prints "income eligibility standards for FFY 2025" where the executive summary
+      says FFY 2026; the amounts are those of FFY 2026. The income reporting threshold dates ACL 15-42 to April 15, 2016;
+      the library holds that letter with April 15, 2015. Both stay as printed. In the table of maximum allotments on PDF page 3 and in the
+      first table of CF 11 (maximum allotments and income reporting thresholds) the household sizes stand on the first line
+      and the amounts under them in the same order. The right-hand column of CF 11 prints "Resource Limits:" with its
+      sentence and its table, then "Standard Deductions for FFY 2026:" with its sentence and its table; the rows have the
+      table of standard deductions first, then the table of resource limits, then the two sentences. Left out: the running heads of
+      PDF pages 3 to 6 ("All County Information Notice No. I-46-25" with "Page Two" to "Page Five"), eight bullet signs on
+      PDF pages 4 and 8, three hidden texts of form fields on PDF page 8 (one on moving through the form, which begins "This
+      form was created to be accessible"; "Enter Address of County Office, exit forms mode." on the empty box under "by
+      writing to:"; "This is the end of the form"), and the letterhead of PDF page 2, a picture with the names and address of the department, its
+      director and the governor'

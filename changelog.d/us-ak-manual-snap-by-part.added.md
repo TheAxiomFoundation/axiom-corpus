@@ -1,0 +1,1 @@
+Cut fourteen held sections of Alaska's SNAP manual by their printed parts, with their own start days, beside the held rows of the whole pages, and add Addendum 2 (areas for the time limit from November 1, 2026) and transmittal 2026-05.

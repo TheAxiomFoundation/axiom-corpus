@@ -1,0 +1,1 @@
+Add Oklahoma's SNAP amounts for October 2026 (Appendix C-3 with its allotment table), the twelve sections of OAC 340:50 as amended on September 15, 2026, and 340:50-7-1 and 340:50-11-111 with their own start days, beside the held copies.

@@ -1,0 +1,137 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: md-fia-income-guidelines-2026-10
+  jurisdiction: us-md
+  document_class: guidance
+  citation_path: us-md/guidance/dhs/fia/income-guidelines-2026-10
+  title: "Family Investment Administration Programs: Income Guidelines as of October 2026"
+  source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20%28SNAP%29/115%20Categorical%20Eligibility/October%202026%20Income%20Guidelines-%20revised%209.2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/md-fia-income-guidelines-2026-10.pdf
+  extraction:
+    # One page, one row. Sorted, the chart has each household size on a line with its amounts. The headings are several lines high,
+    # so sorting cuts them across, and the last line of the chart ("Add'l person") too. These entries take the pieces out and put
+    # the headings and that line back as the page prints them, from left to right: the same words, each as often, and bars for the cells.
+    # The runs of blanks and the order of the entries count.
+    sort_text: true
+    text_replacements:
+      ? FPL*                                                                                         Federal Poverty Level)                                                                                                                                                                                   (Effective 7/1/2026)
+      : ''
+      ? Household       with       Income      under     Cat Elig*     Amount    with No Income  Based on the     Electric Universal Service    Maryland Energy Assistance
+      : ''
+      ? +136          $616         $474         $947        $225                                                                     households of 10. 11household
+      : ''
+      ? in the      Amount     Monthly    Net Income     FPL         Benefit     Benefit Amount   Determined                            Income Standard for
+      : ''
+      ? (TCA)                                                       Program          (PAA)         (EARA), and Gas Arrearage Retirement Assistance (GARA)
+      : ''
+      ? No Income     under     100% of                   with         (Eff. 1/1/2025)     Type and      Program (EUSP)            Program (MEAP)
+      : ''
+      130% of       FPL*              No Income                      Level of Care    (Based on 200% of the: ''
+      Assistance                                                             Assistance        to Adults: ''
+      Temporary                                                     Temporary         Public: ''
+      Program (EUSP), Electric Arrearage Retirement Assistance: ''
+      Assistance Program (MEAP, Electric Universal Service: ''
+      Add’l person $947            State Median Income.: ''
+      members and more are 60% of: ''
+      Federal Poverty Level): ''
+      Maximum Monthly Gross: ''
+      Based on 200% of the: ''
+      (Effective 7/1/2026): ''
+      Income Standard for: ''
+      (TDAP): ''
+      ? Add’l person                                                                                                                                                          Add’l person $947 up to
+      : Add’l person | +136 | $616 | $474 | $947 | $225 | | | Add’l person $947 | Add’l person $947 up to households of 10. 11household members and more are 60% of State Median Income.
+      ? 'Office of Home Energy Programs (OHEP): Maryland Energy                Cash       Supplemental Nutrition Assistance Program (SNAP)        Disability        Assistance'
+      : 'Temporary Cash Assistance (TCA) Supplemental Nutrition Assistance Program (SNAP) Temporary Disability Assistance Program (TDAP) Public Assistance to Adults (PAA) Office of Home Energy Programs (OHEP): Maryland Energy Assistance Program (MEAP, Electric Universal Service Program (EUSP), Electric Arrearage Retirement Assistance (EARA), and Gas Arrearage Retirement Assistance (GARA)'
+      '# of People   Max Benefit     Gross     Maximum    200%     Maximum    Maximum      Assistance is': '# of People in the Household Max Benefit Amount with No Income Gross Monthly Income under 130% of FPL* Maximum Net Income under 100% of FPL* 200% FPL Cat Elig* Maximum Benefit Amount with No Income Maximum Benefit Amount with No Income (Eff. 1/1/2025) Assistance is Determined Based on the Type and Level of Care Maximum Monthly Gross Income Standard for Electric Universal Service Program (EUSP) (Based on 200% of the Federal Poverty Level) (Effective 7/1/2026) Maximum Monthly Gross Income Standard for Maryland Energy Assistance Program (MEAP) Based on 200% of the Federal Poverty Level) (Effective 7/1/2026)'
+      # A bar between the cells of a line: two bars with nothing in between are an empty cell.
+      "1           $348          $1,729        $1,330        $2,660       $306           $348**": "1 | $348 | $1,729 | $1,330 | $2,660 | $306 | $348** |  |"
+      "$2,660                      $2,660": "$2,660 | $2,660"
+      "2           $612          $2,345        $1,804        $3,607       $562": "2 | $612 | $2,345 | $1,804 | $3,607 | $562 |  |  |"
+      "$3,607                      $3,607": "$3,607 | $3,607"
+      "3           $773          $2,960        $2,277        $4,553       $808": "3 | $773 | $2,960 | $2,277 | $4,553 | $808 |  |  |"
+      "$4,553                      $4,553": "$4,553 | $4,553"
+      "4           $926          $3,575        $2,750        $5,500       $1023": "4 | $926 | $3,575 | $2,750 | $5,500 | $1023 |  |  |"
+      "$5,500                      $5,500": "$5,500 | $5,500"
+      "5            $1,074         $4,191        $3,224        $6,447       $1,217": "5 | $1,074 | $4,191 | $3,224 | $6,447 | $1,217 |  |  |"
+      "$6,447                      $6,447": "$6,447 | $6,447"
+      "6            $1,180         $4,806        $3,697        $7,393       $1,463": "6 | $1,180 | $4,806 | $3,697 | $7,393 | $1,463 |  |  |"
+      "$7,393                      $7,393": "$7,393 | $7,393"
+      "7            $1,327         $5,421        $4,170        $8,340       $1,616": "7 | $1,327 | $5,421 | $4,170 | $8,340 | $1,616 |  |  |"
+      "$8,340                      $8,340": "$8,340 | $8,340"
+      "8            $1,459         $6,037        $4,644        $9,287       $1,841": "8 | $1,459 | $6,037 | $4,644 | $9,287 | $1,841 |  |  |"
+      "$9,287                      $9,287": "$9,287 | $9,287"
+      # The stamp below the chart. It is no start day, and the encoder would read its month and year as amounts. See left_out.
+      Revised 09/2026: ''
+  metadata:
+    primary_source: true
+    source_authority: Maryland Department of Human Services, Family Investment Administration
+    program: SNAP
+    source_discovery_group: us-md/guidance
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    effective_start: '2026-10-01'
+    fiscal_year: '2027'
+    source_sha256: 920b69c2dabad1b3aeac354a4b88855d408822a62ef3f139d52c83cd96b61eb9
+    document_subtype: "income_chart"
+    edition: "Income Guidelines as of October 2026, Revised 09/2026"
+    source_last_modified: "2026-11-12"
+    expression_date_note: "Printed at the foot of the page, on the right: \"Effective 10/01/2026\"; the title says \"as of October 2026\". Three columns print days of their own: TDAP \"(Eff. 1/1/2025)\", and the two energy columns, EUSP and MEAP, each \"(Effective 7/1/2026)\"."
+    columns_note: "Each line, from left to right: number of people; TCA maximum; SNAP gross limit, 130 percent; SNAP net limit, 100 percent; SNAP 200 percent limit of categorical eligibility; SNAP maximum benefit; TDAP maximum (one person only); EUSP limit; MEAP limit. The column on Public Assistance to Adults has words and no amount, so two empty cells stand before the energy amounts from 2 people on, and one for 1 person. In the text a bar parts the cells of these nine lines, and an empty cell is \"| |\". The page prints a ruled table and no bars."
+    left_out: "the stamp \"Revised 09/2026\", printed under \"Effective 10/01/2026\""
+    caveat: "As printed: \"$1023\" without a comma, \"+136\" without a dollar sign, \"(MEAP, Electric\" without a closing and \"Based on 200% of the Federal Poverty Level)\" without an opening bracket, \"11household\". One star says \"Federal Poverty Level\"; the two behind the TDAP amount have no note, and three stand before the reference to section 115. The 200 percent limit for 6 people is $7,393 here and $7,394 in section 115 (us-md/manual/dhs/snap/115-categorical-eligibility--edition-2026-12/page-2); twice the yearly guideline, divided by twelve, is $7,393.33. Left out of the text: \"Revised 09/2026\", under the effective date. The bars between the cells are not printed."
+    linked_from: "us-md/guidance/dhs/fia/at-27-06/resources"
+- source_id: md-fia-at-27-06
+  jurisdiction: us-md
+  document_class: guidance
+  citation_path: us-md/guidance/dhs/fia/at-27-06
+  title: "FIA Action Transmittal 27-06: SNAP Mass Changes for October 2026"
+  source_url: https://dhs.maryland.gov/documents/FIA/Action%20Transmittals-AT%20-%20Information%20Memo-IM/AT-IM2027/27-%2006%20AT%20SNAP%20Mass%20Changes%20for%20October%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/md-fia-at-27-06.pdf
+  extraction:
+    # One row for each printed head. The foot of the pages goes out, because three passages run over a page end. The tables are read row by row
+    # (ruled_table_rows), but for the head of page 2, which has merged cells.
+    segmentation: labeled_sections
+    section_heading_pattern: "^(?P<label>FAMILY INVESTMENT ADMINISTRATION|Summary|FFY 2027 Cost-of-Living Adjustments|Minimum SNAP Allotments|Minimum SNAP State Supplement Allotments- No Changes|Standard Deductions|Maximum Excess Shelter Deductions|Utility Allowances|Maximum Homeless Shelter Deduction|Required Actions|Case Record Documentation|Resources|Inquiries)$"
+    heading_continuation_pattern: "^(?P<heading>Maximum Allotments and Income Eligibility Standards|Homeless Shelter Deduction)$"
+    section_citation_suffix_replacements:
+      FAMILY INVESTMENT ADMINISTRATION: cover
+      Summary: summary
+      FFY 2027 Cost-of-Living Adjustments: maximum-allotments-and-income-eligibility-standards
+      Minimum SNAP Allotments: minimum-snap-allotments
+      Minimum SNAP State Supplement Allotments- No Changes: minimum-snap-state-supplement-allotments
+      Standard Deductions: standard-deductions
+      Maximum Excess Shelter Deductions: maximum-excess-shelter-deductions
+      Utility Allowances: utility-allowances
+      Maximum Homeless Shelter Deduction: maximum-homeless-shelter-deduction
+      Required Actions: homeless-shelter-deduction
+      Case Record Documentation: case-record-documentation
+      Resources: resources
+      Inquiries: inquiries
+    paragraph_start_pattern: "^(?:[A-C]\\. |a\\. |[A-C]\\.$|a\\.$|●|(?:TO|FROM|RE|PROGRAM AFFECTED|ORIGINATING OFFICE|cc):|The following SNAP|Beneﬁt Amount:|The Limited Utility Allowance \\(LUA\\) is|The telephone allowance|Effective October 1, 2026, the updated|The caseworker must:|The Eligibility & Enrollment \\(E&E\\) system will|Maryland’s SNAP Manual|October 2026 Income Guidelines|SNAP - )"
+    ruled_table_rows: [1, 3, 4, 5]
+    drop_line_patterns:
+    - "^Updated: September 2026; Supersedes AT 26-05 SNAP Mass Changes for October 2025$"
+    - "^[2-6]$"
+  metadata:
+    primary_source: true
+    source_authority: Maryland Department of Human Services, Family Investment Administration
+    program: SNAP
+    source_discovery_group: us-md/guidance
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    effective_start: '2026-10-01'
+    fiscal_year: '2027'
+    source_sha256: caaec7fcf53b6920c2c4d0970fcce7771abd8d7bd54d56e8a1e2e3717e9e5028
+    document_subtype: "action_transmittal"
+    document_number: "AT 27-06"
+    edition: "Policy Number 27-06, Release Date 11/5/2026"
+    supersedes_edition: "AT 26-05, SNAP Mass Changes for October 2025 (us-md/guidance/dhs/fia/at-26-05)"
+    source_last_modified: "2026-11-09"
+    expression_date_note: "Printed on pages 1 and 2 for the whole transmittal: \"Effective Date: October 1, 2026\". The rows on the maximum and on the minimum allotments print \"effective October 1, 2026, through September 30, 2027\", the row on the utility allowances \"Effective October 1, 2026, the updated standard monthly utility allowance deductions\", the summary \"the COLAs are effective October 1, 2026\"; the other eight sections print no day of their own. The transmittal was issued on November 5, 2026; \"Updated: September 2026\" at the foot of pages 2 to 6 is no start day."
+    left_out: "the foot of pages 2 to 6: \"Updated: September 2026; Supersedes AT 26-05 SNAP Mass Changes for October 2025\" and the page number; the logos and the signature on page 2"
+    caveat: "Evidence, not a source of its own: the amounts, but for the $50, are those of section 600 (us-md/manual/dhs/snap/600-standards--edition-2026-10). In \"Minimum SNAP State Supplement Allotments\" the $50 is the minimum \"through combined federal and state funding\", not the State's part, and the head says \"No Changes\", so October 1, 2026 is not its first day. The centred heads \"FFY 2027 Cost-of-Living Adjustments\" and \"Required Actions\" stand in the heading of the first section under them; on the page each stands above all sections up to the next centred head. In some words \"fi\" and \"fl\" are one sign (U+FB01, U+FB02), as in the file. Left out: the foot of pages 2 to 6, \"Updated: September 2026; Supersedes AT 26-05 SNAP Mass Changes for October 2025\" and the page number; the logos and the signature on page 2."

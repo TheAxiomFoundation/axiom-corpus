@@ -1,0 +1,39 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: wv-bfa-snap-program-page--edition-2026-10
+  jurisdiction: us-wv
+  document_class: guidance
+  citation_path: us-wv/guidance/bfa/snap-program-page--edition-2026-10
+  title: 'West Virginia Bureau for Family Assistance: SNAP (program page, October 2026 amounts)'
+  source_url: https://bfa.wv.gov/bfa-programs/snap
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wv/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-snap-program-page--edition-2026-10.html
+  extraction:
+    # The list of what a household must report and the part on income; left_out names the other two parts. Each line of the table is a line of its own.
+    segmentation: labeled_sections
+    html_content_selector: .block-field-blocknodepagebody .field--name-body
+    html_text_selector: h2, h3, p, li, tr
+    html_join_inline_text: true
+    section_heading_pattern: '^(?=(?P<label>SNAP REPORTING REQUIREMENTS|Income that exceeds the gross income limit)\s*$)(?P<heading>.*)$'
+    stop_text_pattern: '^Substantial winnings from the lottery or games of chance\s*$'
+    section_label_replacements:
+      SNAP REPORTING REQUIREMENTS: snap-reporting-requirements
+      Income that exceeds the gross income limit: income-that-exceeds-the-gross-income-limit
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services, Bureau for Family Assistance
+    document_subtype: program_web_page
+    program: SNAP
+    contains_snap_policy: true
+    source_discovery_group: us-wv/guidance
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    edition: page as served, with the amounts of fiscal year 2027
+    fiscal_year: '2027'
+    effective_start: '2026-10-01'
+    expression_date_note: "NOT printed on the page. For the limits the day is the State's own: all 20 and both steps for further persons stand in the Income Maintenance Manual of the same Bureau, chapter 4, Appendix A, PDF page 398 (us-wv/manual/bfa/income-maintenance-manual-chapter-4-appendix-a--edition-2026-10), and its list of changes says \"10/1/26 881 Update with FFY27 Income Limits. Update income limits and max benefit allotments for SNAP.\" (PDF page 396). USDA's memo for fiscal year 2027 (us/guidance/usda/fns/snap-fy2027-cola/page-3) prints the same 130 percent limits for 1 to 8 persons and each further one from this day. For the duties to report the manual doesn't prove the day: the last line for its section on them, 10.4.2.A (PDF page 998), is \"10/1/26 881 10.4.2.A Updated ABAWD language to be consistent.\" (PDF page 981). Since when the sentences around the amounts have stood on the page isn't known"
+    variant: edition-2026-10
+    source_sha256: 3d428cd0712aa1b881f3a29365965b9284832e00ae1cee4b403d3418c1e8b0bc
+    left_out: "the site's frame; the text above \"SNAP REPORTING REQUIREMENTS\" (the asset limit, $3,000, or $4,750 \"if at least one person is at least age 60 or disabled\", with the note \"Most households will not be subject to the asset limit\"; the income tests, deductions, what may be bought); the part \"Substantial winnings from the lottery or games of chance\", the second of the three changes, because its words differ from the manual, which is the rule: \"winnings exceeding $4,750\" on the page, \"equal to or greater than $4,750\" in 1.4.1.D (PDF page 71) and \"greater than or equal to the SNAP asset limit for AGs containing an elderly or disabled individual\" in 10.4.2.A (PDF page 998); from \"An ABAWD exemption is lost\" on: that part, the third of the three changes (\"the household must report when that recipient loses an exemption or when that person's work hours are reduced to less than 20 hours a week or 80 hours per month\", with a list of seven exemptions), How to Report Changes, How to Apply, the work rule, Head Start and the non-discrimination statement"
+    caveat: "As printed. These rows are written for reporting changes, not for the decision on eligibility; that the 200 percent limit opens categorical eligibility stands in 1.4.17.C.1 of the manual. In the table each line has the number of persons, the 130 percent limit and the 200 percent limit. \"Example: If your income exceeds the gross income limit in April\" and its day, May 10, are an example; the rule, the 10th calendar day of the month that follows, stands in the row snap-reporting-requirements. The table gives no word on households with an elderly or disabled member; the text above it on the page, left out here, says that for them \"there is no gross income test\". The bullets and indents of the lists aren't in the text: \"Your established benefit basis\" is an item of its own below the one on benefits above 130%, and here it follows on the same line. Left out: the site's frame; the text above \"SNAP REPORTING REQUIREMENTS\" (the asset limit, $3,000, or $4,750 \"if at least one person is at least age 60 or disabled\", with the note \"Most households will not be subject to the asset limit\"; the income tests, deductions, what may be bought); the part \"Substantial winnings from the lottery or games of chance\", the second of the three changes, because its words differ from the manual, which is the rule: \"winnings exceeding $4,750\" on the page, \"equal to or greater than $4,750\" in 1.4.1.D (PDF page 71) and \"greater than or equal to the SNAP asset limit for AGs containing an elderly or disabled individual\" in 10.4.2.A (PDF page 998); from \"An ABAWD exemption is lost\" on: that part, the third of the three changes (\"the household must report when that recipient loses an exemption or when that person's work hours are reduced to less than 20 hours a week or 80 hours per month\", with a list of seven exemptions), How to Report Changes, How to Apply, the work rule, Head Start and the non-discrimination statement"

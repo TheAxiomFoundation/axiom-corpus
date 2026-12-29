@@ -1,0 +1,98 @@
+{
+  "scope": "us-ca/guidance/2026-12-26-ca-cdss-acin-sections",
+  "manifest": "manifests/us-ca-guidance-cdss-acin-2025-i-46-25-sections.yaml",
+  "rows": 39,
+  "provisions_sha256": "d3e494ff8bc805664859aba70044d92d613fac278666fd45edc3311b40821bc8",
+  "inventory_sha256": "9d31184be4bd8d46825445ce131da78f93101a7a206e50e22156ccf523efd60f",
+  "coverage_sha256": "e1279bfa76337abf2d12dff92ceeffe3da59487cdf88089f4f50760b2a6141ec",
+  "expect": {
+    "ca-cdss-acin-2025-i-46-25--edition-2025-10": {
+      "executive-summary": [
+        "for the period of October 1, 2025, through September 30, 2026."
+      ],
+      "subject-and-reference": [
+        "SUBJECT: CALFRESH COST-OF-LIVING ADJUSTMENTS EFFECTIVE OCTOBER 1, 2025",
+        "INDIVIDUAL UTILITY ALLOWANCES DATED AUGUST 19, 2025, EFFECTIVE OCTOBER 1, 2025"
+      ],
+      "introduction": [
+        "maximum resource limits and income eligibility standards for FFY 2025."
+      ],
+      "re-evaluation-of-the-thrifty-food-plan": [
+        "households with nine or more members will receive an additional 22 percent per member and caps benefit amounts for households with 18 or more members."
+      ],
+      "maximum-allotments": [
+        "1 2 3 4 5 6 7 8 +Each Additional Person $298 $546 $785 $994 $1,183 $1,421 $1,571 $1,789 $218"
+      ],
+      "minimum-allotment": [
+        "The minimum benefit allotment amount increased from $23 to $24."
+      ],
+      "maximum-shelter-deduction": [
+        "households without an elderly or disabled member increased from $712 to $744."
+      ],
+      "homeless-shelter-deduction": [
+        "The homeless shelter deduction increased from $190.30 to $198.99."
+      ],
+      "standard-deduction": [
+        "Household Size Standard Deduction 1 to 3 persons $209 4 persons $223 5 persons $261 6 or more persons $299"
+      ],
+      "standard-utility-allowance": [
+        "The SUA amount increased from $645 to $663 (ATTACHMENT I). A household that has heating and cooling costs separate from their rent or mortgage is eligible for the SUA."
+      ],
+      "limited-utility-allowance": [
+        "The LUA amount increased from $166 to $170 (ATTACHMENT I). A household that does not qualify for the SUA but incurs expenses for at least two separate utilities other than heating and cooling, is eligible for the LUA."
+      ],
+      "telephone-utility-allowance": [
+        "The TUA amount increased from $19 to $20 (ATTACHMENT I). A household that is not eligible for the SUA or LUA, but incurs a telephone expense, or an expense for an equivalent form of communication, is eligible for the TUA."
+      ],
+      "maximum-resource-limits": [
+        "The resource limit for households remains at $3,000.",
+        "where at least one person is age 60 or older or is disabled remains at $4,500."
+      ],
+      "income-eligibility-standards": [
+        "Gross Monthly Income Eligibility Standards for Households Where Elderly/Disabled are a Separate Household, and"
+      ],
+      "income-reporting-threshold": [
+        "The IRT was set at 130 percent of the federal poverty level (FPL) per household size."
+      ],
+      "attachment-i/net-income-100-percent": [
+        "Household Size Net Income 1 $1,305 2 1,763 3 2,221 4 2,680 5 3,138 6 3,596 7 4,055 8 4,513 Each Additional Member +459"
+      ],
+      "attachment-i/gross-income-separate-household-165-percent": [
+        "Household Size Gross Income 1 $2,152 2 2,909 3 3,665 4 4,421 5 5,177 6 5,934 7 6,690 8 7,446 Each Additional Member +757"
+      ],
+      "attachment-i/maximum-calfresh-allotments": [
+        "Household Size Allotment 1 $298 2 546 3 785 4 994 5 1,183 6 1,421 7 1,571 8 1,789 Each Additional Member +218"
+      ],
+      "attachment-i/gross-income-semi-annual-reporting-130-percent": [
+        "Household Size Gross Income 1 $1,696 2 2,292 3 2,888 4 3,483 5 4,079 6 4,675 7 5,271 8 5,867 Each Additional Member +596"
+      ],
+      "attachment-i/gross-income-modified-categorical-eligibility-200-percent": [
+        "Household Size Gross Income 1 $2,610 2 3,526 3 4,442 4 5,360 5 6,276 6 7,192 7 8,110 8 9,026 Each Additional Member +918"
+      ],
+      "attachment-i/deduction": [
+        "Standard Deduction $209 (HH size 1-3) $223 (HH size 4) $261 (HH size 5) $299 (HH size 6+) Maximum Shelter Deduction $744 SUA $663 LUA $170 TUA $20 Homeless Household Shelter Allowance $198.99"
+      ],
+      "cf-11/introduction": [
+        "Effective October 1, 2025, State and Federal laws provide for the following:"
+      ],
+      "cf-11/maximum-allotments-and-income-reporting-thresholds": [
+        "Max $298 $546 $785 $994 $1,183 $1,421 $1,571 $1,789 +$218 IRT $1,696 $2,292 $2,888 $3,483 $4,079 $4,675 $5,271 $5,867 +$596"
+      ],
+      "cf-11/shelter-deductions": [
+        "The maximum excess shelter deduction will increase from $712.00 to $744.00. The homeless shelter allowance will increase from $190.30 to $198.99."
+      ],
+      "cf-11/utility-allowances": [
+        "The Standard Utility Allowance (SUA) of $645.00 will increase to $663.00. The Limited Utility Allowance (LUA) of $166.00 will increase to $170.00. The Telephone Utility Allowance (TUA) of $19.00 will increase to $20.00."
+      ],
+      "cf-11/standard-deduction-amounts": [
+        "1 to 3 persons $209 4 persons $223 5 persons $261 6 or more persons $299"
+      ],
+      "cf-11/resource-limit-amounts": [
+        "$3,000 $4,500"
+      ],
+      "cf-11/resource-limits": [
+        "Please note that the elderly/disabled household resource limit also serves as the threshold for substantial lottery or gambling winnings."
+      ]
+    }
+  }
+}

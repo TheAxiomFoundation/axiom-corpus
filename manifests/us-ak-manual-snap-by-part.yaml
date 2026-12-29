@@ -1,0 +1,897 @@
+version: 2026-12-27-snap-manual-by-part
+# Alaska's SNAP manual by part: sections that the signed scope 2026-07-16-ak-snap-manual holds as one row each, cut from the same files (no new request), and two pages of
+# December 2026, Addendum 2 and transmittal 2026-05. The held rows stay as they are.
+documents:
+- source_id: ak-dpa-snap-600-600-2-definitions--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/600-600-2-definitions--sections-2026-07
+  title: 'Alaska SNAP Manual: 600-2 Definitions (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/600/600-2_definitions.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-12-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-600-600-2-definitions--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: '^(?=600-2 DEFINITIONS$|(?P<body>(?!600-2 DEF).*))(?P<heading>(?P<label>600-2 DEFINITIONS|Food Distribution Program on Indian Reservations|Supplemental Nutrition Assistance Program|Institution of Post-secondary Education|Temporary Assistance for Needy Families|Special Category \( SPECAT \) Individual|Special Category \( SPECAT \) Household|Broad Based Categorical Eligibility|Maximum Allowable Income Standards|Public Assistance \(PA\) Household|Institution of Higher Education|TANF Funded Non-Cash Assistance|Intentional Program Violation|Inadvertent Household Error|Subsistence Hunting/Fishing|Opportunity to Participate|Standard Utility Deduction|Authorized Representative|Categorical Eligibility|Prospective Eligibility|Participation in SNAP|Prospective Budgeting|Subsistence Equipment|Federal Minimum Wage|Month of Application|Refusal to Cooperate|Supplemental Benefit|Automatic Deduction|Claim Determination|Homeless Individual|Non-Countable Month|Corrective Benefit|General Assistance|Reinstated Benefit|Separate Household|California Indian|Regular Household|Change Reporting|Parental Control|Restored Benefit|Countable Month|Dependent Child|Initial Benefit|Mixed Household|Regular Benefit|Eligible Foods|Issuance Month|Initial Month|SSI Household|Agency Error|Budget Month|Overissuance|Urban Indian|Fee Agent|Disabled|Boarder|Elderly|Indian|Offset|Spouse|Adult|Child|Work)(?: \( ?[A-Z]+ ?\)| \([A-Z]+\))?)(?:$| ?:)'
+    section_label_replacements:
+      600-2 DEFINITIONS: 600-2
+      Adult: adult
+      Agency Error: agency-error
+      Authorized Representative: authorized-representative
+      Automatic Deduction: automatic-deduction
+      Boarder: boarder
+      Broad Based Categorical Eligibility: broad-based-categorical-eligibility
+      Budget Month: budget-month
+      California Indian: california-indian
+      Categorical Eligibility: categorical-eligibility
+      Change Reporting: change-reporting
+      Child: child
+      Claim Determination: claim-determination
+      Corrective Benefit: corrective-benefit
+      Countable Month: countable-month
+      Dependent Child: dependent-child
+      Disabled: disabled
+      Elderly: elderly
+      Eligible Foods: eligible-foods
+      Federal Minimum Wage: federal-minimum-wage
+      Fee Agent: fee-agent
+      Food Distribution Program on Indian Reservations: food-distribution-program-on-indian-reservations
+      General Assistance: general-assistance
+      Homeless Individual: homeless-individual
+      Inadvertent Household Error: inadvertent-household-error
+      Indian: indian
+      Initial Benefit: initial-benefit
+      Initial Month: initial-month
+      Institution of Higher Education: institution-of-higher-education
+      Institution of Post-secondary Education: institution-of-post-secondary-education
+      Intentional Program Violation: intentional-program-violation
+      Issuance Month: issuance-month
+      Maximum Allowable Income Standards: maximum-allowable-income-standards
+      Mixed Household: mixed-household
+      Month of Application: month-of-application
+      Non-Countable Month: non-countable-month
+      Opportunity to Participate: opportunity-to-participate
+      Offset: offset
+      Overissuance: overissuance
+      Parental Control: parental-control
+      Participation in SNAP: participation-in-snap
+      Prospective Budgeting: prospective-budgeting
+      Prospective Eligibility: prospective-eligibility
+      Public Assistance (PA) Household: public-assistance-household
+      Refusal to Cooperate: refusal-to-cooperate
+      Regular Benefit: regular-benefit
+      Regular Household: regular-household
+      Reinstated Benefit: reinstated-benefit
+      Restored Benefit: restored-benefit
+      Separate Household: separate-household
+      Supplemental Nutrition Assistance Program: supplemental-nutrition-assistance-program
+      Special Category ( SPECAT ) Household: special-category-household
+      Special Category ( SPECAT ) Individual: special-category-individual
+      Spouse: spouse
+      SSI Household: ssi-household
+      Standard Utility Deduction: standard-utility-deduction
+      Subsistence Equipment: subsistence-equipment
+      Subsistence Hunting/Fishing: subsistence-hunting-fishing
+      Supplemental Benefit: supplemental-benefit
+      TANF Funded Non-Cash Assistance: tanf-funded-non-cash-assistance
+      Temporary Assistance for Needy Families: temporary-assistance-for-needy-families
+      Urban Indian: urban-indian
+      Work: work
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 600 Introduction and Definitions
+    toc_order: 12
+    edition: 2025-04 (12/25)
+    effective_start: '2025-12-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2025-04 (12/25)". The day is the date of the transmittal of that issue, "DATE: December 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-04-12-25/block-1), which names this section: "MS 600-2 DEFINITIONS". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: f079b4d96389c1fe44109584061d3ac827c52420716043f9d61036addf8a11db
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/600-600-2-definitions
+    caveat: 'As printed. Federal Minimum Wage prints two days of its own, July 24, 2008 for $6.55 and July 24, 2009 for $7.25; they are the days of the wages, not of the page. Each row begins with the term itself. The row 600-2 holds the opening words. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("( TANF )", "SSI ."). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2025-04 (12/25)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, ABAWD: Able-bodied Adult Without Dependents, APA: Adult Public Assistance, ATAP: Alaska Temporary Assistance Program, BBCE: Broad Based Categorical Eligibility, DPA: Division of Public Assistance, EIS: Eligibility Information System, FDPIR: Food Distribution Program on Indian Reservations, FPL: Federal Poverty Level, GA: General Assistance, SNAP: Supplemental Nutrition Assistance Program, SPECAT: Special Category Household/Individual, SSI: Supplemental Security Income, SUD: Standard Utility Deduction, TANF: Temporary Assistance for Needy Families, VA: Veteran''s Administration'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. california-indian: 1 "Are a member of", 2 "Are a descendant of", under it 1 "is a member of", under it 2 "is regarded as an", 3 "Are an Indian who", 4 "Are an Indian of"; homeless-individual: 1 "A supervised shelter designed", 2 "A halfway house or", 3 "A temporary accommodation in", 4 "A place not designed"; institution-of-post-secondary-education: 1 "Requires a high school", 2 "Provides an educational program", 3 "Provides a program of"; intentional-program-violation: 1 "Made a false or", 2 "Committed any act that"; special-category-individual: 1 "Is at least 60", 2 "Receives Supplemental Security Income", 3 "Receives Social Security disability", 4 "Receives Aid to the", 5 "Receives Interim Assistance under", 6 "Receives disability retirement benefits", 7 "Receives an annuity payment", 8 "Is a veteran receiving", 9 "Is a veteran or", 10 "Is a surviving child", 11 "Is a surviving spouse"; urban-indian: 1 "Is an Eskimo or", 2 "Is determined to be an Indian for", 3 "Is determined to be an Indian under"'
+- source_id: ak-dpa-snap-601-601-4--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/601-601-4--sections-2026-07
+  title: 'Alaska SNAP Manual: 601-4 Verification (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/601/601-4.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2026-07-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-601-601-4--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>601-4 VERIFICATION|601-4 A\.|601-4 B\.|601-4 C\.).*)$
+    section_label_replacements:
+      601-4 VERIFICATION: 601-4
+      601-4 A.: 601-4-a
+      601-4 B.: 601-4-b
+      601-4 C.: 601-4-c
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 601 Application Process
+    toc_order: 20
+    edition: 2026-02 (07/26)
+    effective_start: '2026-07-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-02 (07/26)". The day is the date of the transmittal of that issue, "DATE: July 1, 2026" (us-ak/manual/dpa/snap/transmittals-2026-02-07-26/block-1), which names this section: "MS 601-4 VERIFICATION". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: ccb9b9b214190da66a467532af603d4eb6b9c559582b1e9d23a60ad7508fbb40
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/601-601-4
+    caveat: 'As printed. In the two tables of 601-4-a each line has the interface, the information that it verifies, and when to check it, in the order of the heads. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("( CSED )", "SNAP ,"). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2026-02 (07/26)" at the foot; the words that open on a click, ACSESS: Alaska Child Support Enforcement Services System, CSED: Child Support Enforcement Division, EIS: Eligibility Information System, IEVS: Instant Eligibility Verification System, INME: Inquiry Menu, IPV: Intentional Program Violation, PFD: Permanent Fund Dividend, SAM: Secure Access Manager, SAVE: Systematic Alien Verification for Entitlements, SNAP: Supplemental Nutrition Assistance Program, SOLQ: State Online Query, SPECAT: Special Category Household/Individual, SSA: Social Security Administration, SSI: Supplemental Security Income, SVES: State Verification Exchange System, eDRS: Electronic Disqualified Recipient System'
+- source_id: ak-dpa-snap-602-602-1-a--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-1-a--sections-2026-07
+  title: 'Alaska SNAP Manual: A. Households (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-1_a.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-09-02'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-1-a--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>602-1 A\.|1\. Household Concept|2\. Exceptions to|3\. Verification of|4\. Non-household|5\. Excluded Household|6\. Ineligible Households|a\. Residents of Institutions|b\. Strikers).*)$
+    section_label_replacements:
+      602-1 A.: 602-1-a
+      1. Household Concept: 602-1-a-1
+      2. Exceptions to: 602-1-a-2
+      3. Verification of: 602-1-a-3
+      4. Non-household: 602-1-a-4
+      5. Excluded Household: 602-1-a-5
+      6. Ineligible Households: 602-1-a-6
+      a. Residents of Institutions: 602-1-a-6-a
+      b. Strikers: 602-1-a-6-b
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-1 Nonfinancial Eligibility
+    toc_order: 24
+    edition: 2025-02 (09/25)
+    effective_start: '2025-09-02'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2025-02 (09/25)". The day is the date of the transmittal of that issue, "DATE: September 2, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-02-09-25/block-1), which names this section: "MS 602-1(A) Households". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 905dba2577e14756d833110a4984f3d42488fa7b1348edfd3d449aec93351b5e
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-1-a
+    caveat: 'As printed. 602-1-a is only the title, and 602-1-a-6 is only the heading "6. Ineligible Households"; its two parts, a. and b., are the rows 602-1-a-6-a and 602-1-a-6-b, and both stand under that heading. The page itself says "a high misdemeanor under the law of New Jersey" and "one of more of the conditions below" (602-1-a-5). A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("( GEN 157 )", "IPV ."). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2025-02 (09/25)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, EIS: Eligibility Information System, FNS: Food and Nutrition Service, FSP: Food Stamp Program, GEN 157: Drug Felony Qualifying Condition Verification Form, GEN 158: Felony Qualifying Condition Verification Form, IPV: Intentional Program Violation, SNAP: Supplemental Nutrition Assistance Program'
+    later_edition_note: The transmittal of issue 2026-03, September 1, 2026, says that references to the Food and Nutrition Service (FNS) "throughout the manual" now say Food and Nutrition Administration (FNA). This copy has the old name once, in 602-1-a-6-a. That edition isn't saved here
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-1-a-1: 1 "An individual living alone.", 2 "An individual or group", 3 "A group of individuals", 1 "If the child lives", 2 "If a child lives"; 602-1-a-2: a "Spouses who live together.", b "Parents and their children", c "Children under 18 years", d "Employed or self-employed household"; 602-1-a-4: a "Boarders and foster care", b "Roomers to whom the", c "Live-in attendants needed for", d "Ineligible students enrolled in", e "Visitors, including parents, children", f "Other individuals sharing the", g "Persons living with the"; 602-1-a-5: a "Ineligible aliens. See MS", b "Persons disqualified for failure to provide", c "Persons disqualified for an", d "Persons disqualified for failure to comply", e "Fleeing felons. Persons fleeing", f "Probation or Parole Violator.", g "Drug felons. Persons that", i "Is satisfactorily serving or", ii "Is in the process", iii "Has taken action toward", iv "Is successfully complying with", h "Felons convicted of aggravated", i "is satisfactorily serving or", ii "is successfully complying with", i "Felons convicted of trading"'
+- source_id: ak-dpa-snap-602-602-1-d--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-1-d--sections-2026-07
+  title: 'Alaska SNAP Manual: D. U.S. Citizenship and Eligible Alien Status (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-1_d.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-1-d--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>602-1 D\.|1\. United States Citizens|2\. Qualified Aliens|3\. Native Americans|4\. Qualified Aliens Eligible|5\. Non-Qualified|6\. Documentation of|7\. Case Processing|8\. Citizenship for|9\. Foreign Born).*)$
+    section_label_replacements:
+      602-1 D.: 602-1-d
+      1. United States Citizens: 602-1-d-1
+      2. Qualified Aliens: 602-1-d-2
+      3. Native Americans: 602-1-d-3
+      4. Qualified Aliens Eligible: 602-1-d-4
+      5. Non-Qualified: 602-1-d-5
+      6. Documentation of: 602-1-d-6
+      7. Case Processing: 602-1-d-7
+      8. Citizenship for: 602-1-d-8
+      9. Foreign Born: 602-1-d-9
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-1 Nonfinancial Eligibility
+    toc_order: 27
+    edition: 2026-01 (04/26)
+    effective_start: '2026-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-01 (04/26)". The day is the date of the transmittal of that issue, "DATE: April 1, 2026" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-01-04-26/block-1), which names this section: "MS 602-1(D) CITIZENSHIP AND ELIGIBLE ALIEN STATUS". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: d02d5068295c0caf08814f00042680aac76925f0aaf05f34c950f387e210aaa2
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-1-d
+    caveat: 'As printed. In 602-1-d-7 a blank stands in "2 nd month", where the page sets the letters higher. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("( DACA )", "INA ;"). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2026-01 (04/26)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, ARIES: Alaska''s Resource for Integrated Eligibility Services, COFA: Compact of Free Association, DACA: Deferred Action for Childhood Arrivals, GEN 72: Eligibility review application, IEVS: Instant Eligibility Verification System, INA: Immigration & Nationality Act, PRUCOL: Permanently Residing Under Color of Law, SAVE: Systematic Alien Verification for Entitlements, SNAP: Supplemental Nutrition Assistance Program, TANF: Temporary Assistance for Needy Families, U.S.: United States, USC: United States Code, USCIS: United States Citizenship and Immigration Services, VIS: Verification Information System'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-1-d-2: a "A lawful permanent resident;", b "Cuban and Haitian entrants"; 602-1-d-3: a "An American Indian born", b "A member of a"; 602-1-d-4: a "A person who has", b "A child under 18", c "A person who is disabled", d "A person who was", e "Cuban and Haitian entrants as defined in 501(e) of the Refugee Education Assistance Act of 1980.", f "An Amerasian who was", g "A lawful permanent resident", under it i "A parent (natural or", under it ii "A step-parent of an", under it iii "A spouse during their", under it iv "A former spouse during", h "A person who is lawfully", i "Active duty military personnel,", j "A person who had", under it i "Refugees;", under it ii "Asylees;", under it iii "Aliens who have had", under it iv "Cuban and Haitian entrants as defined in 501(e) of the Refugee Education Assistance Act of 1980;", under it v "Amerasians who were granted", under it vi "COFA Citizen non-immigrants;", under it vii "Hmong or Highland Laotian", under it viii "Iraqi and Afghan Special", under it ix "Certain Afghan nationals granted", under it x "Certain Ukrainian nationals granted", under it xi "Victims of trafficking with"; 602-1-d-8: a "At least one parent", b "The child is under", c "The child is residing"'
+- source_id: ak-dpa-snap-602-602-1-g--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-1-g--sections-2026-07
+  title: 'Alaska SNAP Manual: G. Determining Work Requirements and Exemptions (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-1_g.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-1-g--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>602-1 G\.|1\. Determine Exemption|2\. Individuals Exempt|3\. Special Provisions|4\. Employment & Training).*)$
+    section_label_replacements:
+      602-1 G.: 602-1-g
+      1. Determine Exemption: 602-1-g-1
+      2. Individuals Exempt: 602-1-g-2
+      3. Special Provisions: 602-1-g-3
+      4. Employment & Training: 602-1-g-4
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-1 Nonfinancial Eligibility
+    toc_order: 30
+    edition: 2026-01 (04/26)
+    effective_start: '2026-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-01 (04/26)". The day is the date of the transmittal of that issue, "DATE: April 1, 2026" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-01-04-26/block-1), which names this section: "MS 602-1(G) DETERMINING WORK REQUIREMENTS AND EXEMPTIONS". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 627507bd6e3b8ab02b6375538f207f9b7134361d552afe7f98750c15bb442d6f
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-1-g
+    caveat: 'As printed. The letters a. to i. of part 2 and a. and b. of part 3 are printed and stand in the rows. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("( EIS Code A)", "KANA ,"). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2026-01 (04/26)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, ABAWD: Able-bodied Adult Without Dependents, AVCP: Association of Village Council Presidents, BBNA: Bristol Bay Native Association, CITC: Cook Inlet Tribal Council, EIS: Eligibility Information System, KANA: Kodiak Area Native Association, MASST: Mature Alaskans Seeking Skills Training, SNAP: Supplemental Nutrition Assistance Program, T&H: Tlingit & Haida Central Council, TANF: Temporary Assistance for Needy Families, TCC: Tanana Chiefs Conference, UIB: Unemployment Insurance Benefit'
+    later_edition_note: Issue 2026-05 of December 1, 2026 took part 4, "Employment & Training Program Status", out of this section; the opening and parts 1 to 3 have the same words on the page as saved on December 27, 2026. Its transmittal also announces "written and verbal notice for all household members subject to any category of SNAP work requirements" (us-ak/manual/dpa/snap/transmittals-2026-05-12-26/block-1); that page has no such words
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-1-g-3: i "When the Alaska Temporary", ii "When the AVCP, T&H,", i "The adult does not", ii "The TANF work requirement"'
+- source_id: ak-dpa-snap-602-602-1-i--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-1-i--sections-2026-07
+  title: 'Alaska SNAP Manual: I. Voluntary Job Quit and Reduction of Work Hours (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-1_i.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-1-i--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>602-1 I\.|1\. Persons Exempt|2\. Voluntary Quit|3\. Restoring Benefits).*)$
+    section_label_replacements:
+      602-1 I.: 602-1-i
+      1. Persons Exempt: 602-1-i-1
+      2. Voluntary Quit: 602-1-i-2
+      3. Restoring Benefits: 602-1-i-3
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-1 Nonfinancial Eligibility
+    toc_order: 32
+    edition: 2025-01 (04/25)
+    effective_start: '2025-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2025-01 (04/25)". The day is the date of the transmittal of that issue, "DATE: April 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-01-04-25/block-1), which doesn''t name this section, but says "ENTIRE MANUAL Revised all mention of ''Food Stamps'' or ''FS'' and replaced with ''Supplemental Nutrition Assistance Program/ SNAP''". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 12221fd90c71a855b1425f0aae5d019e6102e8b8ba32be631d9b1e86f929e12a
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-1-i
+    caveat: 'As printed. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("CANO ."). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2025-01 (04/25)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, CANO: Case Notes, SNAP: Supplemental Nutrition Assistance Program'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-1-i-1: a "Persons who quit their", b "Persons who voluntarily quit employment", c "Persons who voluntarily quit their", d "Persons exempt from the", e "Persons who resigned at", f "Persons whose employer reduced", g "Persons who quit a"'
+- source_id: ak-dpa-snap-602-602-1-k--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-1-k--sections-2026-07
+  title: 'Alaska SNAP Manual: K. Work Requirement Disqualification Procedures (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-1_k.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-1-k--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: '^(?P<heading>(?P<label>602-1 K\.|4\. Member Complies|5\. Disqualification: Household|6\. Reinstatement After|7\. Fair Hearing).*)$'
+    section_label_replacements:
+      602-1 K.: 602-1-k
+      4. Member Complies: 602-1-k-4
+      '5. Disqualification: Household': 602-1-k-5
+      6. Reinstatement After: 602-1-k-6
+      7. Fair Hearing: 602-1-k-7
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-1 Nonfinancial Eligibility
+    toc_order: 34
+    edition: 2011-01(1/11)
+    effective_start: '2025-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only an older issue, "2011-01(1/11)". The day is the date of transmittal 2025-01, "DATE: April 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-01-04-25/block-1). It has no entry for this section, but says "ENTIRE MANUAL Revised all mention of ''Food Stamps'' or ''FS'' and replaced with ''Supplemental Nutrition Assistance Program/ SNAP''". No later transmittal up to 2026-05 has an entry for this section. Our own copies of May 27 and July 16, 2026 have the same words. It is the day of the page as a whole; single sentences can be older'
+    source_sha256: a7cfef0ccab352912ab1c21a4d6a9a9baff4130f7812a561ca60e655ac5c95b7
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-1-k
+    caveat: 'As printed. The row 602-1-k holds the title and parts 1 to 3 together: who is disqualified, for how long, and how it ends. Parts 4 to 7 have rows of their own. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("UIB )", "EIS ."). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2011-01(1/11)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, EIS: Eligibility Information System, FS: Food Stamp, TANF: Temporary Assistance for Needy Families, UIB: Unemployment Insurance Benefit'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-1-k: a "A household member exempt from work requirements due to TANF", b "A household member exempt from work requirements due to UIB", c "A household member who is not exempt from work requirements voluntarily and without good cause quits", d "A household member who is not exempt from work requirements voluntarily and without good cause reduces", e "A household member who is not exempt from work requirements fails"'
+- source_id: ak-dpa-snap-602-602-1-l--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-1-l--sections-2026-07
+  title: 'Alaska SNAP Manual: L. Able-Bodied Adults Without Dependents (ABAWDs) (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-1_l.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-12-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-1-l--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>602-1 L\.|1\. Under the ABAWD|2\. 36 Month Period|3\. Countable Months|4\. Identifying an ABAWD|5\. Out of state|6\. Exemptions:|7\. Moving between|8\. Regaining Eligibility|9\. Additional One-Time|10\. Disqualified ABAWD|11\. Reporting Requirements|12\. Certification Period).*)$
+    section_label_replacements:
+      602-1 L.: 602-1-l
+      1. Under the ABAWD: 602-1-l-1
+      2. 36 Month Period: 602-1-l-2
+      3. Countable Months: 602-1-l-3
+      4. Identifying an ABAWD: 602-1-l-4
+      5. Out of state: 602-1-l-5
+      '6. Exemptions:': 602-1-l-6
+      7. Moving between: 602-1-l-7
+      8. Regaining Eligibility: 602-1-l-8
+      9. Additional One-Time: 602-1-l-9
+      10. Disqualified ABAWD: 602-1-l-10
+      11. Reporting Requirements: 602-1-l-11
+      12. Certification Period: 602-1-l-12
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-1 Nonfinancial Eligibility
+    toc_order: 35
+    edition: 2025-04 (12/25)
+    effective_start: '2025-12-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2025-04 (12/25)". The day is the date of the transmittal of that issue, "DATE: December 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-04-12-25/block-1), which names this section: "MS 602-1(L) ABLE-BODIED ADULTS WITHOUT DEPENDENTS (ABAWDs)". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 1ed1b9c6a3c3e2bcac8e2811f2111f0f7f21c9da4c1bf6a68f0acc81758069b9
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-1-l
+    caveat: 'As printed. Part 7 sends the reader to Addendum 1 for the exempt areas; the list is Addendum 2. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("ABAWD s", "DPA ,"). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2025-04 (12/25)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, ABAWD: Able-bodied Adult Without Dependents, DPA: Division of Public Assistance, PFD: Permanent Fund Dividend, PPJ: Prudent Person Judgement, SNAP: Supplemental Nutrition Assistance Program, WIOA: Workforce Innovation and Opportunity Act of 2014'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-1-l-1: a "Work at least 20", b "Participate in an approved", c "Volunteer at a community", d "Any combination of working,"; 602-1-l-6: a "Individuals under 18 and", b "Individuals exempt from the", c "Residing in a household", d "Pregnant Women (verification of", e "Responsible for the care", f "Receiving unemployment compensation (verification", g "Participating in a drug", h "Enrolled at least half-time", i "Individuals residing in areas", j "Homeless Individuals: A homeless", k "Veterans: A veteran who", l "Indians, Urban Indians, and", m "Individuals aging out of", n "Discretionary Exemptions: Policy determines", o "Individuals physically or mentally", 1 "Do they have a fixed", 2 "Do they have the", 3 "Do they have a limited", 4 "Do they have an", 5 "Do they indicate they", 6 "Have they been hospitalized", 7 "Ask follow-up questions. Try"; 602-1-l-7: a "An ABAWD becomes exempt", b "An ABAWD must meet", c "If the client has", d "If an ABAWD loses"; 602-1-l-8: a "They become exempt from", b "They work an average", c "They participate and comply", d "They volunteer at a"; 602-1-l-9: a "The person stopped receiving", b "The person regained eligibility", c "The person no longer"'
+- source_id: ak-dpa-snap-602-602-2-a--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-2-a--sections-2026-07
+  title: 'Alaska SNAP Manual: A. Definition and Types of Resources (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-2_a.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-602-602-2-a--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>602-2 A\.|1\. Liquid Resources|2\. Non-liquid Resources|3\. Determining Resource|4\. Commingled Resources).*)$
+    section_label_replacements:
+      602-2 A.: 602-2-a
+      1. Liquid Resources: 602-2-a-1
+      2. Non-liquid Resources: 602-2-a-2
+      3. Determining Resource: 602-2-a-3
+      4. Commingled Resources: 602-2-a-4
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-2 Resources
+    toc_order: 39
+    edition: 2022-02 (09/22)
+    effective_start: '2025-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only an older issue, "2022-02 (09/22)". The day is the date of transmittal 2025-01, "DATE: April 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-01-04-25/block-1). It has no entry for this section, but says "ENTIRE MANUAL Revised all mention of ''Food Stamps'' or ''FS'' and replaced with ''Supplemental Nutrition Assistance Program/ SNAP''". The first later transmittal with an entry for this section is 2026-03 of September 1, 2026 (later_edition_note). Our own copies of May 27 and July 16, 2026 have the same words. It is the day of the page as a whole; single sentences can be older'
+    source_sha256: a8112931c84f645c45816f849becb01b782302ca02880bb4838799f6c308b5b9
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-2-a
+    caveat: 'As printed. Part 2 lists "virtual currency/cryptocurrency (Ex: Bitcoin)" among the non-liquid resources, although the transmittal of the page''s own issue, 2022-02 of September 1, 2022 (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2022-02-09-22/block-1), says: "Clarified the portion of virtual currency/cryptocurrency that can be readily converted to cash is considered a liquid resource". Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2022-02 (09/22)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, SNAP: Supplemental Nutrition Assistance Program, U.S.: United States'
+    later_edition_note: 'Issue 2026-03 of September 1, 2026 changed parts 1 and 2: part 1 now lists "virtual currency/cryptocurrency that can be readily exchanged for cash (Ex: Bitcoin)" among the liquid resources, and part 2 no longer lists virtual currency among the non-liquid ones. The opening and parts 3 and 4 have the same words on the page as saved on December 27, 2026'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 602-2-a-1: a "Liquid resources are those", b "The net value of", c "Credit card company gift"; 602-2-a-2: a "Non-liquid resources are those", b "Calculate the equity value"; 602-2-a-3: a "Applicant Households:", b "Participant Ongoing Households:"'
+- source_id: ak-dpa-snap-605-605-1-b--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/605-605-1-b--sections-2026-07
+  title: 'Alaska SNAP Manual: B. Students (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/605/605-1_b.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-605-605-1-b--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>605-1 B\.|1\. Definition|2\. Eligibility|3\. Budgeting Countable).*)$
+    section_label_replacements:
+      605-1 B.: 605-1-b
+      1. Definition: 605-1-b-1
+      2. Eligibility: 605-1-b-2
+      3. Budgeting Countable: 605-1-b-3
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 605-1 Special Case Eligibilities
+    toc_order: 78
+    edition: none printed; copy saved on July 16, 2026
+    effective_start: '2025-04-01'
+    expression_date_note: 'NOT printed on the page, which gives no issue. The day is the date of transmittal 2025-01, "DATE: April 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-01-04-25/block-1). It has no entry for this section, but says "ENTIRE MANUAL Revised all mention of ''Food Stamps'' or ''FS'' and replaced with ''Supplemental Nutrition Assistance Program/ SNAP''". No later transmittal up to 2026-05 has an entry for this section. Our own copies of May 27 and July 16, 2026 have the same words. It is the day of the page as a whole; single sentences can be older'
+    source_sha256: b66f78253c1480867c72b4f8906c9f5468c20c77ecbe65c787052f944437926e
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/605-605-1-b
+    caveat: 'As printed. The page prints no issue. 605-1-b is only the title. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("SNAP ,"). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, ATAP: Alaska Temporary Assistance Program, NFAP: Native Family Assistance Program, SNAP: Supplemental Nutrition Assistance Program, TANF: Temporary Assistance for Needy Families'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 605-1-b-1: 1 "Anyone age 18 to", 2 "Physically and mentally fit;", 3 "Enrolled at least half-time"; 605-1-b-2: a "Be age 17 or", b "Be physically or mentally", c "Be receiving Alaska Temporary", d "Be enrolled in career", e "Be employed for a", f "Be participating in a", g "Be responsible for the physical", h "Be responsible for the care", i "Be a single parent", j "Be assigned to or"; 605-1-b-3: a "Total all countable education", b "Subtract from the above", c "Subtract the costs for", d "Subtract costs for dependent", e "Subtract costs for transportation", f "Divide the remaining amount", g "Count the prorated amount", h "Any money amount retained"'
+- source_id: ak-dpa-snap-605-605-1-c--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/605-605-1-c--sections-2026-07
+  title: 'Alaska SNAP Manual: C. Boarders/Foster Care Children and Adults (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/605/605-1_c.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-605-605-1-c--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>605-1 C\.|1\. Boarders|2\. Foster Care).*)$
+    section_label_replacements:
+      605-1 C.: 605-1-c
+      1. Boarders: 605-1-c-1
+      2. Foster Care: 605-1-c-2
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 605-1 Special Case Eligibilities
+    toc_order: 79
+    edition: 2011-03 (4/11)
+    effective_start: '2025-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only an older issue, "2011-03 (4/11)". The day is the date of transmittal 2025-01, "DATE: April 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-01-04-25/block-1). It has no entry for this section, but says "ENTIRE MANUAL Revised all mention of ''Food Stamps'' or ''FS'' and replaced with ''Supplemental Nutrition Assistance Program/ SNAP''". No later transmittal up to 2026-05 has an entry for this section. Our own copies of May 27 and July 16, 2026 have the same words. It is the day of the page as a whole; single sentences can be older'
+    source_sha256: eb724991653b4abbf384e26cac4201818c8dff810300ae535661ba3babd9d837
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/605-605-1-c
+    caveat: 'As printed. 605-1-c is only the title. Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2011-03 (4/11)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note)'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 605-1-c-2: 1 "The foster care payment", 2 "Guardianship payments may be", 3 "Subsidized adoption payments are"'
+- source_id: ak-dpa-snap-605-605-2-a--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/605-605-2-a--sections-2026-07
+  title: 'Alaska SNAP Manual: A. Sponsored Aliens (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/605/605-2_a.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-605-605-2-a--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>605-2 A\.|1\. Sponsor-to-Alien|2\. Aliens Not Subject|3\. Period of Deeming|4\. Deeming Sponsor Resources|5\. Deeming Sponsor Income|6\. Changes in Sponsor|7\. Sponsored Alien|8\. Caseworker|9\. Verification of Sponsor).*)$
+    section_label_replacements:
+      605-2 A.: 605-2-a
+      1. Sponsor-to-Alien: 605-2-a-1
+      2. Aliens Not Subject: 605-2-a-2
+      3. Period of Deeming: 605-2-a-3
+      4. Deeming Sponsor Resources: 605-2-a-4
+      5. Deeming Sponsor Income: 605-2-a-5
+      6. Changes in Sponsor: 605-2-a-6
+      7. Sponsored Alien: 605-2-a-7
+      8. Caseworker: 605-2-a-8
+      9. Verification of Sponsor: 605-2-a-9
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 605-2 Specialized Budgeting
+    toc_order: 82
+    edition: none printed; copy saved on July 16, 2026
+    effective_start: '2025-04-01'
+    expression_date_note: 'NOT printed on the page, which gives no issue. The day is the date of transmittal 2025-01, "DATE: April 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-01-04-25/block-1). It has no entry for this section, but says "ENTIRE MANUAL Revised all mention of ''Food Stamps'' or ''FS'' and replaced with ''Supplemental Nutrition Assistance Program/ SNAP''". No later transmittal up to 2026-05 has an entry for this section. Our own copies of May 27 and July 16, 2026 have the same words. It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 582ef5eb10f3a648919ca6385bc1a0ae284499d7f3e5625f8e0cc1c4f3186a6a
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/605-605-2-a
+    caveat: 'As printed. The page prints no issue. Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the words that open on a click, SSN: Social Security Number'
+- source_id: ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/605-605-7-permanent-fund-processing--sections-2025-11
+  title: 'Alaska SNAP Manual: 605-7 Permanent Fund Processing (edition of November 2025, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/605/605-7_permanent_fund_processing.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-11-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: '^(?=(?P<body>(?:Example: Member Leaves Household|1\. Enter the amount of retained PFD money).*)?)(?P<heading>(?P<label>605-7 PERMANENT|Example: Member Leaves Household|605-7 A\.|605-7 B\.|605-7 C\.|605-7 D\.|605-7 E\.|1\. Enter the amount of retained PFD money|1\. PFD Money Commingled|2\. PFDs Belonging)(?:(?<=Example: Member Leaves Household)|(?<=1\. Enter the amount of retained PFD money)|.*))'
+    section_label_replacements:
+      605-7 PERMANENT: 605-7
+      'Example: Member Leaves Household': 605-7-examples
+      605-7 A.: 605-7-a
+      605-7 B.: 605-7-b
+      605-7 C.: 605-7-c
+      605-7 D.: 605-7-d
+      605-7 E.: 605-7-e
+      1. Enter the amount of retained PFD money: 605-7-e-screens
+      1. PFD Money Commingled: 605-7-e-1
+      2. PFDs Belonging: 605-7-e-2
+    stop_text_pattern: '^605-7 F[.] '
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 605 Cases Requiring Specialized Procedures
+    toc_order: 98
+    edition: 2025-03 (11/25)
+    effective_start: '2025-11-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2025-03 (11/25)". The day is the date of the transmittal of that issue, "DATE: November 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-03-11-25/block-1), which names this section: "MS 605-7 PERMANENT FUND DIVIDEND SPECIAL PROCESSING". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 3a14033f9f5a21abeaa7d15219e18ab9c9ff5e3a60e8f86ed046ebcb7b486887
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2025-11
+    canonical_citation_path: us-ak/manual/dpa/snap/605-605-7-permanent-fund-processing
+    caveat: 'As printed. The section is stored as two documents, 605-7 to 605-7 E here and 605-7 F to L in the one whose path ends in f-to-l, because some sentences of E stand again in H and the reader can''t tell them apart in one document. 605-7 holds the opening part without its two examples; these are the row 605-7-examples. 605-7-e holds the rule on kept dividend money; the ten steps on the EIS screens and the example behind them are the row 605-7-e-screens, parts 1 and 2 of 605-7 E are 605-7-e-1 and 605-7-e-2. The pictures of EIS screens are text and stand in the rows: the FSAD screen in 605-7-d line by line, each of the others as one line; their amounts are examples of 2008. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("PFD s", "( PFD )"). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2025-03 (11/25)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, DPA: Division of Public Assistance, EIS: Eligibility Information System, IEVS: Instant Eligibility Verification System, OCS: Office of Children''s Services, PFD: Permanent Fund Dividend, SNAP: Supplemental Nutrition Assistance Program, SSI: Supplemental Security Income'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 605-7: 1 "Cases can be suspended", 2 "Categorically eligible households whose", 3 "Eligible one and two-person", 4 "If an ongoing case", 5 "Households have the option", 6 "The Hold Harmless program", 7 "Workers should not process"; 605-7-a: a "At the PFD home", b "Read the warning. By", c "Select the dividend payment", d "You must provide the", e "Click “Status of Applicant”"; 605-7-c: a "If an individual receives PFD money issued for a non-household member and", b "If an individual receives PFD money issued for a non-household member but"'
+- source_id: ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11-f-to-l
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/605-605-7-permanent-fund-processing--sections-2025-11-f-to-l
+  title: 'Alaska SNAP Manual: 605-7 Permanent Fund Processing (edition of November 2025, by part, F to L)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/605/605-7_permanent_fund_processing.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2025-11-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11-f-to-l.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>605-7 F\.|605-7 G\.|605-7 H\.|605-7 I\.|605-7 J\.|605-7 K\.|605-7 L\.).*)$
+    section_label_replacements:
+      605-7 F.: 605-7-f
+      605-7 G.: 605-7-g
+      605-7 H.: 605-7-h
+      605-7 I.: 605-7-i
+      605-7 J.: 605-7-j
+      605-7 K.: 605-7-k
+      605-7 L.: 605-7-l
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 605 Cases Requiring Specialized Procedures
+    toc_order: 98
+    edition: 2025-03 (11/25)
+    effective_start: '2025-11-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2025-03 (11/25)". The day is the date of the transmittal of that issue, "DATE: November 1, 2025" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2025-03-11-25/block-1), which names this section: "MS 605-7 PERMANENT FUND DIVIDEND SPECIAL PROCESSING". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 3a14033f9f5a21abeaa7d15219e18ab9c9ff5e3a60e8f86ed046ebcb7b486887
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2025-11-f-to-l
+    canonical_citation_path: us-ak/manual/dpa/snap/605-605-7-permanent-fund-processing
+    caveat: 'As printed. This document holds 605-7 F to L; the opening part and A to E are in the document whose path ends in sections-2025-11. The pictures of EIS screens are text and stand in 605-7-f, each as one line; their amounts are examples. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("TA/ SNAP /MAGI", "SNAP ."). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2025-03 (11/25)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, DPA: Division of Public Assistance, EIS: Eligibility Information System, IEVS: Instant Eligibility Verification System, OCS: Office of Children''s Services, PFD: Permanent Fund Dividend, SNAP: Supplemental Nutrition Assistance Program, SSI: Supplemental Security Income'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 605-7-g: 1 "If PFD income causes the household to be ineligible,", 2 "If PFD income causes the household to be eligible", 3 "If retained PFD money"; 605-7-h: a "When the household reports", b "If the household reports they", c "If the household reports receipt", a "If retained PFD money causes", b "If the retained PFD", c "If retained PFD money cannot", d "If the household exceeds", e "If the household expects", f "If the information is", g "If the household reports receipt", h "If the agency finds"'
+- source_id: ak-dpa-snap-608-608-2--sections-2026-07
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/608-608-2--sections-2026-07
+  title: 'Alaska SNAP Manual: 608-2 Administrative Disqualification Hearings (copy of July 2026, by part)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/608/608-2.htm
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-608-608-2--sections-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>608-2 ADMINISTRATIVE|608-2 A\.|608-2 B\.|608-2 C\.).*)$
+    section_label_replacements:
+      608-2 ADMINISTRATIVE: 608-2
+      608-2 A.: 608-2-a
+      608-2 B.: 608-2-b
+      608-2 C.: 608-2-c
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 608 Hearings
+    toc_order: 111
+    edition: 2026-01 (04/26)
+    effective_start: '2026-04-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-01 (04/26)". The day is the date of the transmittal of that issue, "DATE: April 1, 2026" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-01-04-26/block-1), which names this section: "MS 608-2 ADMINISTRATIVE DISQUALIFICATION HEARINGS". It is the day of the page as a whole; single sentences can be older'
+    source_sha256: 4c145c782ed9f562e79932f5e763a5e63b91fdec62e904c7b331549791bd37d9
+    source_held_in: us-ak/manual/2026-07-16-ak-snap-manual
+    variant: sections-2026-07
+    canonical_citation_path: us-ak/manual/dpa/snap/608-608-2
+    caveat: 'As printed. A blank can stand between an abbreviation and the letter or mark beside it where the page has none ("( IPV )", "SNAP ."). Left out: the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2026-01 (04/26)" at the foot; the numbers and letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, IPV: Intentional Program Violation, SNAP: Supplemental Nutrition Assistance Program'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the names or styles of the lists in the file. 608-2-a: under it 1 "Cases where the Fraud", under it 2 "Cases previously referred for"; 608-2-b: under it 1 "A person found to have intentionally broken SNAP rules will", under it 2 "A person found to have intentionally broken SNAP rules involving", under it 3 "A person will be", under it 4 "Anyone convicted of trafficking". Empty levels of the lists make the browser draw more numbers before the first line: two more "1." in 608-2-a, three more in 608-2-b'
+- source_id: ak-dpa-snap-addenda-addendum-2--edition-2026-11
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/addenda-addendum-2--edition-2026-11
+  title: 'Alaska SNAP Manual: Addendum 2 - ABAWD Work Requirement Exempt and Non-Exempt Areas (November 2026 edition)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/addenda/addendum_2.htm
+  source_format: html
+  source_as_of: '2026-12-27'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-addenda-addendum-2--edition-2026-11.html
+  extraction:
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: Addenda
+    toc_order: 113
+    edition: 2026-05 (12/26), November 1, 2026 through October 31, 2027
+    effective_start: '2026-11-01'
+    effective_end: '2027-10-31'
+    expression_date_note: 'printed at the head of the page: "November 1, 2026 through October 31, 2027". The transmittal of its issue, 2026-05, is dated December 1, 2026 and says "effective 11/01/26 - 10/31/27"'
+    supersedes_edition: 2025-04 (12/25), November 1, 2025 through October 31, 2026
+    variant: edition-2026-11
+    canonical_citation_path: us-ak/manual/dpa/snap/addenda-addendum-2
+    caveat: 'As printed. Only the municipality of Anchorage stands under "NON-EXEMPT AREAS:"; every borough and census area behind "EXEMPT AREAS:" is exempt. The names in capitals are the boroughs and census areas, the names under each are its places. "Clear" stands under two of them, Denali and Yukon/Koyukuk. Against the edition before, only the two years of the period differ. Left out: the head of the site; "Previous Section" and "Next Section"; the issue "2026-05 (12/26)" at the foot; the words that open on a click, ABAWD: Able-bodied Adult Without Dependents'
+    source_last_modified: '2026-12-01'
+    source_sha256: cc8ddddd563b00f7e4421e57a8187f53085f619f977a361e163670f3313f7e54
+- source_id: ak-dpa-snap-transmittals-2026-05-12-26
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/transmittals-2026-05-12-26
+  title: 'Alaska SNAP Manual: 2026-05 (12/26)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/transmittals/2026-05_(12_26).htm
+  source_format: html
+  source_as_of: '2026-12-27'
+  expression_date: '2026-12-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-by-part/official-documents/ak-dpa-snap-transmittals-2026-05-12-26.html
+  extraction:
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: Transmittals
+    edition: Transmittal number 2026-05, December 1, 2026
+    effective_start: '2026-12-01'
+    expression_date_note: 'printed: "DATE: December 1, 2026". Two changes that it lists have days of their own: the payee fee with the COLA "effective January 2027", and Addendum 2 "effective 11/01/26 - 10/31/27"'
+    caveat: 'As printed. A blank can stand between an abbreviation and the mark after it; the page has none. The page has no links at its foot. Left out: the head of the site; the words that open on a click, COLA: Cost of Living Allowance, E&T: Employment and Training Program'
+    source_last_modified: '2026-12-01'
+    source_sha256: 6cf1431a2d1cb5f2e8bcc0267059fe4eaa85dba82264cde9cb355f4dd410a1fb

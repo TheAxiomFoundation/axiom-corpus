@@ -1,0 +1,35 @@
+{
+  "scope": "us-vt/manual/2026-12-27-3squaresvt-1300-1500",
+  "manifest": "manifests/us-vt-manual-3squaresvt-1300-1500.yaml",
+  "rows": 7,
+  "provisions_sha256": "16ee18494d0b16e23f7ed6cb8e46132d700891304cccb0bd41cbaefd2f3d6955",
+  "inventory_sha256": "d9659bfeafe79f9c447f755885973b010e1443bd0d1150ce573d48bf55acfe6e",
+  "coverage_sha256": "fc69e35055cae923dd023087b4c96bfad1a37a7731e1a707d9b3b9f56e2dbdf0",
+  "expect": {
+    "vt-dcf-3squaresvt-016-1500-resources--edition-2026-10": {
+      "1500-2": [
+        "Households are not eligible for 3SVT benefits if countable resources total more than $4,750. Exception: If the only Senior or Disabled member is ineligible or disqualified, the limit is $3,000",
+        "have a resource limit of $3,000 or $4,750 for households with a senior or disabled member.",
+        "IQ of 59 or less, established after the person becomes 16 years old.",
+        "with Gross Income greater than 185% of the FPL."
+      ],
+      "1500-10": [
+        "Release #26-3 Effective Date: 10/01/2026"
+      ]
+    },
+    "vt-dcf-3squaresvt-014-13003squvttimelimbene--edition-2026-10": {
+      "1300-4-4-3": [
+        "To qualify an individual must: be using a countable month; or be an ineligible time limited customer who will be added to an active household; or complete orientation within 30-days of an initial application.",
+        "may receive up to two additional temporary exemptions (for a maximum of four temporary exemptions)",
+        "Temporary exemptions can only be used once per enrollment."
+      ],
+      "1300-4-4": [
+        "By meeting the time limited benefits work requirement for 30 consecutive days;",
+        "if they verify they have met the time limited benefits work requirement or become exempt within 30 days from the date of application. Provide benefits from the date of application."
+      ],
+      "1300-7": [
+        "Release # 26-3 Effective Date 10/01/2026"
+      ]
+    }
+  }
+}

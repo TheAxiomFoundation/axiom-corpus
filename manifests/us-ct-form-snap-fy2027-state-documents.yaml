@@ -1,0 +1,31 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# The State's manual sends the worker to this sheet for the monthly computation (us-ct/manual/dss/snap/calculatingnetincomeandbenefitle).
+documents:
+- source_id: us-ct-dss-w-1216-2026-10
+  jurisdiction: us-ct
+  document_class: form
+  citation_path: us-ct/form/dss/w-1216/2026-12-26
+  title: W-1216, Supplemental Nutrition Assistance Program (SNAP) Computation Sheet (Rev. 10/26)
+  source_url: https://portal.ct.gov/dss/-/media/dss-beta/pdf/food-assistance/w-1216-rev-10-26.docx?rev=d2a81d42b37b4d3d9029635f38073556
+  source_format: docx
+  source_as_of: '2026-12-26'
+  # Not printed: the page head has "(Rev. 10/26)". The first day of our own copy; the path names that day. See expression_date_note.
+  expression_date: '2026-12-26'
+  local_path: ../data/corpus/sources/us-ct/form/2026-12-26-snap-fy2027-state-documents/official-documents/us-ct-dss-w-1216-2026-10.docx
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Department of Social Services
+    program: SNAP
+    document_subtype: computation_sheet
+    form_number: W-1216
+    source_discovery_group: us-ct/form
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    index_url: https://portal.ct.gov/dss/snap/supplemental-nutrition-assistance-program---snap/documents
+    edition: W-1216 (Rev. 10/26)
+    effective_start: '2026-12-26'
+    expression_date_note: "NOT printed. December 26, 2026 is the first day of our own copy; the form prints only its revision month, \"(Rev. 10/26)\", in the page head, and no State document that we have read gives a day for it, so it may be older. The DSS Program Standards Chart (https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-100126.pdf) prints the same shelter maximum, utility allowances, standard deductions and largest benefits for 1 to 8 people \"As of 10/1/2026\"; it doesn't have the $3,887 for 18 and more, the $35 of medical expenses or the steps of the computation"
+    fiscal_year: '2027'
+    source_last_modified: '2026-10-20'
+    source_sha256: 9ee3dc41095ba8e8fcd9885715c8b74cc36c7486977127b9da2829262be411e4
+    left_out: "the page head, which the reader does not take from a Word file: the State seal, \"State of Connecticut Department of Social Services\", \"W-1216 (Rev. 10/26)\", \"Supplemental Nutrition Assistance Program (SNAP) Computation Sheet\""
+    caveat: "As printed. Step 1 (left) and Step 2 (right) stand side by side on the form, and the text goes line by line across both, with a bar between two filled cells and only a space where a printed line ends: \"Minus 20% | - | $ | 20% (not given on unreported income)\" is Step 1, \"Plus | + | $ | Utility Allowance (SUA $1,010, LUA $445, TUA $37)\" on the same line is Step 2. \"X .5 | = | $ | (.5 x AGI) Deduct from total shelter expense\" is the last line of Step 2, beside \"Adjusted Gross Income\" of Step 1. Then come Step 3 and, right of it, the table of the thrifty food plan. That table has a star, but the form prints no note for it, and \"+ $225 per\" does not say per what. The form does not mention the income limits, the smallest benefit or the homeless shelter deduction. Left out: the page head, which the reader does not take from a Word file: the State seal, \"State of Connecticut Department of Social Services\", \"W-1216 (Rev. 10/26)\", \"Supplemental Nutrition Assistance Program (SNAP) Computation Sheet\""

@@ -1,0 +1,45 @@
+# Announcement 2026-2: the tax on petroleum under 26 U.S.C. 4611 is $0.18 a barrel in 2026, not the
+# $0.27 that Rev. Proc. 2025-32 prints in its section 4.45.
+# Run note: docs/ingest-runs/2026-12-26-irs-announcement-2026-2.md.
+version: 2026-12-26-irs-announcement-2026-2
+documents:
+- source_id: irs-announcement-2026-2
+  jurisdiction: us
+  document_class: guidance
+  title: Announcement 2026-2, Section 4611 Oil Spill Liability Trust Fund Financing Rate Expiration
+  source_url: https://www.irs.gov/pub/irs-drop/a-26-02.pdf
+  source_format: pdf
+  local_path: ../data/corpus/sources/us/guidance/2026-12-26-irs-announcement-2026-2/official-documents/irs-announcement-2026-2.pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/irs/announcement-2026-2
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      start_at_pattern: ^This announcement provides important information
+    # "SECTION 1. BACKGROUND", and the sentence before section 1, which has no heading.
+    section_heading_pattern: ^(?=(?P<label>SECTION \d\.|This announcement provides))(?:SECTION \d\. (?P<heading>.+)|(?P<body>.+))$
+    section_citation_suffix_replacements:
+      This announcement provides: introduction
+      SECTION 1.: section-1
+      SECTION 2.: section-2
+      SECTION 3.: section-3
+    # "inflation-" at the end of a line and "adjusted" on the next.
+    join_line_end_hyphens: true
+    # The second paragraph of section 1.
+    paragraph_start_pattern: '^Section 4\.45 of Rev\. Proc\. '
+    drop_repeated_section_headings: false
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    document_subtype: announcement
+    document_number: Announcement 2026-2
+    irb_citation: 2026-05 IRB 447
+    publication_date: '2026-01-26'
+    publication_date_note: The day of Internal Revenue Bulletin 2026-05. The PDF prints no date; its file was made on January 7, 2026.
+    effective_date: '2026-01-01'
+    effective_date_note: Section 2 gives the rate for calendar year 2026.
+    tax_year: '2026'
+    source_note: The announcement replaces the amount of us/guidance/irs/rev-proc-2025-32/section-4.45 for 2026. Its introductory sentence stands before section 1 and has no heading.

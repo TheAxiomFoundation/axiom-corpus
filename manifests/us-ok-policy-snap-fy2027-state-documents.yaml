@@ -1,0 +1,130 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: okdhs-appendix-c-3-snap-allotment-table--edition-2026-10
+  jurisdiction: us-ok
+  document_class: policy
+  citation_path: us-ok/policy/okdhs/snap/appendix-c-3--edition-2026-10
+  title: "OKDHS Appendix C-3: Maximum Food Benefit Allotments and Standards for Income and Deductions (October 2026 edition)"
+  source_url: https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-3.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/official-documents/okdhs-appendix-c-3-snap-allotment-table--edition-2026-10.pdf
+  extraction:
+    # One row a page, line by line as printed. Pages 1 and 2 have ruled tables: each table row is a line,
+    # and the lines below were copied from the picture of the page. The reader stores such a page as listed, or not at all.
+    sort_text: true
+    table_rows: [1, 2]
+    table_row_text:
+      1:
+      - "Maximum Food Benefit Allotments and Standards for Income and Deductions NOTE: Categorically eligible households where all members receive Temporary Assistance for Needy Families (TANF) and/or Supplemental Security Income (SSI) are not subject to either the gross or net monthly income tests for Supplemental Nutrition Assistance Program (SNAP) at certification. Households categorically eligible due to Oklahoma 2-1-1 obtain categorical eligibility when they receive the SNAP certification notice. During the certification period, all categorically eligible households with one or two household members, including households categorically eligible due to Oklahoma 2-1-1, qualify for the minimum allotment of $25. Refer to SNAP policy located at Oklahoma Administrative Code (OAC) 340:50-9-5(k). Table I. Maximum Gross Monthly Income Standards - Without Elderly/Disabled Members Gross monthly income is set at 130 percent of the federal poverty level (FPL). For each person over eight, add $616 to the maximum gross income ($6,037) for eight persons. Refer to SNAP policy located at OAC 340:50-9-1 (b)(1). For a household of:"
+      - "1 person 2 persons 3 persons 4 persons 5 persons 6 persons 7 persons 8 persons"
+      - "$1,729 $2,345 $2,960 $3,575 $4,191 $4,806 $5,421 $6,037"
+      - "Table II. Maximum Net Monthly Income Standards Net monthly income is set at 100 percent of the FPL. Households that include a member who is 60 years of age or older, or disabled, are subject only to the maximum net income standard for the household size. For each person over eight, add $474 to the maximum net income ($4,644) for eight persons. Households with a person 60 years of age or older or disabled are eligible when their gross income is less than 165 percent of FPL as indicated in Table III. For a household of:"
+      - "1 person 2 persons 3 persons 4 persons 5 persons 6 persons 7 persons 8 persons"
+      - "$1,330 $1,804 $2,277 $2,750 $3,224 $3,697 $4,170 $4,644"
+      - "Table III. Maximum Gross Monthly Income Standards Use this table for entire household when a person 60 years of age or older lives with others and is unable to purchase and prepare meals separately because of a permanent disability. Gross monthly income is set at 165 percent of FPL. The 165 percent FPL by household size refers to everyone who lives in the home and only if everyone's total gross income is less than or equal to 165 percent FPL, can the elderly and disabled person (and spouse if appropriate) be determined eligible as a separate household. For each person over eight, add $781 to the maximum gross income ($7,662) for eight persons. When eligible as a separate household, the total net monthly income of the person and the person's spouse, if appropriate, must be at or below Table II's maximum net income for a 1 or 2 person household. Refer to SNAP policy located at OAC 340:50-5-1(c). Appendix C-3 10/1/2026 Page 1 of 3"
+      2:
+      - "For a household of:"
+      - "1 person 2 persons 3 persons 4 persons 5 persons 6 persons 7 persons 8 persons"
+      - "$2,195 $2,976 $3,757 $4,538 $5,319 $6,100 $6,881 $7,662"
+      - "Table IV. Maximum Benefit Allotments Use this table for the maximum benefit allotment for SNAP benefit. Multiply the household's net food benefit income by 30 percent, round cents up to the next dollar, and subtract answer from the maximum food benefit allotment. If that amount is less than $25 and the net income is at or below the maximum or categorically eligible, the food benefit is $25 for a household size of one or two. When proration of initial month benefits results in less than $10, no issuance is made. When the monthly allotment is zero, the household is denied or closed, unless it is a categorically eligible household. Determine maximum allotment for the household sizes nine through 17 by adding $225 for each person over eight to the maximum allotment ($1,841) for a household of eight. The maximum allotment for a household of 18 or more is $3,887."
+      - "1 person 2 persons 3 persons 4 persons 5 persons 6 persons 7 persons 8 persons"
+      - "$306 $562 $808 $1,023 $1,217 $1,463 $1,616 $1,841"
+      - "Standards for Deductions and Utilities 1. Earned income deduction: 20% 2. Standard deduction: (each household receives this deduction)"
+      - "Household size Amount"
+      - "1-3 $217"
+      - "4 $229"
+      - "5 $268"
+      - "6+ $308"
+      - "3. Maximum shelter cost deduction: $769 (without elderly/disabled) 4. Standard homeless shelter deduction: $206 5. Utility standard: o Standard utility allowance (SUA) $426 o Basic utility allowance (BUA) $366 o Telephone standard $51 Resource Standards for Sponsored Aliens, Non-Categorically Eligible Households, and Lottery or Gambling Winners Refer to OAC 340:50-7-1 and 340:50-7-6 for resource information and OAC 340:50-11-111(f) for non-categorically eligible household. Sponsored alien and non-categorically eligible households: o without an elderly or disabled member standard: $3,000 Appendix C-3 10/1/2026 Page 2 of 3"
+  metadata:
+    primary_source: true
+    source_authority: "Oklahoma Department of Human Services"
+    official_publisher: "Oklahoma Department of Human Services"
+    document_subtype: "policy_appendix"
+    program: "SNAP"
+    federal_program: "SNAP"
+    contains_snap_policy: true
+    forms_landing_page: "https://oklahoma.gov/okdhs/searchcenter/okdhsformresults.html"
+    source_discovery_group: "us-ok/policy/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    edition: "10/1/2026 (foot of each page)"
+    supersedes_edition: "10/1/2025"
+    effective_start: "2026-10-01"
+    effective_start_note: "Printed at the foot of each page, between 'Appendix C-3' and the page number: '10/1/2026'. The words 'effective' or 'from' don't stand there. The State's page for the allotment table of the same appendix prints 'Effective 10/01/2026' (landing-page/block-1 in this scope)"
+    reading_note: "Table III is cut by the page: its title and text end page 1, and its eight amounts ($2,195 to $7,662) open page 2, without a title. The list of resource standards is cut too: 'without an elderly or disabled member' ends page 2, 'with an elderly or disabled member' opens page 3. In Tables I to IV the n-th amount belongs to the n-th household size of the line above it"
+    left_out: "the picture of the department's name at the head of page 1. No amount stands in it"
+    fiscal_year: "2027"
+    source_last_modified: "2026-09-15"
+    source_sha256: "c45aa506ac0030a546fc71d05078ebc5746b3fddc37a5ada5288aea30b8f58ef"
+    caveat: "As printed. Table II says that households with a member of 60 or older or disabled 'are subject only to the maximum net income standard', and two sentences later that they 'are eligible when their gross income is less than 165 percent of FPL as indicated in Table III'; Table III is 'for entire household when a person 60 years of age or older lives with others and is unable to purchase and prepare meals separately because of a permanent disability'. Two parts run over a page end: the title and text of Table III end page 1, and its sizes and amounts ($2,195 to $7,662) open page 2 without them; of the resource standards for 'Sponsored alien and non-categorically eligible households', $3,000 without an elderly or disabled member ends page 2 and $4,750 with one opens page 3. Table I refers to 'OAC 340:50-9-1 (b)(1)'; the gross income test itself is in (b)(3) there. The standard homeless shelter deduction is $206; USDA's memo of August 21, 2026 has $205.66. The three utility amounts are the State's own; who gets which is in OAC 340:50-7-31(a)(6)(C). The small 'o' before a line is the page's bullet. Left out: the picture of the department's name at the head of page 1. No amount stands in it"
+    variant: "edition-2026-10"
+    canonical_citation_path: "us-ok/policy/okdhs/snap/appendix-c-3"
+- source_id: okdhs-appendix-c-3-allotment-table-landing-page--edition-2026-10
+  jurisdiction: us-ok
+  document_class: policy
+  citation_path: us-ok/policy/okdhs/snap/appendix-c-3--edition-2026-10/landing-page
+  title: "OKDHS Appendix C-3 SNAP Allotment Table landing page (October 2026 edition)"
+  source_url: https://oklahoma.gov/okdhs/searchcenter/okdhsformresults/c-3_10012026.html
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/official-documents/okdhs-appendix-c-3-allotment-table-landing-page--edition-2026-10.html
+  metadata:
+    primary_source: true
+    source_authority: "Oklahoma Department of Human Services"
+    official_publisher: "Oklahoma Department of Human Services"
+    document_subtype: "policy_appendix"
+    program: "SNAP"
+    federal_program: "SNAP"
+    contains_snap_policy: true
+    forms_landing_page: "https://oklahoma.gov/okdhs/searchcenter/okdhsformresults.html"
+    source_discovery_group: "us-ok/policy/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    edition: "Effective 10/01/2026"
+    effective_start: "2026-10-01"
+    effective_start_note: "Printed as the first line of the text: 'Effective 10/01/2026'"
+    left_out: "the site's frame, and the table itself, which the page loads from the data file (allotment-table-data in this scope)"
+    fiscal_year: "2027"
+    source_sha256: "91deb81a87ff35866b63c22f71cecf5aa38f1c51f385fedf46f27ff808a9999b"
+    caveat: "As printed. The page gives the day of the table and no amount. Left out: the site's frame, and the table itself, which the page loads from the data file (allotment-table-data in this scope)"
+    variant: "edition-2026-10"
+    canonical_citation_path: "us-ok/policy/okdhs/snap/appendix-c-3/landing-page"
+- source_id: okdhs-appendix-c-3-allotment-table-data--edition-2026-10
+  jurisdiction: us-ok
+  document_class: policy
+  citation_path: us-ok/policy/okdhs/snap/appendix-c-3--edition-2026-10/allotment-table-data
+  title: "OKDHS Appendix C-3 SNAP Allotment Table data (October 2026 edition)"
+  source_url: https://oklahoma.gov/okdhs/searchcenter/okdhsformresults/c-3_10012026.html
+  download_url: https://oklahoma.gov/content/dam/ok/en/okdhs/documents/advanced-table-csv/okdhs-form-results/c-3_10012026.csv
+  source_format: csv
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/official-documents/okdhs-appendix-c-3-allotment-table-data--edition-2026-10.csv
+  extraction:
+    citation_suffix: rows
+    heading: Appendix C-3 allotments by monthly net income and household size
+    # The 1,841 income bands. The 883 lines after the last band name no income and are left out (left_out).
+    csv_max_rows: 1841
+  metadata:
+    primary_source: true
+    source_authority: "Oklahoma Department of Human Services"
+    official_publisher: "Oklahoma Department of Human Services"
+    document_subtype: "policy_appendix"
+    program: "SNAP"
+    federal_program: "SNAP"
+    contains_snap_policy: true
+    forms_landing_page: "https://oklahoma.gov/okdhs/searchcenter/okdhsformresults.html"
+    source_discovery_group: "us-ok/policy/snap"
+    discovered_via: "manual-review:state-snap-manual-agent-queue"
+    edition: "c-3_10012026 (file name); 'Effective 10/01/2026' on the page that shows the table"
+    effective_start: "2026-10-01"
+    effective_start_note: "NOT in the file. The page that shows the table prints 'Effective 10/01/2026' (landing-page/block-1 in this scope), and the file name ends in 10012026"
+    left_out: "the 883 lines after the last income band (lines 1843 to 2725 of the file): they name no income. 880 of them are empty; three (lines 2716 to 2718) hold only $25 for sizes 1 and 2"
+    fiscal_year: "2027"
+    source_last_modified: "2026-09-15"
+    source_sha256: "e4101eef10d3e1afdd65d8a3ffcae23209b4c3aa2f6592e4afc50a896c0f9112"
+    caveat: "As served. The corpus's reader sets the whole table in one line, as in the held row: the number before each band is the line of the file, not an amount, and stands right behind the last amount of the band before it. The bands are whole dollars of monthly net income, from 0 to 6,133. A cell is empty where the State prints no allotment: for one person from 2,197 on, for two from 2,977 on, and so on. For every size the table gives amounts above the net income standard (one person: up to 2,196; the standard is 1,330; three persons: up to 2,690; the standard is 2,277). It is evidence for how the State rounds; it isn't meant to be encoded. Left out: the 883 lines after the last income band (lines 1843 to 2725 of the file): they name no income. 880 of them are empty; three (lines 2716 to 2718) hold only $25 for sizes 1 and 2"
+    variant: "edition-2026-10"
+    canonical_citation_path: "us-ok/policy/okdhs/snap/appendix-c-3/allotment-table-data"

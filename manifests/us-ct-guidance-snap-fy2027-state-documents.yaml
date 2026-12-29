@@ -1,0 +1,69 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-ct-dss-snap-eligibility-2026-10-01
+  jurisdiction: us-ct
+  document_class: guidance
+  citation_path: us-ct/guidance/dss/snap-eligibility/2026-10-01
+  title: 'Supplemental Nutrition Assistance Program - SNAP: Eligibility (official guidance as of October 1, 2026)'
+  source_url: https://portal.ct.gov/dss/snap/supplemental-nutrition-assistance-program---snap/eligibility
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ct-dss-snap-eligibility-2026-10-01.html
+  extraction:
+    # The part up to the heading for students, which has a start day of its own (next document); each line of a table is a paragraph.
+    segmentation: labeled_sections
+    html_content_selector: main#mainContent
+    html_text_selector: h1, div.tabs-content > div.content > p, div.tabs-content > div.content > ul > li, tr
+    html_join_inline_text: true
+    section_heading_pattern: '^(?P<heading>(?P<label>Eligibility))$'
+    stop_text_pattern: '^Extra eligibility rules for students$'
+    section_label_replacements:
+      Eligibility: income-and-benefit-chart
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Department of Social Services
+    program: SNAP
+    document_subtype: agency_program_page
+    source_discovery_group: us-ct/guidance
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    edition: 'official guidance as of October 1, 2026'
+    effective_start: '2026-10-01'
+    effective_start_note: "The page prints its day once, in the last paragraph under \"Eligibility\": \"This is the official guidance as of October 1, 2026.\""
+    fiscal_year: '2027'
+    source_sha256: 8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82
+    left_out: "the first two sentences under \"Eligibility\", which stand in no paragraph of the page's code, so that the reader cannot take them: \"You can get SNAP benefits depending on the amount of money you and your household make each month. Check if you could get SNAP benefits in the chart below or fill out our quick screener.\" Also the two bullets, the part for students, which has a start day of its own and stands in us-ct/guidance/dss/snap-eligibility/2026-12-26, and the site's menus, notices, head and foot"
+    caveat: "As printed. In each line of the chart the first number is the number of people, the second the maximum monthly income (gross), the third the most SNAP benefits a month; the last line gives what each additional person adds to the two. The chart names no cap on the benefit of very large households, which USDA's memo has for 18 and more. That a household with a member of 60 or older or with a disability \"can make a little more money\" is said without an amount; the State's manual has the rule. Left out: the first two sentences under \"Eligibility\", which stand in no paragraph of the page's code, so that the reader cannot take them: \"You can get SNAP benefits depending on the amount of money you and your household make each month. Check if you could get SNAP benefits in the chart below or fill out our quick screener.\" Also the two bullets, the part for students, which has a start day of its own and stands in us-ct/guidance/dss/snap-eligibility/2026-12-26, and the site's menus, notices, head and foot"
+- source_id: us-ct-dss-snap-eligibility-2026-12-26
+  jurisdiction: us-ct
+  document_class: guidance
+  citation_path: us-ct/guidance/dss/snap-eligibility/2026-12-26
+  title: 'Supplemental Nutrition Assistance Program - SNAP: Eligibility, extra eligibility rules for students (page as saved on December 26, 2026)'
+  source_url: https://portal.ct.gov/dss/snap/supplemental-nutrition-assistance-program---snap/eligibility
+  source_format: html
+  source_as_of: '2026-12-26'
+  # Not printed: the first day of our own copy; the path names that day. See expression_date_note.
+  expression_date: '2026-12-26'
+  local_path: ../data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ct-dss-snap-eligibility-2026-12-26.html
+  extraction:
+    # The same file as the document before; the part from the heading for students on.
+    segmentation: labeled_sections
+    html_content_selector: main#mainContent
+    html_text_selector: h1, div.tabs-content > div.content > p, div.tabs-content > div.content > ul > li, tr
+    html_join_inline_text: true
+    section_heading_pattern: '^(?P<heading>(?P<label>Extra eligibility rules for students))$'
+    section_label_replacements:
+      Extra eligibility rules for students: students
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Department of Social Services
+    program: SNAP
+    document_subtype: agency_program_page
+    source_discovery_group: us-ct/guidance
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    edition: page as saved on December 26, 2026
+    effective_start: '2026-12-26'
+    expression_date_note: "NOT printed in this part. December 26, 2026 is the first day of our own copy; the rules may be older. October 1, 2026 stands in the part of the page before this one, in a paragraph on the amount of money you can make and still get SNAP"
+    source_sha256: 8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82
+    left_out: "the bullets of the lists, the part of the page before this one, \"Eligibility\", which stands in us-ct/guidance/dss/snap-eligibility/2026-10-01, and the site's menus, notices, head and foot"
+    caveat: "As printed. The page has the exemptions in three bulleted lists; the text runs each list on in one paragraph behind its label (\"A parent of a young child\", \"Working or unable to work\", \"Getting help from another program\"). Under \"Assigned or placed in school because of a:\" three alternatives stand one step further in: \"SNAP Employment and Training program\", \"TANF Employment and Training program\" and \"On-the-job training program where the employer pays wages to you for the training\". The lists leave out exemptions of the federal rule (7 CFR 273.5(b)), such as age. Left out: the bullets of the lists, the part of the page before this one, \"Eligibility\", which stands in us-ct/guidance/dss/snap-eligibility/2026-10-01, and the site's menus, notices, head and foot"

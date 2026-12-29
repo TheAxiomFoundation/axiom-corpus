@@ -1,0 +1,73 @@
+{
+  "scope": "us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026",
+  "manifest": "manifests/us-ok-regulation-snap-oac-340-50-september-2026.yaml",
+  "rows": 17,
+  "provisions_sha256": "4551153eed69c8411138ae0ad3f3cb014d462211429315a1fb595bf717b0b012",
+  "inventory_sha256": "8437012af12cbb665bad876b859e99470913c34cc22adee6c78f5b3b2ba74159",
+  "coverage_sha256": "0911c0b5fe7cc99e5120fb9a1ad93f562b1b55d63712ada7798546ac247041ee",
+  "expect": {
+    "ok-oac-340-50-snap-rules--edition-2026-09": {
+      "340-50-3-3": [
+        "(9) National Accuracy Clearinghouse (NAC).",
+        "when it affects eligibility."
+      ],
+      "340-50-5-29": [
+        "who will imminently lose their nighttime residence;"
+      ],
+      "340-50-5-86": [
+        "The worker applies the exemption that will be in effect the longest"
+      ],
+      "340-50-5-100": [
+        "(1) younger than 18 years of age or 65 years of age or older",
+        "a dependent child younger than 14 years of age"
+      ],
+      "340-50-7-22": [
+        "(Y) a payment under state law to provide energy assistance to a household that includes an elderly or disabled person."
+      ],
+      "340-50-7-29": [
+        "(12) State-funded energy assistance. Per 7 U.S.C. § 2014(k)(4),"
+      ],
+      "340-50-7-31": [
+        "medical expenses exceeding $35 per month are deductible when verified.",
+        "(IV) A household with an elderly or disabled household member is also eligible for the SUA",
+        "(V) The LIHEAP or EA payment must be greater than $20 annually.",
+        "(ii) The BUA includes utility charges the household incurs other than for heating or cooling,",
+        "with the exception of the utility expenses."
+      ],
+      "340-50-9-1": [
+        "The worker rounds one cent through 49 cents down and 50 cents through 99 cents up.",
+        "(31 minus the application date) x monthly benefit divided by 30",
+        "When the prorated food benefit is less than $10,",
+        "must receive at least the minimum monthly allotment per Appendix C-3.",
+        "is entitled to have the case remain open with no benefits issued"
+      ],
+      "340-50-9-5": [
+        "(2) may issue a benefit for three or more person households per the Appendix C-3 or remain open with no benefit."
+      ],
+      "340-50-11-1": [
+        "(d) Expedited service household responsibility."
+      ],
+      "340-50-11-5": [
+        "within 10-calendar days of receiving the verification."
+      ],
+      "340-50-11-27": [
+        "The system converts the food benefits to non-public assistance"
+      ]
+    },
+    "ok-oac-340-50-snap-rules--edition-2021-09": {
+      "340-50-7-1": [
+        "(a) Resources. Resources are excluded in determining eligibility",
+        "After subtracting $1,500 from countable resources,",
+        "(4) the cash value of stocks or bonds."
+      ]
+    },
+    "ok-oac-340-50-snap-rules--edition-2024-09": {
+      "340-50-11-111": [
+        "(b) Definitions. The following words and terms,",
+        "services through 2-1-1 Oklahoma, except as excluded in (f) of this Section.",
+        "they do not have to meet either the gross or net income eligibility standards of SNAP.",
+        "as an adult after February 7, 2014,"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# South Dakota SNAP Policy and Procedure Manual (December 2026 edition), sections 1600 and 1610: page 30 of the file, read in the order in which the file
+# stores its text (no sort_text), which keeps the first sentence of 1600 whole and puts the chart behind the text of 1610. Run note: docs/ingest-runs/2026-12-27-snap-manual-sections-1600-1610-us-sd.md
+version: 2026-12-27-snap-manual-sections-1600-1610
+documents:
+- source_id: sd-dss-snap-policy-procedure-manual--sections-2026-12
+  jurisdiction: us-sd
+  document_class: manual
+  citation_path: us-sd/manual/dss/snap-policy-procedure-manual--sections-2026-12
+  title: South Dakota SNAP Policy and Procedure Manual (December 2026 edition), sections 1600 and 1610
+  source_url: https://dss.sd.gov/docs/economicassistance/snap/snapmanual.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-26'
+  local_path: ../data/corpus/sources/us-sd/manual/2026-12-27-snap-manual-sections-1600-1610/official-documents/sd-dss-snap-policy-procedure-manual--sections-2026-12.pdf
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 30
+      end_page: 30
+      start_at_pattern: ^1600\s+CASE FILES$
+    section_heading_pattern: ^(?P<label>16[01]0)\s+(?P<heading>CASE FILES|CASE FILE ORDER AND CONTENTS)$
+    label_only_heading_continuation: false
+    paragraph_start_pattern: ^(?:Section|One|Two|Three|Four|Five|Six|Seven)$
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    document_subtype: policy_manual
+    program: SNAP
+    federal_program: SNAP
+    extraction_granularity: manual_section
+    source_discovery_group: us-sd/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: December 2026 (cover)
+    variant: sections-2026-12
+    canonical_citation_path: us-sd/manual/dss/snap-policy-procedure-manual
+    page_count: 344
+    effective_start: '2026-12-26'
+    expression_date_note: 'NOT printed: the only date on the cover is ''December 2026'', and these two sections print no day. December 26, 2026 is the day on which we saved this edition, the first day on which our own copy proves it. It isn''t the day on which the words began: our copies of May 27 and July 21, 2026, both of earlier editions, have the same words in both sections and in the chart'
+    page_numbers_note: page_start and page_end count the file's pages; the printed number is one lower
+    left_out: the page number, 'Page | 29', and above the heading of 1600 the end of section 1500
+    caveat: 'The words are as printed. This document holds sections 1600 and 1610 of the manual, no other. On the page (30 of the file) a chart with the columns ''Section'', ''Title'' and ''Description'' stands inside the first sentence of 1600, between ''supervisors and'' and ''other personnel''. The row of 1600 has the sentence whole, without the chart. The chart stands at the end of the row of 1610, which says ''The scanned file has seven sections (see chart below)''. There, from ''Section Title Description'' on, each paragraph is one line of the chart, its columns from left to right without a mark between them. ''should be files'' in 1600 is printed so. Left out: the page number, ''Page | 29'', and above the heading of 1600 the end of section 1500'
+    source_sha256: 7a3c2629e073c84172a0daecc302b95b172487b9943360e7dcd4135bd2b22c76

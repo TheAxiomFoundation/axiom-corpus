@@ -1,0 +1,1296 @@
+version: 2026-12-27-snap-policy-manual-sections
+# 30 sections of the manual that the corpus holds as one row, cut by their own letters and first words. Every document reads the same saved page, the one that the scope
+# us-wy/manual/2026-09-11-wy-snap-manual-supersede holds: no new request. One document has one start day, so section 800, whose page prints the
+# savings limits of two years, is two documents; section 501 stands once as printed and once with its column SNAP alone. The held row of the whole manual stays as it is.
+documents:
+- source_id: wy-dfs-snap-power-402-clients-rights--edition-2026-05
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/402-clients-rights--edition-2026-05
+  title: 'Wyoming SNAP and POWER Policy Manual: 402 Client''s Rights'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-402-clients-rights--edition-2026-05.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1319 .content1567882375335'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>402(?= )|The applicant/recipient has the following rights|To be informed about(?=:)|To withdraw the application at any time for a POWER))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      The applicant/recipient has the following rights: to-apply
+      To be informed about: to-be-informed-about
+      To withdraw the application at any time for a POWER: other-rights
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '402'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-05
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/402-clients-rights
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves the words: the whole of section 402 stands letter for letter in the rows that the corpus read from the State''s pages on that day (us-wy/manual/2026-05-27-wy-manuals-r2026-07-15-self-contained). The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The row other-rights goes on with the first list of the page (G to M) and has two more, one after a line of law for SNAP and one after a line of law for POWER. "adverse action POWER is not continued" has no stop before POWER. Left out: the line that opens the section on the page, "402 Client Rights"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "To apply for benefits" (1 "Upon request and without delay", 2 "On the prescribed form(s) obtained", 3 "During regular business hours; and", 4 "In the county of residence"), B "To be accompanied at interviews", C "To designate, in writing, an" (1 "To assist with the application", 2 "To apply for benefits on", 3 "To receive and use SNAP"), D "To request a telephone or" (1 "Schedule and conduct a home", 2 "Require the assistance unit to" (a "Accept a collateral contact in", b "Document the case record")), E "To have the application and", F "To be informed about" (1 "The purpose of the program", 2 "The choice of participating in", 3 "The length of time benefits", 4 "The rights and responsibilities of", 5 "Other available DFS and non-DFS"), G "To withdraw the application at" (1 "Document the case record when", 2 "Generate the withdrawal notice; and", 3 "See Section 1203 - Initial"), H "To voluntarily request, either in" (1 "Document in the case record", 2 "The assistance unit shall be", 3 "Generate a notice stating the"), I "The notification in writing of" (1 "For SNAP, a denial notice"), J "To a notice of adverse", K "To an explanation of the", L "To continue SNAP benefits, unless", M "To re-apply following denial or" // A "To be interviewed on the", B "To file a discrimination complaint" (1 "DFS-Field Office", 2 "DFS-State Office (Regional Manager or", 3 "Food and Consumer Service, Mountain", 4 "Civil Rights Statement" (a "In accordance with federal civil", b "CIVIL RIGHTS COMPLAINTS INVOLVING USDA", c "CIVIL RIGHTS COMPLAINTS INVOLVING HHS"), 5 "Right to File. Any person") // A "A caretaker who wishes to", B "To be informed that DFS", C "To request a review of", D "To apply for non-public assistance", E "When living in the same", F "An emancipated minor or parent", G "Native American(s) and other minority"'
+- source_id: wy-dfs-snap-power-501-eligibility-factors--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/501-eligibility-factors--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 501 Eligibility Factors'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-501-eligibility-factors--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>501(?= )|FACTOR PO SNAP))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      FACTOR PO SNAP: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '501'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/501-eligibility-factors
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 501 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The table has the columns PO (POWER) and SNAP and answers by the place of an X. Two X: both programs. The lines with ONE X, whose column a line of text can''t show: under SNAP stand "502 - Categorically Eligible", "505 - Students" and "506 - Assistance Unit Composition"; under PO stand "601 - Age", "602 - School Attendance", "607 - Relationship", "608 - Living With a Relative" and "609 - Temporary Absence". Left out: the line that opens the section on the page, "501 Eligible Factors"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-501-eligibility-factors-snap-column--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/501-eligibility-factors-snap-column--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 501 Eligibility Factors, the column SNAP'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-501-eligibility-factors-snap-column--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    html_drop_selectors:
+    - '#accordions-1321 .content1570429171522 tr > :nth-child(2):nth-last-child(2)'
+    section_heading_pattern: (?s)^(?=(?P<label>501(?= )|FACTOR SNAP))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      FACTOR SNAP: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '501'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/501-eligibility-factors-snap-column
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 501 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The same table as in the edition of section 501 beside this one, with the column SNAP alone, because a line of text can''t show in which of two columns a single X stands. A line with an X: the factor counts for SNAP. A line without: it counts for POWER alone. Left out: the column PO (POWER) with its marks, which stands in the row text of 501-eligibility-factors--edition-2026-07; the line that opens the section on the page, "501 Eligible Factors"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-502-categorically-eligible-persons--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/502-categorically-eligible-persons--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 502 Categorically Eligible Persons'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-502-categorically-eligible-persons--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1567882375335'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>502(?= )|Consider the following persons))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Consider the following persons: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '502'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/502-categorically-eligible-persons
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 502 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The table has one column of answers, SNAP. "Participating in SNAP E&T" has no X there: the cell is empty on the page. The lists of the page begin twice with A. Left out: the line that opens the section on the page, "502 Categorically Eligible Persons"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Consider the following persons categorically" // A "An assistance unit is categorically" (1 "The entire assistance unit is", 2 "The assistance unit or a", 3 "All assistance unit members do"), B "Deem the following eligibility factors" (1 "Assets", 2 "Residency", 3 "Identity", 4 "SSN requirements; and", 5 "Gross and net income")'
+- source_id: wy-dfs-snap-power-504-strikers--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/504-strikers--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 504 Strikers'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-504-strikers--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570506528645'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>504(?= )|Assistance units with striking members))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Assistance units with striking members: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '504'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/504-strikers
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 504 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. Left out: the line that opens the section on the page, "504 Strikers"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Assistance units with striking members", B "Any employee affected by a", C "Any individual who goes on", D "The benefit level shall not", E "Pre-strike eligibility shall be determined", F "Determine the income" (1 "Compare the striker’s income prior", 2 "Use the higher of the", 3 "Add the striker’s income to", 4 "Allow the earned income and"), G "POWER eligibility shall not be"'
+- source_id: wy-dfs-snap-power-505-student--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/505-student--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 505 Student'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-505-student--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570506530635'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: '(?s)^(?=(?P<label>505(?= )|A student age 18 through age 49|Treat the income and assets of the student as follows|SNAP - 7 CFR 273\.1\(b\)\(7\)\(vi\)|E(?=\. )|Example 1(?=: )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)'
+    section_label_replacements:
+      A student age 18 through age 49: student-criteria
+      Treat the income and assets of the student as follows: treatment-of-income-and-assets
+      SNAP - 7 CFR 273.1(b)(7)(vi): law-e
+      E: e
+      Example 1: examples
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '505'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/505-student
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 505 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of). The days in the text, in May and June 2023, belong to the two exemptions of the health emergency; the page names no start day for the section as it stands'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The opening words, from "Determine if each applicant and/or recipient" to the two exemptions, stand in the row 505. "attend class and comply with 1, 2, or 3" goes by the numbers that the browser draws in the first list. The two exemptions of the health emergency in row 505 ended in 2023 by the page''s own words. The line of law for E is a row of its own, law-e. Slips: "has competed their course of study", "States agencies", "Should the the client". Left out: the line that opens the section on the page, "505 Student"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the dots before the items of lists; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "A student age 18 through" (1 "Employed and receiving pay (monetary", 2 "Self-employed for an average of", 3 "Are participating in a State", 4 "Receiving a POWER or Tribal", 5 "Participating in an on-the-job training", 6 "Assigned to an educational program" (a "WIOA (Job Corps has been", b "The SNAP E&T program", c "Section 236 of the Trade", d "A comparable state or local"), 7 "Caring for a dependent assistance", 8 "Caring for a dependent in") // A "The student criteria shall not", B "The enrollment status of the" (1 "Normal periods of class attendance", 2 "Vacation and recess unless the", 3 "Summer break if the student"), C "Treat the income and assets" (1 "Eligible student" (a "Exempt educational savings accounts", b "Exempt educational loans, grants and", c "Exempt educational loans, grants and", d "Do not exempt educational funds" (a "Allow the following deductions (see" (a "Tuition, books and mandatory fees", b "Supplies and equipment", c "Miscellaneous personal items", d "Dependent care when AU is", e "Additional documented expenses (i.e. transportation"), b "Countable educational income shall be", c "Countable educational income shall be")), 2 "Ineligible student (see Section 507)")'
+    links_note: 'words that are links: "flowchart", https://drive.google.com/file/d/12GrV3Ka9ZkQwR2gI233E-lf8ZIMlgmTa/view?usp=drive_link'
+- source_id: wy-dfs-snap-power-506-assistance-unit-composition--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/506-assistance-unit-composition--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 506 Assistance Unit Composition'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-506-assistance-unit-composition--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570506531060'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>506(?= )|The following constitutes one|The following constitutes separate assistance units|If an individual or group of individuals is claiming|Deny separate assistance unit status to the following|Deny participation in any assistance unit|Deny separate assistance unit status to a boarder|See Section 507|POWER - ARW|Example 1))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      The following constitutes one: one-assistance-unit
+      The following constitutes separate assistance units: separate-assistance-units
+      If an individual or group of individuals is claiming: statement-on-separate-status
+      Deny separate assistance unit status to the following: persons-denied-separate-status
+      Deny participation in any assistance unit: residents-of-institutions
+      Deny separate assistance unit status to a boarder: boarders
+      See Section 507: see-507
+      POWER - ARW: power
+      Example 1: examples
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '506'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/506-assistance-unit-composition
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 506 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of). The days in the three links to older texts are days on which the State changed the section or a part of it; the page names no start day for the section as it stands'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The opening words, "Determine whether persons living in a household", stand in the row 506. The two examples at the end of the section, after the part on POWER, are about SNAP and are the row examples. "Boarders, see F" means the row boarders. "Being disabled as defined in the Glossary" points to the glossary of the manual, a page of its own. Slips: "including a non- parent", "relatives to to volunteer". Left out: the line that opens the section on the page, "506 Assistant Unit Composition"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "The following constitutes one" (1 "An individual living alone", 2 "An individual or group", 3 "An individual living with" (a "A roomer for whom", b "An individual who resides"), 4 "A child under the" (a "The parent that has", b "If it is verified"), 5 "A child (other than", 6 "NOTE: Other household situations"), B "The following constitutes separate" (1 "An individual or married" (a "The individual is 60" (a "Being disabled as defined", b "Verification provided by a"), b "The income of all"), 2 "An individual living with"), C "If an individual or", D "Deny separate assistance unit" (1 "A child(ren) under age", 2 "A natural, adopted or", 3 "A spouse living with", 4 "Parents living together with", 5 "Foster care individuals placed" (a "Foster care households (i.e" (a "If the foster care", b "If the foster care", c "If the foster care")), 6 "Boarders, see F", 7 "Individuals who live together"), E "Deny participation in any" (1 "A resident of federally", 2 "A narcotic addict or", 3 "A disabled or blind", 4 "An individual(s) temporarily residing", 5 "A resident of a"), F "Deny separate assistance unit" (1 "Determine if the individual", 2 "Ensuring the amount paid", 3 "Considering a person furnished", 4 "Allow children and adults"), G "See Section 507 for" // A "Find one (1) assistance" (1 "Two (2) parents with", 2 "Two (2) parents, each", 3 "Two (2) parents, married", 4 "Three (3) generations which", 5 "A caretaker relative is" (a "Allow the caretaker relative")), B "Find two (2) assistance" (1 "Two (2) unrelated caretaker", 2 "Siblings are caretaker relatives", 3 "A mother or father", 4 "A mother or father"), C "Two (2) Parent Assistance" (1 "Determine eligibility for a", 2 "Find the POWER assistance"), D "Single-Parent Assistance Unit/Caretaker Relative" (1 "Determine eligibility for a", 2 "Find the case eligible" (a "Gives the reason for", b "Names the non-custodial parent", c "The preponderance of evidence", d "When joint custody exists", e "The absence was not", f "The absence was not"))'
+    links_note: 'words that are links (the first five words of each): "Click here for 506(A) policy", https://drive.google.com/file/d/1lqzZxkx4gJmPt0PPTt377R4INWnM2MEe/view?usp=sharing; "Click here for 506 policy", https://drive.google.com/file/d/1ChYIdzUjOa4FjzmFQqLEQvfdwcTOtJ_s/view?usp=sharing; "Click here for 506(A)(4) policy", https://drive.google.com/file/d/1sl8_l08ZmFTUhbjtX5PkuMfL-ytnOxms/view?usp=sharing; "** Click here for additional", https://dfs.wyo.gov/about/policy-manuals/purchasing-and-preparing-food-separately-and-pass-through-rent-mortgage-monies-7-21-14/'
+- source_id: wy-dfs-snap-power-507-including-excluding-individuals-for-snap-and-power--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/507-including-excluding-individuals-for-snap-and-power--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 507 Including/Excluding Individuals for SNAP and POWER'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-507-including-excluding-individuals-for-snap-and-power--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570506730530'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>507(?= )|Income, assets and deductions shall be treated|SNAP -Treatment of Income|POWER - ARW))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Income, assets and deductions shall be treated: snap
+      SNAP -Treatment of Income: snap-table
+      POWER - ARW: power
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '507'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/507-including-excluding-individuals-for-snap-and-power
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 507 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of). "after February 7, 2014" belongs to the convictions of one line; the page names no start day for the section as it stands'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. In the row snap-table each line has the columns SEPA Code, Situation, Income, Asset, Deduction. Two stars stand there at "Work requirements**", and in the row snap before "Mandatory minimum penalty applies." In the row power the columns are SEPA Code, Situation, Income, Assets. Slip: ".11P.L. 105-183". Left out: the line that opens the section on the page, "507 Including/Excluding Individuals for SNAP and POWER"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Income, assets and deductions shall" // A "The following individuals shall be" (1 "The natural, legal or adoptive", 2 "The blood related or adoptive"), B "The following individuals shall be" // A "Emancipated minors and parents age"'
+- source_id: wy-dfs-snap-power-508-edrs--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/508-edrs--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 508 eDRS'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-508-edrs--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1321 .content1570506730734'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>508(?= )|Determine if any household member))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Determine if any household member: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '508'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/508-edrs
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 508 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. "eDRS disqualification codes": each number is a code, followed by its length of time. Left out: the line that opens the section on the page, "508 eDRS"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "An individual age 18 and" (1 "He/she is run through the", 2 "The state where the disqualification", 3 "The individual(s) shall remain coded", 4 "The individual(s) shall remain coded"), B "eDRS disqualification codes and disqualification" (1 "999 - Lifetime disqualification", 2 "120 - 10 year disqualification", 3 "24 - 24 month disqualification", 4 "12 - 12 month disqualification"), C "An individual 18 and older" (1 "He/she is run through the", 2 "He/she is run through the")'
+- source_id: wy-dfs-snap-power-603-residence--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/603-residence--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 603 Residence'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-603-residence--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1322 .content1570732323098'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>603(?= )|Each person who is applying))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Each person who is applying: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '603'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/603-residence
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 603 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. Slip: "voluntarily (i.e.) homeless individual, migrant worker, student)", with a bracket too many. Left out: the line that opens the section on the page, "603 Residence"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "A person is a resident" (1 "Is living in the state", 2 "Is living in the state", 3 "Is not in the state", 4 "Is receiving assistance in the"), B "A lack of a permanent", C "Residence shall continue until it", D "No individual shall participate as" (1 "For SNAP purposes under the" (a "The individual is a resident", b "The individual was a member")), E "Residence shall not be interrupted"'
+- source_id: wy-dfs-snap-power-605-social-security-number-requirement--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/605-social-security-number-requirement--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 605 Social Security Number (SSN) Requirement'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-605-social-security-number-requirement--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1322 .content1570506528645'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>605(?= )|Determine if each assistance unit member meets|Immigrant Without Work Authorization|SNAP only - 7 CFR 273\.6|E(?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Determine if each assistance unit member meets: text
+      Immigrant Without Work Authorization: immigrant-without-work-authorization
+      SNAP only - 7 CFR 273.6: law-e
+      E: e
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '605'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/605-social-security-number-requirement
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 605 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The line of law for E is a row of its own, law-e. "(see 605 E)" means the row e. Slip: "at its next re- certification within six (6) months". Left out: the line that opens the section on the page, "605 Social Security Number Requirement"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Determine if each assistance unit", B "Refer to Section 303 for", C "Verification" (1 "For POWER, require a hard" (a "For newborns; require a hard", b "Terminate the POWER assistance unit"), 2 "For SNAP, require a SSN" (a "The assistance unit member shall"), 3 "If the assistance unit is" (a "If the assistance unit is")), D "Immigrant Without Work Authorization. The" (1 "Establish that the immigrant(s) meets", 2 "Obtain verification that the immigrant" (a "Use the SAVE process as", b "Obtain verification from the CIS"), 3 "Require the immigrant who does", 4 "Submit to the local SSA" (a "The identity of the immigrant", b "The reason the SSN is", c "The immigrant meets all the")) // 1 "Determine if the assistance unit" (a "Has applied for the SSN", b "Made every effort to provide", c "Refused to apply for a"), 2 "If no SSN, use documentary", 3 "Allow the assistance unit member", 4 "Re-evaluate the good cause monthly", 5 "Document the reason good cause"'
+- source_id: wy-dfs-snap-power-606-citizenship-and-immigrant-status--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/606-citizenship-and-immigrant-status--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 606 Citizenship and Immigrant Status'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-606-citizenship-and-immigrant-status--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1322 .content1570506530635'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: '(?s)^(?=(?P<label>SNAP - 7 CFR 273\.2, \.4, \.8 and \.11 \||SNAP - 7 CFR 273\.2, 4, \.8 and \.11 \||POWER - P\.L\. 104-193|606(?= )|Determine if each applicant/recipient meets|SNAP: Changes to this policy|POWER:|[D-N](?=\. )|Example 1))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)'
+    section_label_replacements:
+      SNAP - 7 CFR 273.2, .4, .8 and .11 |: law-j
+      SNAP - 7 CFR 273.2, 4, .8 and .11 |: law-l
+      POWER - P.L. 104-193: power-sponsor-income
+      Determine if each applicant/recipient meets: text
+      'SNAP: Changes to this policy': snap
+      'POWER:': power
+      Example 1: examples
+      D: d
+      E: e
+      F: f
+      G: g
+      H: h
+      I: i
+      J: j
+      K: k
+      L: l
+      M: m
+      N: n
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '606'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/606-citizenship-and-immigrant-status
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 606 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of). "July 4, 2025" is the day on which the law named there was signed, and "12/31/96" belongs to the counting of quarters; the other days belong to single groups or to examples; the page names no start day for the section as it stands'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The table in the row snap has two columns, the group and the timing; the first line has three groups, the second one group with the conditions under which it may be eligible without the waiting period. In the row power, "Yes" and "No" stand in the column POWER; the two cells beside "*Do not count any quarter after 12/31/96" are empty, and so are the three of the line below it. Lines of law that belong to the paragraph after them are rows of their own (law-j, law-l, power-sponsor-income) or stand at the end of the row before: "SNAP - 7 CFR 273.2, 4, .8 and .11" at the end of j belongs to K, at the end of l to M. The numbers 5 and 6 in power-sponsor-income are typed. They follow the four items of N, but they are instructions, not immigrants to whom the provisions don''t apply. "CM 606(L)(2)" stands in N; the calculation of the sponsor''s income stands in M. Slip: "273.2, 4, .8". Left out: the line that opens the section on the page, "606 Citizenship and Immigration Status"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Determine if each applicant/recipient meets", B "Automatic citizenship is granted to" (1 "Under 18 years of age", 2 "Admitted to the U.S. as", 3 "In the legal and physical"), C "An adult victim of trafficking" (1 "The certification letter for the", 2 "Confirm the validity of the", 3 "Record and set an alert") // 1 "Assure the information entered on" (a "A government entity knows that"), 2 "The unsponsored lawful permanent resident", 3 "This individual may not be" // 1 "Require all immigrant applicants to", 2 "All queries to obtain and/or" (a "This site is provided by"), 3 "If an immigrant does not" (a "You must email the SAVE") // 1 "The assistance unit shall be", 2 "Disqualify from SNAP any assistance" // 1 "Deem the assets of the" (a "The immigrant(s) becomes a citizen", b "The 40 qualifying quarters of", c "The sponsor dies") // 1 "Deem the income of the" (a "The immigrant(s) becomes a citizen", b "40 qualifying quarters of work", c "Until the sponsor dies") // 1 "Deduct 20% from the gross", 2 "Deduct an amount equal to", 3 "Divide the net income by" // 1 "An immigrant who is a", 2 "A refugee, parolee, asylee, Cuban/Haitian", 3 "A battered immigrant spouse, immigrant", 4 "An immigrant whose income, including"'
+    links_note: 'words that are links: "Implementation Memo", https://drive.google.com/file/d/17uyQJXP5QYZ6zLzKftPHxQbCzswpEmz1/view?usp=drive_link; "FNS Q&A", https://drive.google.com/file/d/1fBK_wa_78Y_NhxV87JqP5LlRbL3iy3BS/view?usp=drive_link; "https://save.uscis.gov/Web/vislogin.aspx?JS=YES", https://save.uscis.gov/Web/vislogin.aspx?JS=YES; "saveregistration@uscis.dhs.gov", mailto:saveregistration@uscis.dhs.gov'
+- source_id: wy-dfs-snap-power-610-fleeing-felons-probation-or-parole-violators--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/610-fleeing-felons-probation-or-parole-violators--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 610 Fleeing Felons/Probation or Parole Violators'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-610-fleeing-felons-probation-or-parole-violators--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1322 .content1570506730990'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>610(?= )|General Rule))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      General Rule: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '610'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/610-fleeing-felons-probation-or-parole-violators
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 610 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. "273.11(n)(1)(ii)" is a paragraph of 7 CFR. Slip: "a a fleeing felon". Left out: the line that opens the section on the page, "610 Fleeing Felons/Probation or Parole Violator"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "To determine if an individual" (1 "There has to be an", 2 "The individual has to be", 3 "The individual has to have", 4 "A law enforcement agency must"), B "To be considered a probation" (1 "An impartial party, as designated", 2 "Federal, State, or local law"), C "Actively seeking is defined as" (1 "A Federal, State, or local", 2 "A Federal, State, or local", 3 "A Federal, State, or local"), D "States have the responsibility of", E "If a State needs to", F "An individual is only a", G "Under simplified reporting, if an", H "The case file narrative shall"'
+- source_id: wy-dfs-snap-power-701-work-registration-requirements--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/701-work-registration-requirements--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 701 Work Registration Requirements'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-701-work-registration-requirements--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>701(?= )|The Work Agreement/Registration and/or))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      The Work Agreement/Registration and/or: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '701'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/701-work-registration-requirements
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 701 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. "described in 1 to" and "requirements in 1. and 2." name no paragraph; the browser draws 1 to 7 under B. Left out: the line that opens the section on the page, "701 Work Registration Requirements"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "The Work Agreement/Registration and/or E", B "Require mandatory work registrants described" (1 "Register either on-line or at", 2 "Complete an online resume at", 3 "Respond to a request for", 4 "Report to an employer to", 5 "Not voluntarily and without good", 6 "Accept a bona fide offer", 7 "Retain and maintain suitable employment"), C "Work compliance requirements shall be", D "Deny any mandatory individual who", E "A mandatory individual shall be", F "An individual is assumed to"'
+    links_note: 'words that are links: "HireWYO.com", http://hirewyo.com/'
+- source_id: wy-dfs-snap-power-702-exemptions-from-work-registration--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/702-exemptions-from-work-registration--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 702 Exemptions From Work Registration'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-702-exemptions-from-work-registration--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1567882375335'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>702(?= )|An assessment of each applicant|Example 1))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      An assessment of each applicant: text
+      Example 1: examples
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '702'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/702-exemptions-from-work-registration
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 702 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. "one or more of 1-12" and "Meets 11 above" go by the numbers that the browser draws. Slips: "Age 16 or 17,who is", "An assistant unit". Left out: the line that opens the section on the page, "702 Exemptions from Work Registration"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "An assessment of each applicant/recipient", B "An individual shall be exempt" (1 "A child under age 16", 2 "Age 16 or 17,who is" (a "Not the head of the", b "Attending school; or", c "Enrolled in an employment training"), 3 "Age 60 or older (NOT", 4 "Physically or mentally unfit for" (a "Receipt of temporary or permanent", b "A determination of incapacity (preferably", c "A visual determination of a", d "Cooperating with the Department of", e "Cooperating with the Social Security", f "Receipt of VA disability compensation"), 5 "A parent or other individual", 6 "A parent or other individual", 7 "A person receiving unemployment compensation", 8 "A regular participant in a", 9 "A bona fide student enrolled" (a "Recognized school (i.e. high school)", b "Training program (i.e. Wyoming Technical", c "Institution of higher education (i.e"), 10 "Subject to the requirements of", 11 "Employed or self-employed and working", 12 "Meets 11 above and is"), C "Refer to Section 703 for", D "Changes in exempt status shall" (1 "Updated the next month when", 2 "Updated at the time of")'
+- source_id: wy-dfs-snap-power-704-suitable-employment--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/704-suitable-employment--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 704 Suitable Employment'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-704-suitable-employment--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1570506528645'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>704(?= )|Employment shall be considered suitable))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Employment shall be considered suitable: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '704'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/704-suitable-employment
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 704 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The opening sentence, "Mandatory work registrants described in Section 701", stands in the row 704. Left out: the line that opens the section on the page, "704 Suitable Employment"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "The wage offered is less", B "The employment offered is on", C "The individual, as a condition", D "The work is at a", E "The degree of risk to", F "The member is physically or", G "The distance from home to", H "Working hours or the nature"'
+- source_id: wy-dfs-snap-power-705-voluntary-quit-reduction-in-work-effort-provisions--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/705-voluntary-quit-reduction-in-work-effort-provisions--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 705 Voluntary Quit/Reduction in Work Effort Provisions'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-705-voluntary-quit-reduction-in-work-effort-provisions--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1570506530635'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>705(?= )|Exempt an individual from the voluntary quit/reduction in work effort provisions if s/he is exempt))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Exempt an individual from the voluntary quit/reduction in work effort provisions if s/he is exempt: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '705'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/705-voluntary-quit-reduction-in-work-effort-provisions
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 705 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The opening sentence, "Mandatory work registrants cannot voluntarily and without good cause quit a job of 30 or more hours a week or reduce work effort to less than 30 hours a week", stands in the row 705. "see Section 701(B)(6)": in this copy the words on quitting are number 5 of 701 B, and 6 is the offer of employment. "702(B)(1-10)" goes by the numbers that the browser draws there. Left out: the line that opens the section on the page, "705 Voluntary Quit/Reduction in Work Effort Provisions"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Exempt an individual from the", B "Exempt an individual from the", C "Determine whether any individual voluntarily" (1 "Thirty days or less prior", 2 "Any time after the date"), D "Apply the voluntary quit provision" (1 "The employment was for at", 2 "The employment met the definition", 3 "The quit was without good"), E "Document the decision in the", F "Disqualify a mandatory individual for", G "Terminate a sanction when any" (1 "If the disqualified individual, prior", 2 "If the disqualified individual, prior", 3 "If the minimum mandatory ineligibility" (a "The disqualification period(s) shall run"))'
+- source_id: wy-dfs-snap-power-706-good-cause-for-failing-to-comply-with-work-requirements--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/706-good-cause-for-failing-to-comply-with-work-requirements--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 706 Good Cause for Failing to Comply with Work Requirements'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-706-good-cause-for-failing-to-comply-with-work-requirements--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1570506531060'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>706(?= )|Determine if good cause exists))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Determine if good cause exists: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '706'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/706-good-cause-for-failing-to-comply-with-work-requirements
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 706 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. Left out: the line that opens the section on the page, "706 Good Cause for Failing to Comply with Work Requirements"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Determine if good cause exists", B "Grant good cause under the" (1 "Circumstances are beyond the individual’s" (a "Illness", b "Illness of another assistance unit", c "An assistance unit emergency", d "The unavailability of transportation; or", e "The lack of adequate child"), 2 "Discrimination by an employer based", 3 "Work demands or conditions that", 4 "Acceptance by any assistance unit", 5 "Resignations by persons under the", 6 "Acceptance of a bona fide", 7 "Leaving a job in connection", 8 "Employment that is no longer"), C "Document the reason good cause"'
+- source_id: wy-dfs-snap-power-707-snap-sanctions-due-to-noncompliance--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/707-snap-sanctions-due-to-noncompliance--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 707 SNAP Sanctions Due to Noncompliance'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-707-snap-sanctions-due-to-noncompliance--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1570506730530'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>707(?= )|If there is a failure to comply|Apply the following procedures|Proceed as follows for all sanctions))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      If there is a failure to comply: power-or-tribal-tanf
+      Apply the following procedures: snap-work-requirements
+      Proceed as follows for all sanctions: procedure
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '707'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/707-snap-sanctions-due-to-noncompliance
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 707 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The three conditions under "Continue the sanction until" are joined by "and". "Section 705(D)" is paragraph D of the row text of section 705, on when a quit counts. Left out: the line that opens the section on the page, "707 SNAP Sanctions Due to Noncompliance"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "If there is a failure" (1 "Do not increase the benefit", 2 "Maintain the current benefit level"), B "Apply the following procedures when" (1 "Impose the sanction period as" (a "For the first occurrence of", b "For the second occurrence of", c "For the third or subsequent"), 2 "The member who caused a", 3 "Continue the sanction until" (a "The individual becomes exempt during", b "The individual cooperates with the", c "The minimum sanction period has" (a "The disqualification period(s) shall run"))), C "Proceed as follows for all" (1 "Review any sanction for appropriateness", 2 "Assure the notice requirements are" (a "Generate the F432 SNAP Work" (a "The name of household member(s)", b "Requirement(s) not met", c "Length of disqualification period; and", d "Action that can be taken"), b "Cancel the adverse action if"), 3 "Update the SEPA and WORW" (a "SEPA - change sanctioned individual(s)", b "WORW - change sanctioned individual(s)"))'
+- source_id: wy-dfs-snap-power-708-abawd-requirements--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/708-abawd-requirements--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 708 ABAWD Requirements'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-708-abawd-requirements--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1323 .content1570506730734'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>708(?= )|General Rule(?=\. Individuals)|A(?=\. An Able)|L(?=\. Use the following)|M(?=\. Generate)|Changes in ABAWD Status))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      General Rule: general-rule
+      A: a-to-k
+      L: l
+      M: m
+      Changes in ABAWD Status: changes
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '708'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/708-abawd-requirements
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 708 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of). "As of July 4, 2025" stands in single conditions on age, and "October 1, 2024 - September 30, 2027" is the current period of 36 months; the page names no start day for the section as it stands'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed, "Under 18 or over the age of 65 as of July 4, 2025" in B beside "ag 18 through age 64" in A: somebody of 65 is outside the definition in A, but not named in the exception in B; the third example of section 702, on the same page, says that the age for the time limit is until 65. Headings stand at the end of the row before the paragraph they belong to: "ABAWD Tracking:" (end of a-to-k, belongs to L) and "Notices" (end of l, belongs to M). The general rule and the periods of 36 months are the row general-rule. All letters and numbers of this section are typed. Slips: "a Without Dependent", "ag 18", "If if is at the fault". Left out: the line that opens the section on the page, "708 ABAWD Requirements"; the dots before the items of lists; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    links_note: 'words that are links: "Historical changes to ABAWD criteria", https://docs.google.com/document/d/1KTvQzznDH7qHYcXOQBYGiVzQfKW-pXp8qNCI7v8IdLQ/edit?tab=t.0'
+- source_id: wy-dfs-snap-power-800-asset-limits--edition-2026-09
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/800-asset-limits--edition-2026-09
+  title: 'Wyoming SNAP and POWER Policy Manual: 800 Asset Limits (until September 30, 2026)'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-09-11'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-800-asset-limits--edition-2026-09.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1324 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    html_drop_selectors:
+    - table:-soup-contains("(Effective 10/1/2026)")
+    section_heading_pattern: (?s)^(?=(?P<label>800(?= )|Determine if the asset eligibility requirement))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Determine if the asset eligibility requirement: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '800'
+    edition: Effective until 9/30/2026
+    variant: edition-2026-09
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/800-asset-limits
+    effective_start: '2026-09-11'
+    effective_end: '2026-09-30'
+    expression_date_note: NOT printed. The table in the row text prints its last day, "(Effective until 9/30/2026)", not its first. September 11, 2026 is the first day on which our own copy proves these words; the copy of July 13, 2026 has the same amounts without them, so the limits are older
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The second line of the table has three conditions, then three amounts in the same order in the column SNAP: "All members under 60 years of age" $3,000, "One (1) member 60 years of age or older" $4,500, "One (1) member is disabled" $4,500. "(Effective until 9/30/2026)" stands below them in the same cell. The $5,000 is the limit for POWER. In the last line X stands under SNAP and N/A under POWER. Left out: the other table of the section, with the words "(Effective 10/1/2026)": it is the edition --edition-2026-10 of this section; the line that opens the section on the page, "800 Asset Limits"; the dots before the items of lists; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-800-asset-limits--edition-2026-10
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/800-asset-limits--edition-2026-10
+  title: 'Wyoming SNAP and POWER Policy Manual: 800 Asset Limits (from October 1, 2026)'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-800-asset-limits--edition-2026-10.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1324 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    html_drop_selectors:
+    - table:-soup-contains("(Effective until 9/30/2026)")
+    section_heading_pattern: (?s)^(?=(?P<label>800(?= )|Determine if the asset eligibility requirement))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Determine if the asset eligibility requirement: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '800'
+    edition: Effective 10/1/2026
+    variant: edition-2026-10
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/800-asset-limits
+    effective_start: '2026-10-01'
+    expression_date_note: 'printed in the row text of this edition: "(Effective 10/1/2026)" stands below the limits in the column SNAP. The page was saved before that day, on September 11, 2026'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The second line of the table has three conditions, then three amounts in the same order in the column SNAP: "All members under 60 years of age" $3,000, "One (1) member 60 years of age or older" $4,750, "One (1) member is disabled" $4,750. "(Effective 10/1/2026)" stands below them in the same cell. The $5,000 is the limit for POWER. In the last line X stands under SNAP and N/A under POWER. Left out: the other table of the section, with the words "(Effective until 9/30/2026)": it is the edition --edition-2026-09 of this section; the line that opens the section on the page, "800 Asset Limits"; the dots before the items of lists; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-801-countable-assets--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/801-countable-assets--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 801 Countable Assets'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-801-countable-assets--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1324 .content1570815885443'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>POWER - W\.S\. 42-2-109, W\.S\. 42-2-202; ARW|SNAP - 7 CFR 273\.8; ARW|POWER - W\.S\. 42-2-109, W\.S\. 42-2-202(?=$)|SNAP - 7 CFR 273\.8, \.10|801(?= )|[A-G](?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      POWER - W.S. 42-2-109, W.S. 42-2-202; ARW: law-b
+      SNAP - 7 CFR 273.8; ARW: law-c
+      POWER - W.S. 42-2-109, W.S. 42-2-202: law-f
+      SNAP - 7 CFR 273.8, .10: law-g
+      A: a
+      B: b
+      C: c
+      D: d
+      E: e
+      F: f
+      G: g
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '801'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/801-countable-assets
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 801 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. Lines of law that stand before a paragraph are rows of their own: law-b, law-c, law-f, law-g. All letters and numbers are typed. The points 1 and 2 of B go on from its first line: "the assets of" a spouse "are available to the spouse". Left out: the line that opens the section on the page, "801 Countable Assets"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-803-transfer-of-an-asset--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/803-transfer-of-an-asset--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 803 Transfer of an Asset'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-803-transfer-of-an-asset--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1324 .content1567887623419'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>SNAP – 7 CFR 273\.8 ; POWER|803(?= )|[A-B](?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      SNAP – 7 CFR 273.8 ; POWER: law-b
+      A: a
+      B: b
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '803'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/803-transfer-of-an-asset
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 803 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The opening sentence, "Determine if a transfer of a nonexempt asset for less than FMV", stands in the row 803. The line of law for B is a row of its own, law-b. All letters and numbers are typed. Slip: "legally enforceable debt:" with a colon. Left out: the line that opens the section on the page, "803 Transfer of an Asset"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-804-transfer-penalty--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/804-transfer-penalty--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 804 Transfer Penalty'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-804-transfer-penalty--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1324 .content1570506528645'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>804(?= )|A(?=\. Determine the penalty)))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      A: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '804'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/804-transfer-penalty
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 804 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The table of the row has the columns Program, Look-back Period at app, Uncomp Equity Value, Penalty Period/Who was Penalized, Penalty Begins. In the line SNAP the fourth column has the five steps from "$ -0 -249.99 - 1 mo" to "5000+ - 12 mos" and "Per assistance unit", the fifth begins with "Applicant - month of application". Only the first step prints a dollar sign. The four cells beside "Month in this table = calendar month." are empty. All letters and numbers are typed. Paragraph A is about POWER alone. Left out: the line that opens the section on the page, "804 Transfer Penalty"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-808-substantial-lottery-or-gambling-winnings--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/808-substantial-lottery-or-gambling-winnings--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 808 Substantial Lottery or Gambling Winnings'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-808-substantial-lottery-or-gambling-winnings--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1324 .content1582900169233'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>808(?= )|Households are required to report|Example 1|POWER - ARW))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      Households are required to report: text
+      Example 1: examples
+      POWER - ARW: power
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '808'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/808-substantial-lottery-or-gambling-winnings
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 808 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of). The days in the text belong to examples, and "11012019" to the name of a linked document; the page names no start day for the section as it stands'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. Slips: "in order to being case closure procedures", "is also on an SSI recipient", "form the lottery". Left out: the line that opens the section on the page, "808 Substantial Lottery or Gambling Winnings"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "Households are required to report" (1 "Substantial winnings is defined as", 2 "Receipt of substantial winnings is", 3 "The SNAP recipient shall report", 4 "Bingo winnings are considered gambling", 5 "Verification of winnings are necessary", 6 "This is not an unclear"), B "Households with substantial lottery or" (1 "Close the SNAP case for" (a "Use the closure code ’GL’", b "Send the F409 Notice")), C "A SNAP household with substantial" (1 "The household may re-apply at", 2 "the next time a household" (a "this requirement is not permanent")), D "If the winnings happen in" // A "For POWER lottery and gambling"'
+    links_note: 'words that are links: "Click here for Q&A for Final Rule Implementation Memo for Lottery & Gambling Provisions 11012019", https://docs.google.com/document/d/1YDY3GWn98GWqmMlHUuMO-g3dasbgdRlrlQdOGc1awng/edit'
+- source_id: wy-dfs-snap-power-903-treatment-of-self-employment-income--edition-2026-05
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/903-treatment-of-self-employment-income--edition-2026-05
+  title: 'Wyoming SNAP and POWER Policy Manual: 903 Treatment of Self-Employment Income'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-903-treatment-of-self-employment-income--edition-2026-05.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1325 .content1567887623419'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>903(?= )|[A-I](?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      A: a
+      B: b
+      C: c
+      D: d
+      E: e
+      F: f
+      G: g
+      H: h
+      I: i
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '903'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-05
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/903-treatment-of-self-employment-income
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves the words: the whole of section 903 stands letter for letter in the rows that the corpus read from the State''s pages on that day (us-wy/manual/2026-05-27-wy-manuals-r2026-07-15-self-contained). The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. Who is self-employed, the kinds of business and the verification stand before A, in the row 903. The page sets two paragraphs in one, so the row c has C and D, and the row f has F and G. Lines of law stand before the paragraph they belong to, so the one at the end of 903 belongs to A, of b to C, of f to H, of h to I. Two more stand inside A: one for SNAP alone before number 13, one for SNAP and POWER before number 15. In the table of I the cell before "An “X” under the program column" is empty; an X with a code stands first under PO (POWER), then under SNAP; "Property Income" has two pairs in each column, PI for number 1 and RE for number 2. All letters and numbers are typed; "see B10" is number 10 of B. Slips: "If they client", "part-time business).Some". Left out: the line that opens the section on the page, "903 Treatment of Self-Employment Income"; the dots before the items of lists; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    links_note: 'words that are links: "https://wyobiz.wyo.gov/Business/FilingSearch.aspx", https://wyobiz.wyo.gov/Business/FilingSearch.aspx'
+- source_id: wy-dfs-snap-power-1200-initial-snap-eligibility-determination--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/1200-initial-snap-eligibility-determination--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 1200 Initial SNAP Eligibility Determination'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-1200-initial-snap-eligibility-determination--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1327 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>1200(?= )|[A-E](?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      A: a
+      B: b
+      C: c
+      D: d
+      E: e
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '1200'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/1200-initial-snap-eligibility-determination
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 1200 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The opening sentence, "Take one (1) of the following actions", stands in the row 1200. All letters and numbers are typed. Left out: the line that opens the section on the page, "1200 - Initial SNAP Eligibility Determination"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-1301-eligible-for-portion-of-month--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/1301-eligible-for-portion-of-month--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 1301 Eligible for Portion of Month'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-1301-eligible-for-portion-of-month--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1328 .content1570429171522'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>1301(?= )|[A-C](?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      A: a
+      B: b
+      C: c
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '1301'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/1301-eligible-for-portion-of-month
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 1301 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. All letters and numbers are typed. Left out: the line that opens the section on the page, "1301 - Eligible for Portion of Month"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-1308-minimum-benefit-limit--edition-2026-09
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/1308-minimum-benefit-limit--edition-2026-09
+  title: 'Wyoming SNAP and POWER Policy Manual: 1308 Minimum Benefit Limit'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-09-11'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-1308-minimum-benefit-limit--edition-2026-09.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1328 .content1570506730734'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>1308(?= )|[A-C](?=\. )))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      A: a
+      B: b
+      C: c
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '1308'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-09
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/1308-minimum-benefit-limit
+    effective_start: '2026-09-11'
+    expression_date_note: NOT printed. September 11, 2026 is the first day on which our own copy proves the words, and the day of the file. The copy of July 13, 2026 still has $23 in A and twice in B, where this one has $24; the title and C are the same there. The State gives no day for the change
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. In B, $24 is the monthly minimum for assistance units of one or two members "except in the initial month"; for units of three or more see B 2 and B 4. Table I of October 2026 has $25, for categorically eligible units of one or two. The section names no year. A says that nothing is issued in the first month below $24, but section 1309 of the same page says below $10. "See Section 502 Categorically Eligible Persons" stands at the end of the row c, after the paragraph on POWER, but belongs to the part on SNAP above it: B speaks of categorically eligible units, C doesn''t. All letters and numbers are typed. Left out: the line that opens the section on the page, "1308 - Minimum Benefit Limit"; the drawn lines of the tables; the menus of the site and the other sections of the page'
+- source_id: wy-dfs-snap-power-1309-zero-benefit-amounts--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/1309-zero-benefit-amounts--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 1309 Zero Benefit Amounts'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-1309-zero-benefit-amounts--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1328 .content1570506730990'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>1309(?= )|If the calculation of benefits|POWER:))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      If the calculation of benefits: text
+      'POWER:': power
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '1309'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/1309-zero-benefit-amounts
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 1309 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. The numbers of the three examples and of "1. Consider an individual" are typed. "The term ''minimum benefit'' only applies" stands between examples 2 and 3. Slips: "We will approved the case", "is a result of;". Left out: the line that opens the section on the page, "1309 - Zero Benefit Amounts"; the letters and numbers that the browser draws before the items of the lists; list_numbers_note has each of them; the drawn lines of the tables; the menus of the site and the other sections of the page'
+    list_numbers_note: 'the browser draws these letters and numbers before the items; they stand in no row. Each list with the first words of its items: A "If the calculation of benefits", B "For an eligible household with" (1 "Send the notice F213 Denial-Other", 2 "Use closure code ’EI’ for") // A "Noncompliance/nonpayment; or", B "The recovery of an overpayment"'
+- source_id: wy-dfs-snap-power-1603-quality-control-reviews--edition-2026-07
+  jurisdiction: us-wy
+  document_class: manual
+  citation_path: us-wy/manual/dfs/snap-power-policy-manual/1603-quality-control-reviews--edition-2026-07
+  title: 'Wyoming SNAP and POWER Policy Manual: 1603 Quality Control Reviews'
+  source_url: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-13'
+  local_path: ../data/corpus/sources/us-wy/manual/2026-12-27-snap-policy-manual-sections/official-documents/wy-dfs-snap-power-1603-quality-control-reviews--edition-2026-07.html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: '#accordions-1331 .content1567887623419'
+    html_text_selector: p, li, tr, div:not(:has(p, li, tr, div))
+    html_join_inline_text: true
+    section_heading_pattern: (?s)^(?=(?P<label>1603(?= )|A(?=\. Terminate)))(?=(?P<body>.*))(?:[A-Z]\. )?(?P<heading>.*?)(?=(?<!W\.S)(?<!P\.L)\.(?:\s|$)|:|$)
+    section_label_replacements:
+      A: text
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual: SNAP and POWER Policy Manual
+    manual_landing_page: https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/
+    source_discovery_group: us-wy/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    document_number: '1603'
+    edition: no edition and no start day of the section printed
+    variant: edition-2026-07
+    canonical_citation_path: us-wy/manual/dfs/snap-power-policy-manual/1603-quality-control-reviews
+    effective_start: '2026-07-13'
+    expression_date_note: 'NOT printed. July 13, 2026 is the first day on which our own copy proves the words: the State''s page saved on that day (us-wy/manual/2026-07-13-recovery, sha256 9c1513db4c87abd3dcfbd7883ed6c8305b076f6668ef4ab98b8f8e39cd4824a4) has the whole of section 1603 letter for letter. The older reading of May 27, 2026 took only the first part of the page and doesn''t have this section. The words may be older. The file of this row is a later copy with the same words (source_as_of)'
+    source_sha256: 3316afbddede4caaf52628a6721375b2a336c6629ca44a3bd0571a4868e7564d
+    source_capture_note: the file that the scope us-wy/manual/2026-09-11-wy-snap-manual-supersede holds, unchanged; the State's server made it on September 11, 2026, 21:04:36 UTC. The path names the month of the start day, not the month of the file
+    caveat: 'As printed. All letters are typed. Left out: the line that opens the section on the page, "1603 - Quality Control Reviews"; the drawn lines of the tables; the menus of the site and the other sections of the page'
