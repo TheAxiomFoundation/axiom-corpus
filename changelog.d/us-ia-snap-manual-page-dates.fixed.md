@@ -1,0 +1,1 @@
+Give 419 pages of Iowa's SNAP manual the revision day that the page prints, as `expression_date` and `metadata.manual_revision_date`. The rows had the newest day of their chapter, which is later on 139 pages. No text or id changes.

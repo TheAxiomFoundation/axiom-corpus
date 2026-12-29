@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates.json",
+      "sha256": "095fc70c565f8be2dc0944d9bb2b35e360b6eef69df59292564a75907aa14bbb"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates.json",
+      "sha256": "f31386e4ea32703ed57244e7ecbcdd12fdff4ff0d51f2a97ae1573a104402d8f"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates.jsonl",
+      "sha256": "1a1084bec1cb0983975d20045012e078ff79da720942cf330daa4c6aeea2a840"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/regulation/2026-07-17-nj-snap-rules-r2026-12-28-section-dates/official-documents/nj-dhs-njac-10-87-snap-manual.pdf",
+      "sha256": "34c913b5be2c7e64b8d7b3d9ac89563f7beba474be88a544609ba9fcd3ac2d64"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8bf1dd910f4d530118da7a4ff2a6007947d3c21c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_nm_nj_section_history_dates"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 266,
+    "missing_count": 0,
+    "provision_count": 266,
+    "source_count": 266
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-28T00:07:26.231743+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wj+PpWEbl6R4/EuOrZXl0DhoNqWcB8noDaG6ETbq/Nm+7jfZiA5STAzHYkV+VFVS0mmsqnPDxvsDtgCRQ8DZCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-17-nj-snap-rules-r2026-12-28-section-dates"
+}
