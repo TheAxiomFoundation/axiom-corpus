@@ -41,6 +41,13 @@ The publisher's structure decides every boundary; no label is guessed:
 4. **Section notes stay with the section.** The body is aligned only up to
    the first section note (``Editorial Note:``, ``Effective Date Note:``,
    ``For Federal Register citations affecting §``).
+5. **Formulas.** eCFR prints some formulas as images, so its page has no text
+   for them. A body may hold a reviewed transcription instead, in the one form
+   that ``ecfr._section_body`` writes, if the section names the image in
+   ``metadata.formula_images``. The alignment leaves such a block out, and the
+   block then belongs to the text that it follows. Each row names the images of
+   the formulas in its body in the same field. A block whose image the section
+   doesn't name is text that eCFR's page lacks, so its paragraph is refused.
 
 A section that already has rows below it keeps exactly that structure. If the
 rows below it were made here, the evidence they were made from must be
@@ -62,8 +69,8 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from collections.abc import Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -146,7 +153,21 @@ DERIVED_METADATA_KEYS = (
     "paragraph_unit_rules",
     "parent_body_sha256",
     "paragraph_evidence",
+    "formula_images",
 )
+
+#: A formula that eCFR prints as an image, as ``_section_body`` writes it into a
+#: section body from a reviewed transcription: one line, right after the text that
+#: it follows. eCFR's page has no text there.
+_FORMULA_BLOCK = re.compile(
+    r"(?<=\S)\n\nFormula \(([A-Z0-9]+(?:\.[A-Z0-9]+)+), verified official image\): "
+    r"[^\n\v\f\r\x1c-\x1e\x85\u2028\u2029]+(?=\n\n|\Z)"
+)
+
+
+def _formula_images(section: ProvisionRecord) -> list[dict[str, Any]]:
+    """The images that the section names, each with a reviewed transcription in its body."""
+    return list((section.metadata or {}).get("formula_images") or [])
 
 
 # --------------------------------------------------------------------------- #
@@ -788,6 +809,52 @@ class SectionAlignment:
     repeated: tuple[str, ...] = ()
 
 
+def _without_formulas(body: str, graphics: Collection[str]) -> tuple[str, list[tuple[int, int]]]:
+    """``body`` without the formula blocks of ``graphics``, and where each one stood.
+
+    Any other text in the form of a formula block stays, so the comparison with
+    eCFR's page refuses its paragraph. Each cut is an offset in the returned text and the number of characters
+    taken out there.
+    """
+    kept: list[str] = []
+    cuts: list[tuple[int, int]] = []
+    end = removed = 0
+    for match in _FORMULA_BLOCK.finditer(body):
+        if match[1] not in graphics:
+            continue
+        kept.append(body[end : match.start()])
+        cuts.append((match.start() - removed, match.end() - match.start()))
+        end = match.end()
+        removed += match.end() - match.start()
+    return "".join(kept) + body[end:], cuts
+
+
+def _with_formulas(
+    alignment: SectionAlignment, cuts: Sequence[tuple[int, int]]
+) -> SectionAlignment:
+    """The same blocks at their places in the body that holds the formulas.
+
+    A formula is part of the text that it follows, so a span that ends where a
+    formula was taken out ends after the formula.
+    """
+
+    def place(offset: int) -> int:
+        return offset + sum(length for at, length in cuts if at <= offset)
+
+    return replace(
+        alignment,
+        blocks=tuple(
+            replace(
+                block,
+                char_start=place(block.char_start),
+                char_end=place(block.char_end),
+                own_char_spans=tuple((place(a), place(b)) for a, b in block.own_char_spans),
+            )
+            for block in alignment.blocks
+        ),
+    )
+
+
 @dataclass
 class _Group:
     key: str
@@ -833,9 +900,22 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     """Align eCFR's blocks with ``body`` and admit whole top-level paragraphs.
 
     See the module docstring for the rule. Every admitted block's start, own
-    text and end come from the publisher's runs, located by digest.
+    text and end come from the publisher's runs, located by digest. A body alone
+    names no formula image, so a paragraph with a formula block is refused here.
     """
     return _align_section(body, evidence, None)
+
+
+def _align_section_with_formulas(
+    body: str,
+    evidence: SectionParagraphIds,
+    exception: _PageException | None,
+    graphics: Collection[str],
+) -> SectionAlignment:
+    """The same, with the formulas whose images the section names left out and put back."""
+    plain, cuts = _without_formulas(body, graphics)
+    alignment = _align_section(plain, evidence, exception)
+    return _with_formulas(alignment, cuts) if cuts else alignment
 
 
 def _align_section(
@@ -1207,7 +1287,8 @@ def _section_units(
             STATUS_EVIDENCE_OTHER_DATE,
             detail=f"blocks are for {evidence.source_as_of}, the row is {section.source_as_of}",
         )
-    alignment = _align_section(body, evidence, exception)
+    graphics = {image["graphic"] for image in _formula_images(section)}
+    alignment = _align_section_with_formulas(body, evidence, exception, graphics)
     units = [
         block
         for block in alignment.blocks
@@ -1310,6 +1391,11 @@ def paragraph_record(
         metadata["own_char_end"] = unit.own_char_end
     if unit.contains_flush_paragraph:
         metadata["contains_flush_paragraph"] = True
+    # A row names the images of the formulas in its body, not the section's others.
+    held = {match[1] for match in _FORMULA_BLOCK.finditer(body, unit.char_start, unit.char_end)}
+    images = [image for image in _formula_images(section) if image["graphic"] in held]
+    if images:
+        metadata["formula_images"] = images
     identifiers = dict(section.identifiers or {})
     identifiers.pop("ecfr:paragraph", None)
     if identifiers:
