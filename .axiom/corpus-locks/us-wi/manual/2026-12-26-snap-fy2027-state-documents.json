@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "c14c780d41e4ebc3e797c4d48166779c1804fd1eb3dcd07f2351a164561044a3", "size": 339},
+    {"path": "data/corpus/inventory/us-wi/manual/2026-12-26-snap-fy2027-state-documents.json", "sha256": "d2381f369a1f44447571067240ab06344487837800e26f6556e856ff25cc2002", "size": 60436},
+    {"path": "data/corpus/provisions/us-wi/manual/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "a71f6cc8fc6318495e05e2215684e846065c3e309d7c66186a646713f71a01a8", "size": 84522},
+    {"path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions.html", "sha256": "c1689312d2099dda488fb4d1a6b2fe6f376edab1cc7035526dd3e6237cd1b954", "size": 30575},
+    {"path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-foodshare-handbook-26-02-4-6-7.html", "sha256": "c1689312d2099dda488fb4d1a6b2fe6f376edab1cc7035526dd3e6237cd1b954", "size": 30575},
+    {"path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions.json", "sha256": "95c8df7cf751a1411a0bfc0722e7b6631feda47ebbd908e19cb81b18b2a7d169", "size": 561},
+    {"path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-wi-dhs-foodshare-handbook-26-02-4-6-7.json", "sha256": "cf3f6160e201a66e4d18c10d5eda172f3b9caeda4bbc2ff06b00933888b787d5", "size": 549}
+  ]
+}

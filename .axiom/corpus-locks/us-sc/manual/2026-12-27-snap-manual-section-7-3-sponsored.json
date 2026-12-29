@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "manual",
+  "version": "2026-12-27-snap-manual-section-7-3-sponsored",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored.json", "sha256": "8ca42e6f9d3e7003e09661015ce3216b8115c59a4c8e0359454c85638d1954b0", "size": 342},
+    {"path": "data/corpus/inventory/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored.json", "sha256": "8d03fbc8722aad1866a615821b9f28e3c54998e2c97737bf63111a87355c4bd2", "size": 12165},
+    {"path": "data/corpus/provisions/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored.jsonl", "sha256": "70bc039b4175abe5a616edbd8cafea55853e8dc36d884b04a381d27013e2a12b", "size": 21877},
+    {"path": "data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored/official-documents/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.pdf", "sha256": "d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033", "size": 4579411},
+    {"path": "data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored/provenance/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.json", "sha256": "e0fc84f0d25cb86ba9cbd7a6e29111aef3119b0590941d4d4889b090b30baab9", "size": 647}
+  ]
+}

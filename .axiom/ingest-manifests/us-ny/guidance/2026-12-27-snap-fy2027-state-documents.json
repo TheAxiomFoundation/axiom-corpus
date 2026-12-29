@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-27-snap-fy2027-state-documents.json",
+      "sha256": "adbaff2861343373dc3466c76653e5fbcf67c0930fb911074bcb7a7d75650a24"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-27-snap-fy2027-state-documents.json",
+      "sha256": "7176247ed43ddcfd95913951248b75bbbaae1b3fdbf64e59137c11bc173a5a05"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-27-snap-fy2027-state-documents.jsonl",
+      "sha256": "192ed141ca52d257d29e475bed4e48940585c526628434ae9f519b6f53db319f"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/official-documents/us-ny-otda-ldss-5006-2026-10-reporting-and-hearings.pdf",
+      "sha256": "caad7add613079a678161ced11a482b3d273618ab0b6366292319a68214ca9ec"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/official-documents/us-ny-otda-ldss-5006-2026-10.pdf",
+      "sha256": "caad7add613079a678161ced11a482b3d273618ab0b6366292319a68214ca9ec"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/provenance/us-ny-otda-ldss-5006-2026-10-reporting-and-hearings.json",
+      "sha256": "63f848ebc5cb54a779ffdedfc25b3e3dd394b40a28122d046f0310c3d232c0f4"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/provenance/us-ny-otda-ldss-5006-2026-10.json",
+      "sha256": "67c2666072bb792ccd27dcb3f29cef7454cbab9d3761e8d926429a7d4d134932"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-27-snap-fy2027-state-documents --manifest manifests/us-ny-guidance-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-27-snap-fy2027-us-ny.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-29T13:12:12.949629+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "zYPKn90Jlk//CrzDADTh2UjjiVwFoghhfYbky9xnZtqMHa0Oe7fnU0Pqu61PlDfUN3rBly19ZpmzlZl1wy4pBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-snap-fy2027-state-documents"
+}

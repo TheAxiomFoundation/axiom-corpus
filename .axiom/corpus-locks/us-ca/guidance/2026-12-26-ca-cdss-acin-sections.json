@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-26-ca-cdss-acin-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-26-ca-cdss-acin-sections.json", "sha256": "e1279bfa76337abf2d12dff92ceeffe3da59487cdf88089f4f50760b2a6141ec", "size": 335},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-26-ca-cdss-acin-sections.json", "sha256": "9d31184be4bd8d46825445ce131da78f93101a7a206e50e22156ccf523efd60f", "size": 146343},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-26-ca-cdss-acin-sections.jsonl", "sha256": "d3e494ff8bc805664859aba70044d92d613fac278666fd45edc3311b40821bc8", "size": 168844},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-26-ca-cdss-acin-sections/official-documents/ca-cdss-acin-2025-i-46-25--edition-2025-10.pdf", "sha256": "1df4a3686c1abc5de10345ef9b14575a0b8605721429acb079f1fd7b19ddcd7b", "size": 363193},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-26-ca-cdss-acin-sections/provenance/ca-cdss-acin-2025-i-46-25--edition-2025-10.json", "sha256": "2fce217bbfe5b073a434bdfdd3bcd98415c613eb4113b030b2363fbb9565adab", "size": 864}
+  ]
+}

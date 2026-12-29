@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections.json",
+      "sha256": "246da3b1a3bcf0e13a8a867cfb9b321a269da59a15f3c008f5b7aa7bb163add2"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections.json",
+      "sha256": "2521c111143179d35d20555d5512434743ac2cf908da66dfc494ef0c727744a2"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections.jsonl",
+      "sha256": "a01c9011ffe3741cd5eb75b994356d2c355b2a39a6f30aca68426e7424304521"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections/official-documents/irs-rev-proc-2025-32.pdf",
+      "sha256": "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_irs_rev_proc_2025_32_sections (run note: docs/ingest-runs/2026-12-26-irs-rev-proc-2025-32-sections.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 70,
+    "missing_count": 0,
+    "provision_count": 70,
+    "source_count": 70
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-29T13:09:20.657843+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DwVFdr008svY8AXgKZpV1SGzDl2dz4+VJB/5GuI76XW1Z/gflzLw8hZt6KCSyldYcWrJfiDW8ttMyxu+pfTFCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-irs-rev-proc-2025-32-sections"
+}

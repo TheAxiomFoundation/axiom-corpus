@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-ess-manual-edition-2026-12",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12.json", "sha256": "d11d39fe159aab8df796403e3516c827db48794d10c30da75fcd9db430f9a98a", "size": 340},
+    {"path": "data/corpus/inventory/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12.json", "sha256": "399681586f8fb150169de1aa4450ea6476a1b91e8378b96fe7dc57e1bb556f2e", "size": 13439},
+    {"path": "data/corpus/provisions/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12.jsonl", "sha256": "40422436181deeba1f9edd134e43e4cd4c46f10d065b91509d6e6f71e68bf5a7", "size": 21103},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12/official-documents/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12.pdf", "sha256": "61f493099c40cf6bf6135b7de78f034c94044a71dbf45a5ae54f98899d07e448", "size": 371504},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12/official-documents/fl-dcf-ess-600-600-application-processing--edition-2026-12.pdf", "sha256": "234c5c5afe24eef1808f234449487f18c9f8f16ca3f6357687e3fddec513a78b", "size": 360742},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12/provenance/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12.json", "sha256": "311bdb832217ffe4ad142093583b62f241d9c6df3329b9afab1e8448f3af0df6", "size": 598},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12/provenance/fl-dcf-ess-600-600-application-processing--edition-2026-12.json", "sha256": "7ebd5120ba4d9d554a4f6be0fa2fce952cbf798e5e79ce297e233b4bc846ac65", "size": 600}
+  ]
+}

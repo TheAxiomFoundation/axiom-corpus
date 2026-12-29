@@ -1,0 +1,27 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "regulation",
+  "version": "2026-12-26-snap-rules",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/regulation/2026-12-26-snap-rules.json", "sha256": "9d3afd3016108b976dcd597715e600a573449bcbd741c74ac738054e254134ac", "size": 326},
+    {"path": "data/corpus/inventory/us-sd/regulation/2026-12-26-snap-rules.json", "sha256": "777f8d3e5f8844e33235a37f769624d9595797606796f384a4114f6fecda4afd", "size": 31264},
+    {"path": "data/corpus/provisions/us-sd/regulation/2026-12-26-snap-rules.jsonl", "sha256": "572c83df92c0ef42100c2ed5beca8696d6611f5561f0fdcf98a914c817c585f6", "size": 38716},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-00.json", "sha256": "f41881434d6e229cdef9c1a61fb519b7249197e5d01f213710f2063a2f5d4600", "size": 11429},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-02.json", "sha256": "97d203a64121b989e18db1f0efd04485dfbb4a4605575e17c28dd9b628e28f64", "size": 6033},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-05.json", "sha256": "39958bff953caa0ed965fb870c1f381efe09f1982e2b527275c9ef21187d40ff", "size": 4670},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-06.json", "sha256": "8ebc85ee684c0d51e336a392fedc29f0f4e04e3f7fb70be77c0ec81513eab035", "size": 5096},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-09.json", "sha256": "3f90cbf0232eb5b9db4fe15fea52080836b2e4eb9f67eaaf96eb650972d3dc2e", "size": 7412},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-10.json", "sha256": "7cdf8308529245149ff9062a528d8f67692b052953096019035b6997d6d431cc", "size": 9710},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-11.json", "sha256": "74c3da23a5a0c9e70c4ca29a1585f8efd4741beb554bf057980ee17251e05ffc", "size": 4178},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-16.json", "sha256": "45be4661e7d066c97ca91d95b0f62ee38b000112e5db4a046daaa07131cc21ba", "size": 11182},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-00.json", "sha256": "7701d55c5a090bbcfe578dac73b24ac196a48eae3fca50650f4036618d3916f1", "size": 609},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-02.json", "sha256": "bae5696a1032dba48973e7ba8374db67212a2bcab6a4b7c61fed4b0b305bdd79", "size": 607},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-05.json", "sha256": "79f4ef5acc07deaf1128cb5634c487d91b96d1fe5075731087545fa04d992e4e", "size": 607},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-06.json", "sha256": "9fa2125212c7fc598b1b1a1d7831e07e6ba64bc3e71fe7df329a903189d1bd9c", "size": 607},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-09.json", "sha256": "4d58868ee646629818f3970a4fdf8425261dc66e4f4212951c8790ee13089ae2", "size": 607},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-10.json", "sha256": "eafacb74295f7f2ee3970207b17d6b2c897786b11fe2e008474eaba50ed6eacb", "size": 607},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-11.json", "sha256": "11b0120dbc50dc873aafb569eb1a0a10807ff10985a70ce5aff9243c2c72a05f", "size": 607},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-16.json", "sha256": "34ee7fbecdc67cf32818edafe30073b2b62c4e7f528aa1f296726c72f557b423", "size": 609}
+  ]
+}

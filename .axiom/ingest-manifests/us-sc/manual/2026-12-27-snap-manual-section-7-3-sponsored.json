@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored.json",
+      "sha256": "8ca42e6f9d3e7003e09661015ce3216b8115c59a4c8e0359454c85638d1954b0"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored.json",
+      "sha256": "8d03fbc8722aad1866a615821b9f28e3c54998e2c97737bf63111a87355c4bd2"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored.jsonl",
+      "sha256": "70bc039b4175abe5a616edbd8cafea55853e8dc36d884b04a381d27013e2a12b"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored/official-documents/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.pdf",
+      "sha256": "d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored/provenance/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.json",
+      "sha256": "e0fc84f0d25cb86ba9cbd7a6e29111aef3119b0590941d4d4889b090b30baab9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-27-snap-manual-section-7-3-sponsored --manifest manifests/us-sc-manual-snap-manual-section-7-3-sponsored.yaml (run note: docs/ingest-runs/2026-12-27-snap-manual-section-7-3-sponsored-us-sc.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-29T13:13:02.407242+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "j4KWFsWcAtnvMmThircTcFr6BXF4tYLcb12B2RQJ89SQJuYX76u9s1lNxkyEsAvWyGQ8XX6N77zvHOqgxJFzDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-snap-manual-section-7-3-sponsored"
+}

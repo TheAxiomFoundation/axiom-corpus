@@ -1,0 +1,21 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "regulation",
+  "version": "2026-12-26-snap-fy2027-state-rules",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/regulation/2026-12-26-snap-fy2027-state-rules.json", "sha256": "b47536b531dfbac8909646134a063434f5aac7a238225326a4ed30284ebbe2ba", "size": 339},
+    {"path": "data/corpus/inventory/us-oh/regulation/2026-12-26-snap-fy2027-state-rules.json", "sha256": "32d497bdf64fab45d060501fe78b4171cbf483539921f907aac2b6e6dd291f10", "size": 40843},
+    {"path": "data/corpus/provisions/us-oh/regulation/2026-12-26-snap-fy2027-state-rules.jsonl", "sha256": "8dc3c626625b7f9691bf5d65474cc0eef8eb2de9a181ece451a734bb05904a3c", "size": 114145},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-2-02--edition-2024-10.pdf", "sha256": "67b4b0babfd95d37e294433bc5220aacb65ad2346b5512700c68e3d7dcf84afe", "size": 214010},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-2-02--edition-2026-11.html", "sha256": "955b2f95488827f2c37cc4e9853b72f4790ca39eaf0352b4463182428f880aef", "size": 28463},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-4-23--edition-2026-04.html", "sha256": "0fd815de5e17108d748b2f493d043837d6ea300a520b811893d64f1c38b86099", "size": 40536},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-4-27--edition-2026-05.html", "sha256": "cd918bbe69e8961636210d15c4557ce2aadedacf0be81fd2076b1ba9588b3dc3", "size": 26019},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/official-documents/us-oh-oac-5101-4-4-31--edition-2026-04.html", "sha256": "226715a9be0971ca9861a05701bc119c6a8b7908cba54e19f7897801f52aaad0", "size": 43941},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/provenance/us-oh-oac-5101-4-2-02--edition-2024-10.json", "sha256": "13c4769ba662d057d05934d1681ef0214df4d4c42224c53128220607e3496037", "size": 616},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/provenance/us-oh-oac-5101-4-2-02--edition-2026-11.json", "sha256": "dfb726f827f8c795551efc7edf79026d0a563c8ff906a17ea38692ef4e4f9e63", "size": 520},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/provenance/us-oh-oac-5101-4-4-23--edition-2026-04.json", "sha256": "1bc627281a11f3bcc0ffa1177b5698b7b329d9b79a3ff9041e6362170baea618", "size": 520},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/provenance/us-oh-oac-5101-4-4-27--edition-2026-05.json", "sha256": "184df331671451411bcb6aafb17d0ff7bb411a875489b538f775368b66117e43", "size": 520},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-12-26-snap-fy2027-state-rules/provenance/us-oh-oac-5101-4-4-31--edition-2026-04.json", "sha256": "417478dab65185e0e58b70893bcf69b392fc7cbe0046227e39e2e8ecc94f498c", "size": 520}
+  ]
+}

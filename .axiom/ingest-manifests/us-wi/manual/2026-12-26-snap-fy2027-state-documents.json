@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "c14c780d41e4ebc3e797c4d48166779c1804fd1eb3dcd07f2351a164561044a3"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "d2381f369a1f44447571067240ab06344487837800e26f6556e856ff25cc2002"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "a71f6cc8fc6318495e05e2215684e846065c3e309d7c66186a646713f71a01a8"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions.html",
+      "sha256": "c1689312d2099dda488fb4d1a6b2fe6f376edab1cc7035526dd3e6237cd1b954"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-foodshare-handbook-26-02-4-6-7.html",
+      "sha256": "c1689312d2099dda488fb4d1a6b2fe6f376edab1cc7035526dd3e6237cd1b954"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions.json",
+      "sha256": "95c8df7cf751a1411a0bfc0722e7b6631feda47ebbd908e19cb81b18b2a7d169"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-wi-dhs-foodshare-handbook-26-02-4-6-7.json",
+      "sha256": "cf3f6160e201a66e4d18c10d5eda172f3b9caeda4bbc2ff06b00933888b787d5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-wi-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-wi.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-29T13:10:48.111693+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/BQD8gK5MUM7fYMR7/FjLvXp0ddkTz/09LmBFwCrOY4HKNMP5INw1cT1eGeWlZ/keCRO2u/rVS8R592CW4gTDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

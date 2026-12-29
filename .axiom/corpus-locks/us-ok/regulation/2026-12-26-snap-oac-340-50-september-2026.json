@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "regulation",
+  "version": "2026-12-26-snap-oac-340-50-september-2026",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026.json", "sha256": "0911c0b5fe7cc99e5120fb9a1ad93f562b1b55d63712ada7798546ac247041ee", "size": 346},
+    {"path": "data/corpus/inventory/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026.json", "sha256": "8437012af12cbb665bad876b859e99470913c34cc22adee6c78f5b3b2ba74159", "size": 169232},
+    {"path": "data/corpus/provisions/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026.jsonl", "sha256": "4551153eed69c8411138ae0ad3f3cb014d462211429315a1fb595bf717b0b012", "size": 297376},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2021-09.json", "sha256": "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122", "size": 900335},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2024-09.json", "sha256": "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122", "size": 900335},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2026-09.json", "sha256": "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122", "size": 900335},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/provenance/ok-oac-340-50-snap-rules--edition-2021-09.json", "sha256": "52391af39e55b71fdbdfff857d7146b732c01e280244eab0bf74bd4efd8f0ddd", "size": 784},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/provenance/ok-oac-340-50-snap-rules--edition-2024-09.json", "sha256": "c7faf89c9b842d7e442973ea1ece7d0fa130704c3f898439e8e0703538878ee4", "size": 784},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/provenance/ok-oac-340-50-snap-rules--edition-2026-09.json", "sha256": "7c5e00f050a841a7f6b619e8289a612b4b244721a943e8de4ece2b83b47a1971", "size": 784}
+  ]
+}

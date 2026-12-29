@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026.json",
+      "sha256": "0911c0b5fe7cc99e5120fb9a1ad93f562b1b55d63712ada7798546ac247041ee"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026.json",
+      "sha256": "8437012af12cbb665bad876b859e99470913c34cc22adee6c78f5b3b2ba74159"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026.jsonl",
+      "sha256": "4551153eed69c8411138ae0ad3f3cb014d462211429315a1fb595bf717b0b012"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2021-09.json",
+      "sha256": "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2024-09.json",
+      "sha256": "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/official-documents/ok-oac-340-50-snap-rules--edition-2026-09.json",
+      "sha256": "e93dd5a3b9f05aa33e8899cb87fb94d96cd237423748e939040b5f8366ace122"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/provenance/ok-oac-340-50-snap-rules--edition-2021-09.json",
+      "sha256": "52391af39e55b71fdbdfff857d7146b732c01e280244eab0bf74bd4efd8f0ddd"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/provenance/ok-oac-340-50-snap-rules--edition-2024-09.json",
+      "sha256": "c7faf89c9b842d7e442973ea1ece7d0fa130704c3f898439e8e0703538878ee4"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-26-snap-oac-340-50-september-2026/provenance/ok-oac-340-50-snap-rules--edition-2026-09.json",
+      "sha256": "7c5e00f050a841a7f6b619e8289a612b4b244721a943e8de4ece2b83b47a1971"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-oac-340-50-september-2026 --manifest manifests/us-ok-regulation-snap-oac-340-50-september-2026.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-ok.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-29T13:11:15.095109+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "CHIVECNcqf3nUubP/NvFruS8B9IC5kpyAibFGPE4g8Xh8WRh+WeuZmApftH9dFCwEcYJSpPjMOyX3s6/Ks5hBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-oac-340-50-september-2026"
+}

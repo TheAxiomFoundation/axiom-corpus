@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/manual/2026-12-27-fns-220-sections.json",
+      "sha256": "128142b7086a380925d82764ec0ad75e53915a00ba578c5e22901173b3b350f2"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/manual/2026-12-27-fns-220-sections.json",
+      "sha256": "39702cfd1d1b72c47bfbe4c85ea7c22bc48c91f9caf7202fde4be0f9b4b2118a"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/manual/2026-12-27-fns-220-sections.jsonl",
+      "sha256": "05a0cd7303c4d7ab5c1568da81c37794cfa15de14ead52c02dc51a6eadd2bab3"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections/official-documents/nc-dhhs-fns-220--sections-2026-10.pdf",
+      "sha256": "835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections/provenance/nc-dhhs-fns-220--sections-2026-10.json",
+      "sha256": "134f21574324b8056406110fa5b182c597260c2d5f443aebe4cbae477730dcbb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-27-fns-220-sections --manifest manifests/us-nc-manual-fns-220-sections.yaml (run note: docs/ingest-runs/2026-12-27-fns-220-sections-us-nc.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-29T13:12:52.138219+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kf+RyTSIBuxJmCCY19dqM0gMDHm+ltXDLbmJI1mjFS/kv0y78d2NOUC1yaRi/dmyijSnIM28szQuPvdQRiatBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-fns-220-sections"
+}
