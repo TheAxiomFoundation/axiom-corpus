@@ -1,0 +1,1 @@
+Added `metadata.text_unchanged_since` to 1,115 rows of 7 CFR part 273 (sections 273.1, 273.11 to 273.18, 273.20, 273.21, 273.23 and 273.25 to 273.32): the first day since when eCFR shows the same text in the same place, with the compared version.
