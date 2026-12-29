@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections.json",
+      "sha256": "1847f665419016c1a9ed40473637c1d054625f3221b3fcccfe5d971c6a2b87e1"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections.json",
+      "sha256": "e6ae163f61cc62d7ae049431ba7b53615cb4e13d57f47ca1915d3c2febb5a2b0"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections.jsonl",
+      "sha256": "d10ba50e0eb51e8742393bdc414725629f23f35d35adbccfa31a3157099ce918"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf",
+      "sha256": "551ed2bcc677262e9bcbc2b28d1474d27b6734d89ad07b1cb5da829dc2c4bb3f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "1b682595dec6625b5ac0be52a0c79975493e8de5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m axiom_corpus.corpus.cli extract-official-documents --base data/corpus --version 2026-12-27-wv-income-maintenance-manual-sections --manifest manifests/us-wv-income-maintenance-manual-sections-2026-12-27.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3652,
+    "missing_count": 0,
+    "provision_count": 3652,
+    "source_count": 3652
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-27T17:20:37.935364+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "AxH6opuF/GRHeWp90jB+SdjdW4k8q3YoKdSPbNx38MSifF3VTRxHEQDBsa3tV/KdjlergsTmHaBgJqohhCANCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-wv-income-maintenance-manual-sections"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "manual",
+  "version": "2026-12-27-wv-income-maintenance-manual-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections.json", "sha256": "1847f665419016c1a9ed40473637c1d054625f3221b3fcccfe5d971c6a2b87e1", "size": 355},
+    {"path": "data/corpus/inventory/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections.json", "sha256": "e6ae163f61cc62d7ae049431ba7b53615cb4e13d57f47ca1915d3c2febb5a2b0", "size": 5977813},
+    {"path": "data/corpus/provisions/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections.jsonl", "sha256": "d10ba50e0eb51e8742393bdc414725629f23f35d35adbccfa31a3157099ce918", "size": 10654686},
+    {"path": "data/corpus/sources/us-wv/manual/2026-12-27-wv-income-maintenance-manual-sections/official-documents/wv-bfa-income-maintenance-manual-2026-07-01.pdf", "sha256": "551ed2bcc677262e9bcbc2b28d1474d27b6734d89ad07b1cb5da829dc2c4bb3f", "size": 24621268}
+  ]
+}

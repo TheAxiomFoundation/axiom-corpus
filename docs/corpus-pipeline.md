@@ -797,6 +797,73 @@ condition can print a number as something else, so such a cell keeps its number:
 In `.xls` and `.xlsx` files alike, a column name that stands twice gets `_2` at its second place.
 If a third column is already called that, a row shows its value for both.
 
+### Section numbers in pictures, notes drawn last and pages not read whole
+
+Three opt-in keys of PDF `labeled_sections`. Without them extraction is unchanged.
+
+```yaml
+extraction:
+  segmentation: labeled_sections
+  lines_under_printed_heading: true
+  section_numbers_in_pictures:
+    - {page: 473, number: "4.1", title: INTRODUCTION}
+    - {page: 1419, number: "18.1.1", title: PROGRAM BACKGROUND, picture_rows: [218]}
+  pages_not_read_whole:
+    - pages: [453]
+      sections: [APPENDIX G]
+      missing: The flow chart is a picture.
+```
+
+- `section_numbers_in_pictures` is for a PDF that draws a section number as a picture, so
+  that its text has a title without a number. An entry has the page, the number, and the
+  title's first line as the text has it. If the title is a picture too, `picture_rows` has
+  the top of each row of its pictures in whole points, and `title` is the whole title, read
+  by a person. The section carries `metadata.section_number_from_picture: true`. The list
+  must be complete: extraction stops if a picture 5 to 30 points high on any page of the
+  document belongs to no entry, or if an entry has no picture. Numbers must rise from entry
+  to entry (digits before letters, Z before AA), the headings of a page must stand in that
+  order, and a title can't have the dots or the gaps of a contents list. What the code can't
+  do: read the number or a pictured title (whoever writes the entries compares each one with
+  the printed page), see that a number is left out or comes before a number that the text
+  has, see a heading in a picture higher than 30 points, or check a document that doesn't
+  have the key.
+- `lines_under_printed_heading: true` is for a PDF that draws boxed notes after the rest of
+  the page. Read in that order a note falls into the last section of its page. With the key
+  each line goes under the heading that the page prints above it. Under one heading, a group
+  of lines drawn late goes to the strip where the page prints it, if no other line stands
+  beside it. A note ("NOTE", "EXCEPTION", "EXAMPLE", with up to three words in
+  capitals before it) with text beside it, or in the middle of
+  a sentence, goes between two paragraphs. It goes behind the paragraph beside its top, or
+  behind the list there, and before a paragraph that runs on to the next page. Between the
+  items of a list it goes only if the page has nothing else there. All other
+  lines keep the order in which the page draws them, so the columns of a table don't change,
+  but a cell that starts with such a word can move (not if "FOR" comes next, as in
+  "EXCEPTION FOR DEDICATED ACCOUNT").
+  A small table without such a label can still cut a sentence at a page end, and the order
+  of a note and the paragraph beside it is the reader's, not the page's. A
+  bold line with another line beside it is the head of a table column, not a further line of
+  the title above it. If a heading stands at the foot of a page and its text on the next,
+  `metadata.heading_page` has the page of the heading, before `page_start`. The key takes
+  headings to run over the whole width of the page. It can't tell a page with columns of
+  sections: it sorts such a page wrongly and doesn't stop, so don't use it there.
+- `pages_not_read_whole` marks sections whose pages print something that the text lacks: a
+  picture, or the columns of a table whose cells run together. Each named section gets
+  `metadata.pages_not_read_whole` with the pages and the reason, and its text doesn't
+  change. The pages must lie in the document, between the section's heading and the next one.
+  Don't encode a marked section from its text alone.
+
+The first two keys need the height of every line. They don't work with `ocr`, `force_ocr`,
+`sort_text`, `text_replacements` or `ruled_table_rows`, nor with filters that drop lines
+inside a page: use `page_header_patterns` for running headers.
+
+### One file for several documents (`source_file_id`)
+
+Each manifest entry keeps its own copy of its source. Entries that cut one large file into
+several documents, such as one document per chapter, can give the same `source_file_id`: the
+scope then keeps the file once, under that name. Extraction stops if two entries with one
+name read different bytes. It also stops if two entries would keep their sources under one name
+without saying so, that is, if they have the same `source_id` and the same type of file.
+
 ### Retained copies (`local_path`)
 
 A manifest entry with `local_path` reads the document's bytes from that file
