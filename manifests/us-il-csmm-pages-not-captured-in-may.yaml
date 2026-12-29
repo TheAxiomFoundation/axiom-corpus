@@ -154,6 +154,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 93c99ed3fef47e2abdb357dcbab3d5b1776e56940c1e733569c5b2295303f798
     edition: 02/13/2025 MR 25.07
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-48609
   jurisdiction: us-il
   document_class: manual
@@ -266,6 +267,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: da757202c080c314f09c9c43ff63af47e2bb076a6c21c27df60dcc017c5342f2
     edition: 01/05/2023 MR 23.03
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13102
   jurisdiction: us-il
   document_class: manual
@@ -562,6 +564,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: e05125bad441992f10631d96b937b2605530b84481b1c56869725dadbac8bb52
     edition: 01/05/2023 MR 23.03
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13188
   jurisdiction: us-il
   document_class: manual
@@ -673,6 +676,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 28fe5f2a50f21c6a325068391b4375202e9845ae29ae0f4574cfb8d21dcf96f7
     edition: '11/05/2026 MR #26.30'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13197
   jurisdiction: us-il
   document_class: manual
@@ -710,6 +714,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 38fe4e1182bfe3ad83ba5de05a09aa1debeab37728dfd9d6466811879b388073
     edition: '07/24/2026 MR #26.19'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13199
   jurisdiction: us-il
   document_class: manual
@@ -932,6 +937,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: c5455ec9c526f3e075c5a59a7a8aee62bc0f198ef4b96842091fd76764569fb7
     edition: '07/24/2026 MR #26.19'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13214
   jurisdiction: us-il
   document_class: manual
@@ -1006,6 +1012,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 5af289f2cb6bac94d6cd5abe2e65145bf737392dcc2e689045af1df37ac4587b
     edition: '07/24/2026 MR #26.19'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13216
   jurisdiction: us-il
   document_class: manual
@@ -1339,6 +1346,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 9b2400228dc20b63c6858dbb7df8f6cefd600902c591ab739dedbd534af3f7f8
     edition: '02/13/2025 #MR 25.07'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-164530
   jurisdiction: us-il
   document_class: manual
@@ -1450,6 +1458,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: a0305b3ed03155a62871af4baab408d6a128a81544ce36e96673880f7dde5190
     edition: '11/05/2026 MR #26.30'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13237
   jurisdiction: us-il
   document_class: manual
@@ -1524,6 +1533,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 7f72dd9b22255eb62df4fdfaadf79e03b53d2b2553b5847a6348c1be2b877ce4
     edition: '04/18/2024 #MR 24.12'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13242
   jurisdiction: us-il
   document_class: manual
@@ -1746,6 +1756,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: b46271c346f13145b85448a98f60b251a22d00e04c56d270aa0666c936263748
     edition: 09/18/07 MR 07.22
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13255
   jurisdiction: us-il
   document_class: manual
@@ -2116,6 +2127,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 513f57f98a1a7af5868afb4f4eea80f55bd1b414130d53bb20812f5aa2149820
     edition: '05/30/2023 MR #23.18'
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''The student is eligible to participate in a State or ...''; 2 = ''The student has an expected family contribution (EFC) of $0 ...''. Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.'
 - source_id: il-dhs-csmm-95127
   jurisdiction: us-il
   document_class: manual
@@ -2264,6 +2276,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: ffc054ca7ccc1c7d028dd72159b4b8a85ba723b177df1ed4547a791b88fb10bd
     edition: 07/29/15 MR 15.19
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13294
   jurisdiction: us-il
   document_class: manual
@@ -2375,6 +2388,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 96c2a89a176371165e5180a15c482fe4a312c0831153e6cf7951e8687a37d72b
     edition: 11/22/13 MR 13.25
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''Does the custody order state that one of the parents has ...''; 2 = ''Are the terms of the custody order being followed? If not, ...''; 3 = ''Does one parent have to pay child support? An order ...''; 4 = ''Does the child live a majority of the time with one parent?''; 5 = ''Are the child''s clothes and personal items kept in the home ...''; 6 = ''Which parent takes responsibility as the contact for the ...''; 7 = ''Does only one parent arrange for the child''s medical care?''.'
 - source_id: il-dhs-csmm-13302
   jurisdiction: us-il
   document_class: manual
@@ -2449,6 +2463,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 139e6c28094bf2ae9ce8a9485940815a4d917ed31687b025a44a865ef17fb223
     edition: 07/01/13 MR 13.16
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-13310
   jurisdiction: us-il
   document_class: manual
@@ -2634,7 +2649,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 83d223963241a2cec35b9f587c2d8b9eb6b2d4a2d3fa2afa0b22ebc134d06a88
     edition: 07/08/15 MR 15.17
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Calculating Hours for Self-Employment''.'
+    caveat: 'The page prints the heading ''Calculating Hours for Self-Employment'' directly above another heading, and no row holds it. It stands over: ''Federal minimum wage formula:''; ''Child care provider exception to minimum wage formula:''.'
 - source_id: il-dhs-csmm-13326
   jurisdiction: us-il
   document_class: manual
@@ -3301,6 +3316,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: c782e1ac589c60170ffe6d408c853c48dcf3a9279a94e65ebcaa5c887886f6e1
     edition: 10/16/14 MR 14.27
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''SSI Disability application pending - The customer must have ...''; 2 = ''Medical condition - CAU must determine that the customer is ...''; 3 = ''Intensive program for barrier that prevents full-time work ...''; 4 = ''Approved education or training program - This includes ...''; 5 = ''Family care barrier - A family care barrier exists when CAU ...''; 6 = ''Child approved for Medically Fragile Technology Dependent ...''.'
 - source_id: il-dhs-csmm-13366
   jurisdiction: us-il
   document_class: manual
@@ -4485,6 +4501,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 696b37e1b41eb2c06e26d2ef807b01ef120acdbc9a43f0da609fb534ad677317
     edition: 07/08/15 MR 15.17
+    caveat: 'The page shows letters before the items of a list, and the rows hold no letters: a = ''receives cash for themselves; and''; b = ''receives the adult payment standard; and''; c = ''is not exempt from engaging in Countable activities. See PM ...''. Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.'
 - source_id: il-dhs-csmm-14491
   jurisdiction: us-il
   document_class: manual
@@ -4522,7 +4539,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 1df4a89443893bd3fa80b3da3cc6bbeb1743d2ecf32523ff0ab6521a76260e25
     edition: 07/08/15 MR 15.17
-    caveat: Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.
+    caveat: 'The page shows letters before the items of a list, and the rows hold no letters: a = ''the number of persons in the adult payment standard (one or ...''; b = ''the number of work-eligible individuals in the household; ...''; c = ''whether or not there is a teen parent with school as their ...''; d = ''whether or not there is a child under the age 6 in a ...''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-14493
   jurisdiction: us-il
   document_class: manual
@@ -4597,6 +4614,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: a8705c48bb3038d5c3ab2005d54e60042407744730fdc4e3dfac22e135c96670
     edition: 04/20/16 MR 16.05
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''Continue to use best estimate based on the customer''s ...''; 2 = ''Revise the RSP if needed based on the client''s statement; ...''; 3 = ''Request verification of the change. See WAG 08-01-01 for ...''.'
 - source_id: il-dhs-csmm-78475
   jurisdiction: us-il
   document_class: manual
@@ -4708,6 +4726,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 9a8630fdb7847d089e3f4eac3c3642086a733f32d633ffd22356e6fd1a8d88ef
     edition: 07/12/2021 MR 21.16
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-14506
   jurisdiction: us-il
   document_class: manual
@@ -5338,6 +5357,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 58edf711cbcef57ab2c352a3afe27138eaa7efdc4891cad95189f2914c1b8bc4
     edition: '02/04/2026 MR #26.03'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-14604
   jurisdiction: us-il
   document_class: manual
@@ -5375,6 +5395,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: f5f4143845914e76f498f54a713323d8c9e2de8abebe419bcfd399f69b2950cf
     edition: '07/22/2026 MR #26.17'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-14606
   jurisdiction: us-il
   document_class: manual
@@ -5486,6 +5507,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 5fb5e58972d329b7d21f44894415efb7555cf4ce1e256818ffe488d87509e1a3
     edition: '02/04/2026 MR #26.03'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-14613
   jurisdiction: us-il
   document_class: manual
@@ -5857,6 +5879,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 1677871438ea46c053cea7cc64ce5e468f036d49f9e8a4f68f53597f8ce69927
     edition: '02/04/2026 MR #26.03'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-55123
   jurisdiction: us-il
   document_class: manual
@@ -5931,6 +5954,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 031593d083017baddf363602aaf9316b3fe53bbed8632918071e30481dcb084d
     edition: '02/04/2026 MR #26.03'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-55314
   jurisdiction: us-il
   document_class: manual
@@ -6819,6 +6843,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: bd908bdc45da15f9186c0139c1c3f10360cebfeee244a016c65df87994f96d65
     edition: 08/17/17 MR# 17.15
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-14738
   jurisdiction: us-il
   document_class: manual
@@ -7673,6 +7698,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: b6e0a0fc782fa6015727323fe9f8c41ef892190f19840bda1cdfae4675dda566
     edition: '10/23/2026 MR #26.28'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-178965
   jurisdiction: us-il
   document_class: manual
@@ -8007,7 +8033,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 890ed0f9d1db002632dac17d3d5a1445cc110fadc1e5345f5511f8827cb1c363
     edition: '10/23/2026 MR #26.28'
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Examples:''. Each table is one line of text: the cells of each table line from left to right.'
+    caveat: 'The page prints the heading ''Examples:'' directly above another heading, and no row holds it. It stands over: ''Scenario #1-New Applicant Approved for RMA''; ''Scenario #2-New Applicant Approved for RMA''; ''Scenario #3-New Applicant Approved for RMA Spenddown''; ''Scenario #4 Medicaid Approved Individual Transitions to RMA''. Each table is one line of text: the cells of each table line from left to right.'
 - source_id: il-dhs-csmm-98203
   jurisdiction: us-il
   document_class: manual
@@ -8487,6 +8513,7 @@ documents:
     fetched_at: '2026-12-29T09:29:13+00:00'
     fetch_method: curl, default client name, certificate verified
     source_sha256: dfe8ed0fb4322fed53203ebd31ae2eaa503989712f444ac5fd6f662434a1cf63
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-15252
   jurisdiction: us-il
   document_class: manual
@@ -9116,6 +9143,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 64684f72fedc5d53357c214ac7947918320bf49bf4d5d860fdf69ad7b79caaa8
     edition: '02/04/2026 MR #26.03'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-19827
   jurisdiction: us-il
   document_class: manual
@@ -9190,6 +9218,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: e517b989249aca1070709758d0e80f575fd852454e34c5204a909d56880c57a7
     edition: xx/xx/xx
+    caveat: The page announces income standards and prints none.
 - source_id: il-dhs-csmm-45289
   jurisdiction: us-il
   document_class: manual
@@ -9935,6 +9964,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 8abde4d21bd332042758f60c34d906e0c01d556935f3dee2b422befae3d4b501
     edition: 01/03/00
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-21141
   jurisdiction: us-il
   document_class: manual
@@ -10157,6 +10187,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 9848b545d23d0bf85985c108c0a69c59074de963b0e2cc03ed085c61401e8772
     edition: 10/01/08 MR 08.28
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-21148
   jurisdiction: us-il
   document_class: manual
@@ -11692,7 +11723,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 9951dc949136d772122c74c4db8b498045b1eea205ac5e6e0c418b6e44db4ad5
     edition: 11/22/13 MR 13.25
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Opening a Case (TA 11 or TA 12)''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
+    caveat: 'The page prints the heading ''Opening a Case (TA 11 or TA 12)'' directly above another heading, and no row holds it. It stands over: ''Loss/Reduction in Earnings Due to Illness, Injury, or Other Impairment''; ''Loss of Employment Due to Direct Participation in a Strike''; ''Loss/Reduction in Support from Parent or Person Acting in Parent''s Place''; ''Loss/Reduction in Support from Other Person In the Home''; ''Loss/Reduction in Support from a Person Outside the Home''; ''Loss of or Reduction in Other Income (TANF, RRA Cash)''; ''Exhaustion or Reduction of Assets to Meet Needs''; ''Change in Federal Law, State Law, or Department Policy''; ''Increased Need (TANF, RRA Cash, FHP, and RRA Medical)''; ''Transfer from Another Assistance Program (TANF, RRA Cash, FHP, and RRA Medical)''; ''Other Reasons''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-21251
   jurisdiction: us-il
   document_class: manual
@@ -11767,7 +11798,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 1db0e9944e083714622c4050a6c0701453094d51792e0d6ed9a4940a433ebfb7
     edition: 06/29/09 MR 09.20
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Central Change or Correction of Information (TA 32)''. Each table is one line of text: the cells of each table line from left to right.'
+    caveat: 'The page prints the heading ''Central Change or Correction of Information (TA 32)'' directly above another heading, and no row holds it. It stands over: ''Reduced Benefits (TANF, RRA Cash, FHP, RRA Medical, and FS if included on Form 552)''. Each table is one line of text: the cells of each table line from left to right.'
 - source_id: il-dhs-csmm-21288
   jurisdiction: us-il
   document_class: manual
@@ -12070,7 +12101,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 128d9b732e50707ad6f35067e1c72e7133cea5c7a70bd58debc173b42196e9c6
     edition: 01/01/03
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Returned Benefits (TA 55 or TA 56)''. Each table is one line of text: the cells of each table line from left to right.'
+    caveat: 'The page prints the heading ''Returned Benefits (TA 55 or TA 56)'' directly above another heading, and no row holds it. It stands over: ''Cash Benefits''; ''Food Stamp Benefits''. Each table is one line of text: the cells of each table line from left to right.'
 - source_id: il-dhs-csmm-21386
   jurisdiction: us-il
   document_class: manual
@@ -12184,7 +12215,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 9e367b6c7c54dfdaa842cf1d3dea01fc5eda22fb9282a6c1e31c59dce46f646a
     edition: 08/02/17 MR# 17.14
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Approve and Cancel (TA 10)''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
+    caveat: 'The page prints the heading ''Approve and Cancel (TA 10)'' directly above another heading, and no row holds it. It stands over: ''TANF (Category 04, 06, P4, P6) and RRA Cash (Category 00).''; ''FHP (Category 94, 96)''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-21401
   jurisdiction: us-il
   document_class: manual
@@ -12599,7 +12630,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 92847637cbc8f2757de8d741b35b6dbfefecad1cb0baa115714c3ccc1dea837a
     edition: 02/01/05
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Approve and Cancel (TA 10)''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
+    caveat: 'The page prints the heading ''Approve and Cancel (TA 10)'' directly above another heading, and no row holds it. It stands over: ''AABD Cash (Category 01, 02, 03) and P3-TA''; ''AABD Medical (Category 91, 92, 93) and P3-MA.''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-21446
   jurisdiction: us-il
   document_class: manual
@@ -12865,7 +12896,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 3465971b851bdbf12f9154deeeecfd32ee370fd5dd070de45868e7bae1f729e5
     edition: 04/20/16 MR 16.05
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Change or Correction of Information (TA 31)''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
+    caveat: 'The page prints the heading ''Change or Correction of Information (TA 31)'' directly above another heading, and no row holds it. It stands over: ''Reduced Benefits - SNAP Only (Category 08)''; ''No Change in Benefits - SNAP Only (Category 08)''; ''SNAP Work Sanction or Intentional Program Violation (TA 31, Item 15 = 4)''; ''SNAP Cancellation (TA 31 and Item 15 = dash)''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-21354
   jurisdiction: us-il
   document_class: manual
@@ -13168,7 +13199,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 8884f7866dada7442de96510e5608233eb3b0f131f7c137ed9b8aff8657dc792
     edition: 01/03/00
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Returned Benefits (TA 55 or TA 56)''. Each table is one line of text: the cells of each table line from left to right.'
+    caveat: 'The page prints the heading ''Returned Benefits (TA 55 or TA 56)'' directly above another heading, and no row holds it. It stands over: ''Cash Benefits''; ''SNAP Benefits''. Each table is one line of text: the cells of each table line from left to right.'
 - source_id: il-dhs-csmm-21382
   jurisdiction: us-il
   document_class: manual
@@ -13282,6 +13313,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 2921c98dbf6b6b8384cf51ac0d71b78764f9eaaffa779c5b7e227c2c801398eb
     edition: '04/12/18 MR #18.08'
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-21227
   jurisdiction: us-il
   document_class: manual
@@ -14970,7 +15002,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 40ba6038715866673d15f9cb9836cee734604d59eb0e6310695b4259d21b6215
     edition: 10/19/17 MR 17.17
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''Medical Only Cases''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
+    caveat: 'The page prints the heading ''Medical Only Cases'' directly above another heading, and no row holds it. It stands over: ''All Kids Assist, Moms & Babies, and RRA Medical''; ''All Kids Share or Premium''. The contents list at the top of the page is in no row. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-21417
   jurisdiction: us-il
   document_class: manual
@@ -15383,7 +15415,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 5369ecca30059e866c7cca8961670bf76094c864198513e85200ecdc0d4fc366
     edition: 07/01/13 MR 13.16
-    caveat: 'The page prints these headings directly above another heading, and no row holds them: ''TA 10, TA 11, TA 12, TA 13, TA 15, TA 31, TA 41, and TA 55''; ''TA 34, TA 39 - Adding a Person to a Case''.'
+    caveat: 'The page prints the heading ''TA 10, TA 11, TA 12, TA 13, TA 15, TA 31, TA 41, and TA 55'' directly above another heading, and no row holds it. It stands over: ''All Cash Cases and Regular MANG''; ''Spenddown Cases''. The page prints the heading ''TA 34, TA 39 - Adding a Person to a Case'' directly above another heading, and no row holds it. It stands over: ''Adding One Person (Cash or All Kids Assist)''; ''Adding More Than One Person (Cash or All Kids Assist)''; ''Adding a Newborn (TANF Cash or All Kids Assist/Moms and Babies)''; ''Spenddown''. Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.'
 - source_id: il-dhs-csmm-21436
   jurisdiction: us-il
   document_class: manual
@@ -15572,6 +15604,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: c8b8c6ca951b085ce2e4b96be8124775ffbb9477db444a5941c868ebba47ea05
     edition: 04/22/14 MR 14.12
+    caveat: Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show.
 - source_id: il-dhs-csmm-21476
   jurisdiction: us-il
   document_class: manual
@@ -15722,7 +15755,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 340f8cfbcfd21e5c743dbc1caf241d3dcd07f9e2891cf3ea3d17daba22e04bf5
     edition: 04/01/02
-    caveat: 'Each table is one line of text: the cells of each table line from left to right.'
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''Enter the number of children requiring child care in the ...''; 2 = ''Enter the client''s 4-digit work activity or information ...''; 3 = ''For RPY child care due to employment, enter the following ...''. Some list items hold a list of their own. Such an item is one paragraph in the rows, so the end of the inner list does not show. Each table is one line of text: the cells of each table line from left to right.'
 - source_id: il-dhs-csmm-21480
   jurisdiction: us-il
   document_class: manual
@@ -15949,7 +15982,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: 345fbe6d3d85cd2331703085ac7f9640b5c22588ab91a8bce3a59b874cc9e808
     edition: 05/14/13 MR 13.13
-    caveat: 'Each table is one line of text: the cells of each table line from left to right.'
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''Homeless - Fire, Flood, Disaster''; 2 = ''Eviction''; 3 = ''Domestic or Sexual Violence''; 4 = ''Loss of Essential Items - Due to Disaster''; 5 = ''Deprived of Food as a Result of Fire/Flood''; 6 = ''Lost or Stolen Cash''. Each table is one line of text: the cells of each table line from left to right.'
 - source_id: il-dhs-csmm-21492
   jurisdiction: us-il
   document_class: manual
@@ -15987,7 +16020,7 @@ documents:
     fetch_method: curl, default client name, certificate verified
     source_sha256: bc08a7941002bd492bc1da8f8e8a537398aef5493dc0fa727f754a0aa9c825d8
     edition: 04/22/14 MR 14.12
-    caveat: Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.
+    caveat: 'The page shows numbers before the items of a list, and the rows hold no numbers: 1 = ''Children''; 2 = ''Parents''; 3 = ''Brothers or Sisters''; 4 = ''Other Relatives''; 5 = ''Voluntary Agency''; 6 = ''Other Public Agency''; 7 = ''Spouse''; 8 = ''Friend''. Each table is one line of text. The page has empty table cells, which the line does not show, so the place in the line does not always tie a value to its column.'
 - source_id: il-dhs-csmm-21493
   jurisdiction: us-il
   document_class: manual
