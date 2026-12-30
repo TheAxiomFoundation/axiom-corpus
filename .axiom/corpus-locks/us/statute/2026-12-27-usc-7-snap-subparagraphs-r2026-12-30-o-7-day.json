@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-27-usc-7-snap-subparagraphs-r2026-12-30-o-7-day",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-27-usc-7-snap-subparagraphs-r2026-12-30-o-7-day.json", "sha256": "645acd1cf6d9520074364735b6ea86fb22bca867e53ddde3f294b03a56a129a1", "size": 419},
+    {"path": "data/corpus/inventory/us/statute/2026-12-27-usc-7-snap-subparagraphs-r2026-12-30-o-7-day.json", "sha256": "c5b4fd7f5653f2f3b48a016e74caeb08fb3a156a4d5dacb5479d8f43e0f7c2f0", "size": 40115},
+    {"path": "data/corpus/provisions/us/statute/2026-12-27-usc-7-snap-subparagraphs-r2026-12-30-o-7-day.jsonl", "sha256": "bd21e3eb1a702bd649b90980eea9565101e3af09b2e04e2710a1285d143958cc", "size": 78714},
+    {"path": "data/corpus/sources/us/statute/2026-12-27-usc-7-snap-subparagraphs-r2026-12-30-o-7-day/uslm/usc7.xml", "sha256": "1e85a2d4a9e3068671d2f444ad7faeccc9ed0e5f232ca6f1504dbdfc0a25a3d3", "size": 2419634}
+  ]
+}
