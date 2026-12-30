@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "manual",
+  "version": "2026-12-27-snap-manual-types-of-resources",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/manual/2026-12-27-snap-manual-types-of-resources.json", "sha256": "e6476e2f0c82e06d59b1f96fa320880f275314de9811f699f3b058b7412640f3", "size": 339},
+    {"path": "data/corpus/inventory/us-ak/manual/2026-12-27-snap-manual-types-of-resources.json", "sha256": "9ce55a40885427e281c89a4e5f2ec258497922bcad99e9e9ba973f2dbd9e3e7b", "size": 13861},
+    {"path": "data/corpus/provisions/us-ak/manual/2026-12-27-snap-manual-types-of-resources.jsonl", "sha256": "f5c11b8b5d52d9af20c2680a823d32c9d1179c8880bc367cda1a7bc7c917e3c6", "size": 17219},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources/official-documents/ak-dpa-snap-602-602-2-a--sections-2026-09.html", "sha256": "a2505d0669169c2f7f4bd0cb23e45788d17c7ac99d1393cee845c57edd3c6714", "size": 14533},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources/provenance/ak-dpa-snap-602-602-2-a--sections-2026-09.json", "sha256": "c70dc3f14f96bbbe0cf7de0c23ac544d4ab611ba92440500f2c10211aeeb76d1", "size": 524}
+  ]
+}

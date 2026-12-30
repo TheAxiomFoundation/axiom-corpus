@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "guidance",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "5cd0b58b5a29b84a7264af95e21189da6c4f766836f0e12333524fa53ecc024b", "size": 338},
+    {"path": "data/corpus/inventory/us-oh/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "f9017d38a13989084bced6749f20fbe02941cb6a4f080b1fbaed9e75509f440e", "size": 44878},
+    {"path": "data/corpus/provisions/us-oh/guidance/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "1b3ee7330447c7f733ba03516b7524604246724e5074356ea270a24dc079e844", "size": 51046},
+    {"path": "data/corpus/sources/us-oh/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-oh-odjfs-fact-112.pdf", "sha256": "50feab077b3ca0db86705f4ff4618c5919499fabe5710443a195e8fcad4bd931", "size": 705604},
+    {"path": "data/corpus/sources/us-oh/guidance/2026-12-26-snap-fy2027-state-documents/provenance/us-oh-odjfs-fact-112.json", "sha256": "67b6b8a561bd78c19ba01332eb94f38d5748d35857c9f7f157b73bfd156deff5", "size": 778}
+  ]
+}

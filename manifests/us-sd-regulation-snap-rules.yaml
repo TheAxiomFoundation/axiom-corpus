@@ -1,0 +1,307 @@
+# Chapter 67:13:01, the State's adopted SNAP rule: its eight live sections, one row each.
+version: 2026-12-26-snap-rules
+documents:
+- source_id: us-sd-arsd-67-13-01-00
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/00
+  title: ARSD 67:13:01:00 Definitions.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:00
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:00
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2009-12-21'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-00.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:00': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 23005
+    rule_number: '67:13:01:00'
+    chapter: '67:13:01'
+    edition: 36 SDR 103
+    effective_start: '2009-12-21'
+    expression_date_note: 'printed at the end of the section''s source note: ''36 SDR 103, effective December 21, 2009'', the last change'
+    left_out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file
+    caveat: 'As printed. Left out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file'
+    source_sha256: f41881434d6e229cdef9c1a61fb519b7249197e5d01f213710f2063a2f5d4600
+- source_id: us-sd-arsd-67-13-01-02
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/02
+  title: ARSD 67:13:01:02 Standard utility allowance.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:02
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:02
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2013-06-27'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-02.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:02': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 22988
+    rule_number: '67:13:01:02'
+    chapter: '67:13:01'
+    edition: 39 SDR 220
+    effective_start: '2013-06-27'
+    expression_date_note: 'printed at the end of the section''s source note: ''39 SDR 220, effective June 27, 2013'', the last change'
+    left_out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file
+    caveat: 'For the standard allowance on the ground of energy aid the State''s manual (10400, 10410) asks for an elderly or disabled member; this rule doesn''t say it. It prints no amounts. Left out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file'
+    source_sha256: 97d203a64121b989e18db1f0efd04485dfbb4a4605575e17c28dd9b628e28f64
+- source_id: us-sd-arsd-67-13-01-05
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/05
+  title: ARSD 67:13:01:05 Households ineligible for standard utility allowance but billed for telephone.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:05
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:05
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2013-06-27'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-05.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:05': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 22991
+    rule_number: '67:13:01:05'
+    chapter: '67:13:01'
+    edition: 39 SDR 220
+    effective_start: '2013-06-27'
+    expression_date_note: 'printed at the end of the section''s source note: ''39 SDR 220, effective June 27, 2013'', the last change'
+    left_out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file
+    caveat: 'As printed. Left out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file'
+    source_sha256: 39958bff953caa0ed965fb870c1f381efe09f1982e2b527275c9ef21187d40ff
+- source_id: us-sd-arsd-67-13-01-06
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/06
+  title: ARSD 67:13:01:06 Households ineligible for standard utility allowance but billed separately for various utilities.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:06
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:06
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2013-06-27'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-06.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:06': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 22992
+    rule_number: '67:13:01:06'
+    chapter: '67:13:01'
+    edition: 39 SDR 220
+    effective_start: '2013-06-27'
+    expression_date_note: 'printed at the end of the section''s source note: ''39 SDR 220, effective June 27, 2013'', the last change'
+    left_out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file
+    caveat: 'As printed. Left out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file'
+    source_sha256: 8ebc85ee684c0d51e336a392fedc29f0f4e04e3f7fb70be77c0ec81513eab035
+- source_id: us-sd-arsd-67-13-01-09
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/09
+  title: ARSD 67:13:01:09 Determination of initial month's benefits.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:09
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:09
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2009-12-21'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-09.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:09': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 22995
+    rule_number: '67:13:01:09'
+    chapter: '67:13:01'
+    edition: 36 SDR 103
+    effective_start: '2009-12-21'
+    expression_date_note: 'printed at the end of the section''s source note: ''36 SDR 103, effective December 21, 2009'', the last change'
+    left_out: the source note, authority and law implemented below the rule; they stand whole in the stored file
+    caveat: 'As printed. Left out: the source note, authority and law implemented below the rule; they stand whole in the stored file'
+    source_sha256: 3f90cbf0232eb5b9db4fe15fea52080836b2e4eb9f67eaaf96eb650972d3dc2e
+- source_id: us-sd-arsd-67-13-01-10
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/10
+  title: ARSD 67:13:01:10 Suspension of eligibility when net income exceeds standard.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:10
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:10
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '1987-04-12'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-10.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:10': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 22996
+    rule_number: '67:13:01:10'
+    chapter: '67:13:01'
+    edition: 13 SDR 145
+    effective_start: '1987-04-12'
+    expression_date_note: 'printed at the end of the section''s source note: ''13 SDR 145, effective April 12, 1987'', the last change'
+    left_out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file
+    caveat: 'The same answer of the State''s service also holds the next rule, 67:13:01:10.01, ''Child support considered income'', which is repealed; it isn''t in the row. Left out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file. The cross-reference is to 7 C.F.R. § 273.10(e)(2)(ii)(C)(iii)'
+    source_sha256: 7cdf8308529245149ff9062a528d8f67692b052953096019035b6997d6d431cc
+- source_id: us-sd-arsd-67-13-01-11
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/11
+  title: ARSD 67:13:01:11 Calculation of household's allotment.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:11
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:11
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2013-06-27'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-11.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:11': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 22998
+    rule_number: '67:13:01:11'
+    chapter: '67:13:01'
+    edition: 39 SDR 220
+    effective_start: '2013-06-27'
+    expression_date_note: 'printed at the end of the section''s source note: ''39 SDR 220, effective June 27, 2013'', the last change'
+    left_out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file
+    caveat: 'As printed. Left out: the source note, authority, law implemented and cross-references below the rule; they stand whole in the stored file'
+    source_sha256: 74c3da23a5a0c9e70c4ca29a1585f8efd4741beb554bf057980ee17251e05ffc
+- source_id: us-sd-arsd-67-13-01-16
+  jurisdiction: us-sd
+  document_class: regulation
+  citation_path: us-sd/regulation/arsd/67/13/01/16
+  title: ARSD 67:13:01:16 Categorical eligibility.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:13:01:16
+  download_url: https://sdlegislature.gov/api/Rules/67:13:01:16
+  source_format: json
+  source_as_of: '2026-12-26'
+  expression_date: '2009-12-21'
+  local_path: ../data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-16.json
+  extraction:
+    json_html_field: Html
+    segmentation: labeled_sections
+    html_text_selector: p
+    html_join_inline_text: true
+    section_heading_pattern: ^(?P<label>67:13:01:\d\d(?:\.\d\d)?)\.\s*(?P<heading>[^.]+\.)(?P<body>.*)$
+    section_label_replacements:
+      '67:13:01:16': text
+    stop_text_pattern: '^\s*Source:'
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    official_publisher: South Dakota Legislative Research Council
+    document_subtype: administrative_rule_section
+    program: SNAP
+    federal_program: SNAP
+    source_discovery_group: us-sd/regulation/snap
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    rule_id: 23003
+    rule_number: '67:13:01:16'
+    chapter: '67:13:01'
+    edition: 36 SDR 103
+    effective_start: '2009-12-21'
+    expression_date_note: 'printed at the end of the section''s source note: ''36 SDR 103, effective December 21, 2009'', the last change'
+    left_out: the source note, authority and law implemented below the rule; they stand whole in the stored file
+    caveat: 'As printed. Left out: the source note, authority and law implemented below the rule; they stand whole in the stored file'
+    source_sha256: 45be4661e7d066c97ca91d95b0f62ee38b000112e5db4a046daaa07131cc21ba

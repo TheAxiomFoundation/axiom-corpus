@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register.json",
+      "sha256": "e02456bb4705d1e7765d59b8e77fe7244c7e94d012874f1bd6355e811c5fe9fc"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register.json",
+      "sha256": "c5e0e7bbbe13cd3005f428901994525aa27cbdca1156a9baac175f1c0c80a9a6"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register.jsonl",
+      "sha256": "b764dce09972ae8a283e66c198d9d8c81930b91df5a75c20ad9a2ce411d3e09f"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice.pdf",
+      "sha256": "425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements.pdf",
+      "sha256": "425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register/official-documents/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep.pdf",
+      "sha256": "425f8674f895fe4f21e9bfd24e6ac294477b470bde25350e07ad1170949f9ad0"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register/provenance/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice.json",
+      "sha256": "44d3da9d7ee37a582f3b572aac6fdb347e2b0f0c1dfc8a1c39b7f9f02e75bddf"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register/provenance/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements.json",
+      "sha256": "e53097abc846051e50e2ff98477cb2b5ab49c606b0276512f8efc98464f527f8"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/rulemaking/2026-12-27-snap-fy2027-state-register/provenance/ny-dos-state-register-2026-10-21-tda-42-26-00001-ep.json",
+      "sha256": "c39f287da56cce5ecf416bc39718751d9e7115f12ca209f27a55e7e90fa091c0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "58498db63cd08012ac85e2d12ec3dfcacd15ae3b",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-27-snap-fy2027-state-register --manifest manifests/us-ny-rulemaking-snap-fy2027-state-register.yaml (run note: docs/ingest-runs/2026-12-27-snap-fy2027-us-ny-state-register.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-29T13:14:22.485915+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "N7VzV1+0dVqRzL4u2/tM+qXmIzubo9dl5OxsK4tdepqB3EcH6hbPMTgDxFr5gKD4E3ig9gKR1egZl8D3l4nPCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-snap-fy2027-state-register"
+}

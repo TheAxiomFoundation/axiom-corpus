@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "guidance",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "fc739ba783193be1b4805a3ce0b1d861b70bdb6af04e95ba2860fc3399094164", "size": 338},
+    {"path": "data/corpus/inventory/us-ct/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "aa75abd913df771a1649afe73ffbc711e73be93652b365d313ea98b9314d87ff", "size": 12058},
+    {"path": "data/corpus/provisions/us-ct/guidance/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "75dd1303e4e8659d2eabe71721ff98bf14e29ed62f836328e540359ff0a69ee9", "size": 16387},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ct-dss-snap-eligibility-2026-10-01.html", "sha256": "8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82", "size": 87312},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-ct-dss-snap-eligibility-2026-12-26.html", "sha256": "8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82", "size": 87312},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents/provenance/us-ct-dss-snap-eligibility-2026-10-01.json", "sha256": "867f95f12da61853c1dd114d176dc2e70702f5cbbff492063d7d4ef59bf7359c", "size": 574},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents/provenance/us-ct-dss-snap-eligibility-2026-12-26.json", "sha256": "c2003ad972a8307a5e07076923a1299a6d3eec3ef399d1c809791af358d247d2", "size": 574}
+  ]
+}

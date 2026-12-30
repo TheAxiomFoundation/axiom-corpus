@@ -1,0 +1,58 @@
+{
+  "manifest": "manifests/us-nc-manual-fns-220-sections.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-fns-220-sections",
+    "--manifest",
+    "manifests/us-nc-manual-fns-220-sections.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-fns-220-sections-us-nc.md",
+  "documents": {
+    "nc-dhhs-fns-220--sections-2026-10": "us-nc/manual/dhhs/fns/fns-220-categorical-eligibility--sections-2026-10"
+  },
+  "scope": "us-nc/manual/2026-12-27-fns-220-sections",
+  "rows": 9,
+  "provisions_sha256": "05a0cd7303c4d7ab5c1568da81c37794cfa15de14ead52c02dc51a6eadd2bab3",
+  "inventory_sha256": "39702cfd1d1b72c47bfbe4c85ea7c22bc48c91f9caf7202fde4be0f9b4b2118a",
+  "coverage_sha256": "128142b7086a380925d82764ec0ad75e53915a00ba578c5e22901173b3b350f2",
+  "expect": {
+    "nc-dhhs-fns-220--sections-2026-10": {
+      "title": [
+        "CHANGE #04-2026 OCTOBER 01, 2026"
+      ],
+      "220-01": [
+        "Categorical eligibility simplifies the Food and Nutrition Services (FNS) application process",
+        "to receive benefits from another assistance program."
+      ],
+      "220-02": [
+        "A. Work First Family Assistance (WFFA): All members of the FNS unit are authorized to receive WFFA.",
+        "are not considered Work First Employment Services for categorical eligibility determination. C. Supplemental Security Income (SSI) benefits: All members of the FNS unit are authorized to receive SSI benefits.",
+        "2. The income of the household is at or below the 200% maximum allowable gross income limit; and",
+        "Non-citizens are not automatically categorically eligible."
+      ],
+      "220-03": [
+        "A. Any member of the household is disqualified for an intentional program violation (IPV); or B. The head of household is disqualified for failure to comply with work program requirements",
+        "lottery/gambling winnings of $4,750 or more cannot be considered categorical eligible if they reapply for benefits.",
+        "must be processed using all non-categorically eligible financial resources and income eligibility requirements."
+      ],
+      "220-04": [
+        "A. With the exception of lottery or gambling winnings, loss of categorical eligibility is not a required reportable change.",
+        "AND the income of the household exceeds the 200% maximum allowable gross income limit; or"
+      ],
+      "220-05": [
+        "1. Resources – The household automatically passes the resource test.",
+        "4. Enumeration. B. Verify the type of assistance received and the authorization period."
+      ],
+      "220-06": [
+        "If the household’s income is at or below the 200% maximum allowable gross income limit the household meets the categorical eligibility criteria and the application is processed.",
+        "and the application is processed. If a household is ineligible based on FNS eligibility criteria",
+        "for a period of time within the 30-day FNS processing time. 6. If an FNS unit files a joint application",
+        "1. All categorically eligible one or two-person FNS unit’s are entitled to a minimum monthly allotment."
+      ],
+      "220-07": [
+        "Effective July 1, 2010, if categorically eligible households suspend due to ineligibility for a payment, the case will be terminated."
+      ]
+    }
+  }
+}

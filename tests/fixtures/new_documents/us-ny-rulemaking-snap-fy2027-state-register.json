@@ -1,0 +1,55 @@
+{
+  "scope": "us-ny/rulemaking/2026-12-27-snap-fy2027-state-register",
+  "manifest": "manifests/us-ny-rulemaking-snap-fy2027-state-register.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-fy2027-state-register",
+    "--manifest",
+    "manifests/us-ny-rulemaking-snap-fy2027-state-register.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-fy2027-us-ny-state-register.md",
+  "documents": {
+    "ny-dos-state-register-2026-10-21-tda-42-26-00001-ep": "us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep",
+    "ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice": "us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep-notice",
+    "ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements": "us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep-statements"
+  },
+  "rows": 6,
+  "provisions_sha256": "b764dce09972ae8a283e66c198d9d8c81930b91df5a75c20ad9a2ce411d3e09f",
+  "inventory_sha256": "c5e0e7bbbe13cd3005f428901994525aa27cbdca1156a9baac175f1c0c80a9a6",
+  "coverage_sha256": "e02456bb4705d1e7765d59b8e77fe7244c7e94d012874f1bd6355e811c5fe9fc",
+  "expect": {
+    "ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-notice": {
+      "document-1": [
+        "Office of Temporary and Disability Assistance EMERGENCY/PROPOSED RULE MAKING",
+        "I.D. No. TDA-42-26-00001-EP Filing No. 954 Filing Date: 2026-10-01 Effective Date: 2026-10-01",
+        "Purpose: These regulatory amendments set forth the annually-adjusted SUAs as of 10/01/2026."
+      ]
+    },
+    "ny-dos-state-register-2026-10-21-tda-42-26-00001-ep": {
+      "document-1": [
+        "Text of emergency/proposed rule: Clauses (a)-(c) of subparagraph (v) of paragraph (3) of subdivision (f) of § 387.12 of Title 18 NYCRR are amended to read as follows:",
+        "(a) The standard allowance for heating/cooling consists of the costs for heating and/or cooling the residence",
+        "As of October 1, [2025] 2026, but subject to",
+        "households residing in New York City is [$1,062] $1,100; for households residing in either Suffolk or Nassau Counties, it is [$988] $1,023; and for households residing in any other county of New York State, it is [$877] $908.",
+        "(b) The standard allowance for utilities consists of the costs for electricity",
+        "in New York City is [$419] $434; for households residing in either Suffolk or Nassau Counties, it is [$388] $402; and for households residing in any other county of New York State, it is [$355] $368.",
+        "(c) The standard allowance for telephone consists of the cost for basic service for one telephone.",
+        "recipient households residing in New York State is [$32] $33.",
+        "The emergency rule will expire December 29, 2026."
+      ]
+    },
+    "ny-dos-state-register-2026-10-21-tda-42-26-00001-ep-statements": {
+      "document-1": [
+        "Text of rule and any required statements and analyses may be obtained from:",
+        "Regulatory Impact Statement 1. Statutory authority:",
+        "the new SUAs (“New SUA”) that are in effect for FFY 2027, effective October 1, 2026:",
+        "Heating/Air Conditioning SUA $1,062 $1,100 $988 $1,023 $877 $908",
+        "Limited Utility SUA $419 $434 $388 $402 $355 $368",
+        "All Counties in New York State Past SUA New SUA $32 $33",
+        "the same CPI All Items value for June 2025",
+        "SNAP budgets. Thus, the regulatory amendments do not have any adverse impact on jobs and employment opportunities in either the public or private sectors of NYS."
+      ]
+    }
+  }
+}

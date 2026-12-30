@@ -29,6 +29,9 @@ def scope_rows(record: dict) -> list[dict]:
     return [json.loads(line) for line in lines if line]
 
 
+# One reading of one document, up to 40 seconds on a quiet runner (us-ca-guidance-cpuc-california-lifeline). A busy one
+# would run into CI's 60 seconds.
+@pytest.mark.timeout(180)
 def test_a_reading_of_the_locked_files_gives_the_recorded_scope(
     record: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

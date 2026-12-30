@@ -1,0 +1,35 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-wi-dhs-dms-ops-memo-2026-32
+  jurisdiction: us-wi
+  document_class: guidance
+  citation_path: us-wi/guidance/dhs/dms/ops-memo/2026-32
+  title: "DMS Operations Memo 26-32, FoodShare Cost of Living Adjustments (FFY 2027)"
+  source_url: https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2026-32.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wi/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-dms-ops-memo-2026-32.pdf
+  extraction:
+    text_replacements:
+      # The page head of pages 2 to 4: the encoder would read "26-32" as two amounts. The order counts: the first entry takes the words from
+      # all four pages, the second puts them back on page 1, where they are the number of the memo and stand between its date and "To:".
+      "DMS Operations Memo 26-32": ''
+      "To: ": "DMS Operations Memo 26-32 To: "
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services, Division of Medicaid Services
+    program: SNAP (FoodShare)
+    contains_snap_policy: true
+    source_discovery_group: us-wi/guidance
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    document_subtype: operations_memo
+    memo_number: 26-32
+    memo_date: '2026-09-16'
+    edition: DMS Operations Memo 26-32 of September 16, 2026
+    effective_start: '2026-10-01'
+    effective_start_note: "Page 1: \"EFFECTIVE DATE October 1, 2026\". Page 2: \"Effective for October 1, 2026, eligibility determinations for FoodShare will apply the FFY 2027 COLA amounts, standard utility allowances, and self-employed child care provider meal deductions.\" Page 3 prints no day of its own; page 4 names October 1, 2026 for the Medicaid cost shares. The day of the memo, September 16, 2026, is no start day"
+    fiscal_year: '2027'
+    source_sha256: d7ec35a5943fff644ad094a2d7681df252cbfff519824a7533a95739031870c8
+    left_out: "the picture of the State's coat of arms on page 1, and the first line of the page head on pages 2, 3 and 4, \"DMS Operations Memo 26-32\""
+    caveat: "As printed. Left out: the picture of the State's coat of arms on page 1, and the first line of the page head on pages 2, 3 and 4, \"DMS Operations Memo 26-32\". The web address on page 1 is printed at the foot of the page; in the row it stands before the date. Table 1 (page 2), in each line after the group size: 200% FPL gross income limit, 165% FPL gross income limit, 130% FPL gross income limit, 100% FPL net income limit, maximum allotment. In the first of these columns the amounts for nine and ten people, $10,892 and $11,840, are higher than the amount for eight people plus the printed step for an additional member (9,288 + 948 = 10,236, and 11,184 for ten); the State's handbook, section 8.1.1 in Release 26-03, repeats them. The table gives the step for each additional member without an end, while USDA's memo for fiscal year 2027 has one maximum allotment for 18 and more people. Page 3: the homeless shelter deduction is $206, where USDA's memo has a maximum of $205.66. Table 3 (page 3) describes the LUA as \"Non-heat electric with at least one other qualifying expense\"; section 4.6.7.3 of the handbook asks for two or more different types of non-heat utility expense, with or without electricity. The last sentence of page 3, on Medicaid, ends on page 4. Page 2 says \"Page 2 of 3\", the next ones \"Page 3 of 4\" and \"Page 4 of 4\". On page 1 the boxes FoodShare and Medicaid are ticked, which the text doesn't show, and \"and Training\" belongs to \"FoodShareEmployment\""

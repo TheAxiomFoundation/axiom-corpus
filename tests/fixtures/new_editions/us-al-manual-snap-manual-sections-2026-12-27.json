@@ -1,0 +1,113 @@
+{
+  "scope": "us-al/manual/2026-12-27-snap-manual-sections",
+  "manifest": "manifests/us-al-manual-snap-manual-sections-2026-12-27.yaml",
+  "rows": 33,
+  "provisions_sha256": "a0dffbbfe4a4f7883e7ba3cae2eb7495b28fdcba617ec3afd3dada69e6f4f6c8",
+  "inventory_sha256": "c7ad51e3f47a40e3faa1fc431e1f8913851538a4d1ae4d4f98392f62a0cff543",
+  "coverage_sha256": "5189feca46d427a01ba4839074a161b6875b3b68c4967d852e4c1ee915c6b172",
+  "expect": {
+    "al-dhr-poe-chapter-01--edition-2026-05": {
+      "101": [
+        "The following persons who reside with a food assistance household must not be included as a member in the household:",
+        "Ineligibility is for 10 years from the time above determination is made."
+      ],
+      "104": [
+        "(over 50% of three meals daily)",
+        "who are incarcerated in federal, state, county or city facilities for more than 30 consecutive days."
+      ]
+    },
+    "al-dhr-poe-chapter-02--edition-2026-05": {
+      "203": [
+        "the application shall be denied at time of refusal.",
+        "after 95 days from the end of the annual review period (September 30 is the end of the annual review period)",
+        "after seven months from the end of the annual review period (September 30)"
+      ]
+    },
+    "al-dhr-poe-chapter-03--edition-2026-05": {
+      "300": [
+        "Households must be living in the project areas in which they file applications for participation.",
+        "Persons in a project area solely for vacation purposes shall not be considered residents.",
+        "Residency does not require an intent to reside permanently in the state or project area."
+      ]
+    },
+    "al-dhr-poe-chapter-07--edition-2026-05": {
+      "704": [
+        "shall be disqualified for one month or until compliance, whichever is later,",
+        "shall be disqualified for six months or until compliance, whichever is later,"
+      ],
+      "709": [
+        "the disqualification applies if the weekly earnings were at least equivalent to the federal minimum wage multiplied by 30 hours."
+      ]
+    },
+    "al-dhr-poe-chapter-08--edition-2026-05": {
+      "802": [
+        "The value of all non-liquid resources, including personal property, buildings, and land, will be excluded from the resource determination."
+      ],
+      "803": [
+        "shall retain their exemption for six months from the date they are commingled."
+      ],
+      "804": [
+        "because of lottery and gambling winnings in the amount of $4500 or more"
+      ]
+    },
+    "al-dhr-poe-chapter-09--edition-2026-05": {
+      "900": [
+        "Households which contain an elderly or disabled member (as defined in the Glossary Manual) shall meet the net income eligibility standard."
+      ],
+      "903": [
+        "These households are entitled to a standard medical deduction of $185.",
+        "This payment must be more than $20 and must be received in the current month or preceding 12 months."
+      ]
+    },
+    "al-dhr-poe-chapter-10--edition-2026-05": {
+      "1000": [
+        "If proration results in an allotment of less than $10, no issuance shall be made for an initial or beginning month to any household,"
+      ],
+      "1002": [
+        "4.3 for income received weekly, 2.15 for biweekly income, and 2 for income received on a semi-monthly basis."
+      ],
+      "1003": [
+        "multiplying an average weekly amount by 4.3 or an average biweekly amount by 2.15."
+      ],
+      "1004": [
+        "reduced by 30% of the household’s net monthly income."
+      ]
+    },
+    "al-dhr-poe-chapter-02--edition-2026-12": {
+      "210": [
+        "must report substantial lottery and gambling winnings of $4750 or more.",
+        "4. Lottery and gambling winnings of $4750 or more.",
+        "Households that qualify under expanded categorical eligibility rules are exempt from the asset (resource) test."
+      ]
+    },
+    "al-dhr-poe-chapter-08--edition-2026-12": {
+      "chapter-title": [
+        "(Non-Categorically Eligible Households)"
+      ],
+      "800": [
+        "shall not exceed $3000 or $4750 for a household containing at least one elderly or disabled member."
+      ],
+      "801": [
+        "13. Lottery and gambling winnings of $4750 or more."
+      ],
+      "804": [
+        "because of lottery and gambling winnings in the amount of $4750 or more",
+        "Amount in Excess of the Resource Limit Period of Disqualification 0 to $249 1 month $250 to $999 3 months $1,000 to $2,999 6 months $3,000 to $4,999 9 months $5,000 and up 12 months"
+      ]
+    },
+    "al-dhr-poe-chapter-09--edition-2026-12": {
+      "903": [
+        "Energy assistance payments must be counted as income and utility expenses covered by such payments shall not be counted toward shelter costs.",
+        "only if the household contains an elderly (age 60 or older) or disabled member.",
+        "Receipt of LIHEAA alone does not confer automatic SUA eligibility for such households."
+      ]
+    },
+    "al-dhr-poe-chapter-10--edition-2026-12": {
+      "1003": [
+        "Receipt of a qualifying LIHEAP or similar payment does not, by itself, entitle a household to the Heating and Cooling Standard Utility Allowance (SUA).",
+        "utility expenses paid or reimbursed by such payments shall not be allowed as deductible shelter costs.",
+        "multiplying an average weekly amount by 4.3 or an average biweekly amount by 2.15."
+      ]
+    }
+  }
+}

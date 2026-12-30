@@ -1,0 +1,45 @@
+version: 2026-12-26-snap-november-2026-documents
+# Michigan's bulletin BPB 2026-032, which issued BEM 213 and 556 of November 1, 2026 (scope of the same name under us-mi/manual). It gives October 1, 2026 as the day of the new amounts.
+# The days: docs/ingest-runs/2026-12-26-snap-november-2026-us-mi.md.
+documents:
+- source_id: mi-mdhhs-bridges-bpb-2026-032
+  jurisdiction: us-mi
+  document_class: guidance
+  citation_path: us-mi/guidance/mdhhs/bridges/bpb/2026-032
+  title: 'Michigan Bridges Policy Bulletin BPB 2026-032: SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM (SNAP)'
+  source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BPB/2026-032.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mi/guidance/2026-12-26-snap-november-2026-documents/official-documents/mi-mdhhs-bridges-bpb-2026-032.pdf
+  extraction:
+    # One row for the letter. Each page begins at the first line of its text: the file draws head and foot before it.
+    segmentation: single_block
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      start_at_pattern: '^EFFECTIVE$'
+    - start_page: 2
+      end_page: 2
+      start_at_pattern: '^When a group is regaining'
+    - start_page: 3
+      end_page: 3
+      start_at_pattern: '^MANUAL$'
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Health and Human Services
+    document_subtype: policy_bulletin
+    program: bridges_combined_assistance
+    contains_snap_policy: true
+    current_effective_tree: true
+    source_revision: BPB 2026-032
+    source_sha256: 9ba1bc81998a127c087be0cb2ff3b7371d54aac0ce42ee0349bd9672cd60c74e
+    source_discovery_group: us-mi/guidance
+    discovered_via: printed on every page of BEM 213 and BEM 556 of November 1, 2026
+    federal_program: SNAP
+    current_effective_source_root: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/
+    edition: 'BPB 2026-032, 11-1-2026'
+    effective_start: '2026-10-01'
+    expression_date_note: 'Printed on page 1 under "Subject(s)": "Effective October 1, 2026"; items 1, 2 and 3 end in "FY27 SNAP annual standards update effective 10/1/26" and item 5 says "effective 10/1/26". The bulletin also prints "EFFECTIVE November 1, 2026." and, in the page head, "11-1-2026": the day of the manual pages that it issues. Item 4, on a designee for the meeting about card replacements, prints no day of its own. The list that names it stands under "Effective October 1, 2026"; because it is no yearly amount, we take "EFFECTIVE November 1, 2026." for it, but the bulletin doesn''t say so. October 27, 2026 at the foot is the day of issue'
+    left_out: 'on each page, head: BPB 2026-032; 1 of 3, 2 of 3, 3 of 3; SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM (SNAP); BPB 2026-032; 11-1-2026. Foot: Issued: 10-27-2026; Distribution: (empty); STATE OF MICHIGAN; DEPARTMENT OF HEALTH & HUMAN SERVICES'
+    caveat: 'as printed. NOT ALL OF IT STARTS ON OCTOBER 1, 2026: item 4 (Excessive Card Replacement Rule) and the manual pages that the bulletin issues apply from November 1, 2026; for item 4 that is our reading (see expression_date_note). The row is the whole letter without the head and foot of its three pages; their words stand in left_out. The encoder would read the numbers there as amounts and October 27, 2026 as a start day. The bulletin is a list of changes: old amounts ($125, $4,500) stand beside the new ones ($150, $4,750). The tables of disaster SNAP (item 5) aren''t printed here; the bulletin names BEM 800 for them. Slips of the page: "non-categorially" (item 2); "five or more EBT card replacement" (item 4). The numbers after BAM and BEM are manual items'

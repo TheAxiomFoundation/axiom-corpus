@@ -1,0 +1,73 @@
+{
+  "scope": "us-md/guidance/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-md-guidance-snap-fy2027-state-documents.yaml",
+  "rows": 16,
+  "provisions_sha256": "29b36d0c09938e820f096977bd7d03a06966cf715976307da8973e274ad676d0",
+  "inventory_sha256": "25782a9adff9beb1172b0fe3ce760d85030c9551864cf2463074be9c97ebd40d",
+  "coverage_sha256": "ff76dd0c0453935158b98a320272a54610134eed4ed8fbe1209049c7c17dc836",
+  "expect": {
+    "md-fia-income-guidelines-2026-10": {
+      "page-1": [
+        "Income Guidelines as of October 2026",
+        "Maximum Net Income under 100% of FPL* 200% FPL Cat Elig* Maximum Benefit Amount with No Income",
+        "1 | $348 | $1,729 | $1,330 | $2,660 | $306 | $348** | | $2,660 | $2,660",
+        "4 | $926 | $3,575 | $2,750 | $5,500 | $1023 | | | $5,500 | $5,500",
+        "6 | $1,180 | $4,806 | $3,697 | $7,393 | $1,463 | | | $7,393 | $7,393",
+        "8 | $1,459 | $6,037 | $4,644 | $9,287 | $1,841 | | | $9,287 | $9,287",
+        "Add’l person | +136 | $616 | $474 | $947 | $225 | | | Add’l person $947 | Add’l person $947",
+        "up to households of 10. 11household members and more are 60% of State Median Income.",
+        "Effective 10/01/2026"
+      ]
+    },
+    "md-fia-at-27-06": {
+      "cover": [
+        "Policy Number: 27-06",
+        "Effective Date: October 1, 2026",
+        "Supersedes: AT: 26-05 SNAP Mass Changes for October 2025",
+        "Issuance Date: November 5, 2026"
+      ],
+      "summary": [
+        "the COLAs are effective October 1, 2026."
+      ],
+      "maximum-allotments-and-income-eligibility-standards": [
+        "effective October 1, 2026, through September 30, 2027",
+        "1 $1,729 $1,330 $2,195 $306",
+        "8 $6,037 $4,644 $7,662 $1,841",
+        "Each additional member $616 $474 $781 $225"
+      ],
+      "minimum-snap-allotments": [
+        "Household Size Minimum Allotment 1-2 $25"
+      ],
+      "minimum-snap-state-supplement-allotments": [
+        "receive a guaranteed minimum of $50 per month through combined federal and state funding."
+      ],
+      "standard-deductions": [
+        "1-3 $217 4 $229 5 $268 6+ $308"
+      ],
+      "maximum-excess-shelter-deductions": [
+        "maximum excess shelter deduction is $769."
+      ],
+      "utility-allowances": [
+        "for households that are billed for more than one utility that does not include heating or cooling costs.",
+        "Effective October 1, 2026, the updated standard monthly utility allowance",
+        "Standard Utility Allowance (SUA) $592 Limited Utility Allowance (LUA) $362 Telephone Allowance $42"
+      ],
+      "maximum-homeless-shelter-deduction": [
+        "increased to $205.66."
+      ],
+      "homeless-shelter-deduction": [
+        "higher than the $205.66 homeless deduction."
+      ],
+      "case-record-documentation": [
+        "screen within E&E; and B. The case must be narrated",
+        "All shelter expenses must be veriﬁed to receive a shelter deduction."
+      ],
+      "resources": [
+        "October 2026 Income Guidelines"
+      ],
+      "inquiries": [
+        "FIA Policy Information Request Form"
+      ]
+    }
+  }
+}

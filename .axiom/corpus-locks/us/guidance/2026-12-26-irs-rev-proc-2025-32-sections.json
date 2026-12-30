@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-26-irs-rev-proc-2025-32-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections.json", "sha256": "246da3b1a3bcf0e13a8a867cfb9b321a269da59a15f3c008f5b7aa7bb163add2", "size": 340},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections.json", "sha256": "2521c111143179d35d20555d5512434743ac2cf908da66dfc494ef0c727744a2", "size": 71887},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections.jsonl", "sha256": "a01c9011ffe3741cd5eb75b994356d2c355b2a39a6f30aca68426e7424304521", "size": 138034},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-rev-proc-2025-32-sections/official-documents/irs-rev-proc-2025-32.pdf", "sha256": "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b", "size": 260406}
+  ]
+}

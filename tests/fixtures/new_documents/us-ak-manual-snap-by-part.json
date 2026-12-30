@@ -1,0 +1,188 @@
+{
+  "manifest": "manifests/us-ak-manual-snap-by-part.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-manual-by-part",
+    "--manifest",
+    "manifests/us-ak-manual-snap-by-part.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-manual-by-part-us-ak.md",
+  "documents": {
+    "ak-dpa-snap-600-600-2-definitions--sections-2026-07": "us-ak/manual/dpa/snap/600-600-2-definitions--sections-2026-07",
+    "ak-dpa-snap-601-601-4--sections-2026-07": "us-ak/manual/dpa/snap/601-601-4--sections-2026-07",
+    "ak-dpa-snap-602-602-1-a--sections-2026-07": "us-ak/manual/dpa/snap/602-602-1-a--sections-2026-07",
+    "ak-dpa-snap-602-602-1-d--sections-2026-07": "us-ak/manual/dpa/snap/602-602-1-d--sections-2026-07",
+    "ak-dpa-snap-602-602-1-g--sections-2026-07": "us-ak/manual/dpa/snap/602-602-1-g--sections-2026-07",
+    "ak-dpa-snap-602-602-1-i--sections-2026-07": "us-ak/manual/dpa/snap/602-602-1-i--sections-2026-07",
+    "ak-dpa-snap-602-602-1-k--sections-2026-07": "us-ak/manual/dpa/snap/602-602-1-k--sections-2026-07",
+    "ak-dpa-snap-602-602-1-l--sections-2026-07": "us-ak/manual/dpa/snap/602-602-1-l--sections-2026-07",
+    "ak-dpa-snap-602-602-2-a--sections-2026-07": "us-ak/manual/dpa/snap/602-602-2-a--sections-2026-07",
+    "ak-dpa-snap-605-605-1-b--sections-2026-07": "us-ak/manual/dpa/snap/605-605-1-b--sections-2026-07",
+    "ak-dpa-snap-605-605-1-c--sections-2026-07": "us-ak/manual/dpa/snap/605-605-1-c--sections-2026-07",
+    "ak-dpa-snap-605-605-2-a--sections-2026-07": "us-ak/manual/dpa/snap/605-605-2-a--sections-2026-07",
+    "ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11": "us-ak/manual/dpa/snap/605-605-7-permanent-fund-processing--sections-2025-11",
+    "ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11-f-to-l": "us-ak/manual/dpa/snap/605-605-7-permanent-fund-processing--sections-2025-11-f-to-l",
+    "ak-dpa-snap-608-608-2--sections-2026-07": "us-ak/manual/dpa/snap/608-608-2--sections-2026-07",
+    "ak-dpa-snap-addenda-addendum-2--edition-2026-11": "us-ak/manual/dpa/snap/addenda-addendum-2--edition-2026-11",
+    "ak-dpa-snap-transmittals-2026-05-12-26": "us-ak/manual/dpa/snap/transmittals-2026-05-12-26"
+  },
+  "scope": "us-ak/manual/2026-12-27-snap-manual-by-part",
+  "rows": 175,
+  "provisions_sha256": "d8e44c60f02cff712ce45c738e581a1d046b693024e566c6f3855db2c35e4b79",
+  "inventory_sha256": "fbd033cd4555b8dc767b12720bd254e391e78f79a2b77e5e4a343a6701cfa7c5",
+  "coverage_sha256": "2c96dddfcf15a10131b4e9962e7fa2e2c03798785b547359c534f9a8dcd23b00",
+  "expect": {
+    "ak-dpa-snap-600-600-2-definitions--sections-2026-07": {
+      "federal-minimum-wage": [
+        "and $7.25 per hour effective July 24, 2009."
+      ],
+      "special-category-individual": [
+        "Is at least 60 years of age by the last day of the month of application; or"
+      ],
+      "urban-indian": [
+        "An individual who resides in an urban center and meets one of the following criteria:"
+      ],
+      "work": [
+        "Work as it applies to the ABAWD work requirement, includes paid employment"
+      ]
+    },
+    "ak-dpa-snap-601-601-4--sections-2026-07": {
+      "601-4-b": [
+        "If the individual refuses to cooperate in completing the application process, the application is denied at the time of refusal."
+      ],
+      "601-4-a": [
+        "For all households applying for SNAP, the following verification is required:"
+      ]
+    },
+    "ak-dpa-snap-602-602-1-a--sections-2026-07": {
+      "602-1-a-1": [
+        "consider them in the household where they eat at least 51% of their meals"
+      ],
+      "602-1-a-5": [
+        "Persons that committed a crime of these sorts on or after February 7, 2014",
+        "Persons that committed a crime on or after August 22, 1996"
+      ],
+      "602-1-a-6-a": [
+        "Residents of institutions are not eligible for participation in the program except:"
+      ],
+      "602-1-a-6-b": [
+        "Households with members on strike are ineligible for SNAP benefits unless eligible the day prior to the strike"
+      ]
+    },
+    "ak-dpa-snap-602-602-1-d--sections-2026-07": {
+      "602-1-d-2": [
+        "Cuban and Haitian entrants as defined in"
+      ],
+      "602-1-d-4": [
+        "A child under 18 years of age."
+      ]
+    },
+    "ak-dpa-snap-602-602-1-g--sections-2026-07": {
+      "602-1-g-2": [
+        "An individual who is under 16 years of age or 60 years of age or older",
+        "at least 30 hours per week."
+      ],
+      "602-1-g-3": [
+        "a. SNAP Benefit Reduction"
+      ]
+    },
+    "ak-dpa-snap-602-602-1-i--sections-2026-07": {
+      "602-1-i": [
+        "Quit a job of 30 hours a week or more;"
+      ],
+      "602-1-i-1": [
+        "at least 60 days prior to the date of application."
+      ]
+    },
+    "ak-dpa-snap-602-602-1-k--sections-2026-07": {
+      "602-1-k": [
+        "When a household member fails to comply with a SNAP work requirement, the member is disqualified for: One month, for the first non-compliance; Three months, for the second non-compliance; and, Six months, for the third and subsequent non-compliance.",
+        "Eligibility may be re-established before or during the disqualification period"
+      ],
+      "602-1-k-7": [
+        "Households may request a fair hearing"
+      ]
+    },
+    "ak-dpa-snap-602-602-1-l--sections-2026-07": {
+      "602-1-l-2": [
+        "January 2025 through December 2027"
+      ],
+      "602-1-l-6": [
+        "Individuals under 18 and 55 years of age and older;",
+        "A dependent is defined as a child under the age of 18 that is included in the SNAP household."
+      ],
+      "602-1-l-8": [
+        "They work an average of 80 hours or more during a 30-day period; or"
+      ]
+    },
+    "ak-dpa-snap-602-602-2-a--sections-2026-07": {
+      "602-2-a-3": [
+        "Applicant Households:",
+        "Participant Ongoing Households:"
+      ]
+    },
+    "ak-dpa-snap-605-605-1-b--sections-2026-07": {
+      "605-1-b-1": [
+        "Anyone age 18 to 49; and"
+      ],
+      "605-1-b-2": [
+        "Be employed for a minimum of 20 hours per week"
+      ]
+    },
+    "ak-dpa-snap-605-605-1-c--sections-2026-07": {
+      "605-1-c-1": [
+        "A boarder is an individual to whom a household furnishes meals and lodging in exchange for money."
+      ]
+    },
+    "ak-dpa-snap-605-605-2-a--sections-2026-07": {
+      "605-2-a-4": [
+        "All but $1,500 of the total countable resources"
+      ],
+      "605-2-a-5": [
+        "b. Subtract 20 percent of this total gross earned income."
+      ],
+      "605-2-a-9": [
+        "the sponsored alien is ineligible and considered an excluded household member."
+      ]
+    },
+    "ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11": {
+      "605-7": [
+        "Cases can be suspended for up to four months if PFD income or retained PFD money cause SNAP ineligibility"
+      ],
+      "605-7-e": [
+        "Counts retained PFD money as a resource for"
+      ],
+      "605-7-examples": [
+        "they are eligible for a new four-month Hold Harmless period."
+      ]
+    },
+    "ak-dpa-snap-605-605-7-permanent-fund-processing--sections-2025-11-f-to-l": {
+      "605-7-l": [
+        "Timely and adequate notice policies apply to all actions related to the PFD Hold Harmless Program."
+      ],
+      "605-7-h": [
+        "1. Ongoing Case Processing: PFD Income"
+      ]
+    },
+    "ak-dpa-snap-608-608-2--sections-2026-07": {
+      "608-2-b": [
+        "will be disqualified for 12 months for the first violation, 24 months for the second violation, and permanently for",
+        "trafficking SNAP benefits worth $500 or more will be permanently disqualified."
+      ]
+    },
+    "ak-dpa-snap-addenda-addendum-2--edition-2026-11": {
+      "block-1": [
+        "November 1, 2026 through October 31, 2027 NON-EXEMPT AREAS: ANCHORAGE MUNICIPALITY Anchorage Chugiak",
+        "Peters Creek EXEMPT AREAS: ALEUTIANS EAST BOROUGH Akutan"
+      ]
+    },
+    "ak-dpa-snap-transmittals-2026-05-12-26": {
+      "block-1": [
+        "TRANSMITTAL NUMBER: 2026-05",
+        "DATE: December 1, 2026",
+        "effective 11/01/26 - 10/31/27."
+      ]
+    }
+  }
+}

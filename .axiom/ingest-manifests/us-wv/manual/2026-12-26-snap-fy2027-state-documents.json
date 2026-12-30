@@ -1,0 +1,85 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "2d8d44cd633d76ecce24d91390628946371174c933196b460fd0a7da325bf535"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "34bfc92716f09ae8ea02edbb11e58ca2e0f0d2805f1cfb158c6c3c3233fe4a58"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "e875a7f6db5fc6fabcfcf774a094777c9710a5790734f154ab4e060490a673a8"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/provenance/wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06.json",
+      "sha256": "155b3022e69d56a0fe394c11ed1fcbd915624c598979f38bff3108dbc67afefd"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/provenance/wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11.json",
+      "sha256": "b5826789995dae54d7cae2a0805f7f43fdda2b97e78033dd8568da171a5ef2fe"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/provenance/wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10.json",
+      "sha256": "fe5a698fe14fe221ac29c4562b34fc2adad8db0eb2289c0232a9ca5c7c9f35ec"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/provenance/wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10.json",
+      "sha256": "b1cb85d0656d0f548d09d2716418afb0ac57cf418dd6783bc646c35d0ac12ff8"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/provenance/wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10.json",
+      "sha256": "13dd063aa8738e2ed090171fd34854117b9044a6a24a1828b1beacb7ffebf332"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-wv-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-wv.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 20,
+    "missing_count": 0,
+    "provision_count": 20,
+    "source_count": 20
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-29T13:11:56.782759+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Hj4sCgJpZWFQx2HuKB8m1GyjaRMxK00jIEm4L+X/FLF1jBu/AwX1HaKStcHPBVlXu4GHZhgr+vCXdEbdGQRmDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

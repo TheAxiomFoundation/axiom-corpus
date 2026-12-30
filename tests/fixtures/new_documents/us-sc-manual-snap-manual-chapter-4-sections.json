@@ -1,0 +1,57 @@
+{
+  "manifest": "manifests/us-sc-manual-snap-manual-chapter-4-sections.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-manual-chapter-4-sections",
+    "--manifest",
+    "manifests/us-sc-manual-snap-manual-chapter-4-sections.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-manual-chapter-4-sections-us-sc.md",
+  "documents": {
+    "sc-dss-snap-policy-manual-vol-73-chapter-4--sections-2026-10": "us-sc/manual/dss/snap-policy-manual--sections-2026-10/chapter-4"
+  },
+  "scope": "us-sc/manual/2026-12-27-snap-manual-chapter-4-sections",
+  "rows": 10,
+  "provisions_sha256": "7003e45227031dd861a0c1b72d05d24f53ae2b717b2202766ed96e02f5671c78",
+  "inventory_sha256": "02cd2ac5d06f8aedf47be8b1c568bf80b62d3e5f5ab6f28036aeb5c90f55e8f9",
+  "coverage_sha256": "dccb84922e52910921678cc94a0af76f3fb61c2f369bea12463b7360fb361828",
+  "expect": {
+    "sc-dss-snap-policy-manual-vol-73-chapter-4--sections-2026-10": {
+      "introduction": [
+        "For purposes of this chapter, the Agency will be referred to as SCDSS to avoid confusion with Social Security Administration (SSA), the agency responsible for administering Supplemental Security Income (SSI)"
+      ],
+      "4-1": [
+        "(A) Any household in which all members receive or are authorized to receive cash through the TANF Program.",
+        "to households whose income falls at or below 130% of the Federal Poverty Level (FPL).",
+        "is above the identified FPL. For purposes of this section, “authorized to receive” means that an individual has been determined eligible for benefits",
+        "or is disqualified for any reason from receiving SNAP benefits."
+      ],
+      "4-2": [
+        "Under no circumstances will any household be considered categorically eligible if:",
+        "The sanctioned SNAP member’s income continues to be deemed."
+      ],
+      "4-3": [
+        "(B) Ineligible under the student provisions in Section 7.4 Students; (C) Disqualified for failure to provide or apply for an SSN as defined Section 7.2 Social Security Numbers (SSNs);",
+        "(H) The household is ineligible under the striker provisions of Section 2.4 Strikers."
+      ],
+      "4-4": [
+        "SCDSS will not consider as recipients those individuals not receiving TANF or SSI benefits who are entitled to Medicaid only.",
+        "will be mailed to the household upon request. In determining whether a household is categorically eligible,",
+        "on the basis of the original applications filed jointly. In addition, SCDSS must use any other documented information"
+      ],
+      "4-5": [
+        "for both TANF and SNAP purposes. Section 3.8 Interviews. For households applying for both TANF and SNAP,"
+      ],
+      "4-6": [
+        "within one working day after receipt of a signed application, to a designated SCDSS office."
+      ],
+      "4-7": [
+        "because of TANF/SSI status are: • Resources; • Gross and net income limits; • Social Security Number (SSN) information; • Sponsored non-citizen information; and • Residency."
+      ],
+      "4-8": [
+        "All eligible households of one or two persons must be provided the minimum benefit, as required by Section 13.6 Calculating Net Income and Benefit Levels. Expanded categorical eligible households through Family Independence Information and Referral Services will have the household’s resources excluded"
+      ]
+    }
+  }
+}

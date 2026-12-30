@@ -1,0 +1,59 @@
+{
+  "scope": "us-ny/guidance/2026-12-27-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ny-guidance-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-ny-guidance-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-fy2027-us-ny.md",
+  "documents": {
+    "us-ny-otda-ldss-5006-2026-10": "us-ny/guidance/otda/ldss-5006/2026-10",
+    "us-ny-otda-ldss-5006-2026-10-reporting-and-hearings": "us-ny/guidance/otda/ldss-5006/2026-10-reporting-and-hearings"
+  },
+  "rows": 8,
+  "provisions_sha256": "192ed141ca52d257d29e475bed4e48940585c526628434ae9f519b6f53db319f",
+  "inventory_sha256": "7176247ed43ddcfd95913951248b75bbbaae1b3fdbf64e59137c11bc173a5a05",
+  "coverage_sha256": "adbaff2861343373dc3466c76653e5fbcf67c0930fb911074bcb7a7d75650a24",
+  "expect": {
+    "us-ny-otda-ldss-5006-2026-10": {
+      "notice-to-all-snap-recipients": [
+        "Beginning October 1, 2026, some items used to figure the amount of SNAP benefits a household gets will change.",
+        "The Standard Deduction for households of one to three persons will be $217.",
+        "The Standard Deduction for households of four persons will be $229.",
+        "The Standard Deduction for households of five persons will be $268.",
+        "The Standard Deduction for households of six persons or more will be $308.",
+        "The SNAP Maximum Excess Shelter Deduction will be $769.",
+        "The SNAP Maximum Homeless Shelter Deduction will be $205.66."
+      ],
+      "standard-utility-allowance": [
+        "Standard Utility Allowance October 1, 2026 Type of SUA NYC Old SUA NYC New SUA Nassau/ Suffolk Old SUA Nassau/Suffolk New SUA Rest of State Old SUA Rest of State New SUA Heat & Air Conditioning $1,062 $1,100 $988 $1023 $877 $908",
+        "Basic Utility $419 $434 $388 $402 $355 $368",
+        "Phone $32 $33 $32 $33 $32 $33",
+        "SUA values other than the Phone SUA include amounts for water, sewage and trash collection."
+      ],
+      "maximum-allotment-by-household-size": [
+        "Maximum Allotment by Household Size October 1, 2026 Household Size 1 2 3 4 5 6 7 8 Maximum Allotment $306 $562 $808 $1,023 $1,217 $1,463 $1,616 $1,841",
+        "For household sizes of 9-17, add $225 for each additional household member. For households of 18 or more, the household may receive a maximum of $3,887 in SNAP benefits per month.",
+        "that a one or two person household can receive will be $25 per month."
+      ]
+    },
+    "us-ny-otda-ldss-5006-2026-10-reporting-and-hearings": {
+      "reporting-rules": [
+        "Most SNAP households with income only have to report changes every six months.",
+        "within 10 days after the end of the month.",
+        "Household Size 1 2 3 4 5 6 7 8 9 10 Report if Gross Household Income Exceeds: $1,729 $2,345 $2,960 $3,575 $4,191 $4,806 $5,421 $6,037 $6,653 $7,269"
+      ],
+      "fair-hearing": [
+        "Pursuant to federal regulations at 7 CFR 271.7(f), there is no right to a fair hearing to dispute this reduction.",
+        "within 90 days of when your October 2026 SNAP benefits become available.",
+        "on-line by requesting a form at: http://otda.ny.gov/hearings/ or by calling toll free: 1-800-342-3334."
+      ],
+      "legal-assistance": [
+        "you may be able to get a lawyer at no cost to you by contacting your local Legal Aid Society or other legal advocate group."
+      ]
+    }
+  }
+}

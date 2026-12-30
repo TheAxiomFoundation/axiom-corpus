@@ -1,0 +1,1 @@
+Add six rules of chapter 660-4 of the Alabama Administrative Code from the State's own site. Five are in force in these words since November 23, 2018 (660-4-4-.03, 660-4-4-.04, 660-4-7-.01, 660-4-7-.02 and 660-4-7-.03); 660-4-3-.06, on coupons, was repealed that day. The held rows lack (1), (3), (4) and the beginning of (2) of 660-4-4-.03, and the text of the other five rules.

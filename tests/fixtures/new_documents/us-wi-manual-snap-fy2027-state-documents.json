@@ -1,0 +1,72 @@
+{
+  "scope": "us-wi/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-wi-manual-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-wi-manual-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-wi.md",
+  "documents": {
+    "us-wi-dhs-foodshare-handbook-26-02-4-6-7": "us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7",
+    "us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions": "us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7/definitions"
+  },
+  "rows": 16,
+  "provisions_sha256": "a71f6cc8fc6318495e05e2215684e846065c3e309d7c66186a646713f71a01a8",
+  "inventory_sha256": "d2381f369a1f44447571067240ab06344487837800e26f6556e856ff25cc2002",
+  "coverage_sha256": "c14c780d41e4ebc3e797c4d48166779c1804fd1eb3dcd07f2351a164561044a3",
+  "expect": {
+    "us-wi-dhs-foodshare-handbook-26-02-4-6-7": {
+      "4-6-7-1": [
+        "If the total shelter and utility deduction is more than 50% of the adjusted income the assistance group will receive a deduction."
+      ],
+      "4-6-7-2": [
+        "Condominium fees or condo association fees. Mortgage obligation",
+        "Disregard HUD and FMHA payments paid directly to the landlord or mortgage holder as an expense."
+      ],
+      "4-6-7-3": [
+        "EBD food units that have received a WHEAP or LIHEAP payment greater than $20 in the current month or within the past 12 months will receive the HSUA.",
+        "if obligated to pay, or actually paying for two or more different types of non-heat qualifying utility expenses. The qualifying utility expenses are phone, water, sewer, electric, cooking fuel, or trash.",
+        "Example 6 A food unit reports paying an air conditioning surcharge (in addition to their rent) as well as a non-heat electric bill."
+      ],
+      "4-6-7-4": [
+        "The food unit does not rent or lease the home to others during their absence."
+      ],
+      "4-6-7-5": [
+        "A one-person allotment is $281 (effective October 1, 2022). $600 - $281 = $319."
+      ],
+      "4-6-7-6": [
+        "have the option to choose between the homeless shelter deduction and the excess shelter expense deduction."
+      ],
+      "release-line": [
+        "Release Number: 26-02 Release Date: 08/12/2026 Effective Date: 04/01/2026"
+      ]
+    },
+    "us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions": {
+      "disregard": [
+        "means do not count, exempt, or exclude"
+      ],
+      "hud": [
+        "U.S. Department of Housing and Urban Development"
+      ],
+      "fmha": [
+        "Farmer's Home Administration"
+      ],
+      "child": [
+        "A person's biological, step, or adopted son or daughter, regardless of age. If a child is adopted, the adoption severs the biological tie to the parent."
+      ],
+      "wheap": [
+        "Wisconsin Heating Energy Assistance Payment"
+      ],
+      "liheap": [
+        "Low Income Home Energy Assistance Program"
+      ],
+      "homeless": [
+        "An individual who lacks a fixed and regular nighttime residence",
+        "c) A temporary accommodation for not more than 90 days in the residence of another individual, or d) A place not designed for or ordinarily used as a regular sleeping accommodation for human beings"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Add Michigan's manual items on categorical eligibility (BEM 213) and the SNAP budget (BEM 556) in the editions of November 1, 2026, beside the held ones, and the bulletin that issued them (BPB 2026-032).

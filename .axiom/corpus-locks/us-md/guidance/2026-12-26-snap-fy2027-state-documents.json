@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "guidance",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "ff76dd0c0453935158b98a320272a54610134eed4ed8fbe1209049c7c17dc836", "size": 341},
+    {"path": "data/corpus/inventory/us-md/guidance/2026-12-26-snap-fy2027-state-documents.json", "sha256": "25782a9adff9beb1172b0fe3ce760d85030c9551864cf2463074be9c97ebd40d", "size": 55805},
+    {"path": "data/corpus/provisions/us-md/guidance/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "29b36d0c09938e820f096977bd7d03a06966cf715976307da8973e274ad676d0", "size": 68196},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/md-fia-at-27-06.pdf", "sha256": "caaec7fcf53b6920c2c4d0970fcce7771abd8d7bd54d56e8a1e2e3717e9e5028", "size": 330570},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/md-fia-income-guidelines-2026-10.pdf", "sha256": "920b69c2dabad1b3aeac354a4b88855d408822a62ef3f139d52c83cd96b61eb9", "size": 84775},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/provenance/md-fia-at-27-06.json", "sha256": "331fe0057888724c70be2f5d58a86a3fc0ffa45417ea7b6b200e8f7ce271d7cd", "size": 721},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/provenance/md-fia-income-guidelines-2026-10.json", "sha256": "2d6277a8961bd3d07029f4e43d6b53ca3bd6f2a6bc5184552563e9a886eeb026", "size": 805}
+  ]
+}

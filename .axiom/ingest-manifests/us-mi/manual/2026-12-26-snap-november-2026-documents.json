@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/manual/2026-12-26-snap-november-2026-documents.json",
+      "sha256": "172e1533d848537832c35cb4fd462670c613b7ff38d89d535aa2af98ed01ef21"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/manual/2026-12-26-snap-november-2026-documents.json",
+      "sha256": "ecb08cfc329dfe1e413966fce35a5161864210c53c3ba3fb6b689b6220b4d7f3"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/manual/2026-12-26-snap-november-2026-documents.jsonl",
+      "sha256": "26dbc7a10463f3321408d9fd6e64960c48949e76198ab0e22b78fb3eadbb80dd"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents/official-documents/mi-mdhhs-bridges-bem-213--edition-2026-11.pdf",
+      "sha256": "5309b071c028f927f1c09e1c84e27e59fc210441ccabf0f7fc110bec2a78545a"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents/official-documents/mi-mdhhs-bridges-bem-556--edition-2026-11.pdf",
+      "sha256": "1377cf7fcee8a1d4728b230e2861366faf025f1204abb3c1ed92d821ee587049"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents/provenance/mi-mdhhs-bridges-bem-213--edition-2026-11.json",
+      "sha256": "61d86d577f24eb0440398ce29362ee659af8c3ce5fe6acb7f981ee92fefc76c4"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents/provenance/mi-mdhhs-bridges-bem-556--edition-2026-11.json",
+      "sha256": "e9392a4e0c2accd3dd8abe8fc0a2c4c5310485d9fba4ebd1a3c36a83c5e8321f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-november-2026-documents --manifest manifests/us-mi-manual-snap-november-2026-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-november-2026-us-mi.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-29T13:11:40.481284+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "l4VtUKQze5D0BmsVmJy3Hy613jtOJ0CoNkWAaaYb64Hsm38zqI3VoG+oQ3oKJYD/codvjbDE6lV0ZGlTM1qkCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-november-2026-documents"
+}

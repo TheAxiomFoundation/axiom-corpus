@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "manual",
+  "version": "2026-12-27-fns-220-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/manual/2026-12-27-fns-220-sections.json", "sha256": "128142b7086a380925d82764ec0ad75e53915a00ba578c5e22901173b3b350f2", "size": 325},
+    {"path": "data/corpus/inventory/us-nc/manual/2026-12-27-fns-220-sections.json", "sha256": "39702cfd1d1b72c47bfbe4c85ea7c22bc48c91f9caf7202fde4be0f9b4b2118a", "size": 60505},
+    {"path": "data/corpus/provisions/us-nc/manual/2026-12-27-fns-220-sections.jsonl", "sha256": "05a0cd7303c4d7ab5c1568da81c37794cfa15de14ead52c02dc51a6eadd2bab3", "size": 70631},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections/official-documents/nc-dhhs-fns-220--sections-2026-10.pdf", "sha256": "835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0", "size": 120618},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections/provenance/nc-dhhs-fns-220--sections-2026-10.json", "sha256": "134f21574324b8056406110fa5b182c597260c2d5f443aebe4cbae477730dcbb", "size": 856}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-10-06-w6-federal-usc-closure-title-26-r2026-12-26-without-26-usc-652.json",
+      "sha256": "b891cb9597ed9122873db32b915b4910338889baee6f95c61ac3a4992fe35339"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-10-06-w6-federal-usc-closure-title-26-r2026-12-26-without-26-usc-652.json",
+      "sha256": "5a14a5af182c1a194e724ea3918daeafb118034bd24b4ea8cd30486cd050215e"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-10-06-w6-federal-usc-closure-title-26-r2026-12-26-without-26-usc-652.jsonl",
+      "sha256": "274a2620e6ff38427ef231380e3b99a6d0458a710874a815bb0458df59175430"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-10-06-w6-federal-usc-closure-title-26-r2026-12-26-without-26-usc-652/olrc/xml_usc26@119-103.zip",
+      "sha256": "285b9862808f26055c3eed16c2aca1d8de1fae96b581f44a55cfedb907a46eff"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_usc_26_trust_days --scope 2026-10-06-w6-federal-usc-closure-title-26-r2026-12-26-without-26-usc-652 (run note: docs/ingest-runs/2026-12-26-usc-26-trust-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1405,
+    "missing_count": 0,
+    "provision_count": 1405,
+    "source_count": 1405
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-29T13:05:13.306884+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "O7z/Ve7qNZGWx1GL2UnZ5Wxtn/PY9DpxBAbY7NDrhmFPKf1+YW0tAWaPojnE+R5smceWFxxUvEZyC5C1re2PDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-06-w6-federal-usc-closure-title-26-r2026-12-26-without-26-usc-652"
+}

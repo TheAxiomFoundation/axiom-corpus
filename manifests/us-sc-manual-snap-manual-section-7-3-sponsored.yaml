@@ -1,0 +1,79 @@
+# South Carolina Supplemental Nutrition Assistance Program Policy Manual Volume 73, Section 7.3 Citizenship and Non-Citizen Status, (3) Households containing sponsored non-citizens members (October 2026): the file of us-sc/manual/2026-12-26-snap-fy2027-state-documents, Section 7.3 (3) in one row. That scope holds the same pages one row a page,
+# so the section, which runs over four page breaks, stands there in five rows. The page rows stay; this cut stands beside them. Run note: docs/ingest-runs/2026-12-27-snap-manual-section-7-3-sponsored-us-sc.md
+version: 2026-12-27-snap-manual-section-7-3-sponsored
+documents:
+- source_id: sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10
+  jurisdiction: us-sc
+  document_class: manual
+  citation_path: us-sc/manual/dss/snap-policy-manual--sections-2026-10/chapter-7/7-3
+  title: South Carolina Supplemental Nutrition Assistance Program Policy Manual Volume 73, Section 7.3 Citizenship and Non-Citizen Status, (3) Households containing sponsored non-citizens members (October 2026)
+  source_url: https://dss.sc.gov/about/data-and-resources/manuals/
+  download_url: https://dss.sc.gov/media/llodk0kb/snap-manual-volume-73.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored/official-documents/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 85
+      end_page: 89
+      start_at_pattern: '^\(3\) Households containing '
+      stop_at_pattern: ^7 \. 4 S T U D E N T S$
+    page_header_patterns:
+    - S N A P M A N U A L
+    - \d{2}
+    section_heading_pattern: ^(?P<label>\(3\)) (?P<heading>Households containing sponsored non-citizens members)$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^(?:\([A-G]\) (?!A 20 % |An amount equal )|NOTE:|Deeming of sponsor’s|Only in the event|The Agency must|The monthly income|If the non-citizen|If a sponsored|Deeming of a|If the household|Eligible sponsored|During the period|The eligible|Awaiting verification$|Until the non-citizen)
+    section_citation_suffix_replacements:
+      (3): '3'
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Social Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_volume: '73'
+    manual_release_date: 2026-10
+    chapter_number: 7
+    chapter_title: Non-financial Eligibility Factors
+    section_number: '7.3'
+    section_title: Citizenship and Non-Citizen Status
+    source_discovery_group: us-sc/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Volume 73, October 2026
+    page_numbers_note: page_start and page_end are both the printed page numbers and the pages of the file
+    variant: sections-2026-10
+    canonical_citation_path: us-sc/manual/dss/snap-policy-manual
+    extraction_granularity: manual_section
+    effective_start: '2026-10-01'
+    expression_date_note: 'NOT printed in Section 7.3 (3). We take October 1, 2026 as the day of the edition: page 1 prints ''Vol 73 OCTOBER 2026'', without a day, and the change log prints ''effective October 1, 2026'' on pages 444 and 445 for sections of other chapters. Under Volumes 70 to 73 the log doesn''t name Section 7.3. The words of 7.3 (3) are those of the held Volume 69, January 2026, so they were in the manual before that day'
+    source_last_modified: '2026-09-30'
+    pdf_document_created: '2026-09-29'
+    source_sha256: d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033
+    page_rows:
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-85
+      text_sha256: 2347cf38296e51ea40e88f6b73b2936e665bcd1bca8e1bb7171ce617cb9aab53
+      rows:
+      - '3'
+      part: from "(3) Households containing sponsored non-citizens members" to the end
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-86
+      text_sha256: a034107929caed36301b7577246a275367386b8f5c091a8da9ccdbfc850bd143
+      rows:
+      - '3'
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-87
+      text_sha256: 3b690a4dde5b47b627688f5c2107ea67fa66783f7d78bf7657e2e7697e1e444c
+      rows:
+      - '3'
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-88
+      text_sha256: 86138256e81a83e557ca55a1fd20e2a6a35fa44a2ad79e49a62c1fa864e10bcb
+      rows:
+      - '3'
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-89
+      text_sha256: 92b8b73f2b878330ce018dd153efe5fcc9e01846cda32a74c4e4638910845a36
+      rows:
+      - '3'
+      part: from the beginning to "Section 5.5 Responsibility for Obtaining Verification."
+    page_rows_note: page_rows lists the page rows of the same file in us-sc/manual/2026-12-26-snap-fy2027-state-documents. Each names under 'rows' the rows of this document that have text of that page, by the last part of their path. part says which part of the text of a page row stands here, where it isn't the whole page. text_sha256 is the SHA-256 of the text (body) of the page row in UTF-8
+    caveat: 'As printed. One row for the whole of Section 7.3 (3), pages 85 to 89. The words of the next page follow without a mark: "(USCIS I-864A)." is the end of page 85, "Deeming of sponsor’s income and resources" the beginning of page 86; "where applicable," the end of page 86, "deemed under the provisions" the beginning of page 87; "is substantially" the end of page 87, "connected to the need for benefits" the beginning of page 88; "responsible for the entire household," the end of page 88, "the entire household is ineligible" the beginning of page 89. The page rows of the same file stay at us-sc/manual/dss/snap-policy-manual--edition-2026-10; this is another cut, not another edition. Section 7.3 begins on page 78; its paragraphs (1) and (2) aren''t in this document. The number and title of (3) are its heading and don''t stand in its text. Left out: on each of the five pages 85 to 89 the running head "SNAP MANUAL" and the page number at the foot; on page 85 the text above "(3) Households containing sponsored non-citizens members"; on page 89 the text from "7.4 STUDENTS" on. On page 86 (A) and (B) after ''reduced by:'' are printed as a list; here they stand in one paragraph with their sentence. In ''USCIS Form I– 864'' the blank is the end of a printed line. Kept as printed: ''non-citizens members'' in the heading; ''the income and resources of sponsor and''; ''under the provisions of this sections''; ''taking into account non-citizen’s own income'''

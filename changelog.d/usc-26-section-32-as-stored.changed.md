@@ -1,0 +1,1 @@
+26 U.S.C. 24 and 152 part by part in a scope without section 32, and section 32 in the rows that rulespec-us uses, back in the older scope that takes the place of the first recovery scope. No word of the law changes.

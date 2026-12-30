@@ -1,0 +1,1 @@
+26 U.S.C. 1, 67, 641, 651, 652, 661 and 662 with one numbered part a line, through Public Law 119-162, each part with the first day of its own present wording, and successors of the three older scopes without the sections stored again.

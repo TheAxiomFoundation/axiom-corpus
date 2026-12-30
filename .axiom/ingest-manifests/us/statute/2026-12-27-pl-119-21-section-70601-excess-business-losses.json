@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-27-pl-119-21-section-70601-excess-business-losses.json",
+      "sha256": "813cbed82ce7c7d312ef820817eb35826a7c4c9e69371e4ce96a50519d92311b"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-27-pl-119-21-section-70601-excess-business-losses.json",
+      "sha256": "782f439b4be5941e722cf6460614734ba5a26aed6fd6b66cbde3124ad36d2675"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-27-pl-119-21-section-70601-excess-business-losses.jsonl",
+      "sha256": "0ff61ed6a0fdb565be3c134f19c70aa800a183c0876f15954d178371bc0b1cde"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-27-pl-119-21-section-70601-excess-business-losses/uslm/PLAW-119publ21.xml",
+      "sha256": "762ae9af06640f023ddb9eb6f474ff7cfa275691de338d4fd985cfb04a7b6dea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_usc_26_changes_2027 --scope 2026-12-27-pl-119-21-section-70601-excess-business-losses (run note: docs/ingest-runs/2026-12-27-usc-26-changes-of-2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-29T13:08:24.252812+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "iUFIILko8+8ciSDtPuxvBRYKXkQhLrrUtKo0myfkAahDXKAb0jiUpvbE6VeQE4O9znoHdfeIpefQv1bkcEQ5BA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-pl-119-21-section-70601-excess-business-losses"
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "us-wi/guidance/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-wi-guidance-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-wi-guidance-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-wi.md",
+  "documents": {
+    "us-wi-dhs-dms-ops-memo-2026-32": "us-wi/guidance/dhs/dms/ops-memo/2026-32"
+  },
+  "rows": 5,
+  "provisions_sha256": "519054363775f20d63645c335a9158adb07ed4b03a7a340c4d7ddd817dfa8264",
+  "inventory_sha256": "b71efbe88cf86e684bc230b62b81f6dcef442b60d1adb036bbb121b82382058b",
+  "coverage_sha256": "568ba380939133915b805a6297de194ed65efbd809d2a502c02e2e05ab4d30bc",
+  "expect": {
+    "us-wi-dhs-dms-ops-memo-2026-32": {
+      "page-1": [
+        "Date: September 16, 2026 DMS Operations Memo 26-32",
+        "EFFECTIVE DATE October 1, 2026",
+        "FFY 2027 is October 1, 2026, through September 30, 2027."
+      ],
+      "page-2": [
+        "Assistance Group Size 200% Federal Poverty Level (FPL) Gross Income Limit 165% FPL Gross Income Limit 130% FPL Gross Income Limit 100% FPL Net Income Limit Maximum Allotment 1 $2,660 $2,195 $1,729 $1,330 $306",
+        "4 $5,500 $4,538 $3,575 $2,750 $1,023",
+        "8 $9,288 $7,662 $6,037 $4,644 $1,841 9 $10,892 $8,443 $6,653 $5,118 $2,066 10 $11,840 $9,224 $7,269 $5,592 $2,291 Additional Member $948 $781 $616 $474 $225"
+      ],
+      "page-3": [
+        "for a categorically eligible food unit that includes one or two people increases to $25.",
+        "The maximum excess shelter deduction increases to $769.",
+        "The homeless shelter deduction increases to $206.",
+        "1-2 $217 3 $217 4 $229 5 $268 6 or more $308",
+        "HSUA $930 Heating LUA $466 Non-heat electric with at least one other qualifying expense EUA $149 Electric Utility Allowance WUA $120 Water and Sewer FUA $36 Cooking Fuel PUA $113 Telephone TUA $50 Garbage and Trash"
+      ],
+      "page-4": [
+        "Breakfast $1.74 $0.62 Lunch or supper $3.31 $1.99 Supplement (snacks) $0.98 $0.27",
+        "increases to $4,750. The non-EBD food units subject to regular Supplemental Nutrition Assistance Program (SNAP) rules asset limit remains $3,000."
+      ]
+    }
+  }
+}

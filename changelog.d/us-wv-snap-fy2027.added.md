@@ -1,0 +1,1 @@
+Add West Virginia's SNAP amounts of October 2026, the manual sections on categorical eligibility, the utility allowances (from November 1, 2026) and the benefit, and the income limits of the State's SNAP page.
