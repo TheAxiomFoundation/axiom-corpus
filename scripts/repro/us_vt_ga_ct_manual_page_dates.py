@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""Put the printed date of each Vermont, Georgia and Connecticut SNAP manual page on its rows.
+
+A page of these manuals prints one date, in a row of its own or in its head. The rules
+stand in other rows, so an encoder that reads one rule doesn't see the date.
+
+Vermont: a page of the 3SquaresVT manual ends with a "Last Update" row, for example
+"Effective Date: 07/08/2025". Two pages print "Date: 10/01/2025" and "Release Date:
+12/15/2025" there; that is the day of an edition. Chapter 2100 has a date per section
+and got them earlier (``us_vt_3squaresvt_section_dates``). The boxes of some pages repeat
+a table of the page "3100 Tables", which prints a date per table. Where that is the later
+one, the row gets the day of the table. Two rows of chapter 2100 are corrected for this.
+
+Georgia: the head of a page prints, for example, "Effective Date: July 2024". A month
+without a day becomes the first day of the next month, with the printed month beside it
+in ``manual_effective_date_month_only`` and ``expression_date_month_only``.
+
+Connecticut: the manual is a tree of items, sections and sub-sections, one file each.
+Its page "Navigation" says: "Last Update contains the most recent Source # and Effective
+Date of the update to the Item." So the date in the "Last Update" row of an item holds
+for the files under it too, down to a file with a "Last Update" row of its own. Many
+of these rows have no day; no file at or under one gets a date.
+
+The day goes on ``expression_date`` and on ``metadata.manual_effective_date``
+(``manual_revision_date`` for the two Vermont editions).
+
+These rows stay as they are:
+
+- the row of a page, which has no text;
+- a row with a landed RuleSpec module, and the rows under it if it is the row of a page,
+  because a new date would refuse the module's signature;
+- a row that prints an effective day of its own, other than the page's, or a day in the
+  month that its page prints without one;
+- the pages in ``NO_DATE``.
+
+No text, id or source file changes. The script neither signs nor locks nor uploads its
+output. Run it from the repository root:
+
+    uv run python -m scripts.repro.us_vt_ga_ct_manual_page_dates
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from collections.abc import Callable, Iterator, Mapping
+from datetime import date, datetime
+from itertools import pairwise
+from pathlib import Path
+from typing import Any, NamedTuple
+
+from axiom_corpus.corpus.resolver import ensure_corpus_scopes
+from scripts.repro.ecfr_section_text_successors import _require
+from scripts.repro.printed_date_successor import date_fields, day_of, write_successor
+
+Row = dict[str, Any]
+Fields = dict[str, str]
+VT = "us-vt/manual/dcf/3squaresvt"
+GA = "us-ga/manual/dfcs/snap"
+CT = "us-ct/manual/dss/snap"
+TABLES = f"{VT}/3100-tables"
+SECTIONS = f"{VT}/2100-special-household-situations"
+NO_DATE = {
+    f"{VT}/manual-updates": "the change list of the manual",
+    SECTIONS: "a date per section, on its rows already",
+    TABLES: "a date per table; a newer edition is stored",
+    f"{GA}/appendix-a-food-stamp-income-limits": (
+        "'Effective Date: October 2025' over a table 'Effective October 1, 2025'"
+    ),
+    **{
+        f"{GA}/appendix-a/appendix-a-boi-tables-au-sizes-{table}": "a federal table without the head"
+        for table in ("1-10-fy26", "1-10-fy26-with-cents", "11-20-fy26", "11-20-fy26-with-cents")
+    },
+    f"{CT}/deskaids": "a date per desk aid",
+    f"{CT}/tables": "a date per table",
+}
+# The blocks that a landed RuleSpec module cites, per page; 0 is the row of the page
+# (rulespec-us main c081164d7, 2026-12-29).
+LANDED_BLOCKS: Mapping[str, Mapping[str, tuple[int, ...]]] = {
+    VT: {
+        "1400-categorical-eligibility": (9, 10, 14),
+        "1500-resources": (60,),
+        "1600-income": (14, 19, 25, 27, 32, 39, 63, 110, 112),
+        "1700-deductions": (
+            3,
+            6,
+            7,
+            10,
+            13,
+            16,
+            20,
+            21,
+            22,
+            28,
+            31,
+            34,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            44,
+            46,
+            51,
+            52,
+            53,
+            57,
+            58,
+            59,
+        ),
+        "1800-determining-income-and-deductions": (4, 5, 10, 11, 12, 14, 15, 20, 22, 25, 26, 28),
+        "2000-self-employment": (5,),
+        "2100-special-household-situations": (14, 19, 39, 44, 54, 68),
+        "2200-simplified-reporting": (8,),
+        "2300-change-processing": (13,),
+        "2500-benefits": (3, 8, 10, 11, 19, 24),
+        "2600-underpayments": (2, 11, 13, 14, 15, 17, 18),
+        "2700-overpayments-and-claims": (2, 6, 10, 12, 16, 19),
+        "2800-intentional-program-violation": (3, 17),
+        "300-expedited-service": (4,),
+        "3100-tables": (7, 15, 19, 21, 25),
+        "500householdcomp": (10,),
+    },
+    GA: {
+        "3035": (11,),
+        "3105": (23,),
+        "3210": (2,),
+        "3375": (6,),
+        "3405": (10, 14),
+        "3612": (0,),
+        "3613": (0,),
+        "3614": (0,),
+        "3615": (0,),
+        "3616": (0,),
+        "3617": (0, 9, 10, 12),
+        "3618": (0,),
+        "3715": (11,),
+        "3720": (5,),
+        "appendix-b-administrative-disqualification-hearings": (6,),
+    },
+    CT: {
+        "abawdtracking": (4,),
+        "addictiontreatmentcenters2": (4,),
+        "anticipatingmonthlyincome": (1, 2, 3),
+        "assets": (3, 4),
+        "benefitissuanceschedule": (1,),
+        "benefitperiod": (2,),
+        "benefitperiods": (1,),
+        "claims": (9,),
+        "continuedbenefits2": (1,),
+        "delayedprocessing1": (5,),
+        "dependentcare": (1,),
+        "determiningeligibility": (3,),
+        "determiningtheamounttorestore": (6,),
+        "determiningtheappropriateaction": (1, 2, 9, 15, 16),
+        "electronicbenefittransferebt": (8,),
+        "eligibilitydetermination": (3, 6),
+        "expandedcategoricaleligibilityec": (2,),
+        "expeditedserviceminimumactions": (2, 6),
+        "homelesssheltersandmealproviders": (1, 3),
+        "income": (1,),
+        "income1": (2,),
+        "incomecalculation": (1,),
+        "incomelimits": (3,),
+        "issuingbenefits": (2,),
+        "legallyobligatedchildsupport": (1,),
+        "medicalexpenses": (8, 9),
+        "migrantorseasonalfarmworkers": (2, 5, 8, 9),
+        "minimumbenefits": (1,),
+        "monthlyexpensedeductions": (2,),
+        "nondiscrimination": (4,),
+        "notification1": (2, 4),
+        "overpaymentsandclaims": (1,),
+        "proratedbenefits": (2, 3),
+        "repayment": (3,),
+        "shelterexpenses": (2, 5, 6, 7, 8, 11, 12, 13, 17, 20),
+        "sheltersforbatteredindividuals2": (1, 5),
+        "snaprenewalbeforethelasttbabenef": (4,),
+        "speciallivingsituations": (5,),
+        "traffickedbenefits": (2,),
+        "transferredassets": (3, 4),
+        "transitionalbenefitsalternativet": (1,),
+        "typesofcountableassets": (1, 2),
+        "typesofoverpayments": (5, 6),
+        "typesofunderpayments": (5, 8, 9, 11),
+        "usingsnapbenefits": (1, 3),
+    },
+}
+LANDED = frozenset(
+    f"{manual}/{page}/block-{number}" if number else f"{manual}/{page}"
+    for manual, pages in LANDED_BLOCKS.items()
+    for page, numbers in pages.items()
+    for number in numbers
+)
+
+# The fields of a dated row of chapter 2100.
+DATED = (
+    "manual_effective_date",
+    "expression_date_kind",
+    "section_date_text",
+    "section_date_citation_path",
+)
+
+_MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_NUMBERS = r"\d{1,2}/\d{1,2}/(?:\d{4}|\d{2})"
+_DAY = rf"(?:{_MONTH} \d{{1,2}}, \d{{4}}|{_NUMBERS})"
+_AMOUNT = re.compile(r"\$ ?(\d[\d,]*(?:\.\d\d)?)")
+# A table with fewer amounts can have the same ones as a text that doesn't repeat it.
+_TABLE_SIZE = 7
+_OWN_DAY = re.compile(
+    rf"\b(?:effective|beginning|starting)(?: date)?:?,?(?: on| as of| from)? ({_DAY})(?!\d)",
+    re.IGNORECASE,
+)
+_ANY_DAY = re.compile(rf"(?<![\d/])({_DAY})(?![\d/])")
+_VT_LINE = re.compile(rf"^(Effective Date:?|Release Date:|Date:) ({_NUMBERS})$", re.MULTILINE)
+_GA_HEAD = re.compile(
+    r"Georgia Division of Family and Children Services [^:]{0,80}?Policy Manual "
+    r"(?:Policy Title: .{1,160}? )?"
+    rf"(Effective Date: ({_MONTH} (?:\d{{1,2}}, )?\d{{4}})) (?:Chapter|Policy Title): "
+)
+_CT_LINE = re.compile(rf"^Effective Date:?[ \t]*({_NUMBERS})?[ \t]*$", re.MULTILINE)
+
+
+def iso_day(printed: str) -> str:
+    """The day in "June 1, 2025", "06/01/2025" or "5/15/19" as an ISO date."""
+    for form in ("%B %d, %Y", "%m/%d/%Y", "%m/%d/%y"):
+        try:
+            return datetime.strptime(printed, form).date().isoformat()
+        except ValueError:
+            continue
+    raise ValueError(f"not a day: {printed}")
+
+
+def month_fields(field: str, month: str, text: str, citation_path: str) -> Fields:
+    """The fields for a printed month: the first day of the next one, and the month."""
+    first = datetime.strptime(month, "%B %Y").date()
+    after = date(first.year + first.month // 12, first.month % 12 + 1, 1)
+    marker = f"{first:%Y-%m}"
+    return {
+        **date_fields(field, after.isoformat(), text, citation_path),
+        f"{field}_month_only": marker,
+        "expression_date_month_only": marker,
+    }
+
+
+def pages(original: list[Row]) -> dict[str, list[Row]]:
+    """The rows with a text, per page, without the pages in ``NO_DATE``."""
+    found: dict[str, list[Row]] = {}
+    for row in original:
+        path = row["citation_path"]
+        if row["kind"] == "document":
+            _require(not row["body"], f"a page row with a text: {path}")
+            found.setdefault(path, [])
+        elif row["parent_citation_path"] in found:
+            found[row["parent_citation_path"]].append(row)
+        else:
+            raise ValueError(f"a row before its page: {path}")
+    return {path: members for path, members in found.items() if path not in NO_DATE}
+
+
+def amounts(body: str) -> list[str]:
+    return [amount.replace(",", "") for amount in _AMOUNT.findall(body)]
+
+
+def vermont_line(row: Row) -> Fields:
+    """The fields of the one date that a "Last Update" row prints."""
+    lines = list(_VT_LINE.finditer(row["body"]))
+    _require(
+        len(lines) == len(re.findall(_NUMBERS, row["body"])) == 1,
+        f"not one date: {row['citation_path']}",
+    )
+    effective = lines[0][1].startswith("Effective")
+    field = "manual_effective_date" if effective else "manual_revision_date"
+    return date_fields(field, iso_day(lines[0][2]), lines[0][0], row["citation_path"])
+
+
+def vermont_tables(original: list[Row]) -> list[tuple[list[str], Fields]]:
+    """The amounts of each large table of page 3100, with the fields of its last update."""
+    members = [row for row in original if row.get("parent_citation_path") == TABLES]
+    found = []
+    for table, after in pairwise(members):
+        printed = amounts(table["body"])
+        if len(printed) >= _TABLE_SIZE and after["heading"].endswith(" Last Update"):
+            found.append((printed, vermont_line(after)))
+    return found
+
+
+def repeats(body: str, table: list[str]) -> bool:
+    printed = amounts(body)
+    return any(
+        printed[start : start + len(table)] == table
+        for start in range(len(printed) - len(table) + 1)
+    )
+
+
+def vermont(original: list[Row]) -> Iterator[tuple[Row, Fields]]:
+    tables = vermont_tables(original)
+
+    def latest(row: Row, fields: Fields) -> Fields:
+        dates = [own for table, own in tables if repeats(row["body"], table)]
+        return max([fields, *dates], key=day_of)
+
+    for page, members in pages(original).items():
+        marked = [row for row in members if "Last Update" in (row["heading"] or "")]
+        _require(marked == members[-1:], f"not one last update, at the end: {page}")
+        (row,) = marked
+        chapter = re.match(r"(\d+)[ _]", members[0]["heading"])
+        section = re.fullmatch(r"(\d+)\.\d+ Last Update", row["heading"])
+        _require(
+            chapter is not None and section is not None and chapter[1] == section[1],
+            f"the last update of another chapter: {page}",
+        )
+        fields = vermont_line(row)
+        for member in members:
+            yield member, latest(member, fields)
+    for row in original:
+        if row.get("parent_citation_path") == SECTIONS and "section_date_text" in row["metadata"]:
+            fields = {key: row["metadata"][key] for key in DATED}
+            if latest(row, fields) != fields:
+                yield row, latest(row, fields)
+
+
+def georgia(original: list[Row]) -> Iterator[tuple[Row, Fields]]:
+    for page, members in pages(original).items():
+        head = _GA_HEAD.match(members[0]["body"])
+        _require(head is not None, f"another page head: {page}")
+        assert head is not None
+        _require(
+            sum(row["body"].count("Effective Date: ") for row in members) == 1,
+            f"another date line: {page}",
+        )
+        text, printed = head.groups()
+        path = members[0]["citation_path"]
+        fields = (
+            date_fields("manual_effective_date", iso_day(printed), text, path)
+            if "," in printed
+            else month_fields("manual_effective_date", printed, text, path)
+        )
+        for member in members:
+            yield member, fields
+
+
+def connecticut(original: list[Row]) -> Iterator[tuple[Row, Fields]]:
+    documents = {
+        row["citation_path"]: row["metadata"] for row in original if row["kind"] == "document"
+    }
+    by_id = {data["toc_id"]: path for path, data in documents.items() if "toc_id" in data}
+    listed = pages(original)
+
+    def line(page: str) -> tuple[str, Fields | None] | None:
+        """The page's own last update: its text, and the fields if it has a day."""
+        found = [
+            (row, match)
+            for row in listed.get(page, ())
+            if row["heading"] == "Last Update"
+            for match in _CT_LINE.finditer(row["body"])
+        ]
+        if not found:
+            return None
+        _require(len(found) == 1, f"{len(found)} date lines: {page}")
+        row, match = found[0]
+        if not match[1]:
+            return match[0], None
+        day = iso_day(match[1])
+        return match[0], date_fields(
+            "manual_effective_date", day, match[0].strip(), row["citation_path"]
+        )
+
+    for page, members in listed.items():
+        above: str | None = page
+        while above is not None and above not in NO_DATE:
+            own = line(above)
+            if own:
+                if own[1]:
+                    for member in members:
+                        yield member, own[1]
+                break
+            above = by_id.get(documents[above].get("toc_parent", ""))
+
+
+def held(row: Row, fields: Fields) -> str | None:
+    """Why a row keeps its date, though its page prints one."""
+    if row["citation_path"] in LANDED or row["parent_citation_path"] in LANDED:
+        return "landed"
+    printed = {iso_day(day) for day in _OWN_DAY.findall(row["body"])}
+    if printed - {day_of(fields)}:
+        return "prints another day"
+    month = fields.get("expression_date_month_only")
+    if month and any(iso_day(day).startswith(month) for day in _ANY_DAY.findall(row["body"])):
+        return "prints a day in the month of its page"
+    return None
+
+
+class Manual(NamedTuple):
+    scope: str
+    old: str
+    read: Callable[[list[Row]], Iterator[tuple[Row, Fields]]]
+    replaces: tuple[str, ...] = ()
+
+    @property
+    def new(self) -> str:
+        return f"{self.old}-r2026-12-29-page-dates"
+
+    def dates(self, original: list[Row]) -> tuple[dict[str, Fields], dict[str, str]]:
+        """The fields per row that gets a date, and the reason per row that doesn't."""
+        dated: dict[str, Fields] = {}
+        kept: dict[str, str] = {}
+        for row, fields in self.read(original):
+            path = row["citation_path"]
+            _require(path not in dated and path not in kept, f"two dates for one row: {path}")
+            _require(day_of(fields) <= row["source_as_of"], f"later than the capture: {path}")
+            reason = held(row, fields)
+            if reason:
+                kept[path] = reason
+            else:
+                dated[path] = fields
+        for row in original:
+            path = row["citation_path"]
+            if row["kind"] != "document" and path not in dated:
+                kept.setdefault(path, NO_DATE.get(row["parent_citation_path"], "no day printed"))
+        return dated, kept
+
+
+MANUALS = (
+    Manual(
+        "us-vt/manual", "2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates", vermont, DATED
+    ),
+    Manual("us-ga/manual", "2026-05-27-ga-snap-manual-r2026-07-15-self-contained", georgia),
+    Manual("us-ct/manual", "2026-07-17-ct-snap-manual", connecticut),
+)
+
+
+def build(
+    manual: Manual,
+    *,
+    base: Path = Path("data/corpus"),
+    lock_dir: Path = Path(".axiom/corpus-locks"),
+) -> dict[str, Any]:
+    """Write one successor; return the number of rows per day and per reason for none."""
+    reasons: Counter[str] = Counter()
+
+    def find_dates(original: list[Row]) -> dict[str, Fields]:
+        missing = {path for path in LANDED if path.startswith(f"{manual.scope}/")} - {
+            row["citation_path"] for row in original
+        }
+        _require(not missing, f"landed rows that the scope doesn't have: {sorted(missing)}")
+        dated, kept = manual.dates(original)
+        reasons.update(kept.values())
+        return dated
+
+    days = write_successor(
+        base=base,
+        lock_dir=lock_dir,
+        scope=manual.scope,
+        old=manual.old,
+        new=manual.new,
+        find_dates=find_dates,
+        replaces=manual.replaces,
+    )
+    return {"dated": days, "rows_without": dict(sorted(reasons.items()))}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    parser.add_argument("--base", type=Path, default=Path("data/corpus"))
+    parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
+    args = parser.parse_args()
+    for manual in MANUALS:
+        jurisdiction, document_class = manual.scope.split("/")
+        ensure_corpus_scopes([(jurisdiction, document_class, manual.old)])
+        report = build(manual, base=args.base, lock_dir=args.lock_dir)
+        print(json.dumps({"scope": f"{manual.scope}/{manual.new}", **report}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
