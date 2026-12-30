@@ -136,6 +136,21 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    what the rows were made from, or if any row differs in any field (path, id,
    parent path and id, level, ordinal, labels, body, span metadata) from the
    row that evidence gives now. Only the evidence retrieval date may differ.
+8. **Formulas that eCFR prints as images** (2026-12-27). The renderer page
+   has no text for them, so no run can confirm one. A section body may hold a
+   reviewed transcription in the one form that the eCFR adapter writes, a
+   block of its own: `Formula (<image>, verified official image): <text>`.
+   The section must name each image in `metadata.formula_images`, with its
+   SHA-256. The alignment leaves the blocks of these images out and then puts
+   them back: a formula belongs to the own span of the text that it follows.
+   All other text must match as before. A block whose image the section doesn't
+   name is text that the page lacks, so its paragraph gets no rows. Each
+   paragraph row names the images of the formulas in its body in the same
+   field, so a reader can tell the transcription from the publisher's words.
+   The eCFR adapter writes the blocks but not the field: whoever builds the
+   scope adds it after a check of the images
+   (`scripts/repro/ecfr_273_10_formula_text.py` does). No row made before has
+   such a block, so the rule version stays `1.0.0`.
 
 Bodies overlap by design: a row holds its subparagraphs, and the section row
 holds everything. A reader that needs the lead-in of `(d)` to read

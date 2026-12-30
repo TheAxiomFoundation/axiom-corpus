@@ -662,6 +662,102 @@ def test_section_notes_stay_with_the_section() -> None:
     assert rows["b"].body == "(b) End."
 
 
+_FORMULA = "\n\nFormula (ER01JA00.001, verified official image): x * (31 - d) / 30 = y"
+_OTHER_FORMULA = "\n\nFormula (ER01JA00.002, verified official image): z = 1"
+
+
+def test_a_formula_belongs_to_the_text_that_it_follows() -> None:
+    images = [{"graphic": "ER01JA00.001"}, {"graphic": "ER01JA00.002"}]
+    body = SIMPLE_BODY.replace("(i) Item one; and", "(i) Item one; and" + _FORMULA)
+    body = body.replace("(1) First rule.", "(1) First rule." + _OTHER_FORMULA)
+    rows = _rows(body, SIMPLE_PAGE, metadata={"formula_images": images})
+    plain = _rows(SIMPLE_BODY, SIMPLE_PAGE)
+    assert set(rows) == set(plain)
+    assert rows["a/2/i"].body == "(i) Item one; and" + _FORMULA
+    assert rows["a/1"].body == "(1) First rule." + _OTHER_FORMULA
+    # The rows after it and beside it keep their text.
+    for path in ("a/2/ii", "b"):
+        assert rows[path].body == plain[path].body
+    for path, row in rows.items():
+        metadata, before = row.metadata or {}, plain[path].metadata or {}
+        assert body[metadata["char_start"] : metadata["char_end"]] == row.body
+        # Own text is the same with the formula at its end, for one row each.
+        own = ["".join(body[a:b]) for a, b in metadata["own_char_spans"]]
+        own_before = ["".join(SIMPLE_BODY[a:b]) for a, b in before["own_char_spans"]]
+        extra = {"a/1": _OTHER_FORMULA, "a/2/i": _FORMULA}.get(path, "")
+        assert own == [text + extra for text in own_before]
+    named = {
+        path: [image["graphic"] for image in (row.metadata or {}).get("formula_images", [])]
+        for path, row in rows.items()
+    }
+    assert named == {
+        "a": ["ER01JA00.001", "ER01JA00.002"],
+        "a/1": ["ER01JA00.002"],
+        "a/2": ["ER01JA00.001"],
+        "a/2/i": ["ER01JA00.001"],
+        "a/2/ii": [],
+        "b": [],
+    }
+
+
+def test_two_formulas_in_a_row_and_one_at_the_end() -> None:
+    body = SIMPLE_BODY.replace("(ii) Item two.", "(ii) Item two." + _FORMULA + _OTHER_FORMULA)
+    images = [{"graphic": "ER01JA00.001"}, {"graphic": "ER01JA00.002"}]
+    rows = _rows(body + _FORMULA, SIMPLE_PAGE, metadata={"formula_images": images})
+    assert rows["a/2/ii"].body == "(ii) Item two." + _FORMULA + _OTHER_FORMULA
+    assert (rows["b"].body or "").endswith("what they say." + _FORMULA)
+    assert (rows["a"].body or "").endswith(_FORMULA + _OTHER_FORMULA)
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        "\n\n[Official formula image: ecfr/graphics/ER01JA00.001.png]",
+        "\n\nFormula (ER01JA00.001): x = 1",
+        "\n\nFormula (ER01JA00.001, verified official image): x = 1\nand a second line",
+        " Formula (ER01JA00.001, verified official image): x = 1",
+        "\n\nFormula (ER01JA00.001, verified official image): x = 1\rand more",
+        "\n\nFormula (ER01JA00.001, verified official image): x = 1\u2028and more",
+        # A block that doesn't stand right after its text would have no owner.
+        " \n\nFormula (ER01JA00.001, verified official image): x = 1",
+        "\n\n\nFormula (ER01JA00.001, verified official image): x = 1",
+        # An image that the section doesn't name.
+        "\n\nFormula (ER01JA00.003, verified official image): The Secretary may waive this.",
+    ],
+)
+def test_only_a_named_formula_block_is_left_out(block: str) -> None:
+    body = SIMPLE_BODY.replace("(i) Item one; and", "(i) Item one; and" + block)
+    images = [{"graphic": "ER01JA00.001"}]
+    assert set(_rows(body, SIMPLE_PAGE, metadata={"formula_images": images})) == {"b"}
+
+
+def test_a_named_block_does_not_cover_for_an_unnamed_one() -> None:
+    body = SIMPLE_BODY.replace("(i) Item one; and", "(i) Item one; and" + _FORMULA + _OTHER_FORMULA)
+    images = [{"graphic": "ER01JA00.001"}]
+    assert set(_rows(body, SIMPLE_PAGE, metadata={"formula_images": images})) == {"b"}
+    assert set(_rows(body, SIMPLE_PAGE)) == {"b"}
+
+
+def test_the_formula_block_is_the_one_that_the_adapter_writes() -> None:
+    element = ET.fromstring(
+        '<DIV8 N="1.1" TYPE="SECTION"><HEAD>§ 1.1 Heading.</HEAD><P>(a) The formula is:</P>'
+        '<MATH><img src="/graphics/er01ja00.001.gif"/></MATH><P>(b) End.</P></DIV8>'
+    )
+    body = _section_body(element, {"ER01JA00.001": "x = 1"})
+    page = (
+        '<div id="p-1.1(a)"><p>(a) The formula is:</p><img src="x.png"></div>'
+        '<div id="p-1.1(b)"><p>(b) End.</p></div>'
+    )
+    rows = _rows(body, page, metadata={"formula_images": [{"graphic": "ER01JA00.001"}]})
+    assert rows["a"].body == (
+        "(a) The formula is:\n\nFormula (ER01JA00.001, verified official image): x = 1"
+    )
+    assert rows["b"].body == "(b) End."
+    # Without a reviewed transcription, or without its image named, the paragraph gets no row.
+    assert set(_rows(body, page)) == {"b"}
+    assert set(_rows(_section_body(element), page)) == {"b"}
+
+
 def test_derived_metadata_never_leaks_from_the_section() -> None:
     # (a) has no own text before its child: eCFR prints "(a)(1)" in one block.
     body = "(a)(1) Combined label.\n\n(2) Second.\n\n(b) End."
