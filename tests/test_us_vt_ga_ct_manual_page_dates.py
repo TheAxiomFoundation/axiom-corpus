@@ -17,6 +17,8 @@ from scripts.repro.ecfr_section_text_successors import digest
 from scripts.repro.printed_date_successor import KINDS
 from scripts.repro.us_vt_ga_ct_manual_page_dates import (
     CT,
+    CT_BASIS,
+    CT_BASIS_ROW,
     GA,
     LANDED,
     MANUALS,
@@ -30,6 +32,7 @@ from scripts.repro.us_vt_ga_ct_manual_page_dates import (
     held,
     month_fields,
     repeats,
+    undated,
     vermont,
     vermont_line,
 )
@@ -87,7 +90,7 @@ def test_the_build_gives_the_signed_scope(base: Path, manual: Manual) -> None:
     assert built == signed
 
 
-@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (697, 733, 551), strict=True), ids=IDS)
+@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (680, 468, 546), strict=True), ids=IDS)
 def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
     fields = {
         "expression_date_kind",
@@ -95,7 +98,11 @@ def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
         "section_date_citation_path",
         *KINDS,
         *MONTH_ONLY,
+        "section_date_inherited_from",
+        "section_date_basis",
+        "section_date_basis_citation_path",
     }
+    lost = undated(list(_rows(base, manual, manual.old).values()))
     for read in (_rows, _items):
         before = read(base, manual, manual.old)
         after = read(base, manual, manual.new)
@@ -113,11 +120,12 @@ def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
                 assert (new.pop("parent_id", None) is None) == (old.pop("parent_id", None) is None)
             if new == old:
                 continue
-            changed += 1
-            (field,) = new["metadata"].keys() & KINDS.keys()
-            assert new["metadata"]["expression_date_kind"] == KINDS[field]
-            if read is _rows:
-                assert new["expression_date"] == new["metadata"][field] <= new["source_as_of"]
+            if path not in lost:
+                changed += 1
+                (field,) = new["metadata"].keys() & KINDS.keys()
+                assert new["metadata"]["expression_date_kind"] == KINDS[field]
+                if read is _rows:
+                    assert new["expression_date"] == new["metadata"][field] <= new["source_as_of"]
             for record in (old, new):
                 record.pop("expression_date", None)
                 for name in fields:
@@ -139,7 +147,7 @@ def test_the_named_row_prints_the_line(base: Path, manual: Manual) -> None:
         assert data["section_date_text"] in printed_in["body"], path
         page = printed_in["parent_citation_path"]
         if manual is not CONNECTICUT:
-            assert page == row["parent_citation_path"] or page == TABLES
+            assert page == row["parent_citation_path"]
 
 
 @pytest.mark.parametrize("manual", (VERMONT, CONNECTICUT), ids=("vermont", "connecticut"))
@@ -207,31 +215,88 @@ def test_connecticut_takes_the_nearest_last_update(base: Path) -> None:
     )
 
 
-def test_a_repeated_table_gives_its_later_day(base: Path) -> None:
+def test_a_row_with_a_table_of_another_day_has_no_date(base: Path) -> None:
     before = _rows(base, VERMONT, VERMONT.old)
     after = _rows(base, VERMONT, VERMONT.new)
-    found = {
-        path.removeprefix(f"{VT}/"): row["expression_date"]
-        for path, row in _dated(after).items()
-        if row["metadata"]["section_date_citation_path"].startswith(f"{TABLES}/")
+    paths = {
+        f"{VT}/{page}/block-{number}"
+        for page, numbers in {
+            "500householdcomp": (6, 18),
+            "1500-resources": (3,),
+            "1800-determining-income-and-deductions": (30, 31),
+            "2000-self-employment": (9,),
+            "2100-special-household-situations": (11, 13),
+            "2200-simplified-reporting": (4,),
+            "2300-change-processing": (19,),
+            "2500-benefits": (12, 13),
+        }.items()
+        for number in numbers
     }
-    chapter = "2100-special-household-situations"
-    assert found == dict.fromkeys(
-        (
-            "500householdcomp/block-6",
-            "500householdcomp/block-18",
-            "1800-determining-income-and-deductions/block-30",
-            "1800-determining-income-and-deductions/block-31",
-            "2000-self-employment/block-9",
-            f"{chapter}/block-11",
-            f"{chapter}/block-13",
-        ),
-        "2025-10-01",
-    )
-    for number in (11, 13):
-        assert before[f"{VT}/{chapter}/block-{number}"]["expression_date"] == "2025-07-08"
-    # A page with a later day than the table keeps its own.
-    assert after[f"{VT}/2200-simplified-reporting/block-4"]["expression_date"] == "2026-04-17"
+    _, kept = VERMONT.dates(list(before.values()))
+    lost = undated(list(before.values()))
+    assert {path for path, why in kept.items() if why.startswith("repeats")} | lost == paths
+    assert len(lost) == 2
+    for path in lost:
+        assert before[path]["expression_date"] == "2025-07-08"
+    for path in paths:
+        assert after[path]["expression_date"] == "2026-07-01"
+        assert not after[path]["metadata"].keys() & {*KINDS, "expression_date_kind"}
+        assert "section_date_text" not in after[path]["metadata"]
+    # The same table under the day of its page.
+    assert f"{VT}/1700-deductions/block-49" in _dated(after)
+
+
+def test_georgia_dates_no_month_page_with_an_amount(base: Path) -> None:
+    rows = _rows(base, GEORGIA, GEORGIA.old)
+    _, kept = GEORGIA.dates(list(rows.values()))
+    pages = {
+        path.rpartition("/")[0].removeprefix(f"{GA}/")
+        for path, why in kept.items()
+        if why == "a month on a page with an amount"
+    }
+    assert pages == {
+        "3035",
+        "3040",
+        "3110",
+        "3125",
+        "3210",
+        "3235",
+        "3315",
+        "3320",
+        "3355",
+        "3370",
+        "3375",
+        "3400",
+        "3405",
+        "3420",
+        "3425",
+        "3630",
+        "3715",
+        "3720",
+        "3730",
+        "3810",
+    }
+    for row in _dated(_rows(base, GEORGIA, GEORGIA.new)).values():
+        if "expression_date_month_only" in row["metadata"]:
+            assert "$" not in row["body"]
+
+
+def test_an_inherited_date_is_marked(base: Path) -> None:
+    rows = _rows(base, CONNECTICUT, CONNECTICUT.new)
+    marked = 0
+    for path, row in _dated(rows).items():
+        data = row["metadata"]
+        source = data["section_date_citation_path"].rpartition("/")[0]
+        if source == row["parent_citation_path"]:
+            assert "section_date_basis" not in data, path
+            continue
+        marked += 1
+        assert data["section_date_inherited_from"] == source
+        assert (
+            rows[data["section_date_basis_citation_path"]]["body"].strip()
+            == (data["section_date_basis"])
+        )
+    assert marked == 445
 
 
 def test_vermonts_editions_are_revisions(base: Path) -> None:
@@ -314,10 +379,19 @@ def test_connecticut_refuses_a_second_date_line() -> None:
         "heading": "Last Update",
         "body": "Source #1\n\nEffective Date: 5/15/19",
     }
-    ((_, fields),) = connecticut([document, row])
+    navigation = {"citation_path": f"{CT}/navigation", "kind": "document", "body": None}
+    navigation["metadata"] = {"toc_id": "navigation", "toc_parent": "#"}
+    basis = {"citation_path": CT_BASIS_ROW, "kind": "block", "body": CT_BASIS, "heading": "x"}
+    basis["parent_citation_path"] = navigation["citation_path"]
+    original = [navigation, basis, document, row]
+    ((_, fields),) = connecticut(original)
     assert fields["manual_effective_date"] == "2019-05-15"
     with pytest.raises(ValueError, match="2 date lines"):
-        list(connecticut([document, {**row, "body": f"{row['body']}\nEffective Date: 6/1/20"}]))
+        list(
+            connecticut([*original[:3], {**row, "body": f"{row['body']}\nEffective Date: 6/1/20"}])
+        )
+    with pytest.raises(ValueError, match="something else"):
+        list(connecticut([document, row]))
 
 
 @pytest.mark.parametrize(
@@ -333,7 +407,7 @@ def test_connecticut_refuses_a_second_date_line() -> None:
 def test_rows_with_a_day_of_their_own_are_held(body: str, reason: str | None) -> None:
     fields = month_fields("manual_effective_date", "January 2026", "x", "a/b")
     row = {"citation_path": f"{GA}/1/block-2", "parent_citation_path": f"{GA}/1", "body": body}
-    assert held(row, fields) == reason
+    assert held(row, fields, []) == reason
 
 
 def test_landed_rows_and_the_rows_under_a_landed_page_are_held() -> None:
@@ -342,7 +416,14 @@ def test_landed_rows_and_the_rows_under_a_landed_page_are_held() -> None:
     )
     for path in (f"{GA}/3035/block-11", f"{GA}/3612/block-2"):
         row = {"citation_path": path, "parent_citation_path": path.rpartition("/")[0], "body": ""}
-        assert held(row, fields) == "landed"
+        assert held(row, fields, []) == "landed"
+
+
+def test_a_row_that_a_reader_found_is_held() -> None:
+    fields = month_fields("manual_effective_date", "January 2026", "x", "a/b")
+    page = f"{GA}/3105"
+    row = {"citation_path": f"{page}/block-29", "parent_citation_path": page, "body": ""}
+    assert held(row, fields, []) == "read: another start"
 
 
 def test_a_table_is_repeated_only_whole_and_in_order() -> None:

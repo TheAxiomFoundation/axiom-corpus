@@ -19,9 +19,9 @@ predecessors.
 
 | Scope | Rows | Rows with a new date |
 | --- | ---: | ---: |
-| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 697 |
-| `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 733 |
-| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 551 |
+| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 680 |
+| `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 468 |
+| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 546 |
 
 A dated row has the day in `expression_date` and in `metadata.manual_effective_date`, with the kind
 `section-effective`. `metadata.section_date_text` holds the printed line and `metadata.section_date_citation_path`
@@ -40,21 +40,25 @@ hold the printed month, 2024-07.
 **Connecticut.** The manual has items, sections and sub-sections, one file each. Its page "Navigation" says: "Last
 Update contains the most recent Source # and Effective Date of the update to the Item." So the day of an item goes to
 the files under it too, down to a file with a "Last Update" of its own. The tree is the one of the site's table of
-contents (`metadata.toc_parent`). On a row that has the day of another file, `section_date_citation_path` names that
-file. No text of a dated row names a year after its day.
+contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (445 rows), and
+has the words of "Navigation" in `metadata.section_date_basis`, so these rows can be found and taken out.
 
 ## A table with another day than its page
 
-Boxes in Vermont's pages repeat tables of the page "3100 Tables", which prints a date for each table. Seven rows
-repeat a table of October 1, 2025 on a page or in a section with an older day. They get the day of the table:
+Pop-up boxes in Vermont's pages repeat tables of the page "3100 Tables", which prints a date for each table. A row can
+have one day only: the page's is wrong for the amounts, the table's for the rule. So the twelve rows whose table has
+another day than their page or section get none:
 
-- `500householdcomp` blocks 6 and 18, `1800-determining-income-and-deductions` blocks 30 and 31, and
-  `2000-self-employment` block 9;
-- `2100-special-household-situations` blocks 11 and 13. **The predecessor has 2025-07-08 on these two, which is wrong
-  for their amounts.** Until a release takes this scope, hold them.
+- `500householdcomp` blocks 6 and 18, `1500-resources` block 3, `1800-determining-income-and-deductions` blocks 30
+  and 31, `2000-self-employment` block 9, `2200-simplified-reporting` block 4, `2300-change-processing` block 19 and
+  `2500-benefits` blocks 12 and 13;
+- `2100-special-household-situations` blocks 11 and 13 lose the day that the predecessor gave them, 2025-07-08.
+  **It is wrong for their amounts, which started on 2025-10-01.** Until a release takes this scope, hold them.
 
-The build finds only tables with seven or more amounts, whole and in the same order. Of the smaller tables, no
-dated row has a known federal amount of the fiscal years 2024 to 2026 under a day before its year.
+Two readers judged seven of these rows separately. Both would take the table out of the text of the row, give the rule
+the day of its page, and leave the amounts to the row of page 3100, with its own date. That changes texts, so it needs
+a scope of its own. Two things to settle there: `500householdcomp` block 18 states a different amount in its text than
+in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 
 ## Rows without a new date
 
@@ -62,13 +66,17 @@ dated row has a known federal amount of the fiscal years 2024 to 2026 under a da
 | --- | ---: | ---: | ---: |
 | The row of a page, without a text | 32 | 100 | 279 |
 | A landed rulespec-us module cites the row, or the row of its page | 77 | 55 | 54 |
-| The row prints an effective day of its own | 2 | 19 | 1 |
-| The row prints a day in the month of its page | 0 | 1 | 0 |
-| The page is in `NO_DATE` | 103 | 306 | 28 |
+| The row repeats a table of another day | 10 | 0 | 0 |
+| The page prints a month, and an amount | 0 | 271 | 0 |
+| The row prints an effective day of its own | 2 | 11 | 1 |
+| A reader found another start, period or old amount in it (`OTHER_START`) | 5 | 3 | 5 |
+| The page is in `NO_DATE` | 105 | 306 | 28 |
 | No day printed at or above the page | 0 | 0 | 362 |
 
 - Landed modules cite the page rows of Georgia's 3612 to 3618, so all rows of these seven pages stay as they are.
-- `NO_DATE` names Vermont's change list, chapter 2100 (dated already, but for the two rows above) and page 3100;
+- Georgia's 20 pages with an amount wait for a decision with evidence: most amounts are federal and start on a day
+  that federal law gives, not on the first day of the month after the printed one.
+- `NO_DATE` names Vermont's change list, chapter 2100 (67 of its rows had a date, two lose it) and page 3100;
   Georgia's income limits, which print "Effective Date: October 2025" over a table "Effective October 1, 2025", and
   four federal tables; and Connecticut's "Desk Aids" and "Tables", which print a date per table.
 - Many items of Connecticut print "Effective Date" without a day. The files under them stay without one.
@@ -77,9 +85,8 @@ dated row has a known federal amount of the fiscal years 2024 to 2026 under a da
 
 - The day is the start of the latest change of a page or item. The manuals don't say which rule changed, so a rule can
   be older than its day.
-- A month as the first day of the next one is late on purpose. An amount that started on October 1, 2024 has
-  2024-11-01 here where its page prints "October 2024". Georgia's 3210, 3400, 3405, 3715, 3720 and 3810 print amounts
-  under such a date: read them before you sign a start.
+- `OTHER_START` comes from a search for start words near a date, and from a reviewer. A row can state another start in
+  words that neither found.
 - Georgia's scope holds the source file of page 3000 only, so the other pages can't be compared with a stored file. A
   test compares Vermont's and Connecticut's lines with theirs.
 - The texts are those of the captures of May and July 2026. No later page was compared.
