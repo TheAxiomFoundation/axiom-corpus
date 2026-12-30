@@ -81,13 +81,34 @@ jobs:
         # The checked-out code and the dev extra, on the versions uv.lock pins.
         run: bash .github/scripts/install-locked.sh --editable --extra dev
 
+      - &prefetch
+        name: Prefetch and verify the required local Git blobs
+        # The guards, the audit and some tests read old versions of files from
+        # the Git history, with lazy downloads disabled.
+        env:
+          AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
+          EVENT_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          args=(--repo "$GITHUB_WORKSPACE" --head-ref "$EXPECTED_HEAD"
+                --payload-source r2
+                --output-dir "$RUNNER_TEMP/corpus-git-prefetch")
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            base="$EVENT_BASE"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+              base="HEAD~1"
+            fi
+            args+=(--base-ref "$base")
+          fi
+          python -I .github/scripts/prefetch-git-blobs.py "${args[@]}"
+
       - &fetch
         name: Fetch the corpus
         # Tests read real corpus data (often whole release selectors), and
         # tests/conftest.py stops the session if any locked file is absent.
         # --no-cache streams verified bytes into place: runners have no
-        # copy-on-write clones, so a cache would double disk use. The
-        # guard job prefetch retains Git blobs needed by the guard/audit.
+        # copy-on-write clones, so a cache would double disk use.
         # Fetch payloads from R2 so old migrated bytes need not
         # enter the Git object store. SHA256/size and remote gates remain.
         # No-op without lock files.
@@ -213,24 +234,7 @@ jobs:
             bash .github/scripts/install-locked.sh --editable
           fi
 
-      - name: Prefetch and verify the required local Git blobs
-        env:
-          AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
-          EVENT_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          EXPECTED_HEAD: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          args=(--repo "$GITHUB_WORKSPACE" --head-ref "$EXPECTED_HEAD"
-                --payload-source r2
-                --output-dir "$RUNNER_TEMP/corpus-git-prefetch")
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
-            base="$EVENT_BASE"
-            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
-              base="HEAD~1"
-            fi
-            args+=(--base-ref "$base")
-          fi
-          python -I .github/scripts/prefetch-git-blobs.py "${args[@]}"
+      - *prefetch
 
       - name: Guard generated corpus artifacts
         if: github.event_name != 'schedule'
