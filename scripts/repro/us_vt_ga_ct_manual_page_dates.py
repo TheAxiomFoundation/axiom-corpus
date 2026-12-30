@@ -38,7 +38,7 @@ These rows stay as they are:
   it still holds;
 - a row that prints an effective day of its own, other than the page's, or a day in the
   month that its page prints without one, and the rows in ``OTHER_START``;
-- the pages in ``NO_DATE``.
+- the pages in ``NO_DATE``, and the files under them without a day of their own.
 
 No text, id or source file changes. The script neither signs nor locks nor uploads its
 output. Run it from the repository root:
@@ -81,6 +81,8 @@ NO_DATE = {
         for table in ("1-10-fy26", "1-10-fy26-with-cents", "11-20-fy26", "11-20-fy26-with-cents")
     },
     f"{CT}/deskaids": "a date per desk aid",
+    # Its letters C, I, Q, S and U have terms of the federal law of July 4, 2025.
+    f"{CT}/glossary": "a day of 2024 over terms of 2025",
     f"{CT}/tables": "a date per table",
 }
 # Rows that a reader found: their text has a start, a period or an amount that doesn't fit the
@@ -108,7 +110,6 @@ OTHER_START = {
     f"{CT}/replacementofstolensnapbenefits/block-1": "'will begin June 2, 2023'",
     f"{CT}/replacementofstolensnapbenefits/block-2": "a period until July 2, 2023",
     f"{CT}/replacementofstolensnapbenefits/block-3": "a period from June 2, 2023",
-    f"{CT}/s/block-1": "a condition of July 2025 for the energy payment",
     f"{CT}/shelterexpenses/block-10": "a condition of July 2025 for the energy payment",
     f"{CT}/verification/block-5": "'effective Nov. 21, 2022'",
 }
