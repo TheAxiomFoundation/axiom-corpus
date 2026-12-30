@@ -307,16 +307,22 @@ With `--mark-section-images`, non-formula pictures in sections leave address mar
 Markers for pictures inside paragraphs and tables follow the block, once per address.
 Supplying `--graphic-transcriptions` as well lets the reader save a listed picture,
 verify its SHA-256 and print `Picture (<ID>, verified official image): <text>` at
-each occurrence, including inside sentences and table cells. The reader accepts
+each occurrence, in brackets inside sentences and table cells. A picture beside a table's
+cells follows the table, unless the table already prints its text. The reader accepts
 eCFR `/graphics/<ID>.gif` paths, including HTTPS addresses on `www.ecfr.gov` and
 `ecfr.gov`, and exact `https://img.federalregister.gov/<ID>/<ID>_original_size.png`
 addresses. Other references keep a marker and trigger no section picture download.
 
-With `--keep-empty-cells`, empty cells retain their columns in sections and appendices.
-Entirely empty rows are still omitted. Both rendering switches default to off.
+With `--keep-empty-cells`, each table value stands in its column, in sections and
+appendices. An empty field is a cell without text, a further column of the cell before it,
+or a place that a cell of an earlier row covers. A cell that holds only a formula picture,
+or another picture without a verified text, counts as a cell without text. A line ends with
+the last cell of its own row. Entirely empty rows are still omitted. Both rendering switches
+default to off.
 
 A run with `--keep-empty-cells` records its rendering options and the SHA-256 of the
-provision file in the coverage file, and reuses saved rows only if both fit. Every other
+provision file in the coverage file, and reuses saved rows only if both fit. One of the
+options is the number of the table layout, so rows of an older layout are read again. Every other
 run writes the same coverage bytes as before, because signed scopes pin them. A run
 without any of the three options reuses saved rows unless a row holds text that only an
 option writes: a section's picture marker, a verified text or an empty cell. Section
