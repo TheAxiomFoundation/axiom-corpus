@@ -73,6 +73,9 @@ READ: dict[str, dict[int, str]] = {
     "503-general-information-503-8-strikes-and-lockouts": {1: "OPS-24-03-01, PFS-22001-503"},
     "504-application-504-1-general-policy": {13: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-2-place-of-application": {7: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
+    "504-application-504-4-application-interview": {
+        6: "OPS-24-03-01, OPS-25-10-05, OPS-26-02-01, OPS-26-06-01"
+    },
     "504-application-504-5-normal-processing": {1: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-6-delays-in-processing": {4: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
     "504-application-504-7-denying-an-application": {
@@ -85,7 +88,7 @@ READ: dict[str, dict[int, str]] = {
         1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
     },
     "505-authorized-representative-505-5-authorized-representative-for-a-resident-of-a-drug-or-alcohol-treatment-center": {
-        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02, PFS-22326-535"
     },
     "505-authorized-representative-505-6-authorized-representative-for-a-resident-of-a-group-living-arrangement": {
         1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
@@ -103,22 +106,42 @@ READ: dict[str, dict[int, str]] = {
         1: "OPS-24-03-01"
     },
     "511-living-arrangements-511-8-disqualification-of-a-treatment-center-or-group-living-arrangement": {
-        2: "OPS-24-03-01"
+        2: "OPS-24-03-01, PFS-22326-535"
+    },
+    "514-students-514-2-eligible-students": {
+        3: "OPS-18-03-04, OPS-24-03-01, PFS-22082-514, EPP-21765-535, OPS-26-10-02, PFS-22621-535"
     },
     "571-semi-annual-reporting-sar-571-6-processing-the-late-incomplete-notice": {
         5: "OPS-23-08-02, OPS-24-03-01, OPS-24-07-07, OPS-26-02-01, PFS-22591-560"
     },
+    "572-mass-changes-572-2-snap-changes": {
+        1: "OPS-24-03-01, OPS-25-01-02, OPS-25-10-01, OPS-25-12-01"
+    },
+    "575-certification-periods-575-2-guidelines-for-certification-periods": {
+        5: "OPS-24-03-01, OPS-26-09-02, OPS-26-12-01, PFS-22327-535, PFS-22477-536, PFS-22478-536, "
+        "PFS-22479-536, PFS-22526-536, PFS-22538-536, PFS-22542-536"
+    },
     "575-certification-periods-575-3-changes-in-length-of-certification-periods-for-cash-assistance-snap-households": {
-        4: "OPS-24-03-01"
+        4: "OPS-24-03-01, OPS-26-06-01"
     },
     "575-certification-periods-575-4-certification-notices": {1: "OPS-24-03-01"},
 }
 
 # What an encoder must know beside the text of a row in ``READ``.
 CARE: dict[tuple[str, int], str] = {
+    ("504-application-504-4-application-interview", 6): (
+        '"categorically eligible" is not "eligible for SNAP": noncitizens can still be excluded '
+        "(512-1, OPS-25-10-05). Family Works is not public assistance here: OPS-26-06-01 calls it a "
+        "non-assistance category."
+    ),
     ("504-application-504-7-denying-an-application", 1): (
         '"verification" is proof of eligibility: missing proof of a deduction does not deny the '
         "application (560-1, OPS-26-02-01)."
+    ),
+    ("575-certification-periods-575-2-guidelines-for-certification-periods", 5): (
+        "later letters say who meets the work requirement and who is exempt, and the row does not. A "
+        "homeless person can be exempt by a State discretionary exemption (PFS-22526-536), and a new "
+        "three-year period starts on January 1, 2027 (OPS-26-12-01)."
     ),
 }
 
@@ -130,14 +153,17 @@ _COST_PROOF = (
     'the row ties proof of shelter or utility costs to doubt ("questionable"), and '
     "OPS-26-02-01 (February 9, 2026) and PFS-22591-560 (September 10, 2026) ask for more."
 )
-_NOT_READ = "later State letters that can touch the row have not been read: "
+_HEATING = (
+    "OPS-25-10-01 limits the automatic heating allowance for a household with LIHEAP to one with an "
+    "elderly or disabled member from October 27, 2025, and the row does not."
+)
 # Page -> blocks that a reader held, each with the reason. Not a full list of outdated rows.
 HELD: dict[str, dict[int, str]] = {
     "504-application-504-3-reviews-for-expedited-snap": {
         1: _CLEARINGHOUSE,
     },
-    "504-application-504-4-application-interview": {
-        6: _NOT_READ + "OPS-26-06-01.",
+    "506-expedited-service-506-3-determining-entitlement-to-expedited-service": {
+        1: "the row prints an amount, and its line says 2016 beside a rule that began in 2025.",
     },
     "506-expedited-service-506-5-denials": {
         1: _CLEARINGHOUSE,
@@ -148,11 +174,9 @@ HELD: dict[str, dict[int, str]] = {
     "510-households-510-2-household-members": {
         3: _CLEARINGHOUSE,
     },
-    "514-students-514-2-eligible-students": {
-        3: _NOT_READ + "EPP-21765-535, OPS-26-10-02.",
-    },
     "523-residence-523-1-general-policy": {
-        1: _NOT_READ + "PFS-19836-511.",
+        1: "PFS-19836-511 gives a person in the Address Confidentiality Program a substitute address "
+        "as the legal residence, and the row does not have it.",
     },
     "523-residence-523-5-permanent-move-to-another-county-in-pennsylvania-intercounty-transfer": {
         2: _COST_PROOF,
@@ -160,9 +184,15 @@ HELD: dict[str, dict[int, str]] = {
     "535-snap-employment-and-training-535-3-county-assistance-office-responsibilities": {
         1: "OPS-24-12-02 and later letters add duties that the row does not have.",
     },
+    "550-income-550-5-income-excluded-in-computing-eligibility": {
+        7: "OPS-25-10-01 counts energy help from a third party as income of a household without an "
+        "elderly or disabled member, and the row does not.",
+    },
     "560-income-deductions-560-8-shelter-utility-deduction": {
         6: _COST_PROOF,
+        8: _HEATING,
         11: _COST_PROOF,
+        12: _HEATING,
     },
     "571-semi-annual-reporting-sar-571-3-reviewing-the-semiannual-reporting-form": {
         1: _COST_PROOF,
@@ -175,12 +205,9 @@ HELD: dict[str, dict[int, str]] = {
     "571-semi-annual-reporting-sar-571-5-reviewing-the-late-incomplete-notice": {
         3: _COST_PROOF,
     },
-    "572-mass-changes-572-2-snap-changes": {
-        1: _NOT_READ + "OPS-25-10-01.",
-    },
     "575-certification-periods-575-2-guidelines-for-certification-periods": {
-        5: _NOT_READ + "OPS-26-09-02, PFS-22327-535, PFS-22477-536, PFS-22478-536, PFS-22479-536, "
-        "PFS-22526-536, PFS-22538-536, PFS-22542-536.",
+        3: "the row uses a geographic waiver of the work rules, and OPS-26-09-02 (September 30, 2026) "
+        "says that the State has none.",
     },
     "578-verification-requirements-578-3-county-assistance-office-responsibility": {
         3: _COST_PROOF,
