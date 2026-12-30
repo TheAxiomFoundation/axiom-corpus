@@ -1,0 +1,79 @@
+version: 2026-12-26-snap-november-2026-documents
+# Michigan's manual items 213 and 556 in the edition of November 1, 2026, beside the held ones. The bulletin that issued them, BPB 2026-032, stands in the scope of the same name under us-mi/guidance.
+# The days: docs/ingest-runs/2026-12-26-snap-november-2026-us-mi.md.
+documents:
+- source_id: mi-mdhhs-bridges-bem-213--edition-2026-11
+  jurisdiction: us-mi
+  document_class: manual
+  citation_path: us-mi/manual/mdhhs/bridges/bem/213--edition-2026-11
+  title: 'Michigan Bridges Eligibility Manual: BEM 213 CATEGORICAL ELIGIBILITY (November 2026 edition)'
+  source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/213.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents/official-documents/mi-mdhhs-bridges-bem-213--edition-2026-11.pdf
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: bridges_combined_assistance
+    contains_snap_policy: true
+    current_effective_tree: true
+    source_revision: BPB 2026-032
+    source_sha256: 5309b071c028f927f1c09e1c84e27e59fc210441ccabf0f7fc110bec2a78545a
+    source_discovery_group: us-mi/manual/snap
+    discovered_via: official-current-manual-tree:michigan-mdhhs
+    federal_program: SNAP
+    current_effective_source_root: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/
+    current_manual_toc_urls:
+    - https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/000.pdf
+    edition: 'BPB 2026-032, 11-1-2026'
+    effective_start: '2026-11-01'
+    expression_date_note: 'Each page prints "BPB 2026-032" and "11-1-2026" at the top right: the bulletin that issued it and the day of the edition. The foot prints no day'
+    supersedes_edition: BPB 2026-003
+    variant: edition-2026-11
+    canonical_citation_path: us-mi/manual/mdhhs/bridges/bem/213
+    caveat: 'as printed. The $4,750 on page 1 took the place of $4,500 with this edition; bulletin BPB 2026-032 gives October 1, 2026 as the day of the new amount (us-mi/guidance/mdhhs/bridges/bpb/2026-032). Three texts run over a page break, so read both rows: "Disqualified Member" on page 2 still stands under the heading "Non-Categorically Eligible Groups" of page 1; the list under "If categorically eligible, do not verify for SNAP purposes" begins on page 2 and goes on on page 3; the sentence on a disqualified person begins on page 3 and ends on page 4. Slips of the page: "Categorically eligibility applies to groups" (page 1); "and all other SNAP eligibility requirements are automatically eligible", where "who meet" is missing (page 3); "Food Assistance Issuance Table" for RFT 260, SNAP Issuance Table (page 3); "the head or household)" for "head of household" (page 4). The numbers after BEM and RFT are manual items, not amounts. Left out: the drawn lines, and the bars in the margin beside some lines on each page; the file has no note for them'
+- source_id: mi-mdhhs-bridges-bem-556--edition-2026-11
+  jurisdiction: us-mi
+  document_class: manual
+  citation_path: us-mi/manual/mdhhs/bridges/bem/556--edition-2026-11
+  title: 'Michigan Bridges Eligibility Manual: BEM 556 COMPUTING THE SNAP BUDGET (November 2026 edition)'
+  source_url: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/556.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents/official-documents/mi-mdhhs-bridges-bem-556--edition-2026-11.pdf
+  extraction:
+    segmentation: labeled_sections
+    drop_line_patterns: ['^BEM 556$', '^[1-8] of 8$', '^COMPUTING THE SNAP BUDGET$', '^BPB 2026-032$', '^11-1-2026$', '^BRIDGES ELIGIBILITY MANUAL$', '^STATE OF MICHIGAN$', '^DEPARTMENT OF HEALTH & HUMAN SERVICES$']
+    section_heading_pattern: '^(?P<label>DEPARTMENT|COMPLETING THE|LEGAL BASE)(?P<heading>)$'
+    heading_continuation_pattern: '^(?P<heading>POLICY|DHS-2242, SNAP|WORKSHEET)$'
+    # Each paragraph, heading, list item and line of the worksheet begins a paragraph.
+    paragraph_start_pattern: '^(?:Line \d{1,2}(?:-|$)|Note(?: \d)?:|Exception:|•|\d\.$|SNAP Only$|A Supplemental|Specialists must|Categorical eligible|Complete (?:the DHS-2242|Standard ID|Medical|Dependent|Shelter|Benefit|the Approved|the Action Box on)|Name and Case|Check the appropriate|Non-categorically eligible\.|Countable Assets$|Complete the Countable|Child Support Expenses|In lines 24|This effective date|For approval of an application filed during a current|For a change|7 CFR|Food and Nutrition Act)'
+    section_citation_suffix_replacements:
+      DEPARTMENT: department-policy
+      COMPLETING THE: completing-the-dhs-2242-snap-worksheet
+      LEGAL BASE: legal-base
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Health and Human Services
+    document_subtype: policy_manual_section
+    program: bridges_combined_assistance
+    contains_snap_policy: true
+    current_effective_tree: true
+    source_revision: BPB 2026-032
+    source_sha256: 1377cf7fcee8a1d4728b230e2861366faf025f1204abb3c1ed92d821ee587049
+    source_discovery_group: us-mi/manual/snap
+    discovered_via: official-current-manual-tree:michigan-mdhhs
+    federal_program: SNAP
+    current_effective_source_root: https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/
+    current_manual_toc_urls:
+    - https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/000.pdf
+    edition: 'BPB 2026-032, 11-1-2026'
+    effective_start: '2026-11-01'
+    expression_date_note: 'Each page prints "BPB 2026-032" and "11-1-2026" at the top right: the bulletin that issued it and the day of the edition. That head isn''t in the rows. The foot prints no day'
+    supersedes_edition: BPB 2025-028
+    variant: edition-2026-11
+    canonical_citation_path: us-mi/manual/mdhhs/bridges/bem/556
+    caveat: 'as printed. "Line 1-" to "Line 46-" are the lines of worksheet DHS-2242, not amounts; no text stands for line 7. The $4,750 under DEPARTMENT POLICY took the place of $4,500 with this edition; bulletin BPB 2026-032 (us-mi/guidance/mdhhs/bridges/bpb/2026-032) gives October 1, 2026 as the day of the new amount. Slips of the page, by the pages of the file: page 2 "Categorially Eligible", and "Non-categorically eligible." without a list mark; page 3, line 5 "etc.,)"; page 5, lines 24 and 27, "if applicable: see" and "if applicable.; see"; page 6, line 35 "Enter of 50% of line 22", line 40 "Subtract line 39 or 40" though line 40 is the result (we read 38 and 39), its note "If Line 41 Exceeds Maximum Net Income" though line 41 is a benefit (we read line 40), line 42 "Multiply line 42 by .30" (we read line 40). Line 27 sends the reader to line 34 and so past the other utility standards; BEM 554 gives each of them. Line 10 calls the sum after the 80 percent of line 8 "gross income". The numbers after BEM, BAM and RFT are manual items. Left out: the head of each page ("BEM 556", "1 of 8" to "8 of 8", "COMPUTING THE SNAP BUDGET", "BPB 2026-032", "11-1-2026") and its foot ("BRIDGES ELIGIBILITY MANUAL", "STATE OF MICHIGAN", "DEPARTMENT OF HEALTH & HUMAN SERVICES"); the drawn lines, and the bars in the margin beside some lines on each page; the file has no note for them'

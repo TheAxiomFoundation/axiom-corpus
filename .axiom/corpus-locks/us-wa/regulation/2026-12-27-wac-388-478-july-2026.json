@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "regulation",
+  "version": "2026-12-27-wac-388-478-july-2026",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/regulation/2026-12-27-wac-388-478-july-2026.json", "sha256": "7fb3b3d49e8e5cf9294f50388b9cc4280a5f37d0bdcdbe6ffbf2a0629301c58a", "size": 334},
+    {"path": "data/corpus/inventory/us-wa/regulation/2026-12-27-wac-388-478-july-2026.json", "sha256": "26439db57a095371abfbdb808a666bdf5b2a63feff1b43d71f55b6965d716066", "size": 15697},
+    {"path": "data/corpus/provisions/us-wa/regulation/2026-12-27-wac-388-478-july-2026.jsonl", "sha256": "d368457473e9d7dc526366b71c39ee92424961c51237645a8afd80fc572bdb88", "size": 25395},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-12-27-wac-388-478-july-2026/official-documents/us-wa-wac-388-478-0015--effective-2026-07-01.html", "sha256": "375b1127bb44f4833d2270d1865ac2b67f660809af9df6b10a4f16119f574d33", "size": 275716},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-12-27-wac-388-478-july-2026/official-documents/us-wa-wac-388-478-0055--effective-2026-07-01.html", "sha256": "375b1127bb44f4833d2270d1865ac2b67f660809af9df6b10a4f16119f574d33", "size": 275716}
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "us-sd/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-sd-manual-snap-fy2027-state-documents.yaml",
+  "rows": 590,
+  "provisions_sha256": "a8740397e08506f15e12108c9a9078a4390ef1ec8aae59aa57888956cc5076af",
+  "inventory_sha256": "8da4743f05b61186f3bc1413c39b8108ff4828e25acf1fc9bb65b13667f2da13",
+  "coverage_sha256": "8f9cf01e9ece9a9de23cd154aa9236460e810a415fe6ac6a8ee35f2c59efee95",
+  "expect": {
+    "sd-dss-snap-policy-procedure-manual--edition-2026-12": {
+      "1000": [
+        "This chapter identifies general information relating to the Supplemental Nutrition Assistance Program (SNAP)."
+      ],
+      "7700": [
+        "Therefore, the $3000/$4750 resource test and maximum gross/net income tests are automatically passed for categorically eligible households.",
+        "6. The household has one member receiving or authorized to receive Child Care Services (CCS) benefits; or",
+        "buying/selling benefits in excess of $499 after 09-23-97."
+      ],
+      "8701.9": [
+        "Determine net income from self-employment by deducting from gross income any identifiable costs of doing business.",
+        "C. Do not deduct depreciation."
+      ],
+      "9010": [
+        "A. $4,750 for all households with an eligible disabled household member or an eligible household member age 60 or over B. $3,000 for all other households."
+      ],
+      "8701.7": [
+        "Designated staff in each region will calculate self-employment income"
+      ],
+      "9510": [
+        "Licensed Vehicle if the sale of vehicle would produce less than $1500 or less Totally Exempt",
+        "Licensed Vehicle is Used by Household Member Under 18 for Work or Education Preparatory for Work Count Fair Market Value in Excess of $4650 - Exclude Equity Value",
+        "1. One vehicle per household is automatically excluded.",
+        "The fair market value of each of these vehicles in excess of $4650 must be considered a resource to the household",
+        "Licensed Vehicle is for Each Adult Household Member Count Fair Market Value in Excess of $4650 - Exclude Equity Value",
+        "Unlicensed: Consider the equity value only"
+      ],
+      "9530": [
+        "documentation must clearly identify the reason the vehicle is excluded."
+      ],
+      "9540": [
+        "There are four tests to use when determining whether or not the household’s vehicles are a countable resource.",
+        "Vehicle is unlicensed Code “U”"
+      ],
+      "10110": [
+        "The Standard Deduction amounts as of 10/1/2026 are:",
+        "$217 is the standard deduction for 1-3-person households;",
+        "$229 is the standard deduction for 4-person households;",
+        "$268 is the standard deduction for 5-person households; and",
+        "$308 is the standard deduction for 6 or more-person households."
+      ],
+      "10210": [
+        "If the household’s allowed medical expenses are at least $36 and less than $201, the household will receive a standard medical expense of $200.",
+        "Medical Expense Amount Allowable Deduction Less than $35 No deduction is allowed At least $36, but less than $201 A standard deduction of $165 is allowed Greater than $200 $35 is subtracted and the difference is allowed"
+      ],
+      "10300": [
+        "However, the maximum (capped) shelter deduction is $769 for all households."
+      ],
+      "10310": [
+        "5. If the household is homeless and has shelter costs equal to or greater than $205.66, but less than $206, the household will receive a homeless shelter deduction of $206."
+      ],
+      "10410": [
+        "1. Standard utility allowance (SUA) of $984",
+        "2. Limited utility allowance (LUA) of $274",
+        "3. One utility allowance (OUA) of $113",
+        "4. Phone utility allowance (PUA) of $62",
+        "over $20 in the current month or past 12 months"
+      ],
+      "13181": [
+        "TR – Transportation (including minor auto repairs) Current state rate of $.42/mile, up to $350 maximum"
+      ],
+      "19500": [
+        "YES YES YES Automatic if no response to demand letter ($10 or 10% of the allotment)"
+      ],
+      "13232": [
+        "(eff 01/2027)"
+      ],
+      "13241": [
+        "Each ABAWD period begins in December and goes for 36 months."
+      ],
+      "15200": [
+        "Households that file an incomplete report form after auto close should NOT be reinstated."
+      ]
+    }
+  }
+}

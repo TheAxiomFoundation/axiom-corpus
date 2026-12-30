@@ -1,0 +1,44 @@
+{
+  "scope": "us-fl/manual/2026-12-26-snap-manual-start-days",
+  "manifest": "manifests/us-fl-manual-snap-manual-start-days-2026-12-26.yaml",
+  "rows": 8,
+  "provisions_sha256": "5addfc16559d7b9ffc63baa347de702e7f3ad1d4ed5fc69e024664f66695553b",
+  "inventory_sha256": "2299afac233d29779c4135882b7c9a6dd2e10bded0ff829a5334391daabc638e",
+  "coverage_sha256": "3baa2383a89c3a4fa760720d122e15421f31f20709d25799218791575212512d",
+  "expect": {
+    "fl-dcf-ess-600-600-application-processing--edition-2026-05": {
+      "page-9": [
+        "file a joint application for food stamps and TCA, 2. file for SSI benefits",
+        "must meet the net income limit of 100% of the federal poverty level for the AG size and the asset limit of $4,500.",
+        "to commit the act committed on or after 8/22/1996, 4. a member is a fleeing felon",
+        "under federal or similar state law, after February 7, 2014, and who is not in compliance with their sentence term."
+      ],
+      "page-10": [
+        "Begin the prorated period on the date of TCA eligibility or the date of the original food stamp application whichever is later.",
+        "determined TCA eligible within the 30-day food stamp processing time.",
+        "0610.0600 NON-DUPLICATION OF ASSISTANCE (FS) Recipients may not receive benefits from more than one state or be included in more than one AG in any month.",
+        "containing the individual who subjected them to abuse."
+      ]
+    },
+    "fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05": {
+      "page-15": [
+        "These winnings must be reported within 10 days following the end of the month in which the household received the substantial lottery or gambling winnings.",
+        "will disqualify the entire food stamp assistance group.",
+        "(P.L. 92-203, Section 29 and the Amendments P.L. 100-241, 2/3/88)",
+        "(P.L. 100-435, Section 501, 9/19/88)."
+      ]
+    },
+    "fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05": {
+      "page-5": [
+        "or if the benefits are not paid because they are less than a minimum amount.",
+        "receive services through Healthy Families Florida are considered categorically eligible.",
+        "Broad-based categorically eligible SFUs must meet the 200% gross income limits.",
+        "are not broad-based categorically eligible. These"
+      ],
+      "page-6": [
+        "assistance groups are referred to as noncategorical assistance groups (NA).",
+        "Medical assistance only assistance groups, except for under $10 Temporary Cash Assistance cases, are considered NA assistance groups."
+      ]
+    }
+  }
+}

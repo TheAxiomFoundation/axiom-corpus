@@ -1,0 +1,31 @@
+{
+  "scope": "us-mi/guidance/2026-12-26-snap-november-2026-documents",
+  "manifest": "manifests/us-mi-guidance-snap-november-2026-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-november-2026-documents",
+    "--manifest",
+    "manifests/us-mi-guidance-snap-november-2026-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-november-2026-us-mi.md",
+  "documents": {
+    "mi-mdhhs-bridges-bpb-2026-032": "us-mi/guidance/mdhhs/bridges/bpb/2026-032"
+  },
+  "rows": 2,
+  "provisions_sha256": "f5186d825436484e51c983f43ea83c66666d9681dbab24e18f64a63f7c6ac212",
+  "inventory_sha256": "ef0caa9e6ca1959344c3b067f68cdff1dd155d549df681cb9ef6ae7edf4b6205",
+  "coverage_sha256": "a84852763195da66c4e387a71b17872b0ca54272e7c868909a9a638beb7fade7",
+  "expect": {
+    "mi-mdhhs-bridges-bpb-2026-032": {
+      "document-1": [
+        "EFFECTIVE November 1, 2026. Subject(s) Effective October 1, 2026 Supplemental Nutrition Assistance Program (SNAP) Annual Standards Update",
+        "has increased from $125 to $150. Simplified reporting groups must report if their gross income has changed by more than $150 instead of $125, on their Semi-Annual Contact Report. Reason: FY27 SNAP annual standards update effective 10/1/26.",
+        "veteran (SDV) groups has increased from $4,500 to $4,750. Reason: FY27 SNAP annual standards update effective 10/1/26.",
+        "SDV groups must have less than $4,750 of countable assets. The prior limit was $4,500. SNAP groups must report all lottery or gambling winnings of $4,750 or more by the 10th of the following month after receipt.",
+        "tables have been updated effective 10/1/26.",
+        "BEM 213 BEM 400 BEM 403 BEM 556 BEM 618 BEM 800"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "policy",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/policy/2026-12-26-snap-fy2027-state-documents.json", "sha256": "7fb331318af73b7b0db48122913902dbfa1751416330802dccc070c2bbfbc1c4", "size": 336},
+    {"path": "data/corpus/inventory/us-ok/policy/2026-12-26-snap-fy2027-state-documents.json", "sha256": "fd992ada21d7ac539b0d5d62740f07e425c0e253541c018dcf66fdba595730f7", "size": 26155},
+    {"path": "data/corpus/provisions/us-ok/policy/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "777f95667076f6aa82f02b929f59df916f42e6c5537adf6325cc92ec7c13d7a7", "size": 143845},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/official-documents/okdhs-appendix-c-3-allotment-table-data--edition-2026-10.csv", "sha256": "e4101eef10d3e1afdd65d8a3ffcae23209b4c3aa2f6592e4afc50a896c0f9112", "size": 99254},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/official-documents/okdhs-appendix-c-3-allotment-table-landing-page--edition-2026-10.html", "sha256": "91deb81a87ff35866b63c22f71cecf5aa38f1c51f385fedf46f27ff808a9999b", "size": 102571},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/official-documents/okdhs-appendix-c-3-snap-allotment-table--edition-2026-10.pdf", "sha256": "c45aa506ac0030a546fc71d05078ebc5746b3fddc37a5ada5288aea30b8f58ef", "size": 246641},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/provenance/okdhs-appendix-c-3-allotment-table-data--edition-2026-10.json", "sha256": "cae308e0983c145d479f74c82723470541165407eeef9113fa5e768bc8d4b81c", "size": 654},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/provenance/okdhs-appendix-c-3-allotment-table-landing-page--edition-2026-10.json", "sha256": "f5947609f5930151809713e69340e9f3f61af9137d5bf9a6317ceb66478c0620", "size": 567},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-26-snap-fy2027-state-documents/provenance/okdhs-appendix-c-3-snap-allotment-table--edition-2026-10.json", "sha256": "bd4fde099db32ca8b418a08680d02fa1013ea622f80338080eb4f56b99f23b14", "size": 614}
+  ]
+}

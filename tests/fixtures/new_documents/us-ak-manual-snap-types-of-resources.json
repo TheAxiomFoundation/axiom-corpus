@@ -1,0 +1,31 @@
+{
+  "manifest": "manifests/us-ak-manual-snap-types-of-resources.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-manual-types-of-resources",
+    "--manifest",
+    "manifests/us-ak-manual-snap-types-of-resources.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-manual-types-of-resources-us-ak.md",
+  "documents": {
+    "ak-dpa-snap-602-602-2-a--sections-2026-09": "us-ak/manual/dpa/snap/602-602-2-a--sections-2026-09"
+  },
+  "scope": "us-ak/manual/2026-12-27-snap-manual-types-of-resources",
+  "rows": 3,
+  "provisions_sha256": "f5c11b8b5d52d9af20c2680a823d32c9d1179c8880bc367cda1a7bc7c917e3c6",
+  "inventory_sha256": "9ce55a40885427e281c89a4e5f2ec258497922bcad99e9e9ba973f2dbd9e3e7b",
+  "coverage_sha256": "e6476e2f0c82e06d59b1f96fa320880f275314de9811f699f3b058b7412640f3",
+  "expect": {
+    "ak-dpa-snap-602-602-2-a--sections-2026-09": {
+      "602-2-a-1": [
+        "monies held by third parties, virtual currency/cryptocurrency that can be readily exchanged for cash (Ex: Bitcoin), and bona fide loans.",
+        "The net value of liquid resources is the total amount of cash or liquid resources the household has."
+      ],
+      "602-2-a-2": [
+        "campers, business inventory, and livestock.",
+        "Non-liquid resources with an equity value of $1500 or less are excluded."
+      ]
+    }
+  }
+}

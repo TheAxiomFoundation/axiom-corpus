@@ -1,0 +1,23 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-al",
+  "document_class": "regulation",
+  "version": "2026-12-27-snap-admin-code-rules",
+  "files": [
+    {"path": "data/corpus/coverage/us-al/regulation/2026-12-27-snap-admin-code-rules.json", "sha256": "7ac812681aea4d755301050f1f10dc19b3ac80dcd4ccca6f74b1563e6ca8453a", "size": 337},
+    {"path": "data/corpus/inventory/us-al/regulation/2026-12-27-snap-admin-code-rules.json", "sha256": "f05b8229033cef17ae30c15a67f51de53c6552cb55fd794a606a6c681f169fc8", "size": 60496},
+    {"path": "data/corpus/provisions/us-al/regulation/2026-12-27-snap-admin-code-rules.jsonl", "sha256": "fd3a362b67d1f4e8cc67b58f3cf0a686ae76b222d0ec3f408da06796cebbc1bf", "size": 78279},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-3-06--edition-2018-11.pdf", "sha256": "04795cdabb2fc5d345cbd640e5dc966c1eabfaa06f730f497f043807fe7ef8f1", "size": 15953},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-4-03--edition-2018-11.pdf", "sha256": "698b3a34f09342b1022e5b205cc0f89da8b5db32322c3abf1fa35a5a4c942825", "size": 20387},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-4-04--edition-2018-11.pdf", "sha256": "b5d0561954cd8987087fa26cdc5fdf685dd1e5aac40b2f3b0ab39830469ba604", "size": 17215},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-7-01--edition-2018-11.pdf", "sha256": "8d49251b60bf39feeada9004ff93e8dd877e3df4b3c4c691f94019b8f0ab627b", "size": 16113},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-7-02--edition-2018-11.pdf", "sha256": "90ede2b28d08628449961d6a58d0205382b7dc3a585989964ca6f7adadb24a0e", "size": 13853},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-7-03--edition-2018-11.pdf", "sha256": "fb075ba30e6dea04491be14419e6a421848cddd20b85e2ddac40e1f731d269b6", "size": 13480},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/provenance/al-admin-code-660-4-3-06--edition-2018-11.json", "sha256": "c799b4ef943d27dd1bded493facf7901e40c6db1186fbe68e812fc0ad53db564", "size": 536},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/provenance/al-admin-code-660-4-4-03--edition-2018-11.json", "sha256": "07d3d80c27e2bf281af04cd891a3c03a64f2b4e184519e83c6565638252ff9ed", "size": 536},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/provenance/al-admin-code-660-4-4-04--edition-2018-11.json", "sha256": "5c7c4962db4c444d8de41ddf69aed07ceb52a504b29abc4574b698aeca79d1e1", "size": 536},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/provenance/al-admin-code-660-4-7-01--edition-2018-11.json", "sha256": "9dddd5412f037faa76f257ecf92e0db9200050805a41ff1ed1b9502c13dec9fa", "size": 536},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/provenance/al-admin-code-660-4-7-02--edition-2018-11.json", "sha256": "6572cc8c4f596e8f7044715dfc310a82914afd71021fba88b5369b15964f924e", "size": 536},
+    {"path": "data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/provenance/al-admin-code-660-4-7-03--edition-2018-11.json", "sha256": "846e78883b4ac824faa7f41fc07a77385af001c0e98e2985eb15f0fd94a84a3c", "size": 536}
+  ]
+}

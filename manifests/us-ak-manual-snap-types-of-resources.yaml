@@ -1,0 +1,53 @@
+version: 2026-12-27-snap-manual-types-of-resources
+# Alaska's SNAP manual, section 602-2 A: the two parts that issue 2026-03 of September 1, 2026 changed (virtual currency), from the page as saved on
+# December 27, 2026. The held rows stay as they are.
+documents:
+- source_id: ak-dpa-snap-602-602-2-a--sections-2026-09
+  jurisdiction: us-ak
+  document_class: manual
+  citation_path: us-ak/manual/dpa/snap/602-602-2-a--sections-2026-09
+  title: 'Alaska SNAP Manual: A. Definition and Types of Resources (edition of September 2026, parts 1 and 2)'
+  source_url: http://dpaweb.hss.state.ak.us/manuals/fs/602/602-2_a.htm
+  source_format: html
+  source_as_of: '2026-12-27'
+  expression_date: '2026-09-01'
+  local_path: ../data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources/official-documents/ak-dpa-snap-602-602-2-a--sections-2026-09.html
+  extraction:
+    segmentation: labeled_sections
+    html_text_selector: p, li, tr
+    html_join_inline_text: true
+    html_drop_selectors:
+    - .topic-header
+    - .topic-header-shadow
+    - .expanding-content
+    - table:has(a[href*="transmittals/"])
+    - table:has(a:-soup-contains("Previous Section"))
+    section_heading_pattern: ^(?P<heading>(?P<label>1\. Liquid Resources|2\. Non-liquid Resources).*)$
+    section_label_replacements:
+      1. Liquid Resources: 602-2-a-1
+      2. Non-liquid Resources: 602-2-a-2
+    stop_text_pattern: ^3\. Determining Resource
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Health Division of Public Assistance
+    document_subtype: policy_manual_topic
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: http://dpaweb.hss.state.ak.us/manuals/fs/fsp.htm
+    manual_toc_url: http://dpaweb.hss.state.ak.us/manuals/fs/whxdata/toc.new.js
+    manual_base_url: http://dpaweb.hss.state.ak.us/manuals/fs/
+    source_discovery_group: us-ak/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    toc_parent: 602-2 Resources
+    toc_order: 39
+    edition: 2026-03 (09/26)
+    effective_start: '2026-09-01'
+    expression_date_note: 'NOT printed on the page, which gives only its issue, "2026-03 (09/26)". The day is the date of the transmittal of that issue, "DATE: September 1, 2026" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2026-03-09-26/block-1), which names this section: "MS 602-2(A) DEFINITION AND TYPES OF RESOURCES". It is the day of the words that this issue changed (edition_change_note); the other words of the two parts are older. Our own copies of May 27 and July 16, 2026 still have the old words. Neither of the two later transmittals, 2026-04 of October 1 and 2026-05 of December 1, 2026, names this section'
+    supersedes_edition: 2022-02 (09/22)
+    source_last_modified: '2026-12-01'
+    source_sha256: a2505d0669169c2f7f4bd0cb23e45788d17c7ac99d1393cee845c57edd3c6714
+    variant: sections-2026-09
+    canonical_citation_path: us-ak/manual/dpa/snap/602-602-2-a
+    edition_change_note: 'Against issue 2022-02: part 1 now lists "virtual currency/cryptocurrency that can be readily exchanged for cash (Ex: Bitcoin)" among the liquid resources and writes "crowdfunding" with a small letter; part 2 no longer lists "virtual currency/cryptocurrency (Ex: Bitcoin)" among the non-liquid resources and ends that list with "and livestock". No other word of the section differs. The transmittal of issue 2022-02, September 1, 2022, had announced it already: "Clarified the portion of virtual currency/cryptocurrency that can be readily converted to cash is considered a liquid resource" (us-ak/manual/dpa/snap/transmittals-previous-transmittals-2022-02-09-22/block-1); the page of that issue still listed virtual currency among the non-liquid resources'
+    caveat: 'As printed, also "deposited to this card it, and that" in the example of 602-2-a-1. The document holds only the two parts whose words changed. In the table of 602-2-a-2 each step is a line. Left out: the opening of the section, its title "602-2 A. DEFINITION AND TYPES OF RESOURCES" and one paragraph, and parts 3 and 4, "Determining Resource Eligibility" and "Commingled Resources": issue 2026-03 didn''t change them, they stand letter for letter in us-ak/manual/dpa/snap/602-602-2-a/block-1; the head of the site ("SNAP - Alaska SNAP Manual" and the link "Click here to see this page in full context"); "Previous Section" and "Next Section"; the issue "2026-03 (09/26)" at the foot; the letters that the browser draws before the lines of lists (all in list_numbers_note); the words that open on a click, SNAP: Supplemental Nutrition Assistance Program, U.S.: United States'
+    list_numbers_note: 'drawn by the browser, so they stand in no row; the kind of number comes from the style of the lists in the file. 602-2-a-1: a "Liquid resources are those", b "The net value of", c "Credit card company gift"; 602-2-a-2: a "Non-liquid resources are those", b "Calculate the equity value"'

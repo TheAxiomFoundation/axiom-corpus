@@ -1,0 +1,231 @@
+version: 2026-12-27-snap-admin-code-rules
+# Six rules of chapter 660-4 (food assistance) of the Alabama Administrative Code, from the State's own code site. The library held 660-4-4-.03 without (1), (3), (4) and the beginning of (2), and the other five without the text of the rule (Cornell's copy of May 29, 2026).
+documents:
+- source_id: al-admin-code-660-4-4-03--edition-2018-11
+  jurisdiction: us-al
+  document_class: regulation
+  citation_path: us-al/regulation/660-4/4/03--edition-2018-11
+  title: 'Ala. Admin. Code r. 660-4-4-.03, Action On Overpayment As A Result Of Intentional Program Violation'
+  source_url: https://admincode.alaleg.gov/api/rule/660-4-4-.03
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2018-11-23'
+  local_path: ../data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-4-03--edition-2018-11.pdf
+  extraction:
+    # Three rows: the title of the chapter, the rule, and author, authority and history. Left out: running head and page number.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>660-4-4-\.03|Author:)\s+(?P<heading>\S.*)$
+    section_label_pattern: ^(?P<label>ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION|660-4-4-\.03)$
+    section_citation_suffix_replacements:
+      ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION: chapter-title
+      '660-4-4-.03': text
+      'Author:': history
+    heading_continuation_pattern: '^(?P<heading>ADMINISTRATIVE CODE|Action On Overpayment As A Result Of Intentional|Program Violation\.)$'
+    paragraph_start_pattern: '^(?:\(\d\) |\([ab]\) |• |There are situations|If a court fails|One or more IPV|Although the individual|The Disqualified Recipient|Once an individual|Statutory Authority:|History:)'
+    drop_line_patterns:
+    - ^Human Resources$
+    - ^Rule 660-4-4-\.03$
+    - ^4-\.\d+-\d$
+  metadata:
+    <<: &rule
+      primary_source: true
+      source_authority: Alabama Department of Human Resources
+      document_subtype: administrative_code_rule_pdf
+      manual: Alabama Administrative Code
+      title_number: '660'
+      chapter: '4'
+      program: SNAP
+      federal_program: SNAP
+      variant: edition-2018-11
+      effective_start: '2018-11-23'
+      start_day_basis: printed
+      cut_note: 'chapter-title: the four lines above the rule. text: the rule. history: author, statutory authority and history. A paragraph or list point of the page is a paragraph of the row'
+    subchapter: '4'
+    section: '03'
+    chapter_title: 'FOOD STAMP OVERPAYMENT'
+    canonical_citation_path: us-al/regulation/660-4/4/03
+    edition: 'the rule as it stands since November 23, 2018, read on December 27, 2026'
+    source_sha256: 698b3a34f09342b1022e5b205cc0f89da8b5db32322c3abf1fa35a5a4c942825
+    expression_date_note: 'Printed in the history of the rule, its last entry: "Amended: Filed October 9, 2018; effective November 23, 2018". Older days in the history belong to older words; the text prints April 1, 1983 for old violations'
+    held_copy_note: 'the held row us-al/regulation/660-4/4/03/block-1, from Cornell''s site, begins inside the list of paragraph (2) and lacks (1), the beginning of (2), and (3) and (4)'
+    caveat: 'April 1, 1983 in the text belongs to old violations. As printed: "may negotiate to waiver his/her rights"; "with respect to their identify"; the list on several violations is broken after "causing", and its next point begins "overissuances at different times"; the paragraphs between (2) and (3) have no number; "as defined in Section 100" names no document, most likely the State''s manual. Left out: the running head (Human Resources, Rule 660-4-4-.03) and the page number at the foot of each page; nothing else'
+- source_id: al-admin-code-660-4-3-06--edition-2018-11
+  jurisdiction: us-al
+  document_class: regulation
+  citation_path: us-al/regulation/660-4/3/06--edition-2018-11
+  title: 'Ala. Admin. Code r. 660-4-3-.06, Coupon Management (Repealed)'
+  source_url: https://admincode.alaleg.gov/api/rule/660-4-3-.06
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2018-11-23'
+  local_path: ../data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-3-06--edition-2018-11.pdf
+  extraction:
+    # Three rows: the title of the chapter, the rule, and author, authority and history. Left out: running head and page number.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>660-4-3-\.06|Author:)\s+(?P<heading>\S.*)$
+    section_label_pattern: ^(?P<label>ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION|660-4-3-\.06)$
+    section_citation_suffix_replacements:
+      ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION: chapter-title
+      '660-4-3-.06': text
+      'Author:': history
+    heading_continuation_pattern: '^(?P<heading>ADMINISTRATIVE CODE|Coupon Management \(Repealed 11/23/18\)\.)$'
+    paragraph_start_pattern: '^(?:\(\d\) |\([ab]\) |• |There are situations|If a court fails|One or more IPV|Although the individual|The Disqualified Recipient|Once an individual|Statutory Authority:|History:)'
+    drop_line_patterns:
+    - ^Human Resources$
+    - ^Rule 660-4-3-\.06$
+    - ^3-\.\d+-\d$
+  metadata:
+    <<: *rule
+    subchapter: '3'
+    section: '06'
+    chapter_title: 'ISSUANCE'
+    canonical_citation_path: us-al/regulation/660-4/3/06
+    edition: 'the rule as it stands since November 23, 2018, read on December 27, 2026'
+    source_sha256: 04795cdabb2fc5d345cbd640e5dc966c1eabfaa06f730f497f043807fe7ef8f1
+    expression_date_note: 'Printed in the history of the rule, its last entry: "Repealed: Filed October 9, 2018; effective November 23, 2018". Older days in the history belong to older words'
+    held_copy_note: 'the held row us-al/regulation/660-4/3/06/block-1, from Cornell''s site, holds only the menu words State Regulations and Compare'
+    caveat: 'the rule is repealed and has no text but "(REPEALED)"; the start day is that of the repeal. Left out: the running head (Human Resources, Rule 660-4-3-.06) and the page number at the foot of each page; nothing else'
+- source_id: al-admin-code-660-4-4-04--edition-2018-11
+  jurisdiction: us-al
+  document_class: regulation
+  citation_path: us-al/regulation/660-4/4/04--edition-2018-11
+  title: 'Ala. Admin. Code r. 660-4-4-.04, Procedures For Administrative Disqualification Hearings'
+  source_url: https://admincode.alaleg.gov/api/rule/660-4-4-.04
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2018-11-23'
+  local_path: ../data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-4-04--edition-2018-11.pdf
+  extraction:
+    # Three rows: the title of the chapter, the rule, and author, authority and history. Left out: running head and page number.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>660-4-4-\.04|Author:)\s+(?P<heading>\S.*)$
+    section_label_pattern: ^(?P<label>ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION|660-4-4-\.04)$
+    section_citation_suffix_replacements:
+      ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION: chapter-title
+      '660-4-4-.04': text
+      'Author:': history
+    heading_continuation_pattern: '^(?P<heading>ADMINISTRATIVE CODE|Procedures For Administrative Disqualification|Hearings\.)$'
+    paragraph_start_pattern: '^(?:\(\d\) |\([ab]\) |• |There are situations|If a court fails|One or more IPV|Although the individual|The Disqualified Recipient|Once an individual|Statutory Authority:|History:)'
+    drop_line_patterns:
+    - ^Human Resources$
+    - ^Rule 660-4-4-\.04$
+    - ^4-\.\d+-\d$
+  metadata:
+    <<: *rule
+    subchapter: '4'
+    section: '04'
+    chapter_title: 'FOOD STAMP OVERPAYMENT'
+    canonical_citation_path: us-al/regulation/660-4/4/04
+    edition: 'the rule as it stands since November 23, 2018, read on December 27, 2026'
+    source_sha256: b5d0561954cd8987087fa26cdc5fdf685dd1e5aac40b2f3b0ab39830469ba604
+    expression_date_note: 'Printed in the history of the rule, its last entry: "Amended: Filed October 9, 2018; effective November 23, 2018". Older days in the history belong to older words'
+    held_copy_note: 'the held row us-al/regulation/660-4/4/04/block-1, from Cornell''s site, holds only the menu words State Regulations and Compare'
+    caveat: 'as printed: "The time fame for the State". Left out: the running head (Human Resources, Rule 660-4-4-.04) and the page number at the foot of each page; nothing else'
+- source_id: al-admin-code-660-4-7-01--edition-2018-11
+  jurisdiction: us-al
+  document_class: regulation
+  citation_path: us-al/regulation/660-4/7/01--edition-2018-11
+  title: 'Ala. Admin. Code r. 660-4-7-.01, Definitions'
+  source_url: https://admincode.alaleg.gov/api/rule/660-4-7-.01
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2018-11-23'
+  local_path: ../data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-7-01--edition-2018-11.pdf
+  extraction:
+    # Three rows: the title of the chapter, the rule, and author, authority and history. Left out: running head and page number.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>660-4-7-\.01|Author:)\s+(?P<heading>\S.*)$
+    section_label_pattern: ^(?P<label>ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION|660-4-7-\.01)$
+    section_citation_suffix_replacements:
+      ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION: chapter-title
+      '660-4-7-.01': text
+      'Author:': history
+    heading_continuation_pattern: '^(?P<heading>ADMINISTRATIVE CODE|Definitions\.)$'
+    paragraph_start_pattern: '^(?:\(\d\) |\([ab]\) |• |There are situations|If a court fails|One or more IPV|Although the individual|The Disqualified Recipient|Once an individual|Statutory Authority:|History:)'
+    drop_line_patterns:
+    - ^Human Resources$
+    - ^Rule 660-4-7-\.01$
+    - ^7-\.\d+-\d$
+  metadata:
+    <<: *rule
+    subchapter: '7'
+    section: '01'
+    chapter_title: 'SIMPLIFIED REPORTING AND PROSPECTIVE BUDGETING'
+    canonical_citation_path: us-al/regulation/660-4/7/01
+    edition: 'the rule as it stands since November 23, 2018, read on December 27, 2026'
+    source_sha256: 8d49251b60bf39feeada9004ff93e8dd877e3df4b3c4c691f94019b8f0ab627b
+    expression_date_note: 'Printed in the history of the rule, its last entry: "New Rule: Filed October 9, 2018; effective November 23, 2018". Older days in the history belong to older words'
+    held_copy_note: 'the held row us-al/regulation/660-4/7/01/block-1, from Cornell''s site, holds only the menu words State Regulations and Compare'
+    caveat: 'it was repealed as of December 6, 1995 and is a new rule since November 23, 2018. Left out: the running head (Human Resources, Rule 660-4-7-.01) and the page number at the foot of each page; nothing else'
+- source_id: al-admin-code-660-4-7-02--edition-2018-11
+  jurisdiction: us-al
+  document_class: regulation
+  citation_path: us-al/regulation/660-4/7/02--edition-2018-11
+  title: 'Ala. Admin. Code r. 660-4-7-.02, Reporting Requirements'
+  source_url: https://admincode.alaleg.gov/api/rule/660-4-7-.02
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2018-11-23'
+  local_path: ../data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-7-02--edition-2018-11.pdf
+  extraction:
+    # Three rows: the title of the chapter, the rule, and author, authority and history. Left out: running head and page number.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>660-4-7-\.02|Author:)\s+(?P<heading>\S.*)$
+    section_label_pattern: ^(?P<label>ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION|660-4-7-\.02)$
+    section_citation_suffix_replacements:
+      ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION: chapter-title
+      '660-4-7-.02': text
+      'Author:': history
+    heading_continuation_pattern: '^(?P<heading>ADMINISTRATIVE CODE|Reporting Requirements\.)$'
+    paragraph_start_pattern: '^(?:\(\d\) |\([ab]\) |• |There are situations|If a court fails|One or more IPV|Although the individual|The Disqualified Recipient|Once an individual|Statutory Authority:|History:)'
+    drop_line_patterns:
+    - ^Human Resources$
+    - ^Rule 660-4-7-\.02$
+    - ^7-\.\d+-\d$
+  metadata:
+    <<: *rule
+    subchapter: '7'
+    section: '02'
+    chapter_title: 'SIMPLIFIED REPORTING AND PROSPECTIVE BUDGETING'
+    canonical_citation_path: us-al/regulation/660-4/7/02
+    edition: 'the rule as it stands since November 23, 2018, read on December 27, 2026'
+    source_sha256: 90ede2b28d08628449961d6a58d0205382b7dc3a585989964ca6f7adadb24a0e
+    expression_date_note: 'Printed in the history of the rule, its last entry: "New Rule: Filed October 9, 2018; effective November 23, 2018". Older days in the history belong to older words'
+    held_copy_note: 'the held row us-al/regulation/660-4/7/02/block-1, from Cornell''s site, holds only the menu words State Regulations and Compare'
+    caveat: 'it was repealed as of December 6, 1995 and is a new rule since November 23, 2018. As printed: "when their work hours shall below 20 hours per week"; "An able-bodied adults". Left out: the running head (Human Resources, Rule 660-4-7-.02) and the page number at the foot of each page; nothing else'
+- source_id: al-admin-code-660-4-7-03--edition-2018-11
+  jurisdiction: us-al
+  document_class: regulation
+  citation_path: us-al/regulation/660-4/7/03--edition-2018-11
+  title: 'Ala. Admin. Code r. 660-4-7-.03, Included And Excluded Households'
+  source_url: https://admincode.alaleg.gov/api/rule/660-4-7-.03
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2018-11-23'
+  local_path: ../data/corpus/sources/us-al/regulation/2026-12-27-snap-admin-code-rules/official-documents/al-admin-code-660-4-7-03--edition-2018-11.pdf
+  extraction:
+    # Three rows: the title of the chapter, the rule, and author, authority and history. Left out: running head and page number.
+    segmentation: labeled_sections
+    section_heading_pattern: ^(?P<label>660-4-7-\.03|Author:)\s+(?P<heading>\S.*)$
+    section_label_pattern: ^(?P<label>ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION|660-4-7-\.03)$
+    section_citation_suffix_replacements:
+      ALABAMA DEPARTMENT OF HUMAN RESOURCES FOOD ASSISTANCE DIVISION: chapter-title
+      '660-4-7-.03': text
+      'Author:': history
+    heading_continuation_pattern: '^(?P<heading>ADMINISTRATIVE CODE|Included And Excluded Households\.)$'
+    paragraph_start_pattern: '^(?:\(\d\) |\([ab]\) |• |There are situations|If a court fails|One or more IPV|Although the individual|The Disqualified Recipient|Once an individual|Statutory Authority:|History:)'
+    drop_line_patterns:
+    - ^Human Resources$
+    - ^Rule 660-4-7-\.03$
+    - ^7-\.\d+-\d$
+  metadata:
+    <<: *rule
+    subchapter: '7'
+    section: '03'
+    chapter_title: 'SIMPLIFIED REPORTING AND PROSPECTIVE BUDGETING'
+    canonical_citation_path: us-al/regulation/660-4/7/03
+    edition: 'the rule as it stands since November 23, 2018, read on December 27, 2026'
+    source_sha256: fb075ba30e6dea04491be14419e6a421848cddd20b85e2ddac40e1f731d269b6
+    expression_date_note: 'Printed in the history of the rule, its last entry: "New Rule: Filed October 9, 2018; effective November 23, 2018". Older days in the history belong to older words'
+    held_copy_note: 'the held row us-al/regulation/660-4/7/03/block-1, from Cornell''s site, holds only the menu words State Regulations and Compare'
+    caveat: 'it was repealed as of December 6, 1995 and is a new rule since November 23, 2018. As printed: "Any household not in the category defined in number 1 of this section are excluded". In the history "(formerly 660-4-7-. 02)" runs over two lines. Left out: the running head (Human Resources, Rule 660-4-7-.03) and the page number at the foot of each page; nothing else'

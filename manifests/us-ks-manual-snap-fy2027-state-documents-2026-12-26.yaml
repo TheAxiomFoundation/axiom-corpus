@@ -1,0 +1,142 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# Takes the place of us-ks/manual/2026-12-25-snap-fy2027-state-documents in the next release: the same paths, with the start day of October 1, 2026
+# on 7220 and 7226, and 7420 beside them. Appendix F-2 is carried along: its entry has a caveat more, its text is without the page head "10-26".
+documents:
+- source_id: ks-dcf-keesm-134-keesm7220--edition-2026-12
+  jurisdiction: us-ks
+  document_class: manual
+  citation_path: us-ks/manual/dcf/keesm/keesm7220--edition-2026-12
+  title: "Kansas KEESM: 7220 Deductions for Food Assistance (December 2026 edition)"
+  source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7220.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  extraction:
+    html_drop_selectors:
+    - h1
+    - h6
+    # Without it the reader splits words at a tag: "A s previously mentioned" in 7226.
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-134-keesm7220--edition-2026-12.html
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families
+    document_subtype: eligibility_manual_section
+    program: economic_and_employment_services
+    contains_snap_policy: true
+    manual_landing_page: https://content.dcf.ks.gov/EES/KEESM/Current/Home.htm
+    manual_toc_directory: https://content.dcf.ks.gov/EES/KEESM/Current/whdata/
+    source_discovery_group: us-ks/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 12-26
+    effective_start: '2026-10-01'
+    expression_date_note: "The page prints its edition only as a month, \"12-26\", in the line under the chapter title, and no start day for the page. \"Effective January 1, 2011\" in 7223 is the day that the page gives for the Standard Medical Deduction of $175, not a start day of the whole page. October 1, 2026 is the day that the State itself gives. Its Summary of Changes for KEESM Revision No. 130 (https://content.dcf.ks.gov/EES/KEESM/SOC_Rev_130_10_26.html) says \"All policies in this revision are effective October 1, 2026\" and names section 7222 with the four amounts. The manual's archive (https://content.dcf.ks.gov/EES/KEESM/keesmrevisions.html) lists the edition KEESM 10-26, Revision No. 130, with \"changes and clarifications effective 10/01/2026\"; its copy of this page (https://content.dcf.ks.gov/EES/KEESM/Robo10-26/keesm7220.htm) has letter for letter the same text as this one, but for \"10-26\" in place of \"12-26\" (all three pages seen December 26, 2026). The same list dates the printed edition itself, KEESM 12-26, Revision No. 132, \"effective 12/01/2026\"; the text of this page didn't change with it. Appendix F-2 (10-26) prints the same four standard deductions and the same $175 under \"EFFECTIVE October 1, 2026 – September 30, 2027\"; the $35 isn't there"
+    supersedes_edition: April 2026 (expression_date of the held manifest; the printed month was not kept)
+    source_sha256: 17926c654ca66bf57c82d3a2615fb2f21f46739969c8303136ca92b44d7d5e32
+    variant: edition-2026-12
+    canonical_citation_path: us-ks/manual/dcf/keesm/keesm7220
+    caveat: "As printed. Left out: the site's frame and the heads \"Kansas Economic and Employment Services Manual\" and \"12-26\"; the chapter title \"7000 Budgeting\" is the row's heading. Section numbers of the manual in the text (7220, 7221, 7222, 7223, 6400, 1322(2), 7227.5) are labels, not amounts. 7222 prints the household size before its amount, without a table. 7223 doesn't say whether two elderly or disabled persons of one household get the Standard Medical Deduction once or twice. \"number (7) of that section\" is an item of 7227.5, which isn't here. Appendix item P-1 isn't here either."
+- source_id: ks-dcf-keesm-137-keesm7226--edition-2026-12
+  jurisdiction: us-ks
+  document_class: manual
+  citation_path: us-ks/manual/dcf/keesm/keesm7226--edition-2026-12
+  title: "Kansas KEESM: 7226 Shelter Costs (December 2026 edition)"
+  source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7226.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  extraction:
+    html_drop_selectors:
+    - h1
+    - h6
+    # Without it the reader splits words at a tag: "A s previously mentioned" in 7226.
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-137-keesm7226--edition-2026-12.html
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families
+    document_subtype: eligibility_manual_section
+    program: economic_and_employment_services
+    contains_snap_policy: true
+    manual_landing_page: https://content.dcf.ks.gov/EES/KEESM/Current/Home.htm
+    manual_toc_directory: https://content.dcf.ks.gov/EES/KEESM/Current/whdata/
+    source_discovery_group: us-ks/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 12-26
+    effective_start: '2026-10-01'
+    expression_date_note: "The page prints its edition only as a month, \"12-26\", in the line under the chapter title, and no start day. October 1, 2026 is the day that the State itself gives. Its Summary of Changes for KEESM Revision No. 130 (https://content.dcf.ks.gov/EES/KEESM/SOC_Rev_130_10_26.html) says \"All policies in this revision are effective October 1, 2026\" and names sections 7226, 7226.3 and 7226.6 with the $769, $485, $357, $46 and $205.66. The manual's archive (https://content.dcf.ks.gov/EES/KEESM/keesmrevisions.html) lists the edition KEESM 10-26, Revision No. 130, with \"changes and clarifications effective 10/01/2026\"; its copy of this page (https://content.dcf.ks.gov/EES/KEESM/Robo10-26/keesm7226.htm) has letter for letter the same text as this one, but for \"10-26\" in place of \"12-26\" (all three pages seen December 26, 2026). The same list dates the printed edition itself, KEESM 12-26, Revision No. 132, \"effective 12/01/2026\"; the text of this page didn't change with it. Appendix F-2 (10-26) prints these five amounts under \"EFFECTIVE October 1, 2026 – September 30, 2027\"; the $20 isn't there. 7226.3 says that the SUA is \"intended to cover the time period from January - December\"; that is no start day"
+    supersedes_edition: April 2026 (expression_date of the held manifest; the printed month was not kept)
+    source_sha256: 88a6458be1527db8660bf7d5575949cfa4cf4d8bab5226829e9a6485f01cda75
+    variant: edition-2026-12
+    canonical_citation_path: us-ks/manual/dcf/keesm/keesm7226
+    caveat: "As printed. Left out: the site's frame and the heads \"Kansas Economic and Employment Services Manual\" and \"12-26\"; the chapter title \"7000 Budgeting\" is the row's heading. Section numbers of the manual in the text (7226, 7226.1 to 7226.6) are labels, not amounts. The numbers and bullets of the lists aren't in the text. The page draws them. The numbers: the two limits are 1 and 2; in 7226.1 the allowable expenses 1, the others 2; in 7226.3 SUA 1, Receipt of LIEAP and the SUA 2, LUA 3, Households not entitled to the SUA or LUA 4, Telephone Standard 5, with a, b, c for the kinds of expense under 3 and a, b under 4; in 7226.4 1 to 3. The bullets: under 1 and 2 of 7226.1; in 7226.3 for \"The SUA is mandatory for households who\" and for \"To be qualified for the mandatory SUA\". There \"This provision applies only to households containing an elderly or disabled member\" is a point under \"Have at least one member who received a LIEAP payment\". 7226.3 says for the LUA \"See item 2 that follows\", but on the page the LUA is item 3. 7226.3 speaks of \"a LIEAP payment of at least $20\", USDA's memo on energy assistance payments (us/guidance/usda/fns/snap-obbb-energy-assistance-payments-memo/page-1) of one \"greater than $20 annually\". No amount is given for a household whose only utility bill is for cooking fuel. Slips: \"an allowable shelter costs\", \"homeowner's or renters\", \"The portion of insurance that is for the vehicle itself are also allowable\", \"and\\or\""
+- source_id: ks-dcf-keesm-145-keesm7420--edition-2026-12
+  jurisdiction: us-ks
+  document_class: manual
+  citation_path: us-ks/manual/dcf/keesm/keesm7420--edition-2026-12
+  title: "Kansas KEESM: 7420 Food Assistance Standards (December 2026 edition)"
+  source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm7420.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  extraction:
+    html_drop_selectors:
+    - h1
+    - h6
+    # Without it the reader splits words at a tag: "A s previously mentioned" in 7226.
+    html_join_inline_text: true
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-145-keesm7420--edition-2026-12.html
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families
+    document_subtype: eligibility_manual_section
+    program: economic_and_employment_services
+    contains_snap_policy: true
+    manual_landing_page: https://content.dcf.ks.gov/EES/KEESM/Current/Home.htm
+    manual_toc_directory: https://content.dcf.ks.gov/EES/KEESM/Current/whdata/
+    source_discovery_group: us-ks/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: 12-26
+    effective_start: '2026-10-01'
+    expression_date_note: "The page prints its edition only as a month, \"12-26\", in the line under the chapter title, and no start day. October 1, 2026 is the day that the State itself gives. Its Summary of Changes for KEESM Revision No. 130 (https://content.dcf.ks.gov/EES/KEESM/SOC_Rev_130_10_26.html) says \"All policies in this revision are effective October 1, 2026\" and says that section 7420 \"is being modified to reflect a federal adjustment to minimum benefit\" and that \"The minimum allotment increased to $25\". The manual's archive (https://content.dcf.ks.gov/EES/KEESM/keesmrevisions.html) lists the edition KEESM 10-26, Revision No. 130, with \"changes and clarifications effective 10/01/2026\"; its copy of this page (https://content.dcf.ks.gov/EES/KEESM/Robo10-26/keesm7420.htm) has letter for letter the same text as this one, but for \"10-26\" in place of \"12-26\" (all three pages seen December 26, 2026). The same list dates the printed edition itself, KEESM 12-26, Revision No. 132, \"effective 12/01/2026\"; the text of this page didn't change with it. Appendix F-2 doesn't print the minimum benefit; USDA's memo for fiscal year 2027 does"
+    supersedes_edition: April 2026 (expression_date of the held manifest; the printed month was not kept)
+    source_sha256: 20515cb6a867fc7db1a24ee9f71721cad85f4cbf9fe5b8c210ed840531a75fe0
+    variant: edition-2026-12
+    canonical_citation_path: us-ks/manual/dcf/keesm/keesm7420
+    caveat: "As printed. Left out: the site's frame and the heads \"Kansas Economic and Employment Services Manual\" and \"12-26\"; the chapter title \"7000 Budgeting\" is the row's heading. Section numbers of the manual in the text (7420, 2510, 1512.5 (2)) are labels, not amounts. The two income limits are given as shares of the national poverty level; the amounts stand in Appendix F-2. The Basis of Benefit Issuance Tables (Appendix F-3) aren't here. Slips: \"Standards -Households\" without a blank, \"Basis Benefit Issuance Tables\" without \"of\""
+- source_id: us-ks-dcf-keesm-appendix-f-2-fy2027
+  jurisdiction: us-ks
+  document_class: manual
+  title: 'KEESM Appendix F-2: Food Assistance Program Standards Effective October 1, 2026 to September 30, 2027'
+  source_url: https://content.dcf.ks.gov/ees/keesm/appendix/appendix.html
+  download_url: https://content.dcf.ks.gov/ees/keesm/appendix/F-2%20FA%20Program%20Standards.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-ks/manual/dcf/keesm/appendix/f-2/fy2027
+  local_path: ../data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-ks-dcf-keesm-appendix-f-2-fy2027.pdf
+  metadata:
+    primary_source: true
+    source_authority: Kansas Department for Children and Families, Economic and Employment Services (KEESM)
+    program: SNAP
+    source_discovery_group: us-ks/manual
+    index_url: https://content.dcf.ks.gov/ees/keesm/appendix/appendix.html
+    closure_elements:
+    - snap_s20
+    discovered_via: manual-review; needs-closure-2026-09-11 snap_s20
+    document_subtype: manual_appendix_standards_chart
+    document_number: KEESM Appendix F-2 (10-26)
+    fiscal_year: '2027'
+    edition: 10-26, EFFECTIVE October 1, 2026 – September 30, 2027
+    effective_start: '2026-10-01'
+    supersedes_edition: 10-25, EFFECTIVE October 1, 2025 – September 30, 2026
+    source_last_modified: '2026-09-08'
+    source_sha256: ddb759e99b702d94bdcaea6205be45c27e370f82d51154116d0f8d8bcb2a696d
+    effective_end: '2027-09-30'
+    left_out: the page head "10-26"
+    caveat: "As printed. The heads of the table stand together before its lines. Each line gives the size of the household, the maximum benefit, the gross income limit and the net income limit, in this order. The last line prints \"+225\" for each additional person after its line for 20 people, but the maximum benefit doesn't rise after 18 people: the page itself has 3887 for 18, 19 and 20, and USDA's memo (us/guidance/usda/fns/snap-fy2027-cola/page-4) gives $225 per additional person only for 9 to 17 people and $3,887 for 18 or more. The \"+616\" and \"+474\" are the memo's. \"F-2\" at the end is the page's foot, not an amount. Left out: the page head \"10-26\", the month and year of the edition"
+  extraction:
+    sort_text: true
+    # The page head, month and year of the edition. The encoder would read it as the amounts 10 and 26. See left_out.
+    text_replacements:
+      10-26: ''

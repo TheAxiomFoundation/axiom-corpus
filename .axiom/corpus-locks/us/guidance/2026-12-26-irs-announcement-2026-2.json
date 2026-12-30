@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-26-irs-announcement-2026-2",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-26-irs-announcement-2026-2.json", "sha256": "3e87470007f2b90cad4f746bc89ff5e7310a5f38971a4edcbc7d49b7ce1821fd", "size": 331},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-26-irs-announcement-2026-2.json", "sha256": "e774698cf93aa9c4df3b316ba94c2fa7523e10565f12a1241e2ba4e53558204f", "size": 7806},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-26-irs-announcement-2026-2.jsonl", "sha256": "8a7c1f56a515f6dffa71209408686f694d4982794fafce05616b4ca3bf881f2b", "size": 10926},
+    {"path": "data/corpus/sources/us/guidance/2026-12-26-irs-announcement-2026-2/official-documents/irs-announcement-2026-2.pdf", "sha256": "d943fa877932bf10208d6e23af59972c229cb9b8d9411a5c895d717b765749a8", "size": 58969}
+  ]
+}

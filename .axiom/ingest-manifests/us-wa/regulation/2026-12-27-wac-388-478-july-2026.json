@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/regulation/2026-12-27-wac-388-478-july-2026.json",
+      "sha256": "7fb3b3d49e8e5cf9294f50388b9cc4280a5f37d0bdcdbe6ffbf2a0629301c58a"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/regulation/2026-12-27-wac-388-478-july-2026.json",
+      "sha256": "26439db57a095371abfbdb808a666bdf5b2a63feff1b43d71f55b6965d716066"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/regulation/2026-12-27-wac-388-478-july-2026.jsonl",
+      "sha256": "d368457473e9d7dc526366b71c39ee92424961c51237645a8afd80fc572bdb88"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-12-27-wac-388-478-july-2026/official-documents/us-wa-wac-388-478-0015--effective-2026-07-01.html",
+      "sha256": "375b1127bb44f4833d2270d1865ac2b67f660809af9df6b10a4f16119f574d33"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-12-27-wac-388-478-july-2026/official-documents/us-wa-wac-388-478-0055--effective-2026-07-01.html",
+      "sha256": "375b1127bb44f4833d2270d1865ac2b67f660809af9df6b10a4f16119f574d33"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-27-wac-388-478-july-2026 --manifest manifests/us-wa-regulation-wac-388-478-july-2026.yaml (run note: docs/ingest-runs/2026-12-27-wac-388-478-july-2026-us-wa.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-29T13:12:55.542518+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gkc4JZZ4o3/JONsZA1IMSsEO9xHZ6HtcfvWCf+SYLnLyQYZ7+dAGiR8mmvWKRgoqZuy5TiC6g4DzddT2Xja1DQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-wac-388-478-july-2026"
+}

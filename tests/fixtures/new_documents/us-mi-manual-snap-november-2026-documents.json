@@ -1,0 +1,73 @@
+{
+  "scope": "us-mi/manual/2026-12-26-snap-november-2026-documents",
+  "manifest": "manifests/us-mi-manual-snap-november-2026-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-november-2026-documents",
+    "--manifest",
+    "manifests/us-mi-manual-snap-november-2026-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-november-2026-us-mi.md",
+  "documents": {
+    "mi-mdhhs-bridges-bem-213--edition-2026-11": "us-mi/manual/mdhhs/bridges/bem/213--edition-2026-11",
+    "mi-mdhhs-bridges-bem-556--edition-2026-11": "us-mi/manual/mdhhs/bridges/bem/556--edition-2026-11"
+  },
+  "rows": 9,
+  "provisions_sha256": "26dbc7a10463f3321408d9fd6e64960c48949e76198ab0e22b78fb3eadbb80dd",
+  "inventory_sha256": "ecb08cfc329dfe1e413966fce35a5161864210c53c3ba3fb6b689b6220b4d7f3",
+  "coverage_sha256": "172e1533d848537832c35cb4fd462670c613b7ff38d89d535aa2af98ed01ef21",
+  "expect": {
+    "mi-mdhhs-bridges-bem-213--edition-2026-11": {
+      "page-1": [
+        "BEM 213 1 of 4 CATEGORICAL ELIGIBILITY BPB 2026-032 11-1-2026",
+        "If their gross income is at or below 200 percent of the federal poverty level, they are also categorically eligible.",
+        "must close if they receive a single lottery or gambling winning of $4,750 or more.",
+        "if their net income is below 100 percent of the poverty level, and they meet the asset limit;"
+      ],
+      "page-2": [
+        "Employment-related activity only when the disqualified person is the head of household.",
+        "is within the gross income limit (130 percent) and net income limit (100 percent); see RFT 250, SNAP Income Limits."
+      ],
+      "page-3": [
+        "are automatically eligible for the minimum benefit amount.",
+        "may be eligible for benefits as low as $1 as determined by RFT 260, SNAP Issuance Table.",
+        "benefits will not be issued if the issuance is less than $10."
+      ],
+      "page-4": [
+        "BEM 213 4 of 4 CATEGORICAL ELIGIBILITY BPB 2026-032 11-1-2026",
+        "the head or household), all SNAP eligibility requirements are reviewed",
+        "7 CFR 273.2(j) 7 CFR 273.8"
+      ]
+    },
+    "mi-mdhhs-bridges-bem-556--edition-2026-11": {
+      "department-policy": [
+        "SNAP Only A Supplemental Nutrition Assistance Program (SNAP) worksheet must be completed at initial application,",
+        "a single lottery or gambling winning of $4,750 or more;"
+      ],
+      "completing-the-dhs-2242-snap-worksheet": [
+        "• Check Redetermination, if the worksheet is being prepared for a redetermination. • Check Change if the worksheet is being prepared as the result of a change.",
+        "Cents are included in the computation for each person’s earned income then dropped before totaling the group’s gross earned income.",
+        "The remainder of the income computation is unchanged. Line 1- Enter Monthly Self-Employment Income",
+        "Line 8- Enter 80 percent of the amount on line 3. Drop cents.",
+        "Not allowing 20 percent earned income deduction is used by Overpayment Establishment Analyst only",
+        "For IPV overpayments issued in or after October 1987. • For client error overpayments issued in or after September 1996.",
+        "Round down if cents are 01-49, round up if cents are 50-99. Enter total. Line 14- $35 medical deduction.",
+        "Line 16 Standard Medical Deduction. Line 17- Enter 15 or 16 whichever is greater. Line 18- Subtract 17 from 12.",
+        "Round down by dropping cents. Child Support Expenses Calculation Note: If the individual responsible to pay",
+        "Line 25- If an SDV group has received a payment greater than $20 of LIHEAP, SER energy-related or MEAP, enter the H/U standard;",
+        "Line 26- If SDV group has received a Home Heating Credit payment greater than $20,",
+        "see RFT 255. Line 32- Enter trash/garbage removal standard",
+        "Line 35- Enter of 50% of line 22. Divide the amount on line 22 by 2 and enter the result. Drop cents.",
+        "Line 40 Subtract line 39 or 40 (whichever is higher) from line 22.",
+        "Line 42- Multiply line 42 by .30 (30%) and enter the result. Round up. Line 43- Subtract 42 from 41 = Monthly Benefit.",
+        "If the benefit amount is less than $10.00, the SNAP group will not receive an initial benefit.",
+        "SNAP benefits in the month before the application month (this will prevent proration of benefits on Bridges).",
+        "was delayed beyond the 30-day standard of promptness and the group was at fault for the delay."
+      ],
+      "legal-base": [
+        "Sec. 5. 7 U.S.C. 2014"
+      ]
+    }
+  }
+}
