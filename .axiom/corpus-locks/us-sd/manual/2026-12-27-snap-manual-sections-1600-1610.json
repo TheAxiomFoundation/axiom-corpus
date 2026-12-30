@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "manual",
+  "version": "2026-12-27-snap-manual-sections-1600-1610",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/manual/2026-12-27-snap-manual-sections-1600-1610.json", "sha256": "b046f638c453919e0a922c09a33755df21db040228c7a50f3b2f9fa1847abf43", "size": 339},
+    {"path": "data/corpus/inventory/us-sd/manual/2026-12-27-snap-manual-sections-1600-1610.json", "sha256": "337de1f245ecf15e5aef85ea2e42115772ac03282ac168c60bcff6e8a572ea8c", "size": 8934},
+    {"path": "data/corpus/provisions/us-sd/manual/2026-12-27-snap-manual-sections-1600-1610.jsonl", "sha256": "0d1e1a573005dc824e2d8d6e7fa5c68fbff5711c10f67f1d5e91504ee19474ca", "size": 11779},
+    {"path": "data/corpus/sources/us-sd/manual/2026-12-27-snap-manual-sections-1600-1610/official-documents/sd-dss-snap-policy-procedure-manual--sections-2026-12.pdf", "sha256": "7a3c2629e073c84172a0daecc302b95b172487b9943360e7dcd4135bd2b22c76", "size": 2823979},
+    {"path": "data/corpus/sources/us-sd/manual/2026-12-27-snap-manual-sections-1600-1610/provenance/sd-dss-snap-policy-procedure-manual--sections-2026-12.json", "sha256": "8d894560f1a2eff09687d305834b16023853529c4038f58fd63b5ae5cace93d7", "size": 519}
+  ]
+}

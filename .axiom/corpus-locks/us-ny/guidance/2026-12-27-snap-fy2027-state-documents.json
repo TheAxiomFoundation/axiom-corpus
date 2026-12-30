@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "guidance",
+  "version": "2026-12-27-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/guidance/2026-12-27-snap-fy2027-state-documents.json", "sha256": "adbaff2861343373dc3466c76653e5fbcf67c0930fb911074bcb7a7d75650a24", "size": 338},
+    {"path": "data/corpus/inventory/us-ny/guidance/2026-12-27-snap-fy2027-state-documents.json", "sha256": "7176247ed43ddcfd95913951248b75bbbaae1b3fdbf64e59137c11bc173a5a05", "size": 38563},
+    {"path": "data/corpus/provisions/us-ny/guidance/2026-12-27-snap-fy2027-state-documents.jsonl", "sha256": "192ed141ca52d257d29e475bed4e48940585c526628434ae9f519b6f53db319f", "size": 44681},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/official-documents/us-ny-otda-ldss-5006-2026-10-reporting-and-hearings.pdf", "sha256": "caad7add613079a678161ced11a482b3d273618ab0b6366292319a68214ca9ec", "size": 166086},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/official-documents/us-ny-otda-ldss-5006-2026-10.pdf", "sha256": "caad7add613079a678161ced11a482b3d273618ab0b6366292319a68214ca9ec", "size": 166086},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/provenance/us-ny-otda-ldss-5006-2026-10-reporting-and-hearings.json", "sha256": "63f848ebc5cb54a779ffdedfc25b3e3dd394b40a28122d046f0310c3d232c0f4", "size": 617},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/provenance/us-ny-otda-ldss-5006-2026-10.json", "sha256": "67c2666072bb792ccd27dcb3f29cef7454cbab9d3761e8d926429a7d4d134932", "size": 594}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-26-irs-announcement-2026-2.json",
+      "sha256": "3e87470007f2b90cad4f746bc89ff5e7310a5f38971a4edcbc7d49b7ce1821fd"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-26-irs-announcement-2026-2.json",
+      "sha256": "e774698cf93aa9c4df3b316ba94c2fa7523e10565f12a1241e2ba4e53558204f"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-26-irs-announcement-2026-2.jsonl",
+      "sha256": "8a7c1f56a515f6dffa71209408686f694d4982794fafce05616b4ca3bf881f2b"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-26-irs-announcement-2026-2/official-documents/irs-announcement-2026-2.pdf",
+      "sha256": "d943fa877932bf10208d6e23af59972c229cb9b8d9411a5c895d717b765749a8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_irs_announcement_2026_2 (run note: docs/ingest-runs/2026-12-26-irs-announcement-2026-2.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-29T13:09:12.343786+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wGxz/xY3BjAWeAA7OzicLnhsOJBwbwMusvYQwMfTjqM1Hcp9IXndG3TicgnmaPIlHM1kxzpZiwl7rxKvPU85CA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-irs-announcement-2026-2"
+}

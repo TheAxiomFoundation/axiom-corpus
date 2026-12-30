@@ -1,0 +1,19 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "manual",
+  "version": "2026-12-27-snap-october-2026-sections",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/manual/2026-12-27-snap-october-2026-sections.json", "sha256": "303fe9e8d5d5abfa9a9bad6c119f3d42d28e41050f1a3ec5ebdf0790dd0deaab", "size": 341},
+    {"path": "data/corpus/inventory/us-mt/manual/2026-12-27-snap-october-2026-sections.json", "sha256": "0c30047b08bf5baf821831e6c2e500fca00c0472070b467c7379027129b76a0d", "size": 381603},
+    {"path": "data/corpus/provisions/us-mt/manual/2026-12-27-snap-october-2026-sections.jsonl", "sha256": "7c38122d9e00ff2e3311a079bf8a6a60eeb12c28c1a56f0d1257ffb716e0046c", "size": 479947},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap1501-1-reporting-requirements--edition-2026-10.pdf", "sha256": "c4192c8bdabc8611e5633625ede74d748e20c07206791d5a207ccaa122beca1a", "size": 184287},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap400-resource-overview--edition-2026-10.pdf", "sha256": "16fcc9681d9fa27e62aaff7b6da1c0f1cd9aad7840f6661d4cf769bdfa3933e5", "size": 100740},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap501-1-unearned-income--edition-2026-10.pdf", "sha256": "36b0109bfbc709e52e9c6b86d2630d63dbb13cab3e3a82cbfc898c57323684f5", "size": 172972},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/official-documents/mt-dphhs-snap-snap800-abawd-overview--edition-2026-10.pdf", "sha256": "6f37cb22c3c4f089bd476ebd2c4f5e1ea9bb7c8c7dfaeafb6a2cc1a5333f5ab5", "size": 58321},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/provenance/mt-dphhs-snap-snap1501-1-reporting-requirements--edition-2026-10.json", "sha256": "6a00ca58d7e397f7243f02d2ea181e4ff3e2ed0f0d72c20398109574bef5f60a", "size": 457},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/provenance/mt-dphhs-snap-snap400-resource-overview--edition-2026-10.json", "sha256": "c5937816610c8fa0f86bed1c2c9b67291a978a7c7028180b46208a85bc0c6d5c", "size": 443},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/provenance/mt-dphhs-snap-snap501-1-unearned-income--edition-2026-10.json", "sha256": "371f0cd89072a90df6cafd1e47e8189fdd1c92746e7c70f9223a70aaec468776", "size": 447},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-27-snap-october-2026-sections/provenance/mt-dphhs-snap-snap800-abawd-overview--edition-2026-10.json", "sha256": "b64f1af3aaf7edad5524ebe2ae1cfc21bb3a77f8291b1958702a2c82c20482d0", "size": 439}
+  ]
+}

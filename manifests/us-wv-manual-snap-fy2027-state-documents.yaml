@@ -1,0 +1,285 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual-1-4-17-c--edition-2021-06
+  title: "West Virginia Income Maintenance Manual, 1.4.17.C Categorical Eligibility (SNAP)"
+  source_url: https://bfa.wv.gov/media/40020/download?inline
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2021-06-01'
+  local_path: ../data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06.pdf
+  extraction:
+    segmentation: labeled_sections
+    sort_text: true
+    # In chapter 1 and in some lines of chapter 4 the number stands on a line of its own with the heading under it, elsewhere both stand on one line.
+    section_label_pattern: '^(?P<label>\d\.\d{1,2}\.\d{1,2}(?:\.[A-Z](?:\.\d)?)?)$'
+    section_heading_pattern: '^(?P<label>\d\.\d{1,2}\.\d{1,2}(?:\.[A-Z](?:\.\d)?)?)\s+(?P<heading>[A-Z]\S*.*)$'
+    label_only_heading_pattern: '^[A-Z].*$'
+    label_only_requires_heading: true
+    label_only_heading_continuation: false
+    page_header_patterns: ['^West Virginia$', '^Income Maintenance Manual$', '^Chapter \d+$']
+    drop_line_patterns: ['^West Virginia Income Maintenance Manual.*$', '^Page \d+$', '^Chapter \d+(?:\s+(?:Income|Application/Redetermination Process))?$', '^Income$', '^Application/Redetermination Process$']
+    # Each printed paragraph, heading, box and list item begins a paragraph.
+    paragraph_start_pattern: "^(?:•|➢|▪|o\\s|o$|NOTE:|When an AG has at least|Authorized to receive means|TANF-funded Programs:|Authorized for Information|AGs with income at or below|When the AG contains only|The felony must involve|The offense of conviction|If any of the presumed|To determine if an AG|The Worker must not deny|This applies to AGs that|The Worker must provide|Persons who apply for SSI|SSI applicants who are denied|Categorical Eligibility Example)"
+    # Four headings lose their blanks in the sorted reading. Without sorting, the boxed notes would land in the wrong section.
+    text_replacements:
+      "AGsAuthorizedtoReceiveaTANF-FundedBenefit": "AGs Authorized to Receive a TANF-Funded Benefit"
+      "AGsContainingOnlyIndividualsAuthorizedtoReceiveSSI": "AGs Containing Only Individuals Authorized to Receive SSI"
+      "TANFBenefitApplicants": "TANF Benefit Applicants"
+      "SSIApplicants": "SSI Applicants"
+    page_windows:
+    - start_page: 95
+      end_page: 100
+      start_at_pattern: '^1\.4\.17\.C(?![.\w])'
+      stop_at_pattern: '^1\.4\.18\b'
+    # Path labels without dots: the encoder splits a dotted label of an edition path into folders (axiom-encode issue 3152).
+    section_citation_suffix_replacements:
+      1.4.17.C: 1-4-17-c
+      1.4.17.C.1: 1-4-17-c-1
+      1.4.17.C.2: 1-4-17-c-2
+      1.4.17.C.3: 1-4-17-c-3
+      1.4.17.C.4: 1-4-17-c-4
+      1.4.17.C.5: 1-4-17-c-5
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services, Bureau for Family Assistance
+    document_subtype: integrated_policy_manual_section
+    program: SNAP
+    contains_snap_policy: true
+    manual: West Virginia Income Maintenance Manual
+    manual_landing_page: https://bfa.wv.gov/bfa-policy-and-plans/income-maintenance-manual
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Binder4 Effective 11012026.pdf
+    pdf_pages: "95 to 100"
+    effective_start: '2021-06-01'
+    expression_date_note: "NOT printed in the section. The day is the State's own: the manual's list of changes, the \"Change History Log\" before chapter 1 (PDF page 19), has as its last line for this section \"6/1/21 805 1.4.17.C.1 Replaced voucher with benefit\", and no later line for 1.4.17.C or a part of it up to change 882. Three later lines name section 1.4 as a whole, \"9/1/23 840 1.4 Added new purpose for SNAP\", \"4/1/26 875 1.4 To update Supplemental Nutrition Assistance Program (SNAP) to add SNAP soda restriction language.\" and \"8/1/26 879 1.4 & 1.4.19 Remove Soda Language.\" (PDF pages 19 and 20); this section says nothing about the purpose of SNAP or about soda. So by that list the whole section has had these words since that day. The other lines are older: 1.4.17.C.2 and 1.4.17.C.5 with change 771, 1.4.17.C.2 with change 772, and 1.4.17.C with change 794, \"Replaced ineligible and alien\", whose year is misprinted there (every other line for change 794 in the manual prints \"10/1/20\"). The held copy of the edition of July 1, 2026 (us-wv/manual/bfa/income-maintenance-manual) has the same words, so they applied in October 2026 too"
+    supersedes_edition: Binder4 - Effective 07-01-2026_0.pdf
+    variant: edition-2021-06
+    canonical_citation_path: us-wv/manual/bfa/income-maintenance-manual
+    source_sha256: 5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0
+    left_out: "the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines"
+    caveat: "The file saved is the State's manual in its edition of November 1, 2026 (\"Binder4 Effective 11012026.pdf\"); the held edition of July 1, 2026 has the same words in this section. The path names the month since which the section has had these words by the State's list of changes, June 2021 (see expression_date_note); no edition of that month was read. As printed. AG is the assistance group. 1.4.17.C.1 gives the income limit of the information and referral service only as \"200%\"; that the federal poverty level is meant stands in examples 3 and 5 of 1.4.17.C.5 (\"200% FPL\"). The amounts by size stand in Appendix A of chapter 4, column \"Cat El Gross 200%\", and on the Bureau's SNAP page. 1.4.17.C.1 names no income limit for the other TANF-funded programs. Example 3 says \"below 200% FPL\", 1.4.17.C.1 \"at or below 200%\". The heading of 1.4.17.C.3 stands at the foot of PDF page 97 and its text on page 98. The note in 1.4.17.C.2 is a box on the page. \"The felony must meet two criteria\": the two are the paragraphs that follow it. Slips of the page: \"DFA-SNAP- I&R-1\" and \"DFA- SNAP-1\" with a blank, \"are require under Section 3.2.1.A\", \"an non-qualified non-citizen\", \"an individual(s)\". Left out: the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines"
+- source_id: wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual-4-4-2-c--edition-2026-11
+  title: "West Virginia Income Maintenance Manual, 4.4.2.C Shelter Expenses and 4.4.2.C.1 Standard Utility Allowance (SNAP, November 2026)"
+  source_url: https://bfa.wv.gov/media/40020/download?inline
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11.pdf
+  extraction:
+    segmentation: labeled_sections
+    sort_text: true
+    # In chapter 1 and in some lines of chapter 4 the number stands on a line of its own with the heading under it, elsewhere both stand on one line.
+    section_label_pattern: '^(?P<label>\d\.\d{1,2}\.\d{1,2}(?:\.[A-Z](?:\.\d)?)?)$'
+    section_heading_pattern: '^(?P<label>\d\.\d{1,2}\.\d{1,2}(?:\.[A-Z](?:\.\d)?)?)\s+(?P<heading>[A-Z]\S*.*)$'
+    label_only_heading_pattern: '^[A-Z].*$'
+    label_only_requires_heading: true
+    label_only_heading_continuation: false
+    page_header_patterns: ['^West Virginia$', '^Income Maintenance Manual$', '^Chapter \d+$']
+    drop_line_patterns: ['^West Virginia Income Maintenance Manual.*$', '^Page \d+$', '^Chapter \d+(?:\s+(?:Income|Application/Redetermination Process))?$', '^Income$', '^Application/Redetermination Process$']
+    # Each printed paragraph, heading, box and list item begins a paragraph.
+    paragraph_start_pattern: "^(?:•|➢|▪|o\\s|o$|NOTE:|A rent subsidy paid directly|When the United States|The portion of the payment|If it is not possible|These deductions are|AGs that are obligated to pay|Items that are considered|Items not considered|Solar Unit Example|SHARED RESIDENCE EXCEPTION|Shared Residence Example|To be eligible for the HCS|To qualify for the HCS|Heating expenses include|Cooling expenses for|Primary Heating|Related Expense Example|The expense for heating|This includes the following|SNAP AGs that contain|The AG, unless they|A homeless AG may|AGs that do not qualify|The utility costs? must be billed|The AG is not eligible for|An AG is not eligible for)"
+    # The box on shelter costs paid in advance stands beside the first two list items: here it follows the first. Without sorting, the boxes would land in the wrong place.
+    text_replacements:
+      "deposits are not shelter         NOTE: A shelter cost paid in advance, but billed": "deposits are not shelter expenses."
+      "expenses.                       and/or due during the certification period, is used as": "NOTE: A shelter cost paid in advance, but billed and/or due during the certification period, is used as a deduction."
+      "a deduction.    •  Mortgage payments. This": "•  Mortgage payments. This"
+    page_windows:
+    - start_page: 540
+      end_page: 546
+      start_at_pattern: '^4\.4\.2\.C(?![.\w])'
+      stop_at_pattern: '^4\.4\.3(?![.\w])'
+    # Path labels without dots: the encoder splits a dotted label of an edition path into folders (axiom-encode issue 3152).
+    section_citation_suffix_replacements:
+      4.4.2.C: 4-4-2-c
+      4.4.2.C.1: 4-4-2-c-1
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services, Bureau for Family Assistance
+    document_subtype: integrated_policy_manual_section
+    program: SNAP
+    contains_snap_policy: true
+    manual: West Virginia Income Maintenance Manual
+    manual_landing_page: https://bfa.wv.gov/bfa-policy-and-plans/income-maintenance-manual
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Binder4 Effective 11012026.pdf
+    pdf_pages: "540 to 546"
+    effective_start: '2026-11-01'
+    expression_date_note: "NOT printed in the section. The day is the State's own: the manual's list of changes before section 4.1 (\"Change History Log\", PDF page 462) says \"11/1/26 882 4.4.2.C.1 Updated the requirements to qualify for the HCS SUA based on receipt of a LIEAP payment.\" The held copy of the edition of July 1, 2026 (us-wv/manual/bfa/income-maintenance-manual) has the text before that change, on page-547 to page-553. The words that are new: in \"Low-Income Energy Assistance Program (LIEAP)\" \"SNAP AGs that contain an elderly (age 60 or older) or disabled member and that receive LIEAP\", where the older text has \"AGs that receive LIEAP\"; and in \"Ineligibility for the HCS\" \"unless they are a LIEAP household that contains an elderly (age 60 or older) or disabled member as described in the previous section\", where it has \"unless a LIEAP client\". 4.4.2.C itself has no line in the list and the same words in both editions"
+    supersedes_edition: Binder4 - Effective 07-01-2026_0.pdf
+    variant: edition-2026-11
+    canonical_citation_path: us-wv/manual/bfa/income-maintenance-manual
+    source_sha256: 5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0
+    left_out: "the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines"
+    caveat: "As printed. DON'T USE FOR OCTOBER 2026: until October 31, 2026 the State's text gave the HCS to every group with LIEAP; that text is held (see expression_date_note). AG is the assistance group, HCS, NHCS and OUS are the three allowances; their amounts stand in Appendix B. The box \"NOTE: A shelter cost paid in advance\" stands on the page to the right of the items on rent and mortgage. The other boxes are the shared residence exception and the three sentences on a homeless AG. The shared residence exception doesn't say which allowance the group in the example gets. The part on LIEAP names no smallest payment; federal law (7 U.S.C. 2014(e)(6)(C)(iv)) asks for more than $20 a year. Slips of the page: \"for one home of his choice\", \"such as, call-waiting\", and no stop after the two items under \"Ineligibility for the NHCS\". Left out: the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines"
+- source_id: wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual-4-4-3--edition-2026-10
+  title: "West Virginia Income Maintenance Manual, 4.4.3 Determining Eligibility and Benefit Level (SNAP, October 2026)"
+  source_url: https://bfa.wv.gov/media/40020/download?inline
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    sort_text: false
+    # In chapter 1 and in some lines of chapter 4 the number stands on a line of its own with the heading under it, elsewhere both stand on one line.
+    section_label_pattern: '^(?P<label>\d\.\d{1,2}\.\d{1,2}(?:\.[A-Z](?:\.\d)?)?)$'
+    section_heading_pattern: '^(?P<label>\d\.\d{1,2}\.\d{1,2}(?:\.[A-Z](?:\.\d)?)?)\s+(?P<heading>[A-Z]\S*.*)$'
+    label_only_heading_pattern: '^[A-Z].*$'
+    label_only_requires_heading: true
+    label_only_heading_continuation: false
+    page_header_patterns: ['^West Virginia$', '^Income Maintenance Manual$', '^Chapter \d+$']
+    drop_line_patterns: ['^West Virginia Income Maintenance Manual.*$', '^Page \d+$', '^Chapter \d+(?:\s+(?:Income|Application/Redetermination Process))?$', '^Income$', '^Application/Redetermination Process$', '^A homeless AG may choose to use the Homeless.*$', '^Shelter Standard Deduction or the OUS if.*$', '^otherwise eligible\.$']
+    # Each printed paragraph, heading, box and list item begins a paragraph.
+    paragraph_start_pattern: "^(?:•|➢|▪|o\\s|o$|NOTE:|Step \\d+:|If the gross income exceeds|The process of determining|The following steps are used|The Worker will determine)"
+    # The table of step 10 and the example of the computation: a line for each row of the table, its cells from left to right.
+    ruled_table_rows: [547, 549]
+    page_windows:
+    - start_page: 546
+      end_page: 549
+      start_at_pattern: '^4\.4\.3(?![.\w])'
+      stop_at_pattern: '^4\.4\.4\b'
+    # Path labels without dots: the encoder splits a dotted label of an edition path into folders (axiom-encode issue 3152).
+    section_citation_suffix_replacements:
+      4.4.3: 4-4-3
+      4.4.3.A: 4-4-3-a
+      4.4.3.B: 4-4-3-b
+      4.4.3.C: 4-4-3-c
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services, Bureau for Family Assistance
+    document_subtype: integrated_policy_manual_section
+    program: SNAP
+    contains_snap_policy: true
+    manual: West Virginia Income Maintenance Manual
+    manual_landing_page: https://bfa.wv.gov/bfa-policy-and-plans/income-maintenance-manual
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Binder4 Effective 11012026.pdf
+    pdf_pages: "546 to 549"
+    effective_start: '2026-10-01'
+    expression_date_note: "NOT printed in the section. The day is the State's own: the manual's list of changes before section 4.1 (\"Change History Log\", PDF page 462) says \"10/1/26 881 4.4.3.C Updated chart using new allotment numbers for SNAP.\" It has no line for 4.4.3, 4.4.3.A or 4.4.3.B; The held copy of the edition of July 1, 2026 (us-wv/manual/bfa/income-maintenance-manual) has the same words there, and in 4.4.3.C only other amounts in the example, so those rules are older than this day"
+    supersedes_edition: Binder4 - Effective 07-01-2026_0.pdf
+    variant: edition-2026-10
+    canonical_citation_path: us-wv/manual/bfa/income-maintenance-manual
+    source_sha256: 5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0
+    left_out: "the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines; the box of 4.4.2.C.1 on PDF page 546, above the heading of 4.4.3"
+    caveat: "As printed. The three last drop_line_patterns leave out a box that belongs to 4.4.2.C.1 and that the reader meets after the text of its page (\"A homeless AG may choose to use the Homeless Shelter Standard Deduction or the OUS if otherwise eligible.\"); it stands in the row of 4.4.2.C.1. 4.4.3.B, step 10 is a table: first the two column heads, \"No One Elderly or Disabled\" and \"At Least One Person Elderly or Disabled\", then for each of the two rows the row head, the cell of the first column and the cell of the second; the bars in the first line mark the empty corner. \"in excess of 50%\" is 50 percent of the income that is left after step 8. 4.4.3.C: the example is a group of four with $554 of net income; its amounts are no rule. The rule is \"Multiply net income by 30% (Round up)\" and the subtraction. The minimum benefit is given without an amount: section 4.2 of the same file says \"Currently, the minimum SNAP benefit is $25.\" Slip of the page: the heading \"DETERMINING ELIGIBILTY AND BENEFIT LEVEL\"; \"self- employment\" is broken at a line's end. Left out: the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines; the box of 4.4.2.C.1 on PDF page 546, above the heading of 4.4.3"
+- source_id: wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual-chapter-4-appendix-a--edition-2026-10
+  title: "West Virginia Income Maintenance Manual, chapter 4, Appendix A: Income Limits (SNAP columns of October 2026)"
+  source_url: https://bfa.wv.gov/media/40020/download?inline
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10.pdf
+  extraction:
+    # One page, one row, in lines from left to right.
+    segmentation: single_block
+    sort_text: true
+    page_header_patterns: ['^West Virginia$', '^Income Maintenance Manual$', '^Chapter \d+$']
+    drop_line_patterns: ['^West Virginia Income Maintenance Manual.*$', '^Page \d+$', '^Chapter \d+(?:\s+(?:Income|Application/Redetermination Process))?$', '^Income$', '^Application/Redetermination Process$']
+    page_windows:
+    - start_page: 398
+      end_page: 398
+    # The heads of both tables have cells of up to three lines, and a box stands between the last columns. These entries put each head together and take the box out of the lines.
+    text_replacements:
+      "                                                                                                                                             P/C      WV      100 Number of  100%  120%   133%   141%   150%   158%   185%   200%   211%    220%    250%    300%    325%": "Number of Persons 100% FPL 120% FPL 133% FPL 141% FPL 150% FPL 158% FPL 185% FPL 200% FPL 211% FPL 220% FPL 250% FPL 300% FPL 325% FPL P/C MEDICAID LIMIT WV WORKS PAYMENT 100 % SON"
+      "                                                                                                                            MEDICAID   WORKS   %": ""
+      "  Persons    FPL   FPL    FPL    FPL    FPL    FPL    FPL    FPL    FPL     FPL     FPL     FPL     FPL                                                                                                                                                     LIMIT    PAYMENT  SON": ""
+      "              +474*           +631*    +669*    +711*   +749*   +877*   +948*   +1001*   +1043*    +1185*   +1422*    +1541*": "Each Add. Person +474* +631* +669* +711* +749* +877* +948* +1001* +1043* +1185* +1422* +1541*"
+      " Each Add.": ""
+      "                           Indigent           SNAP Gross / Net Test               MNIL": ""
+      " Number   Maximum": ""
+      "                             Burial                     Cat El                                                                       SSI     of        Benefit                                             Net     E & D             QMB    SLIMB       QI-1           EA    LIEAP                      Program    Gross 130%    Gross                       1 Mo.   6 Mos.                            Max  Persons   Allotment                                  100%    165%                      133%                 200%": "Number of Persons Maximum Benefit Allotment Indigent Burial Program 133% SNAP Gross / Net Test Gross 130% Cat El Gross 200% Net 100% E & D 165% MNIL 1 Mo. 6 Mos. QMB SLIMB QI-1 SSI Max EA LIEAP"
+      "Nursing Homes": ""
+      "300% SSI = $2,982": ""
+      "Minimum SMS = $2,705.00": ""
+      "Maximum SMS = $4,066.50": ""
+      "Maximum FMA/each = $811.50": ""
+      "   Add.                                                                                 OLE = $175": ""
+      "             + 225       + 631        + 616       + 948     + 474     + 781                                                     + 50    + 710": "Add. Person + 225 + 631 + 616 + 948 + 474 + 781 + 50 + 710"
+      "   Person": ""
+      "  Person": "Nursing Homes 300% SSI = $2,982 Minimum SMS = $2,705.00 Maximum SMS = $4,066.50 Maximum FMA/each = $811.50 OLE = $175"
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services, Bureau for Family Assistance
+    document_subtype: integrated_policy_manual_section
+    program: SNAP
+    contains_snap_policy: true
+    manual: West Virginia Income Maintenance Manual
+    manual_landing_page: https://bfa.wv.gov/bfa-policy-and-plans/income-maintenance-manual
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Binder4 Effective 11012026.pdf
+    pdf_pages: "398"
+    effective_start: '2026-10-01'
+    expression_date_note: "NOT printed on the page. The day is the State's own, for the SNAP columns: the manual's list of changes before chapter 4 (\"Change History Log\", PDF page 396) says for Appendix A \"10/1/26 881 Update with FFY27 Income Limits. Update income limits and max benefit allotments for SNAP.\" The columns of other programs started on other days, which the same list gives; the new LIEAP column has no line of its own there"
+    supersedes_edition: Binder4 - Effective 07-01-2026_0.pdf
+    variant: edition-2026-10
+    canonical_citation_path: us-wv/manual/bfa/income-maintenance-manual
+    source_sha256: 5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0
+    left_out: "the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines"
+    caveat: "As printed, but for the order of the heads. TWO TABLES, BOTH WITH A 200 PERCENT COLUMN: for SNAP only the second counts, \"SNAP Gross / Net Test\" with \"Gross 130%\", \"Cat El Gross 200%\", \"Net 100%\" and \"E & D 165%\"; the first, \"200% FPL\", is lower by 1 to 4 for two, five, eight, nine and ten persons and belongs to other programs. Columns of the first table: number of persons; 100, 120, 133, 141, 150, 158, 185, 200, 211, 220, 250, 300 and 325 percent of the poverty level; P/C Medicaid limit; WV WORKS payment; 100 % SON. From three persons on, the cell of 120 percent is empty, so the second amount of the line belongs to 133 percent. Columns of the second table: number of persons; maximum benefit allotment; Indigent Burial Program 133%; SNAP gross 130%, categorical gross 200%, net 100%, elderly and disabled 165%; MNIL 1 month and 6 months; QMB, SLIMB, QI-1, SSI maximum; EA; LIEAP. From three persons on, the four columns QMB to SSI Max are empty: a box on nursing homes stands there, which follows here after the table, and the last two amounts of a line are EA and LIEAP. The amounts for more than ten persons grow by the line \"Add. Person\", which has no step for MNIL: its last two, \"+ 50\" and \"+ 710\", are EA and LIEAP; USDA's memo ends the maximum allotment at 18 persons. The page prints most amounts without a dollar sign. Left out: the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines"
+- source_id: wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10
+  jurisdiction: us-wv
+  document_class: manual
+  citation_path: us-wv/manual/bfa/income-maintenance-manual-chapter-4-appendix-b--edition-2026-10
+  title: "West Virginia Income Maintenance Manual, chapter 4, Appendix B: Standard Deductions and Allowances for SNAP (row of October 2026)"
+  source_url: https://bfa.wv.gov/media/40020/download?inline
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents/official-documents/wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10.pdf
+  extraction:
+    # Two pages of the appendix: the first says what the columns are, the last has the row "10/26" alone. The pages between hold the rows of 2013 to 2025.
+    segmentation: labeled_sections
+    sort_text: false
+    page_header_patterns: ['^West Virginia$', '^Income Maintenance Manual$', '^Chapter \d+$']
+    drop_line_patterns: ['^West Virginia Income Maintenance Manual.*$', '^Page \d+$', '^Chapter \d+(?:\s+(?:Income|Application/Redetermination Process))?$', '^Income$', '^Application/Redetermination Process$']
+    # The second row begins at the line of column numbers, whose "1" is a line of its own for the reader and stays in the text. Its heading names the printed month.
+    section_heading_pattern: '^(?=(?P<label>APPENDIX B:|1$))(?:APPENDIX B:\s+(?P<heading>STANDARD DEDUCTIONS .*)|(?P<body>1))$'
+    section_label_replacements:
+      '1': Appendix B, 10/26
+    heading_continuation_pattern: '^(?P<heading>SNAP)$'
+    paragraph_start_pattern: '^(?:Column \d|\*|10/26$|\d\S*\s+AG = |HCS|NHCS|OUS|\$)'
+    page_windows:
+    - start_page: 399
+      end_page: 399
+    - start_page: 403
+      end_page: 403
+    section_citation_suffix_replacements:
+      'APPENDIX B:': columns
+      Appendix B, 10/26: amounts-2026-10
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services, Bureau for Family Assistance
+    document_subtype: integrated_policy_manual_section
+    program: SNAP
+    contains_snap_policy: true
+    manual: West Virginia Income Maintenance Manual
+    manual_landing_page: https://bfa.wv.gov/bfa-policy-and-plans/income-maintenance-manual
+    source_discovery_group: us-wv/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Binder4 Effective 11012026.pdf
+    pdf_pages: "399 and 403"
+    effective_start: '2026-10-01'
+    expression_date_note: "The page prints the month beside its amounts, \"10/26\", and no day. The day is the State's own: the manual's list of changes before chapter 4 (\"Change History Log\", PDF page 396) says for Appendix B \"10/1/26 881 Updated standard deductions and allowances for SNAP.\" The row \"columns\" is older: The held copy of the edition of July 1, 2026 (us-wv/manual/bfa/income-maintenance-manual) has the same words"
+    supersedes_edition: Binder4 - Effective 07-01-2026_0.pdf
+    variant: edition-2026-10
+    canonical_citation_path: us-wv/manual/bfa/income-maintenance-manual
+    source_sha256: 5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0
+    left_out: "the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines; PDF pages 400 to 402, the rows \"10/13\" to \"10/25\""
+    caveat: "As printed. The row \"amounts-2026-10\" has the table of PDF page 403 in the printed order: the line of column numbers, \"1\" to \"7\", then the month at the left, \"10/26\", then the cells of that month from left to right. The column numbers and the month are labels, no amounts. Column 1 (standard deduction) has the four amounts by size of the group, column 2 (standard utility allowances) has HCS, NHCS and OUS. The cells under 3, 4 and 5 are empty (4 and 5 are one cell there), which a text in lines doesn't show: the two amounts at the end stand under 6 and 7. So $769 is column 6 (shelter and utility cap, groups without an elderly or disabled member) and $205.66 column 7 (homeless groups); the row \"columns\" says what each column is. AG after a number is the size of the assistance group: \"1-3 AG\", \"4 AG\", \"5 AG\", \"6+ AG\". The page gives a homeless amount of $205.66 as \"Standard Shelter Allowance\", 4.4.2.C.1 calls it \"Homeless Shelter Standard Deduction\". The star of \"*Began\" stands once in the table, at \"$35*\" in the row \"10/13\", which is left out here; \"**For Each Dependent\" is a legend without a mark: \"**\" stands in no row of the table. Left out: the head and foot of each page (the department's mark and the State's seal, both pictures, \"West Virginia\", \"Income Maintenance Manual\", the chapter with its name, the printed page number) and the drawn lines; PDF pages 400 to 402, the rows \"10/13\" to \"10/25\""

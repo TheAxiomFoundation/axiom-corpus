@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/guidance/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "ff76dd0c0453935158b98a320272a54610134eed4ed8fbe1209049c7c17dc836"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/guidance/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "25782a9adff9beb1172b0fe3ce760d85030c9551864cf2463074be9c97ebd40d"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/guidance/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "29b36d0c09938e820f096977bd7d03a06966cf715976307da8973e274ad676d0"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/md-fia-at-27-06.pdf",
+      "sha256": "caaec7fcf53b6920c2c4d0970fcce7771abd8d7bd54d56e8a1e2e3717e9e5028"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/official-documents/md-fia-income-guidelines-2026-10.pdf",
+      "sha256": "920b69c2dabad1b3aeac354a4b88855d408822a62ef3f139d52c83cd96b61eb9"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/provenance/md-fia-at-27-06.json",
+      "sha256": "331fe0057888724c70be2f5d58a86a3fc0ffa45417ea7b6b200e8f7ce271d7cd"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-26-snap-fy2027-state-documents/provenance/md-fia-income-guidelines-2026-10.json",
+      "sha256": "2d6277a8961bd3d07029f4e43d6b53ca3bd6f2a6bc5184552563e9a886eeb026"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-md-guidance-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-md.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-29T13:10:31.196592+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mwxS7qgpalcgF+q7N/sdHZRrm8Ykv1dTi9CsMTXR4tgniNk/mBLiBkVAQ9XGVDQDRGPUpdCWgYx0bT0Dtp96Bw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

@@ -1,0 +1,1 @@
+Say on New York's SNAP utility allowance rule of October 1, 2026 (State Register, TDA-42-26-00001-EP) which clauses of 18 NYCRR 387.12(f)(3)(v) its page prints whole (`text_replaces` in place of `amends`), and quote the Register's key on brackets and italics. The notice and the statements name the rule in `rule_named_by_this_notice` in place of `amends`.

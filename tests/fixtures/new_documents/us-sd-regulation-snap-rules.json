@@ -1,0 +1,69 @@
+{
+  "scope": "us-sd/regulation/2026-12-26-snap-rules",
+  "manifest": "manifests/us-sd-regulation-snap-rules.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-rules",
+    "--manifest",
+    "manifests/us-sd-regulation-snap-rules.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-sd.md",
+  "documents": {
+    "us-sd-arsd-67-13-01-00": "us-sd/regulation/arsd/67/13/01/00",
+    "us-sd-arsd-67-13-01-02": "us-sd/regulation/arsd/67/13/01/02",
+    "us-sd-arsd-67-13-01-05": "us-sd/regulation/arsd/67/13/01/05",
+    "us-sd-arsd-67-13-01-06": "us-sd/regulation/arsd/67/13/01/06",
+    "us-sd-arsd-67-13-01-09": "us-sd/regulation/arsd/67/13/01/09",
+    "us-sd-arsd-67-13-01-10": "us-sd/regulation/arsd/67/13/01/10",
+    "us-sd-arsd-67-13-01-11": "us-sd/regulation/arsd/67/13/01/11",
+    "us-sd-arsd-67-13-01-16": "us-sd/regulation/arsd/67/13/01/16"
+  },
+  "rows": 16,
+  "provisions_sha256": "572c83df92c0ef42100c2ed5beca8696d6611f5561f0fdcf98a914c817c585f6",
+  "inventory_sha256": "777f8d3e5f8844e33235a37f769624d9595797606796f384a4114f6fecda4afd",
+  "coverage_sha256": "9d3afd3016108b976dcd597715e600a573449bcbd741c74ac738054e254134ac",
+  "expect": {
+    "us-sd-arsd-67-13-01-00": {
+      "text": [
+        "(2) \"Month,\" a calendar month; and"
+      ]
+    },
+    "us-sd-arsd-67-13-01-02": {
+      "text": [
+        "Only those households that are billed separately from their rent or mortgage payments for heating or cooling and those households that receive low income energy assistance may deduct the standard utility allowance when computing the shelter expense."
+      ]
+    },
+    "us-sd-arsd-67-13-01-05": {
+      "text": [
+        "are entitled to a standard telephone allowance when the shelter expense is computed."
+      ]
+    },
+    "us-sd-arsd-67-13-01-06": {
+      "text": [
+        "which incurs expenses for at least two separate types of utilities is eligible for a limited utility allowance."
+      ]
+    },
+    "us-sd-arsd-67-13-01-09": {
+      "text": [
+        "subtract the date of application from 31 and multiply by the full month's benefit; then divide the total by 30."
+      ]
+    },
+    "us-sd-arsd-67-13-01-10": {
+      "text": [
+        "because 30 percent of its net income is equal to or greater than the thrifty food plan amount for the household size but shall suspend its participation."
+      ]
+    },
+    "us-sd-arsd-67-13-01-11": {
+      "text": [
+        "To determine a household's supplemental nutrition assistance allotment, calculate 30 percent of the household's net income, round the answer up to the next highest dollar, and subtract the rounded amount from the appropriate thrifty food plan amount."
+      ]
+    },
+    "us-sd-arsd-67-13-01-16": {
+      "text": [
+        "(3) The household's TANF case was closed within the last 12 months;",
+        "(8) At least one household member receives childcare benefits under the provisions of article 67:47."
+      ]
+    }
+  }
+}

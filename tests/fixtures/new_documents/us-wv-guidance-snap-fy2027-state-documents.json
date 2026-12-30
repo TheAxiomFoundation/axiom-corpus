@@ -1,0 +1,29 @@
+{
+  "scope": "us-wv/guidance/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-wv-guidance-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-wv-guidance-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-wv.md",
+  "documents": {
+    "wv-bfa-snap-program-page--edition-2026-10": "us-wv/guidance/bfa/snap-program-page--edition-2026-10"
+  },
+  "rows": 3,
+  "provisions_sha256": "52cf13af112a7ba3bd5807c66dfc770f4177da496b7b447042bf05bdff4dcc38",
+  "inventory_sha256": "447294797e418f83a3b2d5618d86565c4773dca05ed1a719f60e62ad6695de8e",
+  "coverage_sha256": "8e40852d41d9a6ba27ec074959bc9d2ee3996150db539dea29fb261d2d22409b",
+  "expect": {
+    "wv-bfa-snap-program-page--edition-2026-10": {
+      "snap-reporting-requirements": [
+        "no later than the 10th calendar day of the month following the month in which the change occurs:"
+      ],
+      "income-that-exceeds-the-gross-income-limit": [
+        "Number of Persons Income 130% Income 200% 1 $1,729 $2,660 2 $2,345 $3,608 3 $2,960 $4,554 4 $3,575 $5,500 5 $4,191 $6,448 6 $4,806 $7,394 7 $5,421 $8,340 8 $6,037 $9,288 9 $6,653 $10,236 10 $7,269 $11,184 *Add $616 (130%) or $948 (200%) for each additional person."
+      ]
+    }
+  }
+}

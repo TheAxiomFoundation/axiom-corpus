@@ -1,0 +1,82 @@
+{
+  "scope": "us-ks/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ks-manual-snap-fy2027-state-documents-2026-12-26.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-ks-manual-snap-fy2027-state-documents-2026-12-26.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-ks.md",
+  "documents": {
+    "ks-dcf-keesm-134-keesm7220--edition-2026-12": "us-ks/manual/dcf/keesm/keesm7220--edition-2026-12",
+    "ks-dcf-keesm-137-keesm7226--edition-2026-12": "us-ks/manual/dcf/keesm/keesm7226--edition-2026-12",
+    "ks-dcf-keesm-145-keesm7420--edition-2026-12": "us-ks/manual/dcf/keesm/keesm7420--edition-2026-12",
+    "us-ks-dcf-keesm-appendix-f-2-fy2027": "us-ks/manual/dcf/keesm/appendix/f-2/fy2027"
+  },
+  "rows": 8,
+  "provisions_sha256": "86f2cd362169121b41f62935d86ea2780ca3bdf86433f1d6e482d7a3c99414a2",
+  "inventory_sha256": "31367b6d1e3d203ce03037e8634fb2912403d3b5e25a988c260c32e0949417af",
+  "coverage_sha256": "82f7389fb886d999521bb8bbca2a39ed62879978e2d01a0544d57ba9c37167ed",
+  "expect": {
+    "ks-dcf-keesm-134-keesm7220--edition-2026-12": {
+      "block-1": [
+        "7220 Deductions for Food Assistance",
+        "The earned income deduction is 20% of gross earned income.",
+        "Household sizes from 1 - 3 = $217 Household size of 4=$229 Household size of 5 = $268 Household sizes of 6 and more = $308",
+        "Also see 7227.5. Effective January 1, 2011, a Standard Medical Deduction of $175 shall be used",
+        "greater than $35 and equal to or less than $175 per month"
+      ]
+    },
+    "ks-dcf-keesm-137-keesm7226--edition-2026-12": {
+      "block-1": [
+        "7226 Shelter Costs - Households shall be allowed",
+        "in excess of 50% of the household's monthly income",
+        "members as defined in the Appendix - NO LIMIT.",
+        "members as defined in the Appendix - Limit is $769.",
+        "A standard utility allowance (SUA) of $485 is mandatory",
+        "Receipt of LIEAP and the SUA - As previously mentioned",
+        "a LIEAP payment of at least $20 in the current month or previous 12 months",
+        "must use the Limited Utility Allowance (LUA) of $357.",
+        "are entitled to the standard telephone expense of $46.",
+        "may be allowed the Homeless Shelter Expense of $205.66."
+      ]
+    },
+    "ks-dcf-keesm-145-keesm7420--edition-2026-12": {
+      "block-1": [
+        "7420 Food Assistance Standards -Households in which there are no elderly or disabled members must have a gross monthly income equal to or less than 130% of the national poverty level.",
+        "must have income after deductions equal to or less than the national poverty level.",
+        "multiplying its net food assistance income by 30% and subtracting the result from the Thrifty Food Plan amount (maximum benefit)",
+        "dropping all cents resulting from this subtraction",
+        "Except in an initial month when the benefit is less than $10.00, as explained in 1512.5 (2), eligible households of 1 or 2 members shall receive a minimum benefit of $25"
+      ]
+    },
+    "us-ks-dcf-keesm-appendix-f-2-fy2027": {
+      "page-1": [
+        "FOOD ASSISTANCE PROGRAM STANDARDS EFFECTIVE October 1, 2026 – September 30, 2027",
+        "1 $306 $1729 $1330",
+        "2 562 2345 1804",
+        "3 808 2960 2277",
+        "4 1023 3575 2750",
+        "5 1217 4191 3224",
+        "9 2066 6653 5118",
+        "10 2291 7269 5592",
+        "17 3866 11581 8910",
+        "18 3887 12197 9384",
+        "20 3887 13429 10332",
+        "Each Additional Person +225 +616 +474",
+        "$217",
+        "$229",
+        "$268",
+        "$308",
+        "$769",
+        "$205.66",
+        "$485",
+        "$357",
+        "$46",
+        "$175"
+      ]
+    }
+  }
+}

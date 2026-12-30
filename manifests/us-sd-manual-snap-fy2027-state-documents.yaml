@@ -1,0 +1,110 @@
+# One row a section, from page 20 on. The day: docs/ingest-runs/2026-12-26-snap-fy2027-us-sd.md.
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: sd-dss-snap-policy-procedure-manual--edition-2026-12
+  jurisdiction: us-sd
+  document_class: manual
+  citation_path: us-sd/manual/dss/snap-policy-procedure-manual--edition-2026-12
+  title: South Dakota SNAP Policy and Procedure Manual (December 2026 edition)
+  source_url: https://dss.sd.gov/docs/economicassistance/snap/snapmanual.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-12-26'
+  local_path: ../data/corpus/sources/us-sd/manual/2026-12-26-snap-fy2027-state-documents/official-documents/sd-dss-snap-policy-procedure-manual--edition-2026-12.pdf
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 20
+      end_page: 30
+      stop_at_pattern: ^1600\s+CASE FILES$
+    - start_page: 31
+      end_page: 344
+    sort_text: true
+    label_only_heading_continuation: false
+    section_heading_pattern: ^(?P<label>\d{4,5}\.\d+(?=\s+[A-Z])|\d{4,5}(?=\s+(?:[A-Z]{2}|I-94|\d+ MONTH)))\s+(?P<heading>.*)$
+    drop_line_patterns:
+    - ^Page \| \d+$
+    - ^_+$
+    - '^CHAPTER [A-Z ]+: '
+    - ^(?:AND ABLE-BODIED ADULTS WITHOUT DEPENDENTS|\(ABAWDS\)|ADJUSTMENTS|FOR NON-COMPLIANCE, AND SANCTIONS|ISSUANCE OF EBT CARDS)$
+    paragraph_start_pattern: ^(?!19\. On August|18\. If a child)(?:\d{1,2}\.\s|[A-Z]\.\s|[a-z]\)\s|[\uf0a7\uf0fa•]|Examples?\b|Exceptions?\b|N(?:ote|OTE)\b|Question:|Answer:|Household must|The Standard Deduction|If the household.s allowed|Households with|Medical Expense Amount|Less than|At least|Greater than|\$\d+ is|Type of Vehicle|Licensed Vehicle (?:is (?:Primary|Income|Used|for Each)|if the)|Vehicle is Used as|Other Licensed Vehicles,|Unlicensed Vehicles, including Recreational Vehicles -|SSI or TANF Individual –|The fair market value of (?:licensed auto|each of these)|For vehicles without a listed|All of the vehicles are paid|All vehicles that can be excluded|Household members include|Only the portion of non-reimb|The household may choose to report|The DSS-EA-314, Medical Expense Sheet|If the household reports a change in medical|All medical expenses reported|The cost of a special diet|Medical expenses must be current|The utility expense does not have|If the household is billed for
+      a utility expense|Two households residing together|Support Service ACCESS Code|(?:CC|CL|CS|JE|TO|TR|OT) – |TYPE OF CLAIM|Agency Error \(caused by DSS\)|Inadvertent Household Error \(not|Intentional Program Violation \(determined|ENTITLEMENT AMOUNT:|I(?:HE|PV) Example:)
+    text_replacements:
+      4797.8701.9 Self: '4797.         8701.9 Self'
+      vehicle9540 VEHICLEis excluded.TEST: 'vehicle is excluded.         9540 VEHICLE TEST'
+      '3.Example: The recipient': 'Example: The recipient'
+      that306O 306P: that 306O 306P
+      There344E: There 344E
+      has:Laotian): 'has: Laotian)'
+      XLevel: X Level
+      AmongExcluded: Among Excluded
+      XMember: X Member
+      SUA)Entire: SUA) Entire
+      Budget FullMember: Budget Full Member
+      AmountEntire: Amount Entire
+      Budget FullNon-Household: Budget Full Non-Household
+      Amountpaying: Amount paying
+      ' Licensed Vehicle is Used to Carry Water or Primary      Totally Exempt if no piped in water or fuel': Licensed Vehicle is Used to Carry Water or Primary
+      ' Source of Heating Fuel for Home Use                       for heat': Source of Heating Fuel for Home Use Totally Exempt if no piped in water or fuel for heat
+      ' Licensed Vehicle if the sale of vehicle would produce     Totally Exempt': Licensed Vehicle if the sale of vehicle would produce
+      ' less than $1500 or less': less than $1500 or less Totally Exempt
+      ? '                                                 Count Fair Market Value in Excess of Licensed Vehicle is for Each Adult Household Member                                               $4650 - Exclude Equity Value'
+      : Licensed Vehicle is for Each Adult Household Member Count Fair Market Value in Excess of $4650 - Exclude Equity Value
+      ' Licensed Vehicle is Used by Household Member       Count Fair Market Value in Excess of': Licensed Vehicle is Used by Household Member
+      ' Under 18 for Work or Education Preparatory for Work   $4650 - Exclude Equity Value': Under 18 for Work or Education Preparatory for Work Count Fair Market Value in Excess of $4650 - Exclude Equity Value
+      ' Other Licensed Vehicles, including Recreational         Consider Greater of Fair Market Value Over': Other Licensed Vehicles, including Recreational
+      ' Vehicles                                       $4650 or Equity Value': Vehicles Consider Greater of Fair Market Value Over $4650 or Equity Value
+      ' Unlicensed Vehicles, including Recreational Vehicles -   Count Equity Value – No Fair Market Value': Unlicensed Vehicles, including Recreational Vehicles -
+      '  If Not Used as Home': If Not Used as Home Count Equity Value – No Fair Market Value
+      '      All Vehicles if the owner is receiving SSI or TANF; or if        Code “N”': All Vehicles if the owner is receiving SSI or TANF; or if
+      '    household is categorically eligible': household is categorically eligible Code “N”
+      '    Licensed Vehicle used to carry water or primary source of      Code “T”': Licensed Vehicle used to carry water or primary source of
+      '    heating fuel for home use': heating fuel for home use Code “T”
+      '    Licensed Vehicle if sale of the vehicle would result in less than  Code “C” or “E”': Licensed Vehicle if sale of the vehicle would result in less than
+      '    $1501': $1501 Code “C” or “E”
+      '    Licensed Vehicle used by minor child at least age 14 and     Code “E”': Licensed Vehicle used by minor child at least age 14 and
+      '    under age 18 if used by the child for employment or training': under age 18 if used by the child for employment or training Code “E”
+      ? '                                             Going rate up to $1,000 after other resources CC – Dependent Care Costs                                            have been explored and exhausted'
+      : CC – Dependent Care Costs Going rate up to $1,000 after other resources have been explored and exhausted
+      ? '                                           $25 each month the ABAWD completes CS – Workfare Allowance                                                 workfare'
+      : CS – Workfare Allowance $25 each month the ABAWD completes workfare
+      ? '                                                   Actual cost of fees and equipment rental up to JE – Job Related Education                                           $500 maximum'
+      : JE – Job Related Education Actual cost of fees and equipment rental up to $500 maximum
+      ? '                                                  Current state rate of $.42/mile, up to $350 TR – Transportation (including minor auto repairs)                                      maximum'
+      : TR – Transportation (including minor auto repairs) Current state rate of $.42/mile, up to $350 maximum
+      ? '                                ORFI SENDS                CALCULATING            LUMP  REPAYMENT  ALLOTMENT  TYPE OF CLAIM               DEMAND                THE AMOUNT            SUM  AGREEMENT  REDUCTION                               LETTER'
+      : TYPE OF CLAIM CALCULATING THE AMOUNT ORFI SENDS DEMAND LETTER LUMP SUM REPAYMENT AGREEMENT ALLOTMENT REDUCTION
+      ? '                                  Yes (but just   Agency Error     Go back 12                                             informational,        State will pay back the benefits   (caused by DSS)     months plus                                         not a demand                       discovery month                                                  for payment)'
+      : Agency Error (caused by DSS) Go back 12 months plus discovery month Yes (but just informational, not a demand for payment) State will pay back the benefits
+      ? '     Inadvertent                                                                             Automatic if no  Household Error                                                                            response to    (not deliberately     Go back 12                                                                demand letter     caused by        months plus      YES      YES      YES                                                                            ($10 or 10% of     household)       discovery month                                                                                   the allotment)'
+      : Inadvertent Household Error (not deliberately caused by household) Go back 12 months plus discovery month YES YES YES Automatic if no response to demand letter ($10 or 10% of the allotment)
+      '      Intentional                                                              Automatic if no': Intentional Program Violation (determined by court, administrative hearing, signed waiver/consent form) Go back 6 years plus discovery month YES YES YES Automatic if no response to demand letter ($20 or 20% of the entitlement)
+      ' Program Violation                                                         response to': ''
+      '    (determined by                                                  demand letter': ''
+      ' court, administrative  Go back 6 years                                        ($20 or 20% of': ''
+      '    hearing, signed      plus discovery      YES      YES      YES       the entitlement)': ''
+      '    waiver/consent        month': ''
+      '        form)': ''
+    heading_continuation_pattern: ^(?P<heading>(?!TYPE OF CLAIM)[A-Z(][A-Z0-9’&/(), ]+|or the Household Requests Actual Expenses be Budgeted)$
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Social Services
+    document_subtype: policy_manual
+    program: SNAP
+    federal_program: SNAP
+    extraction_granularity: pdf_section
+    source_discovery_group: us-sd/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: December 2026 (cover)
+    variant: edition-2026-12
+    canonical_citation_path: us-sd/manual/dss/snap-policy-procedure-manual
+    page_count: 344
+    effective_start: '2026-12-26'
+    expression_date_note: 'NOT printed: December 26, 2026 is the first day on which our own copy proves the words of the whole edition, and most rules are older. The cover prints only a month, and no State page that we have read gives a day. A day or month that a section prints for its own words counts for them, for example 10110 ''as of 10/1/2026'' (standard deductions), 8701.9 ''effective July 1, 2026'' (IRS mileage rate), 10211 ''eff 10/26'' (mileage and in-State lodging), 3330 ''effective 03/09/24'' (citizens of the Compacts of Free Association) and ''Effective January 1997'' (no credit for a quarter in which the individual received SNAP, TANF, Medicaid or SSI), 13232 ''eff 01/2027'' (see the caveat)'
+    page_numbers_note: page_start and page_end count the file's pages; the printed number is one lower
+    left_out: 'pages 1 to 19 (cover, contents), sections 1600 and 1610 on filing case papers (page 30), page numbers, chapter titles, drawn lines, a ''3.'' under a box on page 317, and ten pictures of the State''s computer screen, whose amounts are old examples: page 67 (3840, what ''The edit is as follows:'' announces: ''SNAP: 01/27 PLEASE NOTE: SNAP RECIPIENT TURNING 18''), pages 228 to 230 (11600, six), page 283 (16200, two: ''SCHEDULED-HAND ISSUE'' and ''HAND ISSUANCE'') and page 290 (17800, the example itself: ''NOTICE TEXT: GROSS INCOME''; the word ''Example:'' in the row belongs to it)'
+    caveat: 'As printed, slips too: 10110''s example says $209 for three people, the list $217; 4250''s 8 percent gives $24, USDA''s minimum is $25; 10210 and 10300 say ''over age 60'', 9010 ''60 or over''; 9510 says ''less than $1500 or less'', 9540 ''less than $1501''. The headings of 8701.9 and 9540 lie under a box on pages 161 and 183; the table of contents has them. 9720''s example ends ''$850 = Three Month Disqualification Period'' after $100 and one month. 11311''s heading ''Example: Lump Sum Bonus – Counted in Month Received'' has a full stop too many in the row (''Lump Sum. Bonus''). 13232''s minimum wage of $12.30 is marked ''(eff 01/2027)'', so it isn''t in force in December 2026. Cells run into each other in the tables of 2200, 3330, 7320, 8702.2, 9400, 11500, 14213, 16200, 17412 and 21330: read those on the page, not in the row. The same holds for a part of three more: in 3353 (pages 55 and 56) the heads are mixed: each line of the page has up to three groups of ''Year'', ''Quarterly
+      Amount $'' and ''4 Quarters $''; in 9510 (page 182) ''SSI or TANF Individual – Categorical Eligible Household'' has the status ''Totally Exempt''; in 9540 (page 183) ''Licensed Vehicle is income producing or required for employment'' has ''Code “I”''. 11500 (page 227, the whole table is in the run note): each X stands under Yes or No for four groups. Torn in the row are the table''s first cell (which TANF reductions and recoupments are added back automatically, which by hand) and the heads of the groups: (1) SSN Disq. Members, excluded ABAWDS, FDPIR IPV Carryover Disq. or Disq. for non-coop with DCS; (2) Ineligible Aliens; (3) Individuals excluded for Work Reg, IPV, Quit/Rdc Hr, Duplicate Benefits, Fleeing Felon, Parole, Probation, Trafficking, BIA carryover, or TANF/Tribal TANF carryover for 100%/ IPV/ Quit; (4) Non-Household Members: Live-In Attendant, Roomer, Ineligible Student, Individuals not purchasing, preparing and consuming food with HH. Every X is under No, except two lines
+      under ''If Elderly/Disabled Person Entitles household to:'': ''c. Medical Deduction'', Yes for group 3, and ''d. Uncapped Shelter'', Yes for groups 1 to 3. From ''Income Counts'' on, the X is the No of group 4; group 3 has ''Budget Full Amount'', groups 1 and 2 ''Prorate Among HH'' (shelter: ''except SUA''), but for child support group 2 has ''Budget Full Amount''; each expense line holds only in the case that its own label names (for shelter, that the member ''is Billed and Pays the Entire Bill''). 21330 (page 338): ''Countable Card?'' is Yes for Previous Card Lost, Previous Card Damaged, Previous Card Stolen and Other – Countable; No for New Applicant, Re-Applicant, Agency Error, Optional Security Households, Cardholder Deceased and Other – Non-countable. Left out: pages 1 to 19 (cover, contents), sections 1600 and 1610 on filing case papers (page 30), page numbers, chapter titles, drawn lines, a ''3.'' under a box on page 317, and ten pictures of the State''s computer screen, whose
+      amounts are old examples: page 67 (3840, what ''The edit is as follows:'' announces: ''SNAP: 01/27 PLEASE NOTE: SNAP RECIPIENT TURNING 18''), pages 228 to 230 (11600, six), page 283 (16200, two: ''SCHEDULED-HAND ISSUE'' and ''HAND ISSUANCE'') and page 290 (17800, the example itself: ''NOTICE TEXT: GROSS INCOME''; the word ''Example:'' in the row belongs to it)'
+    source_sha256: 7a3c2629e073c84172a0daecc302b95b172487b9943360e7dcd4135bd2b22c76

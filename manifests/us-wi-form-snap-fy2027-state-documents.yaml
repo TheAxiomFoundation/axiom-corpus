@@ -1,0 +1,67 @@
+version: 2026-12-26-snap-fy2027-state-documents
+# The State's handbook orders the use of this form for the regular SNAP rules: us-wi/manual/dhs/foodshare/handbook/release-26-01/page-197.
+documents:
+- source_id: us-wi-dhs-f-16033-2023-10
+  jurisdiction: us-wi
+  document_class: form
+  citation_path: us-wi/form/dhs/foodshare/f-16033
+  title: "F-16033, FoodShare Worksheet (10/2023)"
+  source_url: https://www.dhs.wisconsin.gov/forms/f1/f16033.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2023-10-20'
+  local_path: ../data/corpus/sources/us-wi/form/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-f-16033-2023-10.pdf
+  extraction:
+    # A row for each part of the form: the worksheet, which goes on over the page end, and the three tables. Each line of the form is a paragraph.
+    segmentation: labeled_sections
+    # Printed line by printed line: in the file, the table at the foot of page 2 comes before lines 18 to 33.
+    sort_text: true
+    section_heading_pattern: '^(?P<label>FOODSHARE WORKSHEET|Total Countable Assets Table|Total Medical Expense Table|Total Shelter Expense Table)$'
+    # The path has the short name, the row keeps the printed heading.
+    section_citation_suffix_replacements:
+      FOODSHARE WORKSHEET: worksheet
+      Total Countable Assets Table: total-countable-assets-table
+      Total Medical Expense Table: total-medical-expense-table
+      Total Shelter Expense Table: total-shelter-expense-table
+    paragraph_start_pattern: "^(Instructions:$|[1-5]\\. |Case Name |MONTH AND YEAR$|Elderly, Blind, or Disabled|Overpayment$|Regular SNAP$|LINE NUMBER|\\d{1,2} (ENTER|SUBTRACT|TOTAL) |TEST |Type of |Cash$|Checking |Savings |Other: |Total (Countable Assets|Medical Expense|Shelter Expense)$|Prescriptions$|Medical bills$|Copayment$|Insurance |Appropriate Utility|Rent$|Mobile Home |Home Mortgage |Second Mortgage$|Condo Fees$|Property Taxes |Special Assessments$)"
+    # The heads of pages 2 and 3, and the button.
+    drop_lines:
+    - FOODSHARE WORKSHEET F-16033 NOD
+    - Page 2
+    - Page 3
+    - Reset Form
+    text_replacements:
+      # Where a line of the form has two printed lines, its number and word stand at half height, between them. These entries put number and word
+      # back at the beginning of lines 1, 7, 10, 13 and 23, and the head of the medical table in order; the last four take out the empty boxes
+      # and "$" signs of the three money columns. The words come from pictures of the pages. Blanks and order count.
+      "Total Countable Assets (FSH 4.4.1) ": "1 ENTER Total Countable Assets (FSH 4.4.1) "
+      "1    ENTER        (Total from the": "(Total from the"
+      "Gross Employment Earnings (line 3": "7 TOTAL Gross Employment Earnings (line 3"
+      "$ 7    TOTAL ": " "
+      "Countable Gross Income (line 7": "10 TOTAL Countable Gross Income (line 7"
+      "$10    TOTAL ": " "
+      "Medical Expense Total from": "13 ENTER Medical Expense Total from"
+      "$13    ENTER ": " "
+      "Excess Shelter/Utility Deduction (line 21": "23 SUBTRACT Excess Shelter/Utility Deduction (line 21"
+      "$23   SUBTRACT ": " "
+      "Name of person(s) with medicalType of Medical Expense ": "Type of Medical Expense Name of person(s) with medical expense "
+      "Amount                             expense": "Amount"
+      "YES   NO": ""
+      "Pass     Fail": ""
+      "$ ": ""
+      "  $": ""
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services, Division of Medicaid Services
+    program: SNAP (FoodShare)
+    contains_snap_policy: true
+    source_discovery_group: us-wi/form
+    discovered_via: manual-review; plan of December 26, 2026 for the October 2026 captures
+    document_subtype: worksheet
+    form_number: F-16033
+    edition: F-16033 (10/2023)
+    effective_start: '2023-10-20'
+    expression_date_note: "The form prints no start day, only its month, \"F-16033 (10/2023)\". October 20, 2023 is the day that the State itself gives: its forms library lists \"F-16033 FoodShare Worksheet (PDF)\" with the \"Release date\" 10/20/2023 (https://www.dhs.wisconsin.gov/library/collection/f-16033, seen December 26, 2026)"
+    source_sha256: a237e9b2c62707bf82b07ec640608d7b442581d1428a08f99ad3e0d53722fedb
+    left_out: "the head of page 1 (\"STATE OF WISCONSIN DEPARTMENT OF HEALTH SERVICES\", \"Division of Medicaid Services\", \"F-16033 (10/2023)\", \"NOD\"), the heads of pages 2 and 3, the button \"Reset Form\", in the three columns for amounts the empty \"$\" signs and the boxes YES / NO and Pass / Fail, and the labels of the fill-in fields, which the print doesn't show"
+    caveat: "As printed. The numbers before ENTER, SUBTRACT and TOTAL are the numbers of the form's lines (the three TEST lines have none), and \"line 20\" and the like refer to them; they are not amounts. The words MONTH AND YEAR to Regular SNAP and NUMBER IN GROUP are the heads of rows to fill in, LINE is the head of the first column. Slips of the form: two lines have the number 29, first \"30% of Adjusted Net Income\", then \"Monthly Allotment\". Instruction 4 says \"For line 21\", but line 21 is the shelter expense; what it says is what line 26 does. Line 26 calls the homeless shelter deduction \"the greater of 24 or 25\", while instruction 5 takes the greatest of line 23 (or 24 if non-EBD and line 23 is greater than line 24) or line 25. The fill-in fields have labels that the print doesn't show. Where they differ from the print, the print counts: for line 28 the three labels name FSH 8.1.2, the print FSH 8.1.1. Others differ too, such as \"Total Shelter and Utility Expense\" (the total of the shelter table), \"Monthly Allotmement\" (the second line 29) and \"Actual Allotment Issues\" (line 33). Line 1 opens a bracket that it doesn't close. The form doesn't say who is free of the gross test, and it doesn't mention the minimum allotment or a lowest first payment; the handbook does (4.2.2, 7.1.1.1 and 7.1.1.4). Left out: the head of page 1 (\"STATE OF WISCONSIN DEPARTMENT OF HEALTH SERVICES\", \"Division of Medicaid Services\", \"F-16033 (10/2023)\", \"NOD\"), the heads of pages 2 and 3, the button \"Reset Form\", in the columns to fill in, all of them empty, the \"$\" signs, the boxes YES / NO (Elderly, Blind, or Disabled; Overpayment; Regular SNAP) and the boxes Pass / Fail (asset, gross and net test), and the labels of the fill-in fields"

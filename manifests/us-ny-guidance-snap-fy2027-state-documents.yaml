@@ -1,0 +1,83 @@
+version: 2026-12-27-snap-fy2027-state-documents
+# LDSS-5006 is one page. The file draws its last table inside the paragraph on hearings, so the page is read as two documents from the same PDF, each word in one of them.
+# No field "amends" here: the encoder takes a text with it for an amending act, and this notice prints the amounts in full.
+documents:
+- source_id: us-ny-otda-ldss-5006-2026-10
+  jurisdiction: us-ny
+  document_class: guidance
+  citation_path: us-ny/guidance/otda/ldss-5006/2026-10
+  title: "LDSS-5006 Rev. (10/26), Notice to all SNAP Recipients (New York State)"
+  source_url: https://onondaga.gov/dss/wp-content/uploads/sites/210/2026/09/26DC045-Attachment-1-LDSS-5006.pdf
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/official-documents/us-ny-otda-ldss-5006-2026-10.pdf
+  extraction:
+    # One row for each printed heading, up to "Reporting Rules". The reader itself puts each amount beside its label.
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      stop_at_pattern: '^Reporting Rules:'
+    ruled_table_rows: [1]
+    section_heading_pattern: '^(?P<body>(?P<label>Notice to all SNAP Recipients|Standard Utility Allowance|Maximum Allotment by Household Size) ?(?P<heading>October 1, 2026)?)$'
+    section_citation_suffix_replacements:
+      Notice to all SNAP Recipients: notice-to-all-snap-recipients
+      Standard Utility Allowance: standard-utility-allowance
+      Maximum Allotment by Household Size: maximum-allotment-by-household-size
+    paragraph_start_pattern: '^(•|Important!|Beginning October|\(Note:|These changes may affect|For household sizes|The minimum SNAP)'
+  metadata: &notice
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance
+    program: SNAP
+    document_subtype: notice_to_recipients
+    form_number: LDSS-5006
+    edition: LDSS-5006 Rev. (10/26)
+    source_discovery_group: us-ny/guidance
+    discovered_via: manual-review; search of December 27, 2026 (UTC) for an official copy outside the State's site
+    index_url: https://onondaga.gov/dss/snap/
+    origin_note: "The paper is the State's own: a notice of the New York State Office of Temporary and Disability Assistance (OTDA) under its number LDSS-5006, with that office as author in the file's properties. The copy comes from the site of Onondaga County, whose department of social services links to it; the State's site cuts off automated readers. That it is Attachment 1 of 26DC045 stands only in the file name on the county's site, 26DC045-Attachment-1-LDSS-5006.pdf: the page doesn't print that number. We read it as the number of the State's message GIS 26DC045, which is not held"
+    saved_copy_note: "The file has no digital signature, and the county could replace it. This copy was saved from source_url at 00:18:34 UTC on the day in source_as_of, 166,086 bytes, with the SHA-256 in source_sha256. If the State's own file ever comes, compare it with that"
+    comparison_note: "All seven utility allowances from October 1, 2026 were compared with the New York State Register of October 21, 2026, I.D. No. TDA-42-26-00001-EP (us-ny/rulemaking/dos/state-register/2026-10-21/tda-42-26-00001-ep): equal. They are, for New York City, Nassau and Suffolk, and the rest of the State, $1,100, $1,023 and $908 for heating and air conditioning, $434, $402 and $368 for basic utilities, and $33 for a phone in the whole State. The old amounts on the page are the ones in brackets there"
+    effective_start: '2026-10-01'
+    fiscal_year: '2027'
+    source_last_modified: '2026-09-22'
+    source_sha256: caad7add613079a678161ced11a482b3d273618ab0b6366292319a68214ca9ec
+    left_out: "the page head \"LDSS-5006 Rev. (10/26)\", the only words of the page that no row has"
+    effective_start_note: "Each of the three parts prints the day: \"Beginning October 1, 2026, some items used to figure the amount of SNAP benefits a household gets will change\", \"Standard Utility Allowance October 1, 2026\", \"Maximum Allotment by Household Size October 1, 2026\""
+    caveat: "The one page is split into two documents from the same file, because the file draws the table of income limits inside the paragraph on hearings: read as one document, the limits would stand in that paragraph or the heads of the utility table would be mixed up. Every printed word but the page head stands in exactly one of the two. This is the first part, as printed, in three rows by the printed headings; the other part, from \"Reporting Rules\" on, stands in us-ny/guidance/otda/ldss-5006/2026-10-reporting-and-hearings. The page head \"LDSS-5006 Rev. (10/26)\" is left out. \"SUA\" stands for Standard Utility Allowance. In the table of utility allowances each line has the kind of allowance and then six amounts in the order of the column heads: NYC (New York City) old and new, Nassau/Suffolk old and new, rest of the State old and new. The new amounts count from October 1, 2026. The page prints no day for the old ones: they are the amounts from October 1, 2025 to September 30, 2026, by the State Register of October 21, 2026, which has them in brackets beside \"October 1, [2025] 2026\". \"$1023\" is printed without a comma. The paragraph \"These changes may affect ...\" has no heading of its own and speaks of all changes; it stands where it is printed, below the utility table. The notice doesn't say which household gets which allowance; that stands in 18 NYCRR 387.12(f)(3)(v). It doesn't say either that the utility amounts rest on an emergency rule that expires on December 29, 2026 (same Register)"
+- source_id: us-ny-otda-ldss-5006-2026-10-reporting-and-hearings
+  jurisdiction: us-ny
+  document_class: guidance
+  citation_path: us-ny/guidance/otda/ldss-5006/2026-10-reporting-and-hearings
+  title: "LDSS-5006 Rev. (10/26), Notice to all SNAP Recipients (New York State): the part from \"Reporting Rules\" on"
+  source_url: https://onondaga.gov/dss/wp-content/uploads/sites/210/2026/09/26DC045-Attachment-1-LDSS-5006.pdf
+  source_format: pdf
+  source_as_of: '2026-12-27'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-ny/guidance/2026-12-27-snap-fy2027-state-documents/official-documents/us-ny-otda-ldss-5006-2026-10-reporting-and-hearings.pdf
+  extraction:
+    # The file draws the table of income limits after the paragraph on hearings, so this part is read in the printed order of the lines.
+    segmentation: labeled_sections
+    sort_text: true
+    page_windows:
+    - start_page: 1
+      end_page: 1
+      start_at_pattern: '^Reporting Rules:'
+    section_heading_pattern: '^(?P<body>(?P<label>Reporting Rules|The change to your SNAP benefits|Legal Assistance)(?::| is a federally mandated).*)$'
+    section_citation_suffix_replacements:
+      Reporting Rules: reporting-rules
+      The change to your SNAP benefits: fair-hearing
+      Legal Assistance: legal-assistance
+    paragraph_start_pattern: '^(See Chart below:|Report Household Gross|Household Size|Report if Gross)'
+    # The label is printed on three lines beside the first line of amounts: its second and third line are put behind the first. Two amounts stand without a space in the file, in two cells on the page.
+    text_replacements:
+      Report if Gross: 'Report if Gross Household Income Exceeds:'
+      $2,960$3,575: $2,960 $3,575
+    drop_lines:
+    - Household
+    - 'Income Exceeds:'
+  metadata:
+    <<: *notice
+    effective_start_note: "The page is marked \"Rev. (10/26)\" and names October 1, 2026 as the day of its amounts: \"Beginning October 1, 2026\" (first row of us-ny/guidance/otda/ldss-5006/2026-10) and, in the part on reporting, \"as of October 1, 2026\". The parts on fair hearings and on legal help print no day of their own and take that day"
+    caveat: "The one page is split into two documents from the same file, because the file draws the table of income limits inside the paragraph on hearings: read as one document, the limits would stand in that paragraph or the heads of the utility table would be mixed up. Every printed word but the page head stands in exactly one of the two. This is the second part, as printed, in three rows; the first part stands in us-ny/guidance/otda/ldss-5006/2026-10. The page head \"LDSS-5006 Rev. (10/26)\" is left out. The part on fair hearings has no printed heading; its path name, fair-hearing, is ours. The table of income limits is on two lines: the household sizes 1 to 10, and \"Report if Gross Household Income Exceeds:\" with the amount for each. The page gives no amount for more than 10 people. The label is printed on three lines and is put together here. \"473- 6735\" is one number, (518) 473-6735, printed over a line end. \"this reduction\" is printed so, although the notice says that a benefit may also go up"

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "policy",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/policy/2026-12-26-snap-fy2027-state-documents.json", "sha256": "0b83b0c66d1559c291aae5fb386f3cdedda43ed61ff551d2147e98ae79e0d46e", "size": 336},
+    {"path": "data/corpus/inventory/us-ct/policy/2026-12-26-snap-fy2027-state-documents.json", "sha256": "75998d2087f25a3a1950edd07702809df17a5550a619997255da9bcf4b5ee9e5", "size": 8401},
+    {"path": "data/corpus/provisions/us-ct/policy/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "64d5ed680ca8c90ec397d54fb2f23b6744110e9d7f7439b74ac85b3fd0f8f094", "size": 13707},
+    {"path": "data/corpus/sources/us-ct/policy/2026-12-26-snap-fy2027-state-documents/official-documents/us-ct-dss-program-standards-chart-2026-10-01.pdf", "sha256": "a69fe5831c70ed0ef67dbcf41875f39157a7f15fa034f1293b05adc61e8970dd", "size": 384361},
+    {"path": "data/corpus/sources/us-ct/policy/2026-12-26-snap-fy2027-state-documents/provenance/us-ct-dss-program-standards-chart-2026-10-01.json", "sha256": "9adb04c6c0acece69a02a5b4e1380a946f5db3276271c3a5c3124f40ea9ca209", "size": 722}
+  ]
+}

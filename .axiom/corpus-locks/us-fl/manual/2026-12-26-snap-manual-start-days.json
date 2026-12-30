@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-manual-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/manual/2026-12-26-snap-manual-start-days.json", "sha256": "3baa2383a89c3a4fa760720d122e15421f31f20709d25799218791575212512d", "size": 331},
+    {"path": "data/corpus/inventory/us-fl/manual/2026-12-26-snap-manual-start-days.json", "sha256": "2299afac233d29779c4135882b7c9a6dd2e10bded0ff829a5334391daabc638e", "size": 31877},
+    {"path": "data/corpus/provisions/us-fl/manual/2026-12-26-snap-manual-start-days.jsonl", "sha256": "5addfc16559d7b9ffc63baa347de702e7f3ad1d4ed5fc69e024664f66695553b", "size": 46250},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/official-documents/fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05.json", "sha256": "e684dacef53cf919f9dea721c3ada413ca594403600dd7afa79097123cccf74d", "size": 5390},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/official-documents/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05.json", "sha256": "f805ce731a21db2f57dd6adc24bf8b2efe192f58355120dbb4c838ed1c88b8de", "size": 7358},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/official-documents/fl-dcf-ess-600-600-application-processing--edition-2026-05.json", "sha256": "39eb5a5b917472570220499ceddcc03874341d7cbb830af74cd6184f0da4e2ac", "size": 9066},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/provenance/fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05.json", "sha256": "398594e6d0a9da4d482891c21ec2339e20c6e6652951dfd1768159bbadd7d9f8", "size": 1628},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/provenance/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05.json", "sha256": "c69c53f8e883bd8904a49f9d16dd6c5a752d505402f0aa4044e061f633eb629e", "size": 1788},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/provenance/fl-dcf-ess-600-600-application-processing--edition-2026-05.json", "sha256": "d4ff73695329b7ce44e924f7be9c765bfd1f6a69b91afb5704f65167520f457b", "size": 1791}
+  ]
+}

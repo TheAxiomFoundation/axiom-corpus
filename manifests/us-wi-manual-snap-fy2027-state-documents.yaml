@@ -1,0 +1,92 @@
+version: 2026-12-26-snap-fy2027-state-documents
+documents:
+- source_id: us-wi-dhs-foodshare-handbook-26-02-4-6-7
+  jurisdiction: us-wi
+  document_class: manual
+  citation_path: us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7
+  title: "FoodShare Wisconsin Policy Handbook, 4.6.7 Shelter and Utility Deduction (Release 26-02)"
+  source_url: https://www.emhandbooks.wisconsin.gov/fsh/history/26-02/26-02_4.6.7.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-foodshare-handbook-26-02-4-6-7.html
+  extraction:
+    # A row for each of the page's own numbers, and one for the release line.
+    segmentation: labeled_sections
+    html_content_selector: body
+    html_drop_selectors:
+    - '#rh-topic-header'
+    # The list of links to the six headings, which repeats them.
+    - .minitoc
+    # Explanations of marked words, which open on a click; in the text they would run into the sentence. They are the document below.
+    - .expanding-content
+    section_heading_pattern: '^(?=(?P<label>4\.6\.7\.\d|This page last updated)(?: |$))(?=(?P<body>This page last updated.*)?)(?P<heading>4\.6\.7\.\d \S.*|This page last updated in Release Number: [\d-]+)'
+    section_label_replacements:
+      4.6.7.1: 4-6-7-1
+      4.6.7.2: 4-6-7-2
+      4.6.7.3: 4-6-7-3
+      4.6.7.4: 4-6-7-4
+      4.6.7.5: 4-6-7-5
+      4.6.7.6: 4-6-7-6
+      This page last updated: release-line
+    # The notice of the site at the foot.
+    stop_text_pattern: '^Notice: The content within this manual'
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services, Division of Medicaid Services
+    program: SNAP (FoodShare)
+    contains_snap_policy: true
+    source_discovery_group: us-wi/manual
+    discovered_via: manual-review:state-snap-manuals
+    document_subtype: handbook_section
+    release: 26-02
+    source_document_release_date: '2026-08-12'
+    edition: Release 26-02
+    effective_start: '2026-04-01'
+    effective_start_note: "Printed at the foot of the page, for the whole page: \"This page last updated in Release Number: 26-02 Release Date: 08/12/2026 Effective Date: 04/01/2026\". That line is the row release-line"
+    source_sha256: c1689312d2099dda488fb4d1a6b2fe6f376edab1cc7035526dd3e6237cd1b954
+    held_edition_note: "Pages 260 to 265 of Release 26-01 (us-wi/manual/dhs/foodshare/handbook/release-26-01) hold an older text of this section. Page 265 prints for it \"Release Number: 25-03 Release Date: 12/10/2025 Effective Date: 12/10/2025\"; the stored rows have the day of the whole release, April 15, 2026. In that text a WHEAP or LIHEAP payment over $20 gives the HSUA to every food unit, without the condition that it is an EBD food unit. Where the two differ, the text of Release 26-02 is the later one, although April 1, 2026 is before the row day of those pages"
+    left_out: "the site's bar (\"FoodShare Wisconsin Policy Handbook\", \"Click here to see this page in full context\"), the head of the page (\"State of Wisconsin Department of Health Services HISTORY\", \"The policy on this page is from a previous version of the handbook.\", \"26-02 Version of 4.6.7 Shelter and Utility Deduction\"), the list of links to the six headings, the explanations of marked words that open on a click (Disregard, HUD, FMHA, child, WHEAP, LIHEAP, Homeless), which are rows of their own under us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7/definitions, and the site's notice with the publication number P-16001 at the foot"
+    caveat: "As printed, one row for each number of the page. This is the State's own copy of a former text: the page says \"The policy on this page is from a previous version of the handbook.\" The next text is that of Release 26-03, with the effective date December 6, 2026; it adds homeowners' association fees to the condominium line of 4.6.7.2. The numbers of the two lists (ten shelter expenses in 4.6.7.2, seven allowances in 4.6.7.3) and the bullets of the two lists in 4.6.7.4 (three items each) are drawn by the browser and don't stand in the text; the items have the printed order. In 4.6.7.3 the first paragraph gives the HSUA for energy aid only to EBD food units, and example 3 follows it; under \"Special Situations\" the sentence \"If WHEAP was received in the current or past 12 months; the food unit is entitled to the full HSUA regardless of current utility obligations.\" stands without that condition, and so does example 5. The section counts a separate charge for air conditioning as electricity (EUA or LUA), not as heating or cooling. The section gives no amounts for the allowances; it refers to section 8.1.3. After a linked section name the text has a space that the page doesn't have (\"Section 8.1.3 Deductions )\"). Example 10 prints an allotment of October 1, 2022 ($281). Slip: \"Shirley is disabled and in lives a private\". Left out: the site's head, the list of links to the six headings, the site's notice at the foot, and the State's explanations of seven marked words, which open on a click: Disregard, HUD, FMHA and child (4.6.7.2), WHEAP and LIHEAP (4.6.7.3), Homeless (4.6.7.6). They are rows of their own under us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7/definitions"
+- source_id: us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions
+  jurisdiction: us-wi
+  document_class: manual
+  citation_path: us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7/definitions
+  title: "FoodShare Wisconsin Policy Handbook, 4.6.7 Shelter and Utility Deduction (Release 26-02), explanations of marked words"
+  source_url: https://www.emhandbooks.wisconsin.gov/fsh/history/26-02/26-02_4.6.7.htm
+  source_format: html
+  source_as_of: '2026-12-26'
+  expression_date: '2026-04-01'
+  local_path: ../data/corpus/sources/us-wi/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-foodshare-handbook-26-02-4-6-7-definitions.html
+  extraction:
+    # The same saved page as above, of which only the marked words and their explanations are read: a row for each word, with the word as its heading.
+    segmentation: labeled_sections
+    html_content_selector: body
+    html_text_selector: .glossterm, .expanding-content
+    # The explanation of Homeless begins with the word itself ("HomelessAn individual who"), so there the word is the heading and its mark isn't read.
+    html_drop_selectors:
+    - a[data-target="glossary6"]
+    section_heading_pattern: '^(?P<heading>(?P<label>Disregard|HUD|FMHA|child|WHEAP|LIHEAP|Homeless(?=An individual who)))(?P<body>An individual who .*)?$'
+    section_label_replacements:
+      Disregard: disregard
+      HUD: hud
+      FMHA: fmha
+      WHEAP: wheap
+      LIHEAP: liheap
+      Homeless: homeless
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services, Division of Medicaid Services
+    program: SNAP (FoodShare)
+    contains_snap_policy: true
+    source_discovery_group: us-wi/manual
+    discovered_via: manual-review:state-snap-manuals
+    document_subtype: handbook_section
+    release: 26-02
+    source_document_release_date: '2026-08-12'
+    edition: Release 26-02
+    effective_start: '2026-04-01'
+    effective_start_note: "Printed at the foot of the page, for the whole page: \"This page last updated in Release Number: 26-02 Release Date: 08/12/2026 Effective Date: 04/01/2026\". That line is the row us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7/release-line"
+    source_sha256: c1689312d2099dda488fb4d1a6b2fe6f376edab1cc7035526dd3e6237cd1b954
+    left_out: "all other text of the page; it is in the rows of us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7, whose left_out names what is in no row"
+    caveat: "As in the saved page, one row for each marked word; the heading is the word. On the page the word is a link, and its explanation opens on a click. Marked are Disregard, HUD, FMHA and child in 4.6.7.2, WHEAP and LIHEAP in 4.6.7.3, Homeless in 4.6.7.6. The path name definitions is ours. This is the State's own copy of a former text; the head of the page, which is in no row, says so. Slips: \"residenceor\" is one word in the State's file, and there the word Homeless runs into its explanation (\"HomelessAn individual\"); here it is the heading. Left out: all other text of the page; it is in the rows of us-wi/manual/dhs/foodshare/handbook/release-26-02/4-6-7, whose left_out names what is in no row"
