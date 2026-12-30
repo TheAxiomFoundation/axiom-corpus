@@ -10,7 +10,8 @@ manual's change list, Georgia's the day of the capture and Connecticut's the day
 
 ## Source
 
-Nothing was downloaded. The dates come from the rows of the locked scopes.
+No file was downloaded or stored. The dates come from the rows of the locked scopes. Georgia's public pages were read on
+December 29, 2026, to compare their text with the rows.
 
 ## Scopes
 
@@ -19,9 +20,9 @@ predecessors.
 
 | Scope | Rows | Rows with a new date |
 | --- | ---: | ---: |
-| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 673 |
-| `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 466 |
-| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 542 |
+| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 668 |
+| `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 405 |
+| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 538 |
 
 A dated row has the day in `expression_date` and in `metadata.manual_effective_date`, with the kind
 `section-effective`. `metadata.section_date_text` holds the printed line and `metadata.section_date_citation_path`
@@ -40,7 +41,7 @@ hold the printed month, 2024-07.
 **Connecticut.** The manual has items, sections and sub-sections, one file each. Its page "Navigation" says: "Last
 Update contains the most recent Source # and Effective Date of the update to the Item." So the day of an item goes to
 the files under it too, down to a file with a "Last Update" of its own. The tree is the one of the site's table of
-contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (443 rows), and
+contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (441 rows), and
 has the words of "Navigation" in `metadata.section_date_basis`, so these rows can be found and taken out.
 
 ## A table with another day than its page
@@ -60,6 +61,26 @@ the day of its page, and leave the amounts to the row of page 3100, with its own
 a scope of its own. Two things to settle there: `500householdcomp` block 18 states a different amount in its text than
 in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 
+## Texts that ended
+
+A start day on a row says that its text holds from that day on. A row can't state its end, so a row whose text ended gets
+no day, and keeps what its predecessor has (`ENDED`, 70 rows):
+
+- **Vermont, 5 rows.** Sections 1300.4.4, 1300.4.4.3, 1300.7 and 1500.10 (`13003squvttimelimbene` blocks 10, 9 and 16,
+  `1500-resources` block 65) changed on October 1, 2026. Section 1500.2 changed too; its row has no day because of its
+  table. `1700-deductions` block 49 has the utility allowances of October 1, 2025; those of October 1, 2026, are on the
+  stored page `3100-tables--edition-2026-10`.
+- **Georgia, 61 rows of 11 pages.** The State's pages now have another text there and print "Effective Date: June 2026", page
+  3025 "June 15, 2026". The capture is of May 27, 2026. In 61 more rows the text differs too, but they have no new
+  day for another reason. Three rows (3215 block 4, 3225 block 5, 3230 block 4) lack only the labels "Step 1", "Step 2" of
+  the page, so they have their day.
+- **Connecticut, 4 rows.** They state the resource limit of $4,500, which is $4,750 since October 1, 2026:
+  `mandatoryreportingrequirements` block 1, `periodicreportformprf` block 2, `elderlysimplifiedapplicationproj` block 9
+  and an example in `assets2` block 7.
+
+Vermont's site (robots.txt) and Connecticut's (it refuses the request) don't allow a scripted read, so their pages weren't
+compared. More of their texts can have ended since July 2026.
+
 ## Rows without a new date
 
 | Reason | Vermont | Georgia | Connecticut |
@@ -67,6 +88,7 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 | The row of a page, without a text | 32 | 100 | 279 |
 | A landed rulespec-us module cites the row, or the row of its page | 77 | 55 | 54 |
 | An encoded module that waits for its signature cites the row (`ENCODED`) | 6 | 0 | 0 |
+| The text of the row ended (`ENDED`) | 5 | 61 | 4 |
 | The row repeats a table of another day | 10 | 0 | 0 |
 | The page prints a month, and an amount | 0 | 271 | 0 |
 | The row prints an effective day of its own | 2 | 11 | 1 |
@@ -94,7 +116,7 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 - Georgia's scope holds the source file of page 3000 only, so the other pages can't be compared with a stored file. A
   test compares Vermont's and Connecticut's lines with theirs.
 - The search for repeated tables skips single amounts and tables of other pages than Vermont's 3100.
-- The texts are those of the captures of May and July 2026. No later page was compared.
+- The texts are those of the captures of May and July 2026. Only Georgia's were compared with later pages.
 
 ## What a release has to do
 

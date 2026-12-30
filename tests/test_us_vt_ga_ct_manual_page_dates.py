@@ -20,6 +20,7 @@ from scripts.repro.us_vt_ga_ct_manual_page_dates import (
     CT_BASIS,
     CT_BASIS_ROW,
     ENCODED,
+    ENDED,
     GA,
     LANDED,
     MANUALS,
@@ -91,7 +92,7 @@ def test_the_build_gives_the_signed_scope(base: Path, manual: Manual) -> None:
     assert built == signed
 
 
-@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (673, 466, 542), strict=True), ids=IDS)
+@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (668, 405, 538), strict=True), ids=IDS)
 def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
     fields = {
         "expression_date_kind",
@@ -132,7 +133,7 @@ def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
                 for name in fields:
                     record["metadata"].pop(name, None)
             assert new == old
-            assert path not in LANDED | ENCODED
+            assert path not in LANDED | ENCODED | ENDED
             assert before[path].get("parent_citation_path", TABLES) not in LANDED
         assert changed == count
 
@@ -297,7 +298,7 @@ def test_an_inherited_date_is_marked(base: Path) -> None:
             rows[data["section_date_basis_citation_path"]]["body"].strip()
             == (data["section_date_basis"])
         )
-    assert marked == 443
+    assert marked == 441
 
 
 def test_vermonts_editions_are_revisions(base: Path) -> None:
@@ -417,6 +418,15 @@ def test_rows_whose_module_waits_for_a_signature_are_held() -> None:
     row = {"citation_path": f"{page}/block-12", "parent_citation_path": page, "body": "Training"}
     assert held(row, fields, []) == "encoded, waits for a signature"
     assert held(row | {"citation_path": f"{page}/block-13"}, fields, []) is None
+
+
+def test_rows_whose_text_ended_are_held() -> None:
+    assert not ENDED & (LANDED | ENCODED)
+    fields = date_fields("manual_effective_date", "2026-02-01", "Effective Date: January 2026", "x")
+    page = f"{GA}/3105"
+    row = {"citation_path": f"{page}/block-16", "parent_citation_path": page, "body": "Interview"}
+    assert held(row, fields, []) == "the text ended"
+    assert held(row | {"citation_path": f"{page}/block-17"}, fields, []) is None
 
 
 def test_landed_rows_and_the_rows_under_a_landed_page_are_held() -> None:

@@ -34,6 +34,8 @@ These rows stay as they are:
 - a row with a landed RuleSpec module, and the rows under it if it is the row of a page,
   because a new date would refuse the module's signature;
 - the rows in ``ENCODED``, whose modules wait for a signature on these dates;
+- the rows in ``ENDED``: their text is out of force, and a start day alone would say that
+  it still holds;
 - a row that prints an effective day of its own, other than the page's, or a day in the
   month that its page prints without one, and the rows in ``OTHER_START``;
 - the pages in ``NO_DATE``.
@@ -123,6 +125,43 @@ ENCODED = frozenset(
         f"{VT}/800citnoncit/block-9",
         f"{VT}/900-students/block-12",
     }
+)
+# The blocks whose text ended before 2026-12-30, per page. No row says so itself.
+ENDED_BLOCKS: Mapping[str, Mapping[str, tuple[int, ...]]] = {
+    VT: {
+        # Sections 1300.4.4.3, 1300.4.4, 1300.7 and 1500.10 changed on October 1, 2026.
+        "13003squvttimelimbene": (9, 10, 16),
+        "1500-resources": (65,),
+        # The utility allowances of October 1, 2025.
+        "1700-deductions": (49,),
+    },
+    # Another text on the State's page, read on 2026-12-29. Its head says June 2026.
+    GA: {
+        "3025": tuple(range(1, 25)),
+        "3105": (1, 16, 30),
+        "3205": (1, 5),
+        "3335": (1, 3, 4),
+        "3350": (1, 5),
+        "3515": (1, 3, 4, 5, 6),
+        "3710": (1, 8, 12, 15, 19),
+        "3725": (1, 2, 10),
+        "3805": (1, 4, 5, 7, 9, 10, 11, 12, 14, 15, 17),
+        "appendix-e": (1,),
+        "appendix-f-forms-toc": (1, 2),
+    },
+    # The resource limit of $4,500, which is $4,750 since October 1, 2026.
+    CT: {
+        "assets2": (7,),
+        "elderlysimplifiedapplicationproj": (9,),
+        "mandatoryreportingrequirements": (1,),
+        "periodicreportformprf": (2,),
+    },
+}
+ENDED = frozenset(
+    f"{manual}/{page}/block-{number}"
+    for manual, pages in ENDED_BLOCKS.items()
+    for page, numbers in pages.items()
+    for number in numbers
 )
 # The blocks that a landed RuleSpec module cites, per page; 0 is the row of the page
 # (rulespec-us main c081164d7, 2026-12-29).
@@ -451,6 +490,8 @@ def held(row: Row, fields: Fields, tables: list[tuple[list[str], Fields]]) -> st
         return "landed"
     if row["citation_path"] in ENCODED:
         return "encoded, waits for a signature"
+    if row["citation_path"] in ENDED:
+        return "the text ended"
     if other_table(row, tables, day_of(fields)):
         return "repeats a table of another day"
     if row["citation_path"] in OTHER_START:
@@ -524,7 +565,7 @@ def build(
     def find_dates(original: list[Row]) -> dict[str, Fields]:
         missing = {
             path
-            for path in LANDED | ENCODED | OTHER_START.keys()
+            for path in LANDED | ENCODED | ENDED | OTHER_START.keys()
             if path.startswith(f"{manual.scope}/")
         } - {row["citation_path"] for row in original}
         _require(not missing, f"named rows that the scope doesn't have: {sorted(missing)}")
