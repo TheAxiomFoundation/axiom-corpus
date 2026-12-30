@@ -91,6 +91,7 @@ selector_digests:
   us-rulespec-2026-12-26-fourteen-states: bbe2637a023530458c6049b8f678f1f7e1dbbf87ba0b90f26734643988625f72
   us-rulespec-2026-12-26-january-2027: a24fb94cd6238225a01e7a74f32dd84b87a6746e7a4b48ea9b4a664454350d37
   us-rulespec-2026-12-30-snap-texts-and-dates: a283c1649156c25abeb0504f30e20b8fb61f7210574cc84c4af2402407d9ab62
+  us-rulespec-2026-12-31-tax-and-snap-texts: df293c020aea6b7263b1a607731f79befe93bb27bbfc04461097c36d6f9c5bc7
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -705,6 +706,11 @@ scopes:
           Pin release with federal tax texts part by part, recorded in
           docs/ingest-runs/2026-12-26-federal-tax-texts-release.md: this successor of
           us-rulespec-2026-12-26-fourteen-states doesn't touch this scope and keeps it for the same reason.
+      - selector: us-rulespec-2026-12-31-tax-and-snap-texts
+        reason: >-
+          Pin release with tax and SNAP texts part by part, recorded in
+          docs/ingest-runs/2026-12-31-tax-and-snap-texts-release.md: this successor of
+          us-rulespec-2026-12-30-snap-texts-and-dates doesn't touch this scope and keeps it for the same reason.
       - selector: us-rulespec-2026-12-30-snap-texts-and-dates
         reason: >-
           Pin release with SNAP texts and printed dates, recorded in
@@ -982,6 +988,11 @@ scopes:
           Pin release with federal tax texts part by part, recorded in
           docs/ingest-runs/2026-12-26-federal-tax-texts-release.md: this successor of
           us-rulespec-2026-12-26-fourteen-states doesn't touch this scope and keeps it for the same reason.
+      - selector: us-rulespec-2026-12-31-tax-and-snap-texts
+        reason: >-
+          Pin release with tax and SNAP texts part by part, recorded in
+          docs/ingest-runs/2026-12-31-tax-and-snap-texts-release.md: this successor of
+          us-rulespec-2026-12-30-snap-texts-and-dates doesn't touch this scope and keeps it for the same reason.
       - selector: us-rulespec-2026-12-30-snap-texts-and-dates
         reason: >-
           Pin release with SNAP texts and printed dates, recorded in
@@ -1261,6 +1272,11 @@ scopes:
           Pin release with federal tax texts part by part, recorded in
           docs/ingest-runs/2026-12-26-federal-tax-texts-release.md: this successor of
           us-rulespec-2026-12-26-fourteen-states doesn't touch this scope and keeps it for the same reason.
+      - selector: us-rulespec-2026-12-31-tax-and-snap-texts
+        reason: >-
+          Pin release with tax and SNAP texts part by part, recorded in
+          docs/ingest-runs/2026-12-31-tax-and-snap-texts-release.md: this successor of
+          us-rulespec-2026-12-30-snap-texts-and-dates doesn't touch this scope and keeps it for the same reason.
       - selector: us-rulespec-2026-12-30-snap-texts-and-dates
         reason: >-
           Pin release with SNAP texts and printed dates, recorded in
