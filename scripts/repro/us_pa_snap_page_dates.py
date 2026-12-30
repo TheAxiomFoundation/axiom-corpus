@@ -71,8 +71,14 @@ READ: dict[str, dict[int, str]] = {
     "503-general-information-503-7-volunteer-workers-cbo": {1: "OPS-24-03-01, PFS-22001-503"},
     "503-general-information-503-8-strikes-and-lockouts": {1: "OPS-24-03-01, PFS-22001-503"},
     "504-application-504-1-general-policy": {13: "OPS-24-03-01, OPS-26-02-01"},
+    "504-application-504-2-place-of-application": {7: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
     "504-application-504-3-reviews-for-expedited-snap": {1: "OPS-24-03-01, OPS-26-02-01"},
+    "504-application-504-4-application-interview": {6: "OPS-24-03-01, OPS-25-10-05, OPS-26-02-01"},
     "504-application-504-5-normal-processing": {1: "OPS-24-03-01, OPS-26-02-01"},
+    "504-application-504-6-delays-in-processing": {4: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
+    "504-application-504-7-denying-an-application": {
+        1: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"
+    },
     "505-authorized-representative-505-1-general-policy": {
         1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
     },
@@ -102,11 +108,14 @@ READ: dict[str, dict[int, str]] = {
     "511-living-arrangements-511-8-disqualification-of-a-treatment-center-or-group-living-arrangement": {
         2: "OPS-24-03-01"
     },
+    "514-students-514-2-eligible-students": {
+        3: "OPS-18-03-04, OPS-24-03-01, PFS-22082-514, PFS-22621-535"
+    },
     "523-residence-523-1-general-policy": {
         1: "OPS-22-12-02, OPS-24-03-01, OPS-24-07-07, OPS-25-06-01, PFS-18964-523, PFS-22480-570"
     },
     "571-semi-annual-reporting-sar-571-6-processing-the-late-incomplete-notice": {
-        5: "OPS-23-08-02, OPS-24-03-01, OPS-24-07-07, OPS-26-02-01"
+        5: "OPS-23-08-02, OPS-24-03-01, OPS-24-07-07, OPS-26-02-01, PFS-22591-560"
     },
     "572-mass-changes-572-2-snap-changes": {1: "OPS-24-03-01, OPS-25-01-02, OPS-25-12-01"},
     "575-certification-periods-575-2-guidelines-for-certification-periods": {

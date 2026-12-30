@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+from typing import Any
+
 import pytest
 
 from axiom_corpus.corpus.metadata_successor import MetadataSuccessorError
@@ -12,14 +16,18 @@ from scripts.repro.us_pa_snap_page_dates import (
     LANDED,
     NOTE_FIELD,
     READ,
+    SOURCE_VERSION,
     START_FIELD,
     TEXT_FIELD,
+    VERSION,
     WORD_FIELD,
+    build_scope,
     page_dates,
     page_line,
     page_word,
 )
 
+CORPUS = Path(__file__).resolve().parents[1] / "data" / "corpus"
 LINE = "Updated March 11, 2026, replacing March 1, 2012"
 LETTERS = "OPS-1"
 
@@ -119,3 +127,55 @@ def test_no_row_is_in_both_tables() -> None:
     both = [(p, b) for p, blocks in READ.items() for b in blocks if b in LANDED.get(p, ())]
     assert both == []
     assert "effective_date_note" not in FIELDS  # The encoder reads that name as a refusal.
+
+
+def _rows(version: str) -> dict[str, dict[str, Any]]:
+    text = (CORPUS / f"provisions/us-pa/manual/{version}.jsonl").read_text()
+    return {row["citation_path"]: row for row in map(json.loads, text.splitlines())}
+
+
+def test_the_signed_scope_adds_only_the_named_fields() -> None:
+    before, after = _rows(SOURCE_VERSION), _rows(VERSION)
+    assert list(before) == list(after)
+    signed = {
+        f"{HANDBOOK}{page}/block-{number}" for page, blocks in LANDED.items() for number in blocks
+    }
+    started = {
+        f"{HANDBOOK}{page}/block-{number}" for page, blocks in READ.items() for number in blocks
+    }
+    dated = set()
+    for path, row in after.items():
+        old = before[path]
+        added = row["metadata"].keys() - old["metadata"].keys()
+        assert added <= FIELDS, path
+        assert {k: v for k, v in row["metadata"].items() if k not in added} == old["metadata"]
+        moved = {
+            "version": VERSION,
+            "source_path": old["source_path"].replace(SOURCE_VERSION, VERSION),
+            "metadata": row["metadata"],
+        }
+        assert row == {**old, **moved}, path
+        if path in signed:
+            assert not added, path
+        if added:
+            dated.add(path)
+        assert (START_FIELD in added) == (path in started), path
+    assert (len(after), len(dated), len(started)) == (1055, 643, 33)
+
+
+def test_start_days_read_by_hand() -> None:
+    rows = _rows(VERSION)
+    for path, day in {
+        "503-general-information-503-1/block-3": "2026-03-11",
+        "505-authorized-representative-505-8-restrictions/block-1": "2024-05-08",
+        "523-residence-523-1-general-policy/block-1": "2018-07-25",
+        "575-certification-periods-575-4-certification-notices/block-1": "2026-04-10",
+    }.items():
+        assert rows[HANDBOOK + path]["metadata"][START_FIELD] == day
+
+
+def test_the_build_gives_the_signed_scope(tmp_path: Path) -> None:
+    build_scope(source_base=CORPUS, base=tmp_path)
+    for category, suffix in (("provisions", "jsonl"), ("inventory", "json"), ("coverage", "json")):
+        relative = f"{category}/us-pa/manual/{VERSION}.{suffix}"
+        assert (tmp_path / relative).read_bytes() == (CORPUS / relative).read_bytes()
