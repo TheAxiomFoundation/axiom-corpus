@@ -11,10 +11,11 @@ of the page shows it. The successor adds metadata to the rows of a page and noth
 
 The handbook doesn't say what "Updated" means. A line that names the older day it replaces
 is taken as the day of a revision. Even so, the State changes pages without a new line and
-changes rules by letter, so the line alone starts nothing: a row is in ``READ`` only after a
-reader read the whole page and the State's later operations memoranda and policy
-clarifications. "Reissued", "Reviewed" and "Issued" start nothing, and neither does a row
-that prints an amount. ``HELD`` has the rows that a reader held, with the reason.
+changes rules by letter, so the line alone starts nothing. A row is in ``READ`` only after
+readers read its whole page and the State's later letters (operations memoranda and policy
+clarifications) whose titles can touch it. "Reissued", "Reviewed" and "Issued" start nothing,
+and neither does a row that prints an amount. ``HELD`` has the rows that a reader held, with
+the reason.
 
     uv run --extra dev python -m scripts.repro.us_pa_snap_page_dates
 """
@@ -72,7 +73,6 @@ READ: dict[str, dict[int, str]] = {
     "503-general-information-503-8-strikes-and-lockouts": {1: "OPS-24-03-01, PFS-22001-503"},
     "504-application-504-1-general-policy": {13: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-2-place-of-application": {7: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
-    "504-application-504-4-application-interview": {6: "OPS-24-03-01, OPS-25-10-05, OPS-26-02-01"},
     "504-application-504-5-normal-processing": {1: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-6-delays-in-processing": {4: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
     "504-application-504-7-denying-an-application": {
@@ -105,9 +105,6 @@ READ: dict[str, dict[int, str]] = {
     "511-living-arrangements-511-8-disqualification-of-a-treatment-center-or-group-living-arrangement": {
         2: "OPS-24-03-01"
     },
-    "514-students-514-2-eligible-students": {
-        3: "OPS-18-03-04, OPS-24-03-01, PFS-22082-514, PFS-22621-535"
-    },
     "571-semi-annual-reporting-sar-571-6-processing-the-late-incomplete-notice": {
         5: "OPS-23-08-02, OPS-24-03-01, OPS-24-07-07, OPS-26-02-01, PFS-22591-560"
     },
@@ -119,10 +116,6 @@ READ: dict[str, dict[int, str]] = {
 
 # What an encoder must know beside the text of a row in ``READ``.
 CARE: dict[tuple[str, int], str] = {
-    ("504-application-504-4-application-interview", 6): (
-        '"categorically eligible" is not "eligible for SNAP": noncitizens can still be excluded '
-        "(512-1, OPS-25-10-05)."
-    ),
     ("504-application-504-7-denying-an-application", 1): (
         '"verification" is proof of eligibility: missing proof of a deduction does not deny the '
         "application (560-1, OPS-26-02-01)."
@@ -143,6 +136,9 @@ HELD: dict[str, dict[int, str]] = {
     "504-application-504-3-reviews-for-expedited-snap": {
         1: _CLEARINGHOUSE,
     },
+    "504-application-504-4-application-interview": {
+        6: _NOT_READ + "OPS-26-06-01.",
+    },
     "506-expedited-service-506-5-denials": {
         1: _CLEARINGHOUSE,
     },
@@ -151,6 +147,9 @@ HELD: dict[str, dict[int, str]] = {
     },
     "510-households-510-2-household-members": {
         3: _CLEARINGHOUSE,
+    },
+    "514-students-514-2-eligible-students": {
+        3: _NOT_READ + "EPP-21765-535, OPS-26-10-02.",
     },
     "523-residence-523-1-general-policy": {
         1: _NOT_READ + "PFS-19836-511.",
@@ -170,8 +169,8 @@ HELD: dict[str, dict[int, str]] = {
         3: _COST_PROOF,
     },
     "571-semi-annual-reporting-sar-571-4-processing-semiannual-reporting-forms": {
-        4: "since OPS-26-02-01 (February 9, 2026) missing proof of shelter or utility costs "
-        "removes the deduction, and the row does not say so.",
+        4: "the row does not say that missing proof of shelter or utility costs only removes the "
+        "deduction (560-1, 571-3, OPS-26-02-01).",
     },
     "571-semi-annual-reporting-sar-571-5-reviewing-the-late-incomplete-notice": {
         3: _COST_PROOF,
@@ -287,7 +286,7 @@ def start_day(row: ProvisionRecord, line: str) -> str:
     if _AMOUNT.search(row.body or ""):
         raise MetadataSuccessorError("the row prints an amount")
     if not " ".join((row.body or "").split()).endswith(line):
-        raise MetadataSuccessorError("the row does not print the line, so the encoder refuses it")
+        raise MetadataSuccessorError("the row does not print the line")
     return day.isoformat()
 
 

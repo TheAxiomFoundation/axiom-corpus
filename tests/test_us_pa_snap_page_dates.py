@@ -77,7 +77,6 @@ def test_only_a_row_that_a_reader_cleared_starts() -> None:
 
 
 def test_a_row_that_does_not_print_the_line_cannot_start() -> None:
-    # The encoder takes a revision day only from a row that prints it.
     rows = _page("The first rule.", f"The second rule.\n\n{LINE}")
     with pytest.raises(MetadataSuccessorError, match="does not print the line"):
         _dates(rows, read={"503-1": {1: LETTERS}})
@@ -184,7 +183,7 @@ def test_the_signed_scope_adds_only_the_named_fields() -> None:
         if added:
             dated.add(path)
         assert (START_FIELD in added) == (path in started), path
-    assert (len(after), len(dated), len(started)) == (1055, 643, 26)
+    assert (len(after), len(dated), len(started)) == (1055, 643, 24)
 
 
 def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
@@ -212,7 +211,6 @@ def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
         "503-8/1": "2026-03-11",
         "504-1/13": "2026-01-14",
         "504-2/7": "2026-01-14",
-        "504-4/6": "2026-01-14",
         "504-5/1": "2026-01-14",
         "504-6/4": "2026-01-14",
         "504-7/1": "2026-01-14",
@@ -227,7 +225,6 @@ def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
         "511-3/1": "2025-09-17",
         "511-5/1": "2025-09-17",
         "511-8/2": "2025-09-17",
-        "514-2/3": "2023-08-30",
         "571-6/5": "2024-03-21",
         "575-3/4": "2026-04-10",
         "575-4/1": "2026-04-10",
@@ -265,8 +262,8 @@ def test_the_reason_of_each_group() -> None:
         else:
             groups[note.split(":")[0] + " " + row["metadata"][WORD_FIELD]] += 1
             assert ("prints an amount" in note) <= ("$" in row["body"]), path
-    assert groups["start"] == 26
-    assert groups["held"] == sum(map(len, HELD.values())) == 18
+    assert groups["start"] == 24
+    assert groups["held"] == sum(map(len, HELD.values())) == 20
 
 
 def test_the_build_gives_the_signed_scope(tmp_path: Path) -> None:

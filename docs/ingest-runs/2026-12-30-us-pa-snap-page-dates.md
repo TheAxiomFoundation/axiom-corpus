@@ -5,7 +5,7 @@ place of `us-pa/manual/2026-07-21-pa-snap-handbook`, never beside it.
 
 | Rows | With a date line | With a start day | Cited by signed modules, unchanged |
 |---|---|---|---|
-| 1,055 | 643 | 26 | 80 |
+| 1,055 | 643 | 24 | 80 |
 
 ## Why
 
@@ -19,7 +19,7 @@ Each row of a page with a date line gets the word and the line as printed (`page
 `page_date_text`) and a note (`page_date_check_note`). Bodies, headings, citation paths,
 `expression_date`, `source_as_of` and all other metadata don't change.
 
-26 rows also get `manual_revision_date`, the day of the revision. **It is not an effective day.**
+24 rows also get `manual_revision_date`, the day of the revision. **It is not an effective day.**
 The handbook doesn't say what "Updated" means. Pavel Makarchuk approved this basis on December 30,
 2026: a line that names the older day it replaces can give a start, after a reader has checked the
 whole page and the State's later letters.
@@ -28,8 +28,8 @@ No start day comes from:
 
 - "Reissued", "Reviewed", "Issued" and "Reserved", or a line without a replaced day;
 - a row that prints an amount;
-- a row that doesn't print the line itself, because the encoder takes a revision day only from a row
-  that prints it;
+- a row that doesn't print the line itself: the encoder wants the day in the row or a citation of the
+  row that prints it, and this scope writes no such citation;
 - a row that a reader held (`HELD` in the script); its note gives the reason;
 - a row that nobody has read against the later letters. That is most rows; their note says so.
 
@@ -42,23 +42,24 @@ list of letters at the top, where a letter has a newer day. The State lists 319 
 title: a letter with a title about another subject was not read. Two readers judged each row on its
 own; where they differed, the stricter result stands unless the handbook itself settled it.
 
-26 rows got a start day. Eight got none:
+24 rows got a start day. Ten got none:
 
 - 535-3 block 1 (employment and training): OPS-24-12-02 and later letters add duties that it doesn't
   have.
 - 504-3 block 1, 506-5 block 1, 506-8 block 1 and 510-2 block 3: OPS-25-06-01 (June 9, 2025) added
   the National Accuracy Clearinghouse check for SNAP in another state. A pending match stops
   expedited SNAP. The pages are newer and don't mention it.
-- 523-1 block 1, 572-2 block 1 and 575-2 block 5: later letters that can touch them have not been
-  read. The note of each row names them. The choice by title had missed them.
+- 504-4 block 6, 514-2 block 3, 523-1 block 1, 572-2 block 1 and 575-2 block 5: later letters that
+  can touch them have not been read. The note of each row names them. The first choice by title had
+  missed them.
 
-Two of the 26 need care in an encode; their notes say so:
+One of the 24 needs care in an encode, and its note says so. In 504-7 block 1, "verification" is proof
+of eligibility, not proof of a deduction. Missing proof of shelter or utility costs removes the
+deduction and doesn't deny the application (560-1 block 1, OPS-26-02-01).
 
-- 504-7 block 1: "verification" is proof of eligibility, not proof of a deduction. Missing proof of
-  shelter or utility costs removes the deduction and doesn't deny the application (560-1 block 1,
-  OPS-26-02-01).
-- 504-4 block 6: "categorically eligible" isn't "eligible for SNAP". Noncitizens can still be
-  excluded (512-1, OPS-25-10-05).
+Two unread letters have a title that touches three of the 24 only from afar: PFS-22326-535 (drug
+treatment as an exemption from the work rules) for 505-5 block 1 and 511-8 block 2, and OPS-26-06-01
+(Family Works) for 575-3 block 4.
 
 Later letters also change rows outside the 34. At least these ten are held, without a start day:
 523-5 block 2, 560-8 blocks 6 and 11, 571-3 blocks 1 and 3, 571-4 block 4, 571-5 block 3 and 578-3
@@ -81,6 +82,8 @@ the letter strikes the "not". Read these letters as pictures.
 
 - The text is that of July 21, 2026. On December 30, 18 pages of the live handbook differed from it.
   Of the pages with a start day, only 503-1 and 504-1 are among them, for the reason above.
+- Pages 505-6 and 511-3 point to the group living rules (chapter 511). The live page 511-7 has a new
+  text of September 30, 2026 in blocks 2 and 9; compare it before an encode of either.
 - The State changes pages without a new line and changes rules by letter. A new letter can end a row
   at any time, so compare the letter lists again before an encode.
 - The letters were only read. They are not part of the corpus.
