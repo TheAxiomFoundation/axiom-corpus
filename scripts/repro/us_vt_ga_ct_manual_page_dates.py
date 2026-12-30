@@ -33,6 +33,7 @@ These rows stay as they are:
 - the row of a page, which has no text;
 - a row with a landed RuleSpec module, and the rows under it if it is the row of a page,
   because a new date would refuse the module's signature;
+- the rows in ``ENCODED``, whose modules wait for a signature on these dates;
 - a row that prints an effective day of its own, other than the page's, or a day in the
   month that its page prints without one, and the rows in ``OTHER_START``;
 - the pages in ``NO_DATE``.
@@ -111,6 +112,17 @@ OTHER_START = {
 CT_BASIS_ROW = f"{CT}/navigation/block-11"
 CT_BASIS = (
     "Last Update contains the most recent Source # and Effective Date of the update to the Item."
+)
+# Rows with an encoded RuleSpec module that waits for its signature (2026-12-29).
+ENCODED = frozenset(
+    {
+        f"{VT}/1000-ssn/block-4",
+        f"{VT}/13003squvttimelimbene/block-8",
+        f"{VT}/13003squvttimelimbene/block-11",
+        f"{VT}/2800-intentional-program-violation/block-13",
+        f"{VT}/800citnoncit/block-9",
+        f"{VT}/900-students/block-12",
+    }
 )
 # The blocks that a landed RuleSpec module cites, per page; 0 is the row of the page
 # (rulespec-us main c081164d7, 2026-12-29).
@@ -437,6 +449,8 @@ def held(row: Row, fields: Fields, tables: list[tuple[list[str], Fields]]) -> st
     """Why a row keeps its date, though its page prints one."""
     if row["citation_path"] in LANDED or row["parent_citation_path"] in LANDED:
         return "landed"
+    if row["citation_path"] in ENCODED:
+        return "encoded, waits for a signature"
     if other_table(row, tables, day_of(fields)):
         return "repeats a table of another day"
     if row["citation_path"] in OTHER_START:
@@ -509,7 +523,9 @@ def build(
 
     def find_dates(original: list[Row]) -> dict[str, Fields]:
         missing = {
-            path for path in LANDED | OTHER_START.keys() if path.startswith(f"{manual.scope}/")
+            path
+            for path in LANDED | ENCODED | OTHER_START.keys()
+            if path.startswith(f"{manual.scope}/")
         } - {row["citation_path"] for row in original}
         _require(not missing, f"named rows that the scope doesn't have: {sorted(missing)}")
         dated, kept = manual.dates(original)

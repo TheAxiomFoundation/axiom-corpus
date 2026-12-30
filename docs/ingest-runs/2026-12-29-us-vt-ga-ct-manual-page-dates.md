@@ -19,7 +19,7 @@ predecessors.
 
 | Scope | Rows | Rows with a new date |
 | --- | ---: | ---: |
-| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 679 |
+| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 673 |
 | `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 466 |
 | `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 542 |
 
@@ -66,6 +66,7 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 | --- | ---: | ---: | ---: |
 | The row of a page, without a text | 32 | 100 | 279 |
 | A landed rulespec-us module cites the row, or the row of its page | 77 | 55 | 54 |
+| An encoded module that waits for its signature cites the row (`ENCODED`) | 6 | 0 | 0 |
 | The row repeats a table of another day | 10 | 0 | 0 |
 | The page prints a month, and an amount | 0 | 271 | 0 |
 | The row prints an effective day of its own | 2 | 11 | 1 |
@@ -74,6 +75,9 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 | No day printed at or above the page | 0 | 0 | 362 |
 
 - Landed modules cite the page rows of Georgia's 3612 to 3618, so all rows of these seven pages stay as they are.
+- The six rows of `ENCODED` are `800citnoncit` block 9, `900-students` block 12, `1000-ssn` block 4,
+  `13003squvttimelimbene` blocks 8 and 11 and `2800-intentional-program-violation` block 13. Their pages print a day
+  that holds for them too; a later scope can add it after the modules landed.
 - Georgia's 20 pages with an amount wait for a decision with evidence: most amounts are federal and start on a day
   that federal law gives, not on the first day of the month after the printed one.
 - `NO_DATE` names Vermont's change list, chapter 2100 (67 of its rows had a date, two lose it) and page 3100;

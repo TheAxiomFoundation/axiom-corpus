@@ -14,11 +14,12 @@ from pathlib import Path
 import pytest
 
 from scripts.repro.ecfr_section_text_successors import digest
-from scripts.repro.printed_date_successor import KINDS
+from scripts.repro.printed_date_successor import KINDS, date_fields
 from scripts.repro.us_vt_ga_ct_manual_page_dates import (
     CT,
     CT_BASIS,
     CT_BASIS_ROW,
+    ENCODED,
     GA,
     LANDED,
     MANUALS,
@@ -90,7 +91,7 @@ def test_the_build_gives_the_signed_scope(base: Path, manual: Manual) -> None:
     assert built == signed
 
 
-@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (679, 466, 542), strict=True), ids=IDS)
+@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (673, 466, 542), strict=True), ids=IDS)
 def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
     fields = {
         "expression_date_kind",
@@ -131,7 +132,7 @@ def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
                 for name in fields:
                     record["metadata"].pop(name, None)
             assert new == old
-            assert path not in LANDED
+            assert path not in LANDED | ENCODED
             assert before[path].get("parent_citation_path", TABLES) not in LANDED
         assert changed == count
 
@@ -408,6 +409,14 @@ def test_rows_with_a_day_of_their_own_are_held(body: str, reason: str | None) ->
     fields = month_fields("manual_effective_date", "January 2026", "x", "a/b")
     row = {"citation_path": f"{GA}/1/block-2", "parent_citation_path": f"{GA}/1", "body": body}
     assert held(row, fields, []) == reason
+
+
+def test_rows_whose_module_waits_for_a_signature_are_held() -> None:
+    fields = date_fields("manual_effective_date", "2025-12-15", "Effective Date: 12/15/2025", "x")
+    page = f"{VT}/900-students"
+    row = {"citation_path": f"{page}/block-12", "parent_citation_path": page, "body": "Training"}
+    assert held(row, fields, []) == "encoded, waits for a signature"
+    assert held(row | {"citation_path": f"{page}/block-13"}, fields, []) is None
 
 
 def test_landed_rows_and_the_rows_under_a_landed_page_are_held() -> None:
