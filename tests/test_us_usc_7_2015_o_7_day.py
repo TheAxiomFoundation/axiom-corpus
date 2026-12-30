@@ -35,8 +35,7 @@ def test_only_the_five_units_change_and_only_in_the_two_date_fields(kind: str) -
             for key in ("effective_date", "effective_basis")
             if key in made["metadata"]
         }
-        ids = {"id": None, "parent_id": None}
-        assert {**made, **ids} == {**before, **ids}
+        assert made == before
         if fields:
             dated.add(after["citation_path"])
             assert fields["effective_date"] == "2025-07-04"
