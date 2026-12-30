@@ -216,7 +216,7 @@ def test_back_year_compares_fiscal_years_and_poverty_guideline_years():
     )
     assert not bundle.back_year(f"{page} {current}", day)
     assert bundle.back_year(f"{page} {current.replace('FY2027', 'FY2025')}", day)
-    assert bundle.back_year("FY2023-FY2025 amounts, before FY2026", day)
+    assert bundle.back_year("FY2025 table, FY98 rule", day)
     # Poverty guidelines are by calendar year, from the URL or the title.
     assert bundle.back_year("https://aspe.hhs.gov/2025-poverty-guidelines", day)
     assert bundle.back_year("https://www.govinfo.gov/x 2025 Poverty Guidelines", day)
@@ -1326,6 +1326,9 @@ def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
         "us-ca/a/b",
         "us-ca/a--edition-2026-12",
         "us-ca/a-ffy-2027",
+        "us-ca/a-ffy2028",
+        "us-ca/a-ffy-2027--edition-2026-10",
+        "us-ca/a-ffy2019-2021",
     ]
     manifests = {
         f"manifests/us-ca-snap-{i}.yaml": [{"citation_path": path, "source_url": url}]
@@ -1338,6 +1341,10 @@ def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
         "us-ca/a/b": "excluded",
         "us-ca/a--edition-2026-12": "in",
         "us-ca/a-ffy-2027": "in",
+        "us-ca/a-ffy2028": "in",
+        "us-ca/a-ffy-2027--edition-2026-10": "in",
+        # A range of years is part of the document's name, not its edition.
+        "us-ca/a-ffy2019-2021": "excluded",
     }
 
 
@@ -1438,6 +1445,11 @@ def test_duplicate_files_and_expired_table_in_bundles():
         ("medicaid", "us-nm-medicaid-state-plan", ("/nm-22-0016/approval-document",)),
         ("income_tax", "us-wi-tax-forms", ("2025-schedulesb-inst-7163d493ed",)),
         ("snap", "us-ok-snap-policy", ("/appendix-c-3/landing-page", "/allotment-table-data")),
+        (
+            "ccdf",
+            "us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18",
+            ("/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates",),
+        ),
     ]
     for program, name, suffixes in cases:
         path = root / f"{name}.yaml"
@@ -1449,7 +1461,9 @@ def test_duplicate_files_and_expired_table_in_bundles():
         for suffix in suffixes:
             (entry,) = [d for d in full if d["key"].endswith(suffix)]
             assert entry["scope"] == "excluded"
-            if program == "snap":
+            if program == "ccdf":
+                assert "nobody has yet read" in entry["reason"]
+            elif program == "snap":
                 assert "2025" in entry["reason"]
             else:
                 assert "us-" in entry["reason"]

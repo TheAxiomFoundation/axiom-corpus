@@ -440,6 +440,8 @@ def back_year(text: str, day: dt.date) -> bool:
         if end and 2000 + int(end.group(1)) > year:
             year = 2000 + int(end.group(1))
         named.append(year)
+    # A two-digit "FY98" is 1998, not a year to come.
+    named = [year for year in named if year <= fiscal_year(day) + 10]
     if named and max(named) < fiscal_year(day):
         return True
     if re.search(r"(?i)poverty[-_ ]guidelines", text):
@@ -676,7 +678,7 @@ def other_program_topic(doc: dict) -> bool:
 def without_edition(path: str) -> str:
     """A path without its edition ("--edition-2026-10", "-ffy-2027"): two
     editions of one document share the rest."""
-    return re.sub(r"--edition-[^/]+|-ffy-?\d{4}(?=/|$)", "", path)
+    return re.sub(r"--edition-[^/]+|-ffy-?\d{4}(?=--edition-|/|$)", "", path)
 
 
 def list_manifests(bundle: dict) -> set[str]:

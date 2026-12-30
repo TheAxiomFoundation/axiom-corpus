@@ -362,7 +362,7 @@ programs:
     # read whether these FY27 rates are current law.
     expired:
       - pattern: "fy26-motion-to-approve-fy27-rate-increases"
-        reason: &open_ma_rates "Back-year table: not current law"
+        reason: &open_ma_rates "Rate motion for FY27: nobody has yet read whether these rates are current law"
     states:
       ma:
         exclude:
