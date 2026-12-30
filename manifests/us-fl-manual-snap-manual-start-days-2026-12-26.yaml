@@ -1,0 +1,104 @@
+version: 2026-12-26-snap-manual-start-days
+# Five pages of the ESS Program Policy Manual that the library holds since May 27, 2026, once more, each with a start day of its own. No word is changed.
+# Each file is an excerpt of the signed rows of us-fl/manual/2026-05-27-fl-ess-manual-r2026-07-15-self-contained, every field unchanged: the State's PDF files of May aren't held, and its address now gives a later edition (later_edition_note).
+# The amounts from October 1, 2026 stand in Appendix A-1 (scope 2026-12-25-snap-fy2027-state-documents).
+documents:
+- source_id: fl-dcf-ess-600-600-application-processing--edition-2026-05
+  jurisdiction: us-fl
+  document_class: manual
+  citation_path: us-fl/manual/dcf/ess-program-policy-manual/600-application-processing--edition-2026-05
+  title: 'Florida ESS Program Policy Manual: 600 Application Processing, pages 9 and 10 (captured May 2026)'
+  source_url: https://ffic.myflfamilies.com/manual/600.pdf
+  source_format: json
+  source_as_of: '2026-05-27'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/official-documents/fl-dcf-ess-600-600-application-processing--edition-2026-05.json
+  extraction:
+    # One row for each page of the State's file, with the held row's text as it stands.
+    segmentation: records
+    json_record_text_field: body
+    json_record_text_is_html: false
+    json_record_kind_field: kind
+    json_record_heading_field: heading
+    json_record_citation_suffix_field: heading
+    json_record_citation_suffix_slugify: true
+  metadata:
+    <<: &manual
+      primary_source: true
+      source_authority: Florida Department of Children and Families
+      document_subtype: policy_manual_section
+      program: ESS
+      federal_program: SNAP
+      contains_snap_policy: true
+      manual_landing_page: https://www.myflfamilies.com/services/public-assistance/additional-resources-and-services/ess-program-manual
+      manual_section_group: Table of Contents
+      source_discovery_group: us-fl/manual/snap
+      discovered_via: manual-review:state-snap-manual-agent-queue
+      cut_note: 'the words are those of the held rows at the plain paths, letter for letter: one row a page, with the page head'
+      source_capture_note: 'the file is an excerpt of the signed rows of the library, not the PDF of the State: that was read on 2026-05-27, and the library does not hold it; the State has put up a later edition since (later_edition_note)'
+    canonical_citation_path: us-fl/manual/dcf/ess-program-policy-manual/600-application-processing
+    variant: edition-2026-05
+    edition: 'ESS Program Policy Manual, chapter 0600'
+    source_sha256: 39eb5a5b917472570220499ceddcc03874341d7cbb830af74cd6184f0da4e2ac
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves these words; the pages print no start day and no State document that we have read gives one for a page as a whole, so the rules may be older. The days in the text, if any, are those of an act or of a federal law'
+    later_edition_note: 'the file is an excerpt of the signed rows, because they are the library''s only copy of the May words: the State''s PDF as read on May 27, 2026 isn''t in the library, and the State has put up a later edition at the same address. Compared with that edition: 600.pdf, fetched from https://ffic.myflfamilies.com/manual/600.pdf on December 26, 2026, 20:37 UTC, 360,742 bytes, sha256 234c5c5afe24eef1808f234449487f18c9f8f16ca3f6357687e3fddec513a78b; by its own file data made on December 1, 2026. It isn''t in this scope. Page 9 differs in one place: the later edition prints ''the asset limit of $4,750.'' where this one has ''the asset limit of $4,500.'' All other words of page 9 are the same, and so are all words of page 10. The page gives no day for the change'
+    caveat: 'this edition holds pages 9 and 10 of the file alone; the rest of the chapter stands at the plain path. Page 9 begins inside the list of the page before (item 3 on late verifications), and 0610.0501 runs over from page 9 to page 10: read both. Appendix A-1 has $4,750 in place of the $4,500 on page 9 from October 1, 2026, under "Asset Limit" on the line "AG''S With an Elderly or Disabled Member", so don''t take $4,500 for the months from then on. As printed on page 9: "when TCA/RAP benefits approved", "to commit the act committed on or after" and, in the last list, "5. a member who committed certain crimes under federal or similar state law, after February 7, 2014, and who is not in compliance with their sentence term" after "if:"; on page 10: "Nutritional Assistance Program (NAP)" for Puerto Rico''s Nutrition Assistance Program. The number behind "Program: FS" is the page number of the manual'
+- source_id: fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05
+  jurisdiction: us-fl
+  document_class: manual
+  citation_path: us-fl/manual/dcf/ess-program-policy-manual/1600-assets-fs-tca--edition-2026-05
+  title: 'Florida ESS Program Policy Manual: 1600 Assets (FS/TCA), page 15 (captured May 2026)'
+  source_url: https://ffic.myflfamilies.com/manual/1610.pdf
+  source_format: json
+  source_as_of: '2026-05-27'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/official-documents/fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05.json
+  extraction:
+    # One row for each page of the State's file, with the held row's text as it stands.
+    segmentation: records
+    json_record_text_field: body
+    json_record_text_is_html: false
+    json_record_kind_field: kind
+    json_record_heading_field: heading
+    json_record_citation_suffix_field: heading
+    json_record_citation_suffix_slugify: true
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-fl/manual/dcf/ess-program-policy-manual/1600-assets-fs-tca
+    variant: edition-2026-05
+    edition: 'ESS Program Policy Manual, chapter 1600'
+    source_sha256: e684dacef53cf919f9dea721c3ada413ca594403600dd7afa79097123cccf74d
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves these words; the pages print no start day and no State document that we have read gives one for a page as a whole, so the rules may be older. The days in the text, if any, are those of an act or of a federal law'
+    later_edition_note: 'the file is an excerpt of the signed rows, because they are the library''s only copy of the May words: the State''s PDF as read on May 27, 2026 isn''t in the library, and the State has put up a later edition at the same address. Compared with that edition: 1610.pdf, fetched from https://ffic.myflfamilies.com/manual/1610.pdf on December 26, 2026, 20:37 UTC, 386,258 bytes, sha256 32e71650cd02d8410ca7463aff54bbe6ae9fa4717a1688279fd72a5063e08538; by its own file data made on December 1, 2026. It isn''t in this scope. Nothing differs on page 15: all words are the same'
+    caveat: 'this edition holds page 15 of the file alone; the rest of the chapter stands at the plain path. The list of assets excluded by federal law goes on, on the next page of the file. The limit for substantial winnings is no amount here: the page takes the asset limit for elderly and disabled households and applies it "to all households, including non-elderly/disabled households"; Appendix A-1 has the amount. The days in items 4 and 6 are those of federal laws. As printed: "moves out of household" and, in item 4, "All compensation (...) are excluded". The number behind "Program: FS" is the page number of the manual'
+- source_id: fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05
+  jurisdiction: us-fl
+  document_class: manual
+  citation_path: us-fl/manual/dcf/ess-program-policy-manual/2000-coverage-groups--edition-2026-05
+  title: 'Florida ESS Program Policy Manual: 2000 Coverage Groups, pages 5 and 6 (captured May 2026)'
+  source_url: https://ffic.myflfamilies.com/manual/2000.pdf
+  source_format: json
+  source_as_of: '2026-05-27'
+  expression_date: '2026-05-27'
+  local_path: ../data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days/official-documents/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05.json
+  extraction:
+    # One row for each page of the State's file, with the held row's text as it stands.
+    segmentation: records
+    json_record_text_field: body
+    json_record_text_is_html: false
+    json_record_kind_field: kind
+    json_record_heading_field: heading
+    json_record_citation_suffix_field: heading
+    json_record_citation_suffix_slugify: true
+  metadata:
+    <<: *manual
+    canonical_citation_path: us-fl/manual/dcf/ess-program-policy-manual/2000-coverage-groups
+    variant: edition-2026-05
+    edition: 'ESS Program Policy Manual, chapter 2000 (a chapter number, no year)'
+    source_sha256: f805ce731a21db2f57dd6adc24bf8b2efe192f58355120dbb4c838ed1c88b8de
+    effective_start: '2026-05-27'
+    expression_date_note: 'NOT printed. May 27, 2026 is the first day on which our own copy proves these words; the pages print no start day and no State document that we have read gives one for a page as a whole, so the rules may be older. The days in the text, if any, are those of an act or of a federal law'
+    later_edition_note: 'the file is an excerpt of the signed rows, because they are the library''s only copy of the May words: the State''s PDF as read on May 27, 2026 isn''t in the library, and the State has put up a later edition at the same address. Compared with that edition: 2000.pdf, fetched from https://ffic.myflfamilies.com/manual/2000.pdf on December 26, 2026, 20:37 UTC, 371,504 bytes, sha256 61f493099c40cf6bf6135b7de78f034c94044a71dbf45a5ae54f98899d07e448; by its own file data made on December 1, 2026. It isn''t in this scope. Page 5 differs in one place: the later edition prints ''the asset limit of $4,750.'' where this one has ''the asset limit of $4,500.'' All other words of page 5 are the same, and so are all words of page 6. The page gives no day for the change'
+    caveat: 'this edition holds pages 5 and 6 of the file alone; the rest of the chapter stands at the plain path. One sentence runs over both: page 5 ends in "These" and page 6 goes on with "assistance groups are referred to as noncategorical assistance groups (NA)." Appendix A-1 has $4,750 in place of the $4,500 on page 5 from October 1, 2026, under "Asset Limit" on the line "AG''S With an Elderly or Disabled Member", so don''t take $4,500 for the months from then on. As printed on page 5: "to commit the act committed on or after". The number behind "Program: FS" is the page number of the manual'

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027.json",
+      "sha256": "7bcd46af9b199236749dbab606e81e3d20163d9eabd7b938421600c05410f113"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027.json",
+      "sha256": "8237d750cbdc0d6eb22c77e102f8ff9b61d9f5393227315308787b669431ecbc"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027.jsonl",
+      "sha256": "91feb5e2f3a8a6ff899b4cc613e05262c6be9ef5e0d1419b1bea0339ee19f330"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027/olrc/xml_usc26@119-103.zip",
+      "sha256": "285b9862808f26055c3eed16c2aca1d8de1fae96b581f44a55cfedb907a46eff"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027/olrc/xml_usc26@119-162not155.zip",
+      "sha256": "5e82ba623490f938d52fd4e189f73c8550e3555e3f8456e6a28c26c829d2a708"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_usc_26_changes_2027 --scope 2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027 (run note: docs/ingest-runs/2026-12-27-usc-26-changes-of-2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4299,
+    "missing_count": 0,
+    "provision_count": 4299,
+    "source_count": 4299
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-29T13:08:31.778623+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "TbakXLZXBTDV/89P1VJtMQdpus3Iq1XxKQ2uxehG2fkjbmvIO27gUZib2Ic9PhhyHKJYrzr1YbDCesmdj/LLBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-tax-statute-closure-31-title-26-r2026-12-27-changes-of-2027"
+}

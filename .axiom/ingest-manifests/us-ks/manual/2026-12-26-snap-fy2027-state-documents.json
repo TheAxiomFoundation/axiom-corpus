@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "82f7389fb886d999521bb8bbca2a39ed62879978e2d01a0544d57ba9c37167ed"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/manual/2026-12-26-snap-fy2027-state-documents.json",
+      "sha256": "31367b6d1e3d203ce03037e8634fb2912403d3b5e25a988c260c32e0949417af"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/manual/2026-12-26-snap-fy2027-state-documents.jsonl",
+      "sha256": "86f2cd362169121b41f62935d86ea2780ca3bdf86433f1d6e482d7a3c99414a2"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-134-keesm7220--edition-2026-12.html",
+      "sha256": "17926c654ca66bf57c82d3a2615fb2f21f46739969c8303136ca92b44d7d5e32"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-137-keesm7226--edition-2026-12.html",
+      "sha256": "88a6458be1527db8660bf7d5575949cfa4cf4d8bab5226829e9a6485f01cda75"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/ks-dcf-keesm-145-keesm7420--edition-2026-12.html",
+      "sha256": "20515cb6a867fc7db1a24ee9f71721cad85f4cbf9fe5b8c210ed840531a75fe0"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/official-documents/us-ks-dcf-keesm-appendix-f-2-fy2027.pdf",
+      "sha256": "ddb759e99b702d94bdcaea6205be45c27e370f82d51154116d0f8d8bcb2a696d"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/provenance/ks-dcf-keesm-134-keesm7220--edition-2026-12.json",
+      "sha256": "3f2fe887e2edc3fc9c2c8ce818b3ce9b4b89e1d3ba3fd0bb938085302dbdd94a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/provenance/ks-dcf-keesm-137-keesm7226--edition-2026-12.json",
+      "sha256": "f85ac6440b1ae69f2c9a738f1470f5727e0bf09689c55eceab9c49407c324898"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/provenance/ks-dcf-keesm-145-keesm7420--edition-2026-12.json",
+      "sha256": "493188a7d8abfc041c2dc1c8534113e75ce7d5cf543f5707ec7514216ee516bc"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/manual/2026-12-26-snap-fy2027-state-documents/provenance/us-ks-dcf-keesm-appendix-f-2-fy2027.json",
+      "sha256": "b069544acc105de8c0f96522c359675368850bbf25eb6b81d516cba74f6f3637"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-fy2027-state-documents --manifest manifests/us-ks-manual-snap-fy2027-state-documents-2026-12-26.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-ks.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-29T13:11:24.317907+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YBxc4YXRU34dtBtcLaYJ43gO7DKSe3y+tkF0TgEwJsXy/4eiew6lZkDHNr+eJtQIK46Cz8KMgxoN/sV4VhogAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents"
+}

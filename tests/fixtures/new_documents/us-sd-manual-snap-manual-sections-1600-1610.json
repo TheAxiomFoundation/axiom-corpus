@@ -1,0 +1,36 @@
+{
+  "manifest": "manifests/us-sd-manual-snap-manual-sections-1600-1610.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-manual-sections-1600-1610",
+    "--manifest",
+    "manifests/us-sd-manual-snap-manual-sections-1600-1610.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-manual-sections-1600-1610-us-sd.md",
+  "documents": {
+    "sd-dss-snap-policy-procedure-manual--sections-2026-12": "us-sd/manual/dss/snap-policy-procedure-manual--sections-2026-12"
+  },
+  "scope": "us-sd/manual/2026-12-27-snap-manual-sections-1600-1610",
+  "rows": 3,
+  "provisions_sha256": "0d1e1a573005dc824e2d8d6e7fa5c68fbff5711c10f67f1d5e91504ee19474ca",
+  "inventory_sha256": "337de1f245ecf15e5aef85ea2e42115772ac03282ac168c60bcff6e8a572ea8c",
+  "coverage_sha256": "b046f638c453919e0a922c09a33755df21db040228c7a50f3b2f9fa1847abf43",
+  "expect": {
+    "sd-dss-snap-policy-procedure-manual--sections-2026-12": {
+      "1600": [
+        "Case file material is filed according to a standardized filing system to assist staff, supervisors and other personnel in location of documents. Case files are imaged into the File Director electronic imaging database. The next section will detail how information should be files and scanned into File Director."
+      ],
+      "1610": [
+        "It is important to correctly scan documents for efficient document location and statewide consistency. The scanned file has seven sections (see chart below), which must be followed statewide. The information must be scanned in chronological order with the most recent material on top in the correct section. Section Title Description",
+        "One Current Eligibility All eligibility forms and verifications relevant to the SNAP case. This section contains all required forms and verifications filed chronologically with the most recent forms on top.",
+        "Two Calendar This section is not currently used but may contain past information no longer used. The documents should be arranged with the most recent on top.",
+        "Three Support Services All forms and material relating to work registration, E&T, DCS support documents Protective Payee/Vendor or Two-Party Payments, etc.",
+        "Four Permanent Verifications All permanent documents such as Social Security Numbers (SSN), identity verifications (i.e. driver’s licenses), birth certificates, trust documents, legal opinions, funeral plans, etc.",
+        "Five Corrective Action Quality Control (QC) reviews, Targeted Zero Tolerance (TZT) reviews, supervisory reviews, overpayment/underpayment forms, overpayment/underpayment supporting documents, fair hearing/intentional program violation (IPV) documents, etc. filed chronologically with the most recent on top.",
+        "Six Past Eligibility This section may contain past eligibility and verification documents. Not all cases will have information in this section.",
+        "Seven MAGI Calculator This section is used for Medical Assistance eligibility MAGI calculator documents"
+      ]
+    }
+  }
+}

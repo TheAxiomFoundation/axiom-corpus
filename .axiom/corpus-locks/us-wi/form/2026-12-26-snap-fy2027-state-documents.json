@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "form",
+  "version": "2026-12-26-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/form/2026-12-26-snap-fy2027-state-documents.json", "sha256": "7b4a7844b56c07c5fe7e1bfd06a5cdc0edd3e4a8d3ac2c5d8bad43473c26b694", "size": 334},
+    {"path": "data/corpus/inventory/us-wi/form/2026-12-26-snap-fy2027-state-documents.json", "sha256": "e7cc682782d97b8096f660efab5ffee17e20bc1492b02877257347b9a4c6fed2", "size": 19555},
+    {"path": "data/corpus/provisions/us-wi/form/2026-12-26-snap-fy2027-state-documents.jsonl", "sha256": "b6f9ca0512e1a7062b3d3de34e3d7d98477ad36b3322b1d6f517e490aa5a50cf", "size": 24966},
+    {"path": "data/corpus/sources/us-wi/form/2026-12-26-snap-fy2027-state-documents/official-documents/us-wi-dhs-f-16033-2023-10.pdf", "sha256": "a237e9b2c62707bf82b07ec640608d7b442581d1428a08f99ad3e0d53722fedb", "size": 875702},
+    {"path": "data/corpus/sources/us-wi/form/2026-12-26-snap-fy2027-state-documents/provenance/us-wi-dhs-f-16033-2023-10.json", "sha256": "0e37061051db49ea0f752419762556edd9d2adf2b658b5357afa16d0b499cb4d", "size": 497}
+  ]
+}

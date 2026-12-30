@@ -1,0 +1,155 @@
+# Rev. Proc. 2025-32 (inflation-adjusted items for 2026), one row for each section. It stands
+# beside the scope 2026-05-02-irs-rev-proc-2025-32-r2026-07-15-self-contained, which has one row
+# for each page: older RuleSpec modules cite those pages. The document's own row stays there, and
+# scripts/repro/us_irs_rev_proc_2025_32_sections.py leaves it out here, because no path may stand
+# twice in a release.
+# See docs/ingest-runs/2026-12-26-irs-rev-proc-2025-32-sections.md.
+documents:
+  - source_id: irs-rev-proc-2025-32
+    jurisdiction: us
+    document_class: guidance
+    citation_path: us/guidance/irs/rev-proc-2025-32
+    title: Rev. Proc. 2025-32
+    source_url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+    download_url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+    source_format: pdf
+    source_as_of: "2025-10-17"
+    expression_date: "2026-01-01"
+    metadata:
+      primary_source: true
+      source_authority: Internal Revenue Service
+      document_subtype: revenue_procedure
+      document_number: Rev. Proc. 2025-32
+      tax_year: "2026"
+      irb_citation: 2025-45 IRB
+    extraction:
+      segmentation: labeled_sections
+      # Pages 1 to 4 hold the title and the table of contents.
+      page_windows:
+        - start_page: 4
+          end_page: 36
+          start_at_pattern: '^SECTION 1\. PURPOSE$'
+      # Each page has its number at the top.
+      page_header_patterns: ['\d{1,2}']
+      # "SECTION 5. EFFECTIVE DATE" or ".05 Child Tax Credit. For taxable years ...". The .01 to
+      # .16 of section 2, the .01 and .02 of section 3 and the .01 to .03 of section 5 stay in the
+      # text of their section.
+      section_heading_pattern: '^(?P<label>SECTION \d\.|\.\d{2}) (?!Section \d|Removal of Section |\d{4} Inflation-Adjusted Items\.|Calendar Year Rule\.)(?P<heading>.+?)(?:(?:(?<=\.)|(?<=\."))\s+(?P<body>(?:For|In)\b.*))?$'
+      # The second line of a title. "Rev. Proc. 2024-40 is modified." is the text of section 6.
+      heading_continuation_pattern: '^(?!SECTION |\.\d{2} |\(|Rev\. Proc\. )(?P<heading>SUPPLEMENTED|.+?\.)(?:\s+(?P<body>(?:For|In)\b.*))?$'
+      drop_repeated_section_headings: false
+      # "(2) Refundable portion. ...", ".02 Section 70402 ..." and "TABLE 1 - ...". The .13 of
+      # section 2 is printed without its point. The caption stands above the columns of .06.
+      paragraph_start_pattern: '^(?:\(\d\) |\.\d{2} |13 Section 70115 |TABLE \d - |Number of Qualifying Children$)'
+      # The pages with tables.
+      ruled_table_rows: [9, 10, 11, 12, 13, 15, 16, 17, 18, 22, 28, 29, 30, 31, 32, 33]
+      # On pages 10 to 12 the PDF draws the text first and the tables after it. Each table, named
+      # by its last row, goes between these two lines of its page. "11" and "12" are page numbers,
+      # and null is the end of the page.
+      place_ruled_tables:
+        # Table 1
+        - page: 10
+          last_row: "Over $768,700 $206,583.50 plus 37% of the excess over $768,700"
+          after: "Spouses"
+          before: "TABLE 2 - Section 1(j)(2)(B) – Heads of Households"
+        # Table 2, and its rest on the next page
+        - page: 10
+          last_row: "Over $67,450 but not over $105,700 $7,740 plus 22% of the excess over $67,450"
+          after: "TABLE 2 - Section 1(j)(2)(B) – Heads of Households"
+          before: null
+        - page: 11
+          last_row: "Over $640,600 $191,171 plus 37% of the excess over $640,600"
+          after: "11"
+          before: "TABLE 3 - Section 1(j)(2)(C) – Unmarried Individuals (other than Surviving Spouses and"
+        # Table 3
+        - page: 11
+          last_row: "Over $640,600 $192,979.25 plus 37% of the excess over $640,600"
+          after: "Heads of Households)"
+          before: "TABLE 4 - Section 1(j)(2)(D) – Married Individuals Filing Separate Returns"
+        # Table 4, and its rest on the next page
+        - page: 11
+          last_row: "Over $50,400 but not over $105,700 $5,800 plus 22% of the excess over $50,400"
+          after: "TABLE 4 - Section 1(j)(2)(D) – Married Individuals Filing Separate Returns"
+          before: null
+        - page: 12
+          last_row: "Over $384,350 $103,291.75 plus 37% of the excess over $384,350"
+          after: "12"
+          before: "TABLE 5 - Section 1(j)(2)(E) – Estates and Trusts"
+        # Table 5
+        - page: 12
+          last_row: "Over $16,000 $3,851 plus 37% of the excess over $16,000"
+          after: "TABLE 5 - Section 1(j)(2)(E) – Estates and Trusts"
+          before: ".02 Unearned Income of Minor Children Subject to the \"Kiddie Tax\". For taxable"
+      # The table of contents of the document (pages 1 to 4) lists these numbers. One that is
+      # missing in the text stops the extraction.
+      section_citation_suffix_replacements:
+        "SECTION 1.": section-1
+        "SECTION 2.": section-2
+        "SECTION 3.": section-3
+        "SECTION 4.": section-4
+        ".01": section-4.01
+        ".02": section-4.02
+        ".03": section-4.03
+        ".04": section-4.04
+        ".05": section-4.05
+        ".06": section-4.06
+        ".07": section-4.07
+        ".08": section-4.08
+        ".09": section-4.09
+        ".10": section-4.10
+        ".11": section-4.11
+        ".12": section-4.12
+        ".13": section-4.13
+        ".14": section-4.14
+        ".15": section-4.15
+        ".16": section-4.16
+        ".17": section-4.17
+        ".18": section-4.18
+        ".19": section-4.19
+        ".20": section-4.20
+        ".21": section-4.21
+        ".22": section-4.22
+        ".23": section-4.23
+        ".24": section-4.24
+        ".25": section-4.25
+        ".26": section-4.26
+        ".27": section-4.27
+        ".28": section-4.28
+        ".29": section-4.29
+        ".30": section-4.30
+        ".31": section-4.31
+        ".32": section-4.32
+        ".33": section-4.33
+        ".34": section-4.34
+        ".35": section-4.35
+        ".36": section-4.36
+        ".37": section-4.37
+        ".38": section-4.38
+        ".39": section-4.39
+        ".40": section-4.40
+        ".41": section-4.41
+        ".42": section-4.42
+        ".43": section-4.43
+        ".44": section-4.44
+        ".45": section-4.45
+        ".46": section-4.46
+        ".47": section-4.47
+        ".48": section-4.48
+        ".49": section-4.49
+        ".50": section-4.50
+        ".51": section-4.51
+        ".52": section-4.52
+        ".53": section-4.53
+        ".54": section-4.54
+        ".55": section-4.55
+        ".56": section-4.56
+        ".57": section-4.57
+        ".58": section-4.58
+        ".59": section-4.59
+        ".60": section-4.60
+        ".61": section-4.61
+        ".62": section-4.62
+        ".63": section-4.63
+        "SECTION 5.": section-5
+        "SECTION 6.": section-6
+        "SECTION 7.": section-7

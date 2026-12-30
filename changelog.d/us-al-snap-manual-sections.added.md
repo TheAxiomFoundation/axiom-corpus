@@ -1,0 +1,1 @@
+Add sections of Alabama's Points of Eligibility manual for the SNAP program: fifteen as held since May 27, 2026, word for word, with that day as their start day (101, 104, 203, 300, 704, 709, 802, 803, 804, 900, 903, 1000, 1002, 1003 and 1004), and the State's present text of 210, 800, 801, 804, 903 and 1003, beside the held rows.

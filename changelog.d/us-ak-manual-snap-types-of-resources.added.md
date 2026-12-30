@@ -1,0 +1,1 @@
+Add parts 1 and 2 of section 602-2 A of Alaska's SNAP manual as they read since September 1, 2026 (virtual currency is a liquid resource if it can be readily exchanged for cash), beside the held rows.

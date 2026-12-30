@@ -1,0 +1,109 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sd/regulation/2026-12-26-snap-rules.json",
+      "sha256": "9d3afd3016108b976dcd597715e600a573449bcbd741c74ac738054e254134ac"
+    },
+    {
+      "path": "data/corpus/inventory/us-sd/regulation/2026-12-26-snap-rules.json",
+      "sha256": "777f8d3e5f8844e33235a37f769624d9595797606796f384a4114f6fecda4afd"
+    },
+    {
+      "path": "data/corpus/provisions/us-sd/regulation/2026-12-26-snap-rules.jsonl",
+      "sha256": "572c83df92c0ef42100c2ed5beca8696d6611f5561f0fdcf98a914c817c585f6"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-00.json",
+      "sha256": "f41881434d6e229cdef9c1a61fb519b7249197e5d01f213710f2063a2f5d4600"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-02.json",
+      "sha256": "97d203a64121b989e18db1f0efd04485dfbb4a4605575e17c28dd9b628e28f64"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-05.json",
+      "sha256": "39958bff953caa0ed965fb870c1f381efe09f1982e2b527275c9ef21187d40ff"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-06.json",
+      "sha256": "8ebc85ee684c0d51e336a392fedc29f0f4e04e3f7fb70be77c0ec81513eab035"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-09.json",
+      "sha256": "3f90cbf0232eb5b9db4fe15fea52080836b2e4eb9f67eaaf96eb650972d3dc2e"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-10.json",
+      "sha256": "7cdf8308529245149ff9062a528d8f67692b052953096019035b6997d6d431cc"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-11.json",
+      "sha256": "74c3da23a5a0c9e70c4ca29a1585f8efd4741beb554bf057980ee17251e05ffc"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/official-documents/us-sd-arsd-67-13-01-16.json",
+      "sha256": "45be4661e7d066c97ca91d95b0f62ee38b000112e5db4a046daaa07131cc21ba"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-00.json",
+      "sha256": "7701d55c5a090bbcfe578dac73b24ac196a48eae3fca50650f4036618d3916f1"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-02.json",
+      "sha256": "bae5696a1032dba48973e7ba8374db67212a2bcab6a4b7c61fed4b0b305bdd79"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-05.json",
+      "sha256": "79f4ef5acc07deaf1128cb5634c487d91b96d1fe5075731087545fa04d992e4e"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-06.json",
+      "sha256": "9fa2125212c7fc598b1b1a1d7831e07e6ba64bc3e71fe7df329a903189d1bd9c"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-09.json",
+      "sha256": "4d58868ee646629818f3970a4fdf8425261dc66e4f4212951c8790ee13089ae2"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-10.json",
+      "sha256": "eafacb74295f7f2ee3970207b17d6b2c897786b11fe2e008474eaba50ed6eacb"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-11.json",
+      "sha256": "11b0120dbc50dc873aafb569eb1a0a10807ff10985a70ce5aff9243c2c72a05f"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-26-snap-rules/provenance/us-sd-arsd-67-13-01-16.json",
+      "sha256": "34ee7fbecdc67cf32818edafe30073b2b62c4e7f528aa1f296726c72f557b423"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-snap-rules --manifest manifests/us-sd-regulation-snap-rules.yaml (run note: docs/ingest-runs/2026-12-26-snap-fy2027-us-sd.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-29T13:10:24.951864+00:00",
+  "jurisdiction": "us-sd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lS32OklMLbQ7aZRmn03nV+DuzyCw2L/a3Jh2i1O8pu8MLmpqYtm+iR8JRnmZHcoshr5QwMxNEOdpesUfiVpkAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-rules"
+}

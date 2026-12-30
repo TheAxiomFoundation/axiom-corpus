@@ -1,0 +1,99 @@
+{
+  "scope": "us-wv/manual/2026-12-26-snap-fy2027-state-documents",
+  "manifest": "manifests/us-wv-manual-snap-fy2027-state-documents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-26-snap-fy2027-state-documents",
+    "--manifest",
+    "manifests/us-wv-manual-snap-fy2027-state-documents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-26-snap-fy2027-us-wv.md",
+  "documents": {
+    "wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06": "us-wv/manual/bfa/income-maintenance-manual-1-4-17-c--edition-2021-06",
+    "wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11": "us-wv/manual/bfa/income-maintenance-manual-4-4-2-c--edition-2026-11",
+    "wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10": "us-wv/manual/bfa/income-maintenance-manual-4-4-3--edition-2026-10",
+    "wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10": "us-wv/manual/bfa/income-maintenance-manual-chapter-4-appendix-a--edition-2026-10",
+    "wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10": "us-wv/manual/bfa/income-maintenance-manual-chapter-4-appendix-b--edition-2026-10"
+  },
+  "rows": 20,
+  "provisions_sha256": "e875a7f6db5fc6fabcfcf774a094777c9710a5790734f154ab4e060490a673a8",
+  "inventory_sha256": "34bfc92716f09ae8ea02edbb11e58ca2e0f0d2805f1cfb158c6c3c3233fe4a58",
+  "coverage_sha256": "2d8d44cd633d76ecce24d91390628946371174c933196b460fd0a7da325bf535",
+  "expect": {
+    "wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06": {
+      "1-4-17-c": [
+        "Categorical Eligibility may be determined at any time as long as the eligibility requirements are met."
+      ],
+      "1-4-17-c-1": [
+        "➢ AGs Authorized to Receive a TANF-Funded Benefit When an AG has at least one member",
+        "AGs with income at or below 200% are authorized to receive information and referral services.",
+        "➢ AGs Containing Only Individuals Authorized to Receive SSI When the AG contains only individuals approved for SSI"
+      ],
+      "1-4-17-c-2": [
+        "NOTE: Persons who are normally required to be included in the AG",
+        "o A person institutionalized in a non-exempt facility"
+      ],
+      "1-4-17-c-3": [
+        "• Gross income limit, when applicable • Net income limit",
+        "NOTE: While categorically eligible AGs are presumed to meet both income limits, those with more than two members are not automatically eligible for SNAP.",
+        "Categorically eligible AGs containing one or two individuals automatically receive the minimum benefit, unless it is a prorated benefit."
+      ],
+      "1-4-17-c-4": [
+        "➢ TANF Benefit Applicants To determine",
+        "➢ SSI Applicants Persons who apply"
+      ],
+      "1-4-17-c-5": [
+        "Categorical Eligibility Example 6: An individual who purchases",
+        "is equal to or less than 200% FPL, the AG can be determined categorically eligible."
+      ]
+    },
+    "wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11": {
+      "4-4-2-c": [
+        "• Rent. Security or damage deposits are not shelter expenses. NOTE: A shelter cost paid in advance, but billed and/or due during the certification period, is used as a deduction. • Mortgage payments. This includes second mortgages and home equity loans"
+      ],
+      "4-4-2-c-1": [
+        "SNAP AGs that contain an elderly (age 60 or older) or disabled member and that receive LIEAP or share a residence and utility costs with a LIEAP client are eligible to receive the HCS.",
+        "The AG, unless they are a LIEAP household that contains an elderly (age 60 or older) or disabled member as described in the previous section, is not eligible for the HCS",
+        "SHARED RESIDENCE EXCEPTION: When an AG shares a residence with another AG or non-AG and shares any utility expense, the AG is eligible to receive the appropriate SUA based on all the utilities of the residence.",
+        "A homeless AG may choose to use the Homeless Shelter Standard Deduction or the OUS if otherwise eligible."
+      ]
+    },
+    "wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10": {
+      "4-4-3": [
+        "The process of determining eligibility and the amount of the benefit differs when an AG member is elderly or disabled."
+      ],
+      "4-4-3-a": [
+        "There is no gross income test. • When the AG is Categorically Eligible as defined in Chapter 1, the gross income test is presumed to be met."
+      ],
+      "4-4-3-b": [
+        "Step 2: Deduct 20% of Step 1.",
+        "| No One Elderly or Disabled | At Least One Person Elderly or Disabled Shelter/SUA Equal to Or Less Than Step 9 No further computation is needed.",
+        "Step 11: Compare the countable income"
+      ],
+      "4-4-3-c": [
+        "No benefits are issued to any AG eligible for an initial, prorated amount less than $10.",
+        "Multiply net income by 30% (Round up) $ 554 Net monthly income X .30 $166.20 = $167",
+        "$1,023 Maximum allotment for four - 167 30% of net income $856 SNAP benefit for a full month"
+      ]
+    },
+    "wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10": {
+      "document-1": [
+        "SNAP Gross / Net Test Gross 130% Cat El Gross 200% Net 100% E & D 165%",
+        "1 306 1769 1729 2660 1330 2195",
+        "10 2291 7435 7269 11184 5592 9224",
+        "Add. Person + 225 + 631 + 616 + 948 + 474 + 781 + 50 + 710"
+      ]
+    },
+    "wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10": {
+      "columns": [
+        "Column 1 = Standard Deduction Column 2 = Standard Utility Allowances",
+        "Column 6 = Shelter/Utility Cap – Non-Elderly/Non-Disabled AGs Only",
+        "Column 7 = Standard Shelter Allowance (Homeless AGs Only)"
+      ],
+      "amounts-2026-10": [
+        "1 2 3 4 5 6 7 10/26 1-3 AG = $217 4 AG = $229 5 AG = $268 6+ AG = $308 HCS = $536 NHCS = $342 OUS = $91 $769 $205.66"
+      ]
+    }
+  }
+}

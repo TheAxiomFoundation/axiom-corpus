@@ -1,0 +1,1 @@
+81 sections of 26 CFR part 1 on the income tax of trusts, estates and their beneficiaries (1.641(a)-0 to 1.663(c)-6, 1.67-3 and 1.67-4) in the successor of the part 1 scope, and in it a first day with its basis on 89 trust sections and on 1.1411-3 with its 35 paragraph rows.

@@ -1,0 +1,63 @@
+{
+  "scope": "us-al/regulation/2026-12-27-snap-admin-code-rules",
+  "manifest": "manifests/us-al-regulation-snap-admin-code-rules-2026-12-27.yaml",
+  "rows": 24,
+  "provisions_sha256": "fd3a362b67d1f4e8cc67b58f3cf0a686ae76b222d0ec3f408da06796cebbc1bf",
+  "inventory_sha256": "f05b8229033cef17ae30c15a67f51de53c6552cb55fd794a606a6c681f169fc8",
+  "coverage_sha256": "7ac812681aea4d755301050f1f10dc19b3ac80dcd4ccca6f74b1563e6ca8453a",
+  "expect": {
+    "al-admin-code-660-4-4-03--edition-2018-11": {
+      "chapter-title": [
+        "CHAPTER 660-4-4 FOOD STAMP OVERPAYMENT"
+      ],
+      "text": [
+        "(2) Individuals found to have committed an IPV either through an ADH, by a court of appropriate jurisdiction, or by a signed waiver or consent agreement, shall be ineligible to participate in the food assistance program: • For a period of twelve months for the first IPV. • For a period of twenty-four months for the second IPV. • Permanently for the third occasion of any IPV.",
+        "(4) No household may benefit materially as a result of the disqualification of a household member."
+      ],
+      "history": [
+        "Amended: Filed October 9, 2018; effective November 23, 2018."
+      ]
+    },
+    "al-admin-code-660-4-3-06--edition-2018-11": {
+      "text": [
+        "(REPEALED)"
+      ],
+      "history": [
+        "Repealed: Filed October 9, 2018; effective November 23, 2018."
+      ]
+    },
+    "al-admin-code-660-4-4-04--edition-2018-11": {
+      "text": [
+        "Within 90 days of the date the accused is notified,",
+        "at least 10 days prior to the hearing date and postponement may not exceed 30 days."
+      ],
+      "history": [
+        "effective November 23, 2018."
+      ]
+    },
+    "al-admin-code-660-4-7-01--edition-2018-11": {
+      "text": [
+        "during the sixth month of the certification period."
+      ],
+      "history": [
+        "effective November 23, 2018."
+      ]
+    },
+    "al-admin-code-660-4-7-02--edition-2018-11": {
+      "text": [
+        "by the 10th of the month following the month the change occurs when its monthly gross income exceeds the monthly gross income limit for its household size."
+      ],
+      "history": [
+        "effective November 23, 2018."
+      ]
+    },
+    "al-admin-code-660-4-7-03--edition-2018-11": {
+      "text": [
+        "The State Agency may include any household certified for at least 4 months within a simplified reporting system."
+      ],
+      "history": [
+        "effective November 23, 2018."
+      ]
+    }
+  }
+}

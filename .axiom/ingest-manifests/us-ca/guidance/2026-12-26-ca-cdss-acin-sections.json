@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-26-ca-cdss-acin-sections.json",
+      "sha256": "e1279bfa76337abf2d12dff92ceeffe3da59487cdf88089f4f50760b2a6141ec"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-26-ca-cdss-acin-sections.json",
+      "sha256": "9d31184be4bd8d46825445ce131da78f93101a7a206e50e22156ccf523efd60f"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-26-ca-cdss-acin-sections.jsonl",
+      "sha256": "d3e494ff8bc805664859aba70044d92d613fac278666fd45edc3311b40821bc8"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-26-ca-cdss-acin-sections/official-documents/ca-cdss-acin-2025-i-46-25--edition-2025-10.pdf",
+      "sha256": "1df4a3686c1abc5de10345ef9b14575a0b8605721429acb079f1fd7b19ddcd7b"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-26-ca-cdss-acin-sections/provenance/ca-cdss-acin-2025-i-46-25--edition-2025-10.json",
+      "sha256": "2fce217bbfe5b073a434bdfdd3bcd98415c613eb4113b030b2363fbb9565adab"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d8bd9bf50f391f33d64129ca03c09bebb4335d46",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-26-ca-cdss-acin-sections --manifest manifests/us-ca-guidance-cdss-acin-2025-i-46-25-sections.yaml (run note: docs/ingest-runs/2026-12-26-ca-cdss-acin-sections.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 39,
+    "missing_count": 0,
+    "provision_count": 39,
+    "source_count": 39
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-29T13:09:28.150102+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wtxE9qJxMk1E/Hv2k0R2VHT7mSrcedWh0bIcCeff/Ffr2hkefofOBokq1NaoKenNGIJRRvIHbiQ9OCPFe5OaDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-ca-cdss-acin-sections"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-07-17-hr6644-dependency-closure-title-26-title-26-r2026-07-18-dedup-r2026-12-27-7701-a-38-day",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-07-17-hr6644-dependency-closure-title-26-title-26-r2026-07-18-dedup-r2026-12-27-7701-a-38-day.json", "sha256": "5ee9b5b9ba0944ae6fc1c9b1b58eb2ee93206608121d055715740e0e00871c9e", "size": 400},
+    {"path": "data/corpus/inventory/us/statute/2026-07-17-hr6644-dependency-closure-title-26-title-26-r2026-07-18-dedup-r2026-12-27-7701-a-38-day.json", "sha256": "ddae8822030a0a5fc1be35bcd1fc41b78950292af7596909815afd3b62543dd8", "size": 135929},
+    {"path": "data/corpus/provisions/us/statute/2026-07-17-hr6644-dependency-closure-title-26-title-26-r2026-07-18-dedup-r2026-12-27-7701-a-38-day.jsonl", "sha256": "a5d31b2de3e19af5c04ada5853da6031534d1764a6dd8cd5e4bb1bd3299d76f4", "size": 462203},
+    {"path": "data/corpus/sources/us/statute/2026-07-17-hr6644-dependency-closure-title-26-title-26-r2026-07-18-dedup-r2026-12-27-7701-a-38-day/uslm/usc26.xml", "sha256": "2d184212b6d74a13bb604664da24b0edad8528116b44594010be76988b2b9847", "size": 390403}
+  ]
+}

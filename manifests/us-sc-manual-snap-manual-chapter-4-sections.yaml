@@ -1,0 +1,109 @@
+# South Carolina Supplemental Nutrition Assistance Program Policy Manual Volume 73, Chapter 4 Categorically Eligible Households, by section (October 2026): the file of us-sc/manual/2026-12-26-snap-fy2027-state-documents, cut by its numbered sections. That scope holds the same pages one row a page,
+# so a section that runs over a page break stands there in two or more rows. The page rows stay; this cut stands beside them. Run note: docs/ingest-runs/2026-12-27-snap-manual-chapter-4-sections-us-sc.md
+version: 2026-12-27-snap-manual-chapter-4-sections
+documents:
+- source_id: sc-dss-snap-policy-manual-vol-73-chapter-4--sections-2026-10
+  jurisdiction: us-sc
+  document_class: manual
+  citation_path: us-sc/manual/dss/snap-policy-manual--sections-2026-10/chapter-4
+  title: South Carolina Supplemental Nutrition Assistance Program Policy Manual Volume 73, Chapter 4 Categorically Eligible Households, by section (October 2026)
+  source_url: https://dss.sc.gov/about/data-and-resources/manuals/
+  download_url: https://dss.sc.gov/media/llodk0kb/snap-manual-volume-73.pdf
+  source_format: pdf
+  source_as_of: '2026-12-26'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-chapter-4-sections/official-documents/sc-dss-snap-policy-manual-vol-73-chapter-4--sections-2026-10.pdf
+  extraction:
+    segmentation: labeled_sections
+    page_windows:
+    - start_page: 43
+      end_page: 43
+      stop_at_pattern: ^Chapter$
+    - start_page: 44
+      end_page: 51
+    page_header_patterns:
+    - S N A P M A N U A L
+    - \d{2}
+    section_heading_pattern: ^(?P<label>4 \. [1-8](?= [A-Z] [A-Z] )|Chapter 4(?= Categorically Eligible$)) (?P<heading>.+)$
+    heading_continuation_pattern: ^(?P<heading>Households|(?:[A-Z(] )(?:[A-Z()] )+[A-Z])$
+    join_line_end_hyphens: true
+    paragraph_start_pattern: ^(?:\([A-H]\)(?=\s|$)|\([12]\) DSS|NOTE:|EXCEPTION:|Exception:|•|For purposes|The following|Categorical eligibility|Under no circumstances|These households|No person will|These individuals|Individuals authorized|Eligibility for|In determining|SCDSS will also|In order to determine|SCDSS will ensure|In situations|SCDSS will then|If any information|SCDSS will not require|In addition,|SCDSS must notify|If SCDSS attempts|SCDSS will process|SCDSS will base|SCDSS must certify|To file a joint|SCDSS will conduct|For households|For those factors|Households applying|Whenever a member|SSA will accept|SCDSS will make|Expedited processing|SSA will notify|If applying at|In no event would|The eligibility|However, SCDSS|When determining|Expanded categorical eligible households through Family Independence Information and R)
+    section_citation_suffix_replacements:
+      Chapter 4: introduction
+      4 . 1: 4-1
+      4 . 2: 4-2
+      4 . 3: 4-3
+      4 . 4: 4-4
+      4 . 5: 4-5
+      4 . 6: 4-6
+      4 . 7: 4-7
+      4 . 8: 4-8
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Social Services
+    document_subtype: policy_manual_chapter
+    program: SNAP
+    federal_program: SNAP
+    manual_volume: '73'
+    manual_release_date: 2026-10
+    chapter_number: 4
+    chapter_title: Categorically Eligible Households
+    source_discovery_group: us-sc/manual/manuals
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    edition: Volume 73, October 2026
+    page_numbers_note: page_start and page_end are both the printed page numbers and the pages of the file
+    variant: sections-2026-10
+    canonical_citation_path: us-sc/manual/dss/snap-policy-manual
+    extraction_granularity: manual_section
+    effective_start: '2026-10-01'
+    expression_date_note: 'NOT printed in Chapter 4. We take October 1, 2026 as the day of the edition: page 1 prints ''Vol 73 OCTOBER 2026'', without a day, and the change log prints ''effective October 1, 2026'' on pages 444 and 445 for sections of other chapters. Under Volumes 70 to 73 the log names no section of Chapter 4. The words of the introduction and of 4.1 to 4.8 are those of the held Volume 69, January 2026, so they were in the manual before that day; only its section 4.9 on the South Carolina Combined Application Project is gone (page 446: ''since the program has been discontinued'')'
+    source_last_modified: '2026-09-30'
+    pdf_document_created: '2026-09-29'
+    source_sha256: d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033
+    page_rows:
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-43
+      text_sha256: b6a73cb7883d923387bb6ea3c5015a7661292e8702f5141bea2f99d2cc7e5f7f
+      rows:
+      - introduction
+      - 4-1
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-44
+      text_sha256: c5498490ab5b6b8aae169d6324b820235e01dcdff13d95b0b334137ff120e5ae
+      rows:
+      - 4-1
+      - 4-2
+      - 4-3
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-45
+      text_sha256: cfeeffe8ffb617bc28c11bde559c748a29e8af278cd77af80770444a54b28f11
+      rows:
+      - 4-3
+      - 4-4
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-46
+      text_sha256: f9b8ac9ad158f12fa89aa99c508196080c09830c328c5c317841c30480ced9ca
+      rows:
+      - 4-4
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-47
+      text_sha256: 33632ae028e1f4f6e7de667e63269f611baa6b98631cad6233e3566a149f0470
+      rows:
+      - 4-4
+      - 4-5
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-48
+      text_sha256: ce1bd58a540b1d25a8b7d2daac325b3f21c2779c6538105da9600dcde7f12b31
+      rows:
+      - 4-5
+      - 4-6
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-49
+      text_sha256: 965601cd6b5307e5d7dd15bec892cb619e051b0497c9ca6f55b1bbccadb8d7f0
+      rows:
+      - 4-6
+      - 4-7
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-50
+      text_sha256: 022f59637424f10746901de4b6d45ab301079edaca443a13974bf1b5948b4f80
+      rows:
+      - 4-7
+      - 4-8
+    - citation_path: us-sc/manual/dss/snap-policy-manual--edition-2026-10/page-51
+      text_sha256: aa3f0980f0e790ee5e5881114c619b0f9a5f2696a20f83c61f9182fbc380fdc5
+      rows:
+      - 4-8
+    page_rows_note: page_rows lists the page rows of the same file in us-sc/manual/2026-12-26-snap-fy2027-state-documents. Each names under 'rows' the rows of this document that have text of that page, by the last part of their path. text_sha256 is the SHA-256 of the text (body) of the page row in UTF-8
+    caveat: 'As printed. One row for each numbered section of Chapter 4 and one, ''introduction'', for the title of the chapter and the sentence under it. Seven of the eight sections run over a page break (4.2 doesn''t). Each stands whole in one row, the words of the next page following without a mark: 4.1, pages 43 and 44: "FPL." is the end of page 43, "For purposes of this section" the beginning of page 44; 4.3, pages 44 and 45: (A) and (B) stand on page 44, (C) to (H) on page 45; 4.4, pages 45 to 47; 4.5, pages 47 and 48; 4.6, pages 48 and 49: the sentence "to a designated SCDSS office" runs over the break; 4.7, pages 49 and 50: "status are:" is the end of page 49, its list the beginning of page 50; 4.8, pages 50 and 51: the last paragraph, "Expanded categorical eligible households", is all the text of page 51. The page rows of the same file stay at us-sc/manual/dss/snap-policy-manual--edition-2026-10; this is another cut, not another edition. The number and title of a section are its heading and don''t stand in its text. The headings of 4.1 to 4.8 are printed in capitals with wide spaces between the letters; our reader puts a blank between the letters, so ''4 . 1 C A T E G O R I C A L L Y E L I G I B L E H O U S E H O L D S'' is the printed ''4.1 CATEGORICALLY ELIGIBLE HOUSEHOLDS''. The words of the text are not spaced like that. Chapter 4 ends on page 51; page 52 begins Chapter 5. Left out: on each of the nine pages 43 to 51 the running head "SNAP MANUAL" (read as "S N A P M A N U A L") and the page number at the foot; on page 43 the word "Chapter" and the figure "4" in the box at the top right. Kept as printed: ''as SSA makes a final SSI eligibility and the institution has released the individual'' in the NOTE under 4.1 (B); ''as defined Section 7.2'' in 4.3 (C); ''Expanded categorical eligible households'' in 4.1 (D) and 4.8; the semicolon after ''Your Rights and Responsibilities'' in 4.5; ''Section 3.8 Interviews.'' as a sentence of its own in 4.5. 4.8 says ''the identified FPL'' without a percentage; 4.1 (D) prints 130%'

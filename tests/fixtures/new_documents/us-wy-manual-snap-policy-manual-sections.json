@@ -1,0 +1,364 @@
+{
+  "scope": "us-wy/manual/2026-12-27-snap-policy-manual-sections",
+  "manifest": "manifests/us-wy-manual-snap-policy-manual-sections.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-27-snap-policy-manual-sections",
+    "--manifest",
+    "manifests/us-wy-manual-snap-policy-manual-sections.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-27-snap-policy-manual-sections-us-wy.md",
+  "documents": {
+    "wy-dfs-snap-power-402-clients-rights--edition-2026-05": "us-wy/manual/dfs/snap-power-policy-manual/402-clients-rights--edition-2026-05",
+    "wy-dfs-snap-power-501-eligibility-factors--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/501-eligibility-factors--edition-2026-07",
+    "wy-dfs-snap-power-501-eligibility-factors-snap-column--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/501-eligibility-factors-snap-column--edition-2026-07",
+    "wy-dfs-snap-power-502-categorically-eligible-persons--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/502-categorically-eligible-persons--edition-2026-07",
+    "wy-dfs-snap-power-504-strikers--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/504-strikers--edition-2026-07",
+    "wy-dfs-snap-power-505-student--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/505-student--edition-2026-07",
+    "wy-dfs-snap-power-506-assistance-unit-composition--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/506-assistance-unit-composition--edition-2026-07",
+    "wy-dfs-snap-power-507-including-excluding-individuals-for-snap-and-power--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/507-including-excluding-individuals-for-snap-and-power--edition-2026-07",
+    "wy-dfs-snap-power-508-edrs--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/508-edrs--edition-2026-07",
+    "wy-dfs-snap-power-603-residence--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/603-residence--edition-2026-07",
+    "wy-dfs-snap-power-605-social-security-number-requirement--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/605-social-security-number-requirement--edition-2026-07",
+    "wy-dfs-snap-power-606-citizenship-and-immigrant-status--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/606-citizenship-and-immigrant-status--edition-2026-07",
+    "wy-dfs-snap-power-610-fleeing-felons-probation-or-parole-violators--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/610-fleeing-felons-probation-or-parole-violators--edition-2026-07",
+    "wy-dfs-snap-power-701-work-registration-requirements--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/701-work-registration-requirements--edition-2026-07",
+    "wy-dfs-snap-power-702-exemptions-from-work-registration--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/702-exemptions-from-work-registration--edition-2026-07",
+    "wy-dfs-snap-power-704-suitable-employment--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/704-suitable-employment--edition-2026-07",
+    "wy-dfs-snap-power-705-voluntary-quit-reduction-in-work-effort-provisions--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/705-voluntary-quit-reduction-in-work-effort-provisions--edition-2026-07",
+    "wy-dfs-snap-power-706-good-cause-for-failing-to-comply-with-work-requirements--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/706-good-cause-for-failing-to-comply-with-work-requirements--edition-2026-07",
+    "wy-dfs-snap-power-707-snap-sanctions-due-to-noncompliance--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/707-snap-sanctions-due-to-noncompliance--edition-2026-07",
+    "wy-dfs-snap-power-708-abawd-requirements--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/708-abawd-requirements--edition-2026-07",
+    "wy-dfs-snap-power-800-asset-limits--edition-2026-09": "us-wy/manual/dfs/snap-power-policy-manual/800-asset-limits--edition-2026-09",
+    "wy-dfs-snap-power-800-asset-limits--edition-2026-10": "us-wy/manual/dfs/snap-power-policy-manual/800-asset-limits--edition-2026-10",
+    "wy-dfs-snap-power-801-countable-assets--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/801-countable-assets--edition-2026-07",
+    "wy-dfs-snap-power-803-transfer-of-an-asset--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/803-transfer-of-an-asset--edition-2026-07",
+    "wy-dfs-snap-power-804-transfer-penalty--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/804-transfer-penalty--edition-2026-07",
+    "wy-dfs-snap-power-808-substantial-lottery-or-gambling-winnings--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/808-substantial-lottery-or-gambling-winnings--edition-2026-07",
+    "wy-dfs-snap-power-903-treatment-of-self-employment-income--edition-2026-05": "us-wy/manual/dfs/snap-power-policy-manual/903-treatment-of-self-employment-income--edition-2026-05",
+    "wy-dfs-snap-power-1200-initial-snap-eligibility-determination--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/1200-initial-snap-eligibility-determination--edition-2026-07",
+    "wy-dfs-snap-power-1301-eligible-for-portion-of-month--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/1301-eligible-for-portion-of-month--edition-2026-07",
+    "wy-dfs-snap-power-1308-minimum-benefit-limit--edition-2026-09": "us-wy/manual/dfs/snap-power-policy-manual/1308-minimum-benefit-limit--edition-2026-09",
+    "wy-dfs-snap-power-1309-zero-benefit-amounts--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/1309-zero-benefit-amounts--edition-2026-07",
+    "wy-dfs-snap-power-1603-quality-control-reviews--edition-2026-07": "us-wy/manual/dfs/snap-power-policy-manual/1603-quality-control-reviews--edition-2026-07"
+  },
+  "rows": 168,
+  "provisions_sha256": "2b9b88be3fc1c9e859e37f133726c16b7eff36d9d52ab39be308617f2517dd26",
+  "inventory_sha256": "056179d640f7adc64353d4aa5404ea07b3ea6ef79b241ffed9a1de5f18b0b8cb",
+  "coverage_sha256": "793a920b554f0eccbb92c4865b8c9ee5596f6793c5f2c9b7007f3afa8f15bcaa",
+  "expect": {
+    "wy-dfs-snap-power-402-clients-rights--edition-2026-05": {
+      "to-be-informed-about": [
+        "Under no circumstances shall any household participate simultaneously in the SNAP and the Food Distribution Program;",
+        "Other available DFS and non-DFS programs."
+      ],
+      "to-apply": [
+        "In the county of residence (unless a neighboring county has been approved by DFS-SO)."
+      ],
+      "other-rights": [
+        "For SNAP, a denial notice cannot be sent prior to the 30th day due to a missed interview."
+      ]
+    },
+    "wy-dfs-snap-power-501-eligibility-factors--edition-2026-07": {
+      "text": [
+        "FACTOR PO SNAP 502 - Categorically Eligible X 503 - Potentially Eligible Persons X X",
+        "601 - Age X 602 - School Attendance X 603 - Residence X X",
+        "1701 - Program Time Limits – POWER - Five (5) year limit X X"
+      ]
+    },
+    "wy-dfs-snap-power-501-eligibility-factors-snap-column--edition-2026-07": {
+      "text": [
+        "FACTOR SNAP 502 - Categorically Eligible X 503 - Potentially Eligible Persons X 504 - Strikers X 505 - Students X 506 - Assistance Unit Composition X 507 - Including/Excluding Individuals X 601 - Age 602 - School Attendance 603 - Residence X",
+        "607 - Relationship 608 - Living With a Relative 609 - Temporary Absence 700 - Participation/Cooperation Requirements X",
+        "1701 - Program Time Limits – POWER - Five (5) year limit X"
+      ]
+    },
+    "wy-dfs-snap-power-502-categorically-eligible-persons--edition-2026-07": {
+      "text": [
+        "Recipient of POWER/Tribal TANF X Participating in SNAP E&T Recipient of SSI – except when citizenship/alien status is not met. (See Section 606) X",
+        "All assistance unit members do not purchase and prepare food together.",
+        "Gross and net income See Section 1308 Minimum Benefit Limit"
+      ]
+    },
+    "wy-dfs-snap-power-504-strikers--edition-2026-07": {
+      "504": [
+        "SNAP - 7 CFR 273.1 and 273.7 | POWER - ARW, Chapter 1, Section 6"
+      ],
+      "text": [
+        "Assistance units with striking members shall be ineligible for benefits, unless the assistance unit was eligible for benefits the day prior to the strike",
+        "Use the higher of the two (2) incomes;",
+        "POWER eligibility shall not be allowed for an assistance unit when any member is participating in a strike."
+      ]
+    },
+    "wy-dfs-snap-power-505-student--edition-2026-07": {
+      "student-criteria": [
+        "enrolled at least half-time in an institution of higher education shall meet one (1) of the following criteria",
+        "for an average of 20 hours per week or 80 hours per month;",
+        "caring for a child under age 12; or;"
+      ],
+      "law-e": [
+        "SNAP - 7 CFR 273.1(b)(7)(vi)"
+      ],
+      "e": [
+        "(more than 50 percent of three (3) meals daily)"
+      ]
+    },
+    "wy-dfs-snap-power-506-assistance-unit-composition--edition-2026-07": {
+      "residents-of-institutions": [
+        "(over 50% of three meals daily) as part of the institution's normal services, except the following:",
+        "A resident of a public or private nonprofit shelter for homeless individuals."
+      ],
+      "boarders": [
+        "paying less than a reasonable amount as a member of the household and not a boarder."
+      ],
+      "separate-assistance-units": [
+        "is below 165% of the FPL"
+      ],
+      "power": [
+        "school, training or to receive medical treatment."
+      ],
+      "examples": [
+        "Example 1: Household consists of:",
+        "Can they be separate assistance units for SNAP?",
+        "they cannot receive SNAP benefits in Wyoming."
+      ]
+    },
+    "wy-dfs-snap-power-507-including-excluding-individuals-for-snap-and-power--edition-2026-07": {
+      "snap": [
+        "(Individual’s needs are excluded from assistance unit size when determining benefit level)",
+        "** Mandatory minimum penalty applies."
+      ],
+      "snap-table": [
+        "SEPA Code Situation Income Asset Deduction OU Ineligible boarder residing with SNAP assistance unit Exempt Exempt None",
+        "DI Exhausted ABAWD Prorated All Prorated (SUA not prorated)",
+        "DF Individual found guilty of trafficking SNAP over $500 All All All"
+      ]
+    },
+    "wy-dfs-snap-power-508-edrs--edition-2026-07": {
+      "text": [
+        "An individual age 18 and older shall be ineligible to receive SNAP benefits if:",
+        "999 - Lifetime disqualification 120 - 10 year disqualification 24 - 24 month disqualification 12 - 12 month disqualification",
+        "it is verified the sanction has been served."
+      ]
+    },
+    "wy-dfs-snap-power-603-residence--edition-2026-07": {
+      "text": [
+        "Each person who is applying for or receiving benefits shall be a resident of Wyoming.",
+        "Is not in the state only for vacationing;",
+        "No individual shall participate as a member of more than one (1) assistance unit or in more than one (1) county/state in any month except:"
+      ]
+    },
+    "wy-dfs-snap-power-605-social-security-number-requirement--edition-2026-07": {
+      "text": [
+        "The assistance unit member shall be disqualified from SNAP when he/she refuses or fails to provide or apply for a SSN.",
+        "within six (6) months following the month the baby is born, whichever is later."
+      ],
+      "law-e": [
+        "SNAP only - 7 CFR 273.6"
+      ],
+      "e": [
+        "E. Good Cause Determine if the assistance unit member who is unable to provide or apply for a SSN has good cause;",
+        "Allow the assistance unit member to participate for 30 days in addition to the month of application when good cause exists;"
+      ]
+    },
+    "wy-dfs-snap-power-606-citizenship-and-immigrant-status--edition-2026-07": {
+      "text": [
+        "(FOR POWER ONLY)"
+      ],
+      "snap": [
+        "Eligible after a 5-year waiting period,",
+        "Were lawfully residing in the U.S. and 65 or older on August 22, 1996"
+      ],
+      "i": [
+        "Disqualify from SNAP any assistance unit member who indicates an inability or unwillingness to provide documentation of immigrant status."
+      ],
+      "k": [
+        "K. Reduce the value of the deemed asset(s) by $1,500"
+      ],
+      "l": [
+        "40 qualifying quarters of work without receipt of government benefits exist;"
+      ],
+      "m": [
+        "Deduct 20% from the gross earned income of the sponsor/sponsor's spouse;"
+      ],
+      "n": [
+        "does not exceed 130% of the FPL."
+      ]
+    },
+    "wy-dfs-snap-power-610-fleeing-felons-probation-or-parole-violators--edition-2026-07": {
+      "text": [
+        "must be met - all four items have to be present and verified by the State",
+        "within 20 days of submitting a request for information about the individual to the State;",
+        "within 30 days of the date of a request from a State"
+      ]
+    },
+    "wy-dfs-snap-power-701-work-registration-requirements--edition-2026-07": {
+      "text": [
+        "Not voluntarily and without good cause quit a job of 30 or more hours a week or reduce work effort to less than 30 hours a week.",
+        "Accept a bona fide offer of suitable employment if the wage is at least federal minimum wage;",
+        "without good cause."
+      ]
+    },
+    "wy-dfs-snap-power-702-exemptions-from-work-registration--edition-2026-07": {
+      "text": [
+        "An individual shall be exempt if s/he meets the criteria in one or more of 1-12: A child under age 16,",
+        "Age 60 or older (NOT AN ABAWD EXEMPTION)",
+        "at least the federal minimum wage multiplied by 30 hours."
+      ],
+      "examples": [
+        "as the age for ABAWD is until age 65."
+      ]
+    },
+    "wy-dfs-snap-power-704-suitable-employment--edition-2026-07": {
+      "text": [
+        "The wage offered is less than the applicable federal minimum wage.",
+        "The distance from home to work exceeds two (2) hours per day,",
+        "interferes with religious beliefs, observances or convictions."
+      ]
+    },
+    "wy-dfs-snap-power-705-voluntary-quit-reduction-in-work-effort-provisions--edition-2026-07": {
+      "text": [
+        "due to meeting one of the exemptions in Section 702(B)(1-10).",
+        "Thirty days or less prior to the date of application; or Any time after the date of application.",
+        "The disqualification period(s) shall run uninterrupted regardless of whether or not benefits are received."
+      ]
+    },
+    "wy-dfs-snap-power-706-good-cause-for-failing-to-comply-with-work-requirements--edition-2026-07": {
+      "text": [
+        "The lack of adequate child care for children who have reached age six (6), but are under age 12.",
+        "Resignations by persons under the age of 60 which are recognized by the employer as retirement.",
+        "Document the reason good cause was approved or denied in the case record."
+      ]
+    },
+    "wy-dfs-snap-power-707-snap-sanctions-due-to-noncompliance--edition-2026-07": {
+      "snap-work-requirements": [
+        "For the first occurrence of non-compliance with the work requirements the household member(s) shall be disqualified for one (1) full month;",
+        "shall be disqualified for three (3) full months; and",
+        "shall be disqualified for six (6) full months."
+      ]
+    },
+    "wy-dfs-snap-power-708-abawd-requirements--edition-2026-07": {
+      "general-rule": [
+        "for more than three countable months (months during which an individual receives SNAP benefits for the full month while not exempt) in a 36 month period, except that individual may be eligible for up to three (3) additional countable months.",
+        "October 1, 2024 - September 30, 2027 *Current period"
+      ],
+      "a-to-k": [
+        "2. As of July 4, 2025, ag 18 through age 64; and",
+        "(weekly hours shall be converted by 4.3 to calculate monthly average);",
+        "during any 30 consecutive days, s/he: 1. Worked 80 or more hours;",
+        "ABAWD Tracking:"
+      ]
+    },
+    "wy-dfs-snap-power-800-asset-limits--edition-2026-09": {
+      "text": [
+        "Determine if the asset eligibility requirement is met for all family members living together who are financially responsible for each other",
+        "All members under 60 years of age One (1) member 60 years of age or older One (1) member is disabled $3,000 $4,500 $4,500 (Effective until 9/30/2026) $5,000",
+        "Categorically eligible persons X (see Section 502) N/A"
+      ]
+    },
+    "wy-dfs-snap-power-800-asset-limits--edition-2026-10": {
+      "text": [
+        "Determine if the asset eligibility requirement is met for all family members living together who are financially responsible for each other",
+        "All members under 60 years of age One (1) member 60 years of age or older One (1) member is disabled $3,000 $4,750 $4,750 (Effective 10/1/2026) $5,000",
+        "Categorically eligible persons X (see Section 502) N/A"
+      ]
+    },
+    "wy-dfs-snap-power-801-countable-assets--edition-2026-07": {
+      "a": [
+        "1. Consider available assets of all assistance unit members as countable to the other assistance unit members;"
+      ],
+      "law-f": [
+        "POWER - W.S. 42-2-109, W.S. 42-2-202"
+      ],
+      "f": [
+        "F. Evaluate the assets as of the first day of each month: 1. Do not count income as an asset in the same month it is used as income;"
+      ],
+      "g": [
+        "or if the household reports assets in excess of the limit."
+      ]
+    },
+    "wy-dfs-snap-power-803-transfer-of-an-asset--edition-2026-07": {
+      "803": [
+        "Determine if a transfer of a nonexempt asset for less than FMV occurred in the look-back period"
+      ],
+      "a": [
+        "within the three month period immediately preceding the date of application.",
+        "for up to one year from the date of the discovery of the transfer,"
+      ],
+      "b": [
+        "4. An asset sold, traded or transferred at FMV;"
+      ]
+    },
+    "wy-dfs-snap-power-804-transfer-penalty--edition-2026-07": {
+      "text": [
+        "B. Do not apply a penalty for SNAP unless it has been determined, by the client's statement, the transfer was made to gain/maintain eligibility,",
+        "$ -0 -249.99 - 1 mo 250 -999.99 - 3 mos 1000-2999.99 - 6 mos 3000-4999.99 - 9 mos 5000+ - 12 mos Per assistance unit",
+        "Month in this table = calendar month."
+      ]
+    },
+    "wy-dfs-snap-power-808-substantial-lottery-or-gambling-winnings--edition-2026-07": {
+      "text": [
+        "within 10 days of the end of the month in which the household received the winnings.",
+        "a cash prize equal to or greater than the maximum allowable financial asset limit for elderly or disabled households.",
+        "immediately lose eligibility for SNAP benefits;"
+      ]
+    },
+    "wy-dfs-snap-power-903-treatment-of-self-employment-income--edition-2026-05": {
+      "a": [
+        "15. Use a 25% business expense deduction from the assistance unit’s gross self-employment income, excluding farm losses:",
+        "17. Do not allow any business expense deductions when the client states they do not have any business expenses."
+      ],
+      "f": [
+        "F. Use the total capital gains as income as calculated on the federal tax forms. G. Determine the net profit of the business by: 1. Adding all gross self-employment income;"
+      ],
+      "h": [
+        "annual gross proceeds of $1,000 or more from the farming enterprise;",
+        "(after the earned income deduction only)"
+      ]
+    },
+    "wy-dfs-snap-power-1200-initial-snap-eligibility-determination--edition-2026-07": {
+      "1200": [
+        "Take one (1) of the following actions on the assistance unit's eligibility."
+      ],
+      "b": [
+        "2. Fails to complete the application process on or by the 30th day from the date of application; or",
+        "4. Has three (3) or more members, is not categorically eligible and is entitled to zero benefits."
+      ]
+    },
+    "wy-dfs-snap-power-1301-eligible-for-portion-of-month--edition-2026-07": {
+      "a": [
+        "A. Prorate SNAP and/or POWER benefits from the date of application until the end of the month:",
+        "2. Benefits have not been received for the individual(s) in the same month."
+      ],
+      "b": [
+        "enters a shelter for battered women and children."
+      ]
+    },
+    "wy-dfs-snap-power-1308-minimum-benefit-limit--edition-2026-09": {
+      "a": [
+        "when the allotment would be less than $24."
+      ],
+      "b": [
+        "1. $24 to categorically eligible assistance units of one (1) or two (2) members;",
+        "4. $2, $4 or $6 to assistance units of three (3) or more members even when eligible to receive $1, $3 and $5."
+      ]
+    },
+    "wy-dfs-snap-power-1309-zero-benefit-amounts--edition-2026-07": {
+      "text": [
+        "yields an allotment of less than $10 for the household of any size, no benefits shall be issued to the household for the initial month.",
+        "2. Household of three (3) is eligible for $19 initial month and then $4 for ongoing months.",
+        "The term 'minimum benefit' only applies to categorically eligible assistance units of one (1) or two (2) persons."
+      ]
+    },
+    "wy-dfs-snap-power-1603-quality-control-reviews--edition-2026-07": {
+      "1603": [
+        "SNAP - 7 CFR 273.2, 275.3 and .12"
+      ],
+      "text": [
+        "A. Terminate an assistance unit who refuses to cooperate with a review of eligibility and benefit level by a quality control reviewer.",
+        "C. Allow the assistance unit to reapply 115 or more days after the annual QC review period ends September 30."
+      ]
+    }
+  }
+}

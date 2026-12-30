@@ -1,0 +1,29 @@
+{
+  "scope": "us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12",
+  "manifest": "manifests/us-fl-manual-snap-ess-manual-edition-2026-12.yaml",
+  "rows": 4,
+  "provisions_sha256": "40422436181deeba1f9edd134e43e4cd4c46f10d065b91509d6e6f71e68bf5a7",
+  "inventory_sha256": "399681586f8fb150169de1aa4450ea6476a1b91e8378b96fe7dc57e1bb556f2e",
+  "coverage_sha256": "d11d39fe159aab8df796403e3516c827db48794d10c30da75fcd9db430f9a98a",
+  "expect": {
+    "fl-dcf-ess-600-600-application-processing--edition-2026-12": {
+      "page-9": [
+        "3. If the household returns the verifications after the 30th day but by the 60th day, approve the application as soon as possible",
+        "0610.0501 Categorical Eligibility (FS) Standard filing units are categorically eligible if they: 1. file a joint application for food stamps and TCA, 2. file for SSI benefits,",
+        "must meet the net income limit of 100% of the federal poverty level for the AG size and the asset limit of $4,750.",
+        "to commit the act committed on or after 8/22/1996, 4. a member is a fleeing felon, or",
+        "under federal or similar state law, after February 7, 2014, and who is not in compliance with their sentence term.",
+        "e. offense under state law similar to one of the above."
+      ]
+    },
+    "fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12": {
+      "page-5": [
+        "or if the benefits are not paid because they are less than a minimum amount.",
+        "receive services through Healthy Families Florida are considered categorically eligible.",
+        "Broad-based categorically eligible SFUs must meet the 200% gross income limits.",
+        "for the AG size and the asset limit of $4,750. 2010.0202 Noncategorically Eligible Assistance Groups (FS)",
+        "are not broad-based categorically eligible. These"
+      ]
+    }
+  }
+}
