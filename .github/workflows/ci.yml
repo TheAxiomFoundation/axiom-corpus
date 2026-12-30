@@ -48,20 +48,105 @@ jobs:
       - name: Run actionlint
         run: '"$RUNNER_TEMP/actionlint"'
 
-  test:
+  signing:
+    # Leave room for a test at its full 20-minute budget (tests/corpus_scan.py).
     runs-on: ubuntu-latest
-    # 76 green runs from 2026-12-08 to 12-16 took 17 to 31 minutes. 60 covers
-    # the slowest plus one test at its full 20-minute budget
-    # (tests/corpus_scan.py), so pytest-timeout rather than the runner reports
-    # a hang. Commit/tree history remains complete for merge-base and
-    # first-parent attestations.
+    timeout-minutes: 60
+    env:
+      CI_TEST_GROUP: signing
+      AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
+    steps: &suite
+      - &checkout
+        uses: actions/checkout@v6.0.2
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - &offline
+        name: Disable implicit Git object downloads after checkout
+        # Checkout hydrates HEAD first. Every later verifier, installer and
+        # corpus reader must fail locally rather than lazily fetching a gap.
+        run: |
+          echo 'GIT_NO_LAZY_FETCH=1' >> "$GITHUB_ENV"
+          echo 'GIT_NO_REPLACE_OBJECTS=1' >> "$GITHUB_ENV"
+
+      - &python
+        name: Set up Python 3.14
+        uses: actions/setup-python@v6.2.0
+        with:
+          python-version: "3.14"
+
+      - &dev
+        name: Install dependencies
+        # The checked-out code and the dev extra, on the versions uv.lock pins.
+        run: bash .github/scripts/install-locked.sh --editable --extra dev
+
+      - &fetch
+        name: Fetch the corpus
+        # Tests read real corpus data (often whole release selectors), and
+        # tests/conftest.py stops the session if any locked file is absent.
+        # --no-cache streams verified bytes into place: runners have no
+        # copy-on-write clones, so a cache would double disk use. The
+        # guard job prefetch retains Git blobs needed by the guard/audit.
+        # Fetch payloads from R2 so old migrated bytes need not
+        # enter the Git object store. SHA256/size and remote gates remain.
+        # No-op without lock files.
+        env:
+          # Read-only R2 token for corpus bytes kept outside git
+          # (docs/corpus-storage.md). Unused until .axiom/corpus-locks exists.
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
+        run: axiom-corpus-ingest corpus fetch --all --no-git --no-cache --workers 32
+
+      - name: Install Tesseract for the OCR tests
+        # tests/test_documents_ocr_orientation.py runs the tesseract CLI with its eng and
+        # osd models; AXIOM_CORPUS_REQUIRE_TESSERACT below makes a missing install fail
+        # those tests instead of skipping them.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
+          tesseract --version
+          tesseract --list-langs
+
+      - name: Run tests with coverage
+        env:
+          AXIOM_CORPUS_REQUIRE_TESSERACT: "1"
+        run: |
+          # Apply the configured threshold once, on the union in test.
+          python -m pytest -v -p tests.ci_groups -n 4 --dist loadfile --cov=axiom_corpus --cov-report= --cov-fail-under=0 --cov-config=pyproject.toml --timeout=60
+
+      - name: Name the coverage data after its group
+        # A file that starts with a dot is left out of an upload.
+        run: mv .coverage "coverage-$CI_TEST_GROUP"
+
+      - name: Hand the coverage data to the required check
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-${{ env.CI_TEST_GROUP }}
+          path: coverage-${{ env.CI_TEST_GROUP }}
+          if-no-files-found: error
+          overwrite: true
+          # Long enough to rerun a failed group some days later.
+          retention-days: 7
+
+  other:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI_TEST_GROUP: other
+      AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
+    steps: *suite
+
+  guards-and-baseline:
+    runs-on: ubuntu-latest
+    # Keep complete commit/tree history for merge-base and first-parent attestations.
     timeout-minutes: 60
     env:
       AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
-    strategy:
-      matrix:
-        python-version: ["3.14"]
-
     steps:
       - name: Diagnose a missing ingest trust variable
         # Fork-head pull_request runs do not receive this repository's Actions
@@ -69,7 +154,7 @@ jobs:
         # tests in tests/test_state_snap_manual_queue.py (and guard-ingested,
         # when the change touches protected corpus artifacts, manifest-attested
         # reasoning logs, or the ingest manifests attesting them) fail by design
-        # and fail the job. Name the cause up front. Diagnosis only: this step
+        # and fail the required check. Name the cause up front. Diagnosis only: this step
         # never fails on its own; the gates below still run, and still fail,
         # exactly as before.
         if: env.AXIOM_CORPUS_INGEST_PUBLIC_KEY == ''
@@ -79,10 +164,10 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
             title="Fork-head pull request run without AXIOM_CORPUS_INGEST_PUBLIC_KEY"
-            body="This pull_request run comes from a fork (${HEAD_REPO:-unknown}), and fork-head runs do not receive this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY. The authentication-gate tests in tests/test_state_snap_manual_queue.py will fail by design ('AXIOM_CORPUS_INGEST_PUBLIC_KEY is required in CI') and fail this job; guard-ingested also fails if the change touches protected corpus artifacts, manifest-attested reasoning logs, or the ingest manifests attesting them. The 'FAIL Required test coverage' line in the same log is informational, not the failure (a real coverage failure prints 'ERROR: Coverage failure'). Fix: org members have write access here, so push this branch to ${GITHUB_REPOSITORY} and open the pull request from it (see ${CONTRIBUTING_URL}). Do not weaken those tests or embed key material."
+            body="This pull_request run comes from a fork (${HEAD_REPO:-unknown}), and fork-head runs do not receive this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY. The authentication-gate tests in tests/test_state_snap_manual_queue.py will fail by design ('AXIOM_CORPUS_INGEST_PUBLIC_KEY is required in CI') and fail the required test check; guard-ingested also fails if the change touches protected corpus artifacts, manifest-attested reasoning logs, or the ingest manifests attesting them. Fix: org members have write access here, so push this branch to ${GITHUB_REPOSITORY} and open the pull request from it (see ${CONTRIBUTING_URL}). Do not weaken those tests or embed key material."
           else
             title="Same-repository run with an empty AXIOM_CORPUS_INGEST_PUBLIC_KEY"
-            body="This is not a fork-head run, yet this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY is empty, so the authentication-gate tests in tests/test_state_snap_manual_queue.py will fail by design ('AXIOM_CORPUS_INGEST_PUBLIC_KEY is required in CI') and fail this job; guard-ingested also fails if the change touches protected corpus artifacts, manifest-attested reasoning logs, or the ingest manifests attesting them. Fix: a maintainer restores the variable in this repository's Actions settings (it is a public verification key, not a secret); nothing in the branch needs to change. Do not weaken those tests or embed key material."
+            body="This is not a fork-head run, yet this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY is empty, so the authentication-gate tests in tests/test_state_snap_manual_queue.py will fail by design ('AXIOM_CORPUS_INGEST_PUBLIC_KEY is required in CI') and fail the required test check; guard-ingested also fails if the change touches protected corpus artifacts, manifest-attested reasoning logs, or the ingest manifests attesting them. Fix: a maintainer restores the variable in this repository's Actions settings (it is a public verification key, not a secret); nothing in the branch needs to change. Do not weaken those tests or embed key material."
           fi
           echo "::error title=${title}::${body}"
           {
@@ -91,22 +176,9 @@ jobs:
             echo "${body}"
           } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 
-      - uses: actions/checkout@v6.0.2
-        with:
-          fetch-depth: 0
-          filter: blob:none
-
-      - name: Disable implicit Git object downloads after checkout
-        # Checkout hydrates HEAD first. Every later verifier, installer and
-        # corpus reader must fail locally rather than lazily fetching a gap.
-        run: |
-          echo 'GIT_NO_LAZY_FETCH=1' >> "$GITHUB_ENV"
-          echo 'GIT_NO_REPLACE_OBJECTS=1' >> "$GITHUB_ENV"
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6.2.0
-        with:
-          python-version: ${{ matrix.python-version }}
+      - *checkout
+      - *offline
+      - *python
 
       - name: Install corpus artifact guard
         # Every install in this workflow goes through install-locked.sh, which
@@ -211,9 +283,7 @@ jobs:
           fi
           axiom-corpus-ingest corpus verify --attest --ref "${{ github.sha }}"
 
-      - name: Install dependencies
-        # The checked-out code and the dev extra, on the versions uv.lock pins.
-        run: bash .github/scripts/install-locked.sh --editable --extra dev
+      - *dev
 
       - name: Check R2 serves every new corpus lock entry
         # Every object a lock entry names must be fetchable before it merges;
@@ -236,24 +306,7 @@ jobs:
             axiom-corpus-ingest corpus verify --remote
           fi
 
-      - name: Fetch the corpus the tests read
-        # Tests read real corpus data (often whole release selectors), and
-        # tests/conftest.py stops the session if any locked file is absent.
-        # --no-cache streams verified bytes into place: runners have no
-        # copy-on-write clones, so a cache would double disk use. The
-        # explicit prefetch above retains Git blobs needed by the unchanged
-        # guard/audit. Fetch payloads from R2 so old migrated bytes need not
-        # enter the Git object store. SHA256/size and remote gates remain.
-        # No-op without lock files.
-        env:
-          # Read-only R2 token for corpus bytes kept outside git
-          # (docs/corpus-storage.md). Unused until .axiom/corpus-locks exists.
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
-        run: axiom-corpus-ingest corpus fetch --all --no-git --no-cache --workers 32
+      - *fetch
 
       - name: Check changelog fragments
         run: python -m towncrier build --draft --version 0.0.0
@@ -266,25 +319,6 @@ jobs:
         run: |
           mypy src/axiom_corpus/corpus --ignore-missing-imports
 
-      - name: Install Tesseract for the OCR tests
-        # tests/test_documents_ocr_orientation.py runs the tesseract CLI with its eng and
-        # osd models; AXIOM_CORPUS_REQUIRE_TESSERACT below makes a missing install fail
-        # those tests instead of skipping them.
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends \
-            tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
-          tesseract --version
-          tesseract --list-langs
-
-      - name: Run tests with coverage
-        env:
-          AXIOM_CORPUS_REQUIRE_TESSERACT: "1"
-        run: |
-          # Four processes (the runner's cores); a test file's tests stay in
-          # one process, with its module-level fixtures.
-          pytest -v -n 4 --dist loadfile --cov=axiom_corpus --cov-report=term-missing --cov-config=pyproject.toml --timeout=60
-
       - name: Check the release content baseline
         # Every locked scope's content findings (page navigation, chrome-prefixed
         # bodies, hollow document roots, version pickers) must match
@@ -292,10 +326,39 @@ jobs:
         # provisions and inventory digests. A new scope with no findings needs no
         # entry; one with findings fails until its extraction is fixed or the
         # findings are recorded on purpose (docs/release-gate-policy.md).
-        # Run after the four-worker tests so the checks share the runner's four
-        # cores sequentially. Check the baseline even when tests failed.
+        # This runner has its own cores and runs even if either test group fails.
         if: ${{ !cancelled() }}
         run: axiom-corpus-ingest content-check --all --check-baseline --workers 3
+
+  test:
+    name: test (3.14)
+    needs: [guards-and-baseline, signing, other]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require every job to succeed
+        env:
+          GUARDS: ${{ needs.guards-and-baseline.result }}
+          SIGNING: ${{ needs.signing.result }}
+          OTHER: ${{ needs.other.result }}
+        run: |
+          [[ "$GUARDS" == success && "$SIGNING" == success && "$OTHER" == success ]]
+      - *checkout
+      - *offline
+      - *python
+      - *dev
+      - name: Get the coverage data of both groups
+        uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-*
+          merge-multiple: true
+      - name: Check combined coverage
+        run: |
+          # Naming both files requires data from each group, even if one alone
+          # reaches the threshold.
+          coverage combine coverage-signing coverage-other
+          coverage report --rcfile=pyproject.toml -m
 
   citation-path-grammar:
     name: Citation-path grammar (A6)
@@ -339,7 +402,6 @@ jobs:
 
   postgres:
     runs-on: ubuntu-latest
-    needs: test
     services:
       postgres:
         image: postgres:15
