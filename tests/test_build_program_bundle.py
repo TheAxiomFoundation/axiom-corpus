@@ -207,6 +207,16 @@ def test_back_year_compares_fiscal_years_and_poverty_guideline_years():
     assert bundle.back_year("Kansas TANF State Plan FFY 2024-2026", day)
     assert bundle.back_year("2024-09-30-SUA-Table-FY25-508-Update.xlsx", day)
     assert not bundle.back_year("https://www.usda.gov/fna.snap-cola2027.pdf", day)
+    # The newest year decides: this page has the current amounts and also names
+    # the older pages that it links to.
+    page = "https://dbmefaapolicy.azdes.gov/#page/FAA6/Utility_Allowance_Current_Amount.html"
+    current = (
+        "AZ DES FAA6.J Standards, Fees, and Amounts, 09 Utility Allowance Current Amount "
+        "(FY2026 and FY2027 amounts; archived pages under Previous Years cover FY2023-FY2025)"
+    )
+    assert not bundle.back_year(f"{page} {current}", day)
+    assert bundle.back_year(f"{page} {current.replace('FY2027', 'FY2025')}", day)
+    assert bundle.back_year("FY2023-FY2025 amounts, before FY2026", day)
     # Poverty guidelines are by calendar year, from the URL or the title.
     assert bundle.back_year("https://aspe.hhs.gov/2025-poverty-guidelines", day)
     assert bundle.back_year("https://www.govinfo.gov/x 2025 Poverty Guidelines", day)
@@ -1310,7 +1320,13 @@ def test_file_address_across_manifests(tmp_path, monkeypatch):
 
 def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
     url = "https://example.org/a.pdf"
-    paths = ["us-ca/a--edition-2026-10", "us-ca/a", "us-ca/a/b", "us-ca/a--edition-2026-12"]
+    paths = [
+        "us-ca/a--edition-2026-10",
+        "us-ca/a",
+        "us-ca/a/b",
+        "us-ca/a--edition-2026-12",
+        "us-ca/a-ffy-2027",
+    ]
     manifests = {
         f"manifests/us-ca-snap-{i}.yaml": [{"citation_path": path, "source_url": url}]
         for i, path in enumerate(paths)
@@ -1321,6 +1337,7 @@ def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
         "us-ca/a": "in",
         "us-ca/a/b": "excluded",
         "us-ca/a--edition-2026-12": "in",
+        "us-ca/a-ffy-2027": "in",
     }
 
 

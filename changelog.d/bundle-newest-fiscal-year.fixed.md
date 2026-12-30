@@ -1,0 +1,1 @@
+Make the program-bundle build judge a document by the newest fiscal year that its address and titles name. Arizona's SNAP utility allowance page has the amounts of fiscal 2026 and 2027 and names older years in its titles, so the build left it out as a back-year table. It is back in the Tier 1 set, and the plan's Arizona address now points at the fiscal 2027 page.

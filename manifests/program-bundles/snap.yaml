@@ -10595,15 +10595,21 @@ layers:
     - path: us-az/manual/des/faa5/na-utility-expenses-and-allowances
       references: 1
       part: Deductions
-  - key: us-az/manual/des/faa6/utility-allowance-current-amount
-    name: DES FAA6.J Standards, Fees, and Amounts — 09 Utility Allowance Current Amount (effective 10/01/2025)
+  - key: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    name: DES FAA6.J Standards, Fees, and Amounts - 09 Utility Allowance Current Amount (FFY 2027)
     layer: state
-    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount
+    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
     source_url: null
     sources:
+    - policyengine-references
     - plan
+    references: 1
     scope: in
-    part: Benefit amount
+    part: Deductions
+    cited:
+    - path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+      references: 1
+      part: Deductions
   - key: https://www.fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2024.pdf
     name: fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2024.pdf
     layer: state
@@ -10638,17 +10644,6 @@ layers:
     scope: excluded
     reason: 'Secondary source: not law'
     part: Household and eligibility
-  - key: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
-    name: DES FAA6.J Standards, Fees, and Amounts - 09 Utility Allowance Current Amount (FFY 2027)
-    layer: state
-    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Deductions
   full:
   - key: us-az/manual/des/faa5/na-medical-expenses-and-deduction
     name: 'Arizona DES FAA5: E NA Medical Expenses and Deduction'
@@ -10670,15 +10665,15 @@ layers:
     - screener
     - manifests/us-az-des-faa5-manual.yaml
     scope: in
-  - key: us-az/manual/des/faa6/utility-allowance-current-amount
-    name: DES FAA6.J Standards, Fees, and Amounts — 09 Utility Allowance Current Amount (effective 10/01/2025)
+  - key: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    name: DES FAA6.J Standards, Fees, and Amounts - 09 Utility Allowance Current Amount (FFY 2027)
     layer: state
-    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount
+    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
     source_url: null
-    part: Benefit amount
+    part: Deductions
     sources:
     - screener
-    - manifests/us-az-des-faa6-utility-amounts.yaml
+    - manifests/us-az-des-faa6-utility-allowance-ffy-2027.yaml
     scope: in
   - key: us-az/manual/des/faa5
     name: Arizona DES FAA5 manual table of contents
@@ -11523,16 +11518,16 @@ layers:
     manifest: manifests/us-az-des-faa6-ece-standard-ffy2026.yaml
     scope: in
     part: Benefit amount
-  - key: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
-    name: DES FAA6.J Standards, Fees, and Amounts - 09 Utility Allowance Current Amount (FFY 2027)
+  - key: us-az/manual/des/faa6/utility-allowance-current-amount
+    name: DES FAA6.J Standards, Fees, and Amounts — 09 Utility Allowance Current Amount (effective 10/01/2025)
     layer: state
-    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount
     source_url: https://dbmefaapolicy.azdes.gov/FAA6/Utility_Allowance_Current_Amount.html
     sources:
-    - manifests/us-az-des-faa6-utility-allowance-ffy-2027.yaml
-    manifest: manifests/us-az-des-faa6-utility-allowance-ffy-2027.yaml
+    - manifests/us-az-des-faa6-utility-amounts.yaml
+    manifest: manifests/us-az-des-faa6-utility-amounts.yaml
     scope: in
-    part: Benefit amount
+    part: Deductions
   - key: us-az/manual/des/archived-policy/2026-03-23-whats-changed
     name: 'Arizona DES Cash and Nutrition Assistance Policy Manual: What''s Changed on 03/23/2026'
     layer: state
