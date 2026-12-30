@@ -1462,7 +1462,7 @@ def test_duplicate_files_and_expired_table_in_bundles():
             (entry,) = [d for d in full if d["key"].endswith(suffix)]
             assert entry["scope"] == "excluded"
             if program == "ccdf":
-                assert "nobody has yet read" in entry["reason"]
+                assert "Back-year" in entry["reason"]
             elif program == "snap":
                 assert "2025" in entry["reason"]
             else:

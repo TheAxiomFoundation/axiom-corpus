@@ -7127,7 +7127,7 @@ layers:
     - policyengine-references
     references: 1
     scope: excluded
-    reason: 'Rate motion for FY27: nobody has yet read whether these rates are current law'
+    reason: 'Back-year table: not current law'
     part: Benefit amount
   - key: us-ma/guidance/mass-gov/parent-fee-chart-fy2026
     name: EEC parent fee chart FY2026
@@ -7314,7 +7314,7 @@ layers:
     - manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
     manifest: manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
     scope: excluded
-    reason: 'Rate motion for FY27: nobody has yet read whether these rates are current law'
+    reason: 'Back-year table: not current law'
     part: Benefit amount
   - key: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
     name: 'Massachusetts EEC: CCFA 2026-04 Income Eligible Consolidated Policies (May 6, 2026)'
