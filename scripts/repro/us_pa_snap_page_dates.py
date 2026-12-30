@@ -14,7 +14,7 @@ is taken as the day of a revision. Even so, the State changes pages without a ne
 changes rules by letter, so the line alone starts nothing: a row is in ``READ`` only after a
 reader read the whole page and the State's later operations memoranda and policy
 clarifications. "Reissued", "Reviewed" and "Issued" start nothing, and neither does a row
-that prints an amount.
+that prints an amount. ``HELD`` has the rows that a reader held, with the reason.
 
     uv run --extra dev python -m scripts.repro.us_pa_snap_page_dates
 """
@@ -72,7 +72,6 @@ READ: dict[str, dict[int, str]] = {
     "503-general-information-503-8-strikes-and-lockouts": {1: "OPS-24-03-01, PFS-22001-503"},
     "504-application-504-1-general-policy": {13: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-2-place-of-application": {7: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
-    "504-application-504-3-reviews-for-expedited-snap": {1: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-4-application-interview": {6: "OPS-24-03-01, OPS-25-10-05, OPS-26-02-01"},
     "504-application-504-5-normal-processing": {1: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-6-delays-in-processing": {4: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
@@ -97,10 +96,8 @@ READ: dict[str, dict[int, str]] = {
     "505-authorized-representative-505-9-disqualification-of-an-authorized-representative": {
         1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
     },
-    "506-expedited-service-506-5-denials": {1: "OPS-24-03-01"},
-    "506-expedited-service-506-8-expedited-issuance-procedures": {1: "OPS-24-03-01"},
     "510-households-510-1-general-policy": {2: "OPS-24-03-01"},
-    "510-households-510-2-household-members": {3: "OPS-24-03-01", 5: "OPS-24-03-01, OPS-26-12-01"},
+    "510-households-510-2-household-members": {5: "OPS-24-03-01, OPS-26-12-01"},
     "511-living-arrangements-511-3-residents-of-boarding-homes": {1: "OPS-24-03-01"},
     "511-living-arrangements-511-5-residents-of-federally-subsidized-housing-for-the-elderly": {
         1: "OPS-24-03-01"
@@ -111,20 +108,86 @@ READ: dict[str, dict[int, str]] = {
     "514-students-514-2-eligible-students": {
         3: "OPS-18-03-04, OPS-24-03-01, PFS-22082-514, PFS-22621-535"
     },
-    "523-residence-523-1-general-policy": {
-        1: "OPS-22-12-02, OPS-24-03-01, OPS-24-07-07, OPS-25-06-01, PFS-18964-523, PFS-22480-570"
-    },
     "571-semi-annual-reporting-sar-571-6-processing-the-late-incomplete-notice": {
         5: "OPS-23-08-02, OPS-24-03-01, OPS-24-07-07, OPS-26-02-01, PFS-22591-560"
-    },
-    "572-mass-changes-572-2-snap-changes": {1: "OPS-24-03-01, OPS-25-01-02, OPS-25-12-01"},
-    "575-certification-periods-575-2-guidelines-for-certification-periods": {
-        5: "OPS-24-03-01, OPS-26-12-01"
     },
     "575-certification-periods-575-3-changes-in-length-of-certification-periods-for-cash-assistance-snap-households": {
         4: "OPS-24-03-01"
     },
     "575-certification-periods-575-4-certification-notices": {1: "OPS-24-03-01"},
+}
+
+# What an encoder must know beside the text of a row in ``READ``.
+CARE: dict[tuple[str, int], str] = {
+    ("504-application-504-4-application-interview", 6): (
+        '"categorically eligible" is not "eligible for SNAP": noncitizens can still be excluded '
+        "(512-1, OPS-25-10-05)."
+    ),
+    ("504-application-504-7-denying-an-application", 1): (
+        '"verification" is proof of eligibility: missing proof of a deduction does not deny the '
+        "application (560-1, OPS-26-02-01)."
+    ),
+}
+
+_CLEARINGHOUSE = (
+    "OPS-25-06-01 (June 9, 2025) adds the National Accuracy Clearinghouse check for SNAP in "
+    "another state, and the page does not have it."
+)
+_COST_PROOF = (
+    'the row ties proof of shelter or utility costs to doubt ("questionable"), and '
+    "OPS-26-02-01 (February 9, 2026) and PFS-22591-560 (September 10, 2026) ask for more."
+)
+_NOT_READ = "later State letters that can touch the row have not been read: "
+# Page -> blocks that a reader held, each with the reason. Not a full list of outdated rows.
+HELD: dict[str, dict[int, str]] = {
+    "504-application-504-3-reviews-for-expedited-snap": {
+        1: _CLEARINGHOUSE,
+    },
+    "506-expedited-service-506-5-denials": {
+        1: _CLEARINGHOUSE,
+    },
+    "506-expedited-service-506-8-expedited-issuance-procedures": {
+        1: _CLEARINGHOUSE,
+    },
+    "510-households-510-2-household-members": {
+        3: _CLEARINGHOUSE,
+    },
+    "523-residence-523-1-general-policy": {
+        1: _NOT_READ + "PFS-19836-511.",
+    },
+    "523-residence-523-5-permanent-move-to-another-county-in-pennsylvania-intercounty-transfer": {
+        2: _COST_PROOF,
+    },
+    "535-snap-employment-and-training-535-3-county-assistance-office-responsibilities": {
+        1: "OPS-24-12-02 and later letters add duties that the row does not have.",
+    },
+    "560-income-deductions-560-8-shelter-utility-deduction": {
+        6: _COST_PROOF,
+        11: _COST_PROOF,
+    },
+    "571-semi-annual-reporting-sar-571-3-reviewing-the-semiannual-reporting-form": {
+        1: _COST_PROOF,
+        3: _COST_PROOF,
+    },
+    "571-semi-annual-reporting-sar-571-4-processing-semiannual-reporting-forms": {
+        4: "since OPS-26-02-01 (February 9, 2026) missing proof of shelter or utility costs "
+        "removes the deduction, and the row does not say so.",
+    },
+    "571-semi-annual-reporting-sar-571-5-reviewing-the-late-incomplete-notice": {
+        3: _COST_PROOF,
+    },
+    "572-mass-changes-572-2-snap-changes": {
+        1: _NOT_READ + "OPS-25-10-01.",
+    },
+    "575-certification-periods-575-2-guidelines-for-certification-periods": {
+        5: _NOT_READ + "OPS-26-09-02, PFS-22327-535, PFS-22477-536, PFS-22478-536, PFS-22479-536, "
+        "PFS-22526-536, PFS-22538-536, PFS-22542-536.",
+    },
+    "578-verification-requirements-578-3-county-assistance-office-responsibility": {
+        3: _COST_PROOF,
+        5: _COST_PROOF,
+        7: _COST_PROOF,
+    },
 }
 
 # Page -> blocks cited by a module of rulespec-us c081164d7. A signature covers the metadata
@@ -223,17 +286,22 @@ def start_day(row: ProvisionRecord, line: str) -> str:
         raise MetadataSuccessorError(f"the days are out of order: {line!r}")
     if _AMOUNT.search(row.body or ""):
         raise MetadataSuccessorError("the row prints an amount")
+    if not " ".join((row.body or "").split()).endswith(line):
+        raise MetadataSuccessorError("the row does not print the line, so the encoder refuses it")
     return day.isoformat()
 
 
-def read_note(letters: str) -> str:
-    return (
-        "A reader read the whole page. Two readers read this row and the later State letters "
-        f"whose titles touch its subject: {letters}. None changes the row."
+def read_note(letters: str, care: str | None = None) -> str:
+    note = (
+        "The day of a revision, not an effective day. Readers read the whole page and these State "
+        f"letters: {letters}. None of these letters changes the row."
     )
+    return f"{note} Care: {care}" if care else note
 
 
-def no_start_note(row: ProvisionRecord, word: str) -> str:
+def no_start_note(row: ProvisionRecord, word: str, held: str | None = None) -> str:
+    if held:
+        return f"No start day: {held}"
     if word not in {"Updated", "Revised"}:
         return f'No start day: the handbook does not say that "{word}" is a change of the text.'
     if _AMOUNT.search(row.body or ""):
@@ -249,6 +317,7 @@ def page_dates(
     *,
     read: Mapping[str, Mapping[int, str]] = READ,
     landed: Mapping[str, Sequence[int]] = LANDED,
+    held: Mapping[str, Mapping[int, str]] = HELD,
 ) -> dict[str, dict[str, str]]:
     """The new fields of each row that gets any, by citation path."""
     pages: dict[str, list[ProvisionRecord]] = defaultdict(list)
@@ -256,7 +325,7 @@ def page_dates(
         if row.kind == "block":
             pages[str(row.parent_citation_path)].append(row)
     known = {(page.removeprefix(HANDBOOK), row.ordinal) for page in pages for row in pages[page]}
-    for name, table in (("READ", read), ("LANDED", landed)):
+    for name, table in (("READ", read), ("LANDED", landed), ("HELD", held)):
         unknown = {(page, block) for page, blocks in table.items() for block in blocks} - known
         if unknown:
             raise MetadataSuccessorError(f"{name} names rows that are absent: {sorted(unknown)}")
@@ -266,6 +335,9 @@ def page_dates(
         line = page_line(blocks)
         for row in blocks:
             letters = read.get(page, {}).get(row.ordinal or 0)
+            reason = held.get(page, {}).get(row.ordinal or 0)
+            if reason and (letters is not None or row.ordinal in landed.get(page, ())):
+                raise MetadataSuccessorError(f"{row.citation_path}: held, and in another table")
             if row.ordinal in landed.get(page, ()):
                 if letters is not None:
                     raise MetadataSuccessorError(f"{row.citation_path}: cited by a signed module")
@@ -276,13 +348,13 @@ def page_dates(
                 continue
             fields = {WORD_FIELD: page_word(line), TEXT_FIELD: line}
             if letters is None:
-                fields[NOTE_FIELD] = no_start_note(row, fields[WORD_FIELD])
+                fields[NOTE_FIELD] = no_start_note(row, fields[WORD_FIELD], reason)
             else:
                 try:
                     fields[START_FIELD] = start_day(row, line)
                 except MetadataSuccessorError as error:
                     raise MetadataSuccessorError(f"{row.citation_path}: {error}") from error
-                fields[NOTE_FIELD] = read_note(letters)
+                fields[NOTE_FIELD] = read_note(letters, CARE.get((page, row.ordinal or 0)))
             found[row.citation_path] = fields
     return found
 

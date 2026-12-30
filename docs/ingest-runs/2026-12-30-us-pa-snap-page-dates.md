@@ -5,13 +5,13 @@ place of `us-pa/manual/2026-07-21-pa-snap-handbook`, never beside it.
 
 | Rows | With a date line | With a start day | Cited by signed modules, unchanged |
 |---|---|---|---|
-| 1,055 | 643 | 33 | 80 |
+| 1,055 | 643 | 26 | 80 |
 
 ## Why
 
 A handbook page ends with a line such as "Updated March 11, 2026, replacing March 1, 2012". The
 locked scope has that line only in the body of the page's last row. So the other rows of the page
-don't show it, and no row had a start day that the encoder reads.
+don't show it, and no row had the day in a form that the encoder accepts as a start.
 
 ## What changes
 
@@ -19,7 +19,7 @@ Each row of a page with a date line gets the word and the line as printed (`page
 `page_date_text`) and a note (`page_date_check_note`). Bodies, headings, citation paths,
 `expression_date`, `source_as_of` and all other metadata don't change.
 
-33 rows also get `manual_revision_date`, the day of the revision. **It is not an effective day.**
+26 rows also get `manual_revision_date`, the day of the revision. **It is not an effective day.**
 The handbook doesn't say what "Updated" means. Pavel Makarchuk approved this basis on December 30,
 2026: a line that names the older day it replaces can give a start, after a reader has checked the
 whole page and the State's later letters.
@@ -28,6 +28,9 @@ No start day comes from:
 
 - "Reissued", "Reviewed", "Issued" and "Reserved", or a line without a replaced day;
 - a row that prints an amount;
+- a row that doesn't print the line itself, because the encoder takes a revision day only from a row
+  that prints it;
+- a row that a reader held (`HELD` in the script); its note gives the reason;
 - a row that nobody has read against the later letters. That is most rows; their note says so.
 
 ## What was read
@@ -39,25 +42,31 @@ list of letters at the top, where a letter has a newer day. The State lists 319 
 title: a letter with a title about another subject was not read. Two readers judged each row on its
 own; where they differed, the stricter result stands unless the handbook itself settled it.
 
-33 rows got a start day. 535-3 block 1 (employment and training) got none: OPS-24-12-02 and later
-letters add duties that it doesn't have.
+26 rows got a start day. Eight got none:
 
-Read two of the 33 with care in an encode:
+- 535-3 block 1 (employment and training): OPS-24-12-02 and later letters add duties that it doesn't
+  have.
+- 504-3 block 1, 506-5 block 1, 506-8 block 1 and 510-2 block 3: OPS-25-06-01 (June 9, 2025) added
+  the National Accuracy Clearinghouse check for SNAP in another state. A pending match stops
+  expedited SNAP. The pages are newer and don't mention it.
+- 523-1 block 1, 572-2 block 1 and 575-2 block 5: later letters that can touch them have not been
+  read. The note of each row names them. The choice by title had missed them.
+
+Two of the 26 need care in an encode; their notes say so:
 
 - 504-7 block 1: "verification" is proof of eligibility, not proof of a deduction. Missing proof of
   shelter or utility costs removes the deduction and doesn't deny the application (560-1 block 1,
   OPS-26-02-01).
-- 504-4 block 6: "categorically eligible" isn't "eligible for SNAP". Noncitizens can still be excluded
-  (512-1, 512-2, OPS-25-10-05).
+- 504-4 block 6: "categorically eligible" isn't "eligible for SNAP". Noncitizens can still be
+  excluded (512-1, OPS-25-10-05).
 
-Later letters do change four other rows. None has a start day. 560-8 blocks 6 and 11 and 571-5
-block 3 ask for proof of shelter or utility costs only when they are questionable. Since OPS-26-02-01
-(February 9, 2026) proof is required at each application and each reported change. 571-4 block 4
-sends a second notice for missing proof, also when only shelter proof is missing.
-
-Four rows with a start day are incomplete, though no later letter changed them. OPS-25-06-01 (June 9,
-2025) added the National Accuracy Clearinghouse check for SNAP in another state. Their pages are newer
-and don't mention it: 504-3 block 1, 506-5 block 1, 506-8 block 1 and 510-2 block 3.
+Later letters also change rows outside the 34. At least these ten are held, without a start day:
+523-5 block 2, 560-8 blocks 6 and 11, 571-3 blocks 1 and 3, 571-4 block 4, 571-5 block 3 and 578-3
+blocks 3, 5 and 7. Nine tie proof of shelter or utility costs to doubt. OPS-26-02-01 (February 9,
+2026) requires proof at application, at a reported change of address and, in a semi-annual report,
+at a reported change. PFS-22591-560 (September 10, 2026) requires it at any reported change. 571-4
+block 4 doesn't say that missing proof of these costs only removes the deduction. Nobody has
+searched the whole handbook for such rows.
 
 `pdftotext` prints struck words beside new ones. In OPS-18-03-04 it reads "may not be referred" where
 the letter strikes the "not". Read these letters as pictures.
@@ -65,7 +74,7 @@ the letter strikes the "not". Read these letters as pictures.
 ## Checks
 
 - The script refuses a start day for a row that a signed module cites, for a row with an amount, for
-  days out of order and for days after the capture of July 21, 2026.
+  days out of order, for days after the capture of July 21, 2026 and for a row without the line.
 - `tests/test_us_pa_snap_page_dates.py` compares every row with its predecessor and rebuilds the scope.
 
 ## Limits

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import json
+import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -11,8 +14,10 @@ import pytest
 from axiom_corpus.corpus.metadata_successor import MetadataSuccessorError
 from axiom_corpus.corpus.models import ProvisionRecord
 from scripts.repro.us_pa_snap_page_dates import (
+    CARE,
     FIELDS,
     HANDBOOK,
+    HELD,
     LANDED,
     NOTE_FIELD,
     READ,
@@ -48,8 +53,8 @@ def _page(*bodies: str, page: str = "503-1") -> list[ProvisionRecord]:
     ]
 
 
-def _dates(rows, read=None, landed=None):
-    found = page_dates(rows, read=read or {}, landed=landed or {})
+def _dates(rows, read=None, landed=None, held=None):
+    found = page_dates(rows, read=read or {}, landed=landed or {}, held=held or {})
     return {path.removeprefix(HANDBOOK): fields for path, fields in found.items()}
 
 
@@ -64,10 +69,29 @@ def test_every_row_of_the_page_gets_the_line_and_no_start() -> None:
 
 def test_only_a_row_that_a_reader_cleared_starts() -> None:
     rows = _page("The first rule.", f"The second rule.\n\n{LINE}")
-    found = _dates(rows, read={"503-1": {1: LETTERS}})
-    assert found["503-1/block-1"][START_FIELD] == "2026-03-11"
-    assert LETTERS in found["503-1/block-1"][NOTE_FIELD]
-    assert START_FIELD not in found["503-1/block-2"]
+    found = _dates(rows, read={"503-1": {2: LETTERS}})
+    assert found["503-1/block-2"][START_FIELD] == "2026-03-11"
+    assert LETTERS in found["503-1/block-2"][NOTE_FIELD]
+    assert "not an effective day" in found["503-1/block-2"][NOTE_FIELD]
+    assert START_FIELD not in found["503-1/block-1"]
+
+
+def test_a_row_that_does_not_print_the_line_cannot_start() -> None:
+    # The encoder takes a revision day only from a row that prints it.
+    rows = _page("The first rule.", f"The second rule.\n\n{LINE}")
+    with pytest.raises(MetadataSuccessorError, match="does not print the line"):
+        _dates(rows, read={"503-1": {1: LETTERS}})
+
+
+def test_a_held_row_says_why_and_cannot_start() -> None:
+    rows = _page(f"A rule.\n\n{LINE}")
+    held = {"503-1": {1: "a later letter."}}
+    fields = _dates(rows, held=held)["503-1/block-1"]
+    assert fields[NOTE_FIELD] == "No start day: a later letter."
+    assert START_FIELD not in fields
+    for other in ({"read": {"503-1": {1: LETTERS}}}, {"landed": {"503-1": (1,)}}):
+        with pytest.raises(MetadataSuccessorError, match="in another table"):
+            _dates(rows, held=held, **other)
 
 
 def test_a_landed_row_stays_as_it_is() -> None:
@@ -118,7 +142,7 @@ def test_a_letter_at_the_top_of_a_page_is_not_its_line() -> None:
 
 
 def test_a_table_that_names_an_absent_row_stops_the_build() -> None:
-    for table in ("read", "landed"):
+    for table in ("read", "landed", "held"):
         with pytest.raises(MetadataSuccessorError, match="absent"):
             _dates(_page(LINE), **{table: {"503-1": {9: LETTERS}}})
 
@@ -160,18 +184,89 @@ def test_the_signed_scope_adds_only_the_named_fields() -> None:
         if added:
             dated.add(path)
         assert (START_FIELD in added) == (path in started), path
-    assert (len(after), len(dated), len(started)) == (1055, 643, 33)
+    assert (len(after), len(dated), len(started)) == (1055, 643, 26)
 
 
-def test_start_days_read_by_hand() -> None:
+def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
+    """Other code than the script's: the last line of the body, split at "replacing"."""
+    short = {}
+    for path, row in _rows(VERSION).items():
+        day = row["metadata"].get(START_FIELD)
+        if day is None:
+            continue
+        line = row["body"].strip().splitlines()[-1].strip()
+        new, _, older = line.lower().partition("replacing")
+        assert older.strip(), path
+        words = re.sub(r"[ ,]+", " ", new.replace("updated", "").replace("revised", "")).strip()
+        assert dt.datetime.strptime(words, "%B %d %Y").date().isoformat() == day, path
+        assert row["metadata"][TEXT_FIELD] == " ".join(line.split()), path
+        page, block = path.removeprefix(HANDBOOK).rsplit("/block-", 1)
+        number = re.search(r"-(\d{3}-\d+)", page)
+        assert number is not None
+        short[f"{number[1]}/{block}"] = day
+    assert short == {
+        "503-1/3": "2026-03-11",
+        "503-3/2": "2026-03-11",
+        "503-4/4": "2026-03-11",
+        "503-7/1": "2026-03-11",
+        "503-8/1": "2026-03-11",
+        "504-1/13": "2026-01-14",
+        "504-2/7": "2026-01-14",
+        "504-4/6": "2026-01-14",
+        "504-5/1": "2026-01-14",
+        "504-6/4": "2026-01-14",
+        "504-7/1": "2026-01-14",
+        "505-1/1": "2025-01-21",
+        "505-2/1": "2025-01-21",
+        "505-5/1": "2024-05-08",
+        "505-6/1": "2024-05-08",
+        "505-8/1": "2024-05-08",
+        "505-9/1": "2024-05-08",
+        "510-1/2": "2026-03-12",
+        "510-2/5": "2026-03-12",
+        "511-3/1": "2025-09-17",
+        "511-5/1": "2025-09-17",
+        "511-8/2": "2025-09-17",
+        "514-2/3": "2023-08-30",
+        "571-6/5": "2024-03-21",
+        "575-3/4": "2026-04-10",
+        "575-4/1": "2026-04-10",
+    }
+
+
+def test_the_line_of_a_page_is_on_its_rows_as_printed() -> None:
     rows = _rows(VERSION)
-    for path, day in {
-        "503-general-information-503-1/block-3": "2026-03-11",
-        "505-authorized-representative-505-8-restrictions/block-1": "2024-05-08",
-        "523-residence-523-1-general-policy/block-1": "2018-07-25",
-        "575-certification-periods-575-4-certification-notices/block-1": "2026-04-10",
-    }.items():
-        assert rows[HANDBOOK + path]["metadata"][START_FIELD] == day
+    last = {path.rsplit("/", 1)[0]: row for path, row in rows.items() if row["kind"] == "block"}
+    for path, row in rows.items():
+        if TEXT_FIELD in row["metadata"]:
+            printed = last[path.rsplit("/", 1)[0]]["body"].strip().splitlines()[-1]
+            text = row["metadata"][TEXT_FIELD]
+            assert text == " ".join(printed.split()), path
+            word = text.replace("R eviewed", "Reviewed").replace("R eissued", "Reissued")
+            assert word.lower().startswith(row["metadata"][WORD_FIELD].lower()), path
+
+
+def test_the_reason_of_each_group() -> None:
+    rows = _rows(VERSION)
+    groups: Counter[str] = Counter()
+    for path, row in rows.items():
+        note = row["metadata"].get(NOTE_FIELD)
+        if note is None:
+            continue
+        page, block = path.removeprefix(HANDBOOK).rsplit("/block-", 1)
+        held = HELD.get(page, {}).get(int(block))
+        if held:
+            assert note == f"No start day: {held}"
+            groups["held"] += 1
+        elif START_FIELD in row["metadata"]:
+            assert READ[page][int(block)] in note
+            assert ("Care: " in note) == ((page, int(block)) in CARE)
+            groups["start"] += 1
+        else:
+            groups[note.split(":")[0] + " " + row["metadata"][WORD_FIELD]] += 1
+            assert ("prints an amount" in note) <= ("$" in row["body"]), path
+    assert groups["start"] == 26
+    assert groups["held"] == sum(map(len, HELD.values())) == 18
 
 
 def test_the_build_gives_the_signed_scope(tmp_path: Path) -> None:
