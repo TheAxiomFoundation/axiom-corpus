@@ -1,1 +1,1 @@
-Add Ohio's SNAP letter for October 2026, FACT 112, with its utility allowances, income limits, allotments and deductions, and rules 5101:4-2-02 (editions of October 2024 and November 2026), 5101:4-4-23, 5101:4-4-27 and 5101:4-4-31 with their printed effective days, beside the held copy.
+Add Ohio's SNAP letter for October 2026, FACT 112, with its utility allowances, income limits, allotments and deductions.

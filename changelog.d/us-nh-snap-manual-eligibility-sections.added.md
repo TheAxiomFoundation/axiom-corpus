@@ -1,1 +1,0 @@
-Add twenty sections of New Hampshire's Food Stamp Manual (who may get SNAP, work rules and time limit, and the income of disqualified and excluded people) again, cut by rule and with a start day, beside the held copies.
