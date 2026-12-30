@@ -155,6 +155,40 @@ def test_only_the_date_fields_differ(scope: str, starts: int, emergencies: int) 
     assert counts == {FIELD: starts, EMERGENCY_FIELD: emergencies}
 
 
+def test_the_days_of_known_oklahoma_rules() -> None:
+    policy = _rows("us-ok/policy/2026-07-21-ok-snap-policy" + SUFFIX)
+    rules = _rows(OK_RULES + SUFFIX)
+    chapter_2 = "us-ok/policy/oac/340/2/snap-dependencies/340-2-5-"
+    # Read by hand from the notes, not with the script.
+    for number, day in {
+        "63": "2014-09-15",
+        "77": "2002-06-27",
+        "104": "2002-06-27",
+        "114": "2016-09-15",
+        "124": "2016-09-15",
+    }.items():
+        assert policy[chapter_2 + number]["metadata"][FIELD] == day
+    for number, day in {
+        "1-8": "2025-09-15",
+        "3-1": "2025-09-15",
+        "3-2": "2024-09-14",
+        "5-101": "2024-09-14",
+        "9-4": "2024-09-14",
+        "15-3": "2025-09-15",
+    }.items():
+        assert rules[f"{OAC}340-50-{number}"]["metadata"][FIELD] == day
+
+
+def test_the_six_emergency_rules_have_no_start() -> None:
+    emergency = {
+        path.removeprefix(OAC + "340-50-"): row["metadata"][EMERGENCY_FIELD]
+        for path, row in _rows(OK_RULES + SUFFIX).items()
+        if EMERGENCY_FIELD in row["metadata"]
+    }
+    numbers = ("5-100", "5-29", "5-86", "7-22", "7-29", "7-31")
+    assert emergency == dict.fromkeys(numbers, "2025-10-31")
+
+
 def test_the_withdrawn_amendment_gives_no_day() -> None:
     row = _rows(OK_RULES + SUFFIX)[f"{OAC}340-50-15-6"]
     assert row["metadata"][FIELD] == "2018-09-17"

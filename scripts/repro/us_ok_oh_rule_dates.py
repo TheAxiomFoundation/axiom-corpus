@@ -13,9 +13,9 @@ The successors add ``rule_effective_date`` (``YYYY-MM-DD``), and the publisher's
 beside it in ``rule_effective_date_text``. Nothing else changes.
 
 Where the newest Oklahoma note is an emergency amendment, the row gets
-``emergency_effective_date`` and no ``rule_effective_date``: an emergency rule is
-temporary, the notes don't print its last day, and a start day alone would let a rule be
-encoded from a text that may not be in force any more.
+``emergency_effective_date`` and no ``rule_effective_date``. That day belongs to the note
+and not to the stored text: an emergency rule is temporary, the notes don't print its last
+day, and the body of at least one of these rows is the older permanent text.
 
 A note in any other form stops the build, and so does a day after the capture.
 

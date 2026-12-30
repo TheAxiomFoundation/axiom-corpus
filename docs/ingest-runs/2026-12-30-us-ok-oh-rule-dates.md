@@ -35,7 +35,10 @@ order.
 **Six Oklahoma rules get no start day:** 340:50-5-29, 50-5-86, 50-5-100, 50-7-22, 50-7-29 and
 50-7-31. Their newest note is an emergency amendment, effective October 31, 2025. An emergency rule
 is temporary, and the notes don't print its last day. These rows get `emergency_effective_date` and
-`emergency_effective_date_text`. They need a new capture.
+`emergency_effective_date_text`: the day of the note, **not of the stored text**. The body of
+50-5-100 appears to be the permanent text of September 14, 2024: it still exempts persons "55 years
+of age or older" from the time limit. The bodies of 50-7-31 and 50-5-29 use an older name of the
+agency. For the other three the files don't show which text it is. All six need a new capture.
 
 340:50-15-6 has a note of 2008 without a day. The State's own footnote says that the amendment was
 withdrawn. The script passes over these two notes by name; the newest note is of 2018.
@@ -46,13 +49,19 @@ withdrawn. The script passes over these two notes by name; the newest note is of
 - Other code read the days again from the saved State files: all 912 rule days are equal.
 - The State names each Ohio PDF file after the effective day: all 751 are equal.
 - `tests/test_us_ok_oh_rule_dates.py` compares every row with its predecessor.
-- The encoder (b319fb4bc) reads the new day, and only that day, as the start of each dated row. It
-  reads none for the six emergency rows.
+- From the metadata, the encoder (b319fb4bc) reads the new day, and only that day, as the start of
+  each dated row. It reads none for the six emergency rows. It can still accept a day that a body
+  prints, also in an emergency row: for example October 1, 2024 in 340:50-5-100. So these six rows
+  need a hold in the encoding queue; the missing field alone doesn't stop them.
 
 ## Limits
 
 - The day is the start of the newest amendment, so of the text as it stands. A part of the rule can
   be older.
+- A part can start later too, on a day that the body prints. Known in Ohio title 41: 4123.37,
+  4123.41, 4123.411, 4123.443, 4133.03, 4141.251 and 4141.30(B)(6), whose period ended in 2020.
+  4141.23 is the reverse: it is dated June 16, 2026, and covers amounts due from January 1, 2026.
+- 4123.54, 4123.57 and 4123.58 are composites of two acts. The saved page says so; the rows don't.
 - The texts are of July 21, 2026 (Oklahoma), July 16, 2026 (Ohio rules) and November 24, 2026 (Ohio
   statutes). Later amendments aren't here. Many permanent Oklahoma amendments take effect in
   the middle of September, so compare an Oklahoma rule with the State's current text before an
