@@ -43,7 +43,7 @@ withdrawn. The script passes over these two notes by name; the newest note is of
 ## Checks
 
 - The script stops at a note in any other form and at a day after the capture.
-- Other code read the days again from the saved State files: all 830 rule days are equal.
+- Other code read the days again from the saved State files: all 912 rule days are equal.
 - The State names each Ohio PDF file after the effective day: all 751 are equal.
 - `tests/test_us_ok_oh_rule_dates.py` compares every row with its predecessor.
 - The encoder (b319fb4bc) reads the new day, and only that day, as the start of each dated row. It
