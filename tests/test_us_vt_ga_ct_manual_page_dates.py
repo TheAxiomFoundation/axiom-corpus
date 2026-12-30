@@ -178,8 +178,8 @@ def test_georgia_dates_every_page_with_a_head(base: Path) -> None:
     assert overview["metadata"]["manual_effective_date_month_only"] == "2019-09"
     assert overview["metadata"]["expression_date_month_only"] == "2019-09"
     assert overview["metadata"]["section_date_text"] == "Effective Date: September 2019"
-    full = dated[f"{GA}/3025/block-2"]
-    assert full["expression_date"] == "2020-12-04"
+    full = dated[f"{GA}/3030/block-2"]
+    assert full["expression_date"] == "2026-01-01"
     assert not MONTH_ONLY & full["metadata"].keys()
 
 
@@ -244,8 +244,8 @@ def test_a_row_with_a_table_of_another_day_has_no_date(base: Path) -> None:
         assert after[path]["expression_date"] == "2026-07-01"
         assert not after[path]["metadata"].keys() & {*KINDS, "expression_date_kind"}
         assert "section_date_text" not in after[path]["metadata"]
-    # The same table under the day of its page.
-    assert f"{VT}/1700-deductions/block-49" in _dated(after)
+    # A table with the day of its page is no reason; that row is held because its text ended.
+    assert kept[f"{VT}/1700-deductions/block-49"] == "the text ended"
 
 
 def test_georgia_dates_no_month_page_with_an_amount(base: Path) -> None:
