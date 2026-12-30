@@ -207,6 +207,16 @@ def test_back_year_compares_fiscal_years_and_poverty_guideline_years():
     assert bundle.back_year("Kansas TANF State Plan FFY 2024-2026", day)
     assert bundle.back_year("2024-09-30-SUA-Table-FY25-508-Update.xlsx", day)
     assert not bundle.back_year("https://www.usda.gov/fna.snap-cola2027.pdf", day)
+    # The newest year decides: this page has the current amounts and also names
+    # the older pages that it links to.
+    page = "https://dbmefaapolicy.azdes.gov/#page/FAA6/Utility_Allowance_Current_Amount.html"
+    current = (
+        "AZ DES FAA6.J Standards, Fees, and Amounts, 09 Utility Allowance Current Amount "
+        "(FY2026 and FY2027 amounts; archived pages under Previous Years cover FY2023-FY2025)"
+    )
+    assert not bundle.back_year(f"{page} {current}", day)
+    assert bundle.back_year(f"{page} {current.replace('FY2027', 'FY2025')}", day)
+    assert bundle.back_year("FY2025 table, FY98 rule", day)
     # Poverty guidelines are by calendar year, from the URL or the title.
     assert bundle.back_year("https://aspe.hhs.gov/2025-poverty-guidelines", day)
     assert bundle.back_year("https://www.govinfo.gov/x 2025 Poverty Guidelines", day)
@@ -1310,7 +1320,16 @@ def test_file_address_across_manifests(tmp_path, monkeypatch):
 
 def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
     url = "https://example.org/a.pdf"
-    paths = ["us-ca/a--edition-2026-10", "us-ca/a", "us-ca/a/b", "us-ca/a--edition-2026-12"]
+    paths = [
+        "us-ca/a--edition-2026-10",
+        "us-ca/a",
+        "us-ca/a/b",
+        "us-ca/a--edition-2026-12",
+        "us-ca/a-ffy-2027",
+        "us-ca/a-ffy2028",
+        "us-ca/a-ffy-2027--edition-2026-10",
+        "us-ca/a-ffy2019-2021",
+    ]
     manifests = {
         f"manifests/us-ca-snap-{i}.yaml": [{"citation_path": path, "source_url": url}]
         for i, path in enumerate(paths)
@@ -1321,6 +1340,11 @@ def test_two_editions_at_one_address_both_stay(tmp_path, monkeypatch):
         "us-ca/a": "in",
         "us-ca/a/b": "excluded",
         "us-ca/a--edition-2026-12": "in",
+        "us-ca/a-ffy-2027": "in",
+        "us-ca/a-ffy2028": "in",
+        "us-ca/a-ffy-2027--edition-2026-10": "in",
+        # A range of years is part of the document's name, not its edition.
+        "us-ca/a-ffy2019-2021": "excluded",
     }
 
 
@@ -1421,6 +1445,11 @@ def test_duplicate_files_and_expired_table_in_bundles():
         ("medicaid", "us-nm-medicaid-state-plan", ("/nm-22-0016/approval-document",)),
         ("income_tax", "us-wi-tax-forms", ("2025-schedulesb-inst-7163d493ed",)),
         ("snap", "us-ok-snap-policy", ("/appendix-c-3/landing-page", "/allotment-table-data")),
+        (
+            "ccdf",
+            "us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18",
+            ("/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates",),
+        ),
     ]
     for program, name, suffixes in cases:
         path = root / f"{name}.yaml"
@@ -1432,7 +1461,9 @@ def test_duplicate_files_and_expired_table_in_bundles():
         for suffix in suffixes:
             (entry,) = [d for d in full if d["key"].endswith(suffix)]
             assert entry["scope"] == "excluded"
-            if program == "snap":
+            if program == "ccdf":
+                assert "Back-year" in entry["reason"]
+            elif program == "snap":
                 assert "2025" in entry["reason"]
             else:
                 assert "us-" in entry["reason"]

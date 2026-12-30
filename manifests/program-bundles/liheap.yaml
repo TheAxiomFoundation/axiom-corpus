@@ -60,7 +60,7 @@ tiers:
     state_manifests: liheap|energy-assistance|heap
     known_sources: 0
     in_scope_by_layer:
-      federal: 12
+      federal: 14
       state: 215
 layers:
 - jurisdiction: us
@@ -365,8 +365,7 @@ layers:
     sources:
     - manifests/us-liheap-annual-figures-2026.yaml
     manifest: manifests/us-liheap-annual-figures-2026.yaml
-    scope: excluded
-    reason: 'Back-year table: not current law'
+    scope: in
     part: Income
   - key: us/guidance/acf/ocs/liheap-im/2026-01/memorandum
     name: 'LIHEAP IM 2026-01 (ACF-OCS-LIHEAP-IM-2026-01): Federal Poverty Guidelines and State Median Income Estimates
@@ -419,8 +418,7 @@ layers:
     sources:
     - manifests/us-liheap-model-plan-2026-09-15.yaml
     manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
-    scope: excluded
-    reason: 'Back-year table: not current law'
+    scope: in
     part: Other
   - key: us/guidance/acf/ocs/liheap-at/2026-4/attachment-2-model-plan-reference-guide
     name: 'LIHEAP-AT-2026-4 Attachment 2: LIHEAP Model Plan Reference Guide (FY 2027)'

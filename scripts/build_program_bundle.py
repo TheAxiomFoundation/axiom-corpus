@@ -44,7 +44,8 @@ one layer per state):
   Different paths within one manifest may share a portal. Across manifests,
   the download address (or source address if absent) identifies the file,
   except for two editions of one document (paths that differ only in
-  ``--edition-...``): a publisher serves both at one address, and both stay.
+  ``--edition-...`` or ``-ffy-YYYY``): a publisher serves both at one address,
+  and both stay.
 
 A state's bundle is its layer and the federal layer together, so the federal
 law is listed once. The bundles record membership, exclusions and parts only.
@@ -426,17 +427,23 @@ def fiscal_year(day: dt.date) -> int:
 
 
 def back_year(text: str, day: dt.date) -> bool:
-    """A URL or title names a fiscal year before the day's, or poverty
-    guidelines of an earlier calendar year. A range of fiscal years (a
-    three-year state plan) is current through its last year."""
+    """The newest fiscal year a URL and its titles name is before the day's, or
+    poverty guidelines are of an earlier calendar year. A page that carries the
+    current amounts can also name the years before it, so an older year next to
+    the current one says nothing. A range of fiscal years (a three-year state
+    plan) counts by its last year."""
+    named = []
     for m in FISCAL_YEAR.finditer(text):
         y = m.group(1) or m.group(2)
         year = int(y) if len(y) == 4 else 2000 + int(y)
         end = FISCAL_RANGE_END.match(text, m.end()) if m.group(1) else None
         if end and 2000 + int(end.group(1)) > year:
             year = 2000 + int(end.group(1))
-        if year < fiscal_year(day):
-            return True
+        named.append(year)
+    # A two-digit "FY98" is 1998, not a year to come.
+    named = [year for year in named if year <= fiscal_year(day) + 10]
+    if named and max(named) < fiscal_year(day):
+        return True
     if re.search(r"(?i)poverty[-_ ]guidelines", text):
         years = [int(y) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", text)]
         return bool(years) and max(years) < day.year
@@ -669,8 +676,9 @@ def other_program_topic(doc: dict) -> bool:
 
 
 def without_edition(path: str) -> str:
-    """A path without its edition: two editions of one document share the rest."""
-    return re.sub(r"--edition-[^/]+", "", path)
+    """A path without its edition ("--edition-2026-10", "-ffy-2027"): two
+    editions of one document share the rest."""
+    return re.sub(r"--edition-[^/]+|-ffy-?\d{4}(?=--edition-|/|$)", "", path)
 
 
 def list_manifests(bundle: dict) -> set[str]:

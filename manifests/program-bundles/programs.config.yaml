@@ -252,7 +252,7 @@ programs:
             reason: *old_allotments
       az:
         crosswalk:
-          "web:dbmefaapolicy.azdes.gov": us-az/manual/des/faa6/utility-allowance-current-amount
+          "web:dbmefaapolicy.azdes.gov": us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
           "web:dbmefaapolicy.azdes.gov/index.html": us-az/manual/des/faa5/na-medical-expenses-and-deduction
           "web:fns.usda.gov/snap/obbb-ABAWD-Waivers-Implementation-Memo": us/guidance/usda/fns/snap-obbb-abawd-waivers-implementation-memo
         exclude:
@@ -358,6 +358,16 @@ programs:
     parts: *benefit_parts
     part_rules: *benefit_part_rules
     comparison: {repo: TheAxiomFoundation/axiom-oracles, suite: "{st}-ccdf-ecps"}
+    # Its title names FY26 and FY27. It stays out, as before, until a person has
+    # read whether these FY27 rates are current law.
+    expired:
+      - pattern: "fy26-motion-to-approve-fy27-rate-increases"
+        reason: &open_ma_rates "Back-year table: not current law"
+    states:
+      ma:
+        exclude:
+          - key: us-ma/guidance/mass-gov/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+            reason: *open_ma_rates
 
   liheap:
     title: LIHEAP
