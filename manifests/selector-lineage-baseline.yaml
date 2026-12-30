@@ -133,6 +133,9 @@ selector_digests:
   us-rulespec-2026-12-25-benefit-documents: 04bcedea6c48cbf13f1dcd14a187c635e9506db6ef7418f417a0ad6b92bd0c25
   us-rulespec-2026-12-25-student-loans: a6cf4246cd1e68353edaa8e72bcbf077f38e891f3f49fb0681ffdac46483a168
   us-rulespec-2026-12-25-table-numbers: 767351deccf2503ca72bf74ff43677dad4e6e7b5519182120f0070e0fd5ac749
+  us-rulespec-2026-12-26-federal-tax-texts: c154a261db1614ffedcdc9b630b9232f3ac8166821bf5106d6e2bb35e4a38514
+  us-rulespec-2026-12-26-fourteen-states: bbe2637a023530458c6049b8f678f1f7e1dbbf87ba0b90f26734643988625f72
+  us-rulespec-2026-12-30-snap-texts-and-dates: a283c1649156c25abeb0504f30e20b8fb61f7210574cc84c4af2402407d9ab62
   us-rulespec-foundation-2026-07-15: 9b2cf7eacecaab041a55d0dbd31c528ac5ae94c9d6c98136d4073ddd9334f4ad
   us-rulespec-foundation-v2-2026-07-15: ddcc5a1ed01e5272cf61b934a4a3172f28cd6d82ee306e48edb2d7b9e0b36065
   us-rulespec-foundation-v3-2026-07-15: e611ad5be69a3247ea546d1b66f815492f0f83e58f820f1d4af64baf5f716fc7
@@ -304,6 +307,17 @@ forks:
       us-rulespec-2026-12-25-benefit-documents, which rulespec-us is to pin next. The line's
       next cut takes the three swaps from
       docs/ingest-runs/2026-12-24-table-number-successors.md.
+  - predecessor: us-rulespec-2026-12-26-fourteen-states
+    successors:
+      - us-rulespec-2026-12-26-federal-tax-texts
+      - us-rulespec-2026-12-30-snap-texts-and-dates
+    continued_by:
+      - us-rulespec-2026-12-30-snap-texts-and-dates
+    listed_on: 2026-12-29
+    reason: >-
+      The first cut adds tax texts whose pin needs repairs in rulespec-us. The second cut starts
+      from the release that rulespec-us pins, so that SNAP texts and dates don't wait for these
+      repairs. The line continues through the second cut; a later cut brings the tax scopes in.
 # Selectors whose description names no tracked selector, so the check compares
 # nothing with them until a later succession resolves their prose base. A new
 # selector with neither a predecessor nor a first-cut record is a finding.
