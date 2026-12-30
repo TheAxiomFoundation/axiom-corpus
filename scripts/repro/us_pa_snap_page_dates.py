@@ -64,7 +64,59 @@ _REVISION = re.compile(rf"(?:Updated|Revised) (?P<day>{_DAY}),? [Rr]eplacing (?P
 _AMOUNT = re.compile(r"\$ ?\d")
 
 # Page -> blocks with a start day, each with the letters that the reader read for it.
-READ: dict[str, dict[int, str]] = {}
+READ: dict[str, dict[int, str]] = {
+    "503-general-information-503-1": {3: "OPS-24-03-01, PFS-22001-503"},
+    "503-general-information-503-3-included-and-excluded-items": {2: "OPS-24-03-01, PFS-22001-503"},
+    "503-general-information-503-4-disclosure": {4: "OPS-24-03-01, PFS-22001-503"},
+    "503-general-information-503-7-volunteer-workers-cbo": {1: "OPS-24-03-01, PFS-22001-503"},
+    "503-general-information-503-8-strikes-and-lockouts": {1: "OPS-24-03-01, PFS-22001-503"},
+    "504-application-504-1-general-policy": {13: "OPS-24-03-01, OPS-26-02-01"},
+    "504-application-504-3-reviews-for-expedited-snap": {1: "OPS-24-03-01, OPS-26-02-01"},
+    "504-application-504-5-normal-processing": {1: "OPS-24-03-01, OPS-26-02-01"},
+    "505-authorized-representative-505-1-general-policy": {
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+    },
+    "505-authorized-representative-505-2-authorized-representative-applying-for-a-household": {
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+    },
+    "505-authorized-representative-505-5-authorized-representative-for-a-resident-of-a-drug-or-alcohol-treatment-center": {
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+    },
+    "505-authorized-representative-505-6-authorized-representative-for-a-resident-of-a-group-living-arrangement": {
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+    },
+    "505-authorized-representative-505-8-restrictions": {
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+    },
+    "505-authorized-representative-505-9-disqualification-of-an-authorized-representative": {
+        1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
+    },
+    "506-expedited-service-506-5-denials": {1: "OPS-24-03-01"},
+    "506-expedited-service-506-8-expedited-issuance-procedures": {1: "OPS-24-03-01"},
+    "510-households-510-1-general-policy": {2: "OPS-24-03-01"},
+    "510-households-510-2-household-members": {3: "OPS-24-03-01", 5: "OPS-24-03-01, OPS-26-12-01"},
+    "511-living-arrangements-511-3-residents-of-boarding-homes": {1: "OPS-24-03-01"},
+    "511-living-arrangements-511-5-residents-of-federally-subsidized-housing-for-the-elderly": {
+        1: "OPS-24-03-01"
+    },
+    "511-living-arrangements-511-8-disqualification-of-a-treatment-center-or-group-living-arrangement": {
+        2: "OPS-24-03-01"
+    },
+    "523-residence-523-1-general-policy": {
+        1: "OPS-22-12-02, OPS-24-03-01, OPS-24-07-07, OPS-25-06-01, PFS-18964-523, PFS-22480-570"
+    },
+    "571-semi-annual-reporting-sar-571-6-processing-the-late-incomplete-notice": {
+        5: "OPS-23-08-02, OPS-24-03-01, OPS-24-07-07, OPS-26-02-01"
+    },
+    "572-mass-changes-572-2-snap-changes": {1: "OPS-24-03-01, OPS-25-01-02, OPS-25-12-01"},
+    "575-certification-periods-575-2-guidelines-for-certification-periods": {
+        5: "OPS-24-03-01, OPS-26-12-01"
+    },
+    "575-certification-periods-575-3-changes-in-length-of-certification-periods-for-cash-assistance-snap-households": {
+        4: "OPS-24-03-01"
+    },
+    "575-certification-periods-575-4-certification-notices": {1: "OPS-24-03-01"},
+}
 
 # Page -> blocks cited by a module of rulespec-us c081164d7. A signature covers the metadata
 # of the row it cites and of the rows above it, so these rows and their pages stay as they are.
@@ -165,6 +217,13 @@ def start_day(row: ProvisionRecord, line: str) -> str:
     return day.isoformat()
 
 
+def read_note(letters: str) -> str:
+    return (
+        "A reader read the whole page. Two readers read this row and the later State letters "
+        f"whose titles touch its subject: {letters}. None changes the row."
+    )
+
+
 def no_start_note(row: ProvisionRecord, word: str) -> str:
     if word not in {"Updated", "Revised"}:
         return f'No start day: the handbook does not say that "{word}" is a change of the text.'
@@ -214,7 +273,7 @@ def page_dates(
                     fields[START_FIELD] = start_day(row, line)
                 except MetadataSuccessorError as error:
                     raise MetadataSuccessorError(f"{row.citation_path}: {error}") from error
-                fields[NOTE_FIELD] = f"A reader read the whole page and {letters}."
+                fields[NOTE_FIELD] = read_note(letters)
             found[row.citation_path] = fields
     return found
 
