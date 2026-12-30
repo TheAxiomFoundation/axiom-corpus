@@ -108,6 +108,8 @@ OTHER_START = {
     f"{CT}/replacementofstolensnapbenefits/block-1": "'will begin June 2, 2023'",
     f"{CT}/replacementofstolensnapbenefits/block-2": "a period until July 2, 2023",
     f"{CT}/replacementofstolensnapbenefits/block-3": "a period from June 2, 2023",
+    f"{CT}/s/block-1": "a condition of July 2025 for the energy payment",
+    f"{CT}/shelterexpenses/block-10": "a condition of July 2025 for the energy payment",
     f"{CT}/verification/block-5": "'effective Nov. 21, 2022'",
 }
 # The row of Connecticut's manual that says what a "Last Update" covers, and its words.
@@ -149,12 +151,14 @@ ENDED_BLOCKS: Mapping[str, Mapping[str, tuple[int, ...]]] = {
         "appendix-e": (1,),
         "appendix-f-forms-toc": (1, 2),
     },
-    # The resource limit of $4,500, which is $4,750 since October 1, 2026.
+    # The resource limit of $4,500, which is $4,750 since October 1, 2026, and a pilot that
+    # its page ends on December 20, 2024.
     CT: {
         "assets2": (7,),
         "elderlysimplifiedapplicationproj": (9,),
         "mandatoryreportingrequirements": (1,),
         "periodicreportformprf": (2,),
+        "replacementofstolensnapbenefits": (4, 5, 6),
     },
 }
 ENDED = frozenset(

@@ -22,7 +22,7 @@ predecessors.
 | --- | ---: | ---: |
 | `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 668 |
 | `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 405 |
-| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 538 |
+| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 533 |
 
 A dated row has the day in `expression_date` and in `metadata.manual_effective_date`, with the kind
 `section-effective`. `metadata.section_date_text` holds the printed line and `metadata.section_date_citation_path`
@@ -41,7 +41,7 @@ hold the printed month, 2024-07.
 **Connecticut.** The manual has items, sections and sub-sections, one file each. Its page "Navigation" says: "Last
 Update contains the most recent Source # and Effective Date of the update to the Item." So the day of an item goes to
 the files under it too, down to a file with a "Last Update" of its own. The tree is the one of the site's table of
-contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (441 rows), and
+contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (439 rows), and
 has the words of "Navigation" in `metadata.section_date_basis`, so these rows can be found and taken out.
 
 ## A table with another day than its page
@@ -64,19 +64,21 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 ## Texts that ended
 
 A start day on a row says that its text holds from that day on. A row can't state its end, so a row whose text ended gets
-no day, and keeps what its predecessor has (`ENDED`, 70 rows):
+no day, and keeps what its predecessor has (`ENDED`, 73 rows):
 
 - **Vermont, 5 rows.** Sections 1300.4.4, 1300.4.4.3, 1300.7 and 1500.10 (`13003squvttimelimbene` blocks 10, 9 and 16,
-  `1500-resources` block 65) changed on October 1, 2026. Section 1500.2 changed too; its row has no day because of its
-  table. `1700-deductions` block 49 has the utility allowances of October 1, 2025; those of October 1, 2026, are on the
+  `1500-resources` block 65) changed on October 1, 2026, says the author of the scope
+  that brings their new text, `us-vt/manual/2026-12-27-3squaresvt-1300-1500`. Section 1500.2 changed too; its row has no
+  day because of its table. `1700-deductions` block 49 has the utility allowances of October 1, 2025; those of October 1, 2026, are on the
   stored page `3100-tables--edition-2026-10`.
 - **Georgia, 61 rows of 11 pages.** The State's pages now have another text there and print "Effective Date: June 2026", page
   3025 "June 15, 2026". The capture is of May 27, 2026. In 61 more rows the text differs too, but they have no new
   day for another reason. Three rows (3215 block 4, 3225 block 5, 3230 block 4) lack only the labels "Step 1", "Step 2" of
   the page, so they have their day.
-- **Connecticut, 4 rows.** They state the resource limit of $4,500, which is $4,750 since October 1, 2026:
+- **Connecticut, 7 rows.** Four state the resource limit of $4,500, which is $4,750 since October 1, 2026:
   `mandatoryreportingrequirements` block 1, `periodicreportformprf` block 2, `elderlysimplifiedapplicationproj` block 9
-  and an example in `assets2` block 7.
+  and an example in `assets2` block 7. Three are the rest of the page
+  `replacementofstolensnapbenefits` (blocks 4 to 6), a pilot that the page itself ends on December 20, 2024.
 
 Vermont's site (robots.txt) and Connecticut's (it refuses the request) don't allow a scripted read, so their pages weren't
 compared. More of their texts can have ended since July 2026.
@@ -88,11 +90,11 @@ compared. More of their texts can have ended since July 2026.
 | The row of a page, without a text | 32 | 100 | 279 |
 | A landed rulespec-us module cites the row, or the row of its page | 77 | 55 | 54 |
 | An encoded module that waits for its signature cites the row (`ENCODED`) | 6 | 0 | 0 |
-| The text of the row ended (`ENDED`) | 5 | 61 | 4 |
+| The text of the row ended (`ENDED`) | 5 | 61 | 7 |
 | The row repeats a table of another day | 10 | 0 | 0 |
 | The page prints a month, and an amount | 0 | 271 | 0 |
 | The row prints an effective day of its own | 2 | 11 | 1 |
-| A reader found another start, period or old amount in it (`OTHER_START`) | 6 | 5 | 9 |
+| A reader found another start, period or old amount in it (`OTHER_START`) | 6 | 5 | 11 |
 | The page is in `NO_DATE` | 105 | 306 | 28 |
 | No day printed at or above the page | 0 | 0 | 362 |
 
@@ -112,7 +114,10 @@ compared. More of their texts can have ended since July 2026.
 - The day is the start of the latest change of a page or item. The manuals don't say which rule changed, so a rule can
   be older than its day.
 - `OTHER_START` comes from a search for start words near a date, and from two rounds of review. A row can state
-  another start in words that none of them found.
+  another start in words that none of them found. Two rows of Connecticut are there because they state a condition of
+  the federal law of July 4, 2025 (a member who is elderly or disabled) under a day of 2019 or 2024.
+- Vermont's `1700-deductions` blocks 12 and 24 print 58.5 cents a mile. The manual still printed it in its edition of
+  October 2025, whose day the rows have; when that rate started isn't known.
 - Georgia's scope holds the source file of page 3000 only, so the other pages can't be compared with a stored file. A
   test compares Vermont's and Connecticut's lines with theirs.
 - The search for repeated tables skips single amounts and tables of other pages than Vermont's 3100.
