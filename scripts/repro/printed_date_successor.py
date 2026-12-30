@@ -136,7 +136,15 @@ def write_successor(
                 result["expression_date"] = day_of(fields)
         if record["citation_path"] in undated:
             for name in date_fields("manual_effective_date", "0001-01-01", "", ""):
+                _require(name in result["metadata"], f"no {name}: {record['citation_path']}")
                 del result["metadata"][name]
+            _require(
+                not any(
+                    name in KINDS or name.endswith("_month_only") or name.startswith("section_date")
+                    for name in result["metadata"]
+                ),
+                f"another date field: {record['citation_path']}",
+            )
             if "expression_date" in result:
                 result["expression_date"] = undated[record["citation_path"]]
         renamed: dict[str, Any] = moved(result)

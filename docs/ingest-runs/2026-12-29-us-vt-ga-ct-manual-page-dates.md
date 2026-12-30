@@ -19,9 +19,9 @@ predecessors.
 
 | Scope | Rows | Rows with a new date |
 | --- | ---: | ---: |
-| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 680 |
-| `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 468 |
-| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 546 |
+| `us-vt/manual/2026-07-21-vt-3squaresvt-manual-r2026-12-27-section-dates-r2026-12-29-page-dates` | 911 | 679 |
+| `us-ga/manual/2026-05-27-ga-snap-manual-r2026-07-15-self-contained-r2026-12-29-page-dates` | 1,214 | 466 |
+| `us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates` | 1,275 | 542 |
 
 A dated row has the day in `expression_date` and in `metadata.manual_effective_date`, with the kind
 `section-effective`. `metadata.section_date_text` holds the printed line and `metadata.section_date_citation_path`
@@ -40,7 +40,7 @@ hold the printed month, 2024-07.
 **Connecticut.** The manual has items, sections and sub-sections, one file each. Its page "Navigation" says: "Last
 Update contains the most recent Source # and Effective Date of the update to the Item." So the day of an item goes to
 the files under it too, down to a file with a "Last Update" of its own. The tree is the one of the site's table of
-contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (445 rows), and
+contents (`metadata.toc_parent`). A row with the day of another file names that file in `metadata.section_date_inherited_from` (443 rows), and
 has the words of "Navigation" in `metadata.section_date_basis`, so these rows can be found and taken out.
 
 ## A table with another day than its page
@@ -69,7 +69,7 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 | The row repeats a table of another day | 10 | 0 | 0 |
 | The page prints a month, and an amount | 0 | 271 | 0 |
 | The row prints an effective day of its own | 2 | 11 | 1 |
-| A reader found another start, period or old amount in it (`OTHER_START`) | 5 | 3 | 5 |
+| A reader found another start, period or old amount in it (`OTHER_START`) | 6 | 5 | 9 |
 | The page is in `NO_DATE` | 105 | 306 | 28 |
 | No day printed at or above the page | 0 | 0 | 362 |
 
@@ -85,10 +85,11 @@ in its table, and the box in `2000-self-employment` block 9 has rules in it too.
 
 - The day is the start of the latest change of a page or item. The manuals don't say which rule changed, so a rule can
   be older than its day.
-- `OTHER_START` comes from a search for start words near a date, and from a reviewer. A row can state another start in
-  words that neither found.
+- `OTHER_START` comes from a search for start words near a date, and from two rounds of review. A row can state
+  another start in words that none of them found.
 - Georgia's scope holds the source file of page 3000 only, so the other pages can't be compared with a stored file. A
   test compares Vermont's and Connecticut's lines with theirs.
+- The search for repeated tables skips single amounts and tables of other pages than Vermont's 3100.
 - The texts are those of the captures of May and July 2026. No later page was compared.
 
 ## What a release has to do

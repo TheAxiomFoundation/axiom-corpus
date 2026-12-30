@@ -84,20 +84,27 @@ NO_DATE = {
 # date of the page, in words that ``_OWN_DAY`` doesn't cover.
 OTHER_START = {
     f"{VT}/13003squvttimelimbene/block-5": "periods that start on November 1, 2025",
+    f"{VT}/1700-deductions/block-26": "a medical standard that page 3100 dates 2022",
     f"{VT}/2400-recertification/block-17": "a medical standard that page 3100 replaced in 2022",
     f"{VT}/2400-recertification/block-18": "a medical standard that page 3100 replaced in 2022",
     f"{VT}/3000-program-review/block-8": "an example of 2018 under a day of 2017",
     f"{VT}/3000-program-review/block-9": "an example of 2018 under a day of 2017",
+    f"{GA}/3000/block-3": "'Effective January 1995'",
     f"{GA}/3105/block-29": "'on or after November 18, 2023'",
     f"{GA}/3320/block-14": "'On or after July 4, 2025'",
     f"{GA}/3320/block-32": "'Effective May 2025'",
     f"{GA}/3355/block-2": "a period from December 1, 2023",
+    f"{GA}/3510/block-3": "a pilot that 'began in June 2014'",
     f"{GA}/3710/block-20": "'on or after November 18, 2023'",
-    f"{GA}/3805/block-16": "a period from October 1 to December 20, 2024",
+    f"{GA}/3805/block-16": "a period to September 30, 2024, extended to December 20, 2024",
     f"{CT}/abawdtracking/block-1": "a period from December 1, 2023",
+    f"{CT}/abawdtracking/block-2": "no months 'prior to November 30, 2023'",
+    f"{CT}/assets/block-2": "a table that the page 'Tables' dates October 1, 2025",
     f"{CT}/elderlysimplifiedapplicationproj/block-2": "'beginning in 9/21/20'",
+    f"{CT}/eligiblenon-citizencriteria/block-7": "a law signed 'On March 9, 2024'",
     f"{CT}/replacementofstolensnapbenefits/block-1": "'will begin June 2, 2023'",
     f"{CT}/replacementofstolensnapbenefits/block-2": "a period until July 2, 2023",
+    f"{CT}/replacementofstolensnapbenefits/block-3": "a period from June 2, 2023",
     f"{CT}/verification/block-5": "'effective Nov. 21, 2022'",
 }
 # The row of Connecticut's manual that says what a "Last Update" covers, and its words.

@@ -90,7 +90,7 @@ def test_the_build_gives_the_signed_scope(base: Path, manual: Manual) -> None:
     assert built == signed
 
 
-@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (680, 468, 546), strict=True), ids=IDS)
+@pytest.mark.parametrize(("manual", "count"), zip(MANUALS, (679, 466, 542), strict=True), ids=IDS)
 def test_only_the_dates_change(base: Path, manual: Manual, count: int) -> None:
     fields = {
         "expression_date_kind",
@@ -296,7 +296,7 @@ def test_an_inherited_date_is_marked(base: Path) -> None:
             rows[data["section_date_basis_citation_path"]]["body"].strip()
             == (data["section_date_basis"])
         )
-    assert marked == 445
+    assert marked == 443
 
 
 def test_vermonts_editions_are_revisions(base: Path) -> None:
