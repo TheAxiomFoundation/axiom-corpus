@@ -58,9 +58,8 @@ own; where they differed, the stricter result stands unless the handbook itself 
 Three of the 26 need care in an encode, and their notes say so:
 
 - 504-6 block 4 and 504-7 block 1: "needed proof" and "verification" are proof of eligibility, not proof
-  of a deduction. Missing proof of
-  shelter or utility costs removes the deduction and doesn't deny the application (560-1 block 1,
-  OPS-26-02-01).
+  of a deduction. Missing proof of shelter or utility costs removes the deduction and doesn't deny the
+  application (560-1 block 1, OPS-26-02-01).
 - 575-2 block 5: it doesn't say who meets the work requirement or who is exempt. Later letters do.
 
 Later letters also change rows outside the 34. At least these 17 are held, without a start day:
@@ -84,10 +83,11 @@ Later letters also change rows outside the 34. At least these 17 are held, witho
 Nobody has searched the whole handbook for such rows. Some letters with a weaker title were not read:
 OPS-24-07-06, PFS-22222-578 and PFS-20291-571 for 523-1 block 1, and OPS-26-03-01 for 504-4 block 6.
 
-Letters older than a page's day were not searched for all rows. OPS-25-06-01 shows that a page revised in
-2026 can still lack a rule of an older letter. By title, these unread ones come just before the day of a
-page with a start: OPS-25-10-02, OPS-25-10-03, PFS-22328-535 and PFS-22329-535 (575-2 block 5),
-PFS-22319-504 (chapter 504) and PFS-22218-506 (575-4 block 1).
+Letters older than a page's day were not searched for all rows. OPS-25-06-01 shows that a page revised
+in 2026 can still lack a rule of an older letter. By title, these unread letters are among those that
+come before the day of a page with a start: OPS-25-10-02, OPS-25-10-03, PFS-22328-535, PFS-22329-535 and
+PFS-22450-575 (575-2 block 5), PFS-22319-504 (chapter 504), PFS-22218-506 (575-4 block 1), OPS-23-06-01
+(514-2 block 3) and OPS-24-09-03 (572-2 block 1). Read PFS-22329-535 before an encode of 575-2 block 5.
 
 `pdftotext` prints struck words beside new ones. In OPS-18-03-04 it reads "may not be referred" where
 the letter strikes the "not". Read these letters as pictures.
