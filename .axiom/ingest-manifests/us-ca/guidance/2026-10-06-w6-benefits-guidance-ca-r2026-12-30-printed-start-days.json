@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days.json",
+      "sha256": "ad159451ac10ce5484035eb2120f4319f2066c1b8892bef7f8801d8b4c0e2c82"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days.json",
+      "sha256": "f55c09d9cc77a80c5e1a767b78e7c6532e83f2d27ff0c798e4f4078272c8d816"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days.jsonl",
+      "sha256": "9ef6139bc060d89cf409611efcea900eb590769c057f0933a00074b932617878"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days/official-documents/ca-cdss-acl-2024-24-59.pdf",
+      "sha256": "cde9de5bf3a3b502c6c1492b87e9667494b26db10a20da6d245e85d59604c964"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days/official-documents/us-ca-guidance-cdss-acl-2025-25-79.pdf",
+      "sha256": "9f6a20a0696d46a60fbe3e99f44af0093bba70c277e0e3c16ded5386ab04d187"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days/official-documents/us-ca-guidance-cdss-acl-2025-25-92.pdf",
+      "sha256": "49e543c7a5860b58cc334372106b12a150f73a41bb4776f423b45442e2499416"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days/official-documents/us-ca-guidance-cdss-acl-2025-25-93.pdf",
+      "sha256": "026048fba88c0a4623abe5ebe5f82a3103239d3b9aeeb9bb0d7c9ae0a79dbf44"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days/official-documents/us-ca-guidance-cdss-acl-2026-26-15.pdf",
+      "sha256": "9e6ce9dc159bb13b279311bdae6a4b7bc0ab0986ed63ec7525d5e1f312ccb110"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8edd658d10c85d83ea5c9b2e077fc3878dc6f02f",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_letter_start_days"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 68,
+    "missing_count": 0,
+    "provision_count": 68,
+    "source_count": 68
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-31T03:52:45.427498+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xjHiDGkgavel6gWvBUXcjCiMypbUC4tiXTehP71jSTfPaoRT5mWvKBxJd/AVareoKa4/gWwEN4GjPdtKpJnJDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-06-w6-benefits-guidance-ca-r2026-12-30-printed-start-days"
+}
