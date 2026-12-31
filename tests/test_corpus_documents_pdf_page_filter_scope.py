@@ -31,6 +31,7 @@ from axiom_corpus.corpus import documents as documents_module
 from axiom_corpus.corpus.documents import (
     _PDF_PAGE_FILTER_SEGMENTATIONS,
     _SINGLE_BLOCK_PDF_FILTER_KEYS,
+    _VOLUME_PART_PAGE_FILTER_KEYS,
 )
 
 REPO = Path(__file__).resolve().parents[1]
@@ -267,9 +268,14 @@ def test_no_tracked_pdf_manifest_sets_a_filter_its_segmentation_ignores() -> Non
             if not keys:
                 continue
             filtered_pdf_sources += 1
-            if extraction.get("segmentation") not in _PDF_PAGE_FILTER_SEGMENTATIONS:
-                manifest = path.relative_to(REPO).as_posix()
-                offenders.append(f"{manifest} {row.get('source_id')}: {', '.join(keys)}")
+            segmentation = extraction.get("segmentation")
+            if segmentation == "volume_part_sections":
+                if set(keys) <= set(_VOLUME_PART_PAGE_FILTER_KEYS):
+                    continue
+            elif segmentation in _PDF_PAGE_FILTER_SEGMENTATIONS:
+                continue
+            manifest = path.relative_to(REPO).as_posix()
+            offenders.append(f"{manifest} {row.get('source_id')}: {', '.join(keys)}")
 
     # The scan is not vacuous: hundreds of PDF sources use page filters.
     assert filtered_pdf_sources > 100
