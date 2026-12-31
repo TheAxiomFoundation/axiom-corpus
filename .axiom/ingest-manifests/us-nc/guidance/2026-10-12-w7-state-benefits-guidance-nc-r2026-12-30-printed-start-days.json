@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/guidance/2026-10-12-w7-state-benefits-guidance-nc-r2026-12-30-printed-start-days.json",
+      "sha256": "f5835d7ba5b2018c7c2c7efb4141fb73e23b2ce37bf89c2dbb5c3120a8dbc998"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/guidance/2026-10-12-w7-state-benefits-guidance-nc-r2026-12-30-printed-start-days.json",
+      "sha256": "60ac51b0f7b23d99eaf1df2877d1692deb742542c0a8032bc405abc5c7fa0b48"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/guidance/2026-10-12-w7-state-benefits-guidance-nc-r2026-12-30-printed-start-days.jsonl",
+      "sha256": "c4de3060bc1b1bbbc80abcb6213c248c8fd505b6d9112275835298eb4f8636a1"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/guidance/2026-10-12-w7-state-benefits-guidance-nc-r2026-12-30-printed-start-days/official-documents/us-nc-guidance-dss-economic-services-admin-letter-6-2005.pdf",
+      "sha256": "ab742e6d7a4f7792b7641af357bd9f3b41d4089704bcb0cf0914ec5f483a48d4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "dd28eabb88008ca14e9da287db168039bdc77ec3",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_letter_start_days"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-31T03:52:56.467870+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lggSFYN4I3DgOUvfbFITi/ISLTZoAsIeZZi2PD2jeSpJ5rfPxCGERCMwEWpAwvDt0W2ryYjtlRbTceK6eRL3Dw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-12-w7-state-benefits-guidance-nc-r2026-12-30-printed-start-days"
+}
