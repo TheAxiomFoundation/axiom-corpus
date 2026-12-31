@@ -61,7 +61,7 @@ withdrawn. The script passes over these two notes by name; the newest note is of
 - A part can start later too, on a day that the body prints. Known in Ohio title 41: 4123.37,
   4123.41, 4123.411, 4123.443, 4133.03, 4141.251 and 4141.30(B)(6), whose period ended in 2020.
   4141.23 is the reverse: it is dated June 16, 2026, and covers amounts due from January 1, 2026.
-- 4123.54, 4123.57 and 4123.58 are composites of two acts. The saved page says so; the rows don't.
+- 4123.54, 4123.57 and 4123.58 are composites of two acts. The rows say so in `last_updated`, not in the start day.
 - The texts are of July 21, 2026 (Oklahoma), July 16, 2026 (Ohio rules) and November 24, 2026 (Ohio
   statutes). Later amendments aren't here. Many permanent Oklahoma amendments take effect in
   the middle of September, so compare an Oklahoma rule with the State's current text before an
