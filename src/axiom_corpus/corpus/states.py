@@ -15,7 +15,7 @@ from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from dataclasses import replace as _dataclass_replace
-from datetime import date
+from datetime import date, datetime
 from io import BytesIO, TextIOWrapper
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -208,10 +208,16 @@ class _CicSection:
     level: int
     ordinal: int | None
     references_to: tuple[str, ...]
+    variant: str | None = None
+
+    @property
+    def canonical_citation_path(self) -> str:
+        return f"{self.parent_citation_path.split('/statute/', 1)[0]}/statute/{self.title}/{self.section}"
 
     @property
     def citation_path(self) -> str:
-        return f"{self.parent_citation_path.split('/statute/', 1)[0]}/statute/{self.title}/{self.section}"
+        """The plain section path, or its ``--<variant>`` sibling for a later version."""
+        return variant_segment(self.canonical_citation_path, self.variant)
 
 
 @dataclass(frozen=True)
@@ -1021,7 +1027,7 @@ def extract_cic_odt_release(
 
         try:
             paragraphs = _odt_paragraphs(odt_bytes)
-            containers, sections = _parse_cic_title_odt(
+            containers, sections, not_kept = _parse_cic_title_odt(
                 paragraphs,
                 jurisdiction=jurisdiction,
                 title=title,
@@ -1029,6 +1035,7 @@ def extract_cic_odt_release(
         except (ValueError, ET.ParseError, zipfile.BadZipFile, KeyError) as exc:
             errors.append(f"{odt_path.name}: {exc}")
             continue
+        errors.extend(f"{odt_path.name}: {message}" for message in not_kept)
 
         for container in containers:
             if remaining is not None and remaining <= 0:
@@ -1074,6 +1081,7 @@ def extract_cic_odt_release(
                     "references_to": list(section.references_to),
                     "release": source_root.name,
                     "file_name": odt_path.name,
+                    **_cic_variant_metadata(section),
                 },
             )
             record = _cic_section_provision(
@@ -7903,7 +7911,8 @@ def _parse_cic_title_odt(
     *,
     jurisdiction: str,
     title: str,
-) -> tuple[tuple[_StateContainer, ...], tuple[_CicSection, ...]]:
+) -> tuple[tuple[_StateContainer, ...], tuple[_CicSection, ...], tuple[str, ...]]:
+    """Return the containers, the sections, and a message for each section not kept."""
     title_path = f"{jurisdiction}/statute/{title}"
     title_heading = _odt_title_heading(paragraphs) or f"Title {title}"
     title_container = _StateContainer(
@@ -7927,7 +7936,8 @@ def _parse_cic_title_odt(
     sections: list[_CicSection] = []
     current_by_kind: dict[str, _StateContainer] = {"title": title_container}
     seen_containers: set[str] = {title_path}
-    seen_sections: set[str] = set()
+    seen_sections: dict[str, str | None] = {}
+    not_kept: list[str] = []
     section_styles = _odt_section_heading_styles(paragraphs)
     container_styles = _odt_container_heading_styles(paragraphs, section_styles)
     current_section: _CicSection | None = None
@@ -7949,9 +7959,20 @@ def _parse_cic_title_odt(
             ordinal=current_section.ordinal,
             references_to=current_section.references_to,
         )
+        if section.citation_path in seen_sections:
+            section = _dataclass_replace(
+                section,
+                variant=_odt_later_version_variant(
+                    seen_sections[section.citation_path], section.heading
+                ),
+            )
         if section.citation_path not in seen_sections:
-            seen_sections.add(section.citation_path)
+            seen_sections[section.citation_path] = section.heading
             sections.append(section)
+        else:
+            not_kept.append(
+                f"section {section.section} is printed again and is not kept: {section.heading!r}"
+            )
         current_section = None
         current_body = []
 
@@ -8020,7 +8041,28 @@ def _parse_cic_title_odt(
             current_body.append(paragraph.text)
 
     finish_section()
-    return tuple(containers), tuple(sections)
+    return tuple(containers), tuple(sections), tuple(not_kept)
+
+
+_ODT_EFFECTIVE_DATE = r"(?P<date>[A-Z][a-z]+ \d{1,2}, \d{4})\b"
+
+
+def _odt_later_version_variant(first: str | None, second: str | None) -> str | None:
+    """Name the later of two printed versions of one section, or return ``None``.
+
+    The code prints a section twice when an act changes it on a coming day: first
+    "[Effective until January 1, 2024. See note.]", then "[Effective January 1,
+    2024. See note.]". Only that pair, with one and the same day, is recognized.
+    """
+    until = re.match(rf"\[Effective until {_ODT_EFFECTIVE_DATE}", first or "")
+    since = re.match(rf"\[Effective {_ODT_EFFECTIVE_DATE}", second or "")
+    if until is None or since is None or until["date"] != since["date"]:
+        return None
+    try:
+        day = datetime.strptime(since["date"], "%B %d, %Y").date()
+    except ValueError:
+        return None
+    return f"effective-{day.isoformat()}"
 
 
 def _odt_paragraphs(data: bytes) -> tuple[_OdtParagraph, ...]:
@@ -8340,7 +8382,7 @@ def _cic_section_provision(
     source_as_of: str,
     expression_date: str,
 ) -> ProvisionRecord:
-    citation_path = f"{jurisdiction}/statute/{section.title}/{section.section}"
+    citation_path = section.citation_path
     return ProvisionRecord(
         id=deterministic_provision_id(citation_path),
         jurisdiction=jurisdiction,
@@ -8367,8 +8409,22 @@ def _cic_section_provision(
             "title": section.title,
             "section": section.section,
             "references_to": list(section.references_to),
+            **_cic_variant_metadata(section),
         },
     )
+
+
+def _cic_variant_metadata(section: _CicSection) -> dict[str, str]:
+    """Metadata only a later printed version has; empty for a plain section."""
+    if section.variant is None:
+        return {}
+    note = re.match(r"\[([^\]]+)\]", section.heading or "")
+    return {
+        "canonical_citation_path": section.canonical_citation_path,
+        "variant": section.variant,
+        "status": "future_or_conditional",
+        **({"effective_note": note[1]} if note else {}),
+    }
 
 
 def _replace_container_source(

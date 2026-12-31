@@ -787,6 +787,84 @@ def test_extract_cic_odt_release_writes_state_records(tmp_path):
     assert "Acts 2026" in records[-1].body
 
 
+def _odt_section_twice(first: str, second: str) -> str:
+    start = SAMPLE_CIC_ODT_CONTENT.rindex("8.01-1.")
+    start = SAMPLE_CIC_ODT_CONTENT.rindex("<text:", 0, start)
+    end = SAMPLE_CIC_ODT_CONTENT.index("</office:text>")
+    section = SAMPLE_CIC_ODT_CONTENT[start:end]
+    assert section.count("Short title.") == 1
+    return (
+        SAMPLE_CIC_ODT_CONTENT[:start]
+        + section.replace("Short title.", f"{first}Short title.")
+        + section.replace("Short title.", f"{second}Short title.").replace("Civil", "New Civil")
+        + SAMPLE_CIC_ODT_CONTENT[end:]
+    )
+
+
+def _cic_odt_report(tmp_path, content):
+    release_dir = tmp_path / "release90.2023.03"
+    release_dir.mkdir()
+    _write_odt(release_dir / "gov.va.code.title.08.01.odt", content)
+    report = extract_cic_odt_release(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        jurisdiction="us-va",
+        version="2023-03-01",
+        release_dir=release_dir,
+    )
+    assert report.coverage.complete
+    return report
+
+
+def test_cic_odt_keeps_the_later_of_two_printed_versions_at_a_variant_path(tmp_path):
+    report = _cic_odt_report(
+        tmp_path,
+        _odt_section_twice(
+            "[Effective until January 1, 2024. See note.] ",
+            "[Effective January 1, 2024. Repealed effective December 31, 2024.] ",
+        ),
+    )
+    assert report.errors == ()
+    records = load_provisions(report.provisions_path)
+    plain, later = records[-2:]
+    assert plain.citation_path == "us-va/statute/8.01/8.01-1"
+    assert "New Civil" not in plain.body
+    assert "variant" not in plain.metadata
+    assert later.citation_path == "us-va/statute/8.01/8.01-1--effective-2024-01-01"
+    assert "New Civil" in later.body
+    assert later.metadata["canonical_citation_path"] == plain.citation_path
+    assert later.metadata["variant"] == "effective-2024-01-01"
+    assert later.metadata["status"] == "future_or_conditional"
+    assert later.metadata["effective_note"].startswith("Effective January 1, 2024.")
+    assert later.id != plain.id
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("", ""),
+        ("[Effective until January 1, 2024.] ", "[Effective July 1, 2024.] "),
+        ("[Effective January 1, 2024.] ", "[Effective until January 1, 2024.] "),
+        ("[Effective until Smarch 1, 2024.] ", "[Effective Smarch 1, 2024.] "),
+    ],
+)
+def test_cic_odt_reports_a_repeated_section_that_is_not_a_dated_pair(
+    tmp_path, capsys, first, second
+):
+    report = _cic_odt_report(tmp_path, _odt_section_twice(first, second))
+    assert len(report.errors) == 1
+    assert "section 8.01-1 is printed again and is not kept" in report.errors[0]
+    records = load_provisions(report.provisions_path)
+    assert records[-1].citation_path == "us-va/statute/8.01/8.01-1"
+    assert "New Civil" not in records[-1].body
+
+    # Coverage is complete without the lost section, so the command must read the errors.
+    command = ["extract-cic-state-odt", "--base", str(tmp_path / "cli"), "--version", "2023-03-01"]
+    command += ["--jurisdiction", "us-va", "--release-dir", str(tmp_path / "release90.2023.03")]
+    assert main(command) == 2
+    assert '"coverage_complete": true' in capsys.readouterr().out
+    assert main([*command, "--allow-incomplete"]) == 0
+
+
 def test_extract_texas_tcas_writes_state_records(tmp_path):
     source_dir = tmp_path / "texas"
     _write_texas_fixture(source_dir)
