@@ -57,10 +57,11 @@ found none.
   of this part.
 - Letters and digits are compared. A change of punctuation alone doesn't start a new run (273.12(a)(1)(ii), (a)(1)(iii) and some
   paragraphs of (a)(5)(iii) had one), and a corrected spelling does (273.23, (h) and (h)(1): 2019).
-- 273.1, 273.11, 273.12, 273.13, 273.21 and 273.28 print no list of amendments, so these pages don't prove the legal day of a
-  change.
-- The script doesn't see a struck last item, or a struck paragraph or table cell without a label. A separate review listed what
-  follows each row in every edition of its run and found no such case. For lead-ins above rows dated 2016 in 273.1, 273.14,
-  273.15, 273.18 and 273.25 it didn't check for a struck last item.
+- 273.1, 273.11, 273.12, 273.13, 273.21, 273.23 and 273.28 print no list of amendments, so these pages don't prove the
+  legal day of a change.
+- The script doesn't see a struck last item, or a struck paragraph or table cell without a label. A separate review listed
+  what follows each row in every edition of its run and found no such case. For lead-ins it read the older pages of
+  273.12, 273.13, 273.16 and 273.21 again. It didn't do so for the lead-ins above rows dated 2016 in 273.1, 273.11,
+  273.14, 273.15, 273.18 and 273.25.
 - An edition can't show a change that was made and taken back between two January firsts.
 - The misplaced rows of axiom-corpus#1130 (parts 246, 247 and 435) are in this scope and stay as they are.
