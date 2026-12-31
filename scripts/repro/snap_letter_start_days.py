@@ -43,17 +43,20 @@ DAYS = {
     f"{CDSS}/acl-2024-24-59/page-3": Day(
         "2024-10-01",
         ("The following changes to the Project will take effect October 1, 2024",),
-        "The day is that of the changes; the letter leaves the Project's other policy as it was.",
+        "The day is that of the changes. The letter ends the Project on September 30, 2025; ACL 26-04 "
+        "extends it to September 30, 2029.",
     ),
     f"{CDSS}/acl-2025-25-92/page-7": Day(
         "2026-04-01",
         ("Effective April 1, 2026, at application", "Effective April 1, 2026, at recertification"),
-        "A recertification due in April 2026 counts from May 1, 2026.",
+        "An application received before that day keeps the older criteria until recertification, and a "
+        "recertification due in April 2026 counts from May 1, 2026.",
     ),
     f"{CDSS}/acl-2025-25-93/page-3": Day(
         "2026-06-01",
         ("the guidance provided via this letter is effective June 1, 2026",),
-        "The page also restates the older three-month limit, which has no day here.",
+        "Until then counties go on entering information for later screening. The page also restates the "
+        "older three-month limit, which has no day here.",
     ),
     f"{NC}/page-1": Day(
         "2005-07-01",
@@ -69,9 +72,10 @@ DAYS = {
         "2018-12-20",
         (
             "the date the Act was enacted (December 20, 2018)",
-            "While the provision was effective as",
+            "While the provision was effective as.ofDecember 20, 2018",
         ),
-        "It doesn't apply to certification periods that began before that day.",
+        'The PDF prints "as of December"; the stored text is garbled there. The rule doesn\'t apply to '
+        "certification periods that began before that day.",
     ),
 }
 
