@@ -1,0 +1,4268 @@
+schema: axiom-program-bundle/v2
+id: school_meals
+program: school_meals
+title: School meals
+as_of: '2026-10-06'
+generator: scripts/build_program_bundle.py
+parts:
+- Household and eligibility
+- Income
+- Deductions
+- Assets
+- Work requirements
+- Benefit amount
+- Issuance and EBT
+- Definitions from other programs
+- Whole program
+- Other
+comparison: null
+tiers:
+- id: screener
+  title: Screener-level parity
+  definition: Every Tier 1 provision of the program in the state is encoded, or its document is excluded with a
+    recorded reason, and the screener-level parity run against the newest reference release has no unfixed Axiom
+    errors. Federal law in Tier 1 is shared by every state.
+  membership:
+    rule: The reference model's citations at the release it was built from (the newest, by default) and the plan's
+      documents, each in the layer of the law it names, grouped into documents
+    references: sources/policyengine-us/school_meals-references.json
+    policyengine_us_release: 2.239.12
+    policyengine_us_version: 2.239.12
+    policyengine_us_commit: 61671dedbb7224cc4e0d4f711a3b0043cd55441b
+    policyengine_us_folders:
+    - gov/usda/school_meals
+    - gov/hhs/fpg
+    policyengine_us_state_folders: null
+    references_derived_by: scripts/export_policyengine_references.py
+    reference_count: 196
+    plan: sources/plans/m1-plan-documents.json
+    plan_source: TheAxiomFoundation/axiom-roadmap-dashboard@c93d4a62bb026df0ec8ba8745ec1fe96295d23b1:docs/strategy/m1-pe-parity-2026-09-29/document-sizing.json
+    plan_documents: 0
+    fiscal_year: 2027
+    outside_the_states: {}
+    in_scope_by_layer:
+      federal: 30
+      state: 130
+- id: full
+  title: Full document bundle
+  definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
+    the program (statute, regulations and federal guidance), and every primary source of the state''s own rules.
+    A document the corpus does not hold yet stays in the tier and counts as not in the corpus.'
+  membership:
+    rule: Every in-scope document of Tier 1; the federal law of the program, section by section, from its needs-closure
+      schema, and its federal guidance manifests; each state's own sources from its manifests for the program; and
+      the sources the config knows the corpus does not hold yet
+    federal_schema: null
+    federal_manifests: ^us-(school-meals|nslp|child-nutrition|hhs-poverty)
+    state_manifests: school-meal|school-lunch|nslp|universal-meal|free-meal
+    known_sources: 0
+    in_scope_by_layer:
+      federal: 31
+      state: 130
+layers:
+- jurisdiction: us
+  screener:
+  - key: https://nces.ed.gov/programs/statereform/tab5_14.asp
+    name: nces.ed.gov/programs/statereform/tab5_14.asp
+    layer: federal
+    citation_path: null
+    source_url: https://nces.ed.gov/programs/statereform/tab5_14.asp
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+  - key: https://nebraskalegislature.gov/laws/statutes.php?statute=79-10,139.04
+    name: nebraskalegislature.gov/laws/statutes.php
+    layer: federal
+    citation_path: null
+    source_url: https://nebraskalegislature.gov/laws/statutes.php?statute=79-10,139.04
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://uscode.house.gov/us/usc/119-124/t42/s11434a/
+    name: uscode.house.gov/us/usc/119-124/t42/s11434a/
+    layer: federal
+    citation_path: null
+    source_url: https://uscode.house.gov/us/usc/119-124/t42/s11434a/
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: https://uscode.house.gov/us/usc/t20/s1087uu/
+    name: uscode.house.gov/us/usc/t20/s1087uu/
+    layer: federal
+    citation_path: null
+    source_url: https://uscode.house.gov/us/usc/t20/s1087uu/
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+  - key: https://www.congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf
+    name: congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: https://www.federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-32
+    name: fns.usda.gov/cn/covid-19-child-nutrition-response-32
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-32
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-59
+    name: fns.usda.gov/cn/covid-19-child-nutrition-response-59
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-59
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+  - key: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-85
+    name: fns.usda.gov/cn/covid-19-child-nutrition-response-85
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-85
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+  - key: https://www.fns.usda.gov/cn/covid-19-response-60
+    name: fns.usda.gov/cn/covid-19-response-60
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-response-60
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: https://www.govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf
+    name: govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+  - key: https://www.govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf
+    name: govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: https://www.irs.gov/pub/irs-prior/i1041sk1--2024.pdf
+    name: irs.gov/pub/irs-prior/i1041sk1--2024.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.irs.gov/pub/irs-prior/i1041sk1--2024.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+  - key: us/regulation/7/245/2
+    name: 7 CFR 245.2
+    layer: federal
+    citation_path: us/regulation/7/245/2
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us/regulation/7/245/2
+      references: 2
+      part: Benefit amount
+  - key: us/regulation/7/245/3
+    name: 7 CFR 245.3
+    layer: federal
+    citation_path: us/regulation/7/245/3
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us/regulation/7/245/3/a
+      references: 1
+      part: Other
+  - key: us/regulation/7/245/6
+    name: 7 CFR 245.6
+    layer: federal
+    citation_path: us/regulation/7/245/6
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 5
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/7/245/6/a/5/ii
+      references: 1
+      part: Income
+    - path: us/regulation/7/245/6/b/7
+      references: 1
+      part: Household and eligibility
+    - path: us/regulation/7/245/6/b/8
+      references: 1
+      part: Household and eligibility
+    - path: us/regulation/7/245/6/c/1
+      references: 1
+      part: Household and eligibility
+    - path: us/regulation/7/245/6/c/6/iii
+      references: 1
+      part: Household and eligibility
+  - key: us/statute/42/1758
+    name: 42 USC 1758
+    layer: federal
+    citation_path: us/statute/42/1758
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Income
+    cited:
+    - path: us/statute/42/1758/b/1/A
+      references: 2
+      part: Income
+    - path: us/statute/42/1758/b/12/A
+      references: 1
+      part: Household and eligibility
+  - key: us/statute/42/1773
+    name: 42 USC 1773
+    layer: federal
+    citation_path: us/statute/42/1773
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Other
+    cited:
+    - path: us/statute/42/1773/e/1/A
+      references: 2
+      part: Other
+  - key: us/statute/47/1752
+    name: 47 USC 1752
+    layer: federal
+    citation_path: us/statute/47/1752
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us/statute/47/1752/a/6/B
+      references: 1
+      part: Other
+  - key: us/statute/public-law/116-127
+    name: public-law USC 116-127
+    layer: federal
+    citation_path: us/statute/public-law/116-127
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/statute/public-law/116-127/page-9
+      references: 1
+      part: Household and eligibility
+  - key: us/statute/public-law/117-43
+    name: public-law USC 117-43
+    layer: federal
+    citation_path: us/statute/public-law/117-43
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/statute/public-law/117-43/page-38
+      references: 1
+      part: Household and eligibility
+  - key: https://frac.org/hsmfa-report-2024
+    name: frac.org/hsmfa-report-2024
+    layer: federal
+    citation_path: null
+    source_url: https://frac.org/hsmfa-report-2024
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Secondary source: not law'
+    part: Other
+  - key: https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm
+    name: govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Income
+  - key: https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06842.pdf
+    name: govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06842.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06842.pdf
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Income
+  - key: https://www.govinfo.gov/content/pkg/FR-2026-07-16/pdf/2026-14252.pdf
+    name: govinfo.gov/content/pkg/FR-2026-07-16/pdf/2026-14252.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-2026-07-16/pdf/2026-14252.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Benefit amount
+  - key: https://www.govinfo.gov/content/pkg/PLAW-111publ296/pdf/PLAW-111publ296.pdf
+    name: govinfo.gov/content/pkg/PLAW-111publ296/pdf/PLAW-111publ296.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/PLAW-111publ296/pdf/PLAW-111publ296.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Household and eligibility
+  full:
+  - key: https://nces.ed.gov/programs/statereform/tab5_14.asp
+    name: nces.ed.gov/programs/statereform/tab5_14.asp
+    layer: federal
+    citation_path: null
+    source_url: https://nces.ed.gov/programs/statereform/tab5_14.asp
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: https://nebraskalegislature.gov/laws/statutes.php?statute=79-10,139.04
+    name: nebraskalegislature.gov/laws/statutes.php
+    layer: federal
+    citation_path: null
+    source_url: https://nebraskalegislature.gov/laws/statutes.php?statute=79-10,139.04
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://uscode.house.gov/us/usc/119-124/t42/s11434a/
+    name: uscode.house.gov/us/usc/119-124/t42/s11434a/
+    layer: federal
+    citation_path: null
+    source_url: https://uscode.house.gov/us/usc/119-124/t42/s11434a/
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: https://uscode.house.gov/us/usc/t20/s1087uu/
+    name: uscode.house.gov/us/usc/t20/s1087uu/
+    layer: federal
+    citation_path: null
+    source_url: https://uscode.house.gov/us/usc/t20/s1087uu/
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: https://www.congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf
+    name: congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    name: federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and
+    layer: federal
+    citation_path: null
+    source_url: https://www.federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-32
+    name: fns.usda.gov/cn/covid-19-child-nutrition-response-32
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-32
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-59
+    name: fns.usda.gov/cn/covid-19-child-nutrition-response-59
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-59
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-85
+    name: fns.usda.gov/cn/covid-19-child-nutrition-response-85
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-85
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: https://www.fns.usda.gov/cn/covid-19-response-60
+    name: fns.usda.gov/cn/covid-19-response-60
+    layer: federal
+    citation_path: null
+    source_url: https://www.fns.usda.gov/cn/covid-19-response-60
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: https://www.govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf
+    name: govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: https://www.govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf
+    name: govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: https://www.irs.gov/pub/irs-prior/i1041sk1--2024.pdf
+    name: irs.gov/pub/irs-prior/i1041sk1--2024.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.irs.gov/pub/irs-prior/i1041sk1--2024.pdf
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/7/245/2
+    name: 7 CFR 245.2
+    layer: federal
+    citation_path: us/regulation/7/245/2
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/7/245/3
+    name: 7 CFR 245.3
+    layer: federal
+    citation_path: us/regulation/7/245/3
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/7/245/6
+    name: 7 CFR 245.6
+    layer: federal
+    citation_path: us/regulation/7/245/6
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/42/1758
+    name: 42 USC 1758
+    layer: federal
+    citation_path: us/statute/42/1758
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/42/1773
+    name: 42 USC 1773
+    layer: federal
+    citation_path: us/statute/42/1773
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/47/1752
+    name: 47 USC 1752
+    layer: federal
+    citation_path: us/statute/47/1752
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/public-law/116-127
+    name: public-law USC 116-127
+    layer: federal
+    citation_path: us/statute/public-law/116-127
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/public-law/117-43
+    name: public-law USC 117-43
+    layer: federal
+    citation_path: us/statute/public-law/117-43
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (89 FR 2961, January 17, 2024)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (90 FR 5917, January 17, 2025)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2026
+    name: HHS Poverty Guidelines
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2026
+    source_url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+    sources:
+    - manifests/us-hhs-poverty-guidelines.yaml
+    manifest: manifests/us-hhs-poverty-guidelines.yaml
+    scope: in
+    part: Income
+- jurisdiction: us-al
+  screener: []
+  full: []
+- jurisdiction: us-ak
+  screener: []
+  full: []
+- jurisdiction: us-az
+  screener:
+  - key: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas
+    name: 'Arizona Department of Education: HNS  06- 2024 School Year 2024-2025 Updates and Reminders for SFAs.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas/page-4
+      references: 1
+      part: Benefit amount
+    - path: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas/page-5
+      references: 1
+      part: Benefit amount
+  - key: us-az/guidance/ade/hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026
+    name: 'Arizona Department of Education: HNS 07- 2025 Reduced-Price Meals - State-funded Reimbursements in SY
+      2025-2026.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-az/guidance/ade/hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027
+    name: 'Arizona Department of Education: HNS 08-2026 Reduced-Price Meals - State-funded Reimbursements in SY
+      2026-2027.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027/page-2
+      references: 1
+      part: Benefit amount
+  - key: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy
+    name: 'Arizona Department of Education: HNS 10- 2022 Reduced-price Meal Subsidy.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy/page-2
+      references: 1
+      part: Benefit amount
+  - key: us-az/statute/session-laws/57leg-2r-laws-0126
+    name: 'Arizona Legislature: 0126.pdf'
+    layer: state
+    citation_path: us-az/statute/session-laws/57leg-2r-laws-0126
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-az/statute/session-laws/57leg-2r-laws-0126/page-43
+      references: 1
+      part: Benefit amount
+    - path: us-az/statute/session-laws/57leg-2r-laws-0126/page-47
+      references: 1
+      part: Benefit amount
+  - key: us-az/statute/session-laws/56leg-2r-laws-0209
+    name: 'Arizona Legislature: 0209.pdf'
+    layer: state
+    citation_path: us-az/statute/session-laws/56leg-2r-laws-0209
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-az/statute/session-laws/57leg-1r-laws-0233
+    name: 'Arizona Legislature: 0233.pdf'
+    layer: state
+    citation_path: us-az/statute/session-laws/57leg-1r-laws-0233
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  full:
+  - key: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas
+    name: 'Arizona Department of Education: HNS  06- 2024 School Year 2024-2025 Updates and Reminders for SFAs.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-az/guidance/ade/hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026
+    name: 'Arizona Department of Education: HNS 07- 2025 Reduced-Price Meals - State-funded Reimbursements in SY
+      2025-2026.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027
+    name: 'Arizona Department of Education: HNS 08-2026 Reduced-Price Meals - State-funded Reimbursements in SY
+      2026-2027.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy
+    name: 'Arizona Department of Education: HNS 10- 2022 Reduced-price Meal Subsidy.pdf'
+    layer: state
+    citation_path: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-az/statute/session-laws/57leg-2r-laws-0126
+    name: 'Arizona Legislature: 0126.pdf'
+    layer: state
+    citation_path: us-az/statute/session-laws/57leg-2r-laws-0126
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ar
+  screener:
+  - key: https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5752
+    name: adecm.ade.arkansas.gov/ViewApprovedMemo.aspx
+    layer: state
+    citation_path: null
+    source_url: https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5752
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+  - key: https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT123.pdf
+    name: arkleg.state.ar.us/Home/FTPDocument
+    layer: state
+    citation_path: null
+    source_url: https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT123.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: https://opinionstorage.blob.core.windows.net/opinions/2023-031.pdf
+    name: opinionstorage.blob.core.windows.net/opinions/2023-031.pdf
+    layer: state
+    citation_path: null
+    source_url: https://opinionstorage.blob.core.windows.net/opinions/2023-031.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: us-ar/guidance/ade/viewapprovedmemo-5506
+    name: 'Arkansas Department of Education: ViewApprovedMemo.aspx (Id=5506)'
+    layer: state
+    citation_path: us-ar/guidance/ade/viewapprovedmemo-5506
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ar/guidance/ade/viewapprovedmemo-5506
+      references: 1
+      part: Benefit amount
+  - key: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf
+    name: 'Arkansas General Assembly: FTPDocument (path=/ACTS/2023R/Public/ACT656.pdf)'
+    layer: state
+    citation_path: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf/page-2
+      references: 1
+      part: Benefit amount
+    - path: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf/page-3
+      references: 1
+      part: Benefit amount
+  full:
+  - key: https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5752
+    name: adecm.ade.arkansas.gov/ViewApprovedMemo.aspx
+    layer: state
+    citation_path: null
+    source_url: https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5752
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT123.pdf
+    name: arkleg.state.ar.us/Home/FTPDocument
+    layer: state
+    citation_path: null
+    source_url: https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT123.pdf
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: https://opinionstorage.blob.core.windows.net/opinions/2023-031.pdf
+    name: opinionstorage.blob.core.windows.net/opinions/2023-031.pdf
+    layer: state
+    citation_path: null
+    source_url: https://opinionstorage.blob.core.windows.net/opinions/2023-031.pdf
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/guidance/ade/viewapprovedmemo-5506
+    name: 'Arkansas Department of Education: ViewApprovedMemo.aspx (Id=5506)'
+    layer: state
+    citation_path: us-ar/guidance/ade/viewapprovedmemo-5506
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf
+    name: 'Arkansas General Assembly: FTPDocument (path=/ACTS/2023R/Public/ACT656.pdf)'
+    layer: state
+    citation_path: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ca
+  screener:
+  - key: us-ca/statute/bills/2021-22
+    name: us-ca/statute/bills/2021-22
+    layer: state
+    citation_path: us-ca/statute/bills/2021-22
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ca/statute/bills/2021-22/ab-130
+      references: 1
+      part: Other
+  - key: us-ca/statute/edc/49501.5
+    name: California EDC section 49501.5
+    layer: state
+    citation_path: us-ca/statute/edc/49501.5
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ca/statute/edc/49501.5
+      references: 1
+      part: Other
+  full:
+  - key: us-ca/statute/bills/2021-22
+    name: us-ca/statute/bills/2021-22
+    layer: state
+    citation_path: us-ca/statute/bills/2021-22
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/edc/49501.5
+    name: California EDC section 49501.5
+    layer: state
+    citation_path: us-ca/statute/edc/49501.5
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-co
+  screener:
+  - key: https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf
+    name: leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf
+    layer: state
+    citation_path: null
+    source_url: https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Household and eligibility
+  - key: us-co/guidance/cde/school-nutrition-91bb5d24
+    name: Colorado Department of Education school nutrition resource 91bb5d24
+    layer: state
+    citation_path: us-co/guidance/cde/school-nutrition-91bb5d24
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-co/guidance/cde/school-nutrition-91bb5d24/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-co/guidance/general-assembly/bill-hb22-1414
+    name: Colorado General Assembly bill page HB22-1414
+    layer: state
+    citation_path: us-co/guidance/general-assembly/bill-hb22-1414
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-co/guidance/general-assembly/bill-hb22-1414
+      references: 1
+      part: Other
+  - key: us-co/statute/session-laws/2007
+    name: us-co/statute/session-laws/2007
+    layer: state
+    citation_path: us-co/statute/session-laws/2007
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-co/statute/session-laws/2007/chapter-229/page-2
+      references: 1
+      part: Benefit amount
+    - path: us-co/statute/session-laws/2007/chapter-229/page-3
+      references: 1
+      part: Benefit amount
+    - path: us-co/statute/session-laws/2007/chapter-229/page-4
+      references: 1
+      part: Benefit amount
+  - key: us-co/statute/session-laws/2019
+    name: us-co/statute/session-laws/2019
+    layer: state
+    citation_path: us-co/statute/session-laws/2019
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-co/statute/session-laws/2019/hb19-1171/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-co/statute/session-laws/2019/hb19-1171/page-2
+      references: 1
+      part: Benefit amount
+  full:
+  - key: https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf
+    name: leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf
+    layer: state
+    citation_path: null
+    source_url: https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-co/guidance/cde/school-nutrition-91bb5d24
+    name: Colorado Department of Education school nutrition resource 91bb5d24
+    layer: state
+    citation_path: us-co/guidance/cde/school-nutrition-91bb5d24
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-co/guidance/general-assembly/bill-hb22-1414
+    name: Colorado General Assembly bill page HB22-1414
+    layer: state
+    citation_path: us-co/guidance/general-assembly/bill-hb22-1414
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-co/statute/session-laws/2007
+    name: us-co/statute/session-laws/2007
+    layer: state
+    citation_path: us-co/statute/session-laws/2007
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-co/statute/session-laws/2019
+    name: us-co/statute/session-laws/2019
+    layer: state
+    citation_path: us-co/statute/session-laws/2019
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ct
+  screener:
+  - key: us-ct/guidance/sde/om06-23
+    name: 'Connecticut State Department of Education: om06-23.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om06-23
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/guidance/sde/om06-23/page-1
+      references: 1
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om06-23/page-6
+      references: 2
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om06-23/page-8
+      references: 2
+      part: Household and eligibility
+  - key: us-ct/guidance/sde/om13-26
+    name: 'Connecticut State Department of Education: om13-26.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om13-26
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ct/guidance/sde/om13-26/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-ct/guidance/sde/om13-26/page-4
+      references: 1
+      part: Benefit amount
+  - key: us-ct/guidance/sde/om14-22
+    name: 'Connecticut State Department of Education: om14-22.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om14-22
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/guidance/sde/om14-22/page-1
+      references: 1
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om14-22/page-12
+      references: 1
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om14-22/page-2
+      references: 1
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om14-22/page-4
+      references: 1
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om14-22/page-7
+      references: 1
+      part: Household and eligibility
+    - path: us-ct/guidance/sde/om14-22/page-9
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/guidance/sde/om16-24
+    name: 'Connecticut State Department of Education: om16-24.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om16-24
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ct/guidance/sde/om16-24/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-ct/guidance/sde/om16-24/page-3
+      references: 1
+      part: Benefit amount
+    - path: us-ct/guidance/sde/om16-24/page-4
+      references: 1
+      part: Benefit amount
+  - key: us-ct/guidance/sde/om18-23
+    name: 'Connecticut State Department of Education: om18-23.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om18-23
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ct/guidance/sde/om18-23/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-ct/guidance/sde/om18-23/page-7
+      references: 1
+      part: Benefit amount
+    - path: us-ct/guidance/sde/om18-23/page-8
+      references: 1
+      part: Benefit amount
+  - key: us-ct/guidance/sde/slt-08-20-2025
+    name: 'Connecticut State Department of Education: slt_08_20_2025.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/slt-08-20-2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ct/guidance/sde/slt-08-20-2025/page-4
+      references: 1
+      part: Benefit amount
+  - key: us-ct/statute/public-acts/2022
+    name: us-ct/statute/public-acts/2022
+    layer: state
+    citation_path: us-ct/statute/public-acts/2022
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Household and eligibility
+  - key: us-ct/statute/session-laws/2023pa-00001-r00hb-06671-pa
+    name: 'Connecticut General Assembly: 2023PA-00001-R00HB-06671-PA.PDF'
+    layer: state
+    citation_path: us-ct/statute/session-laws/2023pa-00001-r00hb-06671-pa
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Household and eligibility
+  full:
+  - key: us-ct/guidance/sde/om06-23
+    name: 'Connecticut State Department of Education: om06-23.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om06-23
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/guidance/sde/om13-26
+    name: 'Connecticut State Department of Education: om13-26.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om13-26
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/guidance/sde/om14-22
+    name: 'Connecticut State Department of Education: om14-22.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om14-22
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/guidance/sde/om16-24
+    name: 'Connecticut State Department of Education: om16-24.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om16-24
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/guidance/sde/om18-23
+    name: 'Connecticut State Department of Education: om18-23.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/om18-23
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/guidance/sde/slt-08-20-2025
+    name: 'Connecticut State Department of Education: slt_08_20_2025.pdf'
+    layer: state
+    citation_path: us-ct/guidance/sde/slt-08-20-2025
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-de
+  screener:
+  - key: https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650776
+    name: legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument
+    layer: state
+    citation_path: null
+    source_url: https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650776
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+  - key: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach
+    name: 'Delaware Department of Education: SNP-SY25-26-Operational-Memo-4-School-Breakfast-Program-Outreach.pdf'
+    layer: state
+    citation_path: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach/page-2
+      references: 1
+      part: Household and eligibility
+  - key: us-de/statute/code/title14-c041-sc01
+    name: 'Delaware General Assembly: index.html'
+    layer: state
+    citation_path: us-de/statute/code/title14-c041-sc01
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-de/statute/code/title14-c041-sc01
+      references: 1
+      part: Benefit amount
+  - key: us-de/statute/session-laws/chapter-41948
+    name: 'Delaware General Assembly: Chapter (id=41948)'
+    layer: state
+    citation_path: us-de/statute/session-laws/chapter-41948
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-de/statute/session-laws/chapter-41948
+      references: 1
+      part: Benefit amount
+  - key: us-de/statute/session-laws/getpdfdocument-650671
+    name: 'Delaware General Assembly: GetPdfDocument (fileAttachmentId=650671)'
+    layer: state
+    citation_path: us-de/statute/session-laws/getpdfdocument-650671
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-de/statute/session-laws/getpdfdocument-650671/page-29
+      references: 1
+      part: Household and eligibility
+  full:
+  - key: https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650776
+    name: legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument
+    layer: state
+    citation_path: null
+    source_url: https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650776
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach
+    name: 'Delaware Department of Education: SNP-SY25-26-Operational-Memo-4-School-Breakfast-Program-Outreach.pdf'
+    layer: state
+    citation_path: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-de/statute/code/title14-c041-sc01
+    name: 'Delaware General Assembly: index.html'
+    layer: state
+    citation_path: us-de/statute/code/title14-c041-sc01
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-de/statute/session-laws/chapter-41948
+    name: 'Delaware General Assembly: Chapter (id=41948)'
+    layer: state
+    citation_path: us-de/statute/session-laws/chapter-41948
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-de/statute/session-laws/getpdfdocument-650671
+    name: 'Delaware General Assembly: GetPdfDocument (fileAttachmentId=650671)'
+    layer: state
+    citation_path: us-de/statute/session-laws/getpdfdocument-650671
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-dc
+  screener:
+  - key: us-dc/statute/code/38-822.03
+    name: 'Council of the District of Columbia: 38-822.03'
+    layer: state
+    citation_path: us-dc/statute/code/38-822.03
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-dc/statute/code/38-822.03
+      references: 1
+      part: Benefit amount
+  - key: us-dc/statute/code/laws-18-209
+    name: 'Council of the District of Columbia: 18-209.pdf'
+    layer: state
+    citation_path: us-dc/statute/code/laws-18-209
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-dc/statute/code/laws-18-209/page-19
+      references: 1
+      part: Benefit amount
+    - path: us-dc/statute/code/laws-18-209/page-6
+      references: 1
+      part: Benefit amount
+  - key: us-dc/statute/code/laws-18-223
+    name: 'Council of the District of Columbia: 18-223.pdf'
+    layer: state
+    citation_path: us-dc/statute/code/laws-18-223
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-dc/statute/code/laws-18-223/page-130
+      references: 1
+      part: Benefit amount
+    - path: us-dc/statute/code/laws-18-223/page-167
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-dc/statute/code/38-822.03
+    name: 'Council of the District of Columbia: 38-822.03'
+    layer: state
+    citation_path: us-dc/statute/code/38-822.03
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/code/laws-18-209
+    name: 'Council of the District of Columbia: 18-209.pdf'
+    layer: state
+    citation_path: us-dc/statute/code/laws-18-209
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/code/laws-18-223
+    name: 'Council of the District of Columbia: 18-223.pdf'
+    layer: state
+    citation_path: us-dc/statute/code/laws-18-223
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-fl
+  screener: []
+  full: []
+- jurisdiction: us-ga
+  screener: []
+  full: []
+- jurisdiction: us-hi
+  screener:
+  - key: us-hi/guidance/hidoe/2026-expanded-free-school-meals
+    name: 'Hawaii State Department of Education: 2026-expanded-free-school-meals'
+    layer: state
+    citation_path: us-hi/guidance/hidoe/2026-expanded-free-school-meals
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-hi/guidance/hidoe/2026-expanded-free-school-meals
+      references: 1
+      part: Other
+  - key: us-hi/guidance/hidoe/free-and-reduced-priced-meals-program
+    name: 'Hawaii State Department of Education: free-and-reduced-priced-meals-program'
+    layer: state
+    citation_path: us-hi/guidance/hidoe/free-and-reduced-priced-meals-program
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-hi/guidance/hidoe/free-and-reduced-priced-meals-program
+      references: 1
+      part: Other
+  - key: us-hi/statute/bills/sb1300-cd1
+    name: 'Hawaii State Legislature: SB1300_CD1_.HTM'
+    layer: state
+    citation_path: us-hi/statute/bills/sb1300-cd1
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-hi/statute/bills/sb1300-cd1
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-hi/guidance/hidoe/2026-expanded-free-school-meals
+    name: 'Hawaii State Department of Education: 2026-expanded-free-school-meals'
+    layer: state
+    citation_path: us-hi/guidance/hidoe/2026-expanded-free-school-meals
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-hi/guidance/hidoe/free-and-reduced-priced-meals-program
+    name: 'Hawaii State Department of Education: free-and-reduced-priced-meals-program'
+    layer: state
+    citation_path: us-hi/guidance/hidoe/free-and-reduced-priced-meals-program
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-hi/statute/bills/sb1300-cd1
+    name: 'Hawaii State Legislature: SB1300_CD1_.HTM'
+    layer: state
+    citation_path: us-hi/statute/bills/sb1300-cd1
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-id
+  screener: []
+  full: []
+- jurisdiction: us-il
+  screener: []
+  full: []
+- jurisdiction: us-in
+  screener: []
+  full: []
+- jurisdiction: us-ia
+  screener: []
+  full: []
+- jurisdiction: us-ks
+  screener: []
+  full: []
+- jurisdiction: us-ky
+  screener: []
+  full: []
+- jurisdiction: us-la
+  screener:
+  - key: https://legis.la.gov/legis/ViewDocument.aspx?d=1332458
+    name: legis.la.gov/legis/ViewDocument.aspx
+    layer: state
+    citation_path: null
+    source_url: https://legis.la.gov/legis/ViewDocument.aspx?d=1332458
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: us-la/guidance/ldoe/7.28.26-sfs-26-27-sy-online-application-training-powerpoint
+    name: 'Louisiana Department of Education, Division of Nutrition Support: 7.28.26 SFS - 26-27 SY Online Application
+      Training PowerPoint.pdf'
+    layer: state
+    citation_path: us-la/guidance/ldoe/7.28.26-sfs-26-27-sy-online-application-training-powerpoint
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-la/guidance/ldoe/7.28.26-sfs-26-27-sy-online-application-training-powerpoint/page-28
+      references: 1
+      part: Benefit amount
+  - key: us-la/statute/legislature/lawprint-80035
+    name: 'Louisiana State Legislature: LawPrint.aspx (d=80035)'
+    layer: state
+    citation_path: us-la/statute/legislature/lawprint-80035
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-la/statute/legislature/lawprint-80035
+      references: 1
+      part: Benefit amount
+  - key: us-la/statute/legislature/viewdocument-1331562
+    name: 'Louisiana State Legislature: ViewDocument.aspx (d=1331562)'
+    layer: state
+    citation_path: us-la/statute/legislature/viewdocument-1331562
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-la/statute/legislature/viewdocument-1331562/page-1
+      references: 1
+      part: Benefit amount
+  - key: https://legis.la.gov/legis/ViewDocument.aspx?d=1333457
+    name: legis.la.gov/legis/ViewDocument.aspx
+    layer: state
+    citation_path: null
+    source_url: https://legis.la.gov/legis/ViewDocument.aspx?d=1333457
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  full:
+  - key: https://legis.la.gov/legis/ViewDocument.aspx?d=1332458
+    name: legis.la.gov/legis/ViewDocument.aspx
+    layer: state
+    citation_path: null
+    source_url: https://legis.la.gov/legis/ViewDocument.aspx?d=1332458
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-la/guidance/ldoe/7.28.26-sfs-26-27-sy-online-application-training-powerpoint
+    name: 'Louisiana Department of Education, Division of Nutrition Support: 7.28.26 SFS - 26-27 SY Online Application
+      Training PowerPoint.pdf'
+    layer: state
+    citation_path: us-la/guidance/ldoe/7.28.26-sfs-26-27-sy-online-application-training-powerpoint
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-la/statute/legislature/lawprint-80035
+    name: 'Louisiana State Legislature: LawPrint.aspx (d=80035)'
+    layer: state
+    citation_path: us-la/statute/legislature/lawprint-80035
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-la/statute/legislature/viewdocument-1331562
+    name: 'Louisiana State Legislature: ViewDocument.aspx (d=1331562)'
+    layer: state
+    citation_path: us-la/statute/legislature/viewdocument-1331562
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-me
+  screener:
+  - key: us-me/statute/20-a/6602
+    name: 20-A M.R.S. §6602. School nutrition
+    layer: state
+    citation_path: us-me/statute/20-a/6602
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-me/statute/20-a/6602
+      references: 1
+      part: Benefit amount
+  - key: us-me/statute/legislature/getpdf-hp0156-7-130
+    name: 'Maine Legislature: getPDF.asp (paper=HP0156&item=7&snum=130)'
+    layer: state
+    citation_path: us-me/statute/legislature/getpdf-hp0156-7-130
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-me/statute/legislature/getpdf-hp0156-7-130/page-1
+      references: 1
+      part: Household and eligibility
+    - path: us-me/statute/legislature/getpdf-hp0156-7-130/page-259
+      references: 1
+      part: Household and eligibility
+    - path: us-me/statute/legislature/getpdf-hp0156-7-130/page-260
+      references: 1
+      part: Household and eligibility
+    - path: us-me/statute/legislature/getpdf-hp0156-7-130/page-268
+      references: 1
+      part: Household and eligibility
+    - path: us-me/statute/legislature/getpdf-hp0156-7-130/page-58
+      references: 1
+      part: Household and eligibility
+  - key: us-me/statute/session-laws/2007-pl-c539
+    name: 'Maine Law and Legislative Reference Library: 2007_PL_c539.pdf'
+    layer: state
+    citation_path: us-me/statute/session-laws/2007-pl-c539
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-me/statute/session-laws/2007-pl-c539/page-175
+      references: 1
+      part: Benefit amount
+    - path: us-me/statute/session-laws/2007-pl-c539/page-2
+      references: 1
+      part: Benefit amount
+  - key: us-me/statute/session-laws/2019-pl-c343
+    name: 'Maine Law and Legislative Reference Library: 2019_PL_c343.pdf'
+    layer: state
+    citation_path: us-me/statute/session-laws/2019-pl-c343
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-me/statute/session-laws/2019-pl-c343/page-297
+      references: 2
+      part: Benefit amount
+    - path: us-me/statute/session-laws/2019-pl-c343/page-310
+      references: 1
+      part: Benefit amount
+    - path: us-me/statute/session-laws/2019-pl-c343/page-98
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-me/statute/20-a/6602
+    name: 20-A M.R.S. §6602. School nutrition
+    layer: state
+    citation_path: us-me/statute/20-a/6602
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-me/statute/legislature/getpdf-hp0156-7-130
+    name: 'Maine Legislature: getPDF.asp (paper=HP0156&item=7&snum=130)'
+    layer: state
+    citation_path: us-me/statute/legislature/getpdf-hp0156-7-130
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-me/statute/session-laws/2007-pl-c539
+    name: 'Maine Law and Legislative Reference Library: 2007_PL_c539.pdf'
+    layer: state
+    citation_path: us-me/statute/session-laws/2007-pl-c539
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-me/statute/session-laws/2019-pl-c343
+    name: 'Maine Law and Legislative Reference Library: 2019_PL_c343.pdf'
+    layer: state
+    citation_path: us-me/statute/session-laws/2019-pl-c343
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-md
+  screener:
+  - key: us-md/statute/code/7-602
+    name: 'Maryland General Assembly: 7-602.pdf'
+    layer: state
+    citation_path: us-md/statute/code/7-602
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-md/statute/code/7-602/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-md/statute/code/7-602/page-2
+      references: 2
+      part: Benefit amount
+  full:
+  - key: us-md/statute/code/7-602
+    name: 'Maryland General Assembly: 7-602.pdf'
+    layer: state
+    citation_path: us-md/statute/code/7-602
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ma
+  screener:
+  - key: us-ma/statute/legislature/chapter28
+    name: 'Massachusetts General Court: Chapter28'
+    layer: state
+    citation_path: us-ma/statute/legislature/chapter28
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ma/statute/legislature/chapter28
+      references: 1
+      part: Other
+  - key: us-ma/statute/legislature/section1c
+    name: 'Massachusetts General Court: Section1C'
+    layer: state
+    citation_path: us-ma/statute/legislature/section1c
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ma/statute/legislature/section1c
+      references: 1
+      part: Other
+  - key: us-ma/guidance/dese/universal-free-school-meals
+    name: 'Massachusetts Department of Elementary and Secondary Education: universal-free-school-meals.pdf'
+    layer: state
+    citation_path: us-ma/guidance/dese/universal-free-school-meals
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Household and eligibility
+  - key: us-ma/statute/legislature/chapter126
+    name: 'Massachusetts General Court: Chapter126'
+    layer: state
+    citation_path: us-ma/statute/legislature/chapter126
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  full:
+  - key: us-ma/statute/legislature/chapter28
+    name: 'Massachusetts General Court: Chapter28'
+    layer: state
+    citation_path: us-ma/statute/legislature/chapter28
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ma/statute/legislature/section1c
+    name: 'Massachusetts General Court: Section1C'
+    layer: state
+    citation_path: us-ma/statute/legislature/section1c
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-mi
+  screener:
+  - key: us-mi/statute/legislature/2023-pa-0103
+    name: 'Michigan Legislature: 2023-PA-0103.htm'
+    layer: state
+    citation_path: us-mi/statute/legislature/2023-pa-0103
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-mi/statute/legislature/2023-pa-0103
+      references: 1
+      part: Other
+  - key: us-mi/statute/legislature/2026-pa-0025
+    name: 'Michigan Legislature: 2026-PA-0025.htm'
+    layer: state
+    citation_path: us-mi/statute/legislature/2026-pa-0025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-mi/statute/legislature/2026-pa-0025
+      references: 1
+      part: Other
+  - key: us-mi/statute/legislature/mcl-mcl-388-1630d
+    name: 'Michigan Legislature: MCL (objectName=mcl-388-1630d)'
+    layer: state
+    citation_path: us-mi/statute/legislature/mcl-mcl-388-1630d
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-mi/statute/legislature/mcl-mcl-388-1630d
+      references: 1
+      part: Other
+  full:
+  - key: us-mi/statute/legislature/2023-pa-0103
+    name: 'Michigan Legislature: 2023-PA-0103.htm'
+    layer: state
+    citation_path: us-mi/statute/legislature/2023-pa-0103
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-mi/statute/legislature/2026-pa-0025
+    name: 'Michigan Legislature: 2026-PA-0025.htm'
+    layer: state
+    citation_path: us-mi/statute/legislature/2026-pa-0025
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-mi/statute/legislature/mcl-mcl-388-1630d
+    name: 'Michigan Legislature: MCL (objectName=mcl-388-1630d)'
+    layer: state
+    citation_path: us-mi/statute/legislature/mcl-mcl-388-1630d
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-mn
+  screener:
+  - key: us-mn/statute/revisor/2003-1-session-law-chapter-9
+    name: 'Minnesota Office of the Revisor of Statutes: 9'
+    layer: state
+    citation_path: us-mn/statute/revisor/2003-1-session-law-chapter-9
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/2003-1-session-law-chapter-9
+      references: 1
+      part: Benefit amount
+  - key: us-mn/statute/revisor/2014-0-session-law-chapter-312
+    name: 'Minnesota Office of the Revisor of Statutes: 312'
+    layer: state
+    citation_path: us-mn/statute/revisor/2014-0-session-law-chapter-312
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-643
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-644
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-645
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-646
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-647
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-648
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-649
+      references: 1
+      part: Benefit amount
+    - path: us-mn/statute/revisor/2014-0-session-law-chapter-312/block-650
+      references: 1
+      part: Benefit amount
+  - key: us-mn/statute/revisor/2014-cite-124d.111
+    name: 'Minnesota Office of the Revisor of Statutes: 124D.111'
+    layer: state
+    citation_path: us-mn/statute/revisor/2014-cite-124d.111
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/2014-cite-124d.111
+      references: 1
+      part: Benefit amount
+  - key: us-mn/statute/revisor/2014-cite-124d.1158
+    name: 'Minnesota Office of the Revisor of Statutes: 124D.1158'
+    layer: state
+    citation_path: us-mn/statute/revisor/2014-cite-124d.1158
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/2014-cite-124d.1158
+      references: 1
+      part: Benefit amount
+  - key: us-mn/statute/revisor/2023-0-session-law-chapter-18
+    name: 'Minnesota Office of the Revisor of Statutes: 18'
+    layer: state
+    citation_path: us-mn/statute/revisor/2023-0-session-law-chapter-18
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/2023-0-session-law-chapter-18
+      references: 1
+      part: Benefit amount
+  - key: us-mn/statute/revisor/cite-124d.111
+    name: 'Minnesota Office of the Revisor of Statutes: 124D.111'
+    layer: state
+    citation_path: us-mn/statute/revisor/cite-124d.111
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/cite-124d.111
+      references: 1
+      part: Benefit amount
+  - key: us-mn/statute/revisor/cite-645.02
+    name: 'Minnesota Office of the Revisor of Statutes: 645.02'
+    layer: state
+    citation_path: us-mn/statute/revisor/cite-645.02
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mn/statute/revisor/cite-645.02
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-mn/statute/revisor/2003-1-session-law-chapter-9
+    name: 'Minnesota Office of the Revisor of Statutes: 9'
+    layer: state
+    citation_path: us-mn/statute/revisor/2003-1-session-law-chapter-9
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/revisor/2014-0-session-law-chapter-312
+    name: 'Minnesota Office of the Revisor of Statutes: 312'
+    layer: state
+    citation_path: us-mn/statute/revisor/2014-0-session-law-chapter-312
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/revisor/2014-cite-124d.111
+    name: 'Minnesota Office of the Revisor of Statutes: 124D.111'
+    layer: state
+    citation_path: us-mn/statute/revisor/2014-cite-124d.111
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/revisor/2014-cite-124d.1158
+    name: 'Minnesota Office of the Revisor of Statutes: 124D.1158'
+    layer: state
+    citation_path: us-mn/statute/revisor/2014-cite-124d.1158
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/revisor/2023-0-session-law-chapter-18
+    name: 'Minnesota Office of the Revisor of Statutes: 18'
+    layer: state
+    citation_path: us-mn/statute/revisor/2023-0-session-law-chapter-18
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/revisor/cite-124d.111
+    name: 'Minnesota Office of the Revisor of Statutes: 124D.111'
+    layer: state
+    citation_path: us-mn/statute/revisor/cite-124d.111
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/revisor/cite-645.02
+    name: 'Minnesota Office of the Revisor of Statutes: 645.02'
+    layer: state
+    citation_path: us-mn/statute/revisor/cite-645.02
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ms
+  screener: []
+  full: []
+- jurisdiction: us-mo
+  screener: []
+  full: []
+- jurisdiction: us-mt
+  screener:
+  - key: https://opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Policy/2017eligibilitymanual.pdf
+    name: opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Po
+    layer: state
+    citation_path: null
+    source_url: https://opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Policy/2017eligibilitymanual.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+  full:
+  - key: https://opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Policy/2017eligibilitymanual.pdf
+    name: opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Po
+    layer: state
+    citation_path: null
+    source_url: https://opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Policy/2017eligibilitymanual.pdf
+    part: Income
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ne
+  screener:
+  - key: us-ne/guidance/nde/charge-policy
+    name: 'Nebraska Department of Education: charge-policy'
+    layer: state
+    citation_path: us-ne/guidance/nde/charge-policy
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ne/guidance/nde/charge-policy
+      references: 1
+      part: Benefit amount
+  - key: us-ne/statute/legislature/lb966
+    name: 'Nebraska Legislature: LB966.pdf'
+    layer: state
+    citation_path: us-ne/statute/legislature/lb966
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ne/statute/legislature/lb966/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-ne/statute/legislature/statutes-79-10-139.03
+    name: 'Nebraska Legislature: statutes.php (statute=79-10,139.03)'
+    layer: state
+    citation_path: us-ne/statute/legislature/statutes-79-10-139.03
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ne/statute/legislature/statutes-79-10-139.03
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-ne/guidance/nde/charge-policy
+    name: 'Nebraska Department of Education: charge-policy'
+    layer: state
+    citation_path: us-ne/guidance/nde/charge-policy
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ne/statute/legislature/lb966
+    name: 'Nebraska Legislature: LB966.pdf'
+    layer: state
+    citation_path: us-ne/statute/legislature/lb966
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ne/statute/legislature/statutes-79-10-139.03
+    name: 'Nebraska Legislature: statutes.php (statute=79-10,139.03)'
+    layer: state
+    citation_path: us-ne/statute/legislature/statutes-79-10-139.03
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-nv
+  screener:
+  - key: us-nv/guidance/nda/food-and-nutrition-board-report-06-04-2024
+    name: 'Nevada Department of Agriculture: Food_and_Nutrition_Board_Report_06-04-2024.pdf'
+    layer: state
+    citation_path: us-nv/guidance/nda/food-and-nutrition-board-report-06-04-2024
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nv/guidance/nda/food-and-nutrition-board-report-06-04-2024/page-3
+      references: 1
+      part: Household and eligibility
+  - key: us-nv/guidance/nda/food-and-nutrition-board-report-20230831
+    name: 'Nevada Department of Agriculture: Food_and_Nutrition_Board_Report-20230831.pdf'
+    layer: state
+    citation_path: us-nv/guidance/nda/food-and-nutrition-board-report-20230831
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nv/guidance/nda/food-and-nutrition-board-report-20230831/page-1
+      references: 1
+      part: Household and eligibility
+    - path: us-nv/guidance/nda/food-and-nutrition-board-report-20230831/page-2
+      references: 1
+      part: Household and eligibility
+    - path: us-nv/guidance/nda/food-and-nutrition-board-report-20230831/page-3
+      references: 1
+      part: Household and eligibility
+  - key: us-nv/guidance/nda/students-in-nevada-won-t-worry-about-school-meals-next-year
+    name: 'Nevada Department of Agriculture: Students_in_Nevada_won’t_worry_about_school_meals_next_year'
+    layer: state
+    citation_path: us-nv/guidance/nda/students-in-nevada-won-t-worry-about-school-meals-next-year
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nv/guidance/nda/students-in-nevada-won-t-worry-about-school-meals-next-year
+      references: 1
+      part: Household and eligibility
+  full:
+  - key: us-nv/guidance/nda/food-and-nutrition-board-report-06-04-2024
+    name: 'Nevada Department of Agriculture: Food_and_Nutrition_Board_Report_06-04-2024.pdf'
+    layer: state
+    citation_path: us-nv/guidance/nda/food-and-nutrition-board-report-06-04-2024
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-nv/guidance/nda/food-and-nutrition-board-report-20230831
+    name: 'Nevada Department of Agriculture: Food_and_Nutrition_Board_Report-20230831.pdf'
+    layer: state
+    citation_path: us-nv/guidance/nda/food-and-nutrition-board-report-20230831
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-nv/guidance/nda/students-in-nevada-won-t-worry-about-school-meals-next-year
+    name: 'Nevada Department of Agriculture: Students_in_Nevada_won’t_worry_about_school_meals_next_year'
+    layer: state
+    citation_path: us-nv/guidance/nda/students-in-nevada-won-t-worry-about-school-meals-next-year
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-nh
+  screener:
+  - key: us-nh/statute/gc/189-11-a
+    name: 'New Hampshire General Court: 189-11-a.htm'
+    layer: state
+    citation_path: us-nh/statute/gc/189-11-a
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nh/statute/gc/189-11-a
+      references: 1
+      part: Benefit amount
+  - key: us-nh/statute/gc/sb0082
+    name: 'New Hampshire General Court: SB0082.html'
+    layer: state
+    citation_path: us-nh/statute/gc/sb0082
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nh/statute/gc/sb0082
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-nh/statute/gc/189-11-a
+    name: 'New Hampshire General Court: 189-11-a.htm'
+    layer: state
+    citation_path: us-nh/statute/gc/189-11-a
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nh/statute/gc/sb0082
+    name: 'New Hampshire General Court: SB0082.html'
+    layer: state
+    citation_path: us-nh/statute/gc/sb0082
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-nj
+  screener:
+  - key: us-nj/guidance/njda/form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027
+    name: 'New Jersey Department of Agriculture: Form 427 Federal and State Income Eligibility Guidelines SY 2026-2027.pdf'
+    layer: state
+    citation_path: us-nj/guidance/njda/form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nj/guidance/njda/form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027/page-1
+      references: 1
+      part: Household and eligibility
+  - key: us-nj/guidance/njda/fy27-public-school-rates
+    name: 'New Jersey Department of Agriculture: FY27 Public School Rates.pdf'
+    layer: state
+    citation_path: us-nj/guidance/njda/fy27-public-school-rates
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nj/guidance/njda/fy27-public-school-rates/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-nj/statute/legislature/2018-pl19-445
+    name: 'New Jersey Legislature: 445_.HTM'
+    layer: state
+    citation_path: us-nj/statute/legislature/2018-pl19-445
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nj/statute/legislature/2018-pl19-445
+      references: 1
+      part: Benefit amount
+  - key: us-nj/statute/legislature/2022-al23-336
+    name: 'New Jersey Legislature: 336_.HTM'
+    layer: state
+    citation_path: us-nj/statute/legislature/2022-al23-336
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-nj/statute/legislature/2022-al23-336
+      references: 1
+      part: Other
+  - key: us-nj/statute/legislature/2022-pl22-104
+    name: 'New Jersey Legislature: 104_.HTM'
+    layer: state
+    citation_path: us-nj/statute/legislature/2022-pl22-104
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-nj/statute/legislature/2022-pl22-104
+      references: 1
+      part: Other
+  - key: us-nj/statute/legislature/2026-al26-27
+    name: 'New Jersey Legislature: 27_.PDF'
+    layer: state
+    citation_path: us-nj/statute/legislature/2026-al26-27
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nj/statute/legislature/2026-al26-27/page-28
+      references: 1
+      part: Household and eligibility
+  - key: us-nj/guidance/njda/fy26-public-school-rates
+    name: 'New Jersey Department of Agriculture: FY26 Public School Rates.pdf'
+    layer: state
+    citation_path: us-nj/guidance/njda/fy26-public-school-rates
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-nj/statute/legislature/2024-al25-74
+    name: 'New Jersey Legislature: 74_.PDF'
+    layer: state
+    citation_path: us-nj/statute/legislature/2024-al25-74
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Household and eligibility
+  full:
+  - key: us-nj/guidance/njda/form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027
+    name: 'New Jersey Department of Agriculture: Form 427 Federal and State Income Eligibility Guidelines SY 2026-2027.pdf'
+    layer: state
+    citation_path: us-nj/guidance/njda/form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/guidance/njda/fy27-public-school-rates
+    name: 'New Jersey Department of Agriculture: FY27 Public School Rates.pdf'
+    layer: state
+    citation_path: us-nj/guidance/njda/fy27-public-school-rates
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/statute/legislature/2018-pl19-445
+    name: 'New Jersey Legislature: 445_.HTM'
+    layer: state
+    citation_path: us-nj/statute/legislature/2018-pl19-445
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/statute/legislature/2022-al23-336
+    name: 'New Jersey Legislature: 336_.HTM'
+    layer: state
+    citation_path: us-nj/statute/legislature/2022-al23-336
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/statute/legislature/2022-pl22-104
+    name: 'New Jersey Legislature: 104_.HTM'
+    layer: state
+    citation_path: us-nj/statute/legislature/2022-pl22-104
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/statute/legislature/2026-al26-27
+    name: 'New Jersey Legislature: 27_.PDF'
+    layer: state
+    citation_path: us-nj/statute/legislature/2026-al26-27
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-nm
+  screener:
+  - key: us-nm/statute/bills/hb0010
+    name: 'New Mexico Legislature: HB0010.pdf'
+    layer: state
+    citation_path: us-nm/statute/bills/hb0010
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nm/statute/bills/hb0010/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-nm/statute/bills/hb0010/page-2
+      references: 1
+      part: Benefit amount
+  - key: us-nm/statute/bills/sb0004
+    name: 'New Mexico Legislature: SB0004.pdf'
+    layer: state
+    citation_path: us-nm/statute/bills/sb0004
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nm/statute/bills/sb0004/page-4
+      references: 1
+      part: Household and eligibility
+    - path: us-nm/statute/bills/sb0004/page-9
+      references: 1
+      part: Household and eligibility
+  full:
+  - key: us-nm/statute/bills/hb0010
+    name: 'New Mexico Legislature: HB0010.pdf'
+    layer: state
+    citation_path: us-nm/statute/bills/hb0010
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nm/statute/bills/sb0004
+    name: 'New Mexico Legislature: SB0004.pdf'
+    layer: state
+    citation_path: us-nm/statute/bills/sb0004
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ny
+  screener:
+  - key: us-ny/guidance/nysed-cn/2019-2020-adultstudent-selling-prices
+    name: 'New York State Education Department, Child Nutrition: 2019-2020-adultstudent-selling-prices'
+    layer: state
+    citation_path: us-ny/guidance/nysed-cn/2019-2020-adultstudent-selling-prices
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/guidance/nysed-cn/2019-2020-adultstudent-selling-prices
+      references: 1
+      part: Benefit amount
+  - key: us-ny/guidance/nysed-cn/new-york-state-universal-free-meals
+    name: 'New York State Education Department, Child Nutrition: new-york-state-universal-free-meals'
+    layer: state
+    citation_path: us-ny/guidance/nysed-cn/new-york-state-universal-free-meals
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/guidance/nysed-cn/new-york-state-universal-free-meals
+      references: 1
+      part: Benefit amount
+  - key: us-ny/guidance/nysed-cn/student-meal-prices-and-school-food-service-funds
+    name: 'New York State Education Department, Child Nutrition: student-meal-prices-and-school-food-service-funds'
+    layer: state
+    citation_path: us-ny/guidance/nysed-cn/student-meal-prices-and-school-food-service-funds
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/guidance/nysed-cn/student-meal-prices-and-school-food-service-funds
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2019-s1503d
+    name: 'New York State Senate: S1503D'
+    layer: state
+    citation_path: us-ny/statute/bills/2019-s1503d
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2019-s1503d/page-213
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2020-s7503c
+    name: 'New York State Senate: S7503C'
+    layer: state
+    citation_path: us-ny/statute/bills/2020-s7503c
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2020-s7503c/page-201
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2021-s2503c
+    name: 'New York State Senate: S2503C'
+    layer: state
+    citation_path: us-ny/statute/bills/2021-s2503c
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2021-s2503c/page-230
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2022-s8003d
+    name: 'New York State Senate: S8003D'
+    layer: state
+    citation_path: us-ny/statute/bills/2022-s8003d
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2022-s8003d/page-251
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2023-s4003d
+    name: 'New York State Senate: S4003D'
+    layer: state
+    citation_path: us-ny/statute/bills/2023-s4003d
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2023-s4003d/page-254
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2024-s8303d
+    name: 'New York State Senate: S8303D'
+    layer: state
+    citation_path: us-ny/statute/bills/2024-s8303d
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2024-s8303d/page-267
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2025-s3003d
+    name: 'New York State Senate: S3003D'
+    layer: state
+    citation_path: us-ny/statute/bills/2025-s3003d
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ny/statute/bills/2025-s3003d/page-294
+      references: 1
+      part: Benefit amount
+  - key: us-ny/statute/bills/2025-s3006c
+    name: 'New York State Senate: C'
+    layer: state
+    citation_path: us-ny/statute/bills/2025-s3006c
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  full:
+  - key: us-ny/guidance/nysed-cn/2019-2020-adultstudent-selling-prices
+    name: 'New York State Education Department, Child Nutrition: 2019-2020-adultstudent-selling-prices'
+    layer: state
+    citation_path: us-ny/guidance/nysed-cn/2019-2020-adultstudent-selling-prices
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/nysed-cn/new-york-state-universal-free-meals
+    name: 'New York State Education Department, Child Nutrition: new-york-state-universal-free-meals'
+    layer: state
+    citation_path: us-ny/guidance/nysed-cn/new-york-state-universal-free-meals
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/nysed-cn/student-meal-prices-and-school-food-service-funds
+    name: 'New York State Education Department, Child Nutrition: student-meal-prices-and-school-food-service-funds'
+    layer: state
+    citation_path: us-ny/guidance/nysed-cn/student-meal-prices-and-school-food-service-funds
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2019-s1503d
+    name: 'New York State Senate: S1503D'
+    layer: state
+    citation_path: us-ny/statute/bills/2019-s1503d
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2020-s7503c
+    name: 'New York State Senate: S7503C'
+    layer: state
+    citation_path: us-ny/statute/bills/2020-s7503c
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2021-s2503c
+    name: 'New York State Senate: S2503C'
+    layer: state
+    citation_path: us-ny/statute/bills/2021-s2503c
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2022-s8003d
+    name: 'New York State Senate: S8003D'
+    layer: state
+    citation_path: us-ny/statute/bills/2022-s8003d
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2023-s4003d
+    name: 'New York State Senate: S4003D'
+    layer: state
+    citation_path: us-ny/statute/bills/2023-s4003d
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2024-s8303d
+    name: 'New York State Senate: S8303D'
+    layer: state
+    citation_path: us-ny/statute/bills/2024-s8303d
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/statute/bills/2025-s3003d
+    name: 'New York State Senate: S3003D'
+    layer: state
+    citation_path: us-ny/statute/bills/2025-s3003d
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-nc
+  screener:
+  - key: us-nc/statute/legislature/gs-115c-264
+    name: 'North Carolina General Assembly: GS_115C-264.html'
+    layer: state
+    citation_path: us-nc/statute/legislature/gs-115c-264
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/gs-115c-264
+      references: 1
+      part: Benefit amount
+  - key: us-nc/statute/legislature/sl2011-342
+    name: 'North Carolina General Assembly: SL2011-342.html'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2011-342
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/sl2011-342
+      references: 1
+      part: Benefit amount
+  - key: us-nc/statute/legislature/sl2020-80
+    name: 'North Carolina General Assembly: SL2020-80.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2020-80
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/sl2020-80/page-14
+      references: 1
+      part: Benefit amount
+  - key: us-nc/statute/legislature/sl2021-180
+    name: 'North Carolina General Assembly: SL2021-180.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2021-180
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/sl2021-180/page-53
+      references: 1
+      part: Benefit amount
+    - path: us-nc/statute/legislature/sl2021-180/page-626
+      references: 1
+      part: Benefit amount
+  - key: us-nc/statute/legislature/sl2022-74
+    name: 'North Carolina General Assembly: SL2022-74.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2022-74
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/sl2022-74/page-28
+      references: 1
+      part: Benefit amount
+  - key: us-nc/statute/legislature/sl2023-134
+    name: 'North Carolina General Assembly: SL2023-134.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2023-134
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/sl2023-134/page-119
+      references: 1
+      part: Benefit amount
+    - path: us-nc/statute/legislature/sl2023-134/page-625
+      references: 1
+      part: Benefit amount
+  - key: us-nc/statute/legislature/sl2025-89
+    name: 'North Carolina General Assembly: SL2025-89.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2025-89
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nc/statute/legislature/sl2025-89/page-32
+      references: 1
+      part: Benefit amount
+    - path: us-nc/statute/legislature/sl2025-89/page-5
+      references: 1
+      part: Benefit amount
+    - path: us-nc/statute/legislature/sl2025-89/page-6
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-nc/statute/legislature/gs-115c-264
+    name: 'North Carolina General Assembly: GS_115C-264.html'
+    layer: state
+    citation_path: us-nc/statute/legislature/gs-115c-264
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nc/statute/legislature/sl2011-342
+    name: 'North Carolina General Assembly: SL2011-342.html'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2011-342
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nc/statute/legislature/sl2020-80
+    name: 'North Carolina General Assembly: SL2020-80.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2020-80
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nc/statute/legislature/sl2021-180
+    name: 'North Carolina General Assembly: SL2021-180.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2021-180
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nc/statute/legislature/sl2022-74
+    name: 'North Carolina General Assembly: SL2022-74.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2022-74
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nc/statute/legislature/sl2023-134
+    name: 'North Carolina General Assembly: SL2023-134.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2023-134
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nc/statute/legislature/sl2025-89
+    name: 'North Carolina General Assembly: SL2025-89.pdf'
+    layer: state
+    citation_path: us-nc/statute/legislature/sl2025-89
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-nd
+  screener:
+  - key: us-nd/guidance/dpi/applicationdeterminationvisual2526
+    name: 'North Dakota Department of Public Instruction: ApplicationDeterminationVisual2526.pdf'
+    layer: state
+    citation_path: us-nd/guidance/dpi/applicationdeterminationvisual2526
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-nd/guidance/dpi/applicationdeterminationvisual2526/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-nd/guidance/dpi/state-free-webinar-6152023
+    name: 'North Dakota Department of Public Instruction: State Free Webinar 6152023.pdf'
+    layer: state
+    citation_path: us-nd/guidance/dpi/state-free-webinar-6152023
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nd/guidance/dpi/state-free-webinar-6152023/page-12
+      references: 1
+      part: Household and eligibility
+    - path: us-nd/guidance/dpi/state-free-webinar-6152023/page-14
+      references: 1
+      part: Household and eligibility
+    - path: us-nd/guidance/dpi/state-free-webinar-6152023/page-15
+      references: 1
+      part: Household and eligibility
+    - path: us-nd/guidance/dpi/state-free-webinar-6152023/page-7
+      references: 1
+      part: Household and eligibility
+    - path: us-nd/guidance/dpi/state-free-webinar-6152023/page-8
+      references: 1
+      part: Household and eligibility
+    - path: us-nd/guidance/dpi/state-free-webinar-6152023/page-9
+      references: 1
+      part: Household and eligibility
+  - key: us-nd/statute/legislature/23-0697-07000
+    name: 'North Dakota Legislative Branch: 23-0697-07000.pdf'
+    layer: state
+    citation_path: us-nd/statute/legislature/23-0697-07000
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nd/statute/legislature/23-0697-07000/page-15
+      references: 1
+      part: Household and eligibility
+  - key: us-nd/statute/legislature/25-0157-07000
+    name: 'North Dakota Legislative Branch: 25-0157-07000.pdf'
+    layer: state
+    citation_path: us-nd/statute/legislature/25-0157-07000
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-nd/statute/legislature/25-0157-07000/page-4
+      references: 1
+      part: Household and eligibility
+  full:
+  - key: us-nd/guidance/dpi/applicationdeterminationvisual2526
+    name: 'North Dakota Department of Public Instruction: ApplicationDeterminationVisual2526.pdf'
+    layer: state
+    citation_path: us-nd/guidance/dpi/applicationdeterminationvisual2526
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-nd/guidance/dpi/state-free-webinar-6152023
+    name: 'North Dakota Department of Public Instruction: State Free Webinar 6152023.pdf'
+    layer: state
+    citation_path: us-nd/guidance/dpi/state-free-webinar-6152023
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-nd/statute/legislature/23-0697-07000
+    name: 'North Dakota Legislative Branch: 23-0697-07000.pdf'
+    layer: state
+    citation_path: us-nd/statute/legislature/23-0697-07000
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-nd/statute/legislature/25-0157-07000
+    name: 'North Dakota Legislative Branch: 25-0157-07000.pdf'
+    layer: state
+    citation_path: us-nd/statute/legislature/25-0157-07000
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-oh
+  screener:
+  - key: us-oh/statute/orc/section-3301.91
+    name: 'Ohio Legislative Service Commission: section-3301.91'
+    layer: state
+    citation_path: us-oh/statute/orc/section-3301.91
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-oh/statute/orc/section-3301.91
+      references: 1
+      part: Benefit amount
+  - key: us-oh/statute/orc/section-3313.819
+    name: 'Ohio Legislative Service Commission: section-3313.819'
+    layer: state
+    citation_path: us-oh/statute/orc/section-3313.819
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-oh/statute/orc/section-3313.819
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-oh/statute/orc/section-3301.91
+    name: 'Ohio Legislative Service Commission: section-3301.91'
+    layer: state
+    citation_path: us-oh/statute/orc/section-3301.91
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-oh/statute/orc/section-3313.819
+    name: 'Ohio Legislative Service Commission: section-3313.819'
+    layer: state
+    citation_path: us-oh/statute/orc/section-3313.819
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ok
+  screener: []
+  full: []
+- jurisdiction: us-or
+  screener:
+  - key: us-or/guidance/ode/at-a-glance-oregon-expanded-income-group-eligibility
+    name: 'Oregon Department of Education: At A Glance Oregon Expanded Income Group Eligibility.pdf'
+    layer: state
+    citation_path: us-or/guidance/ode/at-a-glance-oregon-expanded-income-group-eligibility
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-or/guidance/ode/at-a-glance-oregon-expanded-income-group-eligibility/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-or/statute/legislature/2009orlaw0885
+    name: 'Oregon State Legislature: 2009orLaw0885.html'
+    layer: state
+    citation_path: us-or/statute/legislature/2009orlaw0885
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-or/statute/legislature/2009orlaw0885
+      references: 1
+      part: Benefit amount
+  - key: us-or/statute/legislature/2015orlaw0718
+    name: 'Oregon State Legislature: 2015orlaw0718.pdf'
+    layer: state
+    citation_path: us-or/statute/legislature/2015orlaw0718
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-or/statute/legislature/2015orlaw0718/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-or/statute/legislature/2015ors327
+    name: 'Oregon State Legislature: 2015ors327.pdf'
+    layer: state
+    citation_path: us-or/statute/legislature/2015ors327
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-or/statute/legislature/2015ors327/page-40
+      references: 1
+      part: Benefit amount
+    - path: us-or/statute/legislature/2015ors327/page-41
+      references: 1
+      part: Benefit amount
+  - key: us-or/statute/legislature/2021orlaw0119
+    name: 'Oregon State Legislature: 2021orlaw0119.pdf'
+    layer: state
+    citation_path: us-or/statute/legislature/2021orlaw0119
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-or/statute/legislature/2021orlaw0119/page-1
+      references: 1
+      part: Household and eligibility
+    - path: us-or/statute/legislature/2021orlaw0119/page-2
+      references: 1
+      part: Household and eligibility
+  - key: us-or/statute/legislature/ors327
+    name: 'Oregon State Legislature: ors327.html'
+    layer: state
+    citation_path: us-or/statute/legislature/ors327
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-or/statute/legislature/ors327
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-or/guidance/ode/at-a-glance-oregon-expanded-income-group-eligibility
+    name: 'Oregon Department of Education: At A Glance Oregon Expanded Income Group Eligibility.pdf'
+    layer: state
+    citation_path: us-or/guidance/ode/at-a-glance-oregon-expanded-income-group-eligibility
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/legislature/2009orlaw0885
+    name: 'Oregon State Legislature: 2009orLaw0885.html'
+    layer: state
+    citation_path: us-or/statute/legislature/2009orlaw0885
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/legislature/2015orlaw0718
+    name: 'Oregon State Legislature: 2015orlaw0718.pdf'
+    layer: state
+    citation_path: us-or/statute/legislature/2015orlaw0718
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/legislature/2015ors327
+    name: 'Oregon State Legislature: 2015ors327.pdf'
+    layer: state
+    citation_path: us-or/statute/legislature/2015ors327
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/legislature/2021orlaw0119
+    name: 'Oregon State Legislature: 2021orlaw0119.pdf'
+    layer: state
+    citation_path: us-or/statute/legislature/2021orlaw0119
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/legislature/ors327
+    name: 'Oregon State Legislature: ors327.html'
+    layer: state
+    citation_path: us-or/statute/legislature/ors327
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-pa
+  screener:
+  - key: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023
+    name: 'Pennsylvania Office of the Budget: budget book 2023-24 web v.5.04182023.pdf'
+    layer: state
+    citation_path: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023/page-350
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023/page-352
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023/page-37
+      references: 1
+      part: Household and eligibility
+  - key: us-pa/guidance/governor/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+    name: 'Commonwealth of Pennsylvania: governor-shapiro-signs-ceremonial-budget-bill-creating-universal'
+    layer: state
+    citation_path: us-pa/guidance/governor/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-pa/guidance/governor/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+      references: 1
+      part: Benefit amount
+  - key: us-pa/guidance/governor/universal-free-breakfast-announcement-2022-09-09
+    name: 'Governor of Pennsylvania press release: universal free breakfast program for Pennsylvania school children
+      (2022-09-09)'
+    layer: state
+    citation_path: us-pa/guidance/governor/universal-free-breakfast-announcement-2022-09-09
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-pa/guidance/governor/universal-free-breakfast-announcement-2022-09-09
+      references: 1
+      part: Other
+  - key: us-pa/statute/session-laws/0033
+    name: 'Pennsylvania General Assembly: 0033..HTM'
+    layer: state
+    citation_path: us-pa/statute/session-laws/0033
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-pa/statute/session-laws/0033
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023
+    name: 'Pennsylvania Office of the Budget: budget book 2023-24 web v.5.04182023.pdf'
+    layer: state
+    citation_path: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-pa/guidance/governor/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+    name: 'Commonwealth of Pennsylvania: governor-shapiro-signs-ceremonial-budget-bill-creating-universal'
+    layer: state
+    citation_path: us-pa/guidance/governor/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-pa/guidance/governor/universal-free-breakfast-announcement-2022-09-09
+    name: 'Governor of Pennsylvania press release: universal free breakfast program for Pennsylvania school children
+      (2022-09-09)'
+    layer: state
+    citation_path: us-pa/guidance/governor/universal-free-breakfast-announcement-2022-09-09
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-pa/statute/session-laws/0033
+    name: 'Pennsylvania General Assembly: 0033..HTM'
+    layer: state
+    citation_path: us-pa/statute/session-laws/0033
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ri
+  screener:
+  - key: us-ri/statute/legislature/16-8-10
+    name: 'Rhode Island General Assembly: 16-8-10.htm'
+    layer: state
+    citation_path: us-ri/statute/legislature/16-8-10
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ri/statute/legislature/16-8-10
+      references: 1
+      part: Benefit amount
+  - key: us-ri/statute/legislature/16-8-10.1
+    name: 'Rhode Island General Assembly: 16-8-10.1.htm'
+    layer: state
+    citation_path: us-ri/statute/legislature/16-8-10.1
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ri/statute/legislature/16-8-10.1
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-ri/statute/legislature/16-8-10
+    name: 'Rhode Island General Assembly: 16-8-10.htm'
+    layer: state
+    citation_path: us-ri/statute/legislature/16-8-10
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/legislature/16-8-10.1
+    name: 'Rhode Island General Assembly: 16-8-10.1.htm'
+    layer: state
+    citation_path: us-ri/statute/legislature/16-8-10.1
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-sc
+  screener:
+  - key: us-sc/guidance/sde/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+    name: 'South Carolina Department of Education: proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo'
+    layer: state
+    citation_path: us-sc/guidance/sde/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-sc/guidance/sde/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+      references: 1
+      part: Other
+  - key: us-sc/statute/legislature/appropriations2026-tap1b
+    name: 'South Carolina Legislature: tap1b.htm'
+    layer: state
+    citation_path: us-sc/statute/legislature/appropriations2026-tap1b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-sc/statute/legislature/appropriations2026-tap1b
+      references: 1
+      part: Benefit amount
+  - key: us-sc/statute/legislature/appropriations2024-tap1b
+    name: 'South Carolina Legislature: tap1b.htm'
+    layer: state
+    citation_path: us-sc/statute/legislature/appropriations2024-tap1b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-sc/statute/legislature/appropriations2025-tap1b
+    name: 'South Carolina Legislature: tap1b.htm'
+    layer: state
+    citation_path: us-sc/statute/legislature/appropriations2025-tap1b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  full:
+  - key: us-sc/guidance/sde/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+    name: 'South Carolina Department of Education: proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo'
+    layer: state
+    citation_path: us-sc/guidance/sde/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-sc/statute/legislature/appropriations2026-tap1b
+    name: 'South Carolina Legislature: tap1b.htm'
+    layer: state
+    citation_path: us-sc/statute/legislature/appropriations2026-tap1b
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-sd
+  screener:
+  - key: us-sd/guidance/doe/hb1082-faqs
+    name: 'South Dakota Department of Education: HB1082-FAQs.pdf'
+    layer: state
+    citation_path: us-sd/guidance/doe/hb1082-faqs
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-sd/guidance/doe/hb1082-faqs/page-1
+      references: 1
+      part: Benefit amount
+  - key: us-sd/statute/session-laws/306555-2026
+    name: 'South Dakota Legislature: 306555.pdf (Year=2026)'
+    layer: state
+    citation_path: us-sd/statute/session-laws/306555-2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-sd/statute/session-laws/306555-2026/page-1
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-sd/guidance/doe/hb1082-faqs
+    name: 'South Dakota Department of Education: HB1082-FAQs.pdf'
+    layer: state
+    citation_path: us-sd/guidance/doe/hb1082-faqs
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-sd/statute/session-laws/306555-2026
+    name: 'South Dakota Legislature: 306555.pdf (Year=2026)'
+    layer: state
+    citation_path: us-sd/statute/session-laws/306555-2026
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-tn
+  screener: []
+  full: []
+- jurisdiction: us-tx
+  screener:
+  - key: us-tx/guidance/tda/reduced-price-school-meals-now-free
+    name: 'Texas Department of Agriculture: Reduced-Price-School-Meals-Now-Free'
+    layer: state
+    citation_path: us-tx/guidance/tda/reduced-price-school-meals-now-free
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/guidance/tda/reduced-price-school-meals-now-free
+      references: 1
+      part: Benefit amount
+  - key: us-tx/statute/gaa/general-appropriations-act-2024-2025
+    name: 'Texas Legislative Budget Board: General_Appropriations_Act_2024_2025.pdf'
+    layer: state
+    citation_path: us-tx/statute/gaa/general-appropriations-act-2024-2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/statute/gaa/general-appropriations-act-2024-2025/page-1005
+      references: 1
+      part: Benefit amount
+    - path: us-tx/statute/gaa/general-appropriations-act-2024-2025/page-1006
+      references: 1
+      part: Benefit amount
+    - path: us-tx/statute/gaa/general-appropriations-act-2024-2025/page-702
+      references: 1
+      part: Benefit amount
+  - key: us-tx/statute/gaa/general-appropriations-act-2026-2027
+    name: 'Texas Legislative Budget Board: General_Appropriations_Act_2026_2027.pdf'
+    layer: state
+    citation_path: us-tx/statute/gaa/general-appropriations-act-2026-2027
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/statute/gaa/general-appropriations-act-2026-2027/page-729
+      references: 1
+      part: Benefit amount
+    - path: us-tx/statute/gaa/general-appropriations-act-2026-2027/page-730
+      references: 1
+      part: Benefit amount
+  full:
+  - key: us-tx/guidance/tda/reduced-price-school-meals-now-free
+    name: 'Texas Department of Agriculture: Reduced-Price-School-Meals-Now-Free'
+    layer: state
+    citation_path: us-tx/guidance/tda/reduced-price-school-meals-now-free
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/statute/gaa/general-appropriations-act-2024-2025
+    name: 'Texas Legislative Budget Board: General_Appropriations_Act_2024_2025.pdf'
+    layer: state
+    citation_path: us-tx/statute/gaa/general-appropriations-act-2024-2025
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/statute/gaa/general-appropriations-act-2026-2027
+    name: 'Texas Legislative Budget Board: General_Appropriations_Act_2026_2027.pdf'
+    layer: state
+    citation_path: us-tx/statute/gaa/general-appropriations-act-2026-2027
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ut
+  screener:
+  - key: us-ut/statute/legislature/c53f-2-s423-2025070120250507
+    name: 'Utah State Legislature: C53F-2-S423_2025070120250507.html'
+    layer: state
+    citation_path: us-ut/statute/legislature/c53f-2-s423-2025070120250507
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ut/statute/legislature/c53f-2-s423-2025070120250507
+      references: 1
+      part: Benefit amount
+  - key: us-ut/statute/legislature/hb0100
+    name: 'Utah State Legislature: HB0100.pdf'
+    layer: state
+    citation_path: us-ut/statute/legislature/hb0100
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ut/statute/legislature/hb0100/page-1
+      references: 1
+      part: Benefit amount
+    - path: us-ut/statute/legislature/hb0100/page-2
+      references: 1
+      part: Benefit amount
+    - path: us-ut/statute/legislature/hb0100/page-3
+      references: 1
+      part: Benefit amount
+  - key: us-ut/statute/legislature/sb0002
+    name: 'Utah State Legislature: SB0002.pdf'
+    layer: state
+    citation_path: us-ut/statute/legislature/sb0002
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ut/statute/legislature/sb0002/page-33
+      references: 1
+      part: Benefit amount
+    - path: us-ut/statute/legislature/sb0002/page-34
+      references: 1
+      part: Benefit amount
+  - key: us-ut/statute/legislature/sb0003
+    name: 'Utah State Legislature: SB0003.pdf'
+    layer: state
+    citation_path: us-ut/statute/legislature/sb0003
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  full:
+  - key: us-ut/statute/legislature/c53f-2-s423-2025070120250507
+    name: 'Utah State Legislature: C53F-2-S423_2025070120250507.html'
+    layer: state
+    citation_path: us-ut/statute/legislature/c53f-2-s423-2025070120250507
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ut/statute/legislature/hb0100
+    name: 'Utah State Legislature: HB0100.pdf'
+    layer: state
+    citation_path: us-ut/statute/legislature/hb0100
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ut/statute/legislature/sb0002
+    name: 'Utah State Legislature: SB0002.pdf'
+    layer: state
+    citation_path: us-ut/statute/legislature/sb0002
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-vt
+  screener:
+  - key: us-vt/statute/legislature/2010-act087
+    name: 'Vermont General Assembly: ACT087 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2010-act087
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-vt/statute/legislature/2010-act087/page-4
+      references: 1
+      part: Benefit amount
+    - path: us-vt/statute/legislature/2010-act087/page-5
+      references: 1
+      part: Benefit amount
+    - path: us-vt/statute/legislature/2010-act087/page-6
+      references: 1
+      part: Benefit amount
+  - key: us-vt/statute/legislature/2014-act050
+    name: 'Vermont General Assembly: ACT050 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2014-act050
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-vt/statute/legislature/2014-act050/page-201
+      references: 1
+      part: Benefit amount
+    - path: us-vt/statute/legislature/2014-act050/page-208
+      references: 1
+      part: Benefit amount
+    - path: us-vt/statute/legislature/2014-act050/page-209
+      references: 1
+      part: Benefit amount
+  - key: us-vt/statute/legislature/2022-act151
+    name: 'Vermont General Assembly: ACT151 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2022-act151
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-vt/statute/legislature/2022-act151/page-3
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2022-act151/page-6
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2022-act151/page-7
+      references: 1
+      part: Household and eligibility
+  - key: us-vt/statute/legislature/2024-act064
+    name: 'Vermont General Assembly: ACT064 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2024-act064
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-vt/statute/legislature/2024-act064/page-10
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-16
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-4
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-5
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-6
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-7
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-8
+      references: 1
+      part: Household and eligibility
+    - path: us-vt/statute/legislature/2024-act064/page-9
+      references: 1
+      part: Household and eligibility
+  - key: us-vt/statute/legislature/title-01-chapter-003-section-00212
+    name: 'Vermont General Assembly: 00212'
+    layer: state
+    citation_path: us-vt/statute/legislature/title-01-chapter-003-section-00212
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-vt/statute/legislature/title-01-chapter-003-section-00212
+      references: 1
+      part: Benefit amount
+  - key: us-vt/statute/legislature/title-16-chapter-027-section-01264
+    name: 'Vermont General Assembly: 01264'
+    layer: state
+    citation_path: us-vt/statute/legislature/title-16-chapter-027-section-01264
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-vt/statute/legislature/title-16-chapter-027-section-01264
+      references: 1
+      part: Benefit amount
+  - key: us-vt/statute/legislature/title-16-chapter-133-section-04017
+    name: 'Vermont General Assembly: 04017'
+    layer: state
+    citation_path: us-vt/statute/legislature/title-16-chapter-133-section-04017
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-vt/statute/legislature/title-16-chapter-133-section-04017
+      references: 1
+      part: Other
+  full:
+  - key: us-vt/statute/legislature/2010-act087
+    name: 'Vermont General Assembly: ACT087 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2010-act087
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-vt/statute/legislature/2014-act050
+    name: 'Vermont General Assembly: ACT050 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2014-act050
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-vt/statute/legislature/2022-act151
+    name: 'Vermont General Assembly: ACT151 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2022-act151
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-vt/statute/legislature/2024-act064
+    name: 'Vermont General Assembly: ACT064 As Enacted.pdf'
+    layer: state
+    citation_path: us-vt/statute/legislature/2024-act064
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-vt/statute/legislature/title-01-chapter-003-section-00212
+    name: 'Vermont General Assembly: 00212'
+    layer: state
+    citation_path: us-vt/statute/legislature/title-01-chapter-003-section-00212
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-vt/statute/legislature/title-16-chapter-027-section-01264
+    name: 'Vermont General Assembly: 01264'
+    layer: state
+    citation_path: us-vt/statute/legislature/title-16-chapter-027-section-01264
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-vt/statute/legislature/title-16-chapter-133-section-04017
+    name: 'Vermont General Assembly: 04017'
+    layer: state
+    citation_path: us-vt/statute/legislature/title-16-chapter-133-section-04017
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-va
+  screener: []
+  full: []
+- jurisdiction: us-wa
+  screener:
+  - key: https://app.leg.wa.gov/RCW/default.aspx?cite=28A.235.160
+    name: app.leg.wa.gov/RCW/default.aspx
+    layer: state
+    citation_path: null
+    source_url: https://app.leg.wa.gov/RCW/default.aspx?cite=28A.235.160
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+  - key: us-wa/statute/session-laws/2006
+    name: us-wa/statute/session-laws/2006
+    layer: state
+    citation_path: us-wa/statute/session-laws/2006
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-wa/statute/session-laws/2006/sb-6386/page-212
+      references: 1
+      part: Benefit amount
+  - key: us-wa/statute/session-laws/2017
+    name: us-wa/statute/session-laws/2017
+    layer: state
+    citation_path: us-wa/statute/session-laws/2017
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-wa/statute/session-laws/2017/sb-5883/page-211
+      references: 1
+      part: Benefit amount
+    - path: us-wa/statute/session-laws/2017/sb-5883/page-212
+      references: 1
+      part: Benefit amount
+  - key: us-wa/statute/session-laws/2021
+    name: us-wa/statute/session-laws/2021
+    layer: state
+    citation_path: us-wa/statute/session-laws/2021
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-wa/statute/session-laws/2021/sb-5092/page-396
+      references: 1
+      part: Benefit amount
+    - path: us-wa/statute/session-laws/2021/sb-5092/page-997
+      references: 1
+      part: Benefit amount
+  - key: us-wa/statute/session-laws/2025
+    name: us-wa/statute/session-laws/2025
+    layer: state
+    citation_path: us-wa/statute/session-laws/2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-wa/statute/session-laws/2025/sb-5167/page-1233
+      references: 1
+      part: Benefit amount
+    - path: us-wa/statute/session-laws/2025/sb-5167/page-372
+      references: 1
+      part: Benefit amount
+    - path: us-wa/statute/session-laws/2025/sb-5167/page-373
+      references: 1
+      part: Benefit amount
+  - key: us-wa/statute/session-laws/2026
+    name: us-wa/statute/session-laws/2026
+    layer: state
+    citation_path: us-wa/statute/session-laws/2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-wa/statute/session-laws/2026/sb-5998/page-453
+      references: 1
+      part: Benefit amount
+  full:
+  - key: https://app.leg.wa.gov/RCW/default.aspx?cite=28A.235.160
+    name: app.leg.wa.gov/RCW/default.aspx
+    layer: state
+    citation_path: null
+    source_url: https://app.leg.wa.gov/RCW/default.aspx?cite=28A.235.160
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-wa/statute/session-laws/2006
+    name: us-wa/statute/session-laws/2006
+    layer: state
+    citation_path: us-wa/statute/session-laws/2006
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-wa/statute/session-laws/2017
+    name: us-wa/statute/session-laws/2017
+    layer: state
+    citation_path: us-wa/statute/session-laws/2017
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-wa/statute/session-laws/2021
+    name: us-wa/statute/session-laws/2021
+    layer: state
+    citation_path: us-wa/statute/session-laws/2021
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-wa/statute/session-laws/2025
+    name: us-wa/statute/session-laws/2025
+    layer: state
+    citation_path: us-wa/statute/session-laws/2025
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-wa/statute/session-laws/2026
+    name: us-wa/statute/session-laws/2026
+    layer: state
+    citation_path: us-wa/statute/session-laws/2026
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-wv
+  screener: []
+  full: []
+- jurisdiction: us-wi
+  screener: []
+  full: []
+- jurisdiction: us-wy
+  screener: []
+  full: []

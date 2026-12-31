@@ -159,6 +159,30 @@ reference_units:
   # Minnesota Laws 2015, 1st Spec. Sess., ch. 1: article 6 (unemployment insurance) section 1 is block-168 (Minn. Stat. 268.035, subd. 4, benefit year).
   "https://www.revisor.mn.gov/laws/2015/1/1/laws.2.2.0":
     - us-mn/statute/session-laws/2015-1ss/ch-1/block-168
+  # Minnesota Laws 2014, chapter 312 (an education omnibus law of 1,100 blocks): PE cites
+  # article 19, sections 1-4 (school lunch aid and its no-fee rule, school breakfast
+  # reimbursement and its no-fee rule, and the lunch and breakfast appropriations), which are
+  # blocks 643-650 with their effective-date blocks (checked against the corpus text).
+  # US Code sections linked on uscode.house.gov with the subsection in the fragment
+  # (#b-12-A is (b)(12)(A)); the address join cites the whole section, so the units
+  # are the subsection each link names.
+  "https://uscode.house.gov/us/usc/119-124/t42/s1758/#b-12-A":
+    - us/statute/42/1758/b/12/A
+  "https://uscode.house.gov/us/usc/t42/s1758/#b-1-A":
+    - us/statute/42/1758/b/1/A
+  "https://uscode.house.gov/us/usc/t42/s1773/#e-1-A":
+    - us/statute/42/1773/e/1/A
+  "https://uscode.house.gov/us/usc/t47/s1752/#a-6-B":
+    - us/statute/47/1752/a/6/B
+  "https://www.revisor.mn.gov/laws/2014/0/Session+Law/Chapter/312/":
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-643
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-644
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-645
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-646
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-647
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-648
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-649
+    - us-mn/statute/revisor/2014-0-session-law-chapter-312/block-650
   # D.C. Law 21-160 (Fiscal Year 2017 Budget Support Act): subtitle L, Unemployment Benefits Modernization (secs. 2111-2113), is block-29.
   "https://code.dccouncil.gov/us/dc/council/laws/21-160":
     - us-dc/statute/session-laws/law-21-160/block-29
