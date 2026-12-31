@@ -1202,13 +1202,13 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "166312d8be6c94371cf75ee1a8bc025481843a86",
+    "commit": "b5df80f577f9feb738a7be90a27db2c3123e4a48",
     "dirty_tracked": false,
     "root": "."
   },
   "axiom_corpus_version": "0.1.0",
   "command": {
-    "text": "uv run python -m scripts.repro.us_pa_snap_page_dates"
+    "text": "python -m scripts.repro.us_pa_snap_page_dates"
   },
   "coverage": {
     "complete": true,
@@ -1219,14 +1219,14 @@
     "source_count": 1055
   },
   "document_class": "manual",
-  "generated_at": "2026-12-30T16:54:30.839193+00:00",
+  "generated_at": "2026-12-31T16:08:49.181903+00:00",
   "jurisdiction": "us-pa",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "nRPd+q2E3FjMSVZ1WFvwLVrwgo0URp2VYPkdw2jGVUEqYeTP/g7xGrE4YnWEpZEW9bybnUFgU33ME+TnC0gjAw=="
+    "value": "/8JOC6/Jar2GWysKHOiKS/sM+TvvUF521auW29/Kp/WIy3GpiWMWf7bHYVxM8dYUIUjRpeBoTi5hCPGAdzKsBQ=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-07-21-pa-snap-handbook-r2026-12-30-page-dates"
