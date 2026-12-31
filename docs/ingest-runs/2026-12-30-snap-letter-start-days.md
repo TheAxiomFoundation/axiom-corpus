@@ -1,0 +1,39 @@
+# Printed start days on six pages of SNAP letters
+
+Built 2026-12-30 with `python -m scripts.repro.snap_letter_start_days`.
+
+## Why
+
+These pages carry the date of the letter as `expression_date`. That date says when the letter was sent, not from when its rule
+counts, so no rule could be encoded from them. The pages print a start day in words.
+
+## Result
+
+| Page | Start day | Printed words |
+| --- | --- | --- |
+| California ACL 24-59, page 3 | 2024-10-01 | "will take effect October 1, 2024" |
+| California ACL 25-92, page 7 | 2026-04-01 | "Effective April 1, 2026, at application" and "at recertification" |
+| California ACL 25-93, page 3 | 2026-06-01 | "is effective June 1, 2026" |
+| North Carolina letter 6-2005, page 1 | 2005-07-01 | "EFFECTIVE: July 1, 2005" |
+| North Carolina letter 6-2005, page 2 | 2005-07-01 | "on or after July 1, 2005" |
+| USDA memo on section 4004, page 2 | 2018-12-20 | "enacted (December 20, 2018)" |
+
+Three successor scopes hold them, with 68, 3 and 43 rows. Only `effective_date` and `effective_basis` of the six rows are new;
+`effective_basis` also says what the day doesn't cover. A release takes each successor in place of its predecessor, never both.
+
+## Pages that get no day
+
+- `us-ca/guidance/cdss/acl-2025-25-79/page-5` prints only the period that the State asked for.
+- `us-ca/guidance/cdss/acl-2025-25-79/page-6` and `us-ca/guidance/cdss/acl-2026-26-15/page-6` print November 1, 2025 as the start
+  and October 31, 2026 as the end. The waivers have ended, and no field of the row states an end.
+- Both pages of USDA's memo of February 26, 2026 print no start day; its table holds only the days on which waivers end.
+
+## Checks
+
+- Two readers read the eleven pages apart from each other and found the same days and the same five pages without one.
+- No landed rule cites one of the eleven pages.
+
+## Limits
+
+- The stored text was read, not the publishers' current pages. A later letter can have replaced one of these; the North Carolina
+  letter is from 2005.
