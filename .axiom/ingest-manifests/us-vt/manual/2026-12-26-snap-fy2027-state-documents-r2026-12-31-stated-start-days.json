@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "5a4a069890a19addea3d6b3902e19c44df6920de3aff96ee6ceaa9f8468b1045"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "d9dcc0ffbe8ec6451293128983f888dbd90fa4128ecb66ca497490069d85cc03"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "31bfb7b98846404ba5f20fa815a0254419bf1d892073503bcc90301f43d21944"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.html",
+      "sha256": "1afa0b0345be01045af0093e45cf8b66d051a1144dcf5f745bb9b56db63de7dd"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.html",
+      "sha256": "f08744ef8a189534f739c915292288f4a60e59fa7a79ec0b7b87ea25efd1ea06"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/vt-dcf-3squaresvt-018-1700-deductions--edition-2025-10.json",
+      "sha256": "4ae4f7085c5c1ba42c97287c618f291811a08a46267a330cd6df22ff7025c98c"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/vt-dcf-3squaresvt-026-2500-benefits--edition-2025-11.json",
+      "sha256": "e97a8dbb38b5121ca4d12799ccae1bcec73ffb5e02ee6560f3cd8277fb38f33e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6733262e843936b88092cf3ea99af8d9754e5153",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 52,
+    "missing_count": 0,
+    "provision_count": 52,
+    "source_count": 52
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-31T21:37:11.603957+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HNjHtR0IX1QF/zPCX38bALf4mEF5zGX4X93jP+O6+7saYgW2dR3rkM+zLTK+B4+DInlxU86x94Ic5gWnX/xMCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days"
+}

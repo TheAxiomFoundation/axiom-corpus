@@ -1,0 +1,85 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "a735083d7ca30402b7fab3bcc839d4cac9a7926b86fa0924df6f7d73ba16139f"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "8cf8c96d8a70d93c59c4c7a4f9443538eea0f7285b95261dd16ea2b5350e289e"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "7d2cbc02e3ece5f6863191cda572591c2ecef80a488ab71b2c47c2ee433b788b"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10.pdf",
+      "sha256": "5fda652c9bf9c678ecbaf0d9ce42a2ff06fa8844498b08d652929a5ba7fb9cb0"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wv-bfa-income-maintenance-manual-1-4-17-c--edition-2021-06.json",
+      "sha256": "155b3022e69d56a0fe394c11ed1fcbd915624c598979f38bff3108dbc67afefd"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wv-bfa-income-maintenance-manual-4-4-2-c--edition-2026-11.json",
+      "sha256": "b5826789995dae54d7cae2a0805f7f43fdda2b97e78033dd8568da171a5ef2fe"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wv-bfa-income-maintenance-manual-4-4-3--edition-2026-10.json",
+      "sha256": "fe5a698fe14fe221ac29c4562b34fc2adad8db0eb2289c0232a9ca5c7c9f35ec"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wv-bfa-income-maintenance-manual-chapter-4-appendix-a--edition-2026-10.json",
+      "sha256": "b1cb85d0656d0f548d09d2716418afb0ac57cf418dd6783bc646c35d0ac12ff8"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wv-bfa-income-maintenance-manual-chapter-4-appendix-b--edition-2026-10.json",
+      "sha256": "13dd063aa8738e2ed090171fd34854117b9044a6a24a1828b1beacb7ffebf332"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6733262e843936b88092cf3ea99af8d9754e5153",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 20,
+    "missing_count": 0,
+    "provision_count": 20,
+    "source_count": 20
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-31T21:36:39.058928+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6kDtzSrKI2tyVOgB3RLezsfp5ObfrqPXCjOtnrJvUyCelGzW8BMgGmYnZTo49lxPScp6ZvBb77rbtibWsPXQAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days"
+}

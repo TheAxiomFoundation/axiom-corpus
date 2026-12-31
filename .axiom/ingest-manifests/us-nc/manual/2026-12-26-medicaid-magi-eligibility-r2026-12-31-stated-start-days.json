@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days.json",
+      "sha256": "62e170434fa1f0dab1c27a6867348d36a8f72cffcd8b11cae880d4c15f0ccc60"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days.json",
+      "sha256": "20f0f3e1929a81e2839369310ffa10354e8744d598def13307dba545feb6961d"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "bd5bc2a58b5097826177c72fa8f0378af27dd591c89081717b6318b00b56932e"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/official-documents/us-nc-medicaid-ma-3235--edition-2018-12.pdf",
+      "sha256": "c74ab7569aadf25105aab8afb862fffd03fe797b94c07ef2147c12d295208820"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/official-documents/us-nc-medicaid-ma-3236--edition-2023-12.pdf",
+      "sha256": "1d3f44cd6676c385cd9223f81feff7bbaddf364ecfec5da63c6d2f6053d38513"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/official-documents/us-nc-medicaid-ma-3240--edition-2026-01.pdf",
+      "sha256": "f34ce96a660b14471b54431bb140ab54b71d5426bcc58356802f1aca2ab482d6"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/official-documents/us-nc-medicaid-ma-3306--edition-2023-01.pdf",
+      "sha256": "4c5650fa2696bf45de11888c94a0fea761e22e2954fa3ece51c17fdd1f5fe0dc"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/provenance/us-nc-medicaid-ma-3235--edition-2018-12.json",
+      "sha256": "9889a6a7f79a9175d9fdd75607c02678527e540beac079fe3177f20ad6cbae4c"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/provenance/us-nc-medicaid-ma-3236--edition-2023-12.json",
+      "sha256": "e09b9395110a463c7ed3e89112529102c66f0908d18742836b63fef20876d232"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/provenance/us-nc-medicaid-ma-3240--edition-2026-01.json",
+      "sha256": "6d9cfc627044a71931d1c54ab6b543871ec8bbe35200d0c1040dfdfff4011bab"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days/provenance/us-nc-medicaid-ma-3306--edition-2023-01.json",
+      "sha256": "f67a0d5de0353bee895bee55c358ec20b7d4909368e9c92b9be4d6eb557e7577"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6733262e843936b88092cf3ea99af8d9754e5153",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 28,
+    "missing_count": 0,
+    "provision_count": 28,
+    "source_count": 28
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-31T21:37:01.215675+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3F1z74Od4tg2c0qJak1glHpMK266xCYmAE3E7/rwMlypSfiqVkFbAYMVs6pcVQ71ulmKKqLv9QJkRBLtTRTRBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-medicaid-magi-eligibility-r2026-12-31-stated-start-days"
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days.json",
+      "sha256": "79b55d23107f3fbdc2b738343dd887979c2de2a202c4749ec9fac0a4d9ce3558"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days.json",
+      "sha256": "82efb0ca4412861f7b60fefaec6e568426cf64c21241bd21ad7be6059eeb29d3"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "39ea3890c99633e73b07cd94d6dc4b262745d0c209b04a95e11551c32195c8be"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days/official-documents/nc-dhhs-fns-220--sections-2026-10.pdf",
+      "sha256": "835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days/provenance/nc-dhhs-fns-220--sections-2026-10.json",
+      "sha256": "134f21574324b8056406110fa5b182c597260c2d5f443aebe4cbae477730dcbb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6733262e843936b88092cf3ea99af8d9754e5153",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-31T21:36:30.875254+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "L9zANT7PO7zaBvWVB3/0bZ94D0Hm/cydxamzenuqrr9Jg8Kmg4qASJO5HbiJpJW1IFr1f8+poChN7EofSIM3Bg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-fns-220-sections-r2026-12-31-stated-start-days"
+}

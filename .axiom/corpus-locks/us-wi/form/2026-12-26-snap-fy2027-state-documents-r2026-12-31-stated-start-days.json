@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "form",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/form/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "c1cfa3305b6e536a009c4814a13807a59f74fc361783ab86144512b9beef3bc8", "size": 432},
+    {"path": "data/corpus/inventory/us-wi/form/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "75d7848e91a6cabf6d2506eb200e1ddd3eeadd9d29ad352ccf8d5fb974194344", "size": 17785},
+    {"path": "data/corpus/provisions/us-wi/form/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl", "sha256": "b84c0b8226128e6ef2ab8dee0e28b06ac5dbd5c8366bd786ab7462158767638c", "size": 23426},
+    {"path": "data/corpus/sources/us-wi/form/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-wi-dhs-f-16033-2023-10.pdf", "sha256": "a237e9b2c62707bf82b07ec640608d7b442581d1428a08f99ad3e0d53722fedb", "size": 875702},
+    {"path": "data/corpus/sources/us-wi/form/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-wi-dhs-f-16033-2023-10.json", "sha256": "0e37061051db49ea0f752419762556edd9d2adf2b658b5357afa16d0b499cb4d", "size": 497}
+  ]
+}

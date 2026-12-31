@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days.json",
+      "sha256": "8d73bd86cc0b5ff301087eefd82c5606cb76a866a7342b12e944b5f9b435b7d9"
+    },
+    {
+      "path": "data/corpus/inventory/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days.json",
+      "sha256": "c3000feeb9558c540b2c3362caa56e3be06c5f748652bddbe432cdcd32d6f644"
+    },
+    {
+      "path": "data/corpus/provisions/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "069fba0e9808776b8bae0d8dbda429a12596fe04e65d6b7a2b2515a28568984d"
+    },
+    {
+      "path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days/official-documents/or-puc-order-26-107.pdf",
+      "sha256": "99f86538bf28e243e907852b82d4e915f1f603ca6b6b9d814263e90f59f18759"
+    },
+    {
+      "path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days/provenance/or-puc-order-26-107.json",
+      "sha256": "0a0cc07cf76685c5772193d923d3ac20686215cd165870f68e888234904167ac"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6733262e843936b88092cf3ea99af8d9754e5153",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-31T21:36:43.214335+00:00",
+  "jurisdiction": "us-or",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "VQmtp6QGpgXP6FukLfwqFxEp3px+oFK5U9aSEHciGe6t4ag5sFGoMXGExvvLn2z9V05quz0zCvs/gAistNRXDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days"
+}

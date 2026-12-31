@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-in",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "7b0161cf235b22320314ec2c33bf44d5b6487c7a9f37d482d8144e25aa04015f", "size": 440},
+    {"path": "data/corpus/inventory/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "85a960d195a6b8fbf6f26ecc2d567dee6dbb509d112030bb15302166760af5dc", "size": 472174},
+    {"path": "data/corpus/provisions/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl", "sha256": "1696e6e3daf8b65d8b6391ad2f44dc8d54b532bf351484d0128733531b38025a", "size": 630442},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.pdf", "sha256": "f6d45f71c86bf7436488ae3db572c8c06bb7e407203e6d23625dbff8d43c3737", "size": 718657},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.pdf", "sha256": "bd0388fae47b5acaf03df89010d04865b5ddb73be39cf7d1a30d223a4b0dddb5", "size": 1972837},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-in-dfr-snap-tanf-program-policy-manual-chapters-3000--edition-2026-10.json", "sha256": "f661d3497e3e587268aa68a886ffe4b3fca37a4bd913d740389392d62a3c22f7", "size": 433},
+    {"path": "data/corpus/sources/us-in/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-in-dfr-snap-tanf-program-policy-manual-chapters-3400--edition-2026-10.json", "sha256": "e7bee59696be8c2883cec54252120966e6cd72fb996d1662b39d65584293d5b6", "size": 434}
+  ]
+}

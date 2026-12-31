@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "f644231280ee43055e085978225e8bec4b1f04553324daaaf8c5236b850f24b6"
+    },
+    {
+      "path": "data/corpus/inventory/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "32a2f2c2f143d6fdc8b2af6e2e2541bd434b9842e24d1789d925a4d6383e2706"
+    },
+    {
+      "path": "data/corpus/provisions/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "b03b69e329ca2fc44bbda3a992fda0e268f8d713f968b8111d3a1ef7265952b3"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations.html",
+      "sha256": "108393c7b7535e9ee556142f0d5704a1af9fc799a3a0e1ffcf69e7ecfe6093aa"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap.html",
+      "sha256": "61f5dfe6b186a4f4364d332dffd8aca56fba1641b5781aa5e5f983c227540804"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10.html",
+      "sha256": "18c384d6f22d86749f456a601b744e2e981389f92759eb85d16624a4379f163b"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wy-dfs-snap-power-1100-snap-income-eligibility-tests-computations.json",
+      "sha256": "8bee527a65ac501bdd742a98fe5cc2ed748879729d088378e15ea5e4d5d95400"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wy-dfs-snap-power-907-allowable-expenses-deductions-for-snap.json",
+      "sha256": "71cca6811f82e7ffbc6cc4aab7aafb0c2ac5a9499b00e0c9e09b0785b1a28857"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wy-dfs-snap-power-table-i-snap-income-limits--edition-2026-10.json",
+      "sha256": "7749372a43ebdd2b2710994f3d21a703f3981374ee9ad8d0703e2b9c72bae730"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6733262e843936b88092cf3ea99af8d9754e5153",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-31T21:36:50.622742+00:00",
+  "jurisdiction": "us-wy",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "XTZiwnKUkGZjQc5K7jR7YSiwhffDlAMhcOzGMjAm7AeL8KOFSB6NXIaAeW+lr46cM7fjydHO9amlr0blrkEKCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days"
+}
