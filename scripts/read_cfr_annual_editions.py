@@ -7,10 +7,12 @@ Run from the repository root:
 
 govinfo publishes each annual edition as one XML file per section; the volumes of titles 1 to 16 are
 revised as of January 1. A row's words stand in an edition when the section of that edition prints
-them (letters and digits compared) together with the text of each paragraph above the row. The script
-takes out what is not text of the law on January 1: the notes on later effective days, which print
-words before they count, the source citation and the editorial note. It keeps each page in memory only and writes its
-URL, size and digest, and for each row the first year of the unbroken run up to the newest edition.
+them (letters and digits compared) together with the text of each paragraph above the row. Each of
+these texts must also start and end where the edition starts a paragraph or prints a label: words that
+were struck from the end of a paragraph leave the rest of it a match. The script takes out what is not
+text of the law on January 1: the notes on later effective days, which print words before they count,
+the source citation and the editorial note. It keeps each page in memory only and writes its URL, size
+and digest, and for each row the first year of the unbroken run up to the newest edition.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 AGENT = {"User-Agent": "axiom-corpus-text-check/1.0"}
 NOT_THE_TEXT = frozenset({"EFFDNOT", "EFFDNOTP", "CITA", "EDNOTE"})
@@ -34,6 +36,30 @@ EDITORIAL_NOTE = re.compile(
     r"\s*(?:Editorial Note:?\s*)?For Federal Register citations affecting §.*\Z", re.S
 )
 SHORT = 60
+INLINE = frozenset({"E", "I", "SU", "FR", "AC", "FTREF", "PRTPAGE"})
+LABEL = re.compile(r"\(\s*[A-Za-z0-9]{1,5}\s*\)")
+
+
+class Piece(NamedTuple):
+    """Letters that an edition must print; the first ``borrowed`` ones only say where."""
+
+    text: str
+    borrowed: int = 0
+
+
+class Edition(NamedTuple):
+    """The letters of a section page, and the places where a paragraph or a label starts or a text ends."""
+
+    text: str
+    breaks: frozenset[int]
+
+    def prints(self, piece: Piece) -> bool:
+        at = self.text.find(piece.text)
+        while at >= 0:
+            if {at + piece.borrowed, at + len(piece.text)} <= self.breaks:
+                return True
+            at = self.text.find(piece.text, at + 1)
+        return False
 
 
 def letters(text: str) -> str:
@@ -41,37 +67,40 @@ def letters(text: str) -> str:
     return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", text))
 
 
-def edition_text(xml: bytes) -> str:
-    """The letters and digits of a section page, without the parts that are not its text."""
-    root = ET.fromstring(xml)
-    for parent in list(root.iter()):
-        previous = None
-        for child in list(parent):
-            if child.tag in NOT_THE_TEXT:
-                if child.tail and previous is not None:
-                    previous.tail = (previous.tail or "") + child.tail
-                elif child.tail:
-                    parent.text = (parent.text or "") + child.tail
-                parent.remove(child)
-            else:
-                previous = child
-    return letters(" ".join(root.itertext()))
+def _marked(element: ET.Element) -> str:
+    """The text of an element with a mark at each edge of a block; notes and citations are left out."""
+    if element.tag in NOT_THE_TEXT:
+        return "\0"
+    edge = "" if element.tag in INLINE else "\0"
+    parts = [edge, element.text or ""]
+    for child in element:
+        parts += [_marked(child), child.tail or ""]
+    return "".join([*parts, edge])
 
 
-def _piece(body: str, start: int, end: int) -> str:
+def edition(xml: bytes) -> Edition:
+    """What a section page prints, without its header and the parts that are not its text."""
+    (section,) = ET.fromstring(xml).iter("SECTION")
+    text, breaks = "", {0}
+    for part in LABEL.sub(lambda m: "\0" + m[0], _marked(section)).split("\0"):
+        text += letters(part)
+        breaks.add(len(text))
+    return Edition(text, frozenset(breaks))
+
+
+def _piece(body: str, start: int, end: int) -> Piece:
     """The letters of a span; a short span takes the letters before it, so that it can't match elsewhere."""
     piece = letters(EDITORIAL_NOTE.sub("", body[start:end]))
-    if piece and len(piece) < SHORT:
-        return letters(body[:start])[-SHORT:] + piece
-    return piece
+    before = letters(body[:start])[-SHORT:] if piece and len(piece) < SHORT else ""
+    return Piece(before + piece, len(before))
 
 
-def pieces(row: Mapping[str, Any], rows: Mapping[str, Mapping[str, Any]]) -> tuple[str, ...]:
+def pieces(row: Mapping[str, Any], rows: Mapping[str, Mapping[str, Any]]) -> tuple[Piece, ...]:
     """What an edition must print: the row, and the text of each paragraph above it."""
     metadata = row["metadata"]
     frontier = metadata.get("assertion_frontier")
     if frontier is None:
-        return (letters(EDITORIAL_NOTE.sub("", row["body"])),)
+        return (Piece(letters(EDITORIAL_NOTE.sub("", row["body"]))),)
     body, start = rows[frontier]["body"], metadata["char_start"]
     if body[start : metadata["char_end"]] != row["body"]:
         raise ValueError(f"the row isn't the span it states: {row['citation_path']}")
@@ -86,14 +115,14 @@ def pieces(row: Mapping[str, Any], rows: Mapping[str, Mapping[str, Any]]) -> tup
         if r["metadata"].get("assertion_frontier") == frontier
     ]
     spans.append((0, min(children)))
-    return tuple(p for p in dict.fromkeys(_piece(body, *span) for span in spans) if p)
+    return tuple(p for p in dict.fromkeys(_piece(body, *span) for span in spans) if p.text)
 
 
-def first_year(wanted: Iterable[str], editions: Mapping[int, str]) -> int | None:
+def first_year(wanted: Iterable[Piece], editions: Mapping[int, Edition]) -> int | None:
     """The first year of the unbroken run of editions, up to the newest, that print every piece."""
     needed, found = tuple(wanted), None
     for year in sorted(editions, reverse=True):
-        if not all(piece in editions[year] for piece in needed):
+        if not all(editions[year].prints(piece) for piece in needed):
             break
         found = year
     return found
@@ -137,7 +166,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             name = f"CFR-{year}-title{args.title}-vol{args.volume}"
             url = f"https://www.govinfo.gov/content/pkg/{name}/xml/{name}-sec{args.part}-{section}.xml"
             xml = read(url)
-            editions[year] = edition_text(xml)
+            editions[year] = edition(xml)
             pages.append(
                 {
                     "year": year,
