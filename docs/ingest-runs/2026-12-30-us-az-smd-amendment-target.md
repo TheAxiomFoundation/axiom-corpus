@@ -1,5 +1,9 @@
 # The manual row that Arizona's October 2026 medical deduction replaces
 
+**Status, December 31, 2026: unused, refused form.** The set was never built, signed or uploaded, and this branch has no pull request. In a carry run over all signed files, a target on the old page's `block-2` refused 9 signed files of that page (`block-3`, `-4`, `-5`, `-7` to `-12`).
+
+**Decision:** the amendment binding for the Arizona medical rows is dropped, not postponed: the October edition's `block-3` is encoded as its own file, and the row's metadata quotes the State's notice. No row of the October edition gets a binding after a file of that edition is signed, unless a carry run proves 0 refusals first.
+
 Built with `python -m scripts.repro.us_az_smd_amendment_target`.
 
 ## Why
