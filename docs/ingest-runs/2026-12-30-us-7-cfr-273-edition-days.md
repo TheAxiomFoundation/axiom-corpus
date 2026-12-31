@@ -60,7 +60,7 @@ found none.
 - 273.1, 273.11, 273.12, 273.13, 273.21, 273.23 and 273.28 print no list of amendments, so these pages don't prove the
   legal day of a change.
 - The script doesn't see a struck last item, or a struck paragraph or table cell without a label. A separate review listed
-  what follows each row in every edition of its run and found no such case. For lead-ins it read the older pages of
+  what follows each row in every edition of its run and found no such case. For lead-ins it read the 2017 pages of
   273.12, 273.13, 273.16 and 273.21 again. It didn't do so for the lead-ins above rows dated 2016 in 273.1, 273.11,
   273.14, 273.15, 273.18 and 273.25.
 - An edition can't show a change that was made and taken back between two January firsts.
