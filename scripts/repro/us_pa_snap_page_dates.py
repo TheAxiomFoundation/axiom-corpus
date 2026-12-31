@@ -73,9 +73,6 @@ READ: dict[str, dict[int, str]] = {
     "503-general-information-503-8-strikes-and-lockouts": {1: "OPS-24-03-01, PFS-22001-503"},
     "504-application-504-1-general-policy": {13: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-2-place-of-application": {7: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
-    "504-application-504-4-application-interview": {
-        6: "OPS-24-03-01, OPS-25-10-05, OPS-26-02-01, OPS-26-06-01"
-    },
     "504-application-504-5-normal-processing": {1: "OPS-24-03-01, OPS-26-02-01"},
     "504-application-504-6-delays-in-processing": {4: "OPS-24-03-01, OPS-26-02-01, PFS-22591-560"},
     "504-application-504-7-denying-an-application": {
@@ -100,7 +97,6 @@ READ: dict[str, dict[int, str]] = {
         1: "OPS-23-08-02, OPS-24-03-01, OPS-24-12-02"
     },
     "510-households-510-1-general-policy": {2: "OPS-24-03-01"},
-    "510-households-510-2-household-members": {5: "OPS-24-03-01, OPS-26-12-01"},
     "511-living-arrangements-511-3-residents-of-boarding-homes": {1: "OPS-24-03-01"},
     "511-living-arrangements-511-5-residents-of-federally-subsidized-housing-for-the-elderly": {
         1: "OPS-24-03-01"
@@ -129,10 +125,9 @@ READ: dict[str, dict[int, str]] = {
 
 # What an encoder must know beside the text of a row in ``READ``.
 CARE: dict[tuple[str, int], str] = {
-    ("504-application-504-4-application-interview", 6): (
-        '"categorically eligible" is not "eligible for SNAP": noncitizens can still be excluded '
-        "(512-1, OPS-25-10-05). Family Works is not public assistance here: OPS-26-06-01 calls it a "
-        "non-assistance category."
+    ("504-application-504-6-delays-in-processing", 4): (
+        '"needed proof" is proof of eligibility: an application without proof of a deduction is '
+        "processed without the deduction (560-1, OPS-26-02-01)."
     ),
     ("504-application-504-7-denying-an-application", 1): (
         '"verification" is proof of eligibility: missing proof of a deduction does not deny the '
@@ -153,6 +148,10 @@ _COST_PROOF = (
     'the row ties proof of shelter or utility costs to doubt ("questionable"), and '
     "OPS-26-02-01 (February 9, 2026) and PFS-22591-560 (September 10, 2026) ask for more."
 )
+_NO_DEDUCTION = (
+    "the row does not say that missing proof of shelter or utility costs only removes the "
+    "deduction (560-1, 571-3, OPS-26-02-01)."
+)
 _HEATING = (
     "OPS-25-10-01 limits the automatic heating allowance for a household with LIHEAP to one with an "
     "elderly or disabled member from October 27, 2025, and the row does not."
@@ -161,6 +160,11 @@ _HEATING = (
 HELD: dict[str, dict[int, str]] = {
     "504-application-504-3-reviews-for-expedited-snap": {
         1: _CLEARINGHOUSE,
+    },
+    "504-application-504-4-application-interview": {
+        6: "OPS-26-03-01 (March 3, 2026) is newer than the page, and nobody has read it for this row. "
+        "The row does not name Family Works; 512-2 and 540-1 treat a household whose members all "
+        "receive it as categorically eligible. 512-1 says who cannot be categorically eligible.",
     },
     "506-expedited-service-506-3-determining-entitlement-to-expedited-service": {
         1: "the row prints an amount, and its line says 2016 beside a rule that began in 2025.",
@@ -173,6 +177,11 @@ HELD: dict[str, dict[int, str]] = {
     },
     "510-households-510-2-household-members": {
         3: _CLEARINGHOUSE,
+        5: _CLEARINGHOUSE,
+    },
+    "514-students-514-2-eligible-students": {
+        1: "the row lets only students of some community colleges go to SNAP KEYS, and OPS-18-03-04 "
+        "(revised December 7, 2026) strikes that limit.",
     },
     "523-residence-523-1-general-policy": {
         1: "PFS-19836-511 gives a person in the Address Confidentiality Program a substitute address "
@@ -182,7 +191,7 @@ HELD: dict[str, dict[int, str]] = {
         2: _COST_PROOF,
     },
     "535-snap-employment-and-training-535-3-county-assistance-office-responsibilities": {
-        1: "OPS-24-12-02 and later letters add duties that the row does not have.",
+        1: "OPS-24-12-02 adds duties that the row does not have.",
     },
     "550-income-550-5-income-excluded-in-computing-eligibility": {
         7: "OPS-25-10-01 counts energy help from a third party as income of a household without an "
@@ -199,11 +208,13 @@ HELD: dict[str, dict[int, str]] = {
         3: _COST_PROOF,
     },
     "571-semi-annual-reporting-sar-571-4-processing-semiannual-reporting-forms": {
-        4: "the row does not say that missing proof of shelter or utility costs only removes the "
-        "deduction (560-1, 571-3, OPS-26-02-01).",
+        4: _NO_DEDUCTION,
     },
     "571-semi-annual-reporting-sar-571-5-reviewing-the-late-incomplete-notice": {
         3: _COST_PROOF,
+    },
+    "571-semi-annual-reporting-sar-571-6-processing-the-late-incomplete-notice": {
+        3: _NO_DEDUCTION,
     },
     "575-certification-periods-575-2-guidelines-for-certification-periods": {
         3: "the row uses a geographic waiver of the work rules, and OPS-26-09-02 (September 30, 2026) "

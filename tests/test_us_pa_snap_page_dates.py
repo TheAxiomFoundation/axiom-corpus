@@ -183,7 +183,7 @@ def test_the_signed_scope_adds_only_the_named_fields() -> None:
         if added:
             dated.add(path)
         assert (START_FIELD in added) == (path in started), path
-    assert (len(after), len(dated), len(started)) == (1055, 643, 28)
+    assert (len(after), len(dated), len(started)) == (1055, 643, 26)
 
 
 def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
@@ -211,7 +211,6 @@ def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
         "503-8/1": "2026-03-11",
         "504-1/13": "2026-01-14",
         "504-2/7": "2026-01-14",
-        "504-4/6": "2026-01-14",
         "504-5/1": "2026-01-14",
         "504-6/4": "2026-01-14",
         "504-7/1": "2026-01-14",
@@ -222,7 +221,6 @@ def test_every_start_day_is_the_first_day_of_the_printed_line() -> None:
         "505-8/1": "2024-05-08",
         "505-9/1": "2024-05-08",
         "510-1/2": "2026-03-12",
-        "510-2/5": "2026-03-12",
         "511-3/1": "2025-09-17",
         "511-5/1": "2025-09-17",
         "511-8/2": "2025-09-17",
@@ -266,8 +264,8 @@ def test_the_reason_of_each_group() -> None:
         else:
             groups[note.split(":")[0] + " " + row["metadata"][WORD_FIELD]] += 1
             assert ("prints an amount" in note) <= ("$" in row["body"]), path
-    assert groups["start"] == 28
-    assert groups["held"] == sum(map(len, HELD.values())) == 21
+    assert groups["start"] == 26
+    assert groups["held"] == sum(map(len, HELD.values())) == 25
 
 
 def test_the_build_gives_the_signed_scope(tmp_path: Path) -> None:
