@@ -12,9 +12,10 @@ repository's Actions variable `AXIOM_CORPUS_INGEST_PUBLIC_KEY`, so the
 authentication-gate tests in `tests/test_state_snap_manual_queue.py` (and
 `guard-ingested`, when the change touches protected corpus artifacts,
 manifest-attested reasoning logs, or the ingest manifests attesting them) fail
-by design, and that is what fails the `test` job. The `FAIL Required test
-coverage` line in the same log is informational, not the failure (a real
-coverage failure prints `ERROR: Coverage failure`). This is the trust boundary
+by design. In CI the jobs behind the required check `test (3.14)` stop before
+that, at "Prefetch and verify the required local Git blobs", which needs the
+same variable. (A real coverage failure shows up in `test (3.14)` itself, as
+`Coverage failure: total of … is less than fail-under`.) This is the trust boundary
 working as intended and does not depend on the author's permissions (#600's
 author already had write access). Never weaken those tests or embed key material
 to get past it (#357 tried a checked-in fallback key and was closed). If you

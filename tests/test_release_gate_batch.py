@@ -6,6 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+import yaml
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
@@ -136,10 +137,17 @@ def test_batch_cli_reports_both_selectors_and_grandfathered_notices(tmp_path, mo
     assert "2 selectors, 1 ok" in output.err
 
 
-def test_content_check_runs_after_pytest_without_background_workers():
-    workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml").read_text()
-    assert "Start the release content baseline check" not in workflow
-    assert workflow.index("pytest -v") < workflow.index(
-        "axiom-corpus-ingest content-check --all --check-baseline"
-    )
-    assert "content-check.rc" not in workflow
+def test_the_required_check_waits_for_the_content_check():
+    path = Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml"
+    jobs = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]
+    command = "axiom-corpus-ingest content-check --all --check-baseline --workers 3"
+    # The whole command of its step: in the foreground, with its own exit code.
+    found = [
+        (name, step.get("if"))
+        for name, job in jobs.items()
+        for step in job["steps"]
+        if step.get("run", "").strip() == command
+    ]
+    # It also runs after an earlier step of its job failed.
+    assert found == [("guards-and-baseline", "${{ !cancelled() }}")]
+    assert "guards-and-baseline" in jobs["test"]["needs"]
