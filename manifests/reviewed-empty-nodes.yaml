@@ -26,6 +26,18 @@ scopes:
       - path: us-ct/manual/dss/snap/toc
         reason: table_of_contents
         note: "Retained JSON contains 277 navigation entries; the manifest deliberately configures segmentation: source_only."
+  - scope: us-ct/manual/2026-07-17-ct-snap-manual-r2026-12-29-page-dates
+    run_note: docs/ingest-runs/2026-12-29-us-vt-ga-ct-manual-page-dates.md
+    nodes:
+      - path: us-ct/manual/dss/snap/deskaidsandexamples
+        reason: index
+        note: "Selected article contains only Desk Aids and Examples links, with no substantive prose."
+      - path: us-ct/manual/dss/snap/examples
+        reason: index
+        note: "Selected article contains six links to separate example topics and no example prose."
+      - path: us-ct/manual/dss/snap/toc
+        reason: table_of_contents
+        note: "Retained JSON contains 277 navigation entries; the manifest deliberately configures segmentation: source_only."
   - scope: us-il/manual/2026-05-27-il-cash-snap-medical-manual-r2026-07-15-self-contained
     run_note: docs/ingest-runs/2026-10-13-hollow-document-root-audit.md
     nodes:

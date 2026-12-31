@@ -60,6 +60,7 @@ def write_successor(
     find_dates: Callable[[list[dict[str, Any]]], dict[str, dict[str, str]]],
     replaces: Collection[str] = (),
     renames: Mapping[str, str] | None = None,
+    find_undated: Callable[[list[dict[str, Any]]], Collection[str]] = lambda _: (),
 ) -> dict[str, int]:
     """Write scope ``new`` beside ``old``; return the number of dated rows per day.
 
@@ -67,6 +68,8 @@ def write_successor(
     :func:`date_fields` for each citation path that gets a date. ``replaces`` names the
     fields that the rows of ``old`` have already, with the date of the whole document.
     ``renames`` gives a new name to a field of the dated rows; its value stays.
+    ``find_undated`` reads the same rows and returns the citation paths that lose the date
+    of an earlier successor; they get the ``expression_date`` of the row above them back.
     """
     jurisdiction, document_class = scope.split("/")
     outputs = {
@@ -100,6 +103,12 @@ def write_successor(
     )
     dates = find_dates(original)
     _require(paths.keys() >= dates.keys(), "a date for a row that the scope does not have")
+    by_path = {row["citation_path"]: row for row in original}
+    undated = {
+        path: by_path[by_path[path]["parent_citation_path"]]["expression_date"]
+        for path in find_undated(original)
+    }
+    _require(not undated.keys() & dates.keys(), "a row both dated and undated")
 
     def moved(value: Any) -> Any:
         if isinstance(value, dict):
@@ -125,6 +134,19 @@ def write_successor(
             result["metadata"].update(fields)
             if "expression_date" in result:  # a row; an inventory item has no such field
                 result["expression_date"] = day_of(fields)
+        if record["citation_path"] in undated:
+            for name in date_fields("manual_effective_date", "0001-01-01", "", ""):
+                _require(name in result["metadata"], f"no {name}: {record['citation_path']}")
+                del result["metadata"][name]
+            _require(
+                not any(
+                    name in KINDS or name.endswith("_month_only") or name.startswith("section_date")
+                    for name in result["metadata"]
+                ),
+                f"another date field: {record['citation_path']}",
+            )
+            if "expression_date" in result:
+                result["expression_date"] = undated[record["citation_path"]]
         renamed: dict[str, Any] = moved(result)
         return renamed
 
