@@ -6,8 +6,8 @@ import re
 import time
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, replace
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlparse
@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.state_adapters._section_status import section_label
@@ -51,10 +52,17 @@ class MontanaCodeProvision:
     source_history: tuple[str, ...] = ()
     status: str | None = None
     source_year: int | None = None
+    variant: str | None = None
+    effective_note: str | None = None
+
+    @property
+    def canonical_citation_path(self) -> str:
+        return f"us-mt/statute/{self.source_id}"
 
     @property
     def citation_path(self) -> str:
-        return f"us-mt/statute/{self.source_id}"
+        """The plain path, or its ``--<variant>`` sibling for a later version."""
+        return variant_segment(self.canonical_citation_path, self.variant)
 
     @property
     def legal_identifier(self) -> str:
@@ -322,19 +330,27 @@ def extract_montana_code(
         if selected_section_page is None:  # pragma: no cover
             errors.append(f"section {link.source_id}: source page fetch failed")
             continue
+        parse_arguments: dict[str, Any] = {
+            "fallback_source_id": link.source_id,
+            "parent_source_id": _section_parent_source_id(link.source_id),
+            "source_year": source_year,
+            "ordinal": ordinal,
+        }
         try:
-            section = parse_montana_section_html(
-                selected_section_page.data,
-                fallback_source_id=link.source_id,
-                parent_source_id=_section_parent_source_id(link.source_id),
-                source_year=source_year,
-                ordinal=ordinal,
+            versions = parse_montana_section_versions_html(
+                selected_section_page.data, **parse_arguments
             )
         except ValueError as exc:
             errors.append(f"section {link.source_id}: {exc}")
-            unreadable_section_links.append(link)
-            continue
-        provisions.append(section)
+            # A later version without a usable name must not take the first one with it.
+            try:
+                versions = (
+                    parse_montana_section_html(selected_section_page.data, **parse_arguments),
+                )
+            except ValueError:
+                unreadable_section_links.append(link)
+                continue
+        provisions.extend(versions)
         ordinal += 1
 
     if limit is not None:
@@ -443,17 +459,123 @@ def parse_montana_section_html(
     source_year: int = MONTANA_CODE_DEFAULT_YEAR,
     ordinal: int = 0,
 ) -> MontanaCodeProvision:
-    """Parse one official MCA section HTML page."""
+    """Parse the first printed version of one official MCA section HTML page."""
     soup = BeautifulSoup(html, "lxml")
     content = soup.find("div", class_="section-content")
     if not isinstance(content, Tag):
         raise ValueError("section content not found")
+    return _montana_section_version(
+        soup,
+        content,
+        fallback_source_id=fallback_source_id,
+        parent_source_id=parent_source_id,
+        source_year=source_year,
+        ordinal=ordinal,
+    )
+
+
+def parse_montana_section_versions_html(
+    html: str | bytes,
+    *,
+    fallback_source_id: str,
+    parent_source_id: str | None,
+    source_year: int = MONTANA_CODE_DEFAULT_YEAR,
+    ordinal: int = 0,
+) -> tuple[MontanaCodeProvision, ...]:
+    """Parse every printed version of one official MCA section HTML page.
+
+    A section that an act changes later is printed twice, each version in a
+    ``section-content`` box of its own: "(Temporary)", then "(Effective July 1,
+    2026)". The first keeps the plain path. Each later one gets a variant path
+    that its own effective clause names, and the ordinal of the plain row.
+    """
+    soup = BeautifulSoup(html, "lxml")
+    contents = soup.find_all("div", class_="section-content")
+    if not contents:
+        raise ValueError("section content not found")
+    versions: list[MontanaCodeProvision] = []
+    for content in contents:
+        version = _montana_section_version(
+            soup,
+            content,
+            fallback_source_id=fallback_source_id,
+            parent_source_id=parent_source_id,
+            source_year=source_year,
+            ordinal=ordinal,
+        )
+        if versions:
+            if version.source_id != versions[0].source_id:
+                raise ValueError(f"page holds a second section: {version.source_id}")
+            note = _effective_note(content)
+            version = replace(
+                version,
+                variant=_effective_variant(note),
+                effective_note=note,
+                status="future_or_conditional",
+            )
+            if version.citation_path in {earlier.citation_path for earlier in versions}:
+                raise ValueError(f"two printed versions share a path: {version.citation_path}")
+        versions.append(version)
+    return tuple(versions)
+
+
+def _effective_note(content: Tag) -> str | None:
+    """The clause in the catchline, such as "(Effective July 1, 2026)", unwrapped."""
+    clause = content.select_one(".catchline .effective-clause")
+    if clause is None:
+        return None
+    return _clean_text(clause.get_text(" ", strip=True)).strip("()") or None
+
+
+def _effective_variant(note: str | None) -> str:
+    """Name a later version by its day, or by its words where the page gives no day."""
+    match = re.fullmatch(r"Effective (?P<when>(?P<day>[A-Z][a-z]+ \d{1,2}, \d{4})?.*)", note or "")
+    if match is None:
+        raise ValueError(f"later printed version has no effective clause: {note!r}")
+    if match["day"]:
+        return f"effective-{datetime.strptime(match['day'], '%B %d, %Y').date().isoformat()}"
+    return citation_segment("effective-" + re.sub(r"\W+", "-", match["when"].lower()).strip("-"))
+
+
+def _table_lines(table: Tag) -> list[str]:
+    """One line per row, with an empty cell kept so that the later cells do not shift.
+
+    The space before a decimal such as ".006" stays, which ``_clean_text`` removes.
+    A cell that spans columns is written once.
+    """
+    lines: list[str] = []
+    for row in table.find_all("tr"):
+        cells = [
+            " ".join(cell.get_text(" ", strip=True).split()) for cell in row.find_all(["td", "th"])
+        ]
+        if any(cells):
+            lines.append(" | ".join(cells).strip())
+    return lines
+
+
+def _section_body_lines(content: Tag) -> list[str]:
+    lines: list[str] = []
+    for element in content.find_all(["p", "table"]):
+        if element.find_parent("table") is not None:
+            continue
+        if element.name == "table":
+            lines.extend(_table_lines(element))
+        elif text := _clean_text(element.get_text(" ", strip=True)):
+            lines.append(text)
+    return lines
+
+
+def _montana_section_version(
+    soup: BeautifulSoup,
+    content: Tag,
+    *,
+    fallback_source_id: str,
+    parent_source_id: str | None,
+    source_year: int,
+    ordinal: int,
+) -> MontanaCodeProvision:
     heading = _span_text(soup, "section-section-title") or _title_text(soup)
-    body_lines = [
-        _clean_text(paragraph.get_text(" ", strip=True))
-        for paragraph in content.find_all("p")
-        if isinstance(paragraph, Tag) and _clean_text(paragraph.get_text(" ", strip=True))
-    ]
+    body_lines = _section_body_lines(content)
     if not body_lines:
         text = _clean_text(content.get_text(" ", strip=True))
         if text:
@@ -720,7 +842,7 @@ def _provision_record(
         version=version,
         source_url=source_url,
         source_path=source_path,
-        source_id=provision.source_id,
+        source_id=variant_segment(provision.source_id, provision.variant),
         source_format=MONTANA_CODE_SOURCE_FORMAT,
         source_as_of=source_as_of,
         expression_date=expression_date,
@@ -758,6 +880,10 @@ def _metadata(provision: MontanaCodeProvision) -> dict[str, Any]:
         metadata["source_history"] = list(provision.source_history)
     if provision.status:
         metadata["status"] = provision.status
+    if provision.variant:
+        metadata["canonical_citation_path"] = provision.canonical_citation_path
+        metadata["variant"] = provision.variant
+        metadata["effective_note"] = provision.effective_note
     return metadata
 
 

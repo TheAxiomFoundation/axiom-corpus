@@ -2425,7 +2425,7 @@ def _cmd_extract_montana_code(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
-    return 0 if report.coverage.complete or args.allow_incomplete else 2
+    return 0 if _state_statute_report_success(report) or args.allow_incomplete else 2
 
 
 def _cmd_extract_nevada_nrs(args: argparse.Namespace) -> int:
