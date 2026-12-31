@@ -32,8 +32,9 @@ Three successor scopes hold them, with 68, 3 and 43 rows. Only `effective_date` 
 
 ## Other pages with a printed day
 
-Not on that list and not dated here: ACL 24-59 page 4, ACL 25-92 pages 3 and 6, ACL 25-93 pages 9 to 11 and page 2 of the memo on
-the Fiscal Responsibility Act. Some of them print more than one day.
+Other pages of these scopes print a start day too, but aren't on that list and aren't dated here. Among them: ACL 24-59 pages 4 and
+5, ACL 25-79 pages 1 and 3, ACL 25-92 pages 3, 6, 12, 22 and 27, ACL 25-93 pages 9 to 11 and 14, ACL 26-15 pages 1 to 3, and page 2
+of the memo on the Fiscal Responsibility Act. Some of them print more than one day.
 
 ## Checks
 
