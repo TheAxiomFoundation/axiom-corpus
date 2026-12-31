@@ -711,6 +711,13 @@ The option changes stored rows, so use it only for a new scope. Leave it out of 
 manifest from which a locked scope is rebuilt;
 `scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
 
+A manual that prints an *effective* month gets the same pair:
+`metadata.manual_effective_date` is the first day of the next month and
+`metadata.manual_effective_date_month_only` the printed one.
+`metadata.expression_date_month_only` marks a row whose `expression_date` comes from it.
+The day is up to a month late, which matters for an amount: give no date to a page that
+prints one. `scripts/repro/us_vt_ga_ct_manual_page_dates.py` is an example.
+
 ### Numbers split over inline elements (`html_join_inline_text`)
 
 The reader writes a space between any two strings of a web page. Some publishers' pages

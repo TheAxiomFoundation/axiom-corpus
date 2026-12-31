@@ -1,0 +1,85 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates.json",
+      "sha256": "1ee7efc3034138a981c4bd72fb1bdd7fa2c15a8c6835dad9d8f0809bc8961d6f"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates.json",
+      "sha256": "3e4e346d7d63b23a0b024e772f64dddbe8b4d8a0a54b3fe78a8226ed81269d6e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates.jsonl",
+      "sha256": "f4d8bf984c56ce5bd18aea0bc2f2ebd430186542eb8d767837a16ba1214d017b"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/ok-oac-340-10-snap-dependencies.json",
+      "sha256": "c21811db09ecf6870b7f230277c16eab5f78e3dea96d40b949863e4699e78879"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/ok-oac-340-2-snap-dependencies.json",
+      "sha256": "1ab7049c71f0b6c6abd12c9bfd393136a922b214bfbd65573b2907249fee42ec"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/ok-oac-340-65-snap-dependencies.json",
+      "sha256": "35638b78a8c28e64748bd76092c15199bb57f4a72d9b3b54dd2df7d1304e3b8c"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-b-2-deadlines-for-case-actions.pdf",
+      "sha256": "d35ff5d9d5374165b6a936f5a7b1c55e452cd6d020f818f1929fc5a32364ebe8"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-c-1-schedule-of-maximum-income.pdf",
+      "sha256": "f4fdfd4924b1f3193fecd195ac4a2fbea4dbb752a82b69ed2e09092c5f6aea67"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments.pdf",
+      "sha256": "1862579b8fcc55fe722037d1877b1c04efe5c137a407deaff77c522af614d571"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-c-3-allotment-table-data.csv",
+      "sha256": "a2f9183f5ec73554545498a5b1e75850cee6e14b4d723daf744a384669a618ea"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-c-3-allotment-table-landing-page.html",
+      "sha256": "36e93feb7607a188ac86627b480213f969d1d5e4d285c0de81c6808f1fd307e4"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-c-3-snap-allotment-table.pdf",
+      "sha256": "f87dca203cb015fbd90f45a2777dbe06e4a4cf9608e3e89a16fc6a43278205fe"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-07-21-ok-snap-policy-r2026-12-30-rule-dates/official-documents/okdhs-appendix-d-4-c-indian-food-distribution-programs.pdf",
+      "sha256": "b2ad5bf13b05f68d958947443f8eec7eba692d2c4aa79b85a7400c283c05c3dc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6bd282874981e555ab6c3bfca30eb35c2cd502d3",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_ok_oh_rule_dates"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 113,
+    "missing_count": 0,
+    "provision_count": 113,
+    "source_count": 113
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-30T06:05:45.670025+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "5zVLTlWcIw3EGxAgyT7SsdIsj5ftrvwOLEPDhgFVx2C0JR2lIi0Tn7NZuNotmBDevjU1deWp8avJaOIG2XvSAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-21-ok-snap-policy-r2026-12-30-rule-dates"
+}
