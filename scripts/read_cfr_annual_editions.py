@@ -8,13 +8,14 @@ Run from the repository root:
 govinfo publishes each annual edition as one XML file per section; the volumes of titles 1 to 16 are
 revised as of January 1. A row's words stand in an edition when the section of that edition prints
 them (letters and digits compared) together with the text of each paragraph above the row. Each of
-these texts must also start and end where the edition starts a paragraph or prints a label: words that
-were struck from the end of a paragraph leave the rest of it a match. Two things still don't show: a
-struck text that itself starts with a label, as a last item does, and a struck paragraph or table cell
-without a label. Look at what follows each row in the older editions before you use the result. The script takes out what is not
-text of the law on January 1: the notes on later effective days, which print words before they count,
-the source citation and the editorial note. It keeps each page in memory only and writes its URL, size
-and digest, and for each row the first year of the unbroken run up to the newest edition.
+these texts must also start and end where the edition starts a paragraph or prints a label: words
+that were struck from the end of a paragraph leave the rest of it a match. Two things still don't
+show: a struck text that itself starts with a label, as a last item does, and a struck paragraph or
+table cell without a label. Look at what follows each row in the older editions before you use the
+result. The script takes out what is not text of the law on January 1: the notes on later effective
+days, which print words before they count, the source citation and the editorial note. It keeps each
+page in memory only and writes its URL, size and digest, and for each row the first year of the
+unbroken run up to the newest edition.
 """
 
 from __future__ import annotations
