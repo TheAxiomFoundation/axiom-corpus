@@ -22,21 +22,30 @@ def _commands(job):
     return [step["run"] for step in job["steps"] if "run" in step]
 
 
+def _lines(command):
+    """The lines of a step that run something."""
+    return [line for line in command.splitlines() if line.strip() and not line.startswith("#")]
+
+
 def test_every_test_file_belongs_to_a_group_that_the_required_check_waits_for():
     files = [path.relative_to(ROOT).as_posix() for path in (ROOT / "tests").rglob("test_*.py")]
     assert {group_for(path) for path in files} == set(GROUPS)
     for name in GROUPS.values():
-        assert any("-p tests.ci_groups" in command for command in _commands(JOBS[name])), name
+        (command,) = [run for run in _commands(JOBS[name]) if "-m pytest" in run]
+        (line,) = _lines(command)
+        assert "-p tests.ci_groups" in line, name
+        # Nothing after pytest can replace its exit code.
+        assert not set(line) & set("|&;"), name
 
 
-def test_the_required_check_combines_the_coverage_of_every_group():
-    (combine,) = [
-        line.split()
-        for command in _commands(REQUIRED)
-        for line in command.splitlines()
-        if line.startswith("coverage combine ")
-    ]
-    assert sorted(combine[2:]) == sorted(f"coverage-{group}" for group in GROUPS)
+def test_the_required_check_judges_the_coverage_of_every_group():
+    last = REQUIRED["steps"][-1]
+    assert "if" not in last and "continue-on-error" not in last
+    combine, report = _lines(last["run"])
+    assert combine.startswith("coverage combine ")
+    assert sorted(combine.split()[2:]) == sorted(f"coverage-{group}" for group in GROUPS)
+    # The report applies the threshold of pyproject.toml.
+    assert report == "coverage report --rcfile=pyproject.toml -m"
 
 
 def test_the_required_check_passes_only_when_every_job_it_needs_succeeded():

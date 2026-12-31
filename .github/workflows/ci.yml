@@ -171,13 +171,12 @@ jobs:
     steps:
       - name: Diagnose a missing ingest trust variable
         # Fork-head pull_request runs do not receive this repository's Actions
-        # variable AXIOM_CORPUS_INGEST_PUBLIC_KEY, so the authentication-gate
-        # tests in tests/test_state_snap_manual_queue.py (and guard-ingested,
-        # when the change touches protected corpus artifacts, manifest-attested
-        # reasoning logs, or the ingest manifests attesting them) fail by design
-        # and fail the required check. Name the cause up front. Diagnosis only: this step
-        # never fails on its own; the gates below still run, and still fail,
-        # exactly as before.
+        # variable AXIOM_CORPUS_INGEST_PUBLIC_KEY, so every job behind the
+        # required check stops at the prefetch step, by design. Without that
+        # step the authentication-gate tests in
+        # tests/test_state_snap_manual_queue.py and guard-ingested would fail
+        # too. Name the cause up front. Diagnosis only: this step never fails
+        # on its own.
         if: env.AXIOM_CORPUS_INGEST_PUBLIC_KEY == ''
         env:
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
@@ -185,10 +184,10 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
             title="Fork-head pull request run without AXIOM_CORPUS_INGEST_PUBLIC_KEY"
-            body="This pull_request run comes from a fork (${HEAD_REPO:-unknown}), and fork-head runs do not receive this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY. The authentication-gate tests in tests/test_state_snap_manual_queue.py will fail by design ('AXIOM_CORPUS_INGEST_PUBLIC_KEY is required in CI') and fail the required test check, and the jobs behind it already stop at 'Prefetch and verify the required local Git blobs', which needs the same variable; guard-ingested also fails if the change touches protected corpus artifacts, manifest-attested reasoning logs, or the ingest manifests attesting them. Fix: org members have write access here, so push this branch to ${GITHUB_REPOSITORY} and open the pull request from it (see ${CONTRIBUTING_URL}). Do not weaken those tests or embed key material."
+            body="This pull_request run comes from a fork (${HEAD_REPO:-unknown}), and fork-head runs do not receive this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY. The jobs behind the required check stop at 'Prefetch and verify the required local Git blobs', which needs this variable. Without that step the authentication-gate tests in tests/test_state_snap_manual_queue.py and, for protected corpus files, guard-ingested would fail too. Fix: org members have write access here, so push this branch to ${GITHUB_REPOSITORY} and open the pull request from it (see ${CONTRIBUTING_URL}). Do not weaken those tests or embed key material."
           else
             title="Same-repository run with an empty AXIOM_CORPUS_INGEST_PUBLIC_KEY"
-            body="This is not a fork-head run, yet this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY is empty, so the authentication-gate tests in tests/test_state_snap_manual_queue.py will fail by design ('AXIOM_CORPUS_INGEST_PUBLIC_KEY is required in CI') and fail the required test check, and the jobs behind it already stop at 'Prefetch and verify the required local Git blobs', which needs the same variable; guard-ingested also fails if the change touches protected corpus artifacts, manifest-attested reasoning logs, or the ingest manifests attesting them. Fix: a maintainer restores the variable in this repository's Actions settings (it is a public verification key, not a secret); nothing in the branch needs to change. Do not weaken those tests or embed key material."
+            body="This is not a fork-head run, yet this repository's Actions variable AXIOM_CORPUS_INGEST_PUBLIC_KEY is empty. The jobs behind the required check stop at 'Prefetch and verify the required local Git blobs', which needs this variable. Without that step the authentication-gate tests in tests/test_state_snap_manual_queue.py and, for protected corpus files, guard-ingested would fail too. Fix: a maintainer restores the variable in this repository's Actions settings (it is a public verification key, not a secret); nothing in the branch needs to change. Do not weaken those tests or embed key material."
           fi
           echo "::error title=${title}::${body}"
           {
