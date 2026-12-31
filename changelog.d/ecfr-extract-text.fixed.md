@@ -1,0 +1,1 @@
+Restore the formulas and lists that five eCFR sections lost: 42 CFR 435.3, 457.608, 457.618 and 457.628, and 7 CFR 247.8. An older reader dropped the `FP` lines inside an `EXTRACT` block. The reader on `main` keeps them; two successor scopes now carry the text.
