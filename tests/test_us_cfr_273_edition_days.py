@@ -1,5 +1,6 @@
 """The annual CFR editions as the proof of a paragraph's day, and the days of 7 CFR part 273."""
 
+import io
 import json
 from pathlib import Path
 from typing import Any
@@ -107,6 +108,44 @@ def test_words_in_a_note_are_not_the_text(tag: str) -> None:
     note = f"<{tag}><P>New words.</P></{tag}>"
     xml = f"<X><SECTION><P>Old words.</P>{note}tail<P>End.</P></SECTION></X>".encode()
     assert reader.edition(xml).text == "OldwordstailEnd"
+
+
+def test_a_section_inside_a_note_is_not_the_section() -> None:
+    later = "<EFFDNOTP><P>Effective later:</P><REVTXT><SECTION><P>New words.</P></SECTION></REVTXT></EFFDNOTP>"
+    page = reader.edition(f"<X><SECTION><P>Old words.</P>{later}</SECTION></X>".encode())
+    assert page.text == "Oldwords"
+
+
+@pytest.mark.parametrize(
+    ("note", "text"),
+    [
+        ("At 81 FR 92556, Dec. 20, 2016, § 271.9 was added, effective Jan. 19, 2017.", ""),
+        ("At 81 FR 1, §§ 271.9 and 271.10 were added, effective Jan. 19, 2017.", ""),
+        ("At 81 FR 1, § 271.9 was amended by adding paragraph (c), effective Jan. 19, 2017.", "a"),
+        ("At 81 FR 1, in § 271.9, paragraph (c) was added, effective Jan. 19, 2017.", "a"),
+        ("At 81 FR 1, § 271.99 was added, effective Jan. 19, 2017.", "a"),
+    ],
+)
+def test_a_section_added_with_a_later_day_is_not_in_the_edition(note: str, text: str) -> None:
+    xml = (
+        "<X><SECTION><SECTNO>§\u2009271.9</SECTNO><P>a</P>"
+        f"<EFFDNOTP><HD>Effective Date Note:</HD><P>{note}</P></EFFDNOTP></SECTION></X>"
+    )
+    assert reader.edition(xml.encode()).text == ("2719" + text if text else "")
+
+
+@pytest.mark.parametrize(
+    ("lands_on", "answer"), [(reader.NO_PAGE, None), ("https://x/y.xml", b"z")]
+)
+def test_the_error_page_of_govinfo_is_no_edition(
+    monkeypatch: pytest.MonkeyPatch, lands_on: str, answer: bytes | None
+) -> None:
+    class Page(io.BytesIO):
+        def geturl(self) -> str:
+            return lands_on
+
+    monkeypatch.setattr(reader.urllib.request, "urlopen", lambda *_, **__: Page(b"z"))
+    assert reader.read("https://x/y.xml") == answer
 
 
 def test_a_row_that_is_not_its_span_is_refused() -> None:
