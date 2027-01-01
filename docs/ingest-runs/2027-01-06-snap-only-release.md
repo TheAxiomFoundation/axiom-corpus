@@ -1,7 +1,8 @@
-# 2027-01-06: SNAP texts, and 7 CFR 273.7(b)(1) with its start day
+# 2027-01-06: SNAP texts, and start days for nine more paragraphs
 
 `us-rulespec-2027-01-06-snap-only` is a pin release for rulespec-us with 1,081 scopes. It is the successor of
-`us-rulespec-2027-01-03-snap-start-days` and has all of that release's SNAP texts in the same versions.
+`us-rulespec-2027-01-03-snap-start-days` and has all of that release's SNAP texts. One of its SNAP scopes, title 7, is in
+a new version.
 
 ## New
 
@@ -13,6 +14,19 @@ It holds 7 CFR 273.7(b)(1), the list of persons who are exempt from SNAP's work 
 words under an address of its own, `us/regulation/7/273/7/b/1--edition-2026-04`, with May 8, 2017 as the day from which
 they apply. The row at `us/regulation/7/273/7/b/1` is in the release too, unchanged.
 `2027-01-01-ecfr-273-7-b-1-start-day.md` has the source and the reason for the day.
+
+## New versions
+
+Two scopes have a start day for eight more rows: 7 U.S.C. 2014(m)(2), 2015(s)(1), 2016a(b)(4), 2020(s)(2), 2021(h)(3),
+2025(b)(6) and 2029(b)(4), and 42 CFR 435.520. No text changes. `2027-01-01-start-days-title-7-and-42-cfr-435.md` has each
+day and its source.
+
+| New version |
+| --- |
+| `us/regulation/2026-06-25-title-42-part-435-r2027-01-01-start-days` |
+| `us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days` |
+
+Each takes the place of the scope with the same name without `-r2027-01-01-start-days`.
 
 ## Scopes on other subjects
 

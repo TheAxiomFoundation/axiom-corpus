@@ -1,4 +1,4 @@
-"""The January 6 pin release: January 3's SNAP texts, and 7 CFR 273.7(b)(1) with its start day."""
+"""The January 6 pin release: January 3's SNAP texts, and start days for nine more paragraphs."""
 
 from __future__ import annotations
 
@@ -23,6 +23,11 @@ BASE = "us-rulespec-2027-01-03-snap-start-days"
 OLDER = "us-rulespec-2026-12-26-fourteen-states"
 RELEASE = "us-rulespec-2027-01-06-snap-only"
 ADDED = ("us", "regulation", "2027-01-01-ecfr-273-7-b-1-edition-2026-04")
+DATED_END = "-r2027-01-01-start-days"
+DATED = {
+    ("us", "regulation", "2026-06-25-title-42-part-435"),
+    ("us", "statute", "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days"),
+}
 NOTE = ROOT / "docs/ingest-runs/2027-01-06-snap-only-release.md"
 
 
@@ -38,6 +43,10 @@ def _table(head: str) -> list[list[str]]:
     rows = lines[start + 2 :]
     end = next(i for i, line in enumerate(rows) if not line.startswith("|"))
     return [re.findall(r"`([^`]+)`", line) for line in rows[:end]]
+
+
+def _dated() -> set[tuple[str, ...]]:
+    return {(*pair, old + DATED_END) for *pair, old in DATED}
 
 
 def test_reproducer_prints_the_committed_selector(
@@ -57,24 +66,28 @@ def test_the_run_note_lists_every_difference_from_the_base() -> None:
     left_out = {tuple(scope.split("/")) for (scope,) in _table("Left out")}
     assert (len(versions), len(left_out)) == (13, 14)
     assert _table("New scope") == [["/".join(ADDED)]]
-    assert release - base == {ADDED, *((*pair, old) for *pair, old, _ in versions)}
-    assert base - release == left_out | {(*pair, old + end) for *pair, old, end in versions}
+    assert {tuple(scope.split("/")) for (scope,) in _table("New version")} == _dated()
+    back = {(*pair, old) for *pair, old, _ in versions}
+    assert release - base == {ADDED} | _dated() | back
+    gone = {(*pair, old + end) for *pair, old, end in versions}
+    assert base - release == left_out | DATED | gone
 
 
 def test_the_scopes_on_other_subjects_are_the_older_releases() -> None:
     older, base, release = set(_keys(OLDER)), set(_keys(BASE)), set(_keys(RELEASE))
-    assert release - base - {ADDED} <= older
-    assert not (base - release) & older
+    assert release - base - {ADDED} - _dated() <= older
+    assert not (base - release - DATED) & older
 
 
 def test_every_snap_scope_of_the_base_is_in_it() -> None:
-    left_out = [key for key in _keys(BASE) if key not in _keys(RELEASE)]
+    left_out = set(_keys(BASE)) - set(_keys(RELEASE)) - DATED
     assert not [key for key in left_out if re.search(r"snap|title-7|7-cfr", key[2])]
 
 
-def test_the_new_scope_is_signed_and_locked() -> None:
+def test_the_new_scopes_are_signed_and_locked() -> None:
     for folder in ("ingest-manifests", "corpus-locks"):
-        assert (ROOT / ".axiom" / folder / ADDED[0] / ADDED[1] / f"{ADDED[2]}.json").is_file()
+        for key in {ADDED} | _dated():
+            assert (ROOT / ".axiom" / folder / key[0] / key[1] / f"{key[2]}.json").is_file()
 
 
 def test_the_description_names_the_base_and_says_publish_only() -> None:

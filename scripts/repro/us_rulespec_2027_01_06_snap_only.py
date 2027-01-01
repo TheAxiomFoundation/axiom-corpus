@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the US RuleSpec pin release with January 3's SNAP texts and 7 CFR 273.7(b)(1) with its day.
+"""Print the US RuleSpec pin release with January 3's SNAP texts and nine more start days.
 
 It writes no file. In a checkout's ``manifests/releases``, the composer refuses a cut that is not
 the committed selector byte for byte.
@@ -17,6 +17,15 @@ RELEASE_DIR = Path(__file__).resolve().parents[2] / "manifests/releases"
 BASE_RELEASE = "us-rulespec-2027-01-03-snap-start-days"
 RELEASE = "us-rulespec-2027-01-06-snap-only"
 ADDED = (("us", "regulation", "2027-01-01-ecfr-273-7-b-1-edition-2026-04"),)
+#: Scopes of the base that get a new version, with start days for eight of their rows.
+DATED = {
+    ("us", "regulation", "2026-06-25-title-42-part-435"): (
+        "2026-06-25-title-42-part-435-r2027-01-01-start-days"
+    ),
+    ("us", "statute", "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days"): (
+        "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days"
+    ),
+}
 #: Scopes of the base, each with the version that us-rulespec-2026-12-26-fourteen-states has.
 REPLACED = {
     (
@@ -106,7 +115,8 @@ DESCRIPTION = (
     f"Successor to {BASE_RELEASE}. "
     "It carries 1,081 scopes: the base's SNAP texts, and one new scope with 7 CFR 273.7(b)(1) a "
     "second time, in the same words, under an address of its own and with the day from which they "
-    "apply. 13 scopes on other subjects have the version of "
+    "apply. Two scopes have a new version, with a start day for seven paragraphs of 7 U.S.C. 2014 to "
+    "2029 and for 42 CFR 435.520. 13 scopes on other subjects have the version of "
     "us-rulespec-2026-12-26-fourteen-states, and 14 scopes of federal tax and wage texts are left "
     "out. docs/ingest-runs/2027-01-06-snap-only-release.md lists them. The base's three withdrawn "
     "ME, MI and MN 2026-07-13 recovery scopes stay; manifests/withdrawn-scopes.yaml records an "
@@ -124,7 +134,7 @@ def render_release(*, release_dir: Path = RELEASE_DIR) -> str:
             name=RELEASE,
             description=DESCRIPTION,
             add=ADDED,
-            replace=REPLACED,
+            replace={**DATED, **REPLACED},
             remove=LEFT_OUT,
             releases_dir=release_dir,
         )

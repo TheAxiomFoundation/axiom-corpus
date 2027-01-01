@@ -1,5 +1,5 @@
 {
-  "description": "Successor to us-rulespec-2027-01-03-snap-start-days. It carries 1,081 scopes: the base's SNAP texts, and one new scope with 7 CFR 273.7(b)(1) a second time, in the same words, under an address of its own and with the day from which they apply. 13 scopes on other subjects have the version of us-rulespec-2026-12-26-fourteen-states, and 14 scopes of federal tax and wage texts are left out. docs/ingest-runs/2027-01-06-snap-only-release.md lists them. The base's three withdrawn ME, MI and MN 2026-07-13 recovery scopes stay; manifests/withdrawn-scopes.yaml records an exception for this selector on each. Publish it only as a pin release for rulespec-us; do not activate it.",
+  "description": "Successor to us-rulespec-2027-01-03-snap-start-days. It carries 1,081 scopes: the base's SNAP texts, and one new scope with 7 CFR 273.7(b)(1) a second time, in the same words, under an address of its own and with the day from which they apply. Two scopes have a new version, with a start day for seven paragraphs of 7 U.S.C. 2014 to 2029 and for 42 CFR 435.520. 13 scopes on other subjects have the version of us-rulespec-2026-12-26-fourteen-states, and 14 scopes of federal tax and wage texts are left out. docs/ingest-runs/2027-01-06-snap-only-release.md lists them. The base's three withdrawn ME, MI and MN 2026-07-13 recovery scopes stay; manifests/withdrawn-scopes.yaml records an exception for this selector on each. Publish it only as a pin release for rulespec-us; do not activate it.",
   "name": "us-rulespec-2027-01-06-snap-only",
   "quality_profile": "complete-expression-dates-v1",
   "scopes": [
@@ -256,7 +256,7 @@
     {
       "document_class": "regulation",
       "jurisdiction": "us",
-      "version": "2026-06-25-title-42-part-435"
+      "version": "2026-06-25-title-42-part-435-r2027-01-01-start-days"
     },
     {
       "document_class": "regulation",
@@ -501,7 +501,7 @@
     {
       "document_class": "statute",
       "jurisdiction": "us",
-      "version": "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days"
+      "version": "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days"
     },
     {
       "document_class": "statute",
