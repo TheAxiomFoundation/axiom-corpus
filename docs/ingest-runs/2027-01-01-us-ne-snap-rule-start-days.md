@@ -4,7 +4,8 @@ Built 2027-01-01 with `python -m scripts.repro.us_ne_snap_rule_start_days`.
 
 The 694 rows of 475 NAC chapters 1 to 5 have a start day, but they don't say where it comes from. The chapters don't print it.
 The State's register of rules gives one effective day for each chapter as it stands. So the words of a chapter apply at least
-since that day; they can be older. Each row now says so. The days don't change, and nothing else changes in the rows.
+since that day; they can be older. Each row now says so. The days don't change. Apart from
+the name of the set in `version` and `source_path`, nothing else changes in the rows.
 
 | Rows of | Day | Rows | How | Link | Basis on each row | Doubt |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,4 +33,4 @@ since that day; they can be older. Each row now says so. The days don't change, 
 ## Limits
 
 - Known gaps in the text of single rows stay as they are. A start day doesn't say that the text of a row is complete.
-- The scope is a successor of `2026-09-11-ne-snap-manual-supersede`. A release takes the newest one and none of its predecessors.
+- The scope is a successor of `2026-09-11-ne-snap-manual-supersede`. A release that takes it takes none of its predecessors.
