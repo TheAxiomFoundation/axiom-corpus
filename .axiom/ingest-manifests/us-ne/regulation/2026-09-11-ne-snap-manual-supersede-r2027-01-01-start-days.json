@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days.json",
+      "sha256": "36c0169eb42ae608046bfd2afcd8f2fda7ad56236f3384e80f3200dca8f6b253"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days.json",
+      "sha256": "8208c824f3465db840ed024b6cd8f02122d0bd8a75035b644234a82e6700fe54"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days.jsonl",
+      "sha256": "092031f6ce0d0bc7ecdbddd70faa31a28e8f01f29bd721a78d2ed8d6acf0b9cf"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days/official-documents/ne-dhhs-title-475-chapter-1.pdf",
+      "sha256": "3d04637590545de92aa2af625fef7aea6d27dc16a4f5cc67dc4b0c7246653dfb"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days/official-documents/ne-dhhs-title-475-chapter-2.pdf",
+      "sha256": "40c4ae3ce48e012d52d3a5a303f6a2fa5394db5889cc7c348076290ec3c51f73"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days/official-documents/ne-dhhs-title-475-chapter-3.pdf",
+      "sha256": "fd30f11381ca761e767fb48648447c3a613e4c0c5da50cb778f16966745cddcd"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days/official-documents/ne-dhhs-title-475-chapter-4.pdf",
+      "sha256": "2f55765164716d7634011ab4d100b95beae499f4defd6b8c39a3f9e10b326105"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/regulation/2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days/official-documents/ne-dhhs-title-475-chapter-5.pdf",
+      "sha256": "ff63c7adc3830511c237308740f4215d65d0e6d5e68a98fee63229f5dce50b52"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f19f0ce8ba915bd231739b27e15be54e554fa11c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_ne_snap_rule_start_days"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 694,
+    "missing_count": 0,
+    "provision_count": 694,
+    "source_count": 694
+  },
+  "document_class": "regulation",
+  "generated_at": "2027-01-01T20:08:06.765846+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "sL5F/pCV3rIGraAHREPlO+GwvepLb9WdLOD1nnS1mJFcDlerwzBs3VjMMy0mY36dIReK7qf6ypiHSnhhaD9UCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-11-ne-snap-manual-supersede-r2027-01-01-start-days"
+}
