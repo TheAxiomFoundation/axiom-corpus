@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "aab06c3c8dd1c56b4884769036bc3efdc20c9e4d76c20c4fa47e84d002563c2d", "size": 440},
+    {"path": "data/corpus/inventory/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "f79613e27c7612fa6d0ba44e3492e12804b8f36e6b7d2cdaf23353ef642ae7c5", "size": 1585977},
+    {"path": "data/corpus/provisions/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl", "sha256": "0fe2a6da8d674b5537b8654535b3d022a48b671627184a01b4a67b546f79e967", "size": 2810732},
+    {"path": "data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/sc-dss-snap-policy-manual-vol-73--edition-2026-10.pdf", "sha256": "d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033", "size": 4579411},
+    {"path": "data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/sc-dss-snap-policy-manual-vol-73--edition-2026-10.json", "sha256": "a2be063ad4f1b5de0d08fa45d020325618af8f2d8a8712f0b085f6e659e2e76d", "size": 445}
+  ]
+}

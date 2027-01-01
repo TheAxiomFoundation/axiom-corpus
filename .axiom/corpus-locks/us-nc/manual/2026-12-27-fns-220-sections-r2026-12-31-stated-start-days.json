@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "manual",
+  "version": "2026-12-27-fns-220-sections-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days.json", "sha256": "79b55d23107f3fbdc2b738343dd887979c2de2a202c4749ec9fac0a4d9ce3558", "size": 412},
+    {"path": "data/corpus/inventory/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days.json", "sha256": "82efb0ca4412861f7b60fefaec6e568426cf64c21241bd21ad7be6059eeb29d3", "size": 58399},
+    {"path": "data/corpus/provisions/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days.jsonl", "sha256": "39ea3890c99633e73b07cd94d6dc4b262745d0c209b04a95e11551c32195c8be", "size": 68939},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days/official-documents/nc-dhhs-fns-220--sections-2026-10.pdf", "sha256": "835cbdbc2ed2a1984fed9ec1287724a148eddf13fe2de8c51b9580151cbdfad0", "size": 120618},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-27-fns-220-sections-r2026-12-31-stated-start-days/provenance/nc-dhhs-fns-220--sections-2026-10.json", "sha256": "134f21574324b8056406110fa5b182c597260c2d5f443aebe4cbae477730dcbb", "size": 856}
+  ]
+}

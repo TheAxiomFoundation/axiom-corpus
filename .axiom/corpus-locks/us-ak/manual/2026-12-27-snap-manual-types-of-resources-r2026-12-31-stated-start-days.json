@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "manual",
+  "version": "2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days.json", "sha256": "30e3ddf69d42a14fe9ef5b153e6ba848531ca91d766df03d2cd6c16a86565778", "size": 440},
+    {"path": "data/corpus/inventory/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days.json", "sha256": "f938593008ae3951672f6391bf7b150f4525e0c884f463c9ac3248ff0c024a39", "size": 11881},
+    {"path": "data/corpus/provisions/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days.jsonl", "sha256": "e2f5d389c4f810ccad42b15ffa55705b033f961c9297aacd04719acc3c7c3880", "size": 15377},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days/official-documents/ak-dpa-snap-602-602-2-a--sections-2026-09.html", "sha256": "a2505d0669169c2f7f4bd0cb23e45788d17c7ac99d1393cee845c57edd3c6714", "size": 14533},
+    {"path": "data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days/provenance/ak-dpa-snap-602-602-2-a--sections-2026-09.json", "sha256": "c70dc3f14f96bbbe0cf7de0c23ac544d4ab611ba92440500f2c10211aeeb76d1", "size": 524}
+  ]
+}

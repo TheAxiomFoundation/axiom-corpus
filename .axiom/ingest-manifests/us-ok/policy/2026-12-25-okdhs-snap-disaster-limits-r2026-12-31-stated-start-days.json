@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days.json",
+      "sha256": "717580326c4aa7c3e2f5b2786650364fe6665a9fee1701f8329fbd01ade9a344"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days.json",
+      "sha256": "daab28598b1579c7ed39e9cc2b8a74f4230d83d2aa95cb1f794b6ffe13502d4f"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "9ba2b99905336ba180b6c7dade25a27d2233595caf72b308135f9800879f6ca5"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days/official-documents/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.pdf",
+      "sha256": "3f74b59aebc4cff1580311c5f07727fe66afd2b0a0c16018704a49ff4607f4f3"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days/provenance/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.json",
+      "sha256": "658aaf0ac3ecf4271ad4919140f0f467dd7b0f14076417a83fe07694166fbc47"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f247a8a17b0c8ddc550504da773ab2358222dbe7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "policy",
+  "generated_at": "2027-01-01T00:22:16.138673+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "iAUAeDqLAmk9vn9Ki33TyqC7SsqJ7iw9ucRzQcoxEieHvXxmaM4OFlZfI7uoJ2qx5frKcVV2fW11xC+rnxEfCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days"
+}

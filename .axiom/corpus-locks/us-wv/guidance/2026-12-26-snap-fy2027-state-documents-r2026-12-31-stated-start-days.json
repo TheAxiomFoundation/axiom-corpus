@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "guidance",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "9c49355c2afe88722a41d6a2fa70f2c588289dc0e6d05693bd70fbdd85518d31", "size": 436},
+    {"path": "data/corpus/inventory/us-wv/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "82c0ffc4bf5a0dea4faa987f6aa67a4311ff7b68c44decacf5095da59146f5cc", "size": 14753},
+    {"path": "data/corpus/provisions/us-wv/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl", "sha256": "91c2cfd23e4184b6e4d9cb19a09ce7f7953d63380553d99d17be5d51636d50c5", "size": 17263},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/wv-bfa-snap-program-page--edition-2026-10.html", "sha256": "3d428cd0712aa1b881f3a29365965b9284832e00ae1cee4b403d3418c1e8b0bc", "size": 49555},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/wv-bfa-snap-program-page--edition-2026-10.json", "sha256": "661f9cb24e7acc0ae898e617bb965c3a57eaa1bd0e274fa1bfe3a7eb544d555f", "size": 482}
+  ]
+}

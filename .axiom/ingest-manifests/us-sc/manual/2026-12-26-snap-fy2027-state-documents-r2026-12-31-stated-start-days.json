@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "aab06c3c8dd1c56b4884769036bc3efdc20c9e4d76c20c4fa47e84d002563c2d"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "f79613e27c7612fa6d0ba44e3492e12804b8f36e6b7d2cdaf23353ef642ae7c5"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "0fe2a6da8d674b5537b8654535b3d022a48b671627184a01b4a67b546f79e967"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/sc-dss-snap-policy-manual-vol-73--edition-2026-10.pdf",
+      "sha256": "d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/manual/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/sc-dss-snap-policy-manual-vol-73--edition-2026-10.json",
+      "sha256": "a2be063ad4f1b5de0d08fa45d020325618af8f2d8a8712f0b085f6e659e2e76d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f247a8a17b0c8ddc550504da773ab2358222dbe7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 459,
+    "missing_count": 0,
+    "provision_count": 459,
+    "source_count": 459
+  },
+  "document_class": "manual",
+  "generated_at": "2027-01-01T00:24:24.334346+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Kz6LKjEOjlxYitZgNUKvXMMvehMAFhLIHW5+rpBQiN4q7i1qHQzzMbKUI2PV5wM3SuxEHUgzJDz4cd45HcM9Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days"
+}
