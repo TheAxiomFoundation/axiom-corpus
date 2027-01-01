@@ -55,7 +55,7 @@ def test_the_row_states_its_day_and_names_the_stored_row() -> None:
         "effective_basis": (
             "82 FR 2010 (January 6, 2017, doc. 2016-30663), effective May 8, 2017 by 82 FR 11131 "
             "(February 21, 2017, doc. 2017-03337). Instruction 2, 82 FR 2034, put the new name of "
-            "the program into the text."
+            "the program into the text. The yearly editions of 2018 to 2026 have the same words."
         ),
         "effective_date": "2017-05-08",
         "part": "273",
@@ -67,7 +67,7 @@ def test_the_row_states_its_day_and_names_the_stored_row() -> None:
         "variant": "edition-2026-04",
         "variant_note": (
             "The same text as in the row at canonical_citation_path, not another version of it. "
-            "This row states the day since when the text applies."
+            "This row states the day from which the text applies."
         ),
     }
     assert row.get("parent_citation_path") is None

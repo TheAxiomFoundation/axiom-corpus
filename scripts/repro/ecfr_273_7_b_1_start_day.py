@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Store 7 CFR 273.7(b)(1) once more at an address of its own, with the day since when it applies.
+"""Store 7 CFR 273.7(b)(1) once more at an address of its own, with the day from which it applies.
 
 The stored row ``us/regulation/7/273/7/b/1`` states no start day. Signed rule files quote that row,
 and a signature holds only while every field of a quoted row stays the same. So the day comes with a
@@ -50,11 +50,11 @@ EFFECTIVE_DATE = "2017-05-08"
 EFFECTIVE_BASIS = (
     "82 FR 2010 (January 6, 2017, doc. 2016-30663), effective May 8, 2017 by 82 FR 11131 "
     "(February 21, 2017, doc. 2017-03337). Instruction 2, 82 FR 2034, put the new name of the program "
-    "into the text."
+    "into the text. The yearly editions of 2018 to 2026 have the same words."
 )
 VARIANT_NOTE = (
     "The same text as in the row at canonical_citation_path, not another version of it. This row "
-    "states the day since when the text applies."
+    "states the day from which the text applies."
 )
 
 
