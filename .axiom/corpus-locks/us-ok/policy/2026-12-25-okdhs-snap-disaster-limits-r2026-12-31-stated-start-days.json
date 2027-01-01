@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "policy",
+  "version": "2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days.json", "sha256": "717580326c4aa7c3e2f5b2786650364fe6665a9fee1701f8329fbd01ade9a344", "size": 432},
+    {"path": "data/corpus/inventory/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days.json", "sha256": "daab28598b1579c7ed39e9cc2b8a74f4230d83d2aa95cb1f794b6ffe13502d4f", "size": 3671},
+    {"path": "data/corpus/provisions/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days.jsonl", "sha256": "9ba2b99905336ba180b6c7dade25a27d2233595caf72b308135f9800879f6ca5", "size": 5025},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days/official-documents/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.pdf", "sha256": "3f74b59aebc4cff1580311c5f07727fe66afd2b0a0c16018704a49ff4607f4f3", "size": 209685},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-25-okdhs-snap-disaster-limits-r2026-12-31-stated-start-days/provenance/okdhs-appendix-c-3-a-disaster-income-limits-and-allotments--edition-2026-10.json", "sha256": "658aaf0ac3ecf4271ad4919140f0f467dd7b0f14076417a83fe07694166fbc47", "size": 740}
+  ]
+}

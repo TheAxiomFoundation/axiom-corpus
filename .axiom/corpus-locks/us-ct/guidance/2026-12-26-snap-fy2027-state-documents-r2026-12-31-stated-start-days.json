@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "guidance",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "22283b3678872cc821fa61dd0d637ccee46c610e1c706551bd6c071d7d2cfbf4", "size": 436},
+    {"path": "data/corpus/inventory/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json", "sha256": "c6941740dd7e7ba874b0b5b173470758dd9699a053ff4b61993d40bfa66ede1d", "size": 11554},
+    {"path": "data/corpus/provisions/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl", "sha256": "04f6720cc8a108a6f3e9cd66c7df91456a223da2edb02c62aff0a5d7ce48f3e9", "size": 16035},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-ct-dss-snap-eligibility-2026-10-01.html", "sha256": "8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82", "size": 87312},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-ct-dss-snap-eligibility-2026-12-26.html", "sha256": "8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82", "size": 87312},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-ct-dss-snap-eligibility-2026-10-01.json", "sha256": "867f95f12da61853c1dd114d176dc2e70702f5cbbff492063d7d4ef59bf7359c", "size": 574},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-ct-dss-snap-eligibility-2026-12-26.json", "sha256": "c2003ad972a8307a5e07076923a1299a6d3eec3ef399d1c809791af358d247d2", "size": 574}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "0cbd729f29f2ad00f188441147562d699d7ceba4325f6163a9aaf343beff970a"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "56064d037ea400d58b8338d214b39009373ae7b6f82ef7f9394cb459c04338a3"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "7e59273e2a33b651f13a3a76972817b537338d6dc66adc1bba57bcd392e7f82d"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days/official-documents/mi-mdhhs-bridges-bem-213--edition-2026-11.pdf",
+      "sha256": "5309b071c028f927f1c09e1c84e27e59fc210441ccabf0f7fc110bec2a78545a"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days/official-documents/mi-mdhhs-bridges-bem-556--edition-2026-11.pdf",
+      "sha256": "1377cf7fcee8a1d4728b230e2861366faf025f1204abb3c1ed92d821ee587049"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days/provenance/mi-mdhhs-bridges-bem-213--edition-2026-11.json",
+      "sha256": "61d86d577f24eb0440398ce29362ee659af8c3ce5fe6acb7f981ee92fefc76c4"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days/provenance/mi-mdhhs-bridges-bem-556--edition-2026-11.json",
+      "sha256": "e9392a4e0c2accd3dd8abe8fc0a2c4c5310485d9fba4ebd1a3c36a83c5e8321f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f247a8a17b0c8ddc550504da773ab2358222dbe7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "manual",
+  "generated_at": "2027-01-01T00:22:54.482344+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "zr+mWx1tBCsplvt2iNHaR8rs6Kl1wY8aFANAQl2xpbXQNLEfWN8V5RtKWNZXyaTb7fD8wDa8PVfOmUHotEPZAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-november-2026-documents-r2026-12-31-stated-start-days"
+}

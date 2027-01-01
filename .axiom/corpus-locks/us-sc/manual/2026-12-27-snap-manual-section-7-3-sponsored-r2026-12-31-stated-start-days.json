@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "manual",
+  "version": "2026-12-27-snap-manual-section-7-3-sponsored-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored-r2026-12-31-stated-start-days.json", "sha256": "a5a7fa4ea7204755bec8d780384ea66616f11525db5aa6539c8ddadb98567204", "size": 446},
+    {"path": "data/corpus/inventory/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored-r2026-12-31-stated-start-days.json", "sha256": "66f616c63bade5fbee181a8a747c9a213015dcf0b8dceb5cd28b2a9b4df9a8af", "size": 11253},
+    {"path": "data/corpus/provisions/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored-r2026-12-31-stated-start-days.jsonl", "sha256": "a272467824c795f91134e25260b9bc4daaadf9494af66846240e4cb21252efda", "size": 21057},
+    {"path": "data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored-r2026-12-31-stated-start-days/official-documents/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.pdf", "sha256": "d5634662dd06a7c7e9ed4fd04ca0ab0a42b21a637818b532c7894d0e82604033", "size": 4579411},
+    {"path": "data/corpus/sources/us-sc/manual/2026-12-27-snap-manual-section-7-3-sponsored-r2026-12-31-stated-start-days/provenance/sc-dss-snap-policy-manual-vol-73-section-7-3-sponsored--sections-2026-10.json", "sha256": "e0fc84f0d25cb86ba9cbd7a6e29111aef3119b0590941d4d4889b090b30baab9", "size": 647}
+  ]
+}
