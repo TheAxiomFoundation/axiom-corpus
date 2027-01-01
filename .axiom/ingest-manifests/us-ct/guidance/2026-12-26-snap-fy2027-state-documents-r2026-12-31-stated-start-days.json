@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "22283b3678872cc821fa61dd0d637ccee46c610e1c706551bd6c071d7d2cfbf4"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.json",
+      "sha256": "c6941740dd7e7ba874b0b5b173470758dd9699a053ff4b61993d40bfa66ede1d"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "04f6720cc8a108a6f3e9cd66c7df91456a223da2edb02c62aff0a5d7ce48f3e9"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-ct-dss-snap-eligibility-2026-10-01.html",
+      "sha256": "8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/official-documents/us-ct-dss-snap-eligibility-2026-12-26.html",
+      "sha256": "8d152981aabaf8cc09394504407cd1b6d44a7938a3603a220109d73a96a21f82"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-ct-dss-snap-eligibility-2026-10-01.json",
+      "sha256": "867f95f12da61853c1dd114d176dc2e70702f5cbbff492063d7d4ef59bf7359c"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days/provenance/us-ct-dss-snap-eligibility-2026-12-26.json",
+      "sha256": "c2003ad972a8307a5e07076923a1299a6d3eec3ef399d1c809791af358d247d2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f247a8a17b0c8ddc550504da773ab2358222dbe7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2027-01-01T00:22:28.471387+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HjKFTx/OfOSGX8loidzmHZWSF5xYnM9RpJ0q25VTxpc8Ji+UEtpXC3DWoJ7HH+w09a+4WNegme4sZUlt2a6MCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-fy2027-state-documents-r2026-12-31-stated-start-days"
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days.json",
+      "sha256": "09d3c95ae00cb5d5011c75a2a68f8430bfdc1354a28c96bedf6955f494c6004e"
+    },
+    {
+      "path": "data/corpus/inventory/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days.json",
+      "sha256": "8ab224c96b7b5b151ccafeecfc1305a13b78536666b08ebd62e3cd1e26ee74f4"
+    },
+    {
+      "path": "data/corpus/provisions/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "59d05cdb00ed2d4f4357ef4d76a58ff268b21ce9230c3e00935ee37128f9382b"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12.pdf",
+      "sha256": "61f493099c40cf6bf6135b7de78f034c94044a71dbf45a5ae54f98899d07e448"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-600-600-application-processing--edition-2026-12.pdf",
+      "sha256": "234c5c5afe24eef1808f234449487f18c9f8f16ca3f6357687e3fddec513a78b"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12.json",
+      "sha256": "311bdb832217ffe4ad142093583b62f241d9c6df3329b9afab1e8448f3af0df6"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-600-600-application-processing--edition-2026-12.json",
+      "sha256": "7ebd5120ba4d9d554a4f6be0fa2fce952cbf798e5e79ce297e233b4bc846ac65"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f247a8a17b0c8ddc550504da773ab2358222dbe7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "manual",
+  "generated_at": "2027-01-01T00:22:34.799881+00:00",
+  "jurisdiction": "us-fl",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ZvVwijJCWwz19w2rCrHEuwkNodFDvMnDAuYnN9lpEMj0jRngGdN+Yra9dCpnTlB+9ydic+RPmb1r2KWHNoYkBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days"
+}

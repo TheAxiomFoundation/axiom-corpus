@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "guidance",
+  "version": "2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days.json", "sha256": "8d73bd86cc0b5ff301087eefd82c5606cb76a866a7342b12e944b5f9b435b7d9", "size": 423},
+    {"path": "data/corpus/inventory/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days.json", "sha256": "c3000feeb9558c540b2c3362caa56e3be06c5f748652bddbe432cdcd32d6f644", "size": 47995},
+    {"path": "data/corpus/provisions/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days.jsonl", "sha256": "069fba0e9808776b8bae0d8dbda429a12596fe04e65d6b7a2b2515a28568984d", "size": 123545},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days/official-documents/or-puc-order-26-107.pdf", "sha256": "99f86538bf28e243e907852b82d4e915f1f603ca6b6b9d814263e90f59f18759", "size": 3990510},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-25-puc-oregon-lifeline-r2026-12-31-stated-start-days/provenance/or-puc-order-26-107.json", "sha256": "0a0cc07cf76685c5772193d923d3ac20686215cd165870f68e888234904167ac", "size": 607}
+  ]
+}

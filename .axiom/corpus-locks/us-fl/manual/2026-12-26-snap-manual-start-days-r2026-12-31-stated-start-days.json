@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days.json", "sha256": "0c3597c06d87b821f52943be058d9baf2de2912b4dbf1e106a8379d8807ac3d7", "size": 424},
+    {"path": "data/corpus/inventory/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days.json", "sha256": "7e1a924c538080ff63be8ebfa27a464dbc8e0fee2baf92012352717fad05a9b1", "size": 29237},
+    {"path": "data/corpus/provisions/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days.jsonl", "sha256": "601b7c0e1ad2c56c12044cee9fee01d7d52fc22734eec406b9a2be301a6bd214", "size": 43978},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05.json", "sha256": "e684dacef53cf919f9dea721c3ada413ca594403600dd7afa79097123cccf74d", "size": 5390},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05.json", "sha256": "f805ce731a21db2f57dd6adc24bf8b2efe192f58355120dbb4c838ed1c88b8de", "size": 7358},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-600-600-application-processing--edition-2026-05.json", "sha256": "39eb5a5b917472570220499ceddcc03874341d7cbb830af74cd6184f0da4e2ac", "size": 9066},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-1610-1600-assets-fs-tca--edition-2026-05.json", "sha256": "398594e6d0a9da4d482891c21ec2339e20c6e6652951dfd1768159bbadd7d9f8", "size": 1628},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-05.json", "sha256": "c69c53f8e883bd8904a49f9d16dd6c5a752d505402f0aa4044e061f633eb629e", "size": 1788},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-manual-start-days-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-600-600-application-processing--edition-2026-05.json", "sha256": "d4ff73695329b7ce44e924f7be9c765bfd1f6a69b91afb5704f65167520f457b", "size": 1791}
+  ]
+}

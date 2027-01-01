@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "manual",
+  "version": "2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days.json", "sha256": "09d3c95ae00cb5d5011c75a2a68f8430bfdc1354a28c96bedf6955f494c6004e", "size": 442},
+    {"path": "data/corpus/inventory/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days.json", "sha256": "8ab224c96b7b5b151ccafeecfc1305a13b78536666b08ebd62e3cd1e26ee74f4", "size": 11723},
+    {"path": "data/corpus/provisions/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days.jsonl", "sha256": "59d05cdb00ed2d4f4357ef4d76a58ff268b21ce9230c3e00935ee37128f9382b", "size": 19571},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12.pdf", "sha256": "61f493099c40cf6bf6135b7de78f034c94044a71dbf45a5ae54f98899d07e448", "size": 371504},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/official-documents/fl-dcf-ess-600-600-application-processing--edition-2026-12.pdf", "sha256": "234c5c5afe24eef1808f234449487f18c9f8f16ca3f6357687e3fddec513a78b", "size": 360742},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-2000-2000-coverage-groups--edition-2026-12.json", "sha256": "311bdb832217ffe4ad142093583b62f241d9c6df3329b9afab1e8448f3af0df6", "size": 598},
+    {"path": "data/corpus/sources/us-fl/manual/2026-12-26-snap-ess-manual-edition-2026-12-r2026-12-31-stated-start-days/provenance/fl-dcf-ess-600-600-application-processing--edition-2026-12.json", "sha256": "7ebd5120ba4d9d554a4f6be0fa2fce952cbf798e5e79ce297e233b4bc846ac65", "size": 600}
+  ]
+}

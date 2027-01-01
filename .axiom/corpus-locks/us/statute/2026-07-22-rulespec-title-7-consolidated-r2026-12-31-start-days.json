@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days.json", "sha256": "b7ca88d22409102f75b0897880a764bade6648ad11f947f2e38c31f6e663bc8a", "size": 435},
+    {"path": "data/corpus/inventory/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days.json", "sha256": "52ee1eec19d55fa42e4625aa4af9fd0b17038b7f525fa885f622a68cb58f420a", "size": 1025846},
+    {"path": "data/corpus/provisions/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days.jsonl", "sha256": "1e87615a5f3c91e3d3786b482a3db58d7fb6bbee9b53de779f6de26339c6f3ff", "size": 2844650},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days/2026-07-17-hr6644-dependency-closure-title-7-title-7/uslm/usc7.xml", "sha256": "03564ccd721daff05f0f285704b542d80fd0d2df8967c6c2b6636fcc287547e9", "size": 52286},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days/2026-07-21-snap-chapter-51-title-7-title-7/uslm/usc7.xml", "sha256": "1e85a2d4a9e3068671d2f444ad7faeccc9ed0e5f232ca6f1504dbdfc0a25a3d3", "size": 2419634}
+  ]
+}

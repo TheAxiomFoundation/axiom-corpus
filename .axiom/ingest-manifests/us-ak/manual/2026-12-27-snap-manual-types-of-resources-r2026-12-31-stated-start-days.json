@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days.json",
+      "sha256": "30e3ddf69d42a14fe9ef5b153e6ba848531ca91d766df03d2cd6c16a86565778"
+    },
+    {
+      "path": "data/corpus/inventory/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days.json",
+      "sha256": "f938593008ae3951672f6391bf7b150f4525e0c884f463c9ac3248ff0c024a39"
+    },
+    {
+      "path": "data/corpus/provisions/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days.jsonl",
+      "sha256": "e2f5d389c4f810ccad42b15ffa55705b033f961c9297aacd04719acc3c7c3880"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days/official-documents/ak-dpa-snap-602-602-2-a--sections-2026-09.html",
+      "sha256": "a2505d0669169c2f7f4bd0cb23e45788d17c7ac99d1393cee845c57edd3c6714"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/manual/2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days/provenance/ak-dpa-snap-602-602-2-a--sections-2026-09.json",
+      "sha256": "c70dc3f14f96bbbe0cf7de0c23ac544d4ab611ba92440500f2c10211aeeb76d1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f247a8a17b0c8ddc550504da773ab2358222dbe7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_snap_unstated_start_days (run note: docs/ingest-runs/2026-12-31-snap-start-days.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "manual",
+  "generated_at": "2027-01-01T00:22:24.871241+00:00",
+  "jurisdiction": "us-ak",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "oFhrcfW0GRZKV62g64AkxghjmkcktsvYqgF37qbD2uOiE6CFS6r9t9wLAK46lgnXQOZklKepsy64UMmAiisbCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-27-snap-manual-types-of-resources-r2026-12-31-stated-start-days"
+}

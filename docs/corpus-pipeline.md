@@ -711,6 +711,32 @@ The option changes stored rows, so use it only for a new scope. Leave it out of 
 manifest from which a locked scope is rebuilt;
 `scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
 
+A manual that prints an *effective* month gets the same pair:
+`metadata.manual_effective_date` is the first day of the next month and
+`metadata.manual_effective_date_month_only` the printed one.
+`metadata.expression_date_month_only` marks a row whose `expression_date` comes from it.
+The day is up to a month late, which matters for an amount: give no date to a page that
+prints one. `scripts/repro/us_vt_ga_ct_manual_page_dates.py` is an example.
+
+### Start days (`effective_start`)
+
+`metadata.effective_start` in a source list goes on every row of the document, and an
+encoder takes it as the day from which the text applies. Set it only if the text itself,
+or a document of the publisher about that text, says so, and quote the words:
+
+```yaml
+metadata:
+  effective_start: "2026-10-01"
+  effective_basis: 'Page 1 prints "Effective October 1, 2026".'
+```
+
+These are not start days: the first day of our own copy, the day of an edition, and the
+date in the head of a transmittal or a release, which is its day of issue. A date beside
+a change number doesn't say what it is either. If no source
+states a start, leave the field out and name the edition in `metadata.edition`. If the day
+fits only a part of the document, make that part a document of its own.
+`tests/test_us_start_days_are_quoted.py` checks new U.S. lists.
+
 ### Numbers split over inline elements (`html_join_inline_text`)
 
 The reader writes a space between any two strings of a web page. Some publishers' pages

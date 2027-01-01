@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "regulation",
+  "version": "2026-07-21-ok-snap-rules-r2026-12-30-rule-dates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/regulation/2026-07-21-ok-snap-rules-r2026-12-30-rule-dates.json", "sha256": "94c2991dbd494aa48cdd0cc6ff098778b8a6ffb27b6bc7c6185d8333059be130", "size": 406},
+    {"path": "data/corpus/inventory/us-ok/regulation/2026-07-21-ok-snap-rules-r2026-12-30-rule-dates.json", "sha256": "3698d5434850f1e01ba095e0d534d211231447b155476f32a566159ca8d38f64", "size": 363144},
+    {"path": "data/corpus/provisions/us-ok/regulation/2026-07-21-ok-snap-rules-r2026-12-30-rule-dates.jsonl", "sha256": "f968a1f82643abae913aea5d3df94521647dc4e3324adb7f2cd8d42fb8266792", "size": 704199},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-07-21-ok-snap-rules-r2026-12-30-rule-dates/official-documents/ok-oac-340-50-snap-rules.json", "sha256": "8b780c6e3ff25042d379680561271bf204cb5b8aa4dae3d17f756a93fbd944b2", "size": 840041}
+  ]
+}
