@@ -148,6 +148,38 @@ def test_the_error_page_of_govinfo_is_no_edition(
     assert reader.read("https://x/y.xml") == answer
 
 
+def test_a_year_without_the_section_ends_the_run_and_only_named_sections_are_read(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    note = "<EFFDNOTP><P>§ 9.1 was amended, effective later.</P></EFFDNOTP>"
+    page = f"<X><SECTION><SECTNO>§ 9.1</SECTNO><P>Words.</P>{note}</SECTION></X>".encode()
+
+    def read(url: str) -> bytes | None:
+        assert "-sec9-2." not in url
+        return None if "CFR-2025" in url else page
+
+    monkeypatch.setattr(reader, "read", read)
+    monkeypatch.setattr(reader.time, "sleep", lambda _: None)
+    rows, out = tmp_path / "rows.jsonl", tmp_path / "out.json"
+    rows.write_text(
+        "".join(
+            json.dumps(
+                {"citation_path": f"us/regulation/7/9/{n}", "body": "Words.", "metadata": {}}
+            )
+            + "\n"
+            for n in (1, 2)
+        )
+    )
+    command = [str(rows), "--title=7", "--volume=4", "--part=9", "--years", "2024", "2026"]
+    reader.main([*command, f"--out={out}", "--sections", "1"])
+    result = json.loads(out.read_text())
+    assert result["first_year"] == {"us/regulation/7/9/1": 2026}
+    assert [p["year"] for p in result["pages"] if p.get("absent")] == [2025]
+    assert "note 2024 1 § 9.1 was amended, effective later." in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        reader.main([*command, f"--out={out}", "--sections", "3"])
+
+
 def test_a_row_that_is_not_its_span_is_refused() -> None:
     rows = _section(("", LONG), ("a", "(a) " + LONG))
     rows[f"{P}/9/a"]["body"] += "x"

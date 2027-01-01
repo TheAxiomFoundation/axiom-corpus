@@ -68,6 +68,7 @@ RULES = {
 }
 PAGE = "us/guidance/usda/fns/snap-elderly-disabled-special-rules"
 UPDATE = (
+    "The One Big Beautiful Bill Act of 2025 changes certain eligibility factors for SNAP. "
     "This includes changes to the SNAP work requirements and non-citizen eligibility. We are in the "
     "process of updating this page with the changes made by the One Big Beautiful Bill Act of 2025."
 )
@@ -119,7 +120,7 @@ def days(editions: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, str]]
             "effective_basis": (
                 f'The page says at its head (block-1): "{PERIOD}" So the day is the first day of that '
                 "period, which ends on September 30, 2027. The rules themselves can be older. The page "
-                f'also says: "{UPDATE}" This part doesn\'t speak of those two topics.'
+                f'also says: "{UPDATE}" This part doesn\'t speak of work requirements or of non-citizens.'
             ),
         }
     return found

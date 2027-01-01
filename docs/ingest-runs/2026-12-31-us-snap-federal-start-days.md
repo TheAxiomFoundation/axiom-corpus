@@ -6,7 +6,8 @@ Built 2026-12-31 with `python -m scripts.repro.us_snap_federal_start_days`.
 
 These rows had only the day of our copy as `expression_date`, and that day says nothing about when the text applies. The nine
 sections hold the definitions of SNAP and rules that a State's SNAP program rests on. The USDA page explains the program's
-special rules for elderly or disabled members.
+special rules for elderly or disabled members. They come from our list of federal SNAP texts that need a start day first. The other
+sections of the two parts aren't on it and keep no day.
 
 ## Result
 
@@ -40,14 +41,15 @@ place of its predecessor, never both. The third one also holds the day of the me
 
 Three things on govinfo's pages stopped the reader or misled it, and it now handles them:
 
-- A note on a later change can hold a second `SECTION` element with the words to come (271.1 and 271.2 in 2025). Only the section
+- A note on a later change can hold a second `SECTION` element with the words to come (271.1 in 2025, 271.2 in 2017 and 2025). Only the section
   itself counts.
 - govinfo answers with its error page where an edition lacks the section (271.9 in 2016). That year prints nothing.
 - An edition prints a new section in full before its first day, and only the note says so (271.9 in 2017: "was added, effective
   Jan. 19, 2017"). Such an edition doesn't count.
 
 The days of part 273 (`2026-12-30-us-7-cfr-273-edition-days.md`) stay as they are: none of its 220 pages has such a note, and every
-edition has its sections.
+edition has its sections. The reader knows only the usual words of a note that a section was added later, so it now prints every note on
+a later effective day for a person to read.
 
 ## Rows that get no day
 
@@ -67,6 +69,7 @@ edition has its sections.
 
 ## Limits
 
+- An annual edition shows the text of January 1. A change that was made and taken back between two editions doesn't show.
 - The USDA day rests on one sentence for the whole page. The rules in the three blocks are older, and the period ends on September
   30, 2027.
 - 271.2: retailers had to apply the rule of 2026 no later than November 4, 2026.

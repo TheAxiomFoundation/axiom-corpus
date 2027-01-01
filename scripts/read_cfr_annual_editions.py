@@ -15,7 +15,8 @@ table cell without a label. Look at what follows each row in the older editions 
 result. The script takes out what is not text of the law on January 1: the notes on later effective
 days, which print words before they count, the source citation and the editorial note. An edition
 without the section, which govinfo answers with its error page, prints nothing, and so does one whose
-note says that the whole section was added with a later effective day. It keeps each page in
+note says that the whole section was added with a later effective day. The script knows the usual words
+of such a note only, so it prints each note on a later effective day: read them. It keeps each page in
 memory only and writes its URL, size and digest, and for each row the first year of the unbroken run
 up to the newest edition; a row that the newest edition doesn't print gets no year.
 """
@@ -43,6 +44,7 @@ EDITORIAL_NOTE = re.compile(
 )
 SHORT = 60
 INLINE = frozenset({"E", "I", "SU", "FR", "AC", "FTREF", "PRTPAGE"})
+LATER = frozenset({"EFFDNOT", "EFFDNOTP"})
 ADDED_LATER = r"{}(?:(?:,? and|,)\s*§*\s*[\d.]+[a-z]?)*\s+(?:was|were) added, effective"
 LABEL = re.compile(r"\(\s*[A-Za-z0-9]{1,5}\s*\)")
 
@@ -85,16 +87,24 @@ def _marked(element: ET.Element) -> str:
     return "".join([*parts, edge])
 
 
+def notes(xml: bytes) -> list[str]:
+    """The notes on later effective days of a section page."""
+    return [
+        " ".join("".join(note.itertext()).split())
+        for note in ET.fromstring(xml).iter()
+        if note.tag in LATER
+    ]
+
+
 def edition(xml: bytes) -> Edition:
     """What a section page prints, without its header and the parts that are not its text."""
     # A note on a later effective day can hold a second SECTION with the words to come.
     (section,) = ET.fromstring(xml).findall("SECTION")
-    number = (section.findtext("SECTNO") or "").strip("§ \u2009\n")
-    for note in section.iter():
-        # An edition prints a new section before its first day, and only the note says so.
-        words = " ".join("".join(note.itertext()).split()) if note.tag in NOT_THE_TEXT else ""
-        if number and re.search(ADDED_LATER.format(re.escape(number)), words):
-            return Edition("", frozenset({0}))
+    number = (section.findtext("SECTNO") or "").strip("§ \u2009\xa0\n")
+    # An edition prints a new section before its first day, and only the note says so.
+    added = re.compile(ADDED_LATER.format(re.escape(number)))
+    if number and any(added.search(words) for words in notes(xml)):
+        return Edition("", frozenset({0}))
     text, breaks = "", {0}
     for part in LABEL.sub(lambda m: "\0" + m[0], _marked(section)).split("\0"):
         text += letters(part)
@@ -177,6 +187,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         r["citation_path"]: r for r in loaded if r["citation_path"].startswith(prefix) and r["body"]
     }
     if args.sections:
+        if unknown := set(args.sections) - {path.split("/")[4] for path in rows}:
+            parser.error(f"no row with text in section {sorted(unknown)}")
         rows = {path: r for path, r in rows.items() if path.split("/")[4] in args.sections}
     robots = read("https://www.govinfo.gov/robots.txt")
     if robots is None:
@@ -194,6 +206,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                 time.sleep(1)
                 continue
             editions[year] = edition(xml)
+            for words in notes(xml):
+                print("note", year, section, words[:400], flush=True)
             pages.append(
                 {
                     "year": year,
