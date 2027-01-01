@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2027-01-01-ecfr-273-7-b-1-edition-2026-04.json",
+      "sha256": "d55eb08cec576b96c8cb14dce9297d3d407cea5e5b1a4f2dfb0e143848d2f712"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2027-01-01-ecfr-273-7-b-1-edition-2026-04.json",
+      "sha256": "d49ce45c229b9a9520fc072b558e49598111926ecd7ed96e7b423df20b050a1f"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2027-01-01-ecfr-273-7-b-1-edition-2026-04.jsonl",
+      "sha256": "1999b1ca9d854b422358de1821f913ff65f24da9964cc70e2ce9413bee8b1877"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2027-01-01-ecfr-273-7-b-1-edition-2026-04/official-documents/ecfr-title-7-part-273-2026-04-29.xml",
+      "sha256": "4aca400f3c19aaa680e061a6ba77ce5f20c4809caf74aa5def66fd91044615b2"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2027-01-01-ecfr-273-7-b-1-edition-2026-04/provenance/ecfr-title-7-part-273-2026-04-29.xml.json",
+      "sha256": "38cbca7aafa9902ab85235d76fee2e724e6aa134684e70b7972d007650f3f527"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "99ae751821272bb0deb1d96d7f674f14cd8e0e12",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.ecfr_273_7_b_1_start_day (run note: docs/ingest-runs/2027-01-01-ecfr-273-7-b-1-start-day.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1,
+    "missing_count": 0,
+    "provision_count": 1,
+    "source_count": 1
+  },
+  "document_class": "regulation",
+  "generated_at": "2027-01-01T16:53:19.495365+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ayaOmul4h/nzw6o/ColqAEIigXe8oP/r0QXW94E95e/tDukNPRUsr0KFH92hE3m0Wz3CM5+alt0UUez3CNfQBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2027-01-01-ecfr-273-7-b-1-edition-2026-04"
+}

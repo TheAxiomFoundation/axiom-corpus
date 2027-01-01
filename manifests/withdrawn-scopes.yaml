@@ -93,6 +93,7 @@ selector_digests:
   us-rulespec-2026-12-30-snap-texts-and-dates: a283c1649156c25abeb0504f30e20b8fb61f7210574cc84c4af2402407d9ab62
   us-rulespec-2026-12-31-tax-and-snap-texts: 8c277268131c3725d798e2df9dfac5c07e13ee047d81832e300499ef78ac73ab
   us-rulespec-2027-01-03-snap-start-days: 62d6f6a6e6f091cb6279c975f418f2e1cdb834fde4c567e5c8fff161fe741ed9
+  us-rulespec-2027-01-06-snap-only: 6d9fc36d8c69edbd9714e3049d8753236988a840456088209972eba46279c4cb
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -712,6 +713,11 @@ scopes:
           Pin release with the start days that a source states, recorded in
           docs/ingest-runs/2027-01-03-snap-start-days-release.md: this successor of
           us-rulespec-2026-12-31-tax-and-snap-texts doesn't touch this scope and keeps it for the same reason.
+      - selector: us-rulespec-2027-01-06-snap-only
+        reason: >-
+          Pin release with SNAP texts and start days for nine more paragraphs, recorded in
+          docs/ingest-runs/2027-01-06-snap-only-release.md: this successor of
+          us-rulespec-2027-01-03-snap-start-days doesn't touch this scope and keeps it for the same reason.
       - selector: us-rulespec-2026-12-31-tax-and-snap-texts
         reason: >-
           Pin release with tax and SNAP texts part by part, recorded in
@@ -999,6 +1005,11 @@ scopes:
           Pin release with the start days that a source states, recorded in
           docs/ingest-runs/2027-01-03-snap-start-days-release.md: this successor of
           us-rulespec-2026-12-31-tax-and-snap-texts doesn't touch this scope and keeps it for the same reason.
+      - selector: us-rulespec-2027-01-06-snap-only
+        reason: >-
+          Pin release with SNAP texts and start days for nine more paragraphs, recorded in
+          docs/ingest-runs/2027-01-06-snap-only-release.md: this successor of
+          us-rulespec-2027-01-03-snap-start-days doesn't touch this scope and keeps it for the same reason.
       - selector: us-rulespec-2026-12-31-tax-and-snap-texts
         reason: >-
           Pin release with tax and SNAP texts part by part, recorded in
@@ -1288,6 +1299,11 @@ scopes:
           Pin release with the start days that a source states, recorded in
           docs/ingest-runs/2027-01-03-snap-start-days-release.md: this successor of
           us-rulespec-2026-12-31-tax-and-snap-texts doesn't touch this scope and keeps it for the same reason.
+      - selector: us-rulespec-2027-01-06-snap-only
+        reason: >-
+          Pin release with SNAP texts and start days for nine more paragraphs, recorded in
+          docs/ingest-runs/2027-01-06-snap-only-release.md: this successor of
+          us-rulespec-2027-01-03-snap-start-days doesn't touch this scope and keeps it for the same reason.
       - selector: us-rulespec-2026-12-31-tax-and-snap-texts
         reason: >-
           Pin release with tax and SNAP texts part by part, recorded in

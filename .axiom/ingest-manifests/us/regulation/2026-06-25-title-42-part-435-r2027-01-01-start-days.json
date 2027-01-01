@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-06-25-title-42-part-435-r2027-01-01-start-days.json",
+      "sha256": "9b11b5a0e5297278396f08cca65ac89a05e2cb5d938458bebfc83841ccb5099f"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-06-25-title-42-part-435-r2027-01-01-start-days.json",
+      "sha256": "bf65537d4fc78e289bac17c72fa47b0b0a168fc2d86b5df467a2cbcaf31de8ef"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-06-25-title-42-part-435-r2027-01-01-start-days.jsonl",
+      "sha256": "76a7d5745a5d8695f09f99d20758aaa27ea69cf214692a6d70619a034b2b2aa2"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2027-01-01-start-days/ecfr/title-42-part-435.xml",
+      "sha256": "177fc70138051526f4f36a58af13d894f3de5b7b2fb4d87839656441d3a31a07"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2027-01-01-start-days/ecfr/title-42.structure.json",
+      "sha256": "5267c1e3dc3c5998bb3161c51ee77d881b757ef1004d5ef52e3aa1f009a582ed"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "051e6ce85ce799b959085c7ba049375322406c3b",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_start_days_title_7_and_42_cfr_435 (run note: docs/ingest-runs/2027-01-01-start-days-title-7-and-42-cfr-435.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 168,
+    "missing_count": 0,
+    "provision_count": 168,
+    "source_count": 168
+  },
+  "document_class": "regulation",
+  "generated_at": "2027-01-01T18:02:31.781500+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DXdWwo7Bl27B1FfoXlvC4r/SpMLs7onWFNkTr83mdjg2EITk4gUHINabmllbcLGvuw8w4xvc5KTLwx/+K1CbCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-06-25-title-42-part-435-r2027-01-01-start-days"
+}

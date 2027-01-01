@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2027-01-06-snap-only`: the SNAP texts of `us-rulespec-2027-01-03-snap-start-days`, and 7 CFR 273.7(b)(1) a second time, in the same words, under an address of its own and with the day from which they apply. Seven paragraphs of 7 U.S.C. 2014 to 2029 and 42 CFR 435.520 have a start day too.
