@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days.json",
+      "sha256": "d24d3a2bd247d44ac4664a596d778eebc54484328e086524bdad796d6254fbf1"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days.json",
+      "sha256": "2b937e3b202fb414b0501e380e98752a50655bcef4b3bc3f7aa189881285c0cc"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days.jsonl",
+      "sha256": "0952f79109e6394caf70fdbb91cde8ec00ddb1c9d9681bc3ddc8f1c0c5cdb0b0"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days/2026-07-17-hr6644-dependency-closure-title-7-title-7/uslm/usc7.xml",
+      "sha256": "03564ccd721daff05f0f285704b542d80fd0d2df8967c6c2b6636fcc287547e9"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days/2026-07-21-snap-chapter-51-title-7-title-7/uslm/usc7.xml",
+      "sha256": "1e85a2d4a9e3068671d2f444ad7faeccc9ed0e5f232ca6f1504dbdfc0a25a3d3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "051e6ce85ce799b959085c7ba049375322406c3b",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run python -m scripts.repro.us_start_days_title_7_and_42_cfr_435 (run note: docs/ingest-runs/2027-01-01-start-days-title-7-and-42-cfr-435.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 862,
+    "missing_count": 0,
+    "provision_count": 862,
+    "source_count": 862
+  },
+  "document_class": "statute",
+  "generated_at": "2027-01-01T18:02:17.487018+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YQxchiG9LjLR7/rSzBXHDZEB1hOe0rb01Xlx/Eyx19uVaiwvbLnW/Xc5U2o5SQK5oQULMzGnP2st4sJoXawYCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-22-rulespec-title-7-consolidated-r2026-12-31-start-days-r2027-01-01-start-days"
+}
