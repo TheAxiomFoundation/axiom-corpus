@@ -207,7 +207,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 continue
             editions[year] = edition(xml)
             for words in notes(xml):
-                print("note", year, section, words[:400], flush=True)
+                print("note", year, section, words, flush=True)
             pages.append(
                 {
                     "year": year,

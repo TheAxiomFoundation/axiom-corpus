@@ -6,8 +6,8 @@ Built 2026-12-31 with `python -m scripts.repro.us_snap_federal_start_days`.
 
 These rows had only the day of our copy as `expression_date`, and that day says nothing about when the text applies. The nine
 sections hold the definitions of SNAP and rules that a State's SNAP program rests on. The USDA page explains the program's
-special rules for elderly or disabled members. They come from our list of federal SNAP texts that need a start day first. The other
-sections of the two parts aren't on it and keep no day.
+special rules for elderly or disabled members. All of them are rows that our rule encoding wants to read and holds back for want of
+a start day (the list of December 30, 2026 isn't in this repository). The other rows of the three scopes keep what they have.
 
 ## Result
 

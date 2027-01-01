@@ -120,6 +120,7 @@ def test_a_section_inside_a_note_is_not_the_section() -> None:
     ("note", "text"),
     [
         ("At 81 FR 92556, Dec. 20, 2016, § 271.9 was added, effective Jan. 19, 2017.", ""),
+        ("At 81 FR 1, §\xa0271.9 was added, effective Jan. 19, 2017.", ""),
         ("At 81 FR 1, §§ 271.9 and 271.10 were added, effective Jan. 19, 2017.", ""),
         ("At 81 FR 1, § 271.9 was amended by adding paragraph (c), effective Jan. 19, 2017.", "a"),
         ("At 81 FR 1, in § 271.9, paragraph (c) was added, effective Jan. 19, 2017.", "a"),
@@ -151,7 +152,8 @@ def test_the_error_page_of_govinfo_is_no_edition(
 def test_a_year_without_the_section_ends_the_run_and_only_named_sections_are_read(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    note = "<EFFDNOTP><P>§ 9.1 was amended, effective later.</P></EFFDNOTP>"
+    first, last = f"1. {LONG * 9}", "2. § 9.1 was amended, effective later."
+    note = f"<EFFDNOTP><P>{first}</P> <P>{last}</P></EFFDNOTP>"
     page = f"<X><SECTION><SECTNO>§ 9.1</SECTNO><P>Words.</P>{note}</SECTION></X>".encode()
 
     def read(url: str) -> bytes | None:
@@ -175,7 +177,8 @@ def test_a_year_without_the_section_ends_the_run_and_only_named_sections_are_rea
     result = json.loads(out.read_text())
     assert result["first_year"] == {"us/regulation/7/9/1": 2026}
     assert [p["year"] for p in result["pages"] if p.get("absent")] == [2025]
-    assert "note 2024 1 § 9.1 was amended, effective later." in capsys.readouterr().out
+    printed = capsys.readouterr().out
+    assert "note 2024 1 1. " in printed and last in printed
     with pytest.raises(SystemExit):
         reader.main([*command, f"--out={out}", "--sections", "3"])
 
