@@ -1,5 +1,6 @@
 """The annual CFR editions as the proof of a paragraph's day, and the days of 7 CFR part 273."""
 
+import io
 import json
 from pathlib import Path
 from typing import Any
@@ -107,6 +108,81 @@ def test_words_in_a_note_are_not_the_text(tag: str) -> None:
     note = f"<{tag}><P>New words.</P></{tag}>"
     xml = f"<X><SECTION><P>Old words.</P>{note}tail<P>End.</P></SECTION></X>".encode()
     assert reader.edition(xml).text == "OldwordstailEnd"
+
+
+def test_a_section_inside_a_note_is_not_the_section() -> None:
+    later = "<EFFDNOTP><P>Effective later:</P><REVTXT><SECTION><P>New words.</P></SECTION></REVTXT></EFFDNOTP>"
+    page = reader.edition(f"<X><SECTION><P>Old words.</P>{later}</SECTION></X>".encode())
+    assert page.text == "Oldwords"
+
+
+@pytest.mark.parametrize(
+    ("note", "text"),
+    [
+        ("At 81 FR 92556, Dec. 20, 2016, § 271.9 was added, effective Jan. 19, 2017.", ""),
+        ("At 81 FR 1, §§ 271.9 and 271.10 were added, effective Jan. 19, 2017.", ""),
+        ("At 81 FR 1, § 271.9 was amended by adding paragraph (c), effective Jan. 19, 2017.", "a"),
+        ("At 81 FR 1, in § 271.9, paragraph (c) was added, effective Jan. 19, 2017.", "a"),
+        ("At 81 FR 1, § 271.99 was added, effective Jan. 19, 2017.", "a"),
+    ],
+)
+@pytest.mark.parametrize("space", ["\u2009", "\xa0"])
+def test_a_section_added_with_a_later_day_is_not_in_the_edition(
+    note: str, text: str, space: str
+) -> None:
+    xml = (
+        f"<X><SECTION><SECTNO>§{space}271.9</SECTNO><P>a</P>"
+        f"<EFFDNOTP><HD>Effective Date Note:</HD><P>{note}</P></EFFDNOTP></SECTION></X>"
+    )
+    assert reader.edition(xml.encode()).text == ("2719" + text if text else "")
+
+
+@pytest.mark.parametrize(
+    ("lands_on", "answer"), [(reader.NO_PAGE, None), ("https://x/y.xml", b"z")]
+)
+def test_the_error_page_of_govinfo_is_no_edition(
+    monkeypatch: pytest.MonkeyPatch, lands_on: str, answer: bytes | None
+) -> None:
+    class Page(io.BytesIO):
+        def geturl(self) -> str:
+            return lands_on
+
+    monkeypatch.setattr(reader.urllib.request, "urlopen", lambda *_, **__: Page(b"z"))
+    assert reader.read("https://x/y.xml") == answer
+
+
+def test_a_year_without_the_section_ends_the_run_and_only_named_sections_are_read(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    first, last = f"1. {LONG * 9}", "2. § 9.1 was amended, effective later."
+    note = f"<EFFDNOTP><P>{first}</P> <P>{last}</P></EFFDNOTP>"
+    page = f"<X><SECTION><SECTNO>§ 9.1</SECTNO><P>Words.</P>{note}</SECTION></X>".encode()
+
+    def read(url: str) -> bytes | None:
+        assert "-sec9-2." not in url
+        return None if "CFR-2025" in url else page
+
+    monkeypatch.setattr(reader, "read", read)
+    monkeypatch.setattr(reader.time, "sleep", lambda _: None)
+    rows, out = tmp_path / "rows.jsonl", tmp_path / "out.json"
+    rows.write_text(
+        "".join(
+            json.dumps(
+                {"citation_path": f"us/regulation/7/9/{n}", "body": "Words.", "metadata": {}}
+            )
+            + "\n"
+            for n in (1, 2)
+        )
+    )
+    command = [str(rows), "--title=7", "--volume=4", "--part=9", "--years", "2024", "2026"]
+    reader.main([*command, f"--out={out}", "--sections", "1"])
+    result = json.loads(out.read_text())
+    assert result["first_year"] == {"us/regulation/7/9/1": 2026}
+    assert [p["year"] for p in result["pages"] if p.get("absent")] == [2025]
+    printed = capsys.readouterr().out
+    assert "note 2024 1 1. " in printed and last in printed
+    with pytest.raises(SystemExit):
+        reader.main([*command, f"--out={out}", "--sections", "3"])
 
 
 def test_a_row_that_is_not_its_span_is_refused() -> None:

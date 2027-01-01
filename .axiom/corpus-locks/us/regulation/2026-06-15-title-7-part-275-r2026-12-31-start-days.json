@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-06-15-title-7-part-275-r2026-12-31-start-days",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days.json", "sha256": "93c7573e0c147434f5c92a9d963b81b5365d6e469997a4bb89f24c2eb2add0ff", "size": 409},
+    {"path": "data/corpus/inventory/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days.json", "sha256": "00d1a0b3d1f022b5ca223fd66f859e33de455d86e032c1df48df6f0d8ce76cbf", "size": 27126},
+    {"path": "data/corpus/provisions/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days.jsonl", "sha256": "1a87293854a83efbe4922d3a91d80603454f640f34fc8f4ba04383cb122cc9c8", "size": 189108},
+    {"path": "data/corpus/sources/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days/ecfr/title-7-part-275.xml", "sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2", "size": 176913},
+    {"path": "data/corpus/sources/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days/ecfr/title-7.structure.json", "sha256": "b27465919ff975f82e7fd947a8b66833d8e51f8500d709bd82088ce16d4d36e9", "size": 12329784}
+  ]
+}

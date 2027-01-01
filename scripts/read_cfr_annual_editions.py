@@ -13,9 +13,12 @@ that were struck from the end of a paragraph leave the rest of it a match. Two t
 show: a struck text that itself starts with a label, as a last item does, and a struck paragraph or
 table cell without a label. Look at what follows each row in the older editions before you use the
 result. The script takes out what is not text of the law on January 1: the notes on later effective
-days, which print words before they count, the source citation and the editorial note. It keeps each
-page in memory only and writes its URL, size and digest, and for each row the first year of the
-unbroken run up to the newest edition.
+days, which print words before they count, the source citation and the editorial note. An edition
+without the section, which govinfo answers with its error page, prints nothing, and so does one whose
+note says that the whole section was added with a later effective day. The script knows the usual words
+of such a note only, so it prints each note on a later effective day: read them. It keeps each page in
+memory only and writes its URL, size and digest, and for each row the first year of the unbroken run
+up to the newest edition; a row that the newest edition doesn't print gets no year.
 """
 
 from __future__ import annotations
@@ -34,12 +37,15 @@ from pathlib import Path
 from typing import Any, NamedTuple
 
 AGENT = {"User-Agent": "axiom-corpus-text-check/1.0"}
+NO_PAGE = "https://www.govinfo.gov/error"
 NOT_THE_TEXT = frozenset({"EFFDNOT", "EFFDNOTP", "CITA", "EDNOTE"})
 EDITORIAL_NOTE = re.compile(
     r"\s*(?:Editorial Note:?\s*)?For Federal Register citations affecting §.*\Z", re.S
 )
 SHORT = 60
 INLINE = frozenset({"E", "I", "SU", "FR", "AC", "FTREF", "PRTPAGE"})
+LATER = frozenset({"EFFDNOT", "EFFDNOTP"})
+ADDED_LATER = r"{}(?:(?:,? and|,)\s*§*\s*[\d.]+[a-z]?)*\s+(?:was|were) added, effective"
 LABEL = re.compile(r"\(\s*[A-Za-z0-9]{1,5}\s*\)")
 
 
@@ -81,9 +87,24 @@ def _marked(element: ET.Element) -> str:
     return "".join([*parts, edge])
 
 
+def notes(xml: bytes) -> list[str]:
+    """The notes on later effective days of a section page."""
+    return [
+        " ".join("".join(note.itertext()).split())
+        for note in ET.fromstring(xml).iter()
+        if note.tag in LATER
+    ]
+
+
 def edition(xml: bytes) -> Edition:
     """What a section page prints, without its header and the parts that are not its text."""
-    (section,) = ET.fromstring(xml).iter("SECTION")
+    # A note on a later effective day can hold a second SECTION with the words to come.
+    (section,) = ET.fromstring(xml).findall("SECTION")
+    number = (section.findtext("SECTNO") or "").strip("§ \u2009\xa0\n")
+    # An edition prints a new section before its first day, and only the note says so.
+    added = re.compile(ADDED_LATER.format(re.escape(number)))
+    if number and any(added.search(words) for words in notes(xml)):
+        return Edition("", frozenset({0}))
     text, breaks = "", {0}
     for part in LABEL.sub(lambda m: "\0" + m[0], _marked(section)).split("\0"):
         text += letters(part)
@@ -131,15 +152,18 @@ def first_year(wanted: Iterable[Piece], editions: Mapping[int, Edition]) -> int 
     return found
 
 
-def read(url: str) -> bytes:
-    """One page. A refusal stops the run; a lost connection gets two more tries."""
+def read(url: str) -> bytes | None:
+    """One page, or ``None`` where govinfo has none.
+
+    A refusal stops the run; a lost connection gets two more tries.
+    """
     for wait in (0, 20, 60):
         time.sleep(wait)
         try:
             with urllib.request.urlopen(
                 urllib.request.Request(url, headers=AGENT), timeout=60
             ) as page:
-                return bytes(page.read())
+                return None if page.geturl() == NO_PAGE else bytes(page.read())
         except urllib.error.HTTPError:
             raise
         except OSError as error:
@@ -153,6 +177,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--title", type=int, required=True)
     parser.add_argument("--volume", type=int, required=True)
     parser.add_argument("--part", required=True)
+    parser.add_argument("--sections", nargs="+", help="read only these sections of the part")
     parser.add_argument("--years", type=int, nargs=2, default=(2016, 2026))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -161,7 +186,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     rows = {
         r["citation_path"]: r for r in loaded if r["citation_path"].startswith(prefix) and r["body"]
     }
+    if args.sections:
+        if unknown := set(args.sections) - {path.split("/")[4] for path in rows}:
+            parser.error(f"no row with text in section {sorted(unknown)}")
+        rows = {path: r for path, r in rows.items() if path.split("/")[4] in args.sections}
     robots = read("https://www.govinfo.gov/robots.txt")
+    if robots is None:
+        raise SystemExit("no robots.txt")
     pages, found = [], {}
     for section in sorted({path.split("/")[4] for path in rows}, key=lambda s: (len(s), s)):
         editions = {}
@@ -169,7 +200,14 @@ def main(argv: Sequence[str] | None = None) -> None:
             name = f"CFR-{year}-title{args.title}-vol{args.volume}"
             url = f"https://www.govinfo.gov/content/pkg/{name}/xml/{name}-sec{args.part}-{section}.xml"
             xml = read(url)
+            if xml is None:
+                editions[year] = Edition("", frozenset({0}))
+                pages.append({"year": year, "section": section, "url": url, "absent": True})
+                time.sleep(1)
+                continue
             editions[year] = edition(xml)
+            for words in notes(xml):
+                print("note", year, section, words, flush=True)
             pages.append(
                 {
                     "year": year,

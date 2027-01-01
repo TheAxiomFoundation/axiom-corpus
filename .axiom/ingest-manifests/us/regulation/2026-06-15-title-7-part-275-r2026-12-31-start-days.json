@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days.json",
+      "sha256": "93c7573e0c147434f5c92a9d963b81b5365d6e469997a4bb89f24c2eb2add0ff"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days.json",
+      "sha256": "00d1a0b3d1f022b5ca223fd66f859e33de455d86e032c1df48df6f0d8ce76cbf"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days.jsonl",
+      "sha256": "1a87293854a83efbe4922d3a91d80603454f640f34fc8f4ba04383cb122cc9c8"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days/ecfr/title-7-part-275.xml",
+      "sha256": "97b21e00f1022f0628624d79c58008baaa4f70cbf4fb96b2c248a4efe29ec1e2"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-15-title-7-part-275-r2026-12-31-start-days/ecfr/title-7.structure.json",
+      "sha256": "b27465919ff975f82e7fd947a8b66833d8e51f8500d709bd82088ce16d4d36e9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "5ef4370c3e76ca021d81b8631c3dc8529b3b5fb8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_snap_federal_start_days"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 32,
+    "missing_count": 0,
+    "provision_count": 32,
+    "source_count": 32
+  },
+  "document_class": "regulation",
+  "generated_at": "2027-01-01T00:34:52.497975+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7HEoriGtUtF/+irqvQLaaelzSSQyaMqLf8igu0JFdu+2SZmcMFKoO/g/5z6WqFzdh3zimyQOYULv58wZhNRmAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-06-15-title-7-part-275-r2026-12-31-start-days"
+}
