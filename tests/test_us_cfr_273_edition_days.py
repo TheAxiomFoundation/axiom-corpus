@@ -120,16 +120,18 @@ def test_a_section_inside_a_note_is_not_the_section() -> None:
     ("note", "text"),
     [
         ("At 81 FR 92556, Dec. 20, 2016, § 271.9 was added, effective Jan. 19, 2017.", ""),
-        ("At 81 FR 1, §\xa0271.9 was added, effective Jan. 19, 2017.", ""),
         ("At 81 FR 1, §§ 271.9 and 271.10 were added, effective Jan. 19, 2017.", ""),
         ("At 81 FR 1, § 271.9 was amended by adding paragraph (c), effective Jan. 19, 2017.", "a"),
         ("At 81 FR 1, in § 271.9, paragraph (c) was added, effective Jan. 19, 2017.", "a"),
         ("At 81 FR 1, § 271.99 was added, effective Jan. 19, 2017.", "a"),
     ],
 )
-def test_a_section_added_with_a_later_day_is_not_in_the_edition(note: str, text: str) -> None:
+@pytest.mark.parametrize("space", ["\u2009", "\xa0"])
+def test_a_section_added_with_a_later_day_is_not_in_the_edition(
+    note: str, text: str, space: str
+) -> None:
     xml = (
-        "<X><SECTION><SECTNO>§\u2009271.9</SECTNO><P>a</P>"
+        f"<X><SECTION><SECTNO>§{space}271.9</SECTNO><P>a</P>"
         f"<EFFDNOTP><HD>Effective Date Note:</HD><P>{note}</P></EFFDNOTP></SECTION></X>"
     )
     assert reader.edition(xml.encode()).text == ("2719" + text if text else "")
